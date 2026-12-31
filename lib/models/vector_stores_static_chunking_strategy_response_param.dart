@@ -8,10 +8,12 @@ part of 'vector_stores.dart';
 class StaticChunkingStrategyResponseParam implements SdkJsonModel {
   /// Always `static`.
   final StaticChunkingStrategyResponseParamType type;
+
   /// Required object value serialized in the `static` wire field.
   final StaticChunkingStrategy static_;
 
-  const StaticChunkingStrategyResponseParam({required this.type, required this.static_});
+  const StaticChunkingStrategyResponseParam(
+      {required this.type, required this.static_});
 
   StaticChunkingStrategyResponseParam Function({
     StaticChunkingStrategyResponseParamType type,
@@ -21,26 +23,40 @@ class StaticChunkingStrategyResponseParam implements SdkJsonModel {
   StaticChunkingStrategyResponseParam _copyWith({
     Object? type = sdkOmittedValue,
     Object? static_ = sdkOmittedValue,
-  }) => StaticChunkingStrategyResponseParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as StaticChunkingStrategyResponseParamType,
-    static_: identical(static_, sdkOmittedValue) ? this.static_ : static_ as StaticChunkingStrategy,
-  );
+  }) =>
+      StaticChunkingStrategyResponseParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as StaticChunkingStrategyResponseParamType,
+        static_: identical(static_, sdkOmittedValue)
+            ? this.static_
+            : static_ as StaticChunkingStrategy,
+      );
 
-  factory StaticChunkingStrategyResponseParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(StaticChunkingStrategyResponseParam(
-    type: sdkRequired<StaticChunkingStrategyResponseParamType>(
-      json['type'] != null ? StaticChunkingStrategyResponseParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    static_: sdkRequired<StaticChunkingStrategy>(
-      json['static'] != null ? StaticChunkingStrategy.fromJson(json['static'] as Map<String, dynamic>) : null,
-      'static',
-    ),
-  ), json);
+  factory StaticChunkingStrategyResponseParam.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          StaticChunkingStrategyResponseParam(
+            type: sdkRequired<StaticChunkingStrategyResponseParamType>(
+              json['type'] != null
+                  ? StaticChunkingStrategyResponseParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            static_: sdkRequired<StaticChunkingStrategy>(
+              json['static'] != null
+                  ? StaticChunkingStrategy.fromJson(
+                      json['static'] as Map<String, dynamic>)
+                  : null,
+              'static',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'static': static_.toJson(),
-  };
+        'type': type.toJson(),
+        'static': static_.toJson(),
+      };
 }

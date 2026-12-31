@@ -7,34 +7,51 @@ part of 'sessions.dart';
 sealed class WorkflowParamStateVariablesValue extends SdkUnion {
   const WorkflowParamStateVariablesValue();
   factory WorkflowParamStateVariablesValue.fromJson(Object? json) {
-    if (json is String) { return WorkflowParamStateVariablesValueString(json); }
-    if (json is int) { return WorkflowParamStateVariablesValueInt(json); }
-    if (json is bool) { return WorkflowParamStateVariablesValueBool(json); }
-    if (json is num) { return WorkflowParamStateVariablesValueDouble(json.toDouble()); }
-    throw FormatException("No variant matched for WorkflowParamStateVariablesValue");
+    if (json is String) {
+      return WorkflowParamStateVariablesValueString(json);
+    }
+    if (json is int) {
+      return WorkflowParamStateVariablesValueInt(json);
+    }
+    if (json is bool) {
+      return WorkflowParamStateVariablesValueBool(json);
+    }
+    if (json is num) {
+      return WorkflowParamStateVariablesValueDouble(json.toDouble());
+    }
+    throw FormatException(
+        "No variant matched for WorkflowParamStateVariablesValue");
   }
 }
 
-final class WorkflowParamStateVariablesValueString extends WorkflowParamStateVariablesValue {
+final class WorkflowParamStateVariablesValueString
+    extends WorkflowParamStateVariablesValue {
   final String value;
   const WorkflowParamStateVariablesValueString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class WorkflowParamStateVariablesValueInt extends WorkflowParamStateVariablesValue {
+final class WorkflowParamStateVariablesValueInt
+    extends WorkflowParamStateVariablesValue {
   final int value;
   const WorkflowParamStateVariablesValueInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class WorkflowParamStateVariablesValueBool extends WorkflowParamStateVariablesValue {
+final class WorkflowParamStateVariablesValueBool
+    extends WorkflowParamStateVariablesValue {
   final bool value;
   const WorkflowParamStateVariablesValueBool(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class WorkflowParamStateVariablesValueDouble extends WorkflowParamStateVariablesValue {
+final class WorkflowParamStateVariablesValueDouble
+    extends WorkflowParamStateVariablesValue {
   final double value;
   const WorkflowParamStateVariablesValueDouble(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

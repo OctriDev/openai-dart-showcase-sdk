@@ -9,40 +9,50 @@ sealed class InlineCapabilitySourceParam extends SdkUnion {
   factory InlineCapabilitySourceParam.fromJson(Object? json) {
     try {
       return InlineCapabilitySourceParamBase64Model(
-        InlineCapabilitySourceParamBase64.fromJson(json as Map<String, dynamic>)
-      );
+          InlineCapabilitySourceParamBase64.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"base64"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"base64"}.contains(json["type"])) {
       return UnknownInlineCapabilitySourceParam(json);
     }
     throw FormatException("No variant matched for InlineCapabilitySourceParam");
   }
 }
 
-final class InlineCapabilitySourceParamBase64Model extends InlineCapabilitySourceParam {
+final class InlineCapabilitySourceParamBase64Model
+    extends InlineCapabilitySourceParam {
   final InlineCapabilitySourceParamBase64 value;
   const InlineCapabilitySourceParamBase64Model(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [InlineCapabilitySourceParam] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownInlineCapabilitySourceParam extends InlineCapabilitySourceParam {
+final class UnknownInlineCapabilitySourceParam
+    extends InlineCapabilitySourceParam {
   final Map<String, dynamic> raw;
   const UnknownInlineCapabilitySourceParam(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 /// Provides ZIP bytes encoded with standard base64.
 class InlineCapabilitySourceParamBase64 implements SdkJsonModel {
   /// The type of the object. Always `base64`.
   final InlineCapabilitySourceParamBase64Type type;
+
   /// The archive media type, always `application/zip`.
   final InlineCapabilitySourceParamBase64MediaType mediaType;
+
   /// Standard-base64 encoded ZIP archive bytes.
   final String data;
 
-  const InlineCapabilitySourceParamBase64({required this.type, required this.mediaType, required this.data});
+  const InlineCapabilitySourceParamBase64(
+      {required this.type, required this.mediaType, required this.data});
 
   InlineCapabilitySourceParamBase64 Function({
     InlineCapabilitySourceParamBase64Type type,
@@ -54,34 +64,46 @@ class InlineCapabilitySourceParamBase64 implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? mediaType = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => InlineCapabilitySourceParamBase64(
-    type: identical(type, sdkOmittedValue) ? this.type : type as InlineCapabilitySourceParamBase64Type,
-    mediaType: identical(
-      mediaType,
-      sdkOmittedValue,
-    ) ? this.mediaType : mediaType as InlineCapabilitySourceParamBase64MediaType,
-    data: identical(data, sdkOmittedValue) ? this.data : data as String,
-  );
+  }) =>
+      InlineCapabilitySourceParamBase64(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as InlineCapabilitySourceParamBase64Type,
+        mediaType: identical(
+          mediaType,
+          sdkOmittedValue,
+        )
+            ? this.mediaType
+            : mediaType as InlineCapabilitySourceParamBase64MediaType,
+        data: identical(data, sdkOmittedValue) ? this.data : data as String,
+      );
 
-  factory InlineCapabilitySourceParamBase64.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(InlineCapabilitySourceParamBase64(
-    type: sdkRequired<InlineCapabilitySourceParamBase64Type>(
-      json['type'] != null ? InlineCapabilitySourceParamBase64Type.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    mediaType: sdkRequired<InlineCapabilitySourceParamBase64MediaType>(
-      json['media_type'] != null
-        ? InlineCapabilitySourceParamBase64MediaType.fromJson(json['media_type'] as String)
-        : null,
-      'media_type',
-    ),
-    data: sdkRequired<String>(json['data'] as String?, 'data'),
-  ), json);
+  factory InlineCapabilitySourceParamBase64.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          InlineCapabilitySourceParamBase64(
+            type: sdkRequired<InlineCapabilitySourceParamBase64Type>(
+              json['type'] != null
+                  ? InlineCapabilitySourceParamBase64Type.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            mediaType: sdkRequired<InlineCapabilitySourceParamBase64MediaType>(
+              json['media_type'] != null
+                  ? InlineCapabilitySourceParamBase64MediaType.fromJson(
+                      json['media_type'] as String)
+                  : null,
+              'media_type',
+            ),
+            data: sdkRequired<String>(json['data'] as String?, 'data'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'media_type': mediaType.toJson(),
-    'data': data,
-  };
+        'type': type.toJson(),
+        'media_type': mediaType.toJson(),
+        'data': data,
+      };
 }

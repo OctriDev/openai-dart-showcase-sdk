@@ -8,12 +8,16 @@ part of 'live_live.dart';
 class LiveInfoEvent implements SdkJsonModel {
   /// The unique ID of the Live server event.
   final String eventId;
+
   /// The event_id of the client command associated with this server event, when supplied.
   final String? clientEventId;
+
   /// The event type, always `info`.
   final LiveInfoEventType type;
+
   /// A machine-readable code for the notice, such as `data_channel_permissions`.
   final String code;
+
   /// A human-readable explanation of the Live session notice.
   final String message;
 
@@ -39,31 +43,44 @@ class LiveInfoEvent implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? code = sdkOmittedValue,
     Object? message = sdkOmittedValue,
-  }) => LiveInfoEvent(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String,
-    clientEventId: identical(clientEventId, sdkOmittedValue) ? this.clientEventId : clientEventId as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveInfoEventType,
-    code: identical(code, sdkOmittedValue) ? this.code : code as String,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-  );
+  }) =>
+      LiveInfoEvent(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String,
+        clientEventId: identical(clientEventId, sdkOmittedValue)
+            ? this.clientEventId
+            : clientEventId as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveInfoEventType,
+        code: identical(code, sdkOmittedValue) ? this.code : code as String,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+      );
 
-  factory LiveInfoEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveInfoEvent(
-    eventId: sdkRequired<String>(json['event_id'] as String?, 'event_id'),
-    clientEventId: json['client_event_id'] as String?,
-    type: sdkRequired<LiveInfoEventType>(
-      json['type'] != null ? LiveInfoEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    code: sdkRequired<String>(json['code'] as String?, 'code'),
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-  ), json);
+  factory LiveInfoEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      LiveInfoEvent(
+        eventId: sdkRequired<String>(json['event_id'] as String?, 'event_id'),
+        clientEventId: json['client_event_id'] as String?,
+        type: sdkRequired<LiveInfoEventType>(
+          json['type'] != null
+              ? LiveInfoEventType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+        code: sdkRequired<String>(json['code'] as String?, 'code'),
+        message: sdkRequired<String>(json['message'] as String?, 'message'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event_id': eventId,
-    if (clientEventId case final value?) 'client_event_id': value,
-    'type': type.toJson(),
-    'code': code,
-    'message': message,
-  };
+        'event_id': eventId,
+        if (clientEventId case final value?) 'client_event_id': value,
+        'type': type.toJson(),
+        'code': code,
+        'message': message,
+      };
 }

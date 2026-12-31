@@ -5,17 +5,23 @@ part of 'beta_responses.dart';
 
 // beta_responses domain models
 /// Emitted when an MCP tool call has failed.
-class BetaResponsesServerEventBetaResponseMcpCallWsFailed implements SdkJsonModel {
+class BetaResponsesServerEventBetaResponseMcpCallWsFailed
+    implements SdkJsonModel {
   /// The agent that owns this multi-agent streaming event.
   final BetaAgentTag? agent;
+
   /// The type of the event. Always 'response.mcp_call.failed'.
   final BetaResponseMCPCallFailedEventType type;
+
   /// The ID of the MCP tool call item that failed.
   final String itemId;
+
   /// The index of the output item that failed.
   final int outputIndex;
+
   /// The sequence number of this event.
   final int sequenceNumber;
+
   /// The WebSocket lane that emitted this event. This field is present
   /// when the originating `response.create` event supplied a
   /// `stream_id`.
@@ -46,51 +52,79 @@ class BetaResponsesServerEventBetaResponseMcpCallWsFailed implements SdkJsonMode
     Object? outputIndex = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
     Object? streamId = sdkOmittedValue,
-  }) => BetaResponsesServerEventBetaResponseMcpCallWsFailed(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as BetaAgentTag?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaResponseMCPCallFailedEventType,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-    streamId: identical(streamId, sdkOmittedValue) ? this.streamId : streamId as String?,
-  );
+  }) =>
+      BetaResponsesServerEventBetaResponseMcpCallWsFailed(
+        agent: identical(agent, sdkOmittedValue)
+            ? this.agent
+            : agent as BetaAgentTag?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaResponseMCPCallFailedEventType,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+        streamId: identical(streamId, sdkOmittedValue)
+            ? this.streamId
+            : streamId as String?,
+      );
 
-  factory BetaResponsesServerEventBetaResponseMcpCallWsFailed.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaResponsesServerEventBetaResponseMcpCallWsFailed(
-    agent: json['agent'] != null ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>) : null,
-    type: sdkRequired<BetaResponseMCPCallFailedEventType>(
-      json['type'] != null ? BetaResponseMCPCallFailedEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-    streamId: json['stream_id'] as String?,
-  ), json);
+  factory BetaResponsesServerEventBetaResponseMcpCallWsFailed.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponsesServerEventBetaResponseMcpCallWsFailed(
+            agent: json['agent'] != null
+                ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>)
+                : null,
+            type: sdkRequired<BetaResponseMCPCallFailedEventType>(
+              json['type'] != null
+                  ? BetaResponseMCPCallFailedEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+            streamId: json['stream_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (agent case final value?) 'agent': value.toJson(),
-    'type': type.toJson(),
-    'item_id': itemId,
-    'output_index': outputIndex,
-    'sequence_number': sequenceNumber,
-    if (streamId case final value?) 'stream_id': value,
-  };
+        if (agent case final value?) 'agent': value.toJson(),
+        'type': type.toJson(),
+        'item_id': itemId,
+        'output_index': outputIndex,
+        'sequence_number': sequenceNumber,
+        if (streamId case final value?) 'stream_id': value,
+      };
 }
 
 /// Emitted when an MCP tool call is in progress.
-class BetaResponsesServerEventBetaResponseMcpCallInWsProgress implements SdkJsonModel {
+class BetaResponsesServerEventBetaResponseMcpCallInWsProgress
+    implements SdkJsonModel {
   /// The agent that owns this multi-agent streaming event.
   final BetaAgentTag? agent;
+
   /// The type of the event. Always 'response.mcp_call.in_progress'.
   final BetaResponseMCPCallInProgressEventType type;
+
   /// The sequence number of this event.
   final int sequenceNumber;
+
   /// The index of the output item in the response's output array.
   final int outputIndex;
+
   /// The unique identifier of the MCP tool call item being processed.
   final String itemId;
+
   /// The WebSocket lane that emitted this event. This field is present
   /// when the originating `response.create` event supplied a
   /// `stream_id`.
@@ -121,51 +155,79 @@ class BetaResponsesServerEventBetaResponseMcpCallInWsProgress implements SdkJson
     Object? outputIndex = sdkOmittedValue,
     Object? itemId = sdkOmittedValue,
     Object? streamId = sdkOmittedValue,
-  }) => BetaResponsesServerEventBetaResponseMcpCallInWsProgress(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as BetaAgentTag?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaResponseMCPCallInProgressEventType,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    streamId: identical(streamId, sdkOmittedValue) ? this.streamId : streamId as String?,
-  );
+  }) =>
+      BetaResponsesServerEventBetaResponseMcpCallInWsProgress(
+        agent: identical(agent, sdkOmittedValue)
+            ? this.agent
+            : agent as BetaAgentTag?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaResponseMCPCallInProgressEventType,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        streamId: identical(streamId, sdkOmittedValue)
+            ? this.streamId
+            : streamId as String?,
+      );
 
-  factory BetaResponsesServerEventBetaResponseMcpCallInWsProgress.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaResponsesServerEventBetaResponseMcpCallInWsProgress(
-    agent: json['agent'] != null ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>) : null,
-    type: sdkRequired<BetaResponseMCPCallInProgressEventType>(
-      json['type'] != null ? BetaResponseMCPCallInProgressEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    streamId: json['stream_id'] as String?,
-  ), json);
+  factory BetaResponsesServerEventBetaResponseMcpCallInWsProgress.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponsesServerEventBetaResponseMcpCallInWsProgress(
+            agent: json['agent'] != null
+                ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>)
+                : null,
+            type: sdkRequired<BetaResponseMCPCallInProgressEventType>(
+              json['type'] != null
+                  ? BetaResponseMCPCallInProgressEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            streamId: json['stream_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (agent case final value?) 'agent': value.toJson(),
-    'type': type.toJson(),
-    'sequence_number': sequenceNumber,
-    'output_index': outputIndex,
-    'item_id': itemId,
-    if (streamId case final value?) 'stream_id': value,
-  };
+        if (agent case final value?) 'agent': value.toJson(),
+        'type': type.toJson(),
+        'sequence_number': sequenceNumber,
+        'output_index': outputIndex,
+        'item_id': itemId,
+        if (streamId case final value?) 'stream_id': value,
+      };
 }
 
 /// Emitted when the list of available MCP tools has been successfully retrieved.
-class BetaResponsesServerEventBetaResponseMcpListToolsWsCompleted implements SdkJsonModel {
+class BetaResponsesServerEventBetaResponseMcpListToolsWsCompleted
+    implements SdkJsonModel {
   /// The agent that owns this multi-agent streaming event.
   final BetaAgentTag? agent;
+
   /// The type of the event. Always 'response.mcp_list_tools.completed'.
   final BetaResponseMCPListToolsCompletedEventType type;
+
   /// The ID of the MCP tool call item that produced this output.
   final String itemId;
+
   /// The index of the output item that was processed.
   final int outputIndex;
+
   /// The sequence number of this event.
   final int sequenceNumber;
+
   /// The WebSocket lane that emitted this event. This field is present
   /// when the originating `response.create` event supplied a
   /// `stream_id`.
@@ -196,51 +258,79 @@ class BetaResponsesServerEventBetaResponseMcpListToolsWsCompleted implements Sdk
     Object? outputIndex = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
     Object? streamId = sdkOmittedValue,
-  }) => BetaResponsesServerEventBetaResponseMcpListToolsWsCompleted(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as BetaAgentTag?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaResponseMCPListToolsCompletedEventType,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-    streamId: identical(streamId, sdkOmittedValue) ? this.streamId : streamId as String?,
-  );
+  }) =>
+      BetaResponsesServerEventBetaResponseMcpListToolsWsCompleted(
+        agent: identical(agent, sdkOmittedValue)
+            ? this.agent
+            : agent as BetaAgentTag?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaResponseMCPListToolsCompletedEventType,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+        streamId: identical(streamId, sdkOmittedValue)
+            ? this.streamId
+            : streamId as String?,
+      );
 
-  factory BetaResponsesServerEventBetaResponseMcpListToolsWsCompleted.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaResponsesServerEventBetaResponseMcpListToolsWsCompleted(
-    agent: json['agent'] != null ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>) : null,
-    type: sdkRequired<BetaResponseMCPListToolsCompletedEventType>(
-      json['type'] != null ? BetaResponseMCPListToolsCompletedEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-    streamId: json['stream_id'] as String?,
-  ), json);
+  factory BetaResponsesServerEventBetaResponseMcpListToolsWsCompleted.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponsesServerEventBetaResponseMcpListToolsWsCompleted(
+            agent: json['agent'] != null
+                ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>)
+                : null,
+            type: sdkRequired<BetaResponseMCPListToolsCompletedEventType>(
+              json['type'] != null
+                  ? BetaResponseMCPListToolsCompletedEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+            streamId: json['stream_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (agent case final value?) 'agent': value.toJson(),
-    'type': type.toJson(),
-    'item_id': itemId,
-    'output_index': outputIndex,
-    'sequence_number': sequenceNumber,
-    if (streamId case final value?) 'stream_id': value,
-  };
+        if (agent case final value?) 'agent': value.toJson(),
+        'type': type.toJson(),
+        'item_id': itemId,
+        'output_index': outputIndex,
+        'sequence_number': sequenceNumber,
+        if (streamId case final value?) 'stream_id': value,
+      };
 }
 
 /// Emitted when the attempt to list available MCP tools has failed.
-class BetaResponsesServerEventBetaResponseMcpListToolsWsFailed implements SdkJsonModel {
+class BetaResponsesServerEventBetaResponseMcpListToolsWsFailed
+    implements SdkJsonModel {
   /// The agent that owns this multi-agent streaming event.
   final BetaAgentTag? agent;
+
   /// The type of the event. Always 'response.mcp_list_tools.failed'.
   final BetaResponseMCPListToolsFailedEventType type;
+
   /// The ID of the MCP tool call item that failed.
   final String itemId;
+
   /// The index of the output item that failed.
   final int outputIndex;
+
   /// The sequence number of this event.
   final int sequenceNumber;
+
   /// The WebSocket lane that emitted this event. This field is present
   /// when the originating `response.create` event supplied a
   /// `stream_id`.
@@ -271,51 +361,79 @@ class BetaResponsesServerEventBetaResponseMcpListToolsWsFailed implements SdkJso
     Object? outputIndex = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
     Object? streamId = sdkOmittedValue,
-  }) => BetaResponsesServerEventBetaResponseMcpListToolsWsFailed(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as BetaAgentTag?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaResponseMCPListToolsFailedEventType,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-    streamId: identical(streamId, sdkOmittedValue) ? this.streamId : streamId as String?,
-  );
+  }) =>
+      BetaResponsesServerEventBetaResponseMcpListToolsWsFailed(
+        agent: identical(agent, sdkOmittedValue)
+            ? this.agent
+            : agent as BetaAgentTag?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaResponseMCPListToolsFailedEventType,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+        streamId: identical(streamId, sdkOmittedValue)
+            ? this.streamId
+            : streamId as String?,
+      );
 
-  factory BetaResponsesServerEventBetaResponseMcpListToolsWsFailed.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaResponsesServerEventBetaResponseMcpListToolsWsFailed(
-    agent: json['agent'] != null ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>) : null,
-    type: sdkRequired<BetaResponseMCPListToolsFailedEventType>(
-      json['type'] != null ? BetaResponseMCPListToolsFailedEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-    streamId: json['stream_id'] as String?,
-  ), json);
+  factory BetaResponsesServerEventBetaResponseMcpListToolsWsFailed.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponsesServerEventBetaResponseMcpListToolsWsFailed(
+            agent: json['agent'] != null
+                ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>)
+                : null,
+            type: sdkRequired<BetaResponseMCPListToolsFailedEventType>(
+              json['type'] != null
+                  ? BetaResponseMCPListToolsFailedEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+            streamId: json['stream_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (agent case final value?) 'agent': value.toJson(),
-    'type': type.toJson(),
-    'item_id': itemId,
-    'output_index': outputIndex,
-    'sequence_number': sequenceNumber,
-    if (streamId case final value?) 'stream_id': value,
-  };
+        if (agent case final value?) 'agent': value.toJson(),
+        'type': type.toJson(),
+        'item_id': itemId,
+        'output_index': outputIndex,
+        'sequence_number': sequenceNumber,
+        if (streamId case final value?) 'stream_id': value,
+      };
 }
 
 /// Emitted when the system is in the process of retrieving the list of available MCP tools.
-class BetaResponsesServerEventBetaResponseMcpListToolsInWsProgress implements SdkJsonModel {
+class BetaResponsesServerEventBetaResponseMcpListToolsInWsProgress
+    implements SdkJsonModel {
   /// The agent that owns this multi-agent streaming event.
   final BetaAgentTag? agent;
+
   /// The type of the event. Always 'response.mcp_list_tools.in_progress'.
   final BetaResponseMCPListToolsInProgressEventType type;
+
   /// The ID of the MCP tool call item that is being processed.
   final String itemId;
+
   /// The index of the output item that is being processed.
   final int outputIndex;
+
   /// The sequence number of this event.
   final int sequenceNumber;
+
   /// The WebSocket lane that emitted this event. This field is present
   /// when the originating `response.create` event supplied a
   /// `stream_id`.
@@ -346,35 +464,57 @@ class BetaResponsesServerEventBetaResponseMcpListToolsInWsProgress implements Sd
     Object? outputIndex = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
     Object? streamId = sdkOmittedValue,
-  }) => BetaResponsesServerEventBetaResponseMcpListToolsInWsProgress(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as BetaAgentTag?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaResponseMCPListToolsInProgressEventType,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-    streamId: identical(streamId, sdkOmittedValue) ? this.streamId : streamId as String?,
-  );
+  }) =>
+      BetaResponsesServerEventBetaResponseMcpListToolsInWsProgress(
+        agent: identical(agent, sdkOmittedValue)
+            ? this.agent
+            : agent as BetaAgentTag?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaResponseMCPListToolsInProgressEventType,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+        streamId: identical(streamId, sdkOmittedValue)
+            ? this.streamId
+            : streamId as String?,
+      );
 
-  factory BetaResponsesServerEventBetaResponseMcpListToolsInWsProgress.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaResponsesServerEventBetaResponseMcpListToolsInWsProgress(
-    agent: json['agent'] != null ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>) : null,
-    type: sdkRequired<BetaResponseMCPListToolsInProgressEventType>(
-      json['type'] != null ? BetaResponseMCPListToolsInProgressEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-    streamId: json['stream_id'] as String?,
-  ), json);
+  factory BetaResponsesServerEventBetaResponseMcpListToolsInWsProgress.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponsesServerEventBetaResponseMcpListToolsInWsProgress(
+            agent: json['agent'] != null
+                ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>)
+                : null,
+            type: sdkRequired<BetaResponseMCPListToolsInProgressEventType>(
+              json['type'] != null
+                  ? BetaResponseMCPListToolsInProgressEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+            streamId: json['stream_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (agent case final value?) 'agent': value.toJson(),
-    'type': type.toJson(),
-    'item_id': itemId,
-    'output_index': outputIndex,
-    'sequence_number': sequenceNumber,
-    if (streamId case final value?) 'stream_id': value,
-  };
+        if (agent case final value?) 'agent': value.toJson(),
+        'type': type.toJson(),
+        'item_id': itemId,
+        'output_index': outputIndex,
+        'sequence_number': sequenceNumber,
+        if (streamId case final value?) 'stream_id': value,
+      };
 }

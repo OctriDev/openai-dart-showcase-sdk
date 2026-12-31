@@ -10,6 +10,7 @@ part of 'shared_mcptool.dart';
 class MCPToolRequireApprovalMCPToolApprovalFilter implements SdkJsonModel {
   /// A filter object to specify which tools are allowed.
   final MCPToolFilter? always;
+
   /// A filter object to specify which tools are allowed.
   final MCPToolFilter? never;
 
@@ -23,22 +24,34 @@ class MCPToolRequireApprovalMCPToolApprovalFilter implements SdkJsonModel {
   MCPToolRequireApprovalMCPToolApprovalFilter _copyWith({
     Object? always = sdkOmittedValue,
     Object? never = sdkOmittedValue,
-  }) => MCPToolRequireApprovalMCPToolApprovalFilter(
-    always: identical(always, sdkOmittedValue) ? this.always : always as MCPToolFilter?,
-    never: identical(never, sdkOmittedValue) ? this.never : never as MCPToolFilter?,
-  );
+  }) =>
+      MCPToolRequireApprovalMCPToolApprovalFilter(
+        always: identical(always, sdkOmittedValue)
+            ? this.always
+            : always as MCPToolFilter?,
+        never: identical(never, sdkOmittedValue)
+            ? this.never
+            : never as MCPToolFilter?,
+      );
 
-  factory MCPToolRequireApprovalMCPToolApprovalFilter.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(MCPToolRequireApprovalMCPToolApprovalFilter(
-    always: json['always'] != null ? MCPToolFilter.fromJson(json['always'] as Map<String, dynamic>) : null,
-    never: json['never'] != null ? MCPToolFilter.fromJson(json['never'] as Map<String, dynamic>) : null,
-  ), json);
+  factory MCPToolRequireApprovalMCPToolApprovalFilter.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MCPToolRequireApprovalMCPToolApprovalFilter(
+            always: json['always'] != null
+                ? MCPToolFilter.fromJson(json['always'] as Map<String, dynamic>)
+                : null,
+            never: json['never'] != null
+                ? MCPToolFilter.fromJson(json['never'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (always case final value?) 'always': value.toJson(),
-    if (never case final value?) 'never': value.toJson(),
-  };
+        if (always case final value?) 'always': value.toJson(),
+        if (never case final value?) 'never': value.toJson(),
+      };
 }
 
 sealed class MCPToolRequireApproval extends SdkUnion {
@@ -46,11 +59,13 @@ sealed class MCPToolRequireApproval extends SdkUnion {
   factory MCPToolRequireApproval.fromJson(Object? json) {
     try {
       return MCPToolRequireApprovalFilter(
-        MCPToolRequireApprovalMCPToolApprovalFilter.fromJson(json as Map<String, dynamic>)
-      );
+          MCPToolRequireApprovalMCPToolApprovalFilter.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return MCPToolRequireApprovalSetting(MCPToolRequireApprovalMCPToolApprovalSetting.fromJson(json as String));
+      return MCPToolRequireApprovalSetting(
+          MCPToolRequireApprovalMCPToolApprovalSetting.fromJson(
+              json as String));
     } catch (_) {}
     throw FormatException("No variant matched for MCPToolRequireApproval");
   }
@@ -59,11 +74,13 @@ sealed class MCPToolRequireApproval extends SdkUnion {
 final class MCPToolRequireApprovalFilter extends MCPToolRequireApproval {
   final MCPToolRequireApprovalMCPToolApprovalFilter value;
   const MCPToolRequireApprovalFilter(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class MCPToolRequireApprovalSetting extends MCPToolRequireApproval {
   final MCPToolRequireApprovalMCPToolApprovalSetting value;
   const MCPToolRequireApprovalSetting(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

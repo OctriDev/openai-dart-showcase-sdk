@@ -6,65 +6,74 @@ part of 'inline.dart';
 // Inline operation models
 /// The object type, which is `skill`.
 final class SkillResourceObject {
-
   final String value;
 
   const SkillResourceObject._(this.value);
 
-  factory SkillResourceObject.fromJson(String value) => SkillResourceObject._(value);
+  factory SkillResourceObject.fromJson(String value) =>
+      SkillResourceObject._(value);
 
   static const skill = SkillResourceObject._('skill');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SkillResourceObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SkillResourceObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of object returned, must be `list`.
 final class SkillVersionListResourceObject {
-
   final String value;
 
   const SkillVersionListResourceObject._(this.value);
 
-  factory SkillVersionListResourceObject.fromJson(String value) => SkillVersionListResourceObject._(value);
+  factory SkillVersionListResourceObject.fromJson(String value) =>
+      SkillVersionListResourceObject._(value);
 
   static const list = SkillVersionListResourceObject._('list');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SkillVersionListResourceObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SkillVersionListResourceObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The object type, which is `skill.version`.
 final class SkillVersionResourceObject {
-
   final String value;
 
   const SkillVersionResourceObject._(this.value);
 
-  factory SkillVersionResourceObject.fromJson(String value) => SkillVersionResourceObject._(value);
+  factory SkillVersionResourceObject.fromJson(String value) =>
+      SkillVersionResourceObject._(value);
 
   static const skillVersion = SkillVersionResourceObject._('skill.version');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SkillVersionResourceObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SkillVersionResourceObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The tool to call. Always `apply_patch`.
@@ -73,14 +82,17 @@ enum SpecificApplyPatchParamType {
 
   static SpecificApplyPatchParamType fromJson(String value) {
     switch (value) {
-      case 'apply_patch': return SpecificApplyPatchParamType.applyPatch;
-      default: throw ArgumentError('Unknown SpecificApplyPatchParamType: $value');
+      case 'apply_patch':
+        return SpecificApplyPatchParamType.applyPatch;
+      default:
+        throw ArgumentError('Unknown SpecificApplyPatchParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case SpecificApplyPatchParamType.applyPatch: return 'apply_patch';
+      case SpecificApplyPatchParamType.applyPatch:
+        return 'apply_patch';
     }
   }
 
@@ -94,14 +106,17 @@ enum SpecificFunctionShellParamType {
 
   static SpecificFunctionShellParamType fromJson(String value) {
     switch (value) {
-      case 'shell': return SpecificFunctionShellParamType.shell;
-      default: throw ArgumentError('Unknown SpecificFunctionShellParamType: $value');
+      case 'shell':
+        return SpecificFunctionShellParamType.shell;
+      default:
+        throw ArgumentError('Unknown SpecificFunctionShellParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case SpecificFunctionShellParamType.shell: return 'shell';
+      case SpecificFunctionShellParamType.shell:
+        return 'shell';
     }
   }
 
@@ -115,14 +130,18 @@ enum SpecificProgrammaticToolCallingParamType {
 
   static SpecificProgrammaticToolCallingParamType fromJson(String value) {
     switch (value) {
-      case 'programmatic_tool_calling': return SpecificProgrammaticToolCallingParamType.programmaticToolCalling;
-      default: throw ArgumentError('Unknown SpecificProgrammaticToolCallingParamType: $value');
+      case 'programmatic_tool_calling':
+        return SpecificProgrammaticToolCallingParamType.programmaticToolCalling;
+      default:
+        throw ArgumentError(
+            'Unknown SpecificProgrammaticToolCallingParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case SpecificProgrammaticToolCallingParamType.programmaticToolCalling: return 'programmatic_tool_calling';
+      case SpecificProgrammaticToolCallingParamType.programmaticToolCalling:
+        return 'programmatic_tool_calling';
     }
   }
 
@@ -136,14 +155,17 @@ enum SpeechAudioDeltaEventType {
 
   static SpeechAudioDeltaEventType fromJson(String value) {
     switch (value) {
-      case 'speech.audio.delta': return SpeechAudioDeltaEventType.speechAudioDelta;
-      default: throw ArgumentError('Unknown SpeechAudioDeltaEventType: $value');
+      case 'speech.audio.delta':
+        return SpeechAudioDeltaEventType.speechAudioDelta;
+      default:
+        throw ArgumentError('Unknown SpeechAudioDeltaEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case SpeechAudioDeltaEventType.speechAudioDelta: return 'speech.audio.delta';
+      case SpeechAudioDeltaEventType.speechAudioDelta:
+        return 'speech.audio.delta';
     }
   }
 
@@ -157,14 +179,17 @@ enum SpeechAudioDoneEventType {
 
   static SpeechAudioDoneEventType fromJson(String value) {
     switch (value) {
-      case 'speech.audio.done': return SpeechAudioDoneEventType.speechAudioDone;
-      default: throw ArgumentError('Unknown SpeechAudioDoneEventType: $value');
+      case 'speech.audio.done':
+        return SpeechAudioDoneEventType.speechAudioDone;
+      default:
+        throw ArgumentError('Unknown SpeechAudioDoneEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case SpeechAudioDoneEventType.speechAudioDone: return 'speech.audio.done';
+      case SpeechAudioDoneEventType.speechAudioDone:
+        return 'speech.audio.done';
     }
   }
 
@@ -174,23 +199,26 @@ enum SpeechAudioDoneEventType {
 
 /// The notification channel type. Currently only `email` is supported.
 final class SpendAlertNotificationChannelType {
-
   final String value;
 
   const SpendAlertNotificationChannelType._(this.value);
 
-  factory SpendAlertNotificationChannelType.fromJson(String value) => SpendAlertNotificationChannelType._(value);
+  factory SpendAlertNotificationChannelType.fromJson(String value) =>
+      SpendAlertNotificationChannelType._(value);
 
   static const email = SpendAlertNotificationChannelType._('email');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SpendAlertNotificationChannelType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SpendAlertNotificationChannelType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Always `static`.
@@ -199,14 +227,18 @@ enum StaticChunkingStrategyRequestParamType {
 
   static StaticChunkingStrategyRequestParamType fromJson(String value) {
     switch (value) {
-      case 'static': return StaticChunkingStrategyRequestParamType.static_;
-      default: throw ArgumentError('Unknown StaticChunkingStrategyRequestParamType: $value');
+      case 'static':
+        return StaticChunkingStrategyRequestParamType.static_;
+      default:
+        throw ArgumentError(
+            'Unknown StaticChunkingStrategyRequestParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case StaticChunkingStrategyRequestParamType.static_: return 'static';
+      case StaticChunkingStrategyRequestParamType.static_:
+        return 'static';
     }
   }
 
@@ -220,14 +252,18 @@ enum StaticChunkingStrategyResponseParamType {
 
   static StaticChunkingStrategyResponseParamType fromJson(String value) {
     switch (value) {
-      case 'static': return StaticChunkingStrategyResponseParamType.static_;
-      default: throw ArgumentError('Unknown StaticChunkingStrategyResponseParamType: $value');
+      case 'static':
+        return StaticChunkingStrategyResponseParamType.static_;
+      default:
+        throw ArgumentError(
+            'Unknown StaticChunkingStrategyResponseParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case StaticChunkingStrategyResponseParamType.static_: return 'static';
+      case StaticChunkingStrategyResponseParamType.static_:
+        return 'static';
     }
   }
 
@@ -241,14 +277,17 @@ enum SummaryTextContentType {
 
   static SummaryTextContentType fromJson(String value) {
     switch (value) {
-      case 'summary_text': return SummaryTextContentType.summaryText;
-      default: throw ArgumentError('Unknown SummaryTextContentType: $value');
+      case 'summary_text':
+        return SummaryTextContentType.summaryText;
+      default:
+        throw ArgumentError('Unknown SummaryTextContentType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case SummaryTextContentType.summaryText: return 'summary_text';
+      case SummaryTextContentType.summaryText:
+        return 'summary_text';
     }
   }
 
@@ -258,21 +297,24 @@ enum SummaryTextContentType {
 
 /// The content type. Always `summary_text`.
 final class SummaryTextResourceType {
-
   final String value;
 
   const SummaryTextResourceType._(this.value);
 
-  factory SummaryTextResourceType.fromJson(String value) => SummaryTextResourceType._(value);
+  factory SummaryTextResourceType.fromJson(String value) =>
+      SummaryTextResourceType._(value);
 
   static const summaryText = SummaryTextResourceType._('summary_text');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SummaryTextResourceType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SummaryTextResourceType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

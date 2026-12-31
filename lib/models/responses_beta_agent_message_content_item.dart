@@ -10,159 +10,212 @@ sealed class BetaAgentMessageContentItem extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = BetaInputTextContent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaAgentMessageContentItemInputText(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaAgentMessageContentItemInputText(value);
+        }
       } catch (_) {}
       try {
         final value = BetaOutputTextContent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaAgentMessageContentItemOutputText(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaAgentMessageContentItemOutputText(value);
+        }
       } catch (_) {}
       try {
         final value = BetaTextContent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaAgentMessageContentItemText(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaAgentMessageContentItemText(value);
+        }
       } catch (_) {}
       try {
         final value = BetaSummaryTextContent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaAgentMessageContentItemSummaryText(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaAgentMessageContentItemSummaryText(value);
+        }
       } catch (_) {}
       try {
         final value = BetaReasoningTextContent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaAgentMessageContentItemReasoningText(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaAgentMessageContentItemReasoningText(value);
+        }
       } catch (_) {}
       try {
         final value = BetaRefusalContent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaAgentMessageContentItemRefusal(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaAgentMessageContentItemRefusal(value);
+        }
       } catch (_) {}
       try {
         final value = BetaInputImageContent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaAgentMessageContentItemInputImage(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaAgentMessageContentItemInputImage(value);
+        }
       } catch (_) {}
       try {
         final value = BetaComputerScreenshotContent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaAgentMessageContentItemComputerScreenshot(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaAgentMessageContentItemComputerScreenshot(value);
+        }
       } catch (_) {}
       try {
         final value = BetaInputFileContent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaAgentMessageContentItemInputFile(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaAgentMessageContentItemInputFile(value);
+        }
       } catch (_) {}
       try {
         final value = BetaEncryptedContent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaAgentMessageContentItemEncrypted(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaAgentMessageContentItemEncrypted(value);
+        }
       } catch (_) {}
     }
     try {
-      return BetaAgentMessageContentItemInputText(BetaInputTextContent.fromJson(json as Map<String, dynamic>));
+      return BetaAgentMessageContentItemInputText(
+          BetaInputTextContent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return BetaAgentMessageContentItemOutputText(BetaOutputTextContent.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try { return BetaAgentMessageContentItemText(BetaTextContent.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try {
-      return BetaAgentMessageContentItemSummaryText(BetaSummaryTextContent.fromJson(json as Map<String, dynamic>));
+      return BetaAgentMessageContentItemOutputText(
+          BetaOutputTextContent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return BetaAgentMessageContentItemReasoningText(BetaReasoningTextContent.fromJson(json as Map<String, dynamic>));
+      return BetaAgentMessageContentItemText(
+          BetaTextContent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return BetaAgentMessageContentItemRefusal(BetaRefusalContent.fromJson(json as Map<String, dynamic>));
+      return BetaAgentMessageContentItemSummaryText(
+          BetaSummaryTextContent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return BetaAgentMessageContentItemInputImage(BetaInputImageContent.fromJson(json as Map<String, dynamic>));
+      return BetaAgentMessageContentItemReasoningText(
+          BetaReasoningTextContent.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return BetaAgentMessageContentItemRefusal(
+          BetaRefusalContent.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return BetaAgentMessageContentItemInputImage(
+          BetaInputImageContent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaAgentMessageContentItemComputerScreenshot(
-        BetaComputerScreenshotContent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaComputerScreenshotContent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return BetaAgentMessageContentItemInputFile(BetaInputFileContent.fromJson(json as Map<String, dynamic>));
+      return BetaAgentMessageContentItemInputFile(
+          BetaInputFileContent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return BetaAgentMessageContentItemEncrypted(BetaEncryptedContent.fromJson(json as Map<String, dynamic>));
+      return BetaAgentMessageContentItemEncrypted(
+          BetaEncryptedContent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "input_text",
-        "output_text",
-        "text",
-        "summary_text",
-        "reasoning_text",
-        "refusal",
-        "input_image",
-        "computer_screenshot",
-        "input_file",
-        "encrypted_content",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "input_text",
+          "output_text",
+          "text",
+          "summary_text",
+          "reasoning_text",
+          "refusal",
+          "input_image",
+          "computer_screenshot",
+          "input_file",
+          "encrypted_content",
+        }.contains(json["type"])) {
       return UnknownBetaAgentMessageContentItem(json);
     }
     throw FormatException("No variant matched for BetaAgentMessageContentItem");
   }
 }
 
-final class BetaAgentMessageContentItemInputText extends BetaAgentMessageContentItem {
+final class BetaAgentMessageContentItemInputText
+    extends BetaAgentMessageContentItem {
   final BetaInputTextContent value;
   const BetaAgentMessageContentItemInputText(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaAgentMessageContentItemOutputText extends BetaAgentMessageContentItem {
+final class BetaAgentMessageContentItemOutputText
+    extends BetaAgentMessageContentItem {
   final BetaOutputTextContent value;
   const BetaAgentMessageContentItemOutputText(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaAgentMessageContentItemText extends BetaAgentMessageContentItem {
+final class BetaAgentMessageContentItemText
+    extends BetaAgentMessageContentItem {
   final BetaTextContent value;
   const BetaAgentMessageContentItemText(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaAgentMessageContentItemSummaryText extends BetaAgentMessageContentItem {
+final class BetaAgentMessageContentItemSummaryText
+    extends BetaAgentMessageContentItem {
   final BetaSummaryTextContent value;
   const BetaAgentMessageContentItemSummaryText(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaAgentMessageContentItemReasoningText extends BetaAgentMessageContentItem {
+final class BetaAgentMessageContentItemReasoningText
+    extends BetaAgentMessageContentItem {
   final BetaReasoningTextContent value;
   const BetaAgentMessageContentItemReasoningText(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaAgentMessageContentItemRefusal extends BetaAgentMessageContentItem {
+final class BetaAgentMessageContentItemRefusal
+    extends BetaAgentMessageContentItem {
   final BetaRefusalContent value;
   const BetaAgentMessageContentItemRefusal(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaAgentMessageContentItemInputImage extends BetaAgentMessageContentItem {
+final class BetaAgentMessageContentItemInputImage
+    extends BetaAgentMessageContentItem {
   final BetaInputImageContent value;
   const BetaAgentMessageContentItemInputImage(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaAgentMessageContentItemComputerScreenshot extends BetaAgentMessageContentItem {
+final class BetaAgentMessageContentItemComputerScreenshot
+    extends BetaAgentMessageContentItem {
   final BetaComputerScreenshotContent value;
   const BetaAgentMessageContentItemComputerScreenshot(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaAgentMessageContentItemInputFile extends BetaAgentMessageContentItem {
+final class BetaAgentMessageContentItemInputFile
+    extends BetaAgentMessageContentItem {
   final BetaInputFileContent value;
   const BetaAgentMessageContentItemInputFile(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaAgentMessageContentItemEncrypted extends BetaAgentMessageContentItem {
+final class BetaAgentMessageContentItemEncrypted
+    extends BetaAgentMessageContentItem {
   final BetaEncryptedContent value;
   const BetaAgentMessageContentItemEncrypted(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaAgentMessageContentItem] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaAgentMessageContentItem extends BetaAgentMessageContentItem {
+final class UnknownBetaAgentMessageContentItem
+    extends BetaAgentMessageContentItem {
   final Map<String, dynamic> raw;
   const UnknownBetaAgentMessageContentItem(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

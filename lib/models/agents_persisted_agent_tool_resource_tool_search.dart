@@ -11,26 +11,34 @@ class PersistedAgentToolResourceToolSearch implements SdkJsonModel {
 
   const PersistedAgentToolResourceToolSearch({required this.type});
 
-  PersistedAgentToolResourceToolSearch Function({
-    PersistedAgentToolResourceToolSearchType type
-  }) get copyWith => _copyWith;
+  PersistedAgentToolResourceToolSearch Function(
+          {PersistedAgentToolResourceToolSearchType type})
+      get copyWith => _copyWith;
 
   PersistedAgentToolResourceToolSearch _copyWith(
-    {Object? type = sdkOmittedValue}
-  ) => PersistedAgentToolResourceToolSearch(
-    type: identical(type, sdkOmittedValue) ? this.type : type as PersistedAgentToolResourceToolSearchType,
-  );
+          {Object? type = sdkOmittedValue}) =>
+      PersistedAgentToolResourceToolSearch(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as PersistedAgentToolResourceToolSearchType,
+      );
 
-  factory PersistedAgentToolResourceToolSearch.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PersistedAgentToolResourceToolSearch(
-    type: sdkRequired<PersistedAgentToolResourceToolSearchType>(
-      json['type'] != null ? PersistedAgentToolResourceToolSearchType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory PersistedAgentToolResourceToolSearch.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PersistedAgentToolResourceToolSearch(
+            type: sdkRequired<PersistedAgentToolResourceToolSearchType>(
+              json['type'] != null
+                  ? PersistedAgentToolResourceToolSearchType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

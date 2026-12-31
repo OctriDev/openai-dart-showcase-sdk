@@ -11,26 +11,34 @@ class PersistedAgentToolConfigParamToolSearch implements SdkJsonModel {
 
   const PersistedAgentToolConfigParamToolSearch({required this.type});
 
-  PersistedAgentToolConfigParamToolSearch Function({
-    PersistedAgentToolConfigParamToolSearchType type
-  }) get copyWith => _copyWith;
+  PersistedAgentToolConfigParamToolSearch Function(
+          {PersistedAgentToolConfigParamToolSearchType type})
+      get copyWith => _copyWith;
 
   PersistedAgentToolConfigParamToolSearch _copyWith(
-    {Object? type = sdkOmittedValue}
-  ) => PersistedAgentToolConfigParamToolSearch(
-    type: identical(type, sdkOmittedValue) ? this.type : type as PersistedAgentToolConfigParamToolSearchType,
-  );
+          {Object? type = sdkOmittedValue}) =>
+      PersistedAgentToolConfigParamToolSearch(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as PersistedAgentToolConfigParamToolSearchType,
+      );
 
-  factory PersistedAgentToolConfigParamToolSearch.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PersistedAgentToolConfigParamToolSearch(
-    type: sdkRequired<PersistedAgentToolConfigParamToolSearchType>(
-      json['type'] != null ? PersistedAgentToolConfigParamToolSearchType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory PersistedAgentToolConfigParamToolSearch.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PersistedAgentToolConfigParamToolSearch(
+            type: sdkRequired<PersistedAgentToolConfigParamToolSearchType>(
+              json['type'] != null
+                  ? PersistedAgentToolConfigParamToolSearchType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

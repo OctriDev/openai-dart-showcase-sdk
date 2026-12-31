@@ -5,41 +5,53 @@ part of 'assistants_run.dart';
 
 // assistants_run domain models
 /// Optional object value serialized in the `image` wire field.
-class RunStepDeltaStepDetailsToolCallsCodeOutputImageObjectImage implements SdkJsonModel {
+class RunStepDeltaStepDetailsToolCallsCodeOutputImageObjectImage
+    implements SdkJsonModel {
   /// The [file](https://developers.openai.com/api/reference/resources/files) ID of the image.
   final String? fileId;
 
-  const RunStepDeltaStepDetailsToolCallsCodeOutputImageObjectImage({this.fileId});
+  const RunStepDeltaStepDetailsToolCallsCodeOutputImageObjectImage(
+      {this.fileId});
 
-  RunStepDeltaStepDetailsToolCallsCodeOutputImageObjectImage Function({String? fileId}) get copyWith => _copyWith;
+  RunStepDeltaStepDetailsToolCallsCodeOutputImageObjectImage Function(
+      {String? fileId}) get copyWith => _copyWith;
 
   RunStepDeltaStepDetailsToolCallsCodeOutputImageObjectImage _copyWith(
-    {Object? fileId = sdkOmittedValue}
-  ) => RunStepDeltaStepDetailsToolCallsCodeOutputImageObjectImage(
-    fileId: identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String?,
-  );
+          {Object? fileId = sdkOmittedValue}) =>
+      RunStepDeltaStepDetailsToolCallsCodeOutputImageObjectImage(
+        fileId: identical(fileId, sdkOmittedValue)
+            ? this.fileId
+            : fileId as String?,
+      );
 
-  factory RunStepDeltaStepDetailsToolCallsCodeOutputImageObjectImage.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RunStepDeltaStepDetailsToolCallsCodeOutputImageObjectImage(
-    fileId: json['file_id'] as String?,
-  ), json);
+  factory RunStepDeltaStepDetailsToolCallsCodeOutputImageObjectImage.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RunStepDeltaStepDetailsToolCallsCodeOutputImageObjectImage(
+            fileId: json['file_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (fileId case final value?) 'file_id': value,
-  };
+        if (fileId case final value?) 'file_id': value,
+      };
 }
 
 /// Typed representation of the `RunStepDeltaStepDetailsToolCallsCodeOutputImageObject` API schema.
-class RunStepDeltaStepDetailsToolCallsCodeOutputImageObject implements SdkJsonModel {
+class RunStepDeltaStepDetailsToolCallsCodeOutputImageObject
+    implements SdkJsonModel {
   /// The index of the output in the outputs array.
   final int index;
+
   /// Always `image`.
   final RunStepDeltaStepDetailsToolCallsCodeOutputImageObjectType type;
+
   /// Optional object value serialized in the `image` wire field.
   final RunStepDeltaStepDetailsToolCallsCodeOutputImageObjectImage? image;
 
-  const RunStepDeltaStepDetailsToolCallsCodeOutputImageObject({required this.index, required this.type, this.image});
+  const RunStepDeltaStepDetailsToolCallsCodeOutputImageObject(
+      {required this.index, required this.type, this.image});
 
   RunStepDeltaStepDetailsToolCallsCodeOutputImageObject Function({
     int index,
@@ -51,36 +63,48 @@ class RunStepDeltaStepDetailsToolCallsCodeOutputImageObject implements SdkJsonMo
     Object? index = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? image = sdkOmittedValue,
-  }) => RunStepDeltaStepDetailsToolCallsCodeOutputImageObject(
-    index: identical(index, sdkOmittedValue) ? this.index : index as int,
-    type: identical(
-      type,
-      sdkOmittedValue,
-    ) ? this.type : type as RunStepDeltaStepDetailsToolCallsCodeOutputImageObjectType,
-    image: identical(
-      image,
-      sdkOmittedValue,
-    ) ? this.image : image as RunStepDeltaStepDetailsToolCallsCodeOutputImageObjectImage?,
-  );
+  }) =>
+      RunStepDeltaStepDetailsToolCallsCodeOutputImageObject(
+        index: identical(index, sdkOmittedValue) ? this.index : index as int,
+        type: identical(
+          type,
+          sdkOmittedValue,
+        )
+            ? this.type
+            : type as RunStepDeltaStepDetailsToolCallsCodeOutputImageObjectType,
+        image: identical(
+          image,
+          sdkOmittedValue,
+        )
+            ? this.image
+            : image
+                as RunStepDeltaStepDetailsToolCallsCodeOutputImageObjectImage?,
+      );
 
-  factory RunStepDeltaStepDetailsToolCallsCodeOutputImageObject.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RunStepDeltaStepDetailsToolCallsCodeOutputImageObject(
-    index: sdkRequired<int>((json['index'] as num?)?.toInt(), 'index'),
-    type: sdkRequired<RunStepDeltaStepDetailsToolCallsCodeOutputImageObjectType>(
-      json['type'] != null
-        ? RunStepDeltaStepDetailsToolCallsCodeOutputImageObjectType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    image: json['image'] != null
-      ? RunStepDeltaStepDetailsToolCallsCodeOutputImageObjectImage.fromJson(json['image'] as Map<String, dynamic>)
-      : null,
-  ), json);
+  factory RunStepDeltaStepDetailsToolCallsCodeOutputImageObject.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RunStepDeltaStepDetailsToolCallsCodeOutputImageObject(
+            index: sdkRequired<int>((json['index'] as num?)?.toInt(), 'index'),
+            type: sdkRequired<
+                RunStepDeltaStepDetailsToolCallsCodeOutputImageObjectType>(
+              json['type'] != null
+                  ? RunStepDeltaStepDetailsToolCallsCodeOutputImageObjectType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            image: json['image'] != null
+                ? RunStepDeltaStepDetailsToolCallsCodeOutputImageObjectImage
+                    .fromJson(json['image'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'index': index,
-    'type': type.toJson(),
-    if (image case final value?) 'image': value.toJson(),
-  };
+        'index': index,
+        'type': type.toJson(),
+        if (image case final value?) 'image': value.toJson(),
+      };
 }

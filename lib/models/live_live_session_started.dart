@@ -8,14 +8,21 @@ part of 'live_live_session.dart';
 class LiveSessionStarted implements SdkJsonModel {
   /// The event type, always `session.started`.
   final LiveSessionStartedType type;
+
   /// The unique ID of the Live server event.
   final String eventId;
+
   /// The event_id of the client command associated with this server event, when supplied.
   final String? clientEventId;
+
   /// The resolved Live session configuration and server-assigned session metadata.
   final LiveSessionResourceParam session;
 
-  const LiveSessionStarted({required this.type, required this.eventId, this.clientEventId, required this.session});
+  const LiveSessionStarted(
+      {required this.type,
+      required this.eventId,
+      this.clientEventId,
+      required this.session});
 
   LiveSessionStarted Function({
     LiveSessionStartedType type,
@@ -29,31 +36,49 @@ class LiveSessionStarted implements SdkJsonModel {
     Object? eventId = sdkOmittedValue,
     Object? clientEventId = sdkOmittedValue,
     Object? session = sdkOmittedValue,
-  }) => LiveSessionStarted(
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveSessionStartedType,
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String,
-    clientEventId: identical(clientEventId, sdkOmittedValue) ? this.clientEventId : clientEventId as String?,
-    session: identical(session, sdkOmittedValue) ? this.session : session as LiveSessionResourceParam,
-  );
+  }) =>
+      LiveSessionStarted(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveSessionStartedType,
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String,
+        clientEventId: identical(clientEventId, sdkOmittedValue)
+            ? this.clientEventId
+            : clientEventId as String?,
+        session: identical(session, sdkOmittedValue)
+            ? this.session
+            : session as LiveSessionResourceParam,
+      );
 
-  factory LiveSessionStarted.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveSessionStarted(
-    type: sdkRequired<LiveSessionStartedType>(
-      json['type'] != null ? LiveSessionStartedType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    eventId: sdkRequired<String>(json['event_id'] as String?, 'event_id'),
-    clientEventId: json['client_event_id'] as String?,
-    session: sdkRequired<LiveSessionResourceParam>(
-      json['session'] != null ? LiveSessionResourceParam.fromJson(json['session'] as Map<String, dynamic>) : null,
-      'session',
-    ),
-  ), json);
+  factory LiveSessionStarted.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveSessionStarted(
+            type: sdkRequired<LiveSessionStartedType>(
+              json['type'] != null
+                  ? LiveSessionStartedType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            eventId:
+                sdkRequired<String>(json['event_id'] as String?, 'event_id'),
+            clientEventId: json['client_event_id'] as String?,
+            session: sdkRequired<LiveSessionResourceParam>(
+              json['session'] != null
+                  ? LiveSessionResourceParam.fromJson(
+                      json['session'] as Map<String, dynamic>)
+                  : null,
+              'session',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'event_id': eventId,
-    if (clientEventId case final value?) 'client_event_id': value,
-    'session': session.toJson(),
-  };
+        'type': type.toJson(),
+        'event_id': eventId,
+        if (clientEventId case final value?) 'client_event_id': value,
+        'session': session.toJson(),
+      };
 }

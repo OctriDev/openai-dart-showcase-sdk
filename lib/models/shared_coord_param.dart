@@ -8,6 +8,7 @@ part of 'shared.dart';
 class CoordParam implements SdkJsonModel {
   /// The x-coordinate.
   final int x;
+
   /// The y-coordinate.
   final int y;
 
@@ -15,19 +16,23 @@ class CoordParam implements SdkJsonModel {
 
   CoordParam Function({int x, int y}) get copyWith => _copyWith;
 
-  CoordParam _copyWith({Object? x = sdkOmittedValue, Object? y = sdkOmittedValue}) => CoordParam(
-    x: identical(x, sdkOmittedValue) ? this.x : x as int,
-    y: identical(y, sdkOmittedValue) ? this.y : y as int,
-  );
+  CoordParam _copyWith(
+          {Object? x = sdkOmittedValue, Object? y = sdkOmittedValue}) =>
+      CoordParam(
+        x: identical(x, sdkOmittedValue) ? this.x : x as int,
+        y: identical(y, sdkOmittedValue) ? this.y : y as int,
+      );
 
-  factory CoordParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CoordParam(
-    x: sdkRequired<int>((json['x'] as num?)?.toInt(), 'x'),
-    y: sdkRequired<int>((json['y'] as num?)?.toInt(), 'y'),
-  ), json);
+  factory CoordParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      CoordParam(
+        x: sdkRequired<int>((json['x'] as num?)?.toInt(), 'x'),
+        y: sdkRequired<int>((json['y'] as num?)?.toInt(), 'y'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'x': x,
-    'y': y,
-  };
+        'x': x,
+        'y': y,
+      };
 }

@@ -8,46 +8,56 @@ part of 'webhook_live_transport_incoming.dart';
 class WebhookLiveTransportIncomingDataSipHeadersItem implements SdkJsonModel {
   /// Name of the SIP Header.
   final String name;
+
   /// Value of the SIP Header.
   final String value;
 
-  const WebhookLiveTransportIncomingDataSipHeadersItem({required this.name, required this.value});
+  const WebhookLiveTransportIncomingDataSipHeadersItem(
+      {required this.name, required this.value});
 
-  WebhookLiveTransportIncomingDataSipHeadersItem Function({String name, String value}) get copyWith => _copyWith;
+  WebhookLiveTransportIncomingDataSipHeadersItem Function(
+      {String name, String value}) get copyWith => _copyWith;
 
   WebhookLiveTransportIncomingDataSipHeadersItem _copyWith({
     Object? name = sdkOmittedValue,
     Object? value = sdkOmittedValue,
-  }) => WebhookLiveTransportIncomingDataSipHeadersItem(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    value: identical(value, sdkOmittedValue) ? this.value : value as String,
-  );
+  }) =>
+      WebhookLiveTransportIncomingDataSipHeadersItem(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        value: identical(value, sdkOmittedValue) ? this.value : value as String,
+      );
 
-  factory WebhookLiveTransportIncomingDataSipHeadersItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookLiveTransportIncomingDataSipHeadersItem(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    value: sdkRequired<String>(json['value'] as String?, 'value'),
-  ), json);
+  factory WebhookLiveTransportIncomingDataSipHeadersItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookLiveTransportIncomingDataSipHeadersItem(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            value: sdkRequired<String>(json['value'] as String?, 'value'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'value': value,
-  };
+        'name': name,
+        'value': value,
+      };
 }
 
 /// Event data payload.
 class WebhookLiveTransportIncomingData implements SdkJsonModel {
   /// The incoming transport type. Always `sip`.
   final WebhookLiveTransportIncomingDataType type;
+
   /// The `live_...` ID of the pending SIP session. Forward this value
   /// unchanged when accepting or rejecting the call through the Live API.
   final String sessionId;
+
   /// Media protection selected on the SIP leg during SDP negotiation. `srtp`
   /// indicates SRTP; `rtp` indicates unencrypted RTP. Omitted when unknown.
   /// This does not describe SIP signaling security or confirm that media has
   /// flowed. Clients should handle unrecognized values as unknown.
   final String? sipMediaSecurity;
+
   /// Headers from the SIP INVITE, excluding SIP authorization headers.
   /// Retained names, values, repeated entries, and order are preserved.
   /// Treat these values as untrusted call metadata.
@@ -72,42 +82,62 @@ class WebhookLiveTransportIncomingData implements SdkJsonModel {
     Object? sessionId = sdkOmittedValue,
     Object? sipMediaSecurity = sdkOmittedValue,
     Object? sipHeaders = sdkOmittedValue,
-  }) => WebhookLiveTransportIncomingData(
-    type: identical(type, sdkOmittedValue) ? this.type : type as WebhookLiveTransportIncomingDataType,
-    sessionId: identical(sessionId, sdkOmittedValue) ? this.sessionId : sessionId as String,
-    sipMediaSecurity: identical(
-      sipMediaSecurity,
-      sdkOmittedValue,
-    ) ? this.sipMediaSecurity : sipMediaSecurity as String?,
-    sipHeaders: identical(
-      sipHeaders,
-      sdkOmittedValue,
-    ) ? this.sipHeaders : sipHeaders as List<WebhookLiveTransportIncomingDataSipHeadersItem>,
-  );
+  }) =>
+      WebhookLiveTransportIncomingData(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as WebhookLiveTransportIncomingDataType,
+        sessionId: identical(sessionId, sdkOmittedValue)
+            ? this.sessionId
+            : sessionId as String,
+        sipMediaSecurity: identical(
+          sipMediaSecurity,
+          sdkOmittedValue,
+        )
+            ? this.sipMediaSecurity
+            : sipMediaSecurity as String?,
+        sipHeaders: identical(
+          sipHeaders,
+          sdkOmittedValue,
+        )
+            ? this.sipHeaders
+            : sipHeaders
+                as List<WebhookLiveTransportIncomingDataSipHeadersItem>,
+      );
 
-  factory WebhookLiveTransportIncomingData.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookLiveTransportIncomingData(
-    type: sdkRequired<WebhookLiveTransportIncomingDataType>(
-      json['type'] != null ? WebhookLiveTransportIncomingDataType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    sessionId: sdkRequired<String>(json['session_id'] as String?, 'session_id'),
-    sipMediaSecurity: json['sip_media_security'] as String?,
-    sipHeaders: sdkRequired<List<WebhookLiveTransportIncomingDataSipHeadersItem>>(
-      (json['sip_headers'] as List?)?.map(
-        (e) => WebhookLiveTransportIncomingDataSipHeadersItem.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'sip_headers',
-    ),
-  ), json);
+  factory WebhookLiveTransportIncomingData.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookLiveTransportIncomingData(
+            type: sdkRequired<WebhookLiveTransportIncomingDataType>(
+              json['type'] != null
+                  ? WebhookLiveTransportIncomingDataType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            sessionId: sdkRequired<String>(
+                json['session_id'] as String?, 'session_id'),
+            sipMediaSecurity: json['sip_media_security'] as String?,
+            sipHeaders: sdkRequired<
+                List<WebhookLiveTransportIncomingDataSipHeadersItem>>(
+              (json['sip_headers'] as List?)
+                  ?.map((e) =>
+                      WebhookLiveTransportIncomingDataSipHeadersItem.fromJson(
+                          e as Map<String, dynamic>))
+                  .toList(),
+              'sip_headers',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'session_id': sessionId,
-    if (sipMediaSecurity case final value?) 'sip_media_security': value,
-    'sip_headers': sipHeaders.map((item) => item.toJson()).toList(),
-  };
+        'type': type.toJson(),
+        'session_id': sessionId,
+        if (sipMediaSecurity case final value?) 'sip_media_security': value,
+        'sip_headers': sipHeaders.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// Sent when an incoming API SIP session is available for Live acceptance. The
@@ -116,12 +146,16 @@ class WebhookLiveTransportIncomingData implements SdkJsonModel {
 class WebhookLiveTransportIncoming implements SdkJsonModel {
   /// The Unix timestamp (in seconds) of when the event was created.
   final int createdAt;
+
   /// The unique ID of the event.
   final String id;
+
   /// Event data payload.
   final WebhookLiveTransportIncomingData data;
+
   /// The object of the event. Always `event`.
   final WebhookLiveTransportIncomingObject? object;
+
   /// The type of the event. Always `live.transport.incoming`.
   final WebhookLiveTransportIncomingType type;
 
@@ -147,35 +181,56 @@ class WebhookLiveTransportIncoming implements SdkJsonModel {
     Object? data = sdkOmittedValue,
     Object? object = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => WebhookLiveTransportIncoming(
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    data: identical(data, sdkOmittedValue) ? this.data : data as WebhookLiveTransportIncomingData,
-    object: identical(object, sdkOmittedValue) ? this.object : object as WebhookLiveTransportIncomingObject?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as WebhookLiveTransportIncomingType,
-  );
+  }) =>
+      WebhookLiveTransportIncoming(
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as WebhookLiveTransportIncomingData,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as WebhookLiveTransportIncomingObject?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as WebhookLiveTransportIncomingType,
+      );
 
   factory WebhookLiveTransportIncoming.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookLiveTransportIncoming(
-    createdAt: sdkRequired<int>((json['created_at'] as num?)?.toInt(), 'created_at'),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    data: sdkRequired<WebhookLiveTransportIncomingData>(
-      json['data'] != null ? WebhookLiveTransportIncomingData.fromJson(json['data'] as Map<String, dynamic>) : null,
-      'data',
-    ),
-    object: json['object'] != null ? WebhookLiveTransportIncomingObject.fromJson(json['object'] as String) : null,
-    type: sdkRequired<WebhookLiveTransportIncomingType>(
-      json['type'] != null ? WebhookLiveTransportIncomingType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          WebhookLiveTransportIncoming(
+            createdAt: sdkRequired<int>(
+                (json['created_at'] as num?)?.toInt(), 'created_at'),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            data: sdkRequired<WebhookLiveTransportIncomingData>(
+              json['data'] != null
+                  ? WebhookLiveTransportIncomingData.fromJson(
+                      json['data'] as Map<String, dynamic>)
+                  : null,
+              'data',
+            ),
+            object: json['object'] != null
+                ? WebhookLiveTransportIncomingObject.fromJson(
+                    json['object'] as String)
+                : null,
+            type: sdkRequired<WebhookLiveTransportIncomingType>(
+              json['type'] != null
+                  ? WebhookLiveTransportIncomingType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'created_at': createdAt,
-    'id': id,
-    'data': data.toJson(),
-    if (object case final value?) 'object': value.toJson(),
-    'type': type.toJson(),
-  };
+        'created_at': createdAt,
+        'id': id,
+        'data': data.toJson(),
+        if (object case final value?) 'object': value.toJson(),
+        'type': type.toJson(),
+      };
 }

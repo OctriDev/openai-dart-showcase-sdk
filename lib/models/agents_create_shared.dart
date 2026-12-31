@@ -8,18 +8,25 @@ part of 'agents_create.dart';
 class CreateSubagentCallItemResource implements SdkJsonModel {
   /// The item type. Always `create_subagent_call`.
   final CreateSubagentCallItemResourceType type;
+
   /// The ID of the tool call item.
   final String id;
+
   /// The ID of the turn that contains this item.
   final String turnId;
+
   /// The status of the tool call.
   final FunctionCallStatusResource status;
+
   /// The ID of the agent that requested the subagent.
   final String agentId;
+
   /// The task given to the spawned agent.
   final List<AgentContentResource> content;
+
   /// The model requested for the spawned agent.
   final String? model;
+
   /// The reasoning effort requested for the spawned agent.
   final String? reasoningEffort;
 
@@ -54,47 +61,71 @@ class CreateSubagentCallItemResource implements SdkJsonModel {
     Object? content = sdkOmittedValue,
     Object? model = sdkOmittedValue,
     Object? reasoningEffort = sdkOmittedValue,
-  }) => CreateSubagentCallItemResource(
-    type: identical(type, sdkOmittedValue) ? this.type : type as CreateSubagentCallItemResourceType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    turnId: identical(turnId, sdkOmittedValue) ? this.turnId : turnId as String,
-    status: identical(status, sdkOmittedValue) ? this.status : status as FunctionCallStatusResource,
-    agentId: identical(agentId, sdkOmittedValue) ? this.agentId : agentId as String,
-    content: identical(content, sdkOmittedValue) ? this.content : content as List<AgentContentResource>,
-    model: identical(model, sdkOmittedValue) ? this.model : model as String?,
-    reasoningEffort: identical(reasoningEffort, sdkOmittedValue) ? this.reasoningEffort : reasoningEffort as String?,
-  );
+  }) =>
+      CreateSubagentCallItemResource(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as CreateSubagentCallItemResourceType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        turnId:
+            identical(turnId, sdkOmittedValue) ? this.turnId : turnId as String,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as FunctionCallStatusResource,
+        agentId: identical(agentId, sdkOmittedValue)
+            ? this.agentId
+            : agentId as String,
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as List<AgentContentResource>,
+        model:
+            identical(model, sdkOmittedValue) ? this.model : model as String?,
+        reasoningEffort: identical(reasoningEffort, sdkOmittedValue)
+            ? this.reasoningEffort
+            : reasoningEffort as String?,
+      );
 
   factory CreateSubagentCallItemResource.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateSubagentCallItemResource(
-    type: sdkRequired<CreateSubagentCallItemResourceType>(
-      json['type'] != null ? CreateSubagentCallItemResourceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    turnId: sdkRequired<String>(json['turn_id'] as String?, 'turn_id'),
-    status: sdkRequired<FunctionCallStatusResource>(
-      json['status'] != null ? FunctionCallStatusResource.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    agentId: sdkRequired<String>(json['agent_id'] as String?, 'agent_id'),
-    content: sdkRequired<List<AgentContentResource>>(
-      (json['content'] as List?)?.map((e) => AgentContentResource.fromJson(e)).toList(),
-      'content',
-    ),
-    model: json['model'] as String?,
-    reasoningEffort: json['reasoning_effort'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          CreateSubagentCallItemResource(
+            type: sdkRequired<CreateSubagentCallItemResourceType>(
+              json['type'] != null
+                  ? CreateSubagentCallItemResourceType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            turnId: sdkRequired<String>(json['turn_id'] as String?, 'turn_id'),
+            status: sdkRequired<FunctionCallStatusResource>(
+              json['status'] != null
+                  ? FunctionCallStatusResource.fromJson(
+                      json['status'] as String)
+                  : null,
+              'status',
+            ),
+            agentId:
+                sdkRequired<String>(json['agent_id'] as String?, 'agent_id'),
+            content: sdkRequired<List<AgentContentResource>>(
+              (json['content'] as List?)
+                  ?.map((e) => AgentContentResource.fromJson(e))
+                  .toList(),
+              'content',
+            ),
+            model: json['model'] as String?,
+            reasoningEffort: json['reasoning_effort'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'turn_id': turnId,
-    'status': status.toJson(),
-    'agent_id': agentId,
-    'content': content.map((item) => item.toJson()).toList(),
-    'model': model,
-    'reasoning_effort': reasoningEffort,
-  };
+        'type': type.toJson(),
+        'id': id,
+        'turn_id': turnId,
+        'status': status.toJson(),
+        'agent_id': agentId,
+        'content': content.map((item) => item.toJson()).toList(),
+        'model': model,
+        'reasoning_effort': reasoningEffort,
+      };
 }

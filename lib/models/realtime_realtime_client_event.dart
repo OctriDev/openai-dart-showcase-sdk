@@ -10,195 +10,240 @@ sealed class RealtimeClientEvent extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = RealtimeClientEventConversationItemCreate.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RealtimeClientEventConversationItemCreateModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RealtimeClientEventConversationItemCreateModel(value);
+        }
       } catch (_) {}
       try {
         final value = RealtimeClientEventConversationItemDelete.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RealtimeClientEventConversationItemDeleteModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RealtimeClientEventConversationItemDeleteModel(value);
+        }
       } catch (_) {}
       try {
-        final value = RealtimeClientEventConversationItemRetrieve.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RealtimeClientEventConversationItemRetrieveModel(value); }
+        final value =
+            RealtimeClientEventConversationItemRetrieve.fromJson(json);
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RealtimeClientEventConversationItemRetrieveModel(value);
+        }
       } catch (_) {}
       try {
-        final value = RealtimeClientEventConversationItemTruncate.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RealtimeClientEventConversationItemTruncateModel(value); }
+        final value =
+            RealtimeClientEventConversationItemTruncate.fromJson(json);
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RealtimeClientEventConversationItemTruncateModel(value);
+        }
       } catch (_) {}
       try {
         final value = RealtimeClientEventInputAudioBufferAppend.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RealtimeClientEventInputAudioBufferAppendModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RealtimeClientEventInputAudioBufferAppendModel(value);
+        }
       } catch (_) {}
       try {
         final value = RealtimeClientEventInputAudioBufferClear.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RealtimeClientEventInputAudioBufferClearModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RealtimeClientEventInputAudioBufferClearModel(value);
+        }
       } catch (_) {}
       try {
         final value = RealtimeClientEventOutputAudioBufferClear.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RealtimeClientEventOutputAudioBufferClearModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RealtimeClientEventOutputAudioBufferClearModel(value);
+        }
       } catch (_) {}
       try {
         final value = RealtimeClientEventInputAudioBufferCommit.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RealtimeClientEventInputAudioBufferCommitModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RealtimeClientEventInputAudioBufferCommitModel(value);
+        }
       } catch (_) {}
       try {
         final value = RealtimeClientEventResponseCancel.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RealtimeClientEventResponseCancelModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RealtimeClientEventResponseCancelModel(value);
+        }
       } catch (_) {}
       try {
         final value = RealtimeClientEventResponseCreate.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RealtimeClientEventResponseCreateModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RealtimeClientEventResponseCreateModel(value);
+        }
       } catch (_) {}
       try {
         final value = RealtimeClientEventSessionUpdate.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RealtimeClientEventSessionUpdateModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RealtimeClientEventSessionUpdateModel(value);
+        }
       } catch (_) {}
     }
     try {
       return RealtimeClientEventConversationItemCreateModel(
-        RealtimeClientEventConversationItemCreate.fromJson(json as Map<String, dynamic>)
-      );
+          RealtimeClientEventConversationItemCreate.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return RealtimeClientEventConversationItemDeleteModel(
-        RealtimeClientEventConversationItemDelete.fromJson(json as Map<String, dynamic>)
-      );
+          RealtimeClientEventConversationItemDelete.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return RealtimeClientEventConversationItemRetrieveModel(
-        RealtimeClientEventConversationItemRetrieve.fromJson(json as Map<String, dynamic>)
-      );
+          RealtimeClientEventConversationItemRetrieve.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return RealtimeClientEventConversationItemTruncateModel(
-        RealtimeClientEventConversationItemTruncate.fromJson(json as Map<String, dynamic>)
-      );
+          RealtimeClientEventConversationItemTruncate.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return RealtimeClientEventInputAudioBufferAppendModel(
-        RealtimeClientEventInputAudioBufferAppend.fromJson(json as Map<String, dynamic>)
-      );
+          RealtimeClientEventInputAudioBufferAppend.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return RealtimeClientEventInputAudioBufferClearModel(
-        RealtimeClientEventInputAudioBufferClear.fromJson(json as Map<String, dynamic>)
-      );
+          RealtimeClientEventInputAudioBufferClear.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return RealtimeClientEventOutputAudioBufferClearModel(
-        RealtimeClientEventOutputAudioBufferClear.fromJson(json as Map<String, dynamic>)
-      );
+          RealtimeClientEventOutputAudioBufferClear.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return RealtimeClientEventInputAudioBufferCommitModel(
-        RealtimeClientEventInputAudioBufferCommit.fromJson(json as Map<String, dynamic>)
-      );
+          RealtimeClientEventInputAudioBufferCommit.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return RealtimeClientEventResponseCancelModel(
-        RealtimeClientEventResponseCancel.fromJson(json as Map<String, dynamic>)
-      );
+          RealtimeClientEventResponseCancel.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return RealtimeClientEventResponseCreateModel(
-        RealtimeClientEventResponseCreate.fromJson(json as Map<String, dynamic>)
-      );
+          RealtimeClientEventResponseCreate.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return RealtimeClientEventSessionUpdateModel(
-        RealtimeClientEventSessionUpdate.fromJson(json as Map<String, dynamic>)
-      );
+          RealtimeClientEventSessionUpdate.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "conversation.item.create",
-        "conversation.item.delete",
-        "conversation.item.retrieve",
-        "conversation.item.truncate",
-        "input_audio_buffer.append",
-        "input_audio_buffer.clear",
-        "output_audio_buffer.clear",
-        "input_audio_buffer.commit",
-        "response.cancel",
-        "response.create",
-        "session.update",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "conversation.item.create",
+          "conversation.item.delete",
+          "conversation.item.retrieve",
+          "conversation.item.truncate",
+          "input_audio_buffer.append",
+          "input_audio_buffer.clear",
+          "output_audio_buffer.clear",
+          "input_audio_buffer.commit",
+          "response.cancel",
+          "response.create",
+          "session.update",
+        }.contains(json["type"])) {
       return UnknownRealtimeClientEvent(json);
     }
     throw FormatException("No variant matched for RealtimeClientEvent");
   }
 }
 
-final class RealtimeClientEventConversationItemCreateModel extends RealtimeClientEvent {
+final class RealtimeClientEventConversationItemCreateModel
+    extends RealtimeClientEvent {
   final RealtimeClientEventConversationItemCreate value;
   const RealtimeClientEventConversationItemCreateModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RealtimeClientEventConversationItemDeleteModel extends RealtimeClientEvent {
+final class RealtimeClientEventConversationItemDeleteModel
+    extends RealtimeClientEvent {
   final RealtimeClientEventConversationItemDelete value;
   const RealtimeClientEventConversationItemDeleteModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RealtimeClientEventConversationItemRetrieveModel extends RealtimeClientEvent {
+final class RealtimeClientEventConversationItemRetrieveModel
+    extends RealtimeClientEvent {
   final RealtimeClientEventConversationItemRetrieve value;
   const RealtimeClientEventConversationItemRetrieveModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RealtimeClientEventConversationItemTruncateModel extends RealtimeClientEvent {
+final class RealtimeClientEventConversationItemTruncateModel
+    extends RealtimeClientEvent {
   final RealtimeClientEventConversationItemTruncate value;
   const RealtimeClientEventConversationItemTruncateModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RealtimeClientEventInputAudioBufferAppendModel extends RealtimeClientEvent {
+final class RealtimeClientEventInputAudioBufferAppendModel
+    extends RealtimeClientEvent {
   final RealtimeClientEventInputAudioBufferAppend value;
   const RealtimeClientEventInputAudioBufferAppendModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RealtimeClientEventInputAudioBufferClearModel extends RealtimeClientEvent {
+final class RealtimeClientEventInputAudioBufferClearModel
+    extends RealtimeClientEvent {
   final RealtimeClientEventInputAudioBufferClear value;
   const RealtimeClientEventInputAudioBufferClearModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RealtimeClientEventOutputAudioBufferClearModel extends RealtimeClientEvent {
+final class RealtimeClientEventOutputAudioBufferClearModel
+    extends RealtimeClientEvent {
   final RealtimeClientEventOutputAudioBufferClear value;
   const RealtimeClientEventOutputAudioBufferClearModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RealtimeClientEventInputAudioBufferCommitModel extends RealtimeClientEvent {
+final class RealtimeClientEventInputAudioBufferCommitModel
+    extends RealtimeClientEvent {
   final RealtimeClientEventInputAudioBufferCommit value;
   const RealtimeClientEventInputAudioBufferCommitModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RealtimeClientEventResponseCancelModel extends RealtimeClientEvent {
   final RealtimeClientEventResponseCancel value;
   const RealtimeClientEventResponseCancelModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RealtimeClientEventResponseCreateModel extends RealtimeClientEvent {
   final RealtimeClientEventResponseCreate value;
   const RealtimeClientEventResponseCreateModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RealtimeClientEventSessionUpdateModel extends RealtimeClientEvent {
   final RealtimeClientEventSessionUpdate value;
   const RealtimeClientEventSessionUpdateModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [RealtimeClientEvent] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownRealtimeClientEvent extends RealtimeClientEvent {
   final Map<String, dynamic> raw;
   const UnknownRealtimeClientEvent(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

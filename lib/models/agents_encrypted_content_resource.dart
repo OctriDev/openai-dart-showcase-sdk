@@ -8,10 +8,12 @@ part of 'agents.dart';
 class EncryptedContentResource implements SdkJsonModel {
   /// The content type. Always `encrypted_content`.
   final EncryptedContentResourceType type;
+
   /// The encrypted content payload.
   final String encryptedContent;
 
-  const EncryptedContentResource({required this.type, required this.encryptedContent});
+  const EncryptedContentResource(
+      {required this.type, required this.encryptedContent});
 
   EncryptedContentResource Function({
     EncryptedContentResourceType type,
@@ -21,22 +23,34 @@ class EncryptedContentResource implements SdkJsonModel {
   EncryptedContentResource _copyWith({
     Object? type = sdkOmittedValue,
     Object? encryptedContent = sdkOmittedValue,
-  }) => EncryptedContentResource(
-    type: identical(type, sdkOmittedValue) ? this.type : type as EncryptedContentResourceType,
-    encryptedContent: identical(encryptedContent, sdkOmittedValue) ? this.encryptedContent : encryptedContent as String,
-  );
+  }) =>
+      EncryptedContentResource(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as EncryptedContentResourceType,
+        encryptedContent: identical(encryptedContent, sdkOmittedValue)
+            ? this.encryptedContent
+            : encryptedContent as String,
+      );
 
-  factory EncryptedContentResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(EncryptedContentResource(
-    type: sdkRequired<EncryptedContentResourceType>(
-      json['type'] != null ? EncryptedContentResourceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    encryptedContent: sdkRequired<String>(json['encrypted_content'] as String?, 'encrypted_content'),
-  ), json);
+  factory EncryptedContentResource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          EncryptedContentResource(
+            type: sdkRequired<EncryptedContentResourceType>(
+              json['type'] != null
+                  ? EncryptedContentResourceType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            encryptedContent: sdkRequired<String>(
+                json['encrypted_content'] as String?, 'encrypted_content'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'encrypted_content': encryptedContent,
-  };
+        'type': type.toJson(),
+        'encrypted_content': encryptedContent,
+      };
 }

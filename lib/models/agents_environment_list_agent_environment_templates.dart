@@ -8,13 +8,17 @@ part of 'agents_environment.dart';
 class EnvironmentTemplateListResource implements SdkJsonModel {
   /// The object type, which is always `list`.
   final EnvironmentTemplateListResourceObject object;
+
   /// The resources returned in this page, in the requested sort order.
   final List<EnvironmentTemplateResource> data;
+
   /// The ID of the first resource in `data`, or `null` if the page is empty.
   final String? firstId;
+
   /// The ID of the last resource in `data`, or `null` if the page is empty. Pass this as `after` with the same order
   /// and filters.
   final String? lastId;
+
   /// Whether there are more resources to retrieve after this page.
   final bool hasMore;
 
@@ -40,35 +44,54 @@ class EnvironmentTemplateListResource implements SdkJsonModel {
     Object? firstId = sdkOmittedValue,
     Object? lastId = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
-  }) => EnvironmentTemplateListResource(
-    object: identical(object, sdkOmittedValue) ? this.object : object as EnvironmentTemplateListResourceObject,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<EnvironmentTemplateResource>,
-    firstId: identical(firstId, sdkOmittedValue) ? this.firstId : firstId as String?,
-    lastId: identical(lastId, sdkOmittedValue) ? this.lastId : lastId as String?,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool,
-  );
+  }) =>
+      EnvironmentTemplateListResource(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as EnvironmentTemplateListResourceObject,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<EnvironmentTemplateResource>,
+        firstId: identical(firstId, sdkOmittedValue)
+            ? this.firstId
+            : firstId as String?,
+        lastId: identical(lastId, sdkOmittedValue)
+            ? this.lastId
+            : lastId as String?,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool,
+      );
 
   factory EnvironmentTemplateListResource.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(EnvironmentTemplateListResource(
-    object: sdkRequired<EnvironmentTemplateListResourceObject>(
-      json['object'] != null ? EnvironmentTemplateListResourceObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    data: sdkRequired<List<EnvironmentTemplateResource>>(
-      (json['data'] as List?)?.map((e) => EnvironmentTemplateResource.fromJson(e as Map<String, dynamic>)).toList(),
-      'data',
-    ),
-    firstId: json['first_id'] as String?,
-    lastId: json['last_id'] as String?,
-    hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
-  ), json);
+      sdkKeepRawJson(
+          EnvironmentTemplateListResource(
+            object: sdkRequired<EnvironmentTemplateListResourceObject>(
+              json['object'] != null
+                  ? EnvironmentTemplateListResourceObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            data: sdkRequired<List<EnvironmentTemplateResource>>(
+              (json['data'] as List?)
+                  ?.map((e) => EnvironmentTemplateResource.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'data',
+            ),
+            firstId: json['first_id'] as String?,
+            lastId: json['last_id'] as String?,
+            hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'data': data.map((item) => item.toJson()).toList(),
-    'first_id': firstId,
-    'last_id': lastId,
-    'has_more': hasMore,
-  };
+        'object': object.toJson(),
+        'data': data.map((item) => item.toJson()).toList(),
+        'first_id': firstId,
+        'last_id': lastId,
+        'has_more': hasMore,
+      };
 }

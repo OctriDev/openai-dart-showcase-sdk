@@ -10,14 +10,17 @@ enum SynthIDProvenanceResultType {
 
   static SynthIDProvenanceResultType fromJson(String value) {
     switch (value) {
-      case 'synthid': return SynthIDProvenanceResultType.synthid;
-      default: throw ArgumentError('Unknown SynthIDProvenanceResultType: $value');
+      case 'synthid':
+        return SynthIDProvenanceResultType.synthid;
+      default:
+        throw ArgumentError('Unknown SynthIDProvenanceResultType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case SynthIDProvenanceResultType.synthid: return 'synthid';
+      case SynthIDProvenanceResultType.synthid:
+        return 'synthid';
     }
   }
 
@@ -27,23 +30,26 @@ enum SynthIDProvenanceResultType {
 
 /// Type discriminator that is always `chatkit.thread_item`.
 final class TaskGroupItemObject {
-
   final String value;
 
   const TaskGroupItemObject._(this.value);
 
-  factory TaskGroupItemObject.fromJson(String value) => TaskGroupItemObject._(value);
+  factory TaskGroupItemObject.fromJson(String value) =>
+      TaskGroupItemObject._(value);
 
   static const chatkitThreadItem = TaskGroupItemObject._('chatkit.thread_item');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is TaskGroupItemObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is TaskGroupItemObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Type discriminator that is always `chatkit.task_group`.
@@ -52,14 +58,17 @@ enum TaskGroupItemType {
 
   static TaskGroupItemType fromJson(String value) {
     switch (value) {
-      case 'chatkit.task_group': return TaskGroupItemType.chatkitTaskGroup;
-      default: throw ArgumentError('Unknown TaskGroupItemType: $value');
+      case 'chatkit.task_group':
+        return TaskGroupItemType.chatkitTaskGroup;
+      default:
+        throw ArgumentError('Unknown TaskGroupItemType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case TaskGroupItemType.chatkitTaskGroup: return 'chatkit.task_group';
+      case TaskGroupItemType.chatkitTaskGroup:
+        return 'chatkit.task_group';
     }
   }
 
@@ -69,7 +78,6 @@ enum TaskGroupItemType {
 
 /// Type discriminator that is always `chatkit.thread_item`.
 final class TaskItemObject {
-
   final String value;
 
   const TaskItemObject._(this.value);
@@ -80,12 +88,15 @@ final class TaskItemObject {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is TaskItemObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is TaskItemObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Type discriminator that is always `chatkit.task`.
@@ -94,14 +105,17 @@ enum TaskItemType {
 
   static TaskItemType fromJson(String value) {
     switch (value) {
-      case 'chatkit.task': return TaskItemType.chatkitTask;
-      default: throw ArgumentError('Unknown TaskItemType: $value');
+      case 'chatkit.task':
+        return TaskItemType.chatkitTask;
+      default:
+        throw ArgumentError('Unknown TaskItemType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case TaskItemType.chatkitTask: return 'chatkit.task';
+      case TaskItemType.chatkitTask:
+        return 'chatkit.task';
     }
   }
 
@@ -115,14 +129,17 @@ enum TextContentType {
 
   static TextContentType fromJson(String value) {
     switch (value) {
-      case 'text': return TextContentType.text;
-      default: throw ArgumentError('Unknown TextContentType: $value');
+      case 'text':
+        return TextContentType.text;
+      default:
+        throw ArgumentError('Unknown TextContentType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case TextContentType.text: return 'text';
+      case TextContentType.text:
+        return 'text';
     }
   }
 
@@ -136,14 +153,17 @@ enum TextFormatParamJsonSchemaType {
 
   static TextFormatParamJsonSchemaType fromJson(String value) {
     switch (value) {
-      case 'json_schema': return TextFormatParamJsonSchemaType.jsonSchema;
-      default: throw ArgumentError('Unknown TextFormatParamJsonSchemaType: $value');
+      case 'json_schema':
+        return TextFormatParamJsonSchemaType.jsonSchema;
+      default:
+        throw ArgumentError('Unknown TextFormatParamJsonSchemaType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case TextFormatParamJsonSchemaType.jsonSchema: return 'json_schema';
+      case TextFormatParamJsonSchemaType.jsonSchema:
+        return 'json_schema';
     }
   }
 
@@ -157,14 +177,17 @@ enum TextFormatParamTextType {
 
   static TextFormatParamTextType fromJson(String value) {
     switch (value) {
-      case 'text': return TextFormatParamTextType.text;
-      default: throw ArgumentError('Unknown TextFormatParamTextType: $value');
+      case 'text':
+        return TextFormatParamTextType.text;
+      default:
+        throw ArgumentError('Unknown TextFormatParamTextType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case TextFormatParamTextType.text: return 'text';
+      case TextFormatParamTextType.text:
+        return 'text';
     }
   }
 
@@ -178,14 +201,17 @@ enum TextFormatResourceJsonSchemaType {
 
   static TextFormatResourceJsonSchemaType fromJson(String value) {
     switch (value) {
-      case 'json_schema': return TextFormatResourceJsonSchemaType.jsonSchema;
-      default: throw ArgumentError('Unknown TextFormatResourceJsonSchemaType: $value');
+      case 'json_schema':
+        return TextFormatResourceJsonSchemaType.jsonSchema;
+      default:
+        throw ArgumentError('Unknown TextFormatResourceJsonSchemaType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case TextFormatResourceJsonSchemaType.jsonSchema: return 'json_schema';
+      case TextFormatResourceJsonSchemaType.jsonSchema:
+        return 'json_schema';
     }
   }
 
@@ -199,14 +225,17 @@ enum TextFormatResourceTextType {
 
   static TextFormatResourceTextType fromJson(String value) {
     switch (value) {
-      case 'text': return TextFormatResourceTextType.text;
-      default: throw ArgumentError('Unknown TextFormatResourceTextType: $value');
+      case 'text':
+        return TextFormatResourceTextType.text;
+      default:
+        throw ArgumentError('Unknown TextFormatResourceTextType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case TextFormatResourceTextType.text: return 'text';
+      case TextFormatResourceTextType.text:
+        return 'text';
     }
   }
 
@@ -220,14 +249,17 @@ enum TextResponseFormatJsonSchemaType {
 
   static TextResponseFormatJsonSchemaType fromJson(String value) {
     switch (value) {
-      case 'json_schema': return TextResponseFormatJsonSchemaType.jsonSchema;
-      default: throw ArgumentError('Unknown TextResponseFormatJsonSchemaType: $value');
+      case 'json_schema':
+        return TextResponseFormatJsonSchemaType.jsonSchema;
+      default:
+        throw ArgumentError('Unknown TextResponseFormatJsonSchemaType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case TextResponseFormatJsonSchemaType.jsonSchema: return 'json_schema';
+      case TextResponseFormatJsonSchemaType.jsonSchema:
+        return 'json_schema';
     }
   }
 
@@ -237,42 +269,48 @@ enum TextResponseFormatJsonSchemaType {
 
 /// The type of object returned, must be `list`.
 final class ThreadItemListResourceObject {
-
   final String value;
 
   const ThreadItemListResourceObject._(this.value);
 
-  factory ThreadItemListResourceObject.fromJson(String value) => ThreadItemListResourceObject._(value);
+  factory ThreadItemListResourceObject.fromJson(String value) =>
+      ThreadItemListResourceObject._(value);
 
   static const list = ThreadItemListResourceObject._('list');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ThreadItemListResourceObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ThreadItemListResourceObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of object returned, must be `list`.
 final class ThreadListResourceObject {
-
   final String value;
 
   const ThreadListResourceObject._(this.value);
 
-  factory ThreadListResourceObject.fromJson(String value) => ThreadListResourceObject._(value);
+  factory ThreadListResourceObject.fromJson(String value) =>
+      ThreadListResourceObject._(value);
 
   static const list = ThreadListResourceObject._('list');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ThreadListResourceObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ThreadListResourceObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

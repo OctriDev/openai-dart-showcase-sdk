@@ -10,45 +10,74 @@ sealed class ThreadItem extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = UserMessageItem.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ThreadItemUserMessage(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ThreadItemUserMessage(value);
+        }
       } catch (_) {}
       try {
         final value = AssistantMessageItem.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ThreadItemAssistantMessage(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ThreadItemAssistantMessage(value);
+        }
       } catch (_) {}
       try {
         final value = WidgetMessageItem.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ThreadItemWidgetMessage(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ThreadItemWidgetMessage(value);
+        }
       } catch (_) {}
       try {
         final value = ClientToolCallItem.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ThreadItemClientToolCall(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ThreadItemClientToolCall(value);
+        }
       } catch (_) {}
       try {
         final value = TaskItem.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ThreadItemTask(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ThreadItemTask(value);
+        }
       } catch (_) {}
       try {
         final value = TaskGroupItem.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ThreadItemTaskGroup(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ThreadItemTaskGroup(value);
+        }
       } catch (_) {}
     }
-    try { return ThreadItemUserMessage(UserMessageItem.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return ThreadItemAssistantMessage(AssistantMessageItem.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return ThreadItemWidgetMessage(WidgetMessageItem.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return ThreadItemClientToolCall(ClientToolCallItem.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return ThreadItemTask(TaskItem.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return ThreadItemTaskGroup(TaskGroupItem.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "chatkit.user_message",
-        "chatkit.assistant_message",
-        "chatkit.widget",
-        "chatkit.client_tool_call",
-        "chatkit.task",
-        "chatkit.task_group",
-      }.contains(json["type"])
-    ) {
+    try {
+      return ThreadItemUserMessage(
+          UserMessageItem.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return ThreadItemAssistantMessage(
+          AssistantMessageItem.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return ThreadItemWidgetMessage(
+          WidgetMessageItem.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return ThreadItemClientToolCall(
+          ClientToolCallItem.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return ThreadItemTask(TaskItem.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return ThreadItemTaskGroup(
+          TaskGroupItem.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "chatkit.user_message",
+          "chatkit.assistant_message",
+          "chatkit.widget",
+          "chatkit.client_tool_call",
+          "chatkit.task",
+          "chatkit.task_group",
+        }.contains(json["type"])) {
       return UnknownThreadItem(json);
     }
     throw FormatException("No variant matched for ThreadItem");
@@ -58,43 +87,51 @@ sealed class ThreadItem extends SdkUnion {
 final class ThreadItemUserMessage extends ThreadItem {
   final UserMessageItem value;
   const ThreadItemUserMessage(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ThreadItemAssistantMessage extends ThreadItem {
   final AssistantMessageItem value;
   const ThreadItemAssistantMessage(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ThreadItemWidgetMessage extends ThreadItem {
   final WidgetMessageItem value;
   const ThreadItemWidgetMessage(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ThreadItemClientToolCall extends ThreadItem {
   final ClientToolCallItem value;
   const ThreadItemClientToolCall(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ThreadItemTask extends ThreadItem {
   final TaskItem value;
   const ThreadItemTask(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ThreadItemTaskGroup extends ThreadItem {
   final TaskGroupItem value;
   const ThreadItemTaskGroup(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [ThreadItem] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownThreadItem extends ThreadItem {
   final Map<String, dynamic> raw;
   const UnknownThreadItem(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

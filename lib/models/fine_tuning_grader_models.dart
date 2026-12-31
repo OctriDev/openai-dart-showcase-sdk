@@ -8,14 +8,21 @@ part of 'fine_tuning_grader.dart';
 class GraderMulti implements SdkJsonModel {
   /// The object type, which is always `multi`.
   final GraderMultiType type;
+
   /// The name of the grader.
   final String name;
+
   /// Required object value serialized in the `graders` wire field.
   final Map<String, GraderMultiGradersValue> graders;
+
   /// A formula to calculate the output based on grader results.
   final String calculateOutput;
 
-  const GraderMulti({required this.type, required this.name, required this.graders, required this.calculateOutput});
+  const GraderMulti(
+      {required this.type,
+      required this.name,
+      required this.graders,
+      required this.calculateOutput});
 
   GraderMulti Function({
     GraderMultiType type,
@@ -29,35 +36,49 @@ class GraderMulti implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? graders = sdkOmittedValue,
     Object? calculateOutput = sdkOmittedValue,
-  }) => GraderMulti(
-    type: identical(type, sdkOmittedValue) ? this.type : type as GraderMultiType,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    graders: identical(graders, sdkOmittedValue) ? this.graders : graders as Map<String, GraderMultiGradersValue>,
-    calculateOutput: identical(calculateOutput, sdkOmittedValue) ? this.calculateOutput : calculateOutput as String,
-  );
+  }) =>
+      GraderMulti(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as GraderMultiType,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        graders: identical(graders, sdkOmittedValue)
+            ? this.graders
+            : graders as Map<String, GraderMultiGradersValue>,
+        calculateOutput: identical(calculateOutput, sdkOmittedValue)
+            ? this.calculateOutput
+            : calculateOutput as String,
+      );
 
-  factory GraderMulti.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GraderMulti(
-    type: sdkRequired<GraderMultiType>(
-      json['type'] != null ? GraderMultiType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    graders: sdkRequired<Map<String, GraderMultiGradersValue>>(
-      json['graders'] == null ? null : Map<String, dynamic>.from(json['graders'] as Map).map(
-        (key, value) => MapEntry(key, GraderMultiGradersValue.fromJson(value))
+  factory GraderMulti.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      GraderMulti(
+        type: sdkRequired<GraderMultiType>(
+          json['type'] != null
+              ? GraderMultiType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        graders: sdkRequired<Map<String, GraderMultiGradersValue>>(
+          json['graders'] == null
+              ? null
+              : Map<String, dynamic>.from(json['graders'] as Map).map(
+                  (key, value) =>
+                      MapEntry(key, GraderMultiGradersValue.fromJson(value))),
+          'graders',
+        ),
+        calculateOutput: sdkRequired<String>(
+            json['calculate_output'] as String?, 'calculate_output'),
       ),
-      'graders',
-    ),
-    calculateOutput: sdkRequired<String>(json['calculate_output'] as String?, 'calculate_output'),
-  ), json);
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'name': name,
-    'graders': graders.map((key, value) => MapEntry(key, value.toJson())),
-    'calculate_output': calculateOutput,
-  };
+        'type': type.toJson(),
+        'name': name,
+        'graders': graders.map((key, value) => MapEntry(key, value.toJson())),
+        'calculate_output': calculateOutput,
+      };
 }
 
 sealed class GraderMultiGradersValue extends SdkUnion {
@@ -66,47 +87,64 @@ sealed class GraderMultiGradersValue extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = GraderStringCheck.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return GraderMultiGradersValueStringCheck(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return GraderMultiGradersValueStringCheck(value);
+        }
       } catch (_) {}
       try {
         final value = GraderTextSimilarity.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return GraderMultiGradersValueTextSimilarity(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return GraderMultiGradersValueTextSimilarity(value);
+        }
       } catch (_) {}
       try {
         final value = GraderPython.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return GraderMultiGradersValuePython(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return GraderMultiGradersValuePython(value);
+        }
       } catch (_) {}
       try {
         final value = GraderScoreModel.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return GraderMultiGradersValueScoreModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return GraderMultiGradersValueScoreModel(value);
+        }
       } catch (_) {}
       try {
         final value = GraderLabelModel.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return GraderMultiGradersValueLabelModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return GraderMultiGradersValueLabelModel(value);
+        }
       } catch (_) {}
     }
     try {
-      return GraderMultiGradersValueStringCheck(GraderStringCheck.fromJson(json as Map<String, dynamic>));
+      return GraderMultiGradersValueStringCheck(
+          GraderStringCheck.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return GraderMultiGradersValueTextSimilarity(GraderTextSimilarity.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try { return GraderMultiGradersValuePython(GraderPython.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try {
-      return GraderMultiGradersValueScoreModel(GraderScoreModel.fromJson(json as Map<String, dynamic>));
+      return GraderMultiGradersValueTextSimilarity(
+          GraderTextSimilarity.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return GraderMultiGradersValueLabelModel(GraderLabelModel.fromJson(json as Map<String, dynamic>));
+      return GraderMultiGradersValuePython(
+          GraderPython.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "string_check",
-        "text_similarity",
-        "python",
-        "score_model",
-        "label_model",
-      }.contains(json["type"])
-    ) {
+    try {
+      return GraderMultiGradersValueScoreModel(
+          GraderScoreModel.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return GraderMultiGradersValueLabelModel(
+          GraderLabelModel.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "string_check",
+          "text_similarity",
+          "python",
+          "score_model",
+          "label_model",
+        }.contains(json["type"])) {
       return UnknownGraderMultiGradersValue(json);
     }
     throw FormatException("No variant matched for GraderMultiGradersValue");
@@ -116,37 +154,45 @@ sealed class GraderMultiGradersValue extends SdkUnion {
 final class GraderMultiGradersValueStringCheck extends GraderMultiGradersValue {
   final GraderStringCheck value;
   const GraderMultiGradersValueStringCheck(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class GraderMultiGradersValueTextSimilarity extends GraderMultiGradersValue {
+final class GraderMultiGradersValueTextSimilarity
+    extends GraderMultiGradersValue {
   final GraderTextSimilarity value;
   const GraderMultiGradersValueTextSimilarity(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class GraderMultiGradersValuePython extends GraderMultiGradersValue {
   final GraderPython value;
   const GraderMultiGradersValuePython(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class GraderMultiGradersValueScoreModel extends GraderMultiGradersValue {
   final GraderScoreModel value;
   const GraderMultiGradersValueScoreModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class GraderMultiGradersValueLabelModel extends GraderMultiGradersValue {
   final GraderLabelModel value;
   const GraderMultiGradersValueLabelModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [GraderMultiGradersValue] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownGraderMultiGradersValue extends GraderMultiGradersValue {
   final Map<String, dynamic> raw;
   const UnknownGraderMultiGradersValue(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

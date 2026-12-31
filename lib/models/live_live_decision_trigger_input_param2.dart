@@ -8,12 +8,15 @@ part of 'live_live_decision.dart';
 class LiveDecisionTriggerInputParam2 implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final LiveDecisionTriggerInputParam2Type type;
+
   /// Required enumerated value serialized in the `event_type` wire field.
   final LiveDecisionTriggerInputParam2EventType eventType;
+
   /// Questions evaluated using the current transcript and the session's shared Decision items.
   final LiveDecisionQuestionsInputParam2 decisions;
 
-  const LiveDecisionTriggerInputParam2({required this.type, required this.eventType, required this.decisions});
+  const LiveDecisionTriggerInputParam2(
+      {required this.type, required this.eventType, required this.decisions});
 
   LiveDecisionTriggerInputParam2 Function({
     LiveDecisionTriggerInputParam2Type type,
@@ -25,39 +28,53 @@ class LiveDecisionTriggerInputParam2 implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? eventType = sdkOmittedValue,
     Object? decisions = sdkOmittedValue,
-  }) => LiveDecisionTriggerInputParam2(
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveDecisionTriggerInputParam2Type,
-    eventType: identical(
-      eventType,
-      sdkOmittedValue,
-    ) ? this.eventType : eventType as LiveDecisionTriggerInputParam2EventType,
-    decisions: identical(decisions, sdkOmittedValue) ? this.decisions : decisions as LiveDecisionQuestionsInputParam2,
-  );
+  }) =>
+      LiveDecisionTriggerInputParam2(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveDecisionTriggerInputParam2Type,
+        eventType: identical(
+          eventType,
+          sdkOmittedValue,
+        )
+            ? this.eventType
+            : eventType as LiveDecisionTriggerInputParam2EventType,
+        decisions: identical(decisions, sdkOmittedValue)
+            ? this.decisions
+            : decisions as LiveDecisionQuestionsInputParam2,
+      );
 
   factory LiveDecisionTriggerInputParam2.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(LiveDecisionTriggerInputParam2(
-    type: sdkRequired<LiveDecisionTriggerInputParam2Type>(
-      json['type'] != null ? LiveDecisionTriggerInputParam2Type.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    eventType: sdkRequired<LiveDecisionTriggerInputParam2EventType>(
-      json['event_type'] != null
-        ? LiveDecisionTriggerInputParam2EventType.fromJson(json['event_type'] as String)
-        : null,
-      'event_type',
-    ),
-    decisions: sdkRequired<LiveDecisionQuestionsInputParam2>(
-      json['decisions'] != null ? LiveDecisionQuestionsInputParam2.fromJson(
-        json['decisions'] as Map<String, dynamic>
-      ) : null,
-      'decisions',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          LiveDecisionTriggerInputParam2(
+            type: sdkRequired<LiveDecisionTriggerInputParam2Type>(
+              json['type'] != null
+                  ? LiveDecisionTriggerInputParam2Type.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            eventType: sdkRequired<LiveDecisionTriggerInputParam2EventType>(
+              json['event_type'] != null
+                  ? LiveDecisionTriggerInputParam2EventType.fromJson(
+                      json['event_type'] as String)
+                  : null,
+              'event_type',
+            ),
+            decisions: sdkRequired<LiveDecisionQuestionsInputParam2>(
+              json['decisions'] != null
+                  ? LiveDecisionQuestionsInputParam2.fromJson(
+                      json['decisions'] as Map<String, dynamic>)
+                  : null,
+              'decisions',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'event_type': eventType.toJson(),
-    'decisions': decisions.toJson(),
-  };
+        'type': type.toJson(),
+        'event_type': eventType.toJson(),
+        'decisions': decisions.toJson(),
+      };
 }

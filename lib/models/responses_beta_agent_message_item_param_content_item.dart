@@ -10,7 +10,9 @@ sealed class BetaAgentMessageItemParamContentItem extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = BetaInputTextContentParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaAgentMessageItemParamContentItemInputText(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaAgentMessageItemParamContentItemInputText(value);
+        }
       } catch (_) {}
       try {
         final value = BetaInputImageContentParamAutoParam.fromJson(json);
@@ -20,59 +22,69 @@ sealed class BetaAgentMessageItemParamContentItem extends SdkUnion {
       } catch (_) {}
       try {
         final value = BetaEncryptedContentParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaAgentMessageItemParamContentItemEncrypted(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaAgentMessageItemParamContentItemEncrypted(value);
+        }
       } catch (_) {}
     }
     try {
       return BetaAgentMessageItemParamContentItemInputText(
-        BetaInputTextContentParam.fromJson(json as Map<String, dynamic>)
-      );
+          BetaInputTextContentParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaAgentMessageItemParamContentItemInputImageAuto(
-        BetaInputImageContentParamAutoParam.fromJson(json as Map<String, dynamic>)
-      );
+          BetaInputImageContentParamAutoParam.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaAgentMessageItemParamContentItemEncrypted(
-        BetaEncryptedContentParam.fromJson(json as Map<String, dynamic>)
-      );
+          BetaEncryptedContentParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "input_text",
-        "input_image",
-        "encrypted_content",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "input_text",
+          "input_image",
+          "encrypted_content",
+        }.contains(json["type"])) {
       return UnknownBetaAgentMessageItemParamContentItem(json);
     }
-    throw FormatException("No variant matched for BetaAgentMessageItemParamContentItem");
+    throw FormatException(
+        "No variant matched for BetaAgentMessageItemParamContentItem");
   }
 }
 
-final class BetaAgentMessageItemParamContentItemInputText extends BetaAgentMessageItemParamContentItem {
+final class BetaAgentMessageItemParamContentItemInputText
+    extends BetaAgentMessageItemParamContentItem {
   final BetaInputTextContentParam value;
   const BetaAgentMessageItemParamContentItemInputText(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaAgentMessageItemParamContentItemInputImageAuto extends BetaAgentMessageItemParamContentItem {
+final class BetaAgentMessageItemParamContentItemInputImageAuto
+    extends BetaAgentMessageItemParamContentItem {
   final BetaInputImageContentParamAutoParam value;
   const BetaAgentMessageItemParamContentItemInputImageAuto(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaAgentMessageItemParamContentItemEncrypted extends BetaAgentMessageItemParamContentItem {
+final class BetaAgentMessageItemParamContentItemEncrypted
+    extends BetaAgentMessageItemParamContentItem {
   final BetaEncryptedContentParam value;
   const BetaAgentMessageItemParamContentItemEncrypted(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaAgentMessageItemParamContentItem] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaAgentMessageItemParamContentItem extends BetaAgentMessageItemParamContentItem {
+final class UnknownBetaAgentMessageItemParamContentItem
+    extends BetaAgentMessageItemParamContentItem {
   final Map<String, dynamic> raw;
   const UnknownBetaAgentMessageItemParamContentItem(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

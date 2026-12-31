@@ -6,11 +6,13 @@ part of '../open_ai.dart';
 class ChatkitNamespace {
   final ClientConfig _config;
   ChatkitNamespace(ClientConfig config) : _config = config;
+
   /// Cancel an active ChatKit session and return its most recent metadata. Cancelling prevents new requests from using
   /// the issued client secret.
   Future<ChatSessionResource> cancelSession(
       {required String sessionId, RequestOptions? requestOptions}) async {
-    return chatkit_methods.cancelChatkitSession(_config, sessionId: sessionId, requestOptions: requestOptions);
+    return chatkit_methods.cancelChatkitSession(_config,
+        sessionId: sessionId, requestOptions: requestOptions);
   }
 
   /// Creates a ChatKit session powered by a specified workflow. Supply `workflow` with its required `id` and a
@@ -89,13 +91,15 @@ class ChatkitNamespace {
   /// Retrieve a ChatKit thread by its identifier.
   Future<ThreadResource> retrieveThread(
       {required String threadId, RequestOptions? requestOptions}) async {
-    return chatkit_methods.retrieveChatkitThread(_config, threadId: threadId, requestOptions: requestOptions);
+    return chatkit_methods.retrieveChatkitThread(_config,
+        threadId: threadId, requestOptions: requestOptions);
   }
 
   /// Delete a ChatKit thread along with its items and stored attachments.
   Future<DeletedThreadResource> deleteThread(
       {required String threadId, RequestOptions? requestOptions}) async {
-    return chatkit_methods.deleteChatkitThread(_config, threadId: threadId, requestOptions: requestOptions);
+    return chatkit_methods.deleteChatkitThread(_config,
+        threadId: threadId, requestOptions: requestOptions);
   }
 
   /// List ChatKit threads with optional pagination and user filters.
@@ -136,5 +140,4 @@ class ChatkitNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

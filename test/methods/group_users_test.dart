@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_openai/octridev_openai.dart';
-import 'package:octridev_openai/methods/group_users.dart' as group_users_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_openai/methods/group_users.dart'
+    as group_users_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -11,7 +13,8 @@ void main() {
   groupMethodTests('group_users', (config) {
     test('addGroupUser', () async {
       final example = MethodExample('addGroupUser');
-      final actual = await group_users_methods.addGroupUser(config, groupId: 'group-1', userId: 'user-1');
+      final actual = await group_users_methods.addGroupUser(config,
+          groupId: 'group-1', userId: 'user-1');
       example.expectAnswer(actual);
     });
 
@@ -19,7 +22,8 @@ void main() {
       final example = MethodExample('addGroupUser', '400');
       await example.expectError(
         400,
-        () => group_users_methods.addGroupUser(config, groupId: 'group-1', userId: 'user-1'),
+        () => group_users_methods.addGroupUser(config,
+            groupId: 'group-1', userId: 'user-1'),
       );
     });
 
@@ -51,7 +55,8 @@ void main() {
 
     test('removeGroupUser', () async {
       final example = MethodExample('removeGroupUser');
-      final actual = await group_users_methods.removeGroupUser(config, groupId: 'group-1', userId: 'user-1');
+      final actual = await group_users_methods.removeGroupUser(config,
+          groupId: 'group-1', userId: 'user-1');
       example.expectAnswer(actual);
     });
 
@@ -59,21 +64,25 @@ void main() {
       final example = MethodExample('removeGroupUser', '400');
       await example.expectError(
         400,
-        () => group_users_methods.removeGroupUser(config, groupId: 'group-1', userId: 'user-1'),
+        () => group_users_methods.removeGroupUser(config,
+            groupId: 'group-1', userId: 'user-1'),
       );
     });
 
     test('retrieveGroupUser', () async {
       final example = MethodExample('retrieveGroupUser');
-      final actual = await group_users_methods.retrieveGroupUser(config, groupId: 'group-1', userId: 'user-1');
+      final actual = await group_users_methods.retrieveGroupUser(config,
+          groupId: 'group-1', userId: 'user-1');
       example.expectAnswer(actual);
     });
 
-    test('retrieveGroupUser answers 400 with its declared error body', () async {
+    test('retrieveGroupUser answers 400 with its declared error body',
+        () async {
       final example = MethodExample('retrieveGroupUser', '400');
       await example.expectError(
         400,
-        () => group_users_methods.retrieveGroupUser(config, groupId: 'group-1', userId: 'user-1'),
+        () => group_users_methods.retrieveGroupUser(config,
+            groupId: 'group-1', userId: 'user-1'),
       );
     });
   });

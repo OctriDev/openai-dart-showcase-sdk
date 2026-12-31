@@ -34,17 +34,19 @@ Future<ChatCompletionList> listChatCompletions(ClientConfig config,
             'order': order
           },
           operationId: 'listChatCompletions',
-          fromJsonRaw: (value) => ChatCompletionList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ChatCompletionList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// List stored Chat Completions. Only Chat Completions that have been stored with the `store` parameter set to `true`
 /// will be returned.
@@ -58,43 +60,38 @@ Future<ChatCompletionList> listChatCompletions(ClientConfig config,
 /// [order] Sort order for Chat Completions by timestamp. Use `asc` for
 ///   ascending order or `desc` for descending order. Defaults to `asc`.
 Stream<CreateChatCompletionResponse> listChatCompletionsPaginated(
-  ClientConfig config,
-  {
-    String? model,
-    Map<String, dynamic>? metadata,
-    String? after,
-    int? limit,
-    ListChatCompletionsOrder? order,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in listChatCompletionsPages(
-      config,
-      model: model,
-      metadata: metadata,
-      after: after,
-      limit: limit,
-      order: order,
-      requestOptions: requestOptions,
-    )
-  ) {
+  ClientConfig config, {
+  String? model,
+  Map<String, dynamic>? metadata,
+  String? after,
+  int? limit,
+  ListChatCompletionsOrder? order,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in listChatCompletionsPages(
+    config,
+    model: model,
+    metadata: metadata,
+    after: after,
+    limit: limit,
+    order: order,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listChatCompletionsPaginated], each with the answer it came in.
-Stream<SdkPage<ChatCompletionList, CreateChatCompletionResponse>> listChatCompletionsPages(
-  ClientConfig config,
-  {
-    String? model,
-    Map<String, dynamic>? metadata,
-    String? after,
-    int? limit,
-    ListChatCompletionsOrder? order,
-    RequestOptions? requestOptions,
-  }
-) async* {
+Stream<SdkPage<ChatCompletionList, CreateChatCompletionResponse>>
+    listChatCompletionsPages(
+  ClientConfig config, {
+  String? model,
+  Map<String, dynamic>? metadata,
+  String? after,
+  int? limit,
+  ListChatCompletionsOrder? order,
+  RequestOptions? requestOptions,
+}) async* {
   var sdkCursor = after;
   while (true) {
     final sdkPage = await listChatCompletions(
@@ -115,7 +112,6 @@ Stream<SdkPage<ChatCompletionList, CreateChatCompletionResponse>> listChatComple
     sdkCursor = sdkNext;
   }
 }
-
 
 /// Creates a model response for a chat conversation. Supply `model` and at least one item in `messages`; set `stream`
 /// to receive server-sent events instead of a single response object. The response contains completion choices and
@@ -141,19 +137,19 @@ Future<CreateChatCompletionResponse> createChatCompletion(ClientConfig config,
           config: config,
           body: body,
           operationId: 'createChatCompletion',
-          fromJsonRaw: (value) => CreateChatCompletionResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => CreateChatCompletionResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '401': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '503': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Creates a model response for a chat conversation. Supply `model` and at least one item in `messages`; set `stream`
 /// to receive server-sent events instead of a single response object. The response contains completion choices and
@@ -172,9 +168,9 @@ Future<CreateChatCompletionResponse> createChatCompletion(ClientConfig config,
 /// reasoning guide](https://developers.openai.com/api/docs/guides/reasoning). Returns a chat completion object, or a
 /// streamed sequence of chat completion chunk objects if the request is streamed.
 Stream<CreateChatCompletionStreamResponse> createChatCompletionStream(
-  ClientConfig config,
-  {required CreateChatCompletionRequest body, RequestOptions? requestOptions}
-) async* {
+    ClientConfig config,
+    {required CreateChatCompletionRequest body,
+    RequestOptions? requestOptions}) async* {
   await for (final event in sdkStream(
     'POST',
     '/chat/completions',
@@ -197,31 +193,34 @@ Stream<CreateChatCompletionStreamResponse> createChatCompletionStream(
     if (event.data == '[DONE]') return;
     yield sdkEventValue(
       event,
-      () => sdkDecode(() => CreateChatCompletionStreamResponse.fromJson(event.data as Map<String, dynamic>)),
+      () => sdkDecode(() => CreateChatCompletionStreamResponse.fromJson(
+          event.data as Map<String, dynamic>)),
     );
   }
 }
+
 /// Get a stored chat completion. Only Chat Completions that have been created with the `store` parameter set to `true`
 /// will be returned.
 ///
 /// [completionId] The ID of the chat completion to retrieve.
 Future<CreateChatCompletionResponse> getChatCompletion(ClientConfig config,
     {required String completionId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CreateChatCompletionResponse>('GET',
+  return (await sdkRequest<CreateChatCompletionResponse>(
+          'GET',
           '/chat/completions'
-'/${SdkUtils.pathSegment('completion_id', completionId)}',
+              '/${SdkUtils.pathSegment('completion_id', completionId)}',
           config: config,
           operationId: 'getChatCompletion',
-          fromJsonRaw: (value) => CreateChatCompletionResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => CreateChatCompletionResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Updates the metadata on a stored chat completion. The completion must have been created with `store` set to `true`,
 /// and metadata is the only supported modification. Use this operation to attach or replace structured key-value
@@ -240,23 +239,28 @@ Future<CreateChatCompletionResponse> updateChatCompletion(ClientConfig config,
     {required String completionId,
     required Map<String, dynamic>? metadata,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CreateChatCompletionResponse>('POST',
+  return (await sdkRequest<CreateChatCompletionResponse>(
+          'POST',
           '/chat/completions'
-'/${SdkUtils.pathSegment('completion_id', completionId)}',
+              '/${SdkUtils.pathSegment('completion_id', completionId)}',
           config: config,
           body: {'metadata': metadata},
           operationId: 'updateChatCompletion',
-          fromJsonRaw: (value) => CreateChatCompletionResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => CreateChatCompletionResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Delete a stored chat completion. Only Chat Completions that have been created with the `store` parameter set to
 /// `true` can be deleted.
@@ -264,21 +268,22 @@ Future<CreateChatCompletionResponse> updateChatCompletion(ClientConfig config,
 /// [completionId] The ID of the chat completion to delete.
 Future<ChatCompletionDeleted> deleteChatCompletion(ClientConfig config,
     {required String completionId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ChatCompletionDeleted>('DELETE',
+  return (await sdkRequest<ChatCompletionDeleted>(
+          'DELETE',
           '/chat/completions'
-'/${SdkUtils.pathSegment('completion_id', completionId)}',
+              '/${SdkUtils.pathSegment('completion_id', completionId)}',
           config: config,
           operationId: 'deleteChatCompletion',
-          fromJsonRaw: (value) => ChatCompletionDeleted.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ChatCompletionDeleted.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Get the messages in a stored chat completion. Only Chat Completions that have been created with the `store`
 /// parameter set to `true` will be returned.
@@ -295,24 +300,28 @@ Future<ChatCompletionMessageList> getChatCompletionMessages(ClientConfig config,
     int? limit,
     GetChatCompletionMessagesOrder? order,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ChatCompletionMessageList>('GET',
+  return (await sdkRequest<ChatCompletionMessageList>(
+          'GET',
           '/chat/completions'
-'/${SdkUtils.pathSegment('completion_id', completionId)}/messages',
+              '/${SdkUtils.pathSegment('completion_id', completionId)}/messages',
           config: config,
           query: {'after': after, 'limit': limit, 'order': order},
           operationId: 'getChatCompletionMessages',
-          fromJsonRaw: (value) => ChatCompletionMessageList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ChatCompletionMessageList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Get the messages in a stored chat completion. Only Chat Completions that have been created with the `store`
 /// parameter set to `true` will be returned.
@@ -324,40 +333,35 @@ Future<ChatCompletionMessageList> getChatCompletionMessages(ClientConfig config,
 /// [order] Sort order for messages by timestamp. Use `asc` for ascending order
 ///   or `desc` for descending order. Defaults to `asc`.
 Stream<ChatCompletionMessageListDataItem> getChatCompletionMessagesPaginated(
-  ClientConfig config,
-  {
-    required String completionId,
-    String? after,
-    int? limit,
-    GetChatCompletionMessagesOrder? order,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in getChatCompletionMessagesPages(
-      config,
-      completionId: completionId,
-      after: after,
-      limit: limit,
-      order: order,
-      requestOptions: requestOptions,
-    )
-  ) {
+  ClientConfig config, {
+  required String completionId,
+  String? after,
+  int? limit,
+  GetChatCompletionMessagesOrder? order,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in getChatCompletionMessagesPages(
+    config,
+    completionId: completionId,
+    after: after,
+    limit: limit,
+    order: order,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [getChatCompletionMessagesPaginated], each with the answer it came in.
-Stream<SdkPage<ChatCompletionMessageList, ChatCompletionMessageListDataItem>> getChatCompletionMessagesPages(
-  ClientConfig config,
-  {
-    required String completionId,
-    String? after,
-    int? limit,
-    GetChatCompletionMessagesOrder? order,
-    RequestOptions? requestOptions,
-  }
-) async* {
+Stream<SdkPage<ChatCompletionMessageList, ChatCompletionMessageListDataItem>>
+    getChatCompletionMessagesPages(
+  ClientConfig config, {
+  required String completionId,
+  String? after,
+  int? limit,
+  GetChatCompletionMessagesOrder? order,
+  RequestOptions? requestOptions,
+}) async* {
   var sdkCursor = after;
   while (true) {
     final sdkPage = await getChatCompletionMessages(

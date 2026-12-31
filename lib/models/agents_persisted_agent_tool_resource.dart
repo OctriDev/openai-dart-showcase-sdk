@@ -10,113 +10,142 @@ sealed class PersistedAgentToolResource extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = PersistedAgentToolResourceFunction.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return PersistedAgentToolResourceFunctionModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return PersistedAgentToolResourceFunctionModel(value);
+        }
       } catch (_) {}
       try {
         final value = PersistedAgentToolResourceToolSearch.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return PersistedAgentToolResourceSearch(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return PersistedAgentToolResourceSearch(value);
+        }
       } catch (_) {}
       try {
-        final value = PersistedAgentToolResourceProgrammaticToolCalling.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return PersistedAgentToolResourceProgrammaticCalling(value); }
+        final value =
+            PersistedAgentToolResourceProgrammaticToolCalling.fromJson(json);
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return PersistedAgentToolResourceProgrammaticCalling(value);
+        }
       } catch (_) {}
       try {
         final value = PersistedAgentToolResourceMcp.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return PersistedAgentToolResourceMcpModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return PersistedAgentToolResourceMcpModel(value);
+        }
       } catch (_) {}
       try {
         final value = PersistedAgentToolResourceWebSearch.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return PersistedAgentToolResourceWebSearchModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return PersistedAgentToolResourceWebSearchModel(value);
+        }
       } catch (_) {}
       try {
         final value = PersistedAgentToolResourceComputerUse.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return PersistedAgentToolResourceComputerUseModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return PersistedAgentToolResourceComputerUseModel(value);
+        }
       } catch (_) {}
     }
     try {
       return PersistedAgentToolResourceFunctionModel(
-        PersistedAgentToolResourceFunction.fromJson(json as Map<String, dynamic>)
-      );
+          PersistedAgentToolResourceFunction.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return PersistedAgentToolResourceSearch(
-        PersistedAgentToolResourceToolSearch.fromJson(json as Map<String, dynamic>)
-      );
+          PersistedAgentToolResourceToolSearch.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return PersistedAgentToolResourceProgrammaticCalling(
-        PersistedAgentToolResourceProgrammaticToolCalling.fromJson(json as Map<String, dynamic>)
-      );
+          PersistedAgentToolResourceProgrammaticToolCalling.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return PersistedAgentToolResourceMcpModel(PersistedAgentToolResourceMcp.fromJson(json as Map<String, dynamic>));
+      return PersistedAgentToolResourceMcpModel(
+          PersistedAgentToolResourceMcp.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return PersistedAgentToolResourceWebSearchModel(
-        PersistedAgentToolResourceWebSearch.fromJson(json as Map<String, dynamic>)
-      );
+          PersistedAgentToolResourceWebSearch.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return PersistedAgentToolResourceComputerUseModel(
-        PersistedAgentToolResourceComputerUse.fromJson(json as Map<String, dynamic>)
-      );
+          PersistedAgentToolResourceComputerUse.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "function",
-        "tool_search",
-        "programmatic_tool_calling",
-        "mcp",
-        "web_search",
-        "computer_use",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "function",
+          "tool_search",
+          "programmatic_tool_calling",
+          "mcp",
+          "web_search",
+          "computer_use",
+        }.contains(json["type"])) {
       return UnknownPersistedAgentToolResource(json);
     }
     throw FormatException("No variant matched for PersistedAgentToolResource");
   }
 }
 
-final class PersistedAgentToolResourceFunctionModel extends PersistedAgentToolResource {
+final class PersistedAgentToolResourceFunctionModel
+    extends PersistedAgentToolResource {
   final PersistedAgentToolResourceFunction value;
   const PersistedAgentToolResourceFunctionModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class PersistedAgentToolResourceSearch extends PersistedAgentToolResource {
+final class PersistedAgentToolResourceSearch
+    extends PersistedAgentToolResource {
   final PersistedAgentToolResourceToolSearch value;
   const PersistedAgentToolResourceSearch(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class PersistedAgentToolResourceProgrammaticCalling extends PersistedAgentToolResource {
+final class PersistedAgentToolResourceProgrammaticCalling
+    extends PersistedAgentToolResource {
   final PersistedAgentToolResourceProgrammaticToolCalling value;
   const PersistedAgentToolResourceProgrammaticCalling(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class PersistedAgentToolResourceMcpModel extends PersistedAgentToolResource {
+final class PersistedAgentToolResourceMcpModel
+    extends PersistedAgentToolResource {
   final PersistedAgentToolResourceMcp value;
   const PersistedAgentToolResourceMcpModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class PersistedAgentToolResourceWebSearchModel extends PersistedAgentToolResource {
+final class PersistedAgentToolResourceWebSearchModel
+    extends PersistedAgentToolResource {
   final PersistedAgentToolResourceWebSearch value;
   const PersistedAgentToolResourceWebSearchModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class PersistedAgentToolResourceComputerUseModel extends PersistedAgentToolResource {
+final class PersistedAgentToolResourceComputerUseModel
+    extends PersistedAgentToolResource {
   final PersistedAgentToolResourceComputerUse value;
   const PersistedAgentToolResourceComputerUseModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [PersistedAgentToolResource] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownPersistedAgentToolResource extends PersistedAgentToolResource {
+final class UnknownPersistedAgentToolResource
+    extends PersistedAgentToolResource {
   final Map<String, dynamic> raw;
   const UnknownPersistedAgentToolResource(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

@@ -11,21 +11,31 @@ class LiveNamespaceToolInputParam implements SdkJsonModel {
 
   const LiveNamespaceToolInputParam({required this.type});
 
-  LiveNamespaceToolInputParam Function({LiveNamespaceToolInputParamType type}) get copyWith => _copyWith;
+  LiveNamespaceToolInputParam Function({LiveNamespaceToolInputParamType type})
+      get copyWith => _copyWith;
 
-  LiveNamespaceToolInputParam _copyWith({Object? type = sdkOmittedValue}) => LiveNamespaceToolInputParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveNamespaceToolInputParamType,
-  );
+  LiveNamespaceToolInputParam _copyWith({Object? type = sdkOmittedValue}) =>
+      LiveNamespaceToolInputParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveNamespaceToolInputParamType,
+      );
 
-  factory LiveNamespaceToolInputParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveNamespaceToolInputParam(
-    type: sdkRequired<LiveNamespaceToolInputParamType>(
-      json['type'] != null ? LiveNamespaceToolInputParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory LiveNamespaceToolInputParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveNamespaceToolInputParam(
+            type: sdkRequired<LiveNamespaceToolInputParamType>(
+              json['type'] != null
+                  ? LiveNamespaceToolInputParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

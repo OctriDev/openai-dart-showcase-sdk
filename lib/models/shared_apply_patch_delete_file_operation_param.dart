@@ -8,10 +8,12 @@ part of 'shared_apply.dart';
 class ApplyPatchDeleteFileOperationParam implements SdkJsonModel {
   /// The operation type. Always `delete_file`.
   final ApplyPatchDeleteFileOperationParamType type;
+
   /// Path of the file to delete relative to the workspace root.
   final String path;
 
-  const ApplyPatchDeleteFileOperationParam({required this.type, required this.path});
+  const ApplyPatchDeleteFileOperationParam(
+      {required this.type, required this.path});
 
   ApplyPatchDeleteFileOperationParam Function({
     ApplyPatchDeleteFileOperationParamType type,
@@ -21,23 +23,32 @@ class ApplyPatchDeleteFileOperationParam implements SdkJsonModel {
   ApplyPatchDeleteFileOperationParam _copyWith({
     Object? type = sdkOmittedValue,
     Object? path = sdkOmittedValue,
-  }) => ApplyPatchDeleteFileOperationParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ApplyPatchDeleteFileOperationParamType,
-    path: identical(path, sdkOmittedValue) ? this.path : path as String,
-  );
+  }) =>
+      ApplyPatchDeleteFileOperationParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ApplyPatchDeleteFileOperationParamType,
+        path: identical(path, sdkOmittedValue) ? this.path : path as String,
+      );
 
-  factory ApplyPatchDeleteFileOperationParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApplyPatchDeleteFileOperationParam(
-    type: sdkRequired<ApplyPatchDeleteFileOperationParamType>(
-      json['type'] != null ? ApplyPatchDeleteFileOperationParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    path: sdkRequired<String>(json['path'] as String?, 'path'),
-  ), json);
+  factory ApplyPatchDeleteFileOperationParam.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApplyPatchDeleteFileOperationParam(
+            type: sdkRequired<ApplyPatchDeleteFileOperationParamType>(
+              json['type'] != null
+                  ? ApplyPatchDeleteFileOperationParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            path: sdkRequired<String>(json['path'] as String?, 'path'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'path': path,
-  };
+        'type': type.toJson(),
+        'path': path,
+      };
 }

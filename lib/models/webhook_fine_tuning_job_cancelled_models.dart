@@ -11,33 +11,42 @@ class WebhookFineTuningJobCancelledData implements SdkJsonModel {
 
   const WebhookFineTuningJobCancelledData({required this.id});
 
-  WebhookFineTuningJobCancelledData Function({String id}) get copyWith => _copyWith;
+  WebhookFineTuningJobCancelledData Function({String id}) get copyWith =>
+      _copyWith;
 
-  WebhookFineTuningJobCancelledData _copyWith({Object? id = sdkOmittedValue}) => WebhookFineTuningJobCancelledData(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-  );
+  WebhookFineTuningJobCancelledData _copyWith({Object? id = sdkOmittedValue}) =>
+      WebhookFineTuningJobCancelledData(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+      );
 
-  factory WebhookFineTuningJobCancelledData.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookFineTuningJobCancelledData(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-  ), json);
+  factory WebhookFineTuningJobCancelledData.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookFineTuningJobCancelledData(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-  };
+        'id': id,
+      };
 }
 
 /// Sent when a fine-tuning job has been cancelled.
 class WebhookFineTuningJobCancelled implements SdkJsonModel {
   /// The Unix timestamp (in seconds) of when the fine-tuning job was cancelled.
   final int createdAt;
+
   /// The unique ID of the event.
   final String id;
+
   /// Event data payload.
   final WebhookFineTuningJobCancelledData data;
+
   /// The object of the event. Always `event`.
   final WebhookFineTuningJobCancelledObject? object;
+
   /// The type of the event. Always `fine_tuning.job.cancelled`.
   final WebhookFineTuningJobCancelledType type;
 
@@ -63,35 +72,56 @@ class WebhookFineTuningJobCancelled implements SdkJsonModel {
     Object? data = sdkOmittedValue,
     Object? object = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => WebhookFineTuningJobCancelled(
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    data: identical(data, sdkOmittedValue) ? this.data : data as WebhookFineTuningJobCancelledData,
-    object: identical(object, sdkOmittedValue) ? this.object : object as WebhookFineTuningJobCancelledObject?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as WebhookFineTuningJobCancelledType,
-  );
+  }) =>
+      WebhookFineTuningJobCancelled(
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as WebhookFineTuningJobCancelledData,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as WebhookFineTuningJobCancelledObject?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as WebhookFineTuningJobCancelledType,
+      );
 
   factory WebhookFineTuningJobCancelled.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookFineTuningJobCancelled(
-    createdAt: sdkRequired<int>((json['created_at'] as num?)?.toInt(), 'created_at'),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    data: sdkRequired<WebhookFineTuningJobCancelledData>(
-      json['data'] != null ? WebhookFineTuningJobCancelledData.fromJson(json['data'] as Map<String, dynamic>) : null,
-      'data',
-    ),
-    object: json['object'] != null ? WebhookFineTuningJobCancelledObject.fromJson(json['object'] as String) : null,
-    type: sdkRequired<WebhookFineTuningJobCancelledType>(
-      json['type'] != null ? WebhookFineTuningJobCancelledType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          WebhookFineTuningJobCancelled(
+            createdAt: sdkRequired<int>(
+                (json['created_at'] as num?)?.toInt(), 'created_at'),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            data: sdkRequired<WebhookFineTuningJobCancelledData>(
+              json['data'] != null
+                  ? WebhookFineTuningJobCancelledData.fromJson(
+                      json['data'] as Map<String, dynamic>)
+                  : null,
+              'data',
+            ),
+            object: json['object'] != null
+                ? WebhookFineTuningJobCancelledObject.fromJson(
+                    json['object'] as String)
+                : null,
+            type: sdkRequired<WebhookFineTuningJobCancelledType>(
+              json['type'] != null
+                  ? WebhookFineTuningJobCancelledType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'created_at': createdAt,
-    'id': id,
-    'data': data.toJson(),
-    if (object case final value?) 'object': value.toJson(),
-    'type': type.toJson(),
-  };
+        'created_at': createdAt,
+        'id': id,
+        'data': data.toJson(),
+        if (object case final value?) 'object': value.toJson(),
+        'type': type.toJson(),
+      };
 }

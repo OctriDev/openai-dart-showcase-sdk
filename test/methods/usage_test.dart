@@ -3,7 +3,8 @@
 
 import 'package:octridev_openai/octridev_openai.dart';
 import 'package:octridev_openai/methods/usage.dart' as usage_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -67,7 +68,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('usageAudioSpeeches answers 400 with its declared error body', () async {
+    test('usageAudioSpeeches answers 400 with its declared error body',
+        () async {
       final example = MethodExample('usageAudioSpeeches', '400');
       await example.expectError(
         400,
@@ -105,7 +107,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('usageAudioTranscriptions answers 400 with its declared error body', () async {
+    test('usageAudioTranscriptions answers 400 with its declared error body',
+        () async {
       final example = MethodExample('usageAudioTranscriptions', '400');
       await example.expectError(
         400,
@@ -140,7 +143,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('usageCodeInterpreterSessions answers 400 with its declared error body', () async {
+    test(
+        'usageCodeInterpreterSessions answers 400 with its declared error body',
+        () async {
       final example = MethodExample('usageCodeInterpreterSessions', '400');
       await example.expectError(
         400,
@@ -289,7 +294,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('usageFileSearchCalls answers 400 with its declared error body', () async {
+    test('usageFileSearchCalls answers 400 with its declared error body',
+        () async {
       final example = MethodExample('usageFileSearchCalls', '400');
       await example.expectError(
         400,
@@ -404,7 +410,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('usageVectorStores answers 400 with its declared error body', () async {
+    test('usageVectorStores answers 400 with its declared error body',
+        () async {
       final example = MethodExample('usageVectorStores', '400');
       await example.expectError(
         400,
@@ -440,7 +447,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('usageWebSearchCalls answers 400 with its declared error body', () async {
+    test('usageWebSearchCalls answers 400 with its declared error body',
+        () async {
       final example = MethodExample('usageWebSearchCalls', '400');
       await example.expectError(
         400,

@@ -8,10 +8,13 @@ part of 'responses_beta_response_audio.dart';
 class BetaResponseAudioDeltaEvent implements SdkJsonModel {
   /// The agent that owns this multi-agent streaming event.
   final BetaAgentTag? agent;
+
   /// The type of the event. Always `response.audio.delta`.
   final BetaResponseAudioDeltaEventType type;
+
   /// A sequence number for this chunk of the stream response.
   final int sequenceNumber;
+
   /// A chunk of Base64 encoded response audio bytes.
   final String delta;
 
@@ -34,42 +37,61 @@ class BetaResponseAudioDeltaEvent implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
     Object? delta = sdkOmittedValue,
-  }) => BetaResponseAudioDeltaEvent(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as BetaAgentTag?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaResponseAudioDeltaEventType,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-    delta: identical(delta, sdkOmittedValue) ? this.delta : delta as String,
-  );
+  }) =>
+      BetaResponseAudioDeltaEvent(
+        agent: identical(agent, sdkOmittedValue)
+            ? this.agent
+            : agent as BetaAgentTag?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaResponseAudioDeltaEventType,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+        delta: identical(delta, sdkOmittedValue) ? this.delta : delta as String,
+      );
 
-  factory BetaResponseAudioDeltaEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaResponseAudioDeltaEvent(
-    agent: json['agent'] != null ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>) : null,
-    type: sdkRequired<BetaResponseAudioDeltaEventType>(
-      json['type'] != null ? BetaResponseAudioDeltaEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-    delta: sdkRequired<String>(json['delta'] as String?, 'delta'),
-  ), json);
+  factory BetaResponseAudioDeltaEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponseAudioDeltaEvent(
+            agent: json['agent'] != null
+                ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>)
+                : null,
+            type: sdkRequired<BetaResponseAudioDeltaEventType>(
+              json['type'] != null
+                  ? BetaResponseAudioDeltaEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+            delta: sdkRequired<String>(json['delta'] as String?, 'delta'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (agent case final value?) 'agent': value.toJson(),
-    'type': type.toJson(),
-    'sequence_number': sequenceNumber,
-    'delta': delta,
-  };
+        if (agent case final value?) 'agent': value.toJson(),
+        'type': type.toJson(),
+        'sequence_number': sequenceNumber,
+        'delta': delta,
+      };
 }
 
 /// Emitted when the audio response is complete.
 class BetaResponseAudioDoneEvent implements SdkJsonModel {
   /// The agent that owns this multi-agent streaming event.
   final BetaAgentTag? agent;
+
   /// The type of the event. Always `response.audio.done`.
   final BetaResponseAudioDoneEventType type;
+
   /// The sequence number of the delta.
   final int sequenceNumber;
 
-  const BetaResponseAudioDoneEvent({this.agent, required this.type, required this.sequenceNumber});
+  const BetaResponseAudioDoneEvent(
+      {this.agent, required this.type, required this.sequenceNumber});
 
   BetaResponseAudioDoneEvent Function({
     BetaAgentTag? agent,
@@ -81,37 +103,56 @@ class BetaResponseAudioDoneEvent implements SdkJsonModel {
     Object? agent = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
-  }) => BetaResponseAudioDoneEvent(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as BetaAgentTag?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaResponseAudioDoneEventType,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-  );
+  }) =>
+      BetaResponseAudioDoneEvent(
+        agent: identical(agent, sdkOmittedValue)
+            ? this.agent
+            : agent as BetaAgentTag?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaResponseAudioDoneEventType,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+      );
 
-  factory BetaResponseAudioDoneEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaResponseAudioDoneEvent(
-    agent: json['agent'] != null ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>) : null,
-    type: sdkRequired<BetaResponseAudioDoneEventType>(
-      json['type'] != null ? BetaResponseAudioDoneEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-  ), json);
+  factory BetaResponseAudioDoneEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponseAudioDoneEvent(
+            agent: json['agent'] != null
+                ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>)
+                : null,
+            type: sdkRequired<BetaResponseAudioDoneEventType>(
+              json['type'] != null
+                  ? BetaResponseAudioDoneEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (agent case final value?) 'agent': value.toJson(),
-    'type': type.toJson(),
-    'sequence_number': sequenceNumber,
-  };
+        if (agent case final value?) 'agent': value.toJson(),
+        'type': type.toJson(),
+        'sequence_number': sequenceNumber,
+      };
 }
 
 /// Emitted when there is a partial transcript of audio.
 class BetaResponseAudioTranscriptDeltaEvent implements SdkJsonModel {
   /// The agent that owns this multi-agent streaming event.
   final BetaAgentTag? agent;
+
   /// The type of the event. Always `response.audio.transcript.delta`.
   final BetaResponseAudioTranscriptDeltaEventType type;
+
   /// The partial transcript of the audio response.
   final String delta;
+
   /// The sequence number of this event.
   final int sequenceNumber;
 
@@ -134,43 +175,62 @@ class BetaResponseAudioTranscriptDeltaEvent implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? delta = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
-  }) => BetaResponseAudioTranscriptDeltaEvent(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as BetaAgentTag?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaResponseAudioTranscriptDeltaEventType,
-    delta: identical(delta, sdkOmittedValue) ? this.delta : delta as String,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-  );
+  }) =>
+      BetaResponseAudioTranscriptDeltaEvent(
+        agent: identical(agent, sdkOmittedValue)
+            ? this.agent
+            : agent as BetaAgentTag?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaResponseAudioTranscriptDeltaEventType,
+        delta: identical(delta, sdkOmittedValue) ? this.delta : delta as String,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+      );
 
-  factory BetaResponseAudioTranscriptDeltaEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaResponseAudioTranscriptDeltaEvent(
-    agent: json['agent'] != null ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>) : null,
-    type: sdkRequired<BetaResponseAudioTranscriptDeltaEventType>(
-      json['type'] != null ? BetaResponseAudioTranscriptDeltaEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    delta: sdkRequired<String>(json['delta'] as String?, 'delta'),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-  ), json);
+  factory BetaResponseAudioTranscriptDeltaEvent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponseAudioTranscriptDeltaEvent(
+            agent: json['agent'] != null
+                ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>)
+                : null,
+            type: sdkRequired<BetaResponseAudioTranscriptDeltaEventType>(
+              json['type'] != null
+                  ? BetaResponseAudioTranscriptDeltaEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            delta: sdkRequired<String>(json['delta'] as String?, 'delta'),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (agent case final value?) 'agent': value.toJson(),
-    'type': type.toJson(),
-    'delta': delta,
-    'sequence_number': sequenceNumber,
-  };
+        if (agent case final value?) 'agent': value.toJson(),
+        'type': type.toJson(),
+        'delta': delta,
+        'sequence_number': sequenceNumber,
+      };
 }
 
 /// Emitted when the full audio transcript is completed.
 class BetaResponseAudioTranscriptDoneEvent implements SdkJsonModel {
   /// The agent that owns this multi-agent streaming event.
   final BetaAgentTag? agent;
+
   /// The type of the event. Always `response.audio.transcript.done`.
   final BetaResponseAudioTranscriptDoneEventType type;
+
   /// The sequence number of this event.
   final int sequenceNumber;
 
-  const BetaResponseAudioTranscriptDoneEvent({this.agent, required this.type, required this.sequenceNumber});
+  const BetaResponseAudioTranscriptDoneEvent(
+      {this.agent, required this.type, required this.sequenceNumber});
 
   BetaResponseAudioTranscriptDoneEvent Function({
     BetaAgentTag? agent,
@@ -182,26 +242,42 @@ class BetaResponseAudioTranscriptDoneEvent implements SdkJsonModel {
     Object? agent = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
-  }) => BetaResponseAudioTranscriptDoneEvent(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as BetaAgentTag?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaResponseAudioTranscriptDoneEventType,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-  );
+  }) =>
+      BetaResponseAudioTranscriptDoneEvent(
+        agent: identical(agent, sdkOmittedValue)
+            ? this.agent
+            : agent as BetaAgentTag?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaResponseAudioTranscriptDoneEventType,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+      );
 
-  factory BetaResponseAudioTranscriptDoneEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaResponseAudioTranscriptDoneEvent(
-    agent: json['agent'] != null ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>) : null,
-    type: sdkRequired<BetaResponseAudioTranscriptDoneEventType>(
-      json['type'] != null ? BetaResponseAudioTranscriptDoneEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-  ), json);
+  factory BetaResponseAudioTranscriptDoneEvent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponseAudioTranscriptDoneEvent(
+            agent: json['agent'] != null
+                ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>)
+                : null,
+            type: sdkRequired<BetaResponseAudioTranscriptDoneEventType>(
+              json['type'] != null
+                  ? BetaResponseAudioTranscriptDoneEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (agent case final value?) 'agent': value.toJson(),
-    'type': type.toJson(),
-    'sequence_number': sequenceNumber,
-  };
+        if (agent case final value?) 'agent': value.toJson(),
+        'type': type.toJson(),
+        'sequence_number': sequenceNumber,
+      };
 }

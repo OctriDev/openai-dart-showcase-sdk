@@ -10,6 +10,7 @@ class UpdateProjectApiKeyBody implements SdkJsonModel {
   /// expiry policies. Expired keys cannot be updated. Retrying resets the expiry relative to the new request. Omit to
   /// keep the current expiration.
   final int? expiresInSeconds;
+
   /// Replace the API key scope restrictions. Omit to leave scopes unchanged. An empty array removes key restrictions
   /// (All permissions), subject to the owner's effective permissions. Use ["api.all.read"] for read-only access. Scopes
   /// do not change the owner's roles or grant administrative permissions.
@@ -17,24 +18,33 @@ class UpdateProjectApiKeyBody implements SdkJsonModel {
 
   const UpdateProjectApiKeyBody({this.expiresInSeconds, this.scopes});
 
-  UpdateProjectApiKeyBody Function({int? expiresInSeconds, List<String>? scopes}) get copyWith => _copyWith;
+  UpdateProjectApiKeyBody Function(
+      {int? expiresInSeconds, List<String>? scopes}) get copyWith => _copyWith;
 
   UpdateProjectApiKeyBody _copyWith({
     Object? expiresInSeconds = sdkOmittedValue,
     Object? scopes = sdkOmittedValue,
-  }) => UpdateProjectApiKeyBody(
-    expiresInSeconds: identical(expiresInSeconds, sdkOmittedValue) ? this.expiresInSeconds : expiresInSeconds as int?,
-    scopes: identical(scopes, sdkOmittedValue) ? this.scopes : scopes as List<String>?,
-  );
+  }) =>
+      UpdateProjectApiKeyBody(
+        expiresInSeconds: identical(expiresInSeconds, sdkOmittedValue)
+            ? this.expiresInSeconds
+            : expiresInSeconds as int?,
+        scopes: identical(scopes, sdkOmittedValue)
+            ? this.scopes
+            : scopes as List<String>?,
+      );
 
-  factory UpdateProjectApiKeyBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(UpdateProjectApiKeyBody(
-    expiresInSeconds: (json['expires_in_seconds'] as num?)?.toInt(),
-    scopes: (json['scopes'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory UpdateProjectApiKeyBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UpdateProjectApiKeyBody(
+            expiresInSeconds: (json['expires_in_seconds'] as num?)?.toInt(),
+            scopes: (json['scopes'] as List?)?.map((e) => e as String).toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (expiresInSeconds case final value?) 'expires_in_seconds': value,
-    if (scopes case final value?) 'scopes': value,
-  };
+        if (expiresInSeconds case final value?) 'expires_in_seconds': value,
+        if (scopes case final value?) 'scopes': value,
+      };
 }

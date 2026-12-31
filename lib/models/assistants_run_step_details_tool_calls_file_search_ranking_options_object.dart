@@ -5,13 +5,16 @@ part of 'assistants_run.dart';
 
 // assistants_run domain models
 /// The ranking options for the file search.
-class RunStepDetailsToolCallsFileSearchRankingOptionsObject implements SdkJsonModel {
+class RunStepDetailsToolCallsFileSearchRankingOptionsObject
+    implements SdkJsonModel {
   /// The ranker to use for the file search. If not specified will use the `auto` ranker.
   final FileSearchRanker ranker;
+
   /// The score threshold for the file search. All values must be a floating point number between 0 and 1.
   final double scoreThreshold;
 
-  const RunStepDetailsToolCallsFileSearchRankingOptionsObject({required this.ranker, required this.scoreThreshold});
+  const RunStepDetailsToolCallsFileSearchRankingOptionsObject(
+      {required this.ranker, required this.scoreThreshold});
 
   RunStepDetailsToolCallsFileSearchRankingOptionsObject Function({
     FileSearchRanker ranker,
@@ -21,23 +24,35 @@ class RunStepDetailsToolCallsFileSearchRankingOptionsObject implements SdkJsonMo
   RunStepDetailsToolCallsFileSearchRankingOptionsObject _copyWith({
     Object? ranker = sdkOmittedValue,
     Object? scoreThreshold = sdkOmittedValue,
-  }) => RunStepDetailsToolCallsFileSearchRankingOptionsObject(
-    ranker: identical(ranker, sdkOmittedValue) ? this.ranker : ranker as FileSearchRanker,
-    scoreThreshold: identical(scoreThreshold, sdkOmittedValue) ? this.scoreThreshold : scoreThreshold as double,
-  );
+  }) =>
+      RunStepDetailsToolCallsFileSearchRankingOptionsObject(
+        ranker: identical(ranker, sdkOmittedValue)
+            ? this.ranker
+            : ranker as FileSearchRanker,
+        scoreThreshold: identical(scoreThreshold, sdkOmittedValue)
+            ? this.scoreThreshold
+            : scoreThreshold as double,
+      );
 
-  factory RunStepDetailsToolCallsFileSearchRankingOptionsObject.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RunStepDetailsToolCallsFileSearchRankingOptionsObject(
-    ranker: sdkRequired<FileSearchRanker>(
-      json['ranker'] != null ? FileSearchRanker.fromJson(json['ranker'] as String) : null,
-      'ranker',
-    ),
-    scoreThreshold: sdkRequired<double>((json['score_threshold'] as num?)?.toDouble(), 'score_threshold'),
-  ), json);
+  factory RunStepDetailsToolCallsFileSearchRankingOptionsObject.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RunStepDetailsToolCallsFileSearchRankingOptionsObject(
+            ranker: sdkRequired<FileSearchRanker>(
+              json['ranker'] != null
+                  ? FileSearchRanker.fromJson(json['ranker'] as String)
+                  : null,
+              'ranker',
+            ),
+            scoreThreshold: sdkRequired<double>(
+                (json['score_threshold'] as num?)?.toDouble(),
+                'score_threshold'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'ranker': ranker.toJson(),
-    'score_threshold': scoreThreshold,
-  };
+        'ranker': ranker.toJson(),
+        'score_threshold': scoreThreshold,
+      };
 }

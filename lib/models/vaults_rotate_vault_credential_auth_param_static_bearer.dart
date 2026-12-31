@@ -8,10 +8,12 @@ part of 'vaults_rotate.dart';
 class RotateVaultCredentialAuthParamStaticBearer implements SdkJsonModel {
   /// The type of the object. Always `static_bearer`.
   final RotateVaultCredentialAuthParamStaticBearerType type;
+
   /// The replacement bearer token. This secret is never returned in credential resources.
   final String token;
 
-  const RotateVaultCredentialAuthParamStaticBearer({required this.type, required this.token});
+  const RotateVaultCredentialAuthParamStaticBearer(
+      {required this.type, required this.token});
 
   RotateVaultCredentialAuthParamStaticBearer Function({
     RotateVaultCredentialAuthParamStaticBearerType type,
@@ -21,23 +23,32 @@ class RotateVaultCredentialAuthParamStaticBearer implements SdkJsonModel {
   RotateVaultCredentialAuthParamStaticBearer _copyWith({
     Object? type = sdkOmittedValue,
     Object? token = sdkOmittedValue,
-  }) => RotateVaultCredentialAuthParamStaticBearer(
-    type: identical(type, sdkOmittedValue) ? this.type : type as RotateVaultCredentialAuthParamStaticBearerType,
-    token: identical(token, sdkOmittedValue) ? this.token : token as String,
-  );
+  }) =>
+      RotateVaultCredentialAuthParamStaticBearer(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RotateVaultCredentialAuthParamStaticBearerType,
+        token: identical(token, sdkOmittedValue) ? this.token : token as String,
+      );
 
-  factory RotateVaultCredentialAuthParamStaticBearer.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RotateVaultCredentialAuthParamStaticBearer(
-    type: sdkRequired<RotateVaultCredentialAuthParamStaticBearerType>(
-      json['type'] != null ? RotateVaultCredentialAuthParamStaticBearerType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    token: sdkRequired<String>(json['token'] as String?, 'token'),
-  ), json);
+  factory RotateVaultCredentialAuthParamStaticBearer.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RotateVaultCredentialAuthParamStaticBearer(
+            type: sdkRequired<RotateVaultCredentialAuthParamStaticBearerType>(
+              json['type'] != null
+                  ? RotateVaultCredentialAuthParamStaticBearerType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            token: sdkRequired<String>(json['token'] as String?, 'token'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'token': token,
-  };
+        'type': type.toJson(),
+        'token': token,
+      };
 }

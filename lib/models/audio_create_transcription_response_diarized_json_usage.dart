@@ -11,53 +11,61 @@ sealed class CreateTranscriptionResponseDiarizedJsonUsage extends SdkUnion {
       try {
         final value = TranscriptTextUsageTokens.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return CreateTranscriptionResponseDiarizedJsonUsageTranscriptTextTokens(value);
+          return CreateTranscriptionResponseDiarizedJsonUsageTranscriptTextTokens(
+              value);
         }
       } catch (_) {}
       try {
         final value = TranscriptTextUsageDuration.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return CreateTranscriptionResponseDiarizedJsonUsageTranscriptTextDuration(value);
+          return CreateTranscriptionResponseDiarizedJsonUsageTranscriptTextDuration(
+              value);
         }
       } catch (_) {}
     }
     try {
       return CreateTranscriptionResponseDiarizedJsonUsageTranscriptTextTokens(
-        TranscriptTextUsageTokens.fromJson(json as Map<String, dynamic>)
-      );
+          TranscriptTextUsageTokens.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return CreateTranscriptionResponseDiarizedJsonUsageTranscriptTextDuration(
-        TranscriptTextUsageDuration.fromJson(json as Map<String, dynamic>)
-      );
+          TranscriptTextUsageDuration.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {"tokens", "duration"}.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"tokens", "duration"}.contains(json["type"])) {
       return UnknownCreateTranscriptionResponseDiarizedJsonUsage(json);
     }
-    throw FormatException("No variant matched for CreateTranscriptionResponseDiarizedJsonUsage");
+    throw FormatException(
+        "No variant matched for CreateTranscriptionResponseDiarizedJsonUsage");
   }
 }
 
 final class CreateTranscriptionResponseDiarizedJsonUsageTranscriptTextTokens
-  extends CreateTranscriptionResponseDiarizedJsonUsage {
+    extends CreateTranscriptionResponseDiarizedJsonUsage {
   final TranscriptTextUsageTokens value;
-  const CreateTranscriptionResponseDiarizedJsonUsageTranscriptTextTokens(this.value);
-  @override Object? toJson() => value.toJson();
+  const CreateTranscriptionResponseDiarizedJsonUsageTranscriptTextTokens(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class CreateTranscriptionResponseDiarizedJsonUsageTranscriptTextDuration
-  extends CreateTranscriptionResponseDiarizedJsonUsage {
+    extends CreateTranscriptionResponseDiarizedJsonUsage {
   final TranscriptTextUsageDuration value;
-  const CreateTranscriptionResponseDiarizedJsonUsageTranscriptTextDuration(this.value);
-  @override Object? toJson() => value.toJson();
+  const CreateTranscriptionResponseDiarizedJsonUsageTranscriptTextDuration(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [CreateTranscriptionResponseDiarizedJsonUsage] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownCreateTranscriptionResponseDiarizedJsonUsage extends CreateTranscriptionResponseDiarizedJsonUsage {
+final class UnknownCreateTranscriptionResponseDiarizedJsonUsage
+    extends CreateTranscriptionResponseDiarizedJsonUsage {
   final Map<String, dynamic> raw;
   const UnknownCreateTranscriptionResponseDiarizedJsonUsage(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

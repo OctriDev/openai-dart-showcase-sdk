@@ -8,6 +8,7 @@ part of 'assistants_message.dart';
 class MessageDeltaContentImageUrlObjectImageUrl implements SdkJsonModel {
   /// The URL of the image, must be a supported image types: jpeg, jpg, png, gif, webp.
   final String? url;
+
   /// Specifies the detail level of the image. `low` uses fewer tokens, you can opt in to high resolution using `high`.
   final MessageDeltaContentImageUrlObjectImageUrlDetail? detail;
 
@@ -21,39 +22,49 @@ class MessageDeltaContentImageUrlObjectImageUrl implements SdkJsonModel {
   MessageDeltaContentImageUrlObjectImageUrl _copyWith({
     Object? url = sdkOmittedValue,
     Object? detail = sdkOmittedValue,
-  }) => MessageDeltaContentImageUrlObjectImageUrl(
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    detail: identical(
-      detail,
-      sdkOmittedValue,
-    ) ? this.detail : detail as MessageDeltaContentImageUrlObjectImageUrlDetail?,
-  );
+  }) =>
+      MessageDeltaContentImageUrlObjectImageUrl(
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        detail: identical(
+          detail,
+          sdkOmittedValue,
+        )
+            ? this.detail
+            : detail as MessageDeltaContentImageUrlObjectImageUrlDetail?,
+      );
 
-  factory MessageDeltaContentImageUrlObjectImageUrl.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(MessageDeltaContentImageUrlObjectImageUrl(
-    url: json['url'] as String?,
-    detail: json['detail'] != null
-      ? MessageDeltaContentImageUrlObjectImageUrlDetail.fromJson(json['detail'] as String)
-      : null,
-  ), json);
+  factory MessageDeltaContentImageUrlObjectImageUrl.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MessageDeltaContentImageUrlObjectImageUrl(
+            url: json['url'] as String?,
+            detail: json['detail'] != null
+                ? MessageDeltaContentImageUrlObjectImageUrlDetail.fromJson(
+                    json['detail'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (url case final value?) 'url': value,
-    if (detail case final value?) 'detail': value.toJson(),
-  };
+        if (url case final value?) 'url': value,
+        if (detail case final value?) 'detail': value.toJson(),
+      };
 }
 
 /// References an image URL in the content of a message.
 class MessageDeltaContentImageUrlObject implements SdkJsonModel {
   /// The index of the content part in the message.
   final int index;
+
   /// Always `image_url`.
   final MessageDeltaContentImageUrlObjectType type;
+
   /// Optional object value serialized in the `image_url` wire field.
   final MessageDeltaContentImageUrlObjectImageUrl? imageUrl;
 
-  const MessageDeltaContentImageUrlObject({required this.index, required this.type, this.imageUrl});
+  const MessageDeltaContentImageUrlObject(
+      {required this.index, required this.type, this.imageUrl});
 
   MessageDeltaContentImageUrlObject Function({
     int index,
@@ -65,31 +76,43 @@ class MessageDeltaContentImageUrlObject implements SdkJsonModel {
     Object? index = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? imageUrl = sdkOmittedValue,
-  }) => MessageDeltaContentImageUrlObject(
-    index: identical(index, sdkOmittedValue) ? this.index : index as int,
-    type: identical(type, sdkOmittedValue) ? this.type : type as MessageDeltaContentImageUrlObjectType,
-    imageUrl: identical(
-      imageUrl,
-      sdkOmittedValue,
-    ) ? this.imageUrl : imageUrl as MessageDeltaContentImageUrlObjectImageUrl?,
-  );
+  }) =>
+      MessageDeltaContentImageUrlObject(
+        index: identical(index, sdkOmittedValue) ? this.index : index as int,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as MessageDeltaContentImageUrlObjectType,
+        imageUrl: identical(
+          imageUrl,
+          sdkOmittedValue,
+        )
+            ? this.imageUrl
+            : imageUrl as MessageDeltaContentImageUrlObjectImageUrl?,
+      );
 
-  factory MessageDeltaContentImageUrlObject.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(MessageDeltaContentImageUrlObject(
-    index: sdkRequired<int>((json['index'] as num?)?.toInt(), 'index'),
-    type: sdkRequired<MessageDeltaContentImageUrlObjectType>(
-      json['type'] != null ? MessageDeltaContentImageUrlObjectType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    imageUrl: json['image_url'] != null ? MessageDeltaContentImageUrlObjectImageUrl.fromJson(
-      json['image_url'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory MessageDeltaContentImageUrlObject.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MessageDeltaContentImageUrlObject(
+            index: sdkRequired<int>((json['index'] as num?)?.toInt(), 'index'),
+            type: sdkRequired<MessageDeltaContentImageUrlObjectType>(
+              json['type'] != null
+                  ? MessageDeltaContentImageUrlObjectType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            imageUrl: json['image_url'] != null
+                ? MessageDeltaContentImageUrlObjectImageUrl.fromJson(
+                    json['image_url'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'index': index,
-    'type': type.toJson(),
-    if (imageUrl case final value?) 'image_url': value.toJson(),
-  };
+        'index': index,
+        'type': type.toJson(),
+        if (imageUrl case final value?) 'image_url': value.toJson(),
+      };
 }

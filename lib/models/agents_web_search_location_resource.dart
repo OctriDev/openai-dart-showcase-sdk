@@ -8,10 +8,13 @@ part of 'agents_web.dart';
 class WebSearchLocationResource implements SdkJsonModel {
   /// The two-letter ISO country code, such as `US`.
   final String? country;
+
   /// The region or state name.
   final String? region;
+
   /// The city name.
   final String? city;
+
   /// The IANA timezone, such as `America/Los_Angeles`.
   final String? timezone;
 
@@ -34,25 +37,35 @@ class WebSearchLocationResource implements SdkJsonModel {
     Object? region = sdkOmittedValue,
     Object? city = sdkOmittedValue,
     Object? timezone = sdkOmittedValue,
-  }) => WebSearchLocationResource(
-    country: identical(country, sdkOmittedValue) ? this.country : country as String?,
-    region: identical(region, sdkOmittedValue) ? this.region : region as String?,
-    city: identical(city, sdkOmittedValue) ? this.city : city as String?,
-    timezone: identical(timezone, sdkOmittedValue) ? this.timezone : timezone as String?,
-  );
+  }) =>
+      WebSearchLocationResource(
+        country: identical(country, sdkOmittedValue)
+            ? this.country
+            : country as String?,
+        region: identical(region, sdkOmittedValue)
+            ? this.region
+            : region as String?,
+        city: identical(city, sdkOmittedValue) ? this.city : city as String?,
+        timezone: identical(timezone, sdkOmittedValue)
+            ? this.timezone
+            : timezone as String?,
+      );
 
-  factory WebSearchLocationResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebSearchLocationResource(
-    country: json['country'] as String?,
-    region: json['region'] as String?,
-    city: json['city'] as String?,
-    timezone: json['timezone'] as String?,
-  ), json);
+  factory WebSearchLocationResource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebSearchLocationResource(
+            country: json['country'] as String?,
+            region: json['region'] as String?,
+            city: json['city'] as String?,
+            timezone: json['timezone'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'country': country,
-    'region': region,
-    'city': city,
-    'timezone': timezone,
-  };
+        'country': country,
+        'region': region,
+        'city': city,
+        'timezone': timezone,
+      };
 }

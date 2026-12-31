@@ -5,13 +5,16 @@ part of 'chat_chat_completion_message.dart';
 
 // chat_chat_completion_message domain models
 /// Optional object value serialized in the `image_url` wire field.
-class ChatCompletionMessageListDataItemContentPartsItemImageUrl implements SdkJsonModel {
+class ChatCompletionMessageListDataItemContentPartsItemImageUrl
+    implements SdkJsonModel {
   /// Required `string` value serialized in the `url` wire field.
   final String url;
+
   /// Optional `string` value serialized in the `detail` wire field.
   final String? detail;
 
-  const ChatCompletionMessageListDataItemContentPartsItemImageUrl({required this.url, this.detail});
+  const ChatCompletionMessageListDataItemContentPartsItemImageUrl(
+      {required this.url, this.detail});
 
   ChatCompletionMessageListDataItemContentPartsItemImageUrl Function({
     String url,
@@ -21,32 +24,41 @@ class ChatCompletionMessageListDataItemContentPartsItemImageUrl implements SdkJs
   ChatCompletionMessageListDataItemContentPartsItemImageUrl _copyWith({
     Object? url = sdkOmittedValue,
     Object? detail = sdkOmittedValue,
-  }) => ChatCompletionMessageListDataItemContentPartsItemImageUrl(
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    detail: identical(detail, sdkOmittedValue) ? this.detail : detail as String?,
-  );
+  }) =>
+      ChatCompletionMessageListDataItemContentPartsItemImageUrl(
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        detail: identical(detail, sdkOmittedValue)
+            ? this.detail
+            : detail as String?,
+      );
 
-  factory ChatCompletionMessageListDataItemContentPartsItemImageUrl.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ChatCompletionMessageListDataItemContentPartsItemImageUrl(
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    detail: json['detail'] as String?,
-  ), json);
+  factory ChatCompletionMessageListDataItemContentPartsItemImageUrl.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ChatCompletionMessageListDataItemContentPartsItemImageUrl(
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            detail: json['detail'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'url': url,
-    if (detail case final value?) 'detail': value,
-  };
+        'url': url,
+        if (detail case final value?) 'detail': value,
+      };
 }
 
 /// Optional object value serialized in the `input_audio` wire field.
-class ChatCompletionMessageListDataItemContentPartsItemInputAudio implements SdkJsonModel {
+class ChatCompletionMessageListDataItemContentPartsItemInputAudio
+    implements SdkJsonModel {
   /// Required `string` value serialized in the `data` wire field.
   final String data;
+
   /// Required `string` value serialized in the `format` wire field.
   final String format;
 
-  const ChatCompletionMessageListDataItemContentPartsItemInputAudio({required this.data, required this.format});
+  const ChatCompletionMessageListDataItemContentPartsItemInputAudio(
+      {required this.data, required this.format});
 
   ChatCompletionMessageListDataItemContentPartsItemInputAudio Function({
     String data,
@@ -56,34 +68,43 @@ class ChatCompletionMessageListDataItemContentPartsItemInputAudio implements Sdk
   ChatCompletionMessageListDataItemContentPartsItemInputAudio _copyWith({
     Object? data = sdkOmittedValue,
     Object? format = sdkOmittedValue,
-  }) => ChatCompletionMessageListDataItemContentPartsItemInputAudio(
-    data: identical(data, sdkOmittedValue) ? this.data : data as String,
-    format: identical(format, sdkOmittedValue) ? this.format : format as String,
-  );
+  }) =>
+      ChatCompletionMessageListDataItemContentPartsItemInputAudio(
+        data: identical(data, sdkOmittedValue) ? this.data : data as String,
+        format:
+            identical(format, sdkOmittedValue) ? this.format : format as String,
+      );
 
-  factory ChatCompletionMessageListDataItemContentPartsItemInputAudio.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ChatCompletionMessageListDataItemContentPartsItemInputAudio(
-    data: sdkRequired<String>(json['data'] as String?, 'data'),
-    format: sdkRequired<String>(json['format'] as String?, 'format'),
-  ), json);
+  factory ChatCompletionMessageListDataItemContentPartsItemInputAudio.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ChatCompletionMessageListDataItemContentPartsItemInputAudio(
+            data: sdkRequired<String>(json['data'] as String?, 'data'),
+            format: sdkRequired<String>(json['format'] as String?, 'format'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'data': data,
-    'format': format,
-  };
+        'data': data,
+        'format': format,
+      };
 }
 
 /// Optional object value serialized in the `file` wire field.
-class ChatCompletionMessageListDataItemContentPartsItemFile implements SdkJsonModel {
+class ChatCompletionMessageListDataItemContentPartsItemFile
+    implements SdkJsonModel {
   /// Optional `string` value serialized in the `file_data` wire field.
   final String? fileData;
+
   /// Optional `string` value serialized in the `filename` wire field.
   final String? filename;
+
   /// Optional `string` value serialized in the `file_id` wire field.
   final String? fileId;
 
-  const ChatCompletionMessageListDataItemContentPartsItemFile({this.fileData, this.filename, this.fileId});
+  const ChatCompletionMessageListDataItemContentPartsItemFile(
+      {this.fileData, this.filename, this.fileId});
 
   ChatCompletionMessageListDataItemContentPartsItemFile Function({
     String? fileData,
@@ -95,37 +116,52 @@ class ChatCompletionMessageListDataItemContentPartsItemFile implements SdkJsonMo
     Object? fileData = sdkOmittedValue,
     Object? filename = sdkOmittedValue,
     Object? fileId = sdkOmittedValue,
-  }) => ChatCompletionMessageListDataItemContentPartsItemFile(
-    fileData: identical(fileData, sdkOmittedValue) ? this.fileData : fileData as String?,
-    filename: identical(filename, sdkOmittedValue) ? this.filename : filename as String?,
-    fileId: identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String?,
-  );
+  }) =>
+      ChatCompletionMessageListDataItemContentPartsItemFile(
+        fileData: identical(fileData, sdkOmittedValue)
+            ? this.fileData
+            : fileData as String?,
+        filename: identical(filename, sdkOmittedValue)
+            ? this.filename
+            : filename as String?,
+        fileId: identical(fileId, sdkOmittedValue)
+            ? this.fileId
+            : fileId as String?,
+      );
 
-  factory ChatCompletionMessageListDataItemContentPartsItemFile.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ChatCompletionMessageListDataItemContentPartsItemFile(
-    fileData: json['file_data'] as String?,
-    filename: json['filename'] as String?,
-    fileId: json['file_id'] as String?,
-  ), json);
+  factory ChatCompletionMessageListDataItemContentPartsItemFile.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ChatCompletionMessageListDataItemContentPartsItemFile(
+            fileData: json['file_data'] as String?,
+            filename: json['filename'] as String?,
+            fileId: json['file_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (fileData case final value?) 'file_data': value,
-    if (filename case final value?) 'filename': value,
-    if (fileId case final value?) 'file_id': value,
-  };
+        if (fileData case final value?) 'file_data': value,
+        if (filename case final value?) 'filename': value,
+        if (fileId case final value?) 'file_id': value,
+      };
 }
 
 /// Required object value serialized in the `content_parts[]` wire field.
-class ChatCompletionMessageListDataItemContentPartsItem implements SdkJsonModel {
+class ChatCompletionMessageListDataItemContentPartsItem
+    implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final ChatCompletionMessageListDataItemContentPartsItemType type;
+
   /// Optional `string` value serialized in the `text` wire field.
   final String? text;
+
   /// Optional object value serialized in the `image_url` wire field.
   final ChatCompletionMessageListDataItemContentPartsItemImageUrl? imageUrl;
+
   /// Optional object value serialized in the `input_audio` wire field.
   final ChatCompletionMessageListDataItemContentPartsItemInputAudio? inputAudio;
+
   /// Optional object value serialized in the `file` wire field.
   final ChatCompletionMessageListDataItemContentPartsItemFile? file;
 
@@ -151,60 +187,83 @@ class ChatCompletionMessageListDataItemContentPartsItem implements SdkJsonModel 
     Object? imageUrl = sdkOmittedValue,
     Object? inputAudio = sdkOmittedValue,
     Object? file = sdkOmittedValue,
-  }) => ChatCompletionMessageListDataItemContentPartsItem(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ChatCompletionMessageListDataItemContentPartsItemType,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String?,
-    imageUrl: identical(
-      imageUrl,
-      sdkOmittedValue,
-    ) ? this.imageUrl : imageUrl as ChatCompletionMessageListDataItemContentPartsItemImageUrl?,
-    inputAudio: identical(
-      inputAudio,
-      sdkOmittedValue,
-    ) ? this.inputAudio : inputAudio as ChatCompletionMessageListDataItemContentPartsItemInputAudio?,
-    file: identical(file, sdkOmittedValue) ? this.file : file as ChatCompletionMessageListDataItemContentPartsItemFile?,
-  );
+  }) =>
+      ChatCompletionMessageListDataItemContentPartsItem(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ChatCompletionMessageListDataItemContentPartsItemType,
+        text: identical(text, sdkOmittedValue) ? this.text : text as String?,
+        imageUrl: identical(
+          imageUrl,
+          sdkOmittedValue,
+        )
+            ? this.imageUrl
+            : imageUrl
+                as ChatCompletionMessageListDataItemContentPartsItemImageUrl?,
+        inputAudio: identical(
+          inputAudio,
+          sdkOmittedValue,
+        )
+            ? this.inputAudio
+            : inputAudio
+                as ChatCompletionMessageListDataItemContentPartsItemInputAudio?,
+        file: identical(file, sdkOmittedValue)
+            ? this.file
+            : file as ChatCompletionMessageListDataItemContentPartsItemFile?,
+      );
 
-  factory ChatCompletionMessageListDataItemContentPartsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ChatCompletionMessageListDataItemContentPartsItem(
-    type: sdkRequired<ChatCompletionMessageListDataItemContentPartsItemType>(
-      json['type'] != null
-        ? ChatCompletionMessageListDataItemContentPartsItemType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    text: json['text'] as String?,
-    imageUrl: json['image_url'] != null ? ChatCompletionMessageListDataItemContentPartsItemImageUrl.fromJson(
-      json['image_url'] as Map<String, dynamic>
-    ) : null,
-    inputAudio: json['input_audio'] != null ? ChatCompletionMessageListDataItemContentPartsItemInputAudio.fromJson(
-      json['input_audio'] as Map<String, dynamic>
-    ) : null,
-    file: json['file'] != null
-      ? ChatCompletionMessageListDataItemContentPartsItemFile.fromJson(json['file'] as Map<String, dynamic>)
-      : null,
-  ), json);
+  factory ChatCompletionMessageListDataItemContentPartsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ChatCompletionMessageListDataItemContentPartsItem(
+            type: sdkRequired<
+                ChatCompletionMessageListDataItemContentPartsItemType>(
+              json['type'] != null
+                  ? ChatCompletionMessageListDataItemContentPartsItemType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            text: json['text'] as String?,
+            imageUrl: json['image_url'] != null
+                ? ChatCompletionMessageListDataItemContentPartsItemImageUrl
+                    .fromJson(json['image_url'] as Map<String, dynamic>)
+                : null,
+            inputAudio: json['input_audio'] != null
+                ? ChatCompletionMessageListDataItemContentPartsItemInputAudio
+                    .fromJson(json['input_audio'] as Map<String, dynamic>)
+                : null,
+            file: json['file'] != null
+                ? ChatCompletionMessageListDataItemContentPartsItemFile
+                    .fromJson(json['file'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (text case final value?) 'text': value,
-    if (imageUrl case final value?) 'image_url': value.toJson(),
-    if (inputAudio case final value?) 'input_audio': value.toJson(),
-    if (file case final value?) 'file': value.toJson(),
-  };
+        'type': type.toJson(),
+        if (text case final value?) 'text': value,
+        if (imageUrl case final value?) 'image_url': value.toJson(),
+        if (inputAudio case final value?) 'input_audio': value.toJson(),
+        if (file case final value?) 'file': value.toJson(),
+      };
 }
 
 /// Required object value serialized in the `data[]` wire field.
 class ChatCompletionMessageListDataItem implements SdkJsonModel {
   /// Required `string` value serialized in the `id` wire field.
   final String id;
+
   /// Required enumerated value serialized in the `role` wire field.
   final ChatCompletionMessageListDataItemRole role;
+
   /// Required `string` value serialized in the `content` wire field.
   final String? content;
+
   /// Required array value serialized in the `content_parts` wire field.
   final List<ChatCompletionMessageListDataItemContentPartsItem>? contentParts;
+
   /// Optional `string` value serialized in the `name` wire field.
   final String? name;
 
@@ -230,51 +289,71 @@ class ChatCompletionMessageListDataItem implements SdkJsonModel {
     Object? content = sdkOmittedValue,
     Object? contentParts = sdkOmittedValue,
     Object? name = sdkOmittedValue,
-  }) => ChatCompletionMessageListDataItem(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    role: identical(role, sdkOmittedValue) ? this.role : role as ChatCompletionMessageListDataItemRole,
-    content: identical(content, sdkOmittedValue) ? this.content : content as String?,
-    contentParts: identical(
-      contentParts,
-      sdkOmittedValue,
-    ) ? this.contentParts : contentParts as List<ChatCompletionMessageListDataItemContentPartsItem>?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-  );
+  }) =>
+      ChatCompletionMessageListDataItem(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        role: identical(role, sdkOmittedValue)
+            ? this.role
+            : role as ChatCompletionMessageListDataItemRole,
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as String?,
+        contentParts: identical(
+          contentParts,
+          sdkOmittedValue,
+        )
+            ? this.contentParts
+            : contentParts
+                as List<ChatCompletionMessageListDataItemContentPartsItem>?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+      );
 
-  factory ChatCompletionMessageListDataItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ChatCompletionMessageListDataItem(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    role: sdkRequired<ChatCompletionMessageListDataItemRole>(
-      json['role'] != null ? ChatCompletionMessageListDataItemRole.fromJson(json['role'] as String) : null,
-      'role',
-    ),
-    content: json['content'] as String?,
-    contentParts: (json['content_parts'] as List?)?.map(
-      (e) => ChatCompletionMessageListDataItemContentPartsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    name: json['name'] as String?,
-  ), json);
+  factory ChatCompletionMessageListDataItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ChatCompletionMessageListDataItem(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            role: sdkRequired<ChatCompletionMessageListDataItemRole>(
+              json['role'] != null
+                  ? ChatCompletionMessageListDataItemRole.fromJson(
+                      json['role'] as String)
+                  : null,
+              'role',
+            ),
+            content: json['content'] as String?,
+            contentParts: (json['content_parts'] as List?)
+                ?.map((e) =>
+                    ChatCompletionMessageListDataItemContentPartsItem.fromJson(
+                        e as Map<String, dynamic>))
+                .toList(),
+            name: json['name'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'role': role.toJson(),
-    'content': content,
-    'content_parts': contentParts?.map((item) => item.toJson()).toList(),
-    if (name case final value?) 'name': value,
-  };
+        'id': id,
+        'role': role.toJson(),
+        'content': content,
+        'content_parts': contentParts?.map((item) => item.toJson()).toList(),
+        if (name case final value?) 'name': value,
+      };
 }
 
 /// An object representing a list of chat completion messages.
 class ChatCompletionMessageList implements SdkJsonModel {
   /// The type of this object. It is always set to "list".
   final ChatCompletionMessageListObject object;
+
   /// An array of chat completion message objects.
   final List<ChatCompletionMessageListDataItem> data;
+
   /// The identifier of the first chat message in the data array.
   final String? firstId;
+
   /// The identifier of the last chat message in the data array.
   final String? lastId;
+
   /// Indicates whether there are more chat messages available.
   final bool hasMore;
 
@@ -300,36 +379,54 @@ class ChatCompletionMessageList implements SdkJsonModel {
     Object? firstId = sdkOmittedValue,
     Object? lastId = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
-  }) => ChatCompletionMessageList(
-    object: identical(object, sdkOmittedValue) ? this.object : object as ChatCompletionMessageListObject,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<ChatCompletionMessageListDataItem>,
-    firstId: identical(firstId, sdkOmittedValue) ? this.firstId : firstId as String?,
-    lastId: identical(lastId, sdkOmittedValue) ? this.lastId : lastId as String?,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool,
-  );
+  }) =>
+      ChatCompletionMessageList(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as ChatCompletionMessageListObject,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<ChatCompletionMessageListDataItem>,
+        firstId: identical(firstId, sdkOmittedValue)
+            ? this.firstId
+            : firstId as String?,
+        lastId: identical(lastId, sdkOmittedValue)
+            ? this.lastId
+            : lastId as String?,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool,
+      );
 
-  factory ChatCompletionMessageList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ChatCompletionMessageList(
-    object: sdkRequired<ChatCompletionMessageListObject>(
-      json['object'] != null ? ChatCompletionMessageListObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    data: sdkRequired<List<ChatCompletionMessageListDataItem>>(
-      (json['data'] as List?)?.map(
-        (e) => ChatCompletionMessageListDataItem.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'data',
-    ),
-    firstId: json['first_id'] as String?,
-    lastId: json['last_id'] as String?,
-    hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
-  ), json);
+  factory ChatCompletionMessageList.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ChatCompletionMessageList(
+            object: sdkRequired<ChatCompletionMessageListObject>(
+              json['object'] != null
+                  ? ChatCompletionMessageListObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            data: sdkRequired<List<ChatCompletionMessageListDataItem>>(
+              (json['data'] as List?)
+                  ?.map((e) => ChatCompletionMessageListDataItem.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'data',
+            ),
+            firstId: json['first_id'] as String?,
+            lastId: json['last_id'] as String?,
+            hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'data': data.map((item) => item.toJson()).toList(),
-    'first_id': firstId,
-    'last_id': lastId,
-    'has_more': hasMore,
-  };
+        'object': object.toJson(),
+        'data': data.map((item) => item.toJson()).toList(),
+        'first_id': firstId,
+        'last_id': lastId,
+        'has_more': hasMore,
+      };
 }

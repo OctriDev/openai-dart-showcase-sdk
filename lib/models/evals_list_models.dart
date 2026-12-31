@@ -5,7 +5,6 @@ part of 'evals_list.dart';
 
 // evals_list domain models
 final class ListEvalsOrder {
-
   final String value;
 
   const ListEvalsOrder._(this.value);
@@ -17,16 +16,18 @@ final class ListEvalsOrder {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ListEvalsOrder && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ListEvalsOrder && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class ListEvalsOrderBy {
-
   final String value;
 
   const ListEvalsOrderBy._(this.value);
@@ -38,10 +39,13 @@ final class ListEvalsOrderBy {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ListEvalsOrderBy && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ListEvalsOrderBy && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

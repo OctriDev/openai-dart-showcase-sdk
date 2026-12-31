@@ -8,15 +8,19 @@ part of 'sessions.dart';
 class WorkflowParam implements SdkJsonModel {
   /// Identifier for the workflow invoked by the session.
   final String id;
+
   /// Specific workflow version to run. Defaults to the latest deployed version.
   final String? version;
+
   /// State variables forwarded to the workflow. Keys may be up to 64 characters, values must be primitive types, and
   /// the map defaults to an empty object.
   final Map<String, WorkflowParamStateVariablesValue>? stateVariables;
+
   /// Optional tracing overrides for the workflow invocation. When omitted, tracing is enabled by default.
   final WorkflowTracingParam? tracing;
 
-  const WorkflowParam({required this.id, this.version, this.stateVariables, this.tracing});
+  const WorkflowParam(
+      {required this.id, this.version, this.stateVariables, this.tracing});
 
   WorkflowParam Function({
     String id,
@@ -30,32 +34,46 @@ class WorkflowParam implements SdkJsonModel {
     Object? version = sdkOmittedValue,
     Object? stateVariables = sdkOmittedValue,
     Object? tracing = sdkOmittedValue,
-  }) => WorkflowParam(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    version: identical(version, sdkOmittedValue) ? this.version : version as String?,
-    stateVariables: identical(
-      stateVariables,
-      sdkOmittedValue,
-    ) ? this.stateVariables : stateVariables as Map<String, WorkflowParamStateVariablesValue>?,
-    tracing: identical(tracing, sdkOmittedValue) ? this.tracing : tracing as WorkflowTracingParam?,
-  );
+  }) =>
+      WorkflowParam(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        version: identical(version, sdkOmittedValue)
+            ? this.version
+            : version as String?,
+        stateVariables: identical(
+          stateVariables,
+          sdkOmittedValue,
+        )
+            ? this.stateVariables
+            : stateVariables as Map<String, WorkflowParamStateVariablesValue>?,
+        tracing: identical(tracing, sdkOmittedValue)
+            ? this.tracing
+            : tracing as WorkflowTracingParam?,
+      );
 
-  factory WorkflowParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WorkflowParam(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    version: json['version'] as String?,
-    stateVariables: json['state_variables'] == null
-      ? null
-      : Map<String, dynamic>.from(json['state_variables'] as Map).map(
-      (key, value) => MapEntry(key, WorkflowParamStateVariablesValue.fromJson(value))
-    ),
-    tracing: json['tracing'] != null ? WorkflowTracingParam.fromJson(json['tracing'] as Map<String, dynamic>) : null,
-  ), json);
+  factory WorkflowParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      WorkflowParam(
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        version: json['version'] as String?,
+        stateVariables: json['state_variables'] == null
+            ? null
+            : Map<String, dynamic>.from(json['state_variables'] as Map).map(
+                (key, value) => MapEntry(
+                    key, WorkflowParamStateVariablesValue.fromJson(value))),
+        tracing: json['tracing'] != null
+            ? WorkflowTracingParam.fromJson(
+                json['tracing'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    if (version case final value?) 'version': value,
-    if (stateVariables case final value?) 'state_variables': value.map((key, value) => MapEntry(key, value.toJson())),
-    if (tracing case final value?) 'tracing': value.toJson(),
-  };
+        'id': id,
+        if (version case final value?) 'version': value,
+        if (stateVariables case final value?)
+          'state_variables':
+              value.map((key, value) => MapEntry(key, value.toJson())),
+        if (tracing case final value?) 'tracing': value.toJson(),
+      };
 }

@@ -7,24 +7,31 @@ part of 'realtime_realtime_response.dart';
 sealed class RealtimeResponseCreateParamsMaxOutputTokens extends SdkUnion {
   const RealtimeResponseCreateParamsMaxOutputTokens();
   factory RealtimeResponseCreateParamsMaxOutputTokens.fromJson(Object? json) {
-    if (json is num) { return RealtimeResponseCreateParamsMaxOutputTokensInt(json.toInt()); }
+    if (json is num) {
+      return RealtimeResponseCreateParamsMaxOutputTokensInt(json.toInt());
+    }
     try {
       return RealtimeResponseCreateParamsMaxOutputTokensInfModel(
-        RealtimeResponseCreateParamsMaxOutputTokensInf.fromJson(json as String)
-      );
+          RealtimeResponseCreateParamsMaxOutputTokensInf.fromJson(
+              json as String));
     } catch (_) {}
-    throw FormatException("No variant matched for RealtimeResponseCreateParamsMaxOutputTokens");
+    throw FormatException(
+        "No variant matched for RealtimeResponseCreateParamsMaxOutputTokens");
   }
 }
 
-final class RealtimeResponseCreateParamsMaxOutputTokensInt extends RealtimeResponseCreateParamsMaxOutputTokens {
+final class RealtimeResponseCreateParamsMaxOutputTokensInt
+    extends RealtimeResponseCreateParamsMaxOutputTokens {
   final int value;
   const RealtimeResponseCreateParamsMaxOutputTokensInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class RealtimeResponseCreateParamsMaxOutputTokensInfModel extends RealtimeResponseCreateParamsMaxOutputTokens {
+final class RealtimeResponseCreateParamsMaxOutputTokensInfModel
+    extends RealtimeResponseCreateParamsMaxOutputTokens {
   final RealtimeResponseCreateParamsMaxOutputTokensInf value;
   const RealtimeResponseCreateParamsMaxOutputTokensInfModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

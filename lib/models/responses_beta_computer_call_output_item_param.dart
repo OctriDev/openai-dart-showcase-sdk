@@ -8,18 +8,25 @@ part of 'responses_beta_computer.dart';
 class BetaComputerCallOutputItemParam implements SdkJsonModel {
   /// Optional API value serialized in the `agent` wire field.
   final BetaAgentTagParam? agent;
+
   /// Optional `string` value serialized in the `id` wire field.
   final String? id;
+
   /// The ID of the computer tool call that produced the output.
   final String callId;
+
   /// The type of the computer tool call output. Always `computer_call_output`.
   final BetaComputerCallOutputItemParamType type;
+
   /// A computer screenshot image used with the computer use tool.
   final BetaComputerScreenshotImage output;
+
   /// The safety checks reported by the API that have been acknowledged by the developer.
   final List<BetaComputerCallSafetyCheckParam>? acknowledgedSafetyChecks;
+
   /// Optional API value serialized in the `status` wire field.
   final BetaFunctionCallItemStatus? status;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -52,50 +59,79 @@ class BetaComputerCallOutputItemParam implements SdkJsonModel {
     Object? output = sdkOmittedValue,
     Object? acknowledgedSafetyChecks = sdkOmittedValue,
     Object? status = sdkOmittedValue,
-  }) => BetaComputerCallOutputItemParam(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as BetaAgentTagParam?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    callId: identical(callId, sdkOmittedValue) ? this.callId : callId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaComputerCallOutputItemParamType,
-    output: identical(output, sdkOmittedValue) ? this.output : output as BetaComputerScreenshotImage,
-    acknowledgedSafetyChecks: identical(
-      acknowledgedSafetyChecks,
-      sdkOmittedValue,
-    ) ? this.acknowledgedSafetyChecks : acknowledgedSafetyChecks as List<BetaComputerCallSafetyCheckParam>?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as BetaFunctionCallItemStatus?,
-    clear: clear,
-  );
+  }) =>
+      BetaComputerCallOutputItemParam(
+        agent: identical(agent, sdkOmittedValue)
+            ? this.agent
+            : agent as BetaAgentTagParam?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        callId:
+            identical(callId, sdkOmittedValue) ? this.callId : callId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaComputerCallOutputItemParamType,
+        output: identical(output, sdkOmittedValue)
+            ? this.output
+            : output as BetaComputerScreenshotImage,
+        acknowledgedSafetyChecks: identical(
+          acknowledgedSafetyChecks,
+          sdkOmittedValue,
+        )
+            ? this.acknowledgedSafetyChecks
+            : acknowledgedSafetyChecks
+                as List<BetaComputerCallSafetyCheckParam>?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as BetaFunctionCallItemStatus?,
+        clear: clear,
+      );
 
   factory BetaComputerCallOutputItemParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaComputerCallOutputItemParam(
-    agent: json['agent'] != null ? BetaAgentTagParam.fromJson(json['agent'] as Map<String, dynamic>) : null,
-    id: json['id'] as String?,
-    callId: sdkRequired<String>(json['call_id'] as String?, 'call_id'),
-    type: sdkRequired<BetaComputerCallOutputItemParamType>(
-      json['type'] != null ? BetaComputerCallOutputItemParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    output: sdkRequired<BetaComputerScreenshotImage>(
-      json['output'] != null ? BetaComputerScreenshotImage.fromJson(json['output'] as Map<String, dynamic>) : null,
-      'output',
-    ),
-    acknowledgedSafetyChecks: (json['acknowledged_safety_checks'] as List?)?.map(
-      (e) => BetaComputerCallSafetyCheckParam.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    status: json['status'] != null ? BetaFunctionCallItemStatus.fromJson(json['status'] as String) : null,
-  ), json);
+      sdkKeepRawJson(
+          BetaComputerCallOutputItemParam(
+            agent: json['agent'] != null
+                ? BetaAgentTagParam.fromJson(
+                    json['agent'] as Map<String, dynamic>)
+                : null,
+            id: json['id'] as String?,
+            callId: sdkRequired<String>(json['call_id'] as String?, 'call_id'),
+            type: sdkRequired<BetaComputerCallOutputItemParamType>(
+              json['type'] != null
+                  ? BetaComputerCallOutputItemParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            output: sdkRequired<BetaComputerScreenshotImage>(
+              json['output'] != null
+                  ? BetaComputerScreenshotImage.fromJson(
+                      json['output'] as Map<String, dynamic>)
+                  : null,
+              'output',
+            ),
+            acknowledgedSafetyChecks:
+                (json['acknowledged_safety_checks'] as List?)
+                    ?.map((e) => BetaComputerCallSafetyCheckParam.fromJson(
+                        e as Map<String, dynamic>))
+                    .toList(),
+            status: json['status'] != null
+                ? BetaFunctionCallItemStatus.fromJson(json['status'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'agent', 'id', 'acknowledged_safety_checks', 'status'}),
-    if (agent case final value?) 'agent': value.toJson(),
-    if (id case final value?) 'id': value,
-    'call_id': callId,
-    'type': type.toJson(),
-    'output': output.toJson(),
-    if (
-      acknowledgedSafetyChecks case final value?
-    ) 'acknowledged_safety_checks': value.map((item) => item.toJson()).toList(),
-    if (status case final value?) 'status': value.toJson(),
-  };
+        ...sdkClearedFields(clear,
+            const {'agent', 'id', 'acknowledged_safety_checks', 'status'}),
+        if (agent case final value?) 'agent': value.toJson(),
+        if (id case final value?) 'id': value,
+        'call_id': callId,
+        'type': type.toJson(),
+        'output': output.toJson(),
+        if (acknowledgedSafetyChecks case final value?)
+          'acknowledged_safety_checks':
+              value.map((item) => item.toJson()).toList(),
+        if (status case final value?) 'status': value.toJson(),
+      };
 }

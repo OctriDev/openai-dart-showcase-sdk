@@ -9,16 +9,22 @@ part of 'live_live_decision.dart';
 class LiveDecisionEvent implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final LiveDecisionEventType type;
+
   /// The unique ID of this Live server event.
   final String eventId;
+
   /// Required `string` value serialized in the `delegation_id` wire field.
   final String? delegationId;
+
   /// Required `string` value serialized in the `trigger_id` wire field.
   final String? triggerId;
+
   /// Required enumerated value serialized in the `source_event_type` wire field.
   final LiveDecisionEventSourceEventType? sourceEventType;
+
   /// Required `string` value serialized in the `source_event_id` wire field.
   final String? sourceEventId;
+
   /// Required object value serialized in the `event` wire field.
   final LiveDecisionCompleted event;
 
@@ -50,45 +56,70 @@ class LiveDecisionEvent implements SdkJsonModel {
     Object? sourceEventType = sdkOmittedValue,
     Object? sourceEventId = sdkOmittedValue,
     Object? event = sdkOmittedValue,
-  }) => LiveDecisionEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveDecisionEventType,
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String,
-    delegationId: identical(delegationId, sdkOmittedValue) ? this.delegationId : delegationId as String?,
-    triggerId: identical(triggerId, sdkOmittedValue) ? this.triggerId : triggerId as String?,
-    sourceEventType: identical(
-      sourceEventType,
-      sdkOmittedValue,
-    ) ? this.sourceEventType : sourceEventType as LiveDecisionEventSourceEventType?,
-    sourceEventId: identical(sourceEventId, sdkOmittedValue) ? this.sourceEventId : sourceEventId as String?,
-    event: identical(event, sdkOmittedValue) ? this.event : event as LiveDecisionCompleted,
-  );
+  }) =>
+      LiveDecisionEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveDecisionEventType,
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String,
+        delegationId: identical(delegationId, sdkOmittedValue)
+            ? this.delegationId
+            : delegationId as String?,
+        triggerId: identical(triggerId, sdkOmittedValue)
+            ? this.triggerId
+            : triggerId as String?,
+        sourceEventType: identical(
+          sourceEventType,
+          sdkOmittedValue,
+        )
+            ? this.sourceEventType
+            : sourceEventType as LiveDecisionEventSourceEventType?,
+        sourceEventId: identical(sourceEventId, sdkOmittedValue)
+            ? this.sourceEventId
+            : sourceEventId as String?,
+        event: identical(event, sdkOmittedValue)
+            ? this.event
+            : event as LiveDecisionCompleted,
+      );
 
-  factory LiveDecisionEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveDecisionEvent(
-    type: sdkRequired<LiveDecisionEventType>(
-      json['type'] != null ? LiveDecisionEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    eventId: sdkRequired<String>(json['event_id'] as String?, 'event_id'),
-    delegationId: json['delegation_id'] as String?,
-    triggerId: json['trigger_id'] as String?,
-    sourceEventType: json['source_event_type'] != null
-      ? LiveDecisionEventSourceEventType.fromJson(json['source_event_type'] as String)
-      : null,
-    sourceEventId: json['source_event_id'] as String?,
-    event: sdkRequired<LiveDecisionCompleted>(
-      json['event'] != null ? LiveDecisionCompleted.fromJson(json['event'] as Map<String, dynamic>) : null,
-      'event',
-    ),
-  ), json);
+  factory LiveDecisionEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveDecisionEvent(
+            type: sdkRequired<LiveDecisionEventType>(
+              json['type'] != null
+                  ? LiveDecisionEventType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            eventId:
+                sdkRequired<String>(json['event_id'] as String?, 'event_id'),
+            delegationId: json['delegation_id'] as String?,
+            triggerId: json['trigger_id'] as String?,
+            sourceEventType: json['source_event_type'] != null
+                ? LiveDecisionEventSourceEventType.fromJson(
+                    json['source_event_type'] as String)
+                : null,
+            sourceEventId: json['source_event_id'] as String?,
+            event: sdkRequired<LiveDecisionCompleted>(
+              json['event'] != null
+                  ? LiveDecisionCompleted.fromJson(
+                      json['event'] as Map<String, dynamic>)
+                  : null,
+              'event',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'event_id': eventId,
-    'delegation_id': delegationId,
-    'trigger_id': triggerId,
-    'source_event_type': sourceEventType?.toJson(),
-    'source_event_id': sourceEventId,
-    'event': event.toJson(),
-  };
+        'type': type.toJson(),
+        'event_id': eventId,
+        'delegation_id': delegationId,
+        'trigger_id': triggerId,
+        'source_event_type': sourceEventType?.toJson(),
+        'source_event_id': sourceEventId,
+        'event': event.toJson(),
+      };
 }

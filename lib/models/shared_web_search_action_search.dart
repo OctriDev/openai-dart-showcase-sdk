@@ -8,10 +8,12 @@ part of 'shared_web.dart';
 class WebSearchActionSearchSourcesItem implements SdkJsonModel {
   /// The type of source. Always `url`.
   final WebSearchActionSearchSourcesItemType type;
+
   /// The URL of the source.
   final String url;
 
-  const WebSearchActionSearchSourcesItem({required this.type, required this.url});
+  const WebSearchActionSearchSourcesItem(
+      {required this.type, required this.url});
 
   WebSearchActionSearchSourcesItem Function({
     WebSearchActionSearchSourcesItemType type,
@@ -21,39 +23,52 @@ class WebSearchActionSearchSourcesItem implements SdkJsonModel {
   WebSearchActionSearchSourcesItem _copyWith({
     Object? type = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => WebSearchActionSearchSourcesItem(
-    type: identical(type, sdkOmittedValue) ? this.type : type as WebSearchActionSearchSourcesItemType,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-  );
+  }) =>
+      WebSearchActionSearchSourcesItem(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as WebSearchActionSearchSourcesItemType,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+      );
 
-  factory WebSearchActionSearchSourcesItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebSearchActionSearchSourcesItem(
-    type: sdkRequired<WebSearchActionSearchSourcesItemType>(
-      json['type'] != null ? WebSearchActionSearchSourcesItemType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+  factory WebSearchActionSearchSourcesItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebSearchActionSearchSourcesItem(
+            type: sdkRequired<WebSearchActionSearchSourcesItemType>(
+              json['type'] != null
+                  ? WebSearchActionSearchSourcesItemType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'url': url,
-  };
+        'type': type.toJson(),
+        'url': url,
+      };
 }
 
 /// Action type "search" - Performs a web search query.
 class WebSearchActionSearch implements SdkJsonModel {
   /// The action type.
   final WebSearchActionSearchType type;
+
   /// The search query.
   final String? query;
+
   /// The search queries.
   final List<String>? queries;
+
   /// The sources used in the search.
   final List<WebSearchActionSearchSourcesItem>? sources;
 
-  const WebSearchActionSearch({required this.type, this.query, this.queries, this.sources});
+  const WebSearchActionSearch(
+      {required this.type, this.query, this.queries, this.sources});
 
   WebSearchActionSearch Function({
     WebSearchActionSearchType type,
@@ -67,30 +82,46 @@ class WebSearchActionSearch implements SdkJsonModel {
     Object? query = sdkOmittedValue,
     Object? queries = sdkOmittedValue,
     Object? sources = sdkOmittedValue,
-  }) => WebSearchActionSearch(
-    type: identical(type, sdkOmittedValue) ? this.type : type as WebSearchActionSearchType,
-    query: identical(query, sdkOmittedValue) ? this.query : query as String?,
-    queries: identical(queries, sdkOmittedValue) ? this.queries : queries as List<String>?,
-    sources: identical(sources, sdkOmittedValue) ? this.sources : sources as List<WebSearchActionSearchSourcesItem>?,
-  );
+  }) =>
+      WebSearchActionSearch(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as WebSearchActionSearchType,
+        query:
+            identical(query, sdkOmittedValue) ? this.query : query as String?,
+        queries: identical(queries, sdkOmittedValue)
+            ? this.queries
+            : queries as List<String>?,
+        sources: identical(sources, sdkOmittedValue)
+            ? this.sources
+            : sources as List<WebSearchActionSearchSourcesItem>?,
+      );
 
-  factory WebSearchActionSearch.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebSearchActionSearch(
-    type: sdkRequired<WebSearchActionSearchType>(
-      json['type'] != null ? WebSearchActionSearchType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    query: json['query'] as String?,
-    queries: (json['queries'] as List?)?.map((e) => e as String).toList(),
-    sources: (json['sources'] as List?)?.map(
-      (e) => WebSearchActionSearchSourcesItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory WebSearchActionSearch.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebSearchActionSearch(
+            type: sdkRequired<WebSearchActionSearchType>(
+              json['type'] != null
+                  ? WebSearchActionSearchType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            query: json['query'] as String?,
+            queries:
+                (json['queries'] as List?)?.map((e) => e as String).toList(),
+            sources: (json['sources'] as List?)
+                ?.map((e) => WebSearchActionSearchSourcesItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (query case final value?) 'query': value,
-    if (queries case final value?) 'queries': value,
-    if (sources case final value?) 'sources': value.map((item) => item.toJson()).toList(),
-  };
+        'type': type.toJson(),
+        if (query case final value?) 'query': value,
+        if (queries case final value?) 'queries': value,
+        if (sources case final value?)
+          'sources': value.map((item) => item.toJson()).toList(),
+      };
 }

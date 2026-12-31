@@ -14,15 +14,20 @@ class BetaAgentTag implements SdkJsonModel {
   BetaAgentTag Function({String agentName}) get copyWith => _copyWith;
 
   BetaAgentTag _copyWith({Object? agentName = sdkOmittedValue}) => BetaAgentTag(
-    agentName: identical(agentName, sdkOmittedValue) ? this.agentName : agentName as String,
-  );
+        agentName: identical(agentName, sdkOmittedValue)
+            ? this.agentName
+            : agentName as String,
+      );
 
-  factory BetaAgentTag.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaAgentTag(
-    agentName: sdkRequired<String>(json['agent_name'] as String?, 'agent_name'),
-  ), json);
+  factory BetaAgentTag.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      BetaAgentTag(
+        agentName:
+            sdkRequired<String>(json['agent_name'] as String?, 'agent_name'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'agent_name': agentName,
-  };
+        'agent_name': agentName,
+      };
 }

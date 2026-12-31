@@ -11,26 +11,34 @@ class BetaContainerNetworkPolicyDisabledParam implements SdkJsonModel {
 
   const BetaContainerNetworkPolicyDisabledParam({required this.type});
 
-  BetaContainerNetworkPolicyDisabledParam Function({
-    BetaContainerNetworkPolicyDisabledParamType type
-  }) get copyWith => _copyWith;
+  BetaContainerNetworkPolicyDisabledParam Function(
+          {BetaContainerNetworkPolicyDisabledParamType type})
+      get copyWith => _copyWith;
 
   BetaContainerNetworkPolicyDisabledParam _copyWith(
-    {Object? type = sdkOmittedValue}
-  ) => BetaContainerNetworkPolicyDisabledParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaContainerNetworkPolicyDisabledParamType,
-  );
+          {Object? type = sdkOmittedValue}) =>
+      BetaContainerNetworkPolicyDisabledParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaContainerNetworkPolicyDisabledParamType,
+      );
 
-  factory BetaContainerNetworkPolicyDisabledParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaContainerNetworkPolicyDisabledParam(
-    type: sdkRequired<BetaContainerNetworkPolicyDisabledParamType>(
-      json['type'] != null ? BetaContainerNetworkPolicyDisabledParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaContainerNetworkPolicyDisabledParam.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaContainerNetworkPolicyDisabledParam(
+            type: sdkRequired<BetaContainerNetworkPolicyDisabledParamType>(
+              json['type'] != null
+                  ? BetaContainerNetworkPolicyDisabledParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

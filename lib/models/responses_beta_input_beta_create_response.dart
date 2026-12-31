@@ -7,8 +7,13 @@ part of 'responses_beta_input.dart';
 sealed class BetaInputParam extends SdkUnion {
   const BetaInputParam();
   factory BetaInputParam.fromJson(Object? json) {
-    if (json is String) { return BetaInputParamString(json); }
-    if (json is List) { return BetaInputParamList(json.map((item) => BetaInputItem.fromJson(item)).toList()); }
+    if (json is String) {
+      return BetaInputParamString(json);
+    }
+    if (json is List) {
+      return BetaInputParamList(
+          json.map((item) => BetaInputItem.fromJson(item)).toList());
+    }
     throw FormatException("No variant matched for BetaInputParam");
   }
 }
@@ -16,11 +21,13 @@ sealed class BetaInputParam extends SdkUnion {
 final class BetaInputParamString extends BetaInputParam {
   final String value;
   const BetaInputParamString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class BetaInputParamList extends BetaInputParam {
   final List<BetaInputItem> value;
   const BetaInputParamList(this.value);
-  @override Object? toJson() => value.map((item) => item.toJson()).toList();
+  @override
+  Object? toJson() => value.map((item) => item.toJson()).toList();
 }

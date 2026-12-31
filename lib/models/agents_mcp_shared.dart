@@ -8,20 +8,28 @@ part of 'agents_mcp.dart';
 class McpCallItemResource implements SdkJsonModel {
   /// The item type. Always `mcp_call`.
   final McpCallItemResourceType type;
+
   /// The ID of the MCP call item.
   final String id;
+
   /// The ID of the turn that contains this item.
   final String turnId;
+
   /// The label of the MCP server.
   final String serverLabel;
+
   /// The name of the MCP tool.
   final String name;
+
   /// The arguments passed to the MCP tool.
   final dynamic arguments;
+
   /// The status of the MCP tool call.
   final FunctionCallStatusResource status;
+
   /// The output returned by the MCP tool, if any.
   final dynamic output;
+
   /// The error returned by the MCP tool, if any.
   final dynamic error;
 
@@ -59,92 +67,120 @@ class McpCallItemResource implements SdkJsonModel {
     Object? status = sdkOmittedValue,
     Object? output = sdkOmittedValue,
     Object? error = sdkOmittedValue,
-  }) => McpCallItemResource(
-    type: identical(type, sdkOmittedValue) ? this.type : type as McpCallItemResourceType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    turnId: identical(turnId, sdkOmittedValue) ? this.turnId : turnId as String,
-    serverLabel: identical(serverLabel, sdkOmittedValue) ? this.serverLabel : serverLabel as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    arguments: identical(arguments, sdkOmittedValue) ? this.arguments : arguments as dynamic,
-    status: identical(status, sdkOmittedValue) ? this.status : status as FunctionCallStatusResource,
-    output: identical(output, sdkOmittedValue) ? this.output : output as dynamic,
-    error: identical(error, sdkOmittedValue) ? this.error : error as dynamic,
-  );
+  }) =>
+      McpCallItemResource(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as McpCallItemResourceType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        turnId:
+            identical(turnId, sdkOmittedValue) ? this.turnId : turnId as String,
+        serverLabel: identical(serverLabel, sdkOmittedValue)
+            ? this.serverLabel
+            : serverLabel as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        arguments: identical(arguments, sdkOmittedValue)
+            ? this.arguments
+            : arguments as dynamic,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as FunctionCallStatusResource,
+        output: identical(output, sdkOmittedValue)
+            ? this.output
+            : output as dynamic,
+        error:
+            identical(error, sdkOmittedValue) ? this.error : error as dynamic,
+      );
 
-  factory McpCallItemResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(McpCallItemResource(
-    type: sdkRequired<McpCallItemResourceType>(
-      json['type'] != null ? McpCallItemResourceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    turnId: sdkRequired<String>(json['turn_id'] as String?, 'turn_id'),
-    serverLabel: sdkRequired<String>(json['server_label'] as String?, 'server_label'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    arguments: json['arguments'],
-    status: sdkRequired<FunctionCallStatusResource>(
-      json['status'] != null ? FunctionCallStatusResource.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    output: json['output'],
-    error: json['error'],
-  ), json);
+  factory McpCallItemResource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          McpCallItemResource(
+            type: sdkRequired<McpCallItemResourceType>(
+              json['type'] != null
+                  ? McpCallItemResourceType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            turnId: sdkRequired<String>(json['turn_id'] as String?, 'turn_id'),
+            serverLabel: sdkRequired<String>(
+                json['server_label'] as String?, 'server_label'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            arguments: json['arguments'],
+            status: sdkRequired<FunctionCallStatusResource>(
+              json['status'] != null
+                  ? FunctionCallStatusResource.fromJson(
+                      json['status'] as String)
+                  : null,
+              'status',
+            ),
+            output: json['output'],
+            error: json['error'],
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'turn_id': turnId,
-    'server_label': serverLabel,
-    'name': name,
-    'arguments': arguments,
-    'status': status.toJson(),
-    'output': output,
-    'error': error,
-  };
+        'type': type.toJson(),
+        'id': id,
+        'turn_id': turnId,
+        'server_label': serverLabel,
+        'name': name,
+        'arguments': arguments,
+        'status': status.toJson(),
+        'output': output,
+        'error': error,
+      };
 }
 
 /// Where outbound MCP HTTP connections originate.
 final class McpConnectionOriginParam {
-
   final String value;
 
   const McpConnectionOriginParam._(this.value);
 
-  factory McpConnectionOriginParam.fromJson(String value) => McpConnectionOriginParam._(value);
+  factory McpConnectionOriginParam.fromJson(String value) =>
+      McpConnectionOriginParam._(value);
 
   static const service = McpConnectionOriginParam._('service');
   static const environment = McpConnectionOriginParam._('environment');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is McpConnectionOriginParam && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is McpConnectionOriginParam && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Where outbound MCP HTTP connections originate.
 final class McpConnectionOriginResource {
-
   final String value;
 
   const McpConnectionOriginResource._(this.value);
 
-  factory McpConnectionOriginResource.fromJson(String value) => McpConnectionOriginResource._(value);
+  factory McpConnectionOriginResource.fromJson(String value) =>
+      McpConnectionOriginResource._(value);
 
   static const service = McpConnectionOriginResource._('service');
   static const environment = McpConnectionOriginResource._('environment');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is McpConnectionOriginResource && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is McpConnectionOriginResource && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 sealed class McpTransportResource extends SdkUnion {
@@ -153,20 +189,28 @@ sealed class McpTransportResource extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = McpTransportResourceHttp.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return McpTransportResourceHttpModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return McpTransportResourceHttpModel(value);
+        }
       } catch (_) {}
       try {
         final value = McpTransportResourceStdio.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return McpTransportResourceStdioModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return McpTransportResourceStdioModel(value);
+        }
       } catch (_) {}
     }
     try {
-      return McpTransportResourceHttpModel(McpTransportResourceHttp.fromJson(json as Map<String, dynamic>));
+      return McpTransportResourceHttpModel(
+          McpTransportResourceHttp.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return McpTransportResourceStdioModel(McpTransportResourceStdio.fromJson(json as Map<String, dynamic>));
+      return McpTransportResourceStdioModel(
+          McpTransportResourceStdio.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"http", "stdio"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"http", "stdio"}.contains(json["type"])) {
       return UnknownMcpTransportResource(json);
     }
     throw FormatException("No variant matched for McpTransportResource");
@@ -176,67 +220,90 @@ sealed class McpTransportResource extends SdkUnion {
 final class McpTransportResourceHttpModel extends McpTransportResource {
   final McpTransportResourceHttp value;
   const McpTransportResourceHttpModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class McpTransportResourceStdioModel extends McpTransportResource {
   final McpTransportResourceStdio value;
   const McpTransportResourceStdioModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [McpTransportResource] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownMcpTransportResource extends McpTransportResource {
   final Map<String, dynamic> raw;
   const UnknownMcpTransportResource(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 /// Connects to an MCP server over HTTP.
 class McpTransportResourceHttp implements SdkJsonModel {
   /// The type of the object. Always `http`.
   final McpTransportResourceHttpType type;
+
   /// The URL of the MCP server.
   final String serverUrl;
 
   const McpTransportResourceHttp({required this.type, required this.serverUrl});
 
-  McpTransportResourceHttp Function({McpTransportResourceHttpType type, String serverUrl}) get copyWith => _copyWith;
+  McpTransportResourceHttp Function(
+      {McpTransportResourceHttpType type,
+      String serverUrl}) get copyWith => _copyWith;
 
   McpTransportResourceHttp _copyWith({
     Object? type = sdkOmittedValue,
     Object? serverUrl = sdkOmittedValue,
-  }) => McpTransportResourceHttp(
-    type: identical(type, sdkOmittedValue) ? this.type : type as McpTransportResourceHttpType,
-    serverUrl: identical(serverUrl, sdkOmittedValue) ? this.serverUrl : serverUrl as String,
-  );
+  }) =>
+      McpTransportResourceHttp(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as McpTransportResourceHttpType,
+        serverUrl: identical(serverUrl, sdkOmittedValue)
+            ? this.serverUrl
+            : serverUrl as String,
+      );
 
-  factory McpTransportResourceHttp.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(McpTransportResourceHttp(
-    type: sdkRequired<McpTransportResourceHttpType>(
-      json['type'] != null ? McpTransportResourceHttpType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    serverUrl: sdkRequired<String>(json['server_url'] as String?, 'server_url'),
-  ), json);
+  factory McpTransportResourceHttp.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          McpTransportResourceHttp(
+            type: sdkRequired<McpTransportResourceHttpType>(
+              json['type'] != null
+                  ? McpTransportResourceHttpType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            serverUrl: sdkRequired<String>(
+                json['server_url'] as String?, 'server_url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'server_url': serverUrl,
-  };
+        'type': type.toJson(),
+        'server_url': serverUrl,
+      };
 }
 
 /// Starts an MCP server as a local process.
 class McpTransportResourceStdio implements SdkJsonModel {
   /// The type of the object. Always `stdio`.
   final McpTransportResourceStdioType type;
+
   /// The command used to start the MCP server.
   final String command;
+
   /// Arguments passed to the MCP server command.
   final List<String> args;
+
   /// The working directory used to start the MCP server.
   final String cwd;
+
   /// Environment variable names inherited from the execution environment.
   final List<String> envVars;
 
@@ -262,31 +329,49 @@ class McpTransportResourceStdio implements SdkJsonModel {
     Object? args = sdkOmittedValue,
     Object? cwd = sdkOmittedValue,
     Object? envVars = sdkOmittedValue,
-  }) => McpTransportResourceStdio(
-    type: identical(type, sdkOmittedValue) ? this.type : type as McpTransportResourceStdioType,
-    command: identical(command, sdkOmittedValue) ? this.command : command as String,
-    args: identical(args, sdkOmittedValue) ? this.args : args as List<String>,
-    cwd: identical(cwd, sdkOmittedValue) ? this.cwd : cwd as String,
-    envVars: identical(envVars, sdkOmittedValue) ? this.envVars : envVars as List<String>,
-  );
+  }) =>
+      McpTransportResourceStdio(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as McpTransportResourceStdioType,
+        command: identical(command, sdkOmittedValue)
+            ? this.command
+            : command as String,
+        args:
+            identical(args, sdkOmittedValue) ? this.args : args as List<String>,
+        cwd: identical(cwd, sdkOmittedValue) ? this.cwd : cwd as String,
+        envVars: identical(envVars, sdkOmittedValue)
+            ? this.envVars
+            : envVars as List<String>,
+      );
 
-  factory McpTransportResourceStdio.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(McpTransportResourceStdio(
-    type: sdkRequired<McpTransportResourceStdioType>(
-      json['type'] != null ? McpTransportResourceStdioType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    command: sdkRequired<String>(json['command'] as String?, 'command'),
-    args: sdkRequired<List<String>>((json['args'] as List?)?.map((e) => e as String).toList(), 'args'),
-    cwd: sdkRequired<String>(json['cwd'] as String?, 'cwd'),
-    envVars: sdkRequired<List<String>>((json['env_vars'] as List?)?.map((e) => e as String).toList(), 'env_vars'),
-  ), json);
+  factory McpTransportResourceStdio.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          McpTransportResourceStdio(
+            type: sdkRequired<McpTransportResourceStdioType>(
+              json['type'] != null
+                  ? McpTransportResourceStdioType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            command: sdkRequired<String>(json['command'] as String?, 'command'),
+            args: sdkRequired<List<String>>(
+                (json['args'] as List?)?.map((e) => e as String).toList(),
+                'args'),
+            cwd: sdkRequired<String>(json['cwd'] as String?, 'cwd'),
+            envVars: sdkRequired<List<String>>(
+                (json['env_vars'] as List?)?.map((e) => e as String).toList(),
+                'env_vars'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'command': command,
-    'args': args,
-    'cwd': cwd,
-    'env_vars': envVars,
-  };
+        'type': type.toJson(),
+        'command': command,
+        'args': args,
+        'cwd': cwd,
+        'env_vars': envVars,
+      };
 }

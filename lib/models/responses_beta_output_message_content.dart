@@ -10,22 +10,28 @@ sealed class BetaOutputMessageContent extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = BetaOutputTextContent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaOutputMessageContentText(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaOutputMessageContentText(value);
+        }
       } catch (_) {}
       try {
         final value = BetaRefusalContent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaOutputMessageContentRefusal(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaOutputMessageContentRefusal(value);
+        }
       } catch (_) {}
     }
     try {
-      return BetaOutputMessageContentText(BetaOutputTextContent.fromJson(json as Map<String, dynamic>));
+      return BetaOutputMessageContentText(
+          BetaOutputTextContent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return BetaOutputMessageContentRefusal(BetaRefusalContent.fromJson(json as Map<String, dynamic>));
+      return BetaOutputMessageContentRefusal(
+          BetaRefusalContent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {"output_text", "refusal"}.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"output_text", "refusal"}.contains(json["type"])) {
       return UnknownBetaOutputMessageContent(json);
     }
     throw FormatException("No variant matched for BetaOutputMessageContent");
@@ -35,19 +41,23 @@ sealed class BetaOutputMessageContent extends SdkUnion {
 final class BetaOutputMessageContentText extends BetaOutputMessageContent {
   final BetaOutputTextContent value;
   const BetaOutputMessageContentText(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaOutputMessageContentRefusal extends BetaOutputMessageContent {
   final BetaRefusalContent value;
   const BetaOutputMessageContentRefusal(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaOutputMessageContent] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownBetaOutputMessageContent extends BetaOutputMessageContent {
   final Map<String, dynamic> raw;
   const UnknownBetaOutputMessageContent(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

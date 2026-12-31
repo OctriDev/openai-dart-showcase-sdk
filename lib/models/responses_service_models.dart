@@ -6,7 +6,6 @@ part of 'responses_service.dart';
 // responses_service domain models
 /// Typed representation of the `ServiceTierEnum` API schema.
 final class ServiceTierEnum {
-
   final String value;
 
   const ServiceTierEnum._(this.value);
@@ -21,18 +20,24 @@ final class ServiceTierEnum {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ServiceTierEnum && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ServiceTierEnum && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 sealed class ServiceTierResponses extends SdkUnion {
   const ServiceTierResponses();
   factory ServiceTierResponses.fromJson(Object? json) {
-    try { return ServiceTierResponsesPresetModel(ServiceTierResponsesPreset.fromJson(json as String)); } catch (_) {}
+    try {
+      return ServiceTierResponsesPresetModel(
+          ServiceTierResponsesPreset.fromJson(json as String));
+    } catch (_) {}
     throw FormatException("No variant matched for ServiceTierResponses");
   }
 }
@@ -40,5 +45,6 @@ sealed class ServiceTierResponses extends SdkUnion {
 final class ServiceTierResponsesPresetModel extends ServiceTierResponses {
   final ServiceTierResponsesPreset value;
   const ServiceTierResponsesPresetModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

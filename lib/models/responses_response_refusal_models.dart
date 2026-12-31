@@ -8,14 +8,19 @@ part of 'responses_response_refusal.dart';
 class ResponseRefusalDeltaEvent implements SdkJsonModel {
   /// The type of the event. Always `response.refusal.delta`.
   final ResponseRefusalDeltaEventType type;
+
   /// The ID of the output item that the refusal text is added to.
   final String itemId;
+
   /// The index of the output item that the refusal text is added to.
   final int outputIndex;
+
   /// The index of the content part that the refusal text is added to.
   final int contentIndex;
+
   /// The refusal text that is added.
   final String delta;
+
   /// The sequence number of this event.
   final int sequenceNumber;
 
@@ -44,50 +49,74 @@ class ResponseRefusalDeltaEvent implements SdkJsonModel {
     Object? contentIndex = sdkOmittedValue,
     Object? delta = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
-  }) => ResponseRefusalDeltaEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseRefusalDeltaEventType,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    contentIndex: identical(contentIndex, sdkOmittedValue) ? this.contentIndex : contentIndex as int,
-    delta: identical(delta, sdkOmittedValue) ? this.delta : delta as String,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-  );
+  }) =>
+      ResponseRefusalDeltaEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseRefusalDeltaEventType,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        contentIndex: identical(contentIndex, sdkOmittedValue)
+            ? this.contentIndex
+            : contentIndex as int,
+        delta: identical(delta, sdkOmittedValue) ? this.delta : delta as String,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+      );
 
-  factory ResponseRefusalDeltaEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ResponseRefusalDeltaEvent(
-    type: sdkRequired<ResponseRefusalDeltaEventType>(
-      json['type'] != null ? ResponseRefusalDeltaEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    contentIndex: sdkRequired<int>((json['content_index'] as num?)?.toInt(), 'content_index'),
-    delta: sdkRequired<String>(json['delta'] as String?, 'delta'),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-  ), json);
+  factory ResponseRefusalDeltaEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseRefusalDeltaEvent(
+            type: sdkRequired<ResponseRefusalDeltaEventType>(
+              json['type'] != null
+                  ? ResponseRefusalDeltaEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            contentIndex: sdkRequired<int>(
+                (json['content_index'] as num?)?.toInt(), 'content_index'),
+            delta: sdkRequired<String>(json['delta'] as String?, 'delta'),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'item_id': itemId,
-    'output_index': outputIndex,
-    'content_index': contentIndex,
-    'delta': delta,
-    'sequence_number': sequenceNumber,
-  };
+        'type': type.toJson(),
+        'item_id': itemId,
+        'output_index': outputIndex,
+        'content_index': contentIndex,
+        'delta': delta,
+        'sequence_number': sequenceNumber,
+      };
 }
 
 /// Emitted when refusal text is finalized.
 class ResponseRefusalDoneEvent implements SdkJsonModel {
   /// The type of the event. Always `response.refusal.done`.
   final ResponseRefusalDoneEventType type;
+
   /// The ID of the output item that the refusal text is finalized.
   final String itemId;
+
   /// The index of the output item that the refusal text is finalized.
   final int outputIndex;
+
   /// The index of the content part that the refusal text is finalized.
   final int contentIndex;
+
   /// The refusal text that is finalized.
   final String refusal;
+
   /// The sequence number of this event.
   final int sequenceNumber;
 
@@ -116,34 +145,55 @@ class ResponseRefusalDoneEvent implements SdkJsonModel {
     Object? contentIndex = sdkOmittedValue,
     Object? refusal = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
-  }) => ResponseRefusalDoneEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseRefusalDoneEventType,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    contentIndex: identical(contentIndex, sdkOmittedValue) ? this.contentIndex : contentIndex as int,
-    refusal: identical(refusal, sdkOmittedValue) ? this.refusal : refusal as String,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-  );
+  }) =>
+      ResponseRefusalDoneEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseRefusalDoneEventType,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        contentIndex: identical(contentIndex, sdkOmittedValue)
+            ? this.contentIndex
+            : contentIndex as int,
+        refusal: identical(refusal, sdkOmittedValue)
+            ? this.refusal
+            : refusal as String,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+      );
 
-  factory ResponseRefusalDoneEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ResponseRefusalDoneEvent(
-    type: sdkRequired<ResponseRefusalDoneEventType>(
-      json['type'] != null ? ResponseRefusalDoneEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    contentIndex: sdkRequired<int>((json['content_index'] as num?)?.toInt(), 'content_index'),
-    refusal: sdkRequired<String>(json['refusal'] as String?, 'refusal'),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-  ), json);
+  factory ResponseRefusalDoneEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseRefusalDoneEvent(
+            type: sdkRequired<ResponseRefusalDoneEventType>(
+              json['type'] != null
+                  ? ResponseRefusalDoneEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            contentIndex: sdkRequired<int>(
+                (json['content_index'] as num?)?.toInt(), 'content_index'),
+            refusal: sdkRequired<String>(json['refusal'] as String?, 'refusal'),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'item_id': itemId,
-    'output_index': outputIndex,
-    'content_index': contentIndex,
-    'refusal': refusal,
-    'sequence_number': sequenceNumber,
-  };
+        'type': type.toJson(),
+        'item_id': itemId,
+        'output_index': outputIndex,
+        'content_index': contentIndex,
+        'refusal': refusal,
+        'sequence_number': sequenceNumber,
+      };
 }

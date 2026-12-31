@@ -10,35 +10,43 @@ sealed class EnvironmentResource extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = EnvironmentResourceNone.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return EnvironmentResourceNoneModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return EnvironmentResourceNoneModel(value);
+        }
       } catch (_) {}
       try {
         final value = EnvironmentResourceOpenaiHosted.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return EnvironmentResourceOpenaiHostedModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return EnvironmentResourceOpenaiHostedModel(value);
+        }
       } catch (_) {}
       try {
         final value = EnvironmentResourceSelfHosted.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return EnvironmentResourceSelfHostedModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return EnvironmentResourceSelfHostedModel(value);
+        }
       } catch (_) {}
     }
     try {
-      return EnvironmentResourceNoneModel(EnvironmentResourceNone.fromJson(json as Map<String, dynamic>));
+      return EnvironmentResourceNoneModel(
+          EnvironmentResourceNone.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return EnvironmentResourceOpenaiHostedModel(
-        EnvironmentResourceOpenaiHosted.fromJson(json as Map<String, dynamic>)
-      );
+          EnvironmentResourceOpenaiHosted.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return EnvironmentResourceSelfHostedModel(EnvironmentResourceSelfHosted.fromJson(json as Map<String, dynamic>));
+      return EnvironmentResourceSelfHostedModel(
+          EnvironmentResourceSelfHosted.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "none",
-        "openai_hosted",
-        "self_hosted",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "none",
+          "openai_hosted",
+          "self_hosted",
+        }.contains(json["type"])) {
       return UnknownEnvironmentResource(json);
     }
     throw FormatException("No variant matched for EnvironmentResource");
@@ -48,25 +56,30 @@ sealed class EnvironmentResource extends SdkUnion {
 final class EnvironmentResourceNoneModel extends EnvironmentResource {
   final EnvironmentResourceNone value;
   const EnvironmentResourceNoneModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class EnvironmentResourceOpenaiHostedModel extends EnvironmentResource {
   final EnvironmentResourceOpenaiHosted value;
   const EnvironmentResourceOpenaiHostedModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class EnvironmentResourceSelfHostedModel extends EnvironmentResource {
   final EnvironmentResourceSelfHosted value;
   const EnvironmentResourceSelfHostedModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [EnvironmentResource] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownEnvironmentResource extends EnvironmentResource {
   final Map<String, dynamic> raw;
   const UnknownEnvironmentResource(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

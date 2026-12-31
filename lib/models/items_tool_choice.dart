@@ -14,15 +14,17 @@ class ToolChoice implements SdkJsonModel {
   ToolChoice Function({String id}) get copyWith => _copyWith;
 
   ToolChoice _copyWith({Object? id = sdkOmittedValue}) => ToolChoice(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-  );
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+      );
 
-  factory ToolChoice.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ToolChoice(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-  ), json);
+  factory ToolChoice.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ToolChoice(
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-  };
+        'id': id,
+      };
 }

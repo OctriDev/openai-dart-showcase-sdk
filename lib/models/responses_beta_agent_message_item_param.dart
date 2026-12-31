@@ -8,16 +8,22 @@ part of 'responses_beta_agent.dart';
 class BetaAgentMessageItemParam implements SdkJsonModel {
   /// Optional API value serialized in the `agent` wire field.
   final BetaAgentTagParam? agent;
+
   /// Optional `string` value serialized in the `id` wire field.
   final String? id;
+
   /// The item type. Always `agent_message`.
   final BetaAgentMessageItemParamType type;
+
   /// The sending agent identity.
   final String author;
+
   /// The destination agent identity.
   final String recipient;
+
   /// Plaintext, image, or encrypted content sent between agents.
   final List<BetaAgentMessageItemParamContentItem> content;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -47,39 +53,61 @@ class BetaAgentMessageItemParam implements SdkJsonModel {
     Object? author = sdkOmittedValue,
     Object? recipient = sdkOmittedValue,
     Object? content = sdkOmittedValue,
-  }) => BetaAgentMessageItemParam(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as BetaAgentTagParam?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaAgentMessageItemParamType,
-    author: identical(author, sdkOmittedValue) ? this.author : author as String,
-    recipient: identical(recipient, sdkOmittedValue) ? this.recipient : recipient as String,
-    content: identical(content, sdkOmittedValue) ? this.content : content as List<BetaAgentMessageItemParamContentItem>,
-    clear: clear,
-  );
+  }) =>
+      BetaAgentMessageItemParam(
+        agent: identical(agent, sdkOmittedValue)
+            ? this.agent
+            : agent as BetaAgentTagParam?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaAgentMessageItemParamType,
+        author:
+            identical(author, sdkOmittedValue) ? this.author : author as String,
+        recipient: identical(recipient, sdkOmittedValue)
+            ? this.recipient
+            : recipient as String,
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as List<BetaAgentMessageItemParamContentItem>,
+        clear: clear,
+      );
 
-  factory BetaAgentMessageItemParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaAgentMessageItemParam(
-    agent: json['agent'] != null ? BetaAgentTagParam.fromJson(json['agent'] as Map<String, dynamic>) : null,
-    id: json['id'] as String?,
-    type: sdkRequired<BetaAgentMessageItemParamType>(
-      json['type'] != null ? BetaAgentMessageItemParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    author: sdkRequired<String>(json['author'] as String?, 'author'),
-    recipient: sdkRequired<String>(json['recipient'] as String?, 'recipient'),
-    content: sdkRequired<List<BetaAgentMessageItemParamContentItem>>(
-      (json['content'] as List?)?.map((e) => BetaAgentMessageItemParamContentItem.fromJson(e)).toList(),
-      'content',
-    ),
-  ), json);
+  factory BetaAgentMessageItemParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaAgentMessageItemParam(
+            agent: json['agent'] != null
+                ? BetaAgentTagParam.fromJson(
+                    json['agent'] as Map<String, dynamic>)
+                : null,
+            id: json['id'] as String?,
+            type: sdkRequired<BetaAgentMessageItemParamType>(
+              json['type'] != null
+                  ? BetaAgentMessageItemParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            author: sdkRequired<String>(json['author'] as String?, 'author'),
+            recipient:
+                sdkRequired<String>(json['recipient'] as String?, 'recipient'),
+            content: sdkRequired<List<BetaAgentMessageItemParamContentItem>>(
+              (json['content'] as List?)
+                  ?.map((e) => BetaAgentMessageItemParamContentItem.fromJson(e))
+                  .toList(),
+              'content',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'agent', 'id'}),
-    if (agent case final value?) 'agent': value.toJson(),
-    if (id case final value?) 'id': value,
-    'type': type.toJson(),
-    'author': author,
-    'recipient': recipient,
-    'content': content.map((item) => item.toJson()).toList(),
-  };
+        ...sdkClearedFields(clear, const {'agent', 'id'}),
+        if (agent case final value?) 'agent': value.toJson(),
+        if (id case final value?) 'id': value,
+        'type': type.toJson(),
+        'author': author,
+        'recipient': recipient,
+        'content': content.map((item) => item.toJson()).toList(),
+      };
 }

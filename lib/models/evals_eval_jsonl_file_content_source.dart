@@ -8,10 +8,12 @@ part of 'evals_eval.dart';
 class EvalJsonlFileContentSourceContentItem implements SdkJsonModel {
   /// Required object value serialized in the `item` wire field.
   final Map<String, Object?> item;
+
   /// Optional object value serialized in the `sample` wire field.
   final Map<String, Object?>? sample;
 
-  const EvalJsonlFileContentSourceContentItem({required this.item, this.sample});
+  const EvalJsonlFileContentSourceContentItem(
+      {required this.item, this.sample});
 
   EvalJsonlFileContentSourceContentItem Function({
     Map<String, Object?> item,
@@ -21,35 +23,46 @@ class EvalJsonlFileContentSourceContentItem implements SdkJsonModel {
   EvalJsonlFileContentSourceContentItem _copyWith({
     Object? item = sdkOmittedValue,
     Object? sample = sdkOmittedValue,
-  }) => EvalJsonlFileContentSourceContentItem(
-    item: identical(item, sdkOmittedValue) ? this.item : item as Map<String, Object?>,
-    sample: identical(sample, sdkOmittedValue) ? this.sample : sample as Map<String, Object?>?,
-  );
+  }) =>
+      EvalJsonlFileContentSourceContentItem(
+        item: identical(item, sdkOmittedValue)
+            ? this.item
+            : item as Map<String, Object?>,
+        sample: identical(sample, sdkOmittedValue)
+            ? this.sample
+            : sample as Map<String, Object?>?,
+      );
 
-  factory EvalJsonlFileContentSourceContentItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(EvalJsonlFileContentSourceContentItem(
-    item: sdkRequired<Map<String, Object?>>(
-      json['item'] == null
-        ? null
-        : Map<String, dynamic>.from(json['item'] as Map).map((key, value) => MapEntry(key, value)),
-      'item',
-    ),
-    sample: json['sample'] == null
-      ? null
-      : Map<String, dynamic>.from(json['sample'] as Map).map((key, value) => MapEntry(key, value)),
-  ), json);
+  factory EvalJsonlFileContentSourceContentItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          EvalJsonlFileContentSourceContentItem(
+            item: sdkRequired<Map<String, Object?>>(
+              json['item'] == null
+                  ? null
+                  : Map<String, dynamic>.from(json['item'] as Map)
+                      .map((key, value) => MapEntry(key, value)),
+              'item',
+            ),
+            sample: json['sample'] == null
+                ? null
+                : Map<String, dynamic>.from(json['sample'] as Map)
+                    .map((key, value) => MapEntry(key, value)),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'item': item,
-    if (sample case final value?) 'sample': value,
-  };
+        'item': item,
+        if (sample case final value?) 'sample': value,
+      };
 }
 
 /// Typed representation of the `EvalJsonlFileContentSource` API schema.
 class EvalJsonlFileContentSource implements SdkJsonModel {
   /// The type of jsonl source. Always `file_content`.
   final EvalJsonlFileContentSourceType type;
+
   /// The content of the jsonl file.
   final List<EvalJsonlFileContentSourceContentItem> content;
 
@@ -63,30 +76,42 @@ class EvalJsonlFileContentSource implements SdkJsonModel {
   EvalJsonlFileContentSource _copyWith({
     Object? type = sdkOmittedValue,
     Object? content = sdkOmittedValue,
-  }) => EvalJsonlFileContentSource(
-    type: identical(type, sdkOmittedValue) ? this.type : type as EvalJsonlFileContentSourceType,
-    content: identical(
-      content,
-      sdkOmittedValue,
-    ) ? this.content : content as List<EvalJsonlFileContentSourceContentItem>,
-  );
+  }) =>
+      EvalJsonlFileContentSource(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as EvalJsonlFileContentSourceType,
+        content: identical(
+          content,
+          sdkOmittedValue,
+        )
+            ? this.content
+            : content as List<EvalJsonlFileContentSourceContentItem>,
+      );
 
-  factory EvalJsonlFileContentSource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(EvalJsonlFileContentSource(
-    type: sdkRequired<EvalJsonlFileContentSourceType>(
-      json['type'] != null ? EvalJsonlFileContentSourceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    content: sdkRequired<List<EvalJsonlFileContentSourceContentItem>>(
-      (json['content'] as List?)?.map(
-        (e) => EvalJsonlFileContentSourceContentItem.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'content',
-    ),
-  ), json);
+  factory EvalJsonlFileContentSource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          EvalJsonlFileContentSource(
+            type: sdkRequired<EvalJsonlFileContentSourceType>(
+              json['type'] != null
+                  ? EvalJsonlFileContentSourceType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            content: sdkRequired<List<EvalJsonlFileContentSourceContentItem>>(
+              (json['content'] as List?)
+                  ?.map((e) => EvalJsonlFileContentSourceContentItem.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'content',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'content': content.map((item) => item.toJson()).toList(),
-  };
+        'type': type.toJson(),
+        'content': content.map((item) => item.toJson()).toList(),
+      };
 }

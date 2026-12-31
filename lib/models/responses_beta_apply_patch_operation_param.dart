@@ -10,67 +10,83 @@ sealed class BetaApplyPatchOperationParam extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = BetaApplyPatchCreateFileOperationParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaApplyPatchOperationParamCreateFile(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaApplyPatchOperationParamCreateFile(value);
+        }
       } catch (_) {}
       try {
         final value = BetaApplyPatchDeleteFileOperationParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaApplyPatchOperationParamDeleteFile(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaApplyPatchOperationParamDeleteFile(value);
+        }
       } catch (_) {}
       try {
         final value = BetaApplyPatchUpdateFileOperationParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaApplyPatchOperationParamUpdateFile(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaApplyPatchOperationParamUpdateFile(value);
+        }
       } catch (_) {}
     }
     try {
       return BetaApplyPatchOperationParamCreateFile(
-        BetaApplyPatchCreateFileOperationParam.fromJson(json as Map<String, dynamic>)
-      );
+          BetaApplyPatchCreateFileOperationParam.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaApplyPatchOperationParamDeleteFile(
-        BetaApplyPatchDeleteFileOperationParam.fromJson(json as Map<String, dynamic>)
-      );
+          BetaApplyPatchDeleteFileOperationParam.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaApplyPatchOperationParamUpdateFile(
-        BetaApplyPatchUpdateFileOperationParam.fromJson(json as Map<String, dynamic>)
-      );
+          BetaApplyPatchUpdateFileOperationParam.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "create_file",
-        "delete_file",
-        "update_file",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "create_file",
+          "delete_file",
+          "update_file",
+        }.contains(json["type"])) {
       return UnknownBetaApplyPatchOperationParam(json);
     }
-    throw FormatException("No variant matched for BetaApplyPatchOperationParam");
+    throw FormatException(
+        "No variant matched for BetaApplyPatchOperationParam");
   }
 }
 
-final class BetaApplyPatchOperationParamCreateFile extends BetaApplyPatchOperationParam {
+final class BetaApplyPatchOperationParamCreateFile
+    extends BetaApplyPatchOperationParam {
   final BetaApplyPatchCreateFileOperationParam value;
   const BetaApplyPatchOperationParamCreateFile(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaApplyPatchOperationParamDeleteFile extends BetaApplyPatchOperationParam {
+final class BetaApplyPatchOperationParamDeleteFile
+    extends BetaApplyPatchOperationParam {
   final BetaApplyPatchDeleteFileOperationParam value;
   const BetaApplyPatchOperationParamDeleteFile(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaApplyPatchOperationParamUpdateFile extends BetaApplyPatchOperationParam {
+final class BetaApplyPatchOperationParamUpdateFile
+    extends BetaApplyPatchOperationParam {
   final BetaApplyPatchUpdateFileOperationParam value;
   const BetaApplyPatchOperationParamUpdateFile(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaApplyPatchOperationParam] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaApplyPatchOperationParam extends BetaApplyPatchOperationParam {
+final class UnknownBetaApplyPatchOperationParam
+    extends BetaApplyPatchOperationParam {
   final Map<String, dynamic> raw;
   const UnknownBetaApplyPatchOperationParam(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

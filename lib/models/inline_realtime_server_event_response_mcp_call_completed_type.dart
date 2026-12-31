@@ -8,16 +8,23 @@ part of 'inline.dart';
 enum RealtimeServerEventResponseMCPCallCompletedType {
   responseMcpCallCompleted;
 
-  static RealtimeServerEventResponseMCPCallCompletedType fromJson(String value) {
+  static RealtimeServerEventResponseMCPCallCompletedType fromJson(
+      String value) {
     switch (value) {
-      case 'response.mcp_call.completed': return RealtimeServerEventResponseMCPCallCompletedType.responseMcpCallCompleted;
-      default: throw ArgumentError('Unknown RealtimeServerEventResponseMCPCallCompletedType: $value');
+      case 'response.mcp_call.completed':
+        return RealtimeServerEventResponseMCPCallCompletedType
+            .responseMcpCallCompleted;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeServerEventResponseMCPCallCompletedType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeServerEventResponseMCPCallCompletedType.responseMcpCallCompleted: return 'response.mcp_call.completed';
+      case RealtimeServerEventResponseMCPCallCompletedType
+            .responseMcpCallCompleted:
+        return 'response.mcp_call.completed';
     }
   }
 
@@ -31,14 +38,19 @@ enum RealtimeServerEventResponseMCPCallFailedType {
 
   static RealtimeServerEventResponseMCPCallFailedType fromJson(String value) {
     switch (value) {
-      case 'response.mcp_call.failed': return RealtimeServerEventResponseMCPCallFailedType.responseMcpCallFailed;
-      default: throw ArgumentError('Unknown RealtimeServerEventResponseMCPCallFailedType: $value');
+      case 'response.mcp_call.failed':
+        return RealtimeServerEventResponseMCPCallFailedType
+            .responseMcpCallFailed;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeServerEventResponseMCPCallFailedType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeServerEventResponseMCPCallFailedType.responseMcpCallFailed: return 'response.mcp_call.failed';
+      case RealtimeServerEventResponseMCPCallFailedType.responseMcpCallFailed:
+        return 'response.mcp_call.failed';
     }
   }
 
@@ -50,16 +62,23 @@ enum RealtimeServerEventResponseMCPCallFailedType {
 enum RealtimeServerEventResponseMCPCallInProgressType {
   responseMcpCallInProgress;
 
-  static RealtimeServerEventResponseMCPCallInProgressType fromJson(String value) {
+  static RealtimeServerEventResponseMCPCallInProgressType fromJson(
+      String value) {
     switch (value) {
-      case 'response.mcp_call.in_progress': return RealtimeServerEventResponseMCPCallInProgressType.responseMcpCallInProgress;
-      default: throw ArgumentError('Unknown RealtimeServerEventResponseMCPCallInProgressType: $value');
+      case 'response.mcp_call.in_progress':
+        return RealtimeServerEventResponseMCPCallInProgressType
+            .responseMcpCallInProgress;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeServerEventResponseMCPCallInProgressType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeServerEventResponseMCPCallInProgressType.responseMcpCallInProgress: return 'response.mcp_call.in_progress';
+      case RealtimeServerEventResponseMCPCallInProgressType
+            .responseMcpCallInProgress:
+        return 'response.mcp_call.in_progress';
     }
   }
 
@@ -73,14 +92,20 @@ enum RealtimeServerEventResponseOutputItemAddedType {
 
   static RealtimeServerEventResponseOutputItemAddedType fromJson(String value) {
     switch (value) {
-      case 'response.output_item.added': return RealtimeServerEventResponseOutputItemAddedType.responseOutputItemAdded;
-      default: throw ArgumentError('Unknown RealtimeServerEventResponseOutputItemAddedType: $value');
+      case 'response.output_item.added':
+        return RealtimeServerEventResponseOutputItemAddedType
+            .responseOutputItemAdded;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeServerEventResponseOutputItemAddedType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeServerEventResponseOutputItemAddedType.responseOutputItemAdded: return 'response.output_item.added';
+      case RealtimeServerEventResponseOutputItemAddedType
+            .responseOutputItemAdded:
+        return 'response.output_item.added';
     }
   }
 
@@ -94,14 +119,19 @@ enum RealtimeServerEventResponseOutputItemDoneType {
 
   static RealtimeServerEventResponseOutputItemDoneType fromJson(String value) {
     switch (value) {
-      case 'response.output_item.done': return RealtimeServerEventResponseOutputItemDoneType.responseOutputItemDone;
-      default: throw ArgumentError('Unknown RealtimeServerEventResponseOutputItemDoneType: $value');
+      case 'response.output_item.done':
+        return RealtimeServerEventResponseOutputItemDoneType
+            .responseOutputItemDone;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeServerEventResponseOutputItemDoneType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeServerEventResponseOutputItemDoneType.responseOutputItemDone: return 'response.output_item.done';
+      case RealtimeServerEventResponseOutputItemDoneType.responseOutputItemDone:
+        return 'response.output_item.done';
     }
   }
 
@@ -115,14 +145,18 @@ enum RealtimeServerEventResponseTextDeltaType {
 
   static RealtimeServerEventResponseTextDeltaType fromJson(String value) {
     switch (value) {
-      case 'response.output_text.delta': return RealtimeServerEventResponseTextDeltaType.responseOutputTextDelta;
-      default: throw ArgumentError('Unknown RealtimeServerEventResponseTextDeltaType: $value');
+      case 'response.output_text.delta':
+        return RealtimeServerEventResponseTextDeltaType.responseOutputTextDelta;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeServerEventResponseTextDeltaType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeServerEventResponseTextDeltaType.responseOutputTextDelta: return 'response.output_text.delta';
+      case RealtimeServerEventResponseTextDeltaType.responseOutputTextDelta:
+        return 'response.output_text.delta';
     }
   }
 
@@ -136,14 +170,18 @@ enum RealtimeServerEventResponseTextDoneType {
 
   static RealtimeServerEventResponseTextDoneType fromJson(String value) {
     switch (value) {
-      case 'response.output_text.done': return RealtimeServerEventResponseTextDoneType.responseOutputTextDone;
-      default: throw ArgumentError('Unknown RealtimeServerEventResponseTextDoneType: $value');
+      case 'response.output_text.done':
+        return RealtimeServerEventResponseTextDoneType.responseOutputTextDone;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeServerEventResponseTextDoneType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeServerEventResponseTextDoneType.responseOutputTextDone: return 'response.output_text.done';
+      case RealtimeServerEventResponseTextDoneType.responseOutputTextDone:
+        return 'response.output_text.done';
     }
   }
 
@@ -157,14 +195,18 @@ enum RealtimeServerEventSessionCreatedType {
 
   static RealtimeServerEventSessionCreatedType fromJson(String value) {
     switch (value) {
-      case 'session.created': return RealtimeServerEventSessionCreatedType.sessionCreated;
-      default: throw ArgumentError('Unknown RealtimeServerEventSessionCreatedType: $value');
+      case 'session.created':
+        return RealtimeServerEventSessionCreatedType.sessionCreated;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeServerEventSessionCreatedType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeServerEventSessionCreatedType.sessionCreated: return 'session.created';
+      case RealtimeServerEventSessionCreatedType.sessionCreated:
+        return 'session.created';
     }
   }
 
@@ -178,14 +220,18 @@ enum RealtimeServerEventSessionUpdatedType {
 
   static RealtimeServerEventSessionUpdatedType fromJson(String value) {
     switch (value) {
-      case 'session.updated': return RealtimeServerEventSessionUpdatedType.sessionUpdated;
-      default: throw ArgumentError('Unknown RealtimeServerEventSessionUpdatedType: $value');
+      case 'session.updated':
+        return RealtimeServerEventSessionUpdatedType.sessionUpdated;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeServerEventSessionUpdatedType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeServerEventSessionUpdatedType.sessionUpdated: return 'session.updated';
+      case RealtimeServerEventSessionUpdatedType.sessionUpdated:
+        return 'session.updated';
     }
   }
 
@@ -195,61 +241,67 @@ enum RealtimeServerEventSessionUpdatedType {
 
 /// The event type, must be `transcription_session.updated`.
 final class RealtimeServerEventTranscriptionSessionUpdatedType {
-
   final String value;
 
   const RealtimeServerEventTranscriptionSessionUpdatedType._(this.value);
 
-  factory RealtimeServerEventTranscriptionSessionUpdatedType.fromJson(String value) =>
-    RealtimeServerEventTranscriptionSessionUpdatedType._(value);
+  factory RealtimeServerEventTranscriptionSessionUpdatedType.fromJson(
+          String value) =>
+      RealtimeServerEventTranscriptionSessionUpdatedType._(value);
 
   static const transcriptionSessionUpdated =
-    RealtimeServerEventTranscriptionSessionUpdatedType._('transcription_session.updated');
+      RealtimeServerEventTranscriptionSessionUpdatedType._(
+          'transcription_session.updated');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is RealtimeServerEventTranscriptionSessionUpdatedType && other.value == value;
+  bool operator ==(Object other) =>
+      other is RealtimeServerEventTranscriptionSessionUpdatedType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `include[]` wire field.
 final class RealtimeSessionIncludeItem {
-
   final String value;
 
   const RealtimeSessionIncludeItem._(this.value);
 
-  factory RealtimeSessionIncludeItem.fromJson(String value) => RealtimeSessionIncludeItem._(value);
+  factory RealtimeSessionIncludeItem.fromJson(String value) =>
+      RealtimeSessionIncludeItem._(value);
 
-  static const itemInputAudioTranscriptionLogprobs = RealtimeSessionIncludeItem._(
-    'item.input_audio_transcription.logprobs'
-  );
+  static const itemInputAudioTranscriptionLogprobs =
+      RealtimeSessionIncludeItem._('item.input_audio_transcription.logprobs');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is RealtimeSessionIncludeItem && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is RealtimeSessionIncludeItem && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The format of input audio. Options are `pcm16`, `g711_ulaw`, or `g711_alaw`.
 /// For `pcm16`, input audio must be 16-bit PCM at a 24kHz sample rate,
 /// single channel (mono), and little-endian byte order.
 final class RealtimeSessionInputAudioFormat {
-
   final String value;
 
   const RealtimeSessionInputAudioFormat._(this.value);
 
-  factory RealtimeSessionInputAudioFormat.fromJson(String value) => RealtimeSessionInputAudioFormat._(value);
+  factory RealtimeSessionInputAudioFormat.fromJson(String value) =>
+      RealtimeSessionInputAudioFormat._(value);
 
   static const pcm16 = RealtimeSessionInputAudioFormat._('pcm16');
   static const g711Ulaw = RealtimeSessionInputAudioFormat._('g711_ulaw');
@@ -257,32 +309,38 @@ final class RealtimeSessionInputAudioFormat {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is RealtimeSessionInputAudioFormat && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is RealtimeSessionInputAudioFormat && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `modalities[]` wire field.
 final class RealtimeSessionModalitiesItem {
-
   final String value;
 
   const RealtimeSessionModalitiesItem._(this.value);
 
-  factory RealtimeSessionModalitiesItem.fromJson(String value) => RealtimeSessionModalitiesItem._(value);
+  factory RealtimeSessionModalitiesItem.fromJson(String value) =>
+      RealtimeSessionModalitiesItem._(value);
 
   static const text = RealtimeSessionModalitiesItem._('text');
   static const audio = RealtimeSessionModalitiesItem._('audio');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is RealtimeSessionModalitiesItem && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is RealtimeSessionModalitiesItem && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

@@ -8,18 +8,25 @@ part of 'realtime_realtime_mcptool.dart';
 class RealtimeMCPToolCall implements SdkJsonModel {
   /// The type of the item. Always `mcp_call`.
   final RealtimeMCPToolCallType type;
+
   /// The unique ID of the tool call.
   final String id;
+
   /// The label of the MCP server running the tool.
   final String serverLabel;
+
   /// The name of the tool that was run.
   final String name;
+
   /// A JSON string of the arguments passed to the tool.
   final String arguments;
+
   /// Optional `string` value serialized in the `approval_request_id` wire field.
   final String? approvalRequestId;
+
   /// Optional `string` value serialized in the `output` wire field.
   final String? output;
+
   /// Optional API value serialized in the `error` wire field.
   final RealtimeMCPToolCallError? error;
 
@@ -54,45 +61,67 @@ class RealtimeMCPToolCall implements SdkJsonModel {
     Object? approvalRequestId = sdkOmittedValue,
     Object? output = sdkOmittedValue,
     Object? error = sdkOmittedValue,
-  }) => RealtimeMCPToolCall(
-    type: identical(type, sdkOmittedValue) ? this.type : type as RealtimeMCPToolCallType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    serverLabel: identical(serverLabel, sdkOmittedValue) ? this.serverLabel : serverLabel as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    arguments: identical(arguments, sdkOmittedValue) ? this.arguments : arguments as String,
-    approvalRequestId: identical(
-      approvalRequestId,
-      sdkOmittedValue,
-    ) ? this.approvalRequestId : approvalRequestId as String?,
-    output: identical(output, sdkOmittedValue) ? this.output : output as String?,
-    error: identical(error, sdkOmittedValue) ? this.error : error as RealtimeMCPToolCallError?,
-  );
+  }) =>
+      RealtimeMCPToolCall(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RealtimeMCPToolCallType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        serverLabel: identical(serverLabel, sdkOmittedValue)
+            ? this.serverLabel
+            : serverLabel as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        arguments: identical(arguments, sdkOmittedValue)
+            ? this.arguments
+            : arguments as String,
+        approvalRequestId: identical(
+          approvalRequestId,
+          sdkOmittedValue,
+        )
+            ? this.approvalRequestId
+            : approvalRequestId as String?,
+        output: identical(output, sdkOmittedValue)
+            ? this.output
+            : output as String?,
+        error: identical(error, sdkOmittedValue)
+            ? this.error
+            : error as RealtimeMCPToolCallError?,
+      );
 
-  factory RealtimeMCPToolCall.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RealtimeMCPToolCall(
-    type: sdkRequired<RealtimeMCPToolCallType>(
-      json['type'] != null ? RealtimeMCPToolCallType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    serverLabel: sdkRequired<String>(json['server_label'] as String?, 'server_label'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    arguments: sdkRequired<String>(json['arguments'] as String?, 'arguments'),
-    approvalRequestId: json['approval_request_id'] as String?,
-    output: json['output'] as String?,
-    error: json['error'] != null ? RealtimeMCPToolCallError.fromJson(json['error']) : null,
-  ), json);
+  factory RealtimeMCPToolCall.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeMCPToolCall(
+            type: sdkRequired<RealtimeMCPToolCallType>(
+              json['type'] != null
+                  ? RealtimeMCPToolCallType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            serverLabel: sdkRequired<String>(
+                json['server_label'] as String?, 'server_label'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            arguments:
+                sdkRequired<String>(json['arguments'] as String?, 'arguments'),
+            approvalRequestId: json['approval_request_id'] as String?,
+            output: json['output'] as String?,
+            error: json['error'] != null
+                ? RealtimeMCPToolCallError.fromJson(json['error'])
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'server_label': serverLabel,
-    'name': name,
-    'arguments': arguments,
-    if (approvalRequestId case final value?) 'approval_request_id': value,
-    if (output case final value?) 'output': value,
-    if (error case final value?) 'error': value.toJson(),
-  };
+        'type': type.toJson(),
+        'id': id,
+        'server_label': serverLabel,
+        'name': name,
+        'arguments': arguments,
+        if (approvalRequestId case final value?) 'approval_request_id': value,
+        if (output case final value?) 'output': value,
+        if (error case final value?) 'error': value.toJson(),
+      };
 }
 
 sealed class RealtimeMCPToolCallError extends SdkUnion {
@@ -101,33 +130,42 @@ sealed class RealtimeMCPToolCallError extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = RealtimeMCPProtocolError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RealtimeMCPToolCallErrorProtocol(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RealtimeMCPToolCallErrorProtocol(value);
+        }
       } catch (_) {}
       try {
         final value = RealtimeMCPToolExecutionError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RealtimeMCPToolCallErrorExecution(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RealtimeMCPToolCallErrorExecution(value);
+        }
       } catch (_) {}
       try {
         final value = RealtimeMCPHTTPError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RealtimeMCPToolCallErrorMCPHTTP(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RealtimeMCPToolCallErrorMCPHTTP(value);
+        }
       } catch (_) {}
     }
     try {
-      return RealtimeMCPToolCallErrorProtocol(RealtimeMCPProtocolError.fromJson(json as Map<String, dynamic>));
+      return RealtimeMCPToolCallErrorProtocol(
+          RealtimeMCPProtocolError.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return RealtimeMCPToolCallErrorExecution(RealtimeMCPToolExecutionError.fromJson(json as Map<String, dynamic>));
+      return RealtimeMCPToolCallErrorExecution(
+          RealtimeMCPToolExecutionError.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return RealtimeMCPToolCallErrorMCPHTTP(RealtimeMCPHTTPError.fromJson(json as Map<String, dynamic>));
+      return RealtimeMCPToolCallErrorMCPHTTP(
+          RealtimeMCPHTTPError.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "protocol_error",
-        "tool_execution_error",
-        "http_error",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "protocol_error",
+          "tool_execution_error",
+          "http_error",
+        }.contains(json["type"])) {
       return UnknownRealtimeMCPToolCallError(json);
     }
     throw FormatException("No variant matched for RealtimeMCPToolCallError");
@@ -137,37 +175,44 @@ sealed class RealtimeMCPToolCallError extends SdkUnion {
 final class RealtimeMCPToolCallErrorProtocol extends RealtimeMCPToolCallError {
   final RealtimeMCPProtocolError value;
   const RealtimeMCPToolCallErrorProtocol(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RealtimeMCPToolCallErrorExecution extends RealtimeMCPToolCallError {
   final RealtimeMCPToolExecutionError value;
   const RealtimeMCPToolCallErrorExecution(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RealtimeMCPToolCallErrorMCPHTTP extends RealtimeMCPToolCallError {
   final RealtimeMCPHTTPError value;
   const RealtimeMCPToolCallErrorMCPHTTP(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [RealtimeMCPToolCallError] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownRealtimeMCPToolCallError extends RealtimeMCPToolCallError {
   final Map<String, dynamic> raw;
   const UnknownRealtimeMCPToolCallError(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 /// Typed representation of the `RealtimeMCPToolExecutionError` API schema.
 class RealtimeMCPToolExecutionError implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final RealtimeMCPToolExecutionErrorType type;
+
   /// Required `string` value serialized in the `message` wire field.
   final String message;
 
-  const RealtimeMCPToolExecutionError({required this.type, required this.message});
+  const RealtimeMCPToolExecutionError(
+      {required this.type, required this.message});
 
   RealtimeMCPToolExecutionError Function({
     RealtimeMCPToolExecutionErrorType type,
@@ -177,23 +222,33 @@ class RealtimeMCPToolExecutionError implements SdkJsonModel {
   RealtimeMCPToolExecutionError _copyWith({
     Object? type = sdkOmittedValue,
     Object? message = sdkOmittedValue,
-  }) => RealtimeMCPToolExecutionError(
-    type: identical(type, sdkOmittedValue) ? this.type : type as RealtimeMCPToolExecutionErrorType,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-  );
+  }) =>
+      RealtimeMCPToolExecutionError(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RealtimeMCPToolExecutionErrorType,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+      );
 
   factory RealtimeMCPToolExecutionError.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeMCPToolExecutionError(
-    type: sdkRequired<RealtimeMCPToolExecutionErrorType>(
-      json['type'] != null ? RealtimeMCPToolExecutionErrorType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-  ), json);
+      sdkKeepRawJson(
+          RealtimeMCPToolExecutionError(
+            type: sdkRequired<RealtimeMCPToolExecutionErrorType>(
+              json['type'] != null
+                  ? RealtimeMCPToolExecutionErrorType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'message': message,
-  };
+        'type': type.toJson(),
+        'message': message,
+      };
 }

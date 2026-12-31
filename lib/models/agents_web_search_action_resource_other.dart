@@ -11,22 +11,31 @@ class WebSearchActionResourceOther implements SdkJsonModel {
 
   const WebSearchActionResourceOther({required this.type});
 
-  WebSearchActionResourceOther Function({WebSearchActionResourceOtherType type}) get copyWith => _copyWith;
+  WebSearchActionResourceOther Function({WebSearchActionResourceOtherType type})
+      get copyWith => _copyWith;
 
-  WebSearchActionResourceOther _copyWith({Object? type = sdkOmittedValue}) => WebSearchActionResourceOther(
-    type: identical(type, sdkOmittedValue) ? this.type : type as WebSearchActionResourceOtherType,
-  );
+  WebSearchActionResourceOther _copyWith({Object? type = sdkOmittedValue}) =>
+      WebSearchActionResourceOther(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as WebSearchActionResourceOtherType,
+      );
 
   factory WebSearchActionResourceOther.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebSearchActionResourceOther(
-    type: sdkRequired<WebSearchActionResourceOtherType>(
-      json['type'] != null ? WebSearchActionResourceOtherType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          WebSearchActionResourceOther(
+            type: sdkRequired<WebSearchActionResourceOtherType>(
+              json['type'] != null
+                  ? WebSearchActionResourceOtherType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

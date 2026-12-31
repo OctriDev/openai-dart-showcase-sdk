@@ -11,21 +11,30 @@ class RateLimitsParam implements SdkJsonModel {
 
   const RateLimitsParam({this.maxRequestsPer1Minute});
 
-  RateLimitsParam Function({int? maxRequestsPer1Minute}) get copyWith => _copyWith;
+  RateLimitsParam Function({int? maxRequestsPer1Minute}) get copyWith =>
+      _copyWith;
 
-  RateLimitsParam _copyWith({Object? maxRequestsPer1Minute = sdkOmittedValue}) => RateLimitsParam(
-    maxRequestsPer1Minute: identical(
-      maxRequestsPer1Minute,
-      sdkOmittedValue,
-    ) ? this.maxRequestsPer1Minute : maxRequestsPer1Minute as int?,
-  );
+  RateLimitsParam _copyWith(
+          {Object? maxRequestsPer1Minute = sdkOmittedValue}) =>
+      RateLimitsParam(
+        maxRequestsPer1Minute: identical(
+          maxRequestsPer1Minute,
+          sdkOmittedValue,
+        )
+            ? this.maxRequestsPer1Minute
+            : maxRequestsPer1Minute as int?,
+      );
 
-  factory RateLimitsParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RateLimitsParam(
-    maxRequestsPer1Minute: (json['max_requests_per_1_minute'] as num?)?.toInt(),
-  ), json);
+  factory RateLimitsParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      RateLimitsParam(
+        maxRequestsPer1Minute:
+            (json['max_requests_per_1_minute'] as num?)?.toInt(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (maxRequestsPer1Minute case final value?) 'max_requests_per_1_minute': value,
-  };
+        if (maxRequestsPer1Minute case final value?)
+          'max_requests_per_1_minute': value,
+      };
 }

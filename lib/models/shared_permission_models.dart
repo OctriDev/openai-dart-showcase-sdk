@@ -11,42 +11,61 @@ class PermissionErrorResponse implements SdkJsonModel {
 
   const PermissionErrorResponse({required this.error});
 
-  PermissionErrorResponse Function({PermissionErrorResponseError error}) get copyWith => _copyWith;
+  PermissionErrorResponse Function({PermissionErrorResponseError error})
+      get copyWith => _copyWith;
 
-  PermissionErrorResponse _copyWith({Object? error = sdkOmittedValue}) => PermissionErrorResponse(
-    error: identical(error, sdkOmittedValue) ? this.error : error as PermissionErrorResponseError,
-  );
+  PermissionErrorResponse _copyWith({Object? error = sdkOmittedValue}) =>
+      PermissionErrorResponse(
+        error: identical(error, sdkOmittedValue)
+            ? this.error
+            : error as PermissionErrorResponseError,
+      );
 
-  factory PermissionErrorResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PermissionErrorResponse(
-    error: sdkRequired<PermissionErrorResponseError>(
-      json['error'] != null ? PermissionErrorResponseError.fromJson(json['error']) : null,
-      'error',
-    ),
-  ), json);
+  factory PermissionErrorResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PermissionErrorResponse(
+            error: sdkRequired<PermissionErrorResponseError>(
+              json['error'] != null
+                  ? PermissionErrorResponseError.fromJson(json['error'])
+                  : null,
+              'error',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'error': error.toJson(),
-  };
+        'error': error.toJson(),
+      };
 }
 
 sealed class PermissionErrorResponseError extends SdkUnion {
   const PermissionErrorResponseError();
   factory PermissionErrorResponseError.fromJson(Object? json) {
-    if (json is String) { return PermissionErrorResponseErrorString(json); }
-    try { return PermissionErrorResponseErrorApi(ApiError.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    throw FormatException("No variant matched for PermissionErrorResponseError");
+    if (json is String) {
+      return PermissionErrorResponseErrorString(json);
+    }
+    try {
+      return PermissionErrorResponseErrorApi(
+          ApiError.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    throw FormatException(
+        "No variant matched for PermissionErrorResponseError");
   }
 }
 
-final class PermissionErrorResponseErrorApi extends PermissionErrorResponseError {
+final class PermissionErrorResponseErrorApi
+    extends PermissionErrorResponseError {
   final ApiError value;
   const PermissionErrorResponseErrorApi(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class PermissionErrorResponseErrorString extends PermissionErrorResponseError {
+final class PermissionErrorResponseErrorString
+    extends PermissionErrorResponseError {
   final String value;
   const PermissionErrorResponseErrorString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

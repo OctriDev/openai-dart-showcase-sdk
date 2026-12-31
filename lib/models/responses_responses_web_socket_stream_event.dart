@@ -13,19 +13,26 @@ class ResponsesWebSocketStreamEvent implements SdkJsonModel {
 
   const ResponsesWebSocketStreamEvent({this.streamId});
 
-  ResponsesWebSocketStreamEvent Function({String? streamId}) get copyWith => _copyWith;
+  ResponsesWebSocketStreamEvent Function({String? streamId}) get copyWith =>
+      _copyWith;
 
-  ResponsesWebSocketStreamEvent _copyWith({Object? streamId = sdkOmittedValue}) => ResponsesWebSocketStreamEvent(
-    streamId: identical(streamId, sdkOmittedValue) ? this.streamId : streamId as String?,
-  );
+  ResponsesWebSocketStreamEvent _copyWith(
+          {Object? streamId = sdkOmittedValue}) =>
+      ResponsesWebSocketStreamEvent(
+        streamId: identical(streamId, sdkOmittedValue)
+            ? this.streamId
+            : streamId as String?,
+      );
 
   factory ResponsesWebSocketStreamEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponsesWebSocketStreamEvent(
-    streamId: json['stream_id'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          ResponsesWebSocketStreamEvent(
+            streamId: json['stream_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (streamId case final value?) 'stream_id': value,
-  };
+        if (streamId case final value?) 'stream_id': value,
+      };
 }

@@ -10,14 +10,17 @@ enum BetaComputerUsePreviewToolType {
 
   static BetaComputerUsePreviewToolType fromJson(String value) {
     switch (value) {
-      case 'computer_use_preview': return BetaComputerUsePreviewToolType.computerUsePreview;
-      default: throw ArgumentError('Unknown BetaComputerUsePreviewToolType: $value');
+      case 'computer_use_preview':
+        return BetaComputerUsePreviewToolType.computerUsePreview;
+      default:
+        throw ArgumentError('Unknown BetaComputerUsePreviewToolType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaComputerUsePreviewToolType.computerUsePreview: return 'computer_use_preview';
+      case BetaComputerUsePreviewToolType.computerUsePreview:
+        return 'computer_use_preview';
     }
   }
 
@@ -31,14 +34,17 @@ enum BetaContainerAutoParamType {
 
   static BetaContainerAutoParamType fromJson(String value) {
     switch (value) {
-      case 'container_auto': return BetaContainerAutoParamType.containerAuto;
-      default: throw ArgumentError('Unknown BetaContainerAutoParamType: $value');
+      case 'container_auto':
+        return BetaContainerAutoParamType.containerAuto;
+      default:
+        throw ArgumentError('Unknown BetaContainerAutoParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaContainerAutoParamType.containerAuto: return 'container_auto';
+      case BetaContainerAutoParamType.containerAuto:
+        return 'container_auto';
     }
   }
 
@@ -52,14 +58,18 @@ enum BetaContainerFileCitationBodyType {
 
   static BetaContainerFileCitationBodyType fromJson(String value) {
     switch (value) {
-      case 'container_file_citation': return BetaContainerFileCitationBodyType.containerFileCitation;
-      default: throw ArgumentError('Unknown BetaContainerFileCitationBodyType: $value');
+      case 'container_file_citation':
+        return BetaContainerFileCitationBodyType.containerFileCitation;
+      default:
+        throw ArgumentError(
+            'Unknown BetaContainerFileCitationBodyType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaContainerFileCitationBodyType.containerFileCitation: return 'container_file_citation';
+      case BetaContainerFileCitationBodyType.containerFileCitation:
+        return 'container_file_citation';
     }
   }
 
@@ -73,14 +83,18 @@ enum BetaContainerFileCitationParamType {
 
   static BetaContainerFileCitationParamType fromJson(String value) {
     switch (value) {
-      case 'container_file_citation': return BetaContainerFileCitationParamType.containerFileCitation;
-      default: throw ArgumentError('Unknown BetaContainerFileCitationParamType: $value');
+      case 'container_file_citation':
+        return BetaContainerFileCitationParamType.containerFileCitation;
+      default:
+        throw ArgumentError(
+            'Unknown BetaContainerFileCitationParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaContainerFileCitationParamType.containerFileCitation: return 'container_file_citation';
+      case BetaContainerFileCitationParamType.containerFileCitation:
+        return 'container_file_citation';
     }
   }
 
@@ -94,14 +108,18 @@ enum BetaContainerNetworkPolicyAllowlistParamType {
 
   static BetaContainerNetworkPolicyAllowlistParamType fromJson(String value) {
     switch (value) {
-      case 'allowlist': return BetaContainerNetworkPolicyAllowlistParamType.allowlist;
-      default: throw ArgumentError('Unknown BetaContainerNetworkPolicyAllowlistParamType: $value');
+      case 'allowlist':
+        return BetaContainerNetworkPolicyAllowlistParamType.allowlist;
+      default:
+        throw ArgumentError(
+            'Unknown BetaContainerNetworkPolicyAllowlistParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaContainerNetworkPolicyAllowlistParamType.allowlist: return 'allowlist';
+      case BetaContainerNetworkPolicyAllowlistParamType.allowlist:
+        return 'allowlist';
     }
   }
 
@@ -115,14 +133,18 @@ enum BetaContainerNetworkPolicyDisabledParamType {
 
   static BetaContainerNetworkPolicyDisabledParamType fromJson(String value) {
     switch (value) {
-      case 'disabled': return BetaContainerNetworkPolicyDisabledParamType.disabled;
-      default: throw ArgumentError('Unknown BetaContainerNetworkPolicyDisabledParamType: $value');
+      case 'disabled':
+        return BetaContainerNetworkPolicyDisabledParamType.disabled;
+      default:
+        throw ArgumentError(
+            'Unknown BetaContainerNetworkPolicyDisabledParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaContainerNetworkPolicyDisabledParamType.disabled: return 'disabled';
+      case BetaContainerNetworkPolicyDisabledParamType.disabled:
+        return 'disabled';
     }
   }
 
@@ -136,14 +158,17 @@ enum BetaContainerReferenceParamType {
 
   static BetaContainerReferenceParamType fromJson(String value) {
     switch (value) {
-      case 'container_reference': return BetaContainerReferenceParamType.containerReference;
-      default: throw ArgumentError('Unknown BetaContainerReferenceParamType: $value');
+      case 'container_reference':
+        return BetaContainerReferenceParamType.containerReference;
+      default:
+        throw ArgumentError('Unknown BetaContainerReferenceParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaContainerReferenceParamType.containerReference: return 'container_reference';
+      case BetaContainerReferenceParamType.containerReference:
+        return 'container_reference';
     }
   }
 
@@ -157,14 +182,18 @@ enum BetaContainerReferenceResourceType {
 
   static BetaContainerReferenceResourceType fromJson(String value) {
     switch (value) {
-      case 'container_reference': return BetaContainerReferenceResourceType.containerReference;
-      default: throw ArgumentError('Unknown BetaContainerReferenceResourceType: $value');
+      case 'container_reference':
+        return BetaContainerReferenceResourceType.containerReference;
+      default:
+        throw ArgumentError(
+            'Unknown BetaContainerReferenceResourceType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaContainerReferenceResourceType.containerReference: return 'container_reference';
+      case BetaContainerReferenceResourceType.containerReference:
+        return 'container_reference';
     }
   }
 
@@ -179,24 +208,27 @@ enum BetaContainerReferenceResourceType {
 /// - `disabled` (default): If the input size will exceed the context window
 ///   size for a model, the request will fail with a 400 error.
 final class BetaCreateResponseTruncationPreset {
-
   final String value;
 
   const BetaCreateResponseTruncationPreset._(this.value);
 
-  factory BetaCreateResponseTruncationPreset.fromJson(String value) => BetaCreateResponseTruncationPreset._(value);
+  factory BetaCreateResponseTruncationPreset.fromJson(String value) =>
+      BetaCreateResponseTruncationPreset._(value);
 
   static const auto = BetaCreateResponseTruncationPreset._('auto');
   static const disabled = BetaCreateResponseTruncationPreset._('disabled');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaCreateResponseTruncationPreset && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaCreateResponseTruncationPreset && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Grammar format. Always `grammar`.
@@ -205,14 +237,17 @@ enum BetaCustomGrammarFormatParamType {
 
   static BetaCustomGrammarFormatParamType fromJson(String value) {
     switch (value) {
-      case 'grammar': return BetaCustomGrammarFormatParamType.grammar;
-      default: throw ArgumentError('Unknown BetaCustomGrammarFormatParamType: $value');
+      case 'grammar':
+        return BetaCustomGrammarFormatParamType.grammar;
+      default:
+        throw ArgumentError('Unknown BetaCustomGrammarFormatParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaCustomGrammarFormatParamType.grammar: return 'grammar';
+      case BetaCustomGrammarFormatParamType.grammar:
+        return 'grammar';
     }
   }
 
@@ -226,14 +261,17 @@ enum BetaCustomTextFormatParamType {
 
   static BetaCustomTextFormatParamType fromJson(String value) {
     switch (value) {
-      case 'text': return BetaCustomTextFormatParamType.text;
-      default: throw ArgumentError('Unknown BetaCustomTextFormatParamType: $value');
+      case 'text':
+        return BetaCustomTextFormatParamType.text;
+      default:
+        throw ArgumentError('Unknown BetaCustomTextFormatParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaCustomTextFormatParamType.text: return 'text';
+      case BetaCustomTextFormatParamType.text:
+        return 'text';
     }
   }
 
@@ -247,14 +285,17 @@ enum BetaCustomToolCallType {
 
   static BetaCustomToolCallType fromJson(String value) {
     switch (value) {
-      case 'custom_tool_call': return BetaCustomToolCallType.customToolCall;
-      default: throw ArgumentError('Unknown BetaCustomToolCallType: $value');
+      case 'custom_tool_call':
+        return BetaCustomToolCallType.customToolCall;
+      default:
+        throw ArgumentError('Unknown BetaCustomToolCallType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaCustomToolCallType.customToolCall: return 'custom_tool_call';
+      case BetaCustomToolCallType.customToolCall:
+        return 'custom_tool_call';
     }
   }
 
@@ -268,14 +309,17 @@ enum BetaCustomToolCallOutputType {
 
   static BetaCustomToolCallOutputType fromJson(String value) {
     switch (value) {
-      case 'custom_tool_call_output': return BetaCustomToolCallOutputType.customToolCallOutput;
-      default: throw ArgumentError('Unknown BetaCustomToolCallOutputType: $value');
+      case 'custom_tool_call_output':
+        return BetaCustomToolCallOutputType.customToolCallOutput;
+      default:
+        throw ArgumentError('Unknown BetaCustomToolCallOutputType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaCustomToolCallOutputType.customToolCallOutput: return 'custom_tool_call_output';
+      case BetaCustomToolCallOutputType.customToolCallOutput:
+        return 'custom_tool_call_output';
     }
   }
 

@@ -8,12 +8,15 @@ part of 'fine_tuning.dart';
 class DeleteFineTuningCheckpointPermissionResponse implements SdkJsonModel {
   /// The ID of the fine-tuned model checkpoint permission that was deleted.
   final String id;
+
   /// The object type, which is always "checkpoint.permission".
   final DeleteFineTuningCheckpointPermissionResponseObject object;
+
   /// Whether the fine-tuned model checkpoint permission was successfully deleted.
   final bool deleted;
 
-  const DeleteFineTuningCheckpointPermissionResponse({required this.id, required this.object, required this.deleted});
+  const DeleteFineTuningCheckpointPermissionResponse(
+      {required this.id, required this.object, required this.deleted});
 
   DeleteFineTuningCheckpointPermissionResponse Function({
     String id,
@@ -25,31 +28,41 @@ class DeleteFineTuningCheckpointPermissionResponse implements SdkJsonModel {
     Object? id = sdkOmittedValue,
     Object? object = sdkOmittedValue,
     Object? deleted = sdkOmittedValue,
-  }) => DeleteFineTuningCheckpointPermissionResponse(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    object: identical(
-      object,
-      sdkOmittedValue,
-    ) ? this.object : object as DeleteFineTuningCheckpointPermissionResponseObject,
-    deleted: identical(deleted, sdkOmittedValue) ? this.deleted : deleted as bool,
-  );
+  }) =>
+      DeleteFineTuningCheckpointPermissionResponse(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        object: identical(
+          object,
+          sdkOmittedValue,
+        )
+            ? this.object
+            : object as DeleteFineTuningCheckpointPermissionResponseObject,
+        deleted: identical(deleted, sdkOmittedValue)
+            ? this.deleted
+            : deleted as bool,
+      );
 
-  factory DeleteFineTuningCheckpointPermissionResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DeleteFineTuningCheckpointPermissionResponse(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    object: sdkRequired<DeleteFineTuningCheckpointPermissionResponseObject>(
-      json['object'] != null
-        ? DeleteFineTuningCheckpointPermissionResponseObject.fromJson(json['object'] as String)
-        : null,
-      'object',
-    ),
-    deleted: sdkRequired<bool>(json['deleted'] as bool?, 'deleted'),
-  ), json);
+  factory DeleteFineTuningCheckpointPermissionResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DeleteFineTuningCheckpointPermissionResponse(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            object:
+                sdkRequired<DeleteFineTuningCheckpointPermissionResponseObject>(
+              json['object'] != null
+                  ? DeleteFineTuningCheckpointPermissionResponseObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            deleted: sdkRequired<bool>(json['deleted'] as bool?, 'deleted'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'object': object.toJson(),
-    'deleted': deleted,
-  };
+        'id': id,
+        'object': object.toJson(),
+        'deleted': deleted,
+      };
 }

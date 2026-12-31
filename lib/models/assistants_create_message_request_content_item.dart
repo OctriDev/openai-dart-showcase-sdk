@@ -10,67 +10,81 @@ sealed class CreateMessageRequestContentItem extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = MessageContentImageFileObject.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return CreateMessageRequestContentItemImageFileObject(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return CreateMessageRequestContentItemImageFileObject(value);
+        }
       } catch (_) {}
       try {
         final value = MessageContentImageUrlObject.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return CreateMessageRequestContentItemImageUrlObject(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return CreateMessageRequestContentItemImageUrlObject(value);
+        }
       } catch (_) {}
       try {
         final value = MessageRequestContentTextObject.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return CreateMessageRequestContentItemTextObject(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return CreateMessageRequestContentItemTextObject(value);
+        }
       } catch (_) {}
     }
     try {
       return CreateMessageRequestContentItemImageFileObject(
-        MessageContentImageFileObject.fromJson(json as Map<String, dynamic>)
-      );
+          MessageContentImageFileObject.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return CreateMessageRequestContentItemImageUrlObject(
-        MessageContentImageUrlObject.fromJson(json as Map<String, dynamic>)
-      );
+          MessageContentImageUrlObject.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return CreateMessageRequestContentItemTextObject(
-        MessageRequestContentTextObject.fromJson(json as Map<String, dynamic>)
-      );
+          MessageRequestContentTextObject.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "image_file",
-        "image_url",
-        "text",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "image_file",
+          "image_url",
+          "text",
+        }.contains(json["type"])) {
       return UnknownCreateMessageRequestContentItem(json);
     }
-    throw FormatException("No variant matched for CreateMessageRequestContentItem");
+    throw FormatException(
+        "No variant matched for CreateMessageRequestContentItem");
   }
 }
 
-final class CreateMessageRequestContentItemImageFileObject extends CreateMessageRequestContentItem {
+final class CreateMessageRequestContentItemImageFileObject
+    extends CreateMessageRequestContentItem {
   final MessageContentImageFileObject value;
   const CreateMessageRequestContentItemImageFileObject(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateMessageRequestContentItemImageUrlObject extends CreateMessageRequestContentItem {
+final class CreateMessageRequestContentItemImageUrlObject
+    extends CreateMessageRequestContentItem {
   final MessageContentImageUrlObject value;
   const CreateMessageRequestContentItemImageUrlObject(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateMessageRequestContentItemTextObject extends CreateMessageRequestContentItem {
+final class CreateMessageRequestContentItemTextObject
+    extends CreateMessageRequestContentItem {
   final MessageRequestContentTextObject value;
   const CreateMessageRequestContentItemTextObject(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [CreateMessageRequestContentItem] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownCreateMessageRequestContentItem extends CreateMessageRequestContentItem {
+final class UnknownCreateMessageRequestContentItem
+    extends CreateMessageRequestContentItem {
   final Map<String, dynamic> raw;
   const UnknownCreateMessageRequestContentItem(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

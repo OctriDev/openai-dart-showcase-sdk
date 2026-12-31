@@ -5,7 +5,8 @@ import 'dart:convert';
 
 import 'package:octridev_openai/octridev_openai.dart';
 import 'package:octridev_openai/methods/skills.dart' as skills_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -15,7 +16,9 @@ void main() {
       final example = MethodExample('CreateSkill');
       final actual = await skills_methods.createSkill(
         config,
-        files: (example.argument('files') as List).map((element) => base64Decode(element as String)).toList(),
+        files: (example.argument('files') as List)
+            .map((element) => base64Decode(element as String))
+            .toList(),
       );
       example.expectAnswer(actual);
     });
@@ -26,7 +29,9 @@ void main() {
         400,
         () => skills_methods.createSkill(
           config,
-          files: (example.argument('files') as List).map((element) => base64Decode(element as String)).toList(),
+          files: (example.argument('files') as List)
+              .map((element) => base64Decode(element as String))
+              .toList(),
         ),
       );
     });
@@ -35,7 +40,9 @@ void main() {
       final example = MethodExample('CreateSkill', 'multipart/form-data');
       final actual = await skills_methods.createSkill(
         config,
-        files: (example.argument('files') as List).map((element) => base64Decode(element as String)).toList(),
+        files: (example.argument('files') as List)
+            .map((element) => base64Decode(element as String))
+            .toList(),
         contentType: 'multipart/form-data',
       );
       example.expectAnswer(actual);
@@ -46,31 +53,39 @@ void main() {
       final actual = await skills_methods.createSkillVersion(
         config,
         skillId: 'skill_123',
-        files: (example.argument('files') as List).map((element) => base64Decode(element as String)).toList(),
+        files: (example.argument('files') as List)
+            .map((element) => base64Decode(element as String))
+            .toList(),
         default_: false,
       );
       example.expectAnswer(actual);
     });
 
-    test('createSkillVersion answers 400 with its declared error body', () async {
+    test('createSkillVersion answers 400 with its declared error body',
+        () async {
       final example = MethodExample('CreateSkillVersion', '400');
       await example.expectError(
         400,
         () => skills_methods.createSkillVersion(
           config,
           skillId: 'skill_123',
-          files: (example.argument('files') as List).map((element) => base64Decode(element as String)).toList(),
+          files: (example.argument('files') as List)
+              .map((element) => base64Decode(element as String))
+              .toList(),
           default_: false,
         ),
       );
     });
 
     test('createSkillVersion', () async {
-      final example = MethodExample('CreateSkillVersion', 'multipart/form-data');
+      final example =
+          MethodExample('CreateSkillVersion', 'multipart/form-data');
       final actual = await skills_methods.createSkillVersion(
         config,
         skillId: 'skill_123',
-        files: (example.argument('files') as List).map((element) => base64Decode(element as String)).toList(),
+        files: (example.argument('files') as List)
+            .map((element) => base64Decode(element as String))
+            .toList(),
         default_: false,
         contentType: 'multipart/form-data',
       );
@@ -79,53 +94,63 @@ void main() {
 
     test('deleteSkill', () async {
       final example = MethodExample('DeleteSkill');
-      final actual = await skills_methods.deleteSkill(config, skillId: 'skill_123');
+      final actual =
+          await skills_methods.deleteSkill(config, skillId: 'skill_123');
       example.expectAnswer(actual);
     });
 
     test('deleteSkill answers 404 with its declared error body', () async {
       final example = MethodExample('DeleteSkill', '404');
-      await example.expectError(404, () => skills_methods.deleteSkill(config, skillId: 'skill_123'));
+      await example.expectError(
+          404, () => skills_methods.deleteSkill(config, skillId: 'skill_123'));
     });
 
     test('deleteSkillVersion', () async {
       final example = MethodExample('DeleteSkillVersion');
-      final actual = await skills_methods.deleteSkillVersion(config, skillId: 'skill_123', version: 'version');
+      final actual = await skills_methods.deleteSkillVersion(config,
+          skillId: 'skill_123', version: 'version');
       example.expectAnswer(actual);
     });
 
-    test('deleteSkillVersion answers 400 with its declared error body', () async {
+    test('deleteSkillVersion answers 400 with its declared error body',
+        () async {
       final example = MethodExample('DeleteSkillVersion', '400');
       await example.expectError(
         400,
-        () => skills_methods.deleteSkillVersion(config, skillId: 'skill_123', version: 'version'),
+        () => skills_methods.deleteSkillVersion(config,
+            skillId: 'skill_123', version: 'version'),
       );
     });
 
     test('getSkill', () async {
       final example = MethodExample('GetSkill');
-      final actual = await skills_methods.getSkill(config, skillId: 'skill_123');
+      final actual =
+          await skills_methods.getSkill(config, skillId: 'skill_123');
       example.expectAnswer(actual);
     });
 
     test('getSkill answers 404 with its declared error body', () async {
       final example = MethodExample('GetSkill', '404');
-      await example.expectError(404, () => skills_methods.getSkill(config, skillId: 'skill_123'));
+      await example.expectError(
+          404, () => skills_methods.getSkill(config, skillId: 'skill_123'));
     });
 
     test('getSkillContent', () async {
-      final actual = await skills_methods.getSkillContent(config, skillId: 'skill_123');
+      final actual =
+          await skills_methods.getSkillContent(config, skillId: 'skill_123');
       expect(actual.length, 12);
     });
 
     test('getSkillContent answers 404 with its declared error body', () async {
       final example = MethodExample('GetSkillContent', '404');
-      await example.expectError(404, () => skills_methods.getSkillContent(config, skillId: 'skill_123'));
+      await example.expectError(404,
+          () => skills_methods.getSkillContent(config, skillId: 'skill_123'));
     });
 
     test('getSkillVersion', () async {
       final example = MethodExample('GetSkillVersion');
-      final actual = await skills_methods.getSkillVersion(config, skillId: 'skill_123', version: 'version');
+      final actual = await skills_methods.getSkillVersion(config,
+          skillId: 'skill_123', version: 'version');
       example.expectAnswer(actual);
     });
 
@@ -133,20 +158,24 @@ void main() {
       final example = MethodExample('GetSkillVersion', '400');
       await example.expectError(
         400,
-        () => skills_methods.getSkillVersion(config, skillId: 'skill_123', version: 'version'),
+        () => skills_methods.getSkillVersion(config,
+            skillId: 'skill_123', version: 'version'),
       );
     });
 
     test('getSkillVersionContent', () async {
-      final actual = await skills_methods.getSkillVersionContent(config, skillId: 'skill_123', version: 'version');
+      final actual = await skills_methods.getSkillVersionContent(config,
+          skillId: 'skill_123', version: 'version');
       expect(actual.length, 12);
     });
 
-    test('getSkillVersionContent answers 400 with its declared error body', () async {
+    test('getSkillVersionContent answers 400 with its declared error body',
+        () async {
       final example = MethodExample('GetSkillVersionContent', '400');
       await example.expectError(
         400,
-        () => skills_methods.getSkillVersionContent(config, skillId: 'skill_123', version: 'version'),
+        () => skills_methods.getSkillVersionContent(config,
+            skillId: 'skill_123', version: 'version'),
       );
     });
 
@@ -165,7 +194,8 @@ void main() {
       final example = MethodExample('ListSkills', '404');
       await example.expectError(
         404,
-        () => skills_methods.listSkills(config, limit: 0, order: OrderEnum.fromJson('asc'), after: 'after'),
+        () => skills_methods.listSkills(config,
+            limit: 0, order: OrderEnum.fromJson('asc'), after: 'after'),
       );
     });
 
@@ -181,7 +211,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listSkillVersions answers 400 with its declared error body', () async {
+    test('listSkillVersions answers 400 with its declared error body',
+        () async {
       final example = MethodExample('ListSkillVersions', '400');
       await example.expectError(
         400,
@@ -205,11 +236,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('updateSkillDefaultVersion answers 400 with its declared error body', () async {
+    test('updateSkillDefaultVersion answers 400 with its declared error body',
+        () async {
       final example = MethodExample('UpdateSkillDefaultVersion', '400');
       await example.expectError(
         400,
-        () => skills_methods.updateSkillDefaultVersion(config, skillId: 'skill_123', defaultVersion: 'default_version'),
+        () => skills_methods.updateSkillDefaultVersion(config,
+            skillId: 'skill_123', defaultVersion: 'default_version'),
       );
     });
   });

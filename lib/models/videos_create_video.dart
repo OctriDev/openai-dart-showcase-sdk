@@ -8,17 +8,26 @@ part of 'videos.dart';
 class CreateVideoJsonBody implements SdkJsonModel {
   /// The video generation model to use (allowed values: sora-2, sora-2-pro). Defaults to `sora-2`.
   final String? model;
+
   /// Text prompt that describes the video to generate.
   final String prompt;
+
   /// Optional reference object that guides generation. Provide exactly one of `image_url` or `file_id`.
   final ImageRefParam2? inputReference;
+
   /// Clip duration in seconds (allowed values: 4, 8, 12). Defaults to 4 seconds.
   final VideoSeconds? seconds;
+
   /// Output resolution formatted as width x height (allowed values: 720x1280, 1280x720, 1024x1792, 1792x1024). Defaults
   /// to 720x1280.
   final VideoSize? size;
 
-  const CreateVideoJsonBody({this.model, required this.prompt, this.inputReference, this.seconds, this.size});
+  const CreateVideoJsonBody(
+      {this.model,
+      required this.prompt,
+      this.inputReference,
+      this.seconds,
+      this.size});
 
   CreateVideoJsonBody Function({
     String? model,
@@ -34,52 +43,76 @@ class CreateVideoJsonBody implements SdkJsonModel {
     Object? inputReference = sdkOmittedValue,
     Object? seconds = sdkOmittedValue,
     Object? size = sdkOmittedValue,
-  }) => CreateVideoJsonBody(
-    model: identical(model, sdkOmittedValue) ? this.model : model as String?,
-    prompt: identical(prompt, sdkOmittedValue) ? this.prompt : prompt as String,
-    inputReference: identical(
-      inputReference,
-      sdkOmittedValue,
-    ) ? this.inputReference : inputReference as ImageRefParam2?,
-    seconds: identical(seconds, sdkOmittedValue) ? this.seconds : seconds as VideoSeconds?,
-    size: identical(size, sdkOmittedValue) ? this.size : size as VideoSize?,
-  );
+  }) =>
+      CreateVideoJsonBody(
+        model:
+            identical(model, sdkOmittedValue) ? this.model : model as String?,
+        prompt:
+            identical(prompt, sdkOmittedValue) ? this.prompt : prompt as String,
+        inputReference: identical(
+          inputReference,
+          sdkOmittedValue,
+        )
+            ? this.inputReference
+            : inputReference as ImageRefParam2?,
+        seconds: identical(seconds, sdkOmittedValue)
+            ? this.seconds
+            : seconds as VideoSeconds?,
+        size: identical(size, sdkOmittedValue) ? this.size : size as VideoSize?,
+      );
 
-  factory CreateVideoJsonBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateVideoJsonBody(
-    model: json['model'] as String?,
-    prompt: sdkRequired<String>(json['prompt'] as String?, 'prompt'),
-    inputReference: json['input_reference'] != null ? ImageRefParam2.fromJson(
-      json['input_reference'] as Map<String, dynamic>
-    ) : null,
-    seconds: json['seconds'] != null ? VideoSeconds.fromJson(json['seconds'] as String) : null,
-    size: json['size'] != null ? VideoSize.fromJson(json['size'] as String) : null,
-  ), json);
+  factory CreateVideoJsonBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateVideoJsonBody(
+            model: json['model'] as String?,
+            prompt: sdkRequired<String>(json['prompt'] as String?, 'prompt'),
+            inputReference: json['input_reference'] != null
+                ? ImageRefParam2.fromJson(
+                    json['input_reference'] as Map<String, dynamic>)
+                : null,
+            seconds: json['seconds'] != null
+                ? VideoSeconds.fromJson(json['seconds'] as String)
+                : null,
+            size: json['size'] != null
+                ? VideoSize.fromJson(json['size'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (model case final value?) 'model': value,
-    'prompt': prompt,
-    if (inputReference case final value?) 'input_reference': value.toJson(),
-    if (seconds case final value?) 'seconds': value.toJson(),
-    if (size case final value?) 'size': value.toJson(),
-  };
+        if (model case final value?) 'model': value,
+        'prompt': prompt,
+        if (inputReference case final value?) 'input_reference': value.toJson(),
+        if (seconds case final value?) 'seconds': value.toJson(),
+        if (size case final value?) 'size': value.toJson(),
+      };
 }
 
 /// Multipart parameters for creating a new video generation job.
 class CreateVideoMultipartBody implements SdkJsonModel {
   /// The video generation model to use (allowed values: sora-2, sora-2-pro). Defaults to `sora-2`.
   final String? model;
+
   /// Text prompt that describes the video to generate.
   final String prompt;
+
   /// Optional API value serialized in the `input_reference` wire field.
   final CreateVideoMultipartBodyInputReference? inputReference;
+
   /// Clip duration in seconds (allowed values: 4, 8, 12). Defaults to 4 seconds.
   final VideoSeconds? seconds;
+
   /// Output resolution formatted as width x height (allowed values: 720x1280, 1280x720, 1024x1792, 1792x1024). Defaults
   /// to 720x1280.
   final VideoSize? size;
 
-  const CreateVideoMultipartBody({this.model, required this.prompt, this.inputReference, this.seconds, this.size});
+  const CreateVideoMultipartBody(
+      {this.model,
+      required this.prompt,
+      this.inputReference,
+      this.seconds,
+      this.size});
 
   CreateVideoMultipartBody Function({
     String? model,
@@ -95,88 +128,119 @@ class CreateVideoMultipartBody implements SdkJsonModel {
     Object? inputReference = sdkOmittedValue,
     Object? seconds = sdkOmittedValue,
     Object? size = sdkOmittedValue,
-  }) => CreateVideoMultipartBody(
-    model: identical(model, sdkOmittedValue) ? this.model : model as String?,
-    prompt: identical(prompt, sdkOmittedValue) ? this.prompt : prompt as String,
-    inputReference: identical(
-      inputReference,
-      sdkOmittedValue,
-    ) ? this.inputReference : inputReference as CreateVideoMultipartBodyInputReference?,
-    seconds: identical(seconds, sdkOmittedValue) ? this.seconds : seconds as VideoSeconds?,
-    size: identical(size, sdkOmittedValue) ? this.size : size as VideoSize?,
-  );
+  }) =>
+      CreateVideoMultipartBody(
+        model:
+            identical(model, sdkOmittedValue) ? this.model : model as String?,
+        prompt:
+            identical(prompt, sdkOmittedValue) ? this.prompt : prompt as String,
+        inputReference: identical(
+          inputReference,
+          sdkOmittedValue,
+        )
+            ? this.inputReference
+            : inputReference as CreateVideoMultipartBodyInputReference?,
+        seconds: identical(seconds, sdkOmittedValue)
+            ? this.seconds
+            : seconds as VideoSeconds?,
+        size: identical(size, sdkOmittedValue) ? this.size : size as VideoSize?,
+      );
 
-  factory CreateVideoMultipartBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateVideoMultipartBody(
-    model: json['model'] as String?,
-    prompt: sdkRequired<String>(json['prompt'] as String?, 'prompt'),
-    inputReference: json['input_reference'] != null
-      ? CreateVideoMultipartBodyInputReference.fromJson(json['input_reference'])
-      : null,
-    seconds: json['seconds'] != null ? VideoSeconds.fromJson(json['seconds'] as String) : null,
-    size: json['size'] != null ? VideoSize.fromJson(json['size'] as String) : null,
-  ), json);
+  factory CreateVideoMultipartBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateVideoMultipartBody(
+            model: json['model'] as String?,
+            prompt: sdkRequired<String>(json['prompt'] as String?, 'prompt'),
+            inputReference: json['input_reference'] != null
+                ? CreateVideoMultipartBodyInputReference.fromJson(
+                    json['input_reference'])
+                : null,
+            seconds: json['seconds'] != null
+                ? VideoSeconds.fromJson(json['seconds'] as String)
+                : null,
+            size: json['size'] != null
+                ? VideoSize.fromJson(json['size'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (model case final value?) 'model': value,
-    'prompt': prompt,
-    if (inputReference case final value?) 'input_reference': value.toJson(),
-    if (seconds case final value?) 'seconds': value.toJson(),
-    if (size case final value?) 'size': value.toJson(),
-  };
+        if (model case final value?) 'model': value,
+        'prompt': prompt,
+        if (inputReference case final value?) 'input_reference': value.toJson(),
+        if (seconds case final value?) 'seconds': value.toJson(),
+        if (size case final value?) 'size': value.toJson(),
+      };
 }
 
 sealed class CreateVideoMultipartBodyInputReference extends SdkUnion {
   const CreateVideoMultipartBodyInputReference();
   factory CreateVideoMultipartBodyInputReference.fromJson(Object? json) {
-    if (json is String) { return CreateVideoMultipartBodyInputReferenceBytes(base64Decode(json)); }
+    if (json is String) {
+      return CreateVideoMultipartBodyInputReferenceBytes(base64Decode(json));
+    }
     try {
       return CreateVideoMultipartBodyInputReferenceImageRefParam2(
-        ImageRefParam2.fromJson(json as Map<String, dynamic>)
-      );
+          ImageRefParam2.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    throw FormatException("No variant matched for CreateVideoMultipartBodyInputReference");
+    throw FormatException(
+        "No variant matched for CreateVideoMultipartBodyInputReference");
   }
 }
 
 final class CreateVideoMultipartBodyInputReferenceBytes
-  extends CreateVideoMultipartBodyInputReference
-  implements SdkBytes {
-  @override final List<int> value;
+    extends CreateVideoMultipartBodyInputReference implements SdkBytes {
+  @override
+  final List<int> value;
   const CreateVideoMultipartBodyInputReferenceBytes(this.value);
-  @override Object? toJson() => base64Encode(value);
+  @override
+  Object? toJson() => base64Encode(value);
 }
 
-final class CreateVideoMultipartBodyInputReferenceImageRefParam2 extends CreateVideoMultipartBodyInputReference {
+final class CreateVideoMultipartBodyInputReferenceImageRefParam2
+    extends CreateVideoMultipartBodyInputReference {
   final ImageRefParam2 value;
   const CreateVideoMultipartBodyInputReferenceImageRefParam2(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// Typed representation of the `ImageRefParam2` API schema.
 class ImageRefParam2 implements SdkJsonModel {
   /// A fully qualified URL or base64-encoded data URL.
   final String? imageUrl;
+
   /// Optional `string` value serialized in the `file_id` wire field.
   final String? fileId;
 
   const ImageRefParam2({this.imageUrl, this.fileId});
 
-  ImageRefParam2 Function({String? imageUrl, String? fileId}) get copyWith => _copyWith;
+  ImageRefParam2 Function({String? imageUrl, String? fileId}) get copyWith =>
+      _copyWith;
 
-  ImageRefParam2 _copyWith({Object? imageUrl = sdkOmittedValue, Object? fileId = sdkOmittedValue}) => ImageRefParam2(
-    imageUrl: identical(imageUrl, sdkOmittedValue) ? this.imageUrl : imageUrl as String?,
-    fileId: identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String?,
-  );
+  ImageRefParam2 _copyWith(
+          {Object? imageUrl = sdkOmittedValue,
+          Object? fileId = sdkOmittedValue}) =>
+      ImageRefParam2(
+        imageUrl: identical(imageUrl, sdkOmittedValue)
+            ? this.imageUrl
+            : imageUrl as String?,
+        fileId: identical(fileId, sdkOmittedValue)
+            ? this.fileId
+            : fileId as String?,
+      );
 
-  factory ImageRefParam2.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ImageRefParam2(
-    imageUrl: json['image_url'] as String?,
-    fileId: json['file_id'] as String?,
-  ), json);
+  factory ImageRefParam2.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ImageRefParam2(
+        imageUrl: json['image_url'] as String?,
+        fileId: json['file_id'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (imageUrl case final value?) 'image_url': value,
-    if (fileId case final value?) 'file_id': value,
-  };
+        if (imageUrl case final value?) 'image_url': value,
+        if (fileId case final value?) 'file_id': value,
+      };
 }

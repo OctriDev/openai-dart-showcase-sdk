@@ -24,18 +24,21 @@ Future<InviteListResponse> listInvites(ClientConfig config,
           config: config,
           query: {'limit': limit, 'after': after},
           operationId: 'listInvites',
-          fromJsonRaw: (value) => InviteListResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              InviteListResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Lists organization invites and their status, role, and project access details. Use `limit` to control the number of
 /// results and `after` to continue from an invite ID. The response includes `has_more` and cursor IDs to help you
@@ -49,23 +52,24 @@ Future<InviteListResponse> listInvites(ClientConfig config,
 ///   your place in the list. For instance, if you make a list request and receive
 ///   100 objects, ending with obj_foo, your subsequent call can include
 ///   after=obj_foo in order to fetch the next page of the list.
-Stream<Invite> listInvitesPaginated(
-  ClientConfig config,
-  {int? limit, String? after, RequestOptions? requestOptions}
-) async* {
-  await for (final sdkPage in listInvitesPages(config, limit: limit, after: after, requestOptions: requestOptions)) {
+Stream<Invite> listInvitesPaginated(ClientConfig config,
+    {int? limit, String? after, RequestOptions? requestOptions}) async* {
+  await for (final sdkPage in listInvitesPages(config,
+      limit: limit, after: after, requestOptions: requestOptions)) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listInvitesPaginated], each with the answer it came in.
 Stream<SdkPage<InviteListResponse, Invite>> listInvitesPages(
-  ClientConfig config,
-  {int? limit, String? after, RequestOptions? requestOptions}
-) async* {
+    ClientConfig config,
+    {int? limit,
+    String? after,
+    RequestOptions? requestOptions}) async* {
   var sdkCursor = after;
   while (true) {
-    final sdkPage = await listInvites(config, limit: limit, after: sdkCursor, requestOptions: requestOptions);
+    final sdkPage = await listInvites(config,
+        limit: limit, after: sdkCursor, requestOptions: requestOptions);
     final sdkItems = sdkPage.data;
     if (sdkItems.isEmpty) return;
     final sdkNext = sdkPage.lastId;
@@ -75,7 +79,6 @@ Stream<SdkPage<InviteListResponse, Invite>> listInvitesPages(
     sdkCursor = sdkNext;
   }
 }
-
 
 /// Create an invite for a user to the organization. The invite must be accepted by the user before they have access to
 /// the organization.
@@ -100,16 +103,19 @@ Future<Invite> createInvites(ClientConfig config,
             'projects': SdkUtils.optional(projects)
           },
           operationId: 'createInvites',
-          fromJsonRaw: (value) => Invite.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Invite.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Retrieves an organization invite by its identifier. Use `invite_id` to select the invite whose email address, role,
 /// status, and project access you need to inspect.
@@ -123,18 +129,19 @@ Future<Invite> retrieveInvite(ClientConfig config,
           '/organization/invites/${SdkUtils.pathSegment('invite_id', inviteId)}',
           config: config,
           operationId: 'retrieveInvite',
-          fromJsonRaw: (value) => Invite.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Invite.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '403': (value) =>
+            PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Delete an invite. If the invite has already been accepted, it cannot be deleted.
 ///
@@ -145,13 +152,15 @@ Future<InviteDeleteResponse> deleteInvite(ClientConfig config,
           '/organization/invites/${SdkUtils.pathSegment('invite_id', inviteId)}',
           config: config,
           operationId: 'deleteInvite',
-          fromJsonRaw: (value) => InviteDeleteResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              InviteDeleteResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '403': (value) =>
+            PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

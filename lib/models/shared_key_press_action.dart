@@ -8,30 +8,42 @@ part of 'shared.dart';
 class KeyPressAction implements SdkJsonModel {
   /// Specifies the event type. For a keypress action, this property is always set to `keypress`.
   final KeyPressActionType type;
+
   /// The combination of keys the model is requesting to be pressed. This is an array of strings, each representing a
   /// key.
   final List<String> keys;
 
   const KeyPressAction({required this.type, required this.keys});
 
-  KeyPressAction Function({KeyPressActionType type, List<String> keys}) get copyWith => _copyWith;
+  KeyPressAction Function({KeyPressActionType type, List<String> keys})
+      get copyWith => _copyWith;
 
-  KeyPressAction _copyWith({Object? type = sdkOmittedValue, Object? keys = sdkOmittedValue}) => KeyPressAction(
-    type: identical(type, sdkOmittedValue) ? this.type : type as KeyPressActionType,
-    keys: identical(keys, sdkOmittedValue) ? this.keys : keys as List<String>,
-  );
+  KeyPressAction _copyWith(
+          {Object? type = sdkOmittedValue, Object? keys = sdkOmittedValue}) =>
+      KeyPressAction(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as KeyPressActionType,
+        keys:
+            identical(keys, sdkOmittedValue) ? this.keys : keys as List<String>,
+      );
 
-  factory KeyPressAction.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(KeyPressAction(
-    type: sdkRequired<KeyPressActionType>(
-      json['type'] != null ? KeyPressActionType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    keys: sdkRequired<List<String>>((json['keys'] as List?)?.map((e) => e as String).toList(), 'keys'),
-  ), json);
+  factory KeyPressAction.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      KeyPressAction(
+        type: sdkRequired<KeyPressActionType>(
+          json['type'] != null
+              ? KeyPressActionType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+        keys: sdkRequired<List<String>>(
+            (json['keys'] as List?)?.map((e) => e as String).toList(), 'keys'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'keys': keys,
-  };
+        'type': type.toJson(),
+        'keys': keys,
+      };
 }

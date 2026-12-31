@@ -6,6 +6,7 @@ part of '../open_ai.dart';
 class UsageNamespace {
   final ClientConfig _config;
   UsageNamespace(ClientConfig config) : _config = config;
+
   /// Retrieves cost data for the organization over a specified time range. Set `start_time` and optionally use project,
   /// API key, line item, or grouping filters to narrow the results; use the returned cursor to fetch additional pages.
   ///
@@ -719,5 +720,4 @@ class UsageNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

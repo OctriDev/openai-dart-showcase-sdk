@@ -6,6 +6,7 @@ part of '../open_ai.dart';
 class CompletionsNamespace {
   final ClientConfig _config;
   CompletionsNamespace(ClientConfig config) : _config = config;
+
   /// Creates a completion from a prompt using the specified model and generation parameters. Supply `model` and
   /// `prompt`; use `stream` to receive partial results as server-sent events instead of a single response. The response
   /// contains generated text choices and usage statistics.
@@ -104,5 +105,4 @@ class CompletionsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

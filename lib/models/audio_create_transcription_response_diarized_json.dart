@@ -9,12 +9,16 @@ part of 'audio.dart';
 class CreateTranscriptionResponseDiarizedJson implements SdkJsonModel {
   /// The type of task that was run. Always `transcribe`.
   final CreateTranscriptionResponseDiarizedJsonTask task;
+
   /// Duration of the input audio in seconds.
   final double duration;
+
   /// The concatenated transcript text for the entire audio input.
   final String text;
+
   /// Segments of the transcript annotated with timestamps and speaker labels.
   final List<TranscriptionDiarizedSegment> segments;
+
   /// Token or duration usage statistics for the request.
   final CreateTranscriptionResponseDiarizedJsonUsage? usage;
 
@@ -40,37 +44,57 @@ class CreateTranscriptionResponseDiarizedJson implements SdkJsonModel {
     Object? text = sdkOmittedValue,
     Object? segments = sdkOmittedValue,
     Object? usage = sdkOmittedValue,
-  }) => CreateTranscriptionResponseDiarizedJson(
-    task: identical(task, sdkOmittedValue) ? this.task : task as CreateTranscriptionResponseDiarizedJsonTask,
-    duration: identical(duration, sdkOmittedValue) ? this.duration : duration as double,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String,
-    segments: identical(segments, sdkOmittedValue) ? this.segments : segments as List<TranscriptionDiarizedSegment>,
-    usage: identical(usage, sdkOmittedValue) ? this.usage : usage as CreateTranscriptionResponseDiarizedJsonUsage?,
-  );
+  }) =>
+      CreateTranscriptionResponseDiarizedJson(
+        task: identical(task, sdkOmittedValue)
+            ? this.task
+            : task as CreateTranscriptionResponseDiarizedJsonTask,
+        duration: identical(duration, sdkOmittedValue)
+            ? this.duration
+            : duration as double,
+        text: identical(text, sdkOmittedValue) ? this.text : text as String,
+        segments: identical(segments, sdkOmittedValue)
+            ? this.segments
+            : segments as List<TranscriptionDiarizedSegment>,
+        usage: identical(usage, sdkOmittedValue)
+            ? this.usage
+            : usage as CreateTranscriptionResponseDiarizedJsonUsage?,
+      );
 
-  factory CreateTranscriptionResponseDiarizedJson.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateTranscriptionResponseDiarizedJson(
-    task: sdkRequired<CreateTranscriptionResponseDiarizedJsonTask>(
-      json['task'] != null ? CreateTranscriptionResponseDiarizedJsonTask.fromJson(json['task'] as String) : null,
-      'task',
-    ),
-    duration: sdkRequired<double>((json['duration'] as num?)?.toDouble(), 'duration'),
-    text: sdkRequired<String>(json['text'] as String?, 'text'),
-    segments: sdkRequired<List<TranscriptionDiarizedSegment>>(
-      (json['segments'] as List?)?.map(
-        (e) => TranscriptionDiarizedSegment.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'segments',
-    ),
-    usage: json['usage'] != null ? CreateTranscriptionResponseDiarizedJsonUsage.fromJson(json['usage']) : null,
-  ), json);
+  factory CreateTranscriptionResponseDiarizedJson.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateTranscriptionResponseDiarizedJson(
+            task: sdkRequired<CreateTranscriptionResponseDiarizedJsonTask>(
+              json['task'] != null
+                  ? CreateTranscriptionResponseDiarizedJsonTask.fromJson(
+                      json['task'] as String)
+                  : null,
+              'task',
+            ),
+            duration: sdkRequired<double>(
+                (json['duration'] as num?)?.toDouble(), 'duration'),
+            text: sdkRequired<String>(json['text'] as String?, 'text'),
+            segments: sdkRequired<List<TranscriptionDiarizedSegment>>(
+              (json['segments'] as List?)
+                  ?.map((e) => TranscriptionDiarizedSegment.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'segments',
+            ),
+            usage: json['usage'] != null
+                ? CreateTranscriptionResponseDiarizedJsonUsage.fromJson(
+                    json['usage'])
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'task': task.toJson(),
-    'duration': duration,
-    'text': text,
-    'segments': segments.map((item) => item.toJson()).toList(),
-    if (usage case final value?) 'usage': value.toJson(),
-  };
+        'task': task.toJson(),
+        'duration': duration,
+        'text': text,
+        'segments': segments.map((item) => item.toJson()).toList(),
+        if (usage case final value?) 'usage': value.toJson(),
+      };
 }

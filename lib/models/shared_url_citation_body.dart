@@ -8,12 +8,16 @@ part of 'shared.dart';
 class UrlCitationBody implements SdkJsonModel {
   /// The type of the URL citation. Always `url_citation`.
   final UrlCitationBodyType type;
+
   /// The URL of the web resource.
   final String url;
+
   /// The index of the first character of the URL citation in the message.
   final int startIndex;
+
   /// The index of the last character of the URL citation in the message.
   final int endIndex;
+
   /// The title of the web resource.
   final String title;
 
@@ -39,31 +43,44 @@ class UrlCitationBody implements SdkJsonModel {
     Object? startIndex = sdkOmittedValue,
     Object? endIndex = sdkOmittedValue,
     Object? title = sdkOmittedValue,
-  }) => UrlCitationBody(
-    type: identical(type, sdkOmittedValue) ? this.type : type as UrlCitationBodyType,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    startIndex: identical(startIndex, sdkOmittedValue) ? this.startIndex : startIndex as int,
-    endIndex: identical(endIndex, sdkOmittedValue) ? this.endIndex : endIndex as int,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String,
-  );
+  }) =>
+      UrlCitationBody(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as UrlCitationBodyType,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        startIndex: identical(startIndex, sdkOmittedValue)
+            ? this.startIndex
+            : startIndex as int,
+        endIndex: identical(endIndex, sdkOmittedValue)
+            ? this.endIndex
+            : endIndex as int,
+        title: identical(title, sdkOmittedValue) ? this.title : title as String,
+      );
 
-  factory UrlCitationBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(UrlCitationBody(
-    type: sdkRequired<UrlCitationBodyType>(
-      json['type'] != null ? UrlCitationBodyType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    startIndex: sdkRequired<int>((json['start_index'] as num?)?.toInt(), 'start_index'),
-    endIndex: sdkRequired<int>((json['end_index'] as num?)?.toInt(), 'end_index'),
-    title: sdkRequired<String>(json['title'] as String?, 'title'),
-  ), json);
+  factory UrlCitationBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      UrlCitationBody(
+        type: sdkRequired<UrlCitationBodyType>(
+          json['type'] != null
+              ? UrlCitationBodyType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+        url: sdkRequired<String>(json['url'] as String?, 'url'),
+        startIndex: sdkRequired<int>(
+            (json['start_index'] as num?)?.toInt(), 'start_index'),
+        endIndex:
+            sdkRequired<int>((json['end_index'] as num?)?.toInt(), 'end_index'),
+        title: sdkRequired<String>(json['title'] as String?, 'title'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'url': url,
-    'start_index': startIndex,
-    'end_index': endIndex,
-    'title': title,
-  };
+        'type': type.toJson(),
+        'url': url,
+        'start_index': startIndex,
+        'end_index': endIndex,
+        'title': title,
+      };
 }

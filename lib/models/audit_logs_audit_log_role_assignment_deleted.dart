@@ -8,12 +8,16 @@ part of 'audit_logs.dart';
 class AuditLogRoleAssignmentDeleted implements SdkJsonModel {
   /// The identifier of the role assignment.
   final String? id;
+
   /// The principal (user or group) that had the role removed.
   final String? principalId;
+
   /// The type of principal (user or group) that had the role removed.
   final String? principalType;
+
   /// The resource the role assignment was scoped to.
   final String? resourceId;
+
   /// The type of resource the role assignment was scoped to.
   final String? resourceType;
 
@@ -39,31 +43,42 @@ class AuditLogRoleAssignmentDeleted implements SdkJsonModel {
     Object? principalType = sdkOmittedValue,
     Object? resourceId = sdkOmittedValue,
     Object? resourceType = sdkOmittedValue,
-  }) => AuditLogRoleAssignmentDeleted(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    principalId: identical(principalId, sdkOmittedValue) ? this.principalId : principalId as String?,
-    principalType: identical(principalType, sdkOmittedValue) ? this.principalType : principalType as String?,
-    resourceId: identical(resourceId, sdkOmittedValue) ? this.resourceId : resourceId as String?,
-    resourceType: identical(resourceType, sdkOmittedValue) ? this.resourceType : resourceType as String?,
-  );
+  }) =>
+      AuditLogRoleAssignmentDeleted(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        principalId: identical(principalId, sdkOmittedValue)
+            ? this.principalId
+            : principalId as String?,
+        principalType: identical(principalType, sdkOmittedValue)
+            ? this.principalType
+            : principalType as String?,
+        resourceId: identical(resourceId, sdkOmittedValue)
+            ? this.resourceId
+            : resourceId as String?,
+        resourceType: identical(resourceType, sdkOmittedValue)
+            ? this.resourceType
+            : resourceType as String?,
+      );
 
   factory AuditLogRoleAssignmentDeleted.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AuditLogRoleAssignmentDeleted(
-    id: json['id'] as String?,
-    principalId: json['principal_id'] as String?,
-    principalType: json['principal_type'] as String?,
-    resourceId: json['resource_id'] as String?,
-    resourceType: json['resource_type'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          AuditLogRoleAssignmentDeleted(
+            id: json['id'] as String?,
+            principalId: json['principal_id'] as String?,
+            principalType: json['principal_type'] as String?,
+            resourceId: json['resource_id'] as String?,
+            resourceType: json['resource_type'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (principalId case final value?) 'principal_id': value,
-    if (principalType case final value?) 'principal_type': value,
-    if (resourceId case final value?) 'resource_id': value,
-    if (resourceType case final value?) 'resource_type': value,
-  };
+        if (id case final value?) 'id': value,
+        if (principalId case final value?) 'principal_id': value,
+        if (principalType case final value?) 'principal_type': value,
+        if (resourceId case final value?) 'resource_id': value,
+        if (resourceType case final value?) 'resource_type': value,
+      };
 }
 
 /// The details for events with this `type`.
@@ -71,23 +86,32 @@ class AuditLogRoleBoundToResource implements SdkJsonModel {
   /// The ID of the resource the role was bound to. ChatGPT workspace connector resources use
   /// `&lt;workspace_id&gt;__&lt;connector_id&gt;`.
   final String? id;
+
   /// The ID of the role that was bound to the resource.
   final String? roleId;
+
   /// The ID of the resource the role was bound to.
   final String? resourceId;
+
   /// The type of resource the role was bound to.
   final String? resourceType;
+
   /// The permissions granted to the role for the resource.
   final List<String>? permissions;
+
   /// The workspace ID for a ChatGPT workspace connector resource.
   final String? workspaceId;
+
   /// The connector ID for a ChatGPT workspace connector resource.
   final String? connectorId;
+
   /// The connector display name for a ChatGPT workspace connector resource, or the connector ID when the display name
   /// could not be resolved.
   final String? connectorName;
+
   /// Whether the connector is enabled for the role.
   final bool? enabled;
+
   /// The connector role mutation path that produced the event.
   final AuditLogRoleBoundToResourceSource? source;
 
@@ -128,45 +152,72 @@ class AuditLogRoleBoundToResource implements SdkJsonModel {
     Object? connectorName = sdkOmittedValue,
     Object? enabled = sdkOmittedValue,
     Object? source = sdkOmittedValue,
-  }) => AuditLogRoleBoundToResource(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    roleId: identical(roleId, sdkOmittedValue) ? this.roleId : roleId as String?,
-    resourceId: identical(resourceId, sdkOmittedValue) ? this.resourceId : resourceId as String?,
-    resourceType: identical(resourceType, sdkOmittedValue) ? this.resourceType : resourceType as String?,
-    permissions: identical(permissions, sdkOmittedValue) ? this.permissions : permissions as List<String>?,
-    workspaceId: identical(workspaceId, sdkOmittedValue) ? this.workspaceId : workspaceId as String?,
-    connectorId: identical(connectorId, sdkOmittedValue) ? this.connectorId : connectorId as String?,
-    connectorName: identical(connectorName, sdkOmittedValue) ? this.connectorName : connectorName as String?,
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool?,
-    source: identical(source, sdkOmittedValue) ? this.source : source as AuditLogRoleBoundToResourceSource?,
-  );
+  }) =>
+      AuditLogRoleBoundToResource(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        roleId: identical(roleId, sdkOmittedValue)
+            ? this.roleId
+            : roleId as String?,
+        resourceId: identical(resourceId, sdkOmittedValue)
+            ? this.resourceId
+            : resourceId as String?,
+        resourceType: identical(resourceType, sdkOmittedValue)
+            ? this.resourceType
+            : resourceType as String?,
+        permissions: identical(permissions, sdkOmittedValue)
+            ? this.permissions
+            : permissions as List<String>?,
+        workspaceId: identical(workspaceId, sdkOmittedValue)
+            ? this.workspaceId
+            : workspaceId as String?,
+        connectorId: identical(connectorId, sdkOmittedValue)
+            ? this.connectorId
+            : connectorId as String?,
+        connectorName: identical(connectorName, sdkOmittedValue)
+            ? this.connectorName
+            : connectorName as String?,
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool?,
+        source: identical(source, sdkOmittedValue)
+            ? this.source
+            : source as AuditLogRoleBoundToResourceSource?,
+      );
 
-  factory AuditLogRoleBoundToResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AuditLogRoleBoundToResource(
-    id: json['id'] as String?,
-    roleId: json['role_id'] as String?,
-    resourceId: json['resource_id'] as String?,
-    resourceType: json['resource_type'] as String?,
-    permissions: (json['permissions'] as List?)?.map((e) => e as String).toList(),
-    workspaceId: json['workspace_id'] as String?,
-    connectorId: json['connector_id'] as String?,
-    connectorName: json['connector_name'] as String?,
-    enabled: json['enabled'] as bool?,
-    source: json['source'] != null ? AuditLogRoleBoundToResourceSource.fromJson(json['source'] as String) : null,
-  ), json);
+  factory AuditLogRoleBoundToResource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AuditLogRoleBoundToResource(
+            id: json['id'] as String?,
+            roleId: json['role_id'] as String?,
+            resourceId: json['resource_id'] as String?,
+            resourceType: json['resource_type'] as String?,
+            permissions: (json['permissions'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            workspaceId: json['workspace_id'] as String?,
+            connectorId: json['connector_id'] as String?,
+            connectorName: json['connector_name'] as String?,
+            enabled: json['enabled'] as bool?,
+            source: json['source'] != null
+                ? AuditLogRoleBoundToResourceSource.fromJson(
+                    json['source'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (roleId case final value?) 'role_id': value,
-    if (resourceId case final value?) 'resource_id': value,
-    if (resourceType case final value?) 'resource_type': value,
-    if (permissions case final value?) 'permissions': value,
-    if (workspaceId case final value?) 'workspace_id': value,
-    if (connectorId case final value?) 'connector_id': value,
-    if (connectorName case final value?) 'connector_name': value,
-    if (enabled case final value?) 'enabled': value,
-    if (source case final value?) 'source': value.toJson(),
-  };
+        if (id case final value?) 'id': value,
+        if (roleId case final value?) 'role_id': value,
+        if (resourceId case final value?) 'resource_id': value,
+        if (resourceType case final value?) 'resource_type': value,
+        if (permissions case final value?) 'permissions': value,
+        if (workspaceId case final value?) 'workspace_id': value,
+        if (connectorId case final value?) 'connector_id': value,
+        if (connectorName case final value?) 'connector_name': value,
+        if (enabled case final value?) 'enabled': value,
+        if (source case final value?) 'source': value.toJson(),
+      };
 }
 
 /// The details for events with this `type`.
@@ -174,23 +225,32 @@ class AuditLogRoleUnboundFromResource implements SdkJsonModel {
   /// The ID of the resource the role was unbound from. ChatGPT workspace connector resources use
   /// `&lt;workspace_id&gt;__&lt;connector_id&gt;`.
   final String? id;
+
   /// The ID of the role that was unbound from the resource.
   final String? roleId;
+
   /// The ID of the resource the role was unbound from.
   final String? resourceId;
+
   /// The type of resource the role was unbound from.
   final String? resourceType;
+
   /// The permissions remaining for the role after the change.
   final List<String>? permissions;
+
   /// The workspace ID for a ChatGPT workspace connector resource.
   final String? workspaceId;
+
   /// The connector ID for a ChatGPT workspace connector resource.
   final String? connectorId;
+
   /// The connector display name for a ChatGPT workspace connector resource, or the connector ID when the display name
   /// could not be resolved.
   final String? connectorName;
+
   /// Whether the connector is enabled for the role.
   final bool? enabled;
+
   /// The connector role mutation path that produced the event.
   final AuditLogRoleUnboundFromResourceSource? source;
 
@@ -231,46 +291,72 @@ class AuditLogRoleUnboundFromResource implements SdkJsonModel {
     Object? connectorName = sdkOmittedValue,
     Object? enabled = sdkOmittedValue,
     Object? source = sdkOmittedValue,
-  }) => AuditLogRoleUnboundFromResource(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    roleId: identical(roleId, sdkOmittedValue) ? this.roleId : roleId as String?,
-    resourceId: identical(resourceId, sdkOmittedValue) ? this.resourceId : resourceId as String?,
-    resourceType: identical(resourceType, sdkOmittedValue) ? this.resourceType : resourceType as String?,
-    permissions: identical(permissions, sdkOmittedValue) ? this.permissions : permissions as List<String>?,
-    workspaceId: identical(workspaceId, sdkOmittedValue) ? this.workspaceId : workspaceId as String?,
-    connectorId: identical(connectorId, sdkOmittedValue) ? this.connectorId : connectorId as String?,
-    connectorName: identical(connectorName, sdkOmittedValue) ? this.connectorName : connectorName as String?,
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool?,
-    source: identical(source, sdkOmittedValue) ? this.source : source as AuditLogRoleUnboundFromResourceSource?,
-  );
+  }) =>
+      AuditLogRoleUnboundFromResource(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        roleId: identical(roleId, sdkOmittedValue)
+            ? this.roleId
+            : roleId as String?,
+        resourceId: identical(resourceId, sdkOmittedValue)
+            ? this.resourceId
+            : resourceId as String?,
+        resourceType: identical(resourceType, sdkOmittedValue)
+            ? this.resourceType
+            : resourceType as String?,
+        permissions: identical(permissions, sdkOmittedValue)
+            ? this.permissions
+            : permissions as List<String>?,
+        workspaceId: identical(workspaceId, sdkOmittedValue)
+            ? this.workspaceId
+            : workspaceId as String?,
+        connectorId: identical(connectorId, sdkOmittedValue)
+            ? this.connectorId
+            : connectorId as String?,
+        connectorName: identical(connectorName, sdkOmittedValue)
+            ? this.connectorName
+            : connectorName as String?,
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool?,
+        source: identical(source, sdkOmittedValue)
+            ? this.source
+            : source as AuditLogRoleUnboundFromResourceSource?,
+      );
 
   factory AuditLogRoleUnboundFromResource.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AuditLogRoleUnboundFromResource(
-    id: json['id'] as String?,
-    roleId: json['role_id'] as String?,
-    resourceId: json['resource_id'] as String?,
-    resourceType: json['resource_type'] as String?,
-    permissions: (json['permissions'] as List?)?.map((e) => e as String).toList(),
-    workspaceId: json['workspace_id'] as String?,
-    connectorId: json['connector_id'] as String?,
-    connectorName: json['connector_name'] as String?,
-    enabled: json['enabled'] as bool?,
-    source: json['source'] != null ? AuditLogRoleUnboundFromResourceSource.fromJson(json['source'] as String) : null,
-  ), json);
+      sdkKeepRawJson(
+          AuditLogRoleUnboundFromResource(
+            id: json['id'] as String?,
+            roleId: json['role_id'] as String?,
+            resourceId: json['resource_id'] as String?,
+            resourceType: json['resource_type'] as String?,
+            permissions: (json['permissions'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            workspaceId: json['workspace_id'] as String?,
+            connectorId: json['connector_id'] as String?,
+            connectorName: json['connector_name'] as String?,
+            enabled: json['enabled'] as bool?,
+            source: json['source'] != null
+                ? AuditLogRoleUnboundFromResourceSource.fromJson(
+                    json['source'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (roleId case final value?) 'role_id': value,
-    if (resourceId case final value?) 'resource_id': value,
-    if (resourceType case final value?) 'resource_type': value,
-    if (permissions case final value?) 'permissions': value,
-    if (workspaceId case final value?) 'workspace_id': value,
-    if (connectorId case final value?) 'connector_id': value,
-    if (connectorName case final value?) 'connector_name': value,
-    if (enabled case final value?) 'enabled': value,
-    if (source case final value?) 'source': value.toJson(),
-  };
+        if (id case final value?) 'id': value,
+        if (roleId case final value?) 'role_id': value,
+        if (resourceId case final value?) 'resource_id': value,
+        if (resourceType case final value?) 'resource_type': value,
+        if (permissions case final value?) 'permissions': value,
+        if (workspaceId case final value?) 'workspace_id': value,
+        if (connectorId case final value?) 'connector_id': value,
+        if (connectorName case final value?) 'connector_name': value,
+        if (enabled case final value?) 'enabled': value,
+        if (source case final value?) 'source': value.toJson(),
+      };
 }
 
 /// The payload used to create the service account.
@@ -280,27 +366,34 @@ class AuditLogServiceAccountCreatedData implements SdkJsonModel {
 
   const AuditLogServiceAccountCreatedData({this.role});
 
-  AuditLogServiceAccountCreatedData Function({String? role}) get copyWith => _copyWith;
+  AuditLogServiceAccountCreatedData Function({String? role}) get copyWith =>
+      _copyWith;
 
-  AuditLogServiceAccountCreatedData _copyWith({Object? role = sdkOmittedValue}) => AuditLogServiceAccountCreatedData(
-    role: identical(role, sdkOmittedValue) ? this.role : role as String?,
-  );
+  AuditLogServiceAccountCreatedData _copyWith(
+          {Object? role = sdkOmittedValue}) =>
+      AuditLogServiceAccountCreatedData(
+        role: identical(role, sdkOmittedValue) ? this.role : role as String?,
+      );
 
-  factory AuditLogServiceAccountCreatedData.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AuditLogServiceAccountCreatedData(
-    role: json['role'] as String?,
-  ), json);
+  factory AuditLogServiceAccountCreatedData.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AuditLogServiceAccountCreatedData(
+            role: json['role'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (role case final value?) 'role': value,
-  };
+        if (role case final value?) 'role': value,
+      };
 }
 
 /// The details for events with this `type`.
 class AuditLogServiceAccountCreated implements SdkJsonModel {
   /// The service account ID.
   final String? id;
+
   /// The payload used to create the service account.
   final AuditLogServiceAccountCreatedData? data;
 
@@ -314,24 +407,30 @@ class AuditLogServiceAccountCreated implements SdkJsonModel {
   AuditLogServiceAccountCreated _copyWith({
     Object? id = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => AuditLogServiceAccountCreated(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    data: identical(data, sdkOmittedValue) ? this.data : data as AuditLogServiceAccountCreatedData?,
-  );
+  }) =>
+      AuditLogServiceAccountCreated(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as AuditLogServiceAccountCreatedData?,
+      );
 
   factory AuditLogServiceAccountCreated.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AuditLogServiceAccountCreated(
-    id: json['id'] as String?,
-    data: json['data'] != null
-      ? AuditLogServiceAccountCreatedData.fromJson(json['data'] as Map<String, dynamic>)
-      : null,
-  ), json);
+      sdkKeepRawJson(
+          AuditLogServiceAccountCreated(
+            id: json['id'] as String?,
+            data: json['data'] != null
+                ? AuditLogServiceAccountCreatedData.fromJson(
+                    json['data'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (data case final value?) 'data': value.toJson(),
-  };
+        if (id case final value?) 'id': value,
+        if (data case final value?) 'data': value.toJson(),
+      };
 }
 
 /// The payload used to updated the service account.
@@ -341,29 +440,34 @@ class AuditLogServiceAccountUpdatedChangesRequested implements SdkJsonModel {
 
   const AuditLogServiceAccountUpdatedChangesRequested({this.role});
 
-  AuditLogServiceAccountUpdatedChangesRequested Function({String? role}) get copyWith => _copyWith;
+  AuditLogServiceAccountUpdatedChangesRequested Function({String? role})
+      get copyWith => _copyWith;
 
   AuditLogServiceAccountUpdatedChangesRequested _copyWith(
-    {Object? role = sdkOmittedValue}
-  ) => AuditLogServiceAccountUpdatedChangesRequested(
-    role: identical(role, sdkOmittedValue) ? this.role : role as String?,
-  );
+          {Object? role = sdkOmittedValue}) =>
+      AuditLogServiceAccountUpdatedChangesRequested(
+        role: identical(role, sdkOmittedValue) ? this.role : role as String?,
+      );
 
-  factory AuditLogServiceAccountUpdatedChangesRequested.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AuditLogServiceAccountUpdatedChangesRequested(
-    role: json['role'] as String?,
-  ), json);
+  factory AuditLogServiceAccountUpdatedChangesRequested.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AuditLogServiceAccountUpdatedChangesRequested(
+            role: json['role'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (role case final value?) 'role': value,
-  };
+        if (role case final value?) 'role': value,
+      };
 }
 
 /// The details for events with this `type`.
 class AuditLogServiceAccountUpdated implements SdkJsonModel {
   /// The service account ID.
   final String? id;
+
   /// The payload used to updated the service account.
   final AuditLogServiceAccountUpdatedChangesRequested? changesRequested;
 
@@ -377,25 +481,33 @@ class AuditLogServiceAccountUpdated implements SdkJsonModel {
   AuditLogServiceAccountUpdated _copyWith({
     Object? id = sdkOmittedValue,
     Object? changesRequested = sdkOmittedValue,
-  }) => AuditLogServiceAccountUpdated(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    changesRequested: identical(
-      changesRequested,
-      sdkOmittedValue,
-    ) ? this.changesRequested : changesRequested as AuditLogServiceAccountUpdatedChangesRequested?,
-  );
+  }) =>
+      AuditLogServiceAccountUpdated(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        changesRequested: identical(
+          changesRequested,
+          sdkOmittedValue,
+        )
+            ? this.changesRequested
+            : changesRequested
+                as AuditLogServiceAccountUpdatedChangesRequested?,
+      );
 
   factory AuditLogServiceAccountUpdated.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AuditLogServiceAccountUpdated(
-    id: json['id'] as String?,
-    changesRequested: json['changes_requested'] != null ? AuditLogServiceAccountUpdatedChangesRequested.fromJson(
-      json['changes_requested'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+      sdkKeepRawJson(
+          AuditLogServiceAccountUpdated(
+            id: json['id'] as String?,
+            changesRequested: json['changes_requested'] != null
+                ? AuditLogServiceAccountUpdatedChangesRequested.fromJson(
+                    json['changes_requested'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (changesRequested case final value?) 'changes_requested': value.toJson(),
-  };
+        if (id case final value?) 'id': value,
+        if (changesRequested case final value?)
+          'changes_requested': value.toJson(),
+      };
 }

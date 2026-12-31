@@ -8,10 +8,13 @@ part of 'responses_beta_namespace.dart';
 class BetaNamespaceToolParam implements SdkJsonModel {
   /// The type of the tool. Always `namespace`.
   final BetaNamespaceToolParamType type;
+
   /// The namespace name used in tool calls (for example, `crm`).
   final String name;
+
   /// A description of the namespace shown to the model.
   final String description;
+
   /// The function/custom tools available inside this namespace.
   final List<BetaNamespaceToolParamToolsItem> tools;
 
@@ -34,33 +37,48 @@ class BetaNamespaceToolParam implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? description = sdkOmittedValue,
     Object? tools = sdkOmittedValue,
-  }) => BetaNamespaceToolParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaNamespaceToolParamType,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String,
-    tools: identical(tools, sdkOmittedValue) ? this.tools : tools as List<BetaNamespaceToolParamToolsItem>,
-  );
+  }) =>
+      BetaNamespaceToolParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaNamespaceToolParamType,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String,
+        tools: identical(tools, sdkOmittedValue)
+            ? this.tools
+            : tools as List<BetaNamespaceToolParamToolsItem>,
+      );
 
-  factory BetaNamespaceToolParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaNamespaceToolParam(
-    type: sdkRequired<BetaNamespaceToolParamType>(
-      json['type'] != null ? BetaNamespaceToolParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    description: sdkRequired<String>(json['description'] as String?, 'description'),
-    tools: sdkRequired<List<BetaNamespaceToolParamToolsItem>>(
-      (json['tools'] as List?)?.map((e) => BetaNamespaceToolParamToolsItem.fromJson(e)).toList(),
-      'tools',
-    ),
-  ), json);
+  factory BetaNamespaceToolParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaNamespaceToolParam(
+            type: sdkRequired<BetaNamespaceToolParamType>(
+              json['type'] != null
+                  ? BetaNamespaceToolParamType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            description: sdkRequired<String>(
+                json['description'] as String?, 'description'),
+            tools: sdkRequired<List<BetaNamespaceToolParamToolsItem>>(
+              (json['tools'] as List?)
+                  ?.map((e) => BetaNamespaceToolParamToolsItem.fromJson(e))
+                  .toList(),
+              'tools',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'name': name,
-    'description': description,
-    'tools': tools.map((item) => item.toJson()).toList(),
-  };
+        'type': type.toJson(),
+        'name': name,
+        'description': description,
+        'tools': tools.map((item) => item.toJson()).toList(),
+      };
 }
 
 sealed class BetaNamespaceToolParamToolsItem extends SdkUnion {
@@ -69,44 +87,58 @@ sealed class BetaNamespaceToolParamToolsItem extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = BetaFunctionToolParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaNamespaceToolParamToolsItemFunction(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaNamespaceToolParamToolsItemFunction(value);
+        }
       } catch (_) {}
       try {
         final value = BetaCustomToolParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaNamespaceToolParamToolsItemCustom(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaNamespaceToolParamToolsItemCustom(value);
+        }
       } catch (_) {}
     }
     try {
-      return BetaNamespaceToolParamToolsItemFunction(BetaFunctionToolParam.fromJson(json as Map<String, dynamic>));
+      return BetaNamespaceToolParamToolsItemFunction(
+          BetaFunctionToolParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return BetaNamespaceToolParamToolsItemCustom(BetaCustomToolParam.fromJson(json as Map<String, dynamic>));
+      return BetaNamespaceToolParamToolsItemCustom(
+          BetaCustomToolParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {"function", "custom"}.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"function", "custom"}.contains(json["type"])) {
       return UnknownBetaNamespaceToolParamToolsItem(json);
     }
-    throw FormatException("No variant matched for BetaNamespaceToolParamToolsItem");
+    throw FormatException(
+        "No variant matched for BetaNamespaceToolParamToolsItem");
   }
 }
 
-final class BetaNamespaceToolParamToolsItemFunction extends BetaNamespaceToolParamToolsItem {
+final class BetaNamespaceToolParamToolsItemFunction
+    extends BetaNamespaceToolParamToolsItem {
   final BetaFunctionToolParam value;
   const BetaNamespaceToolParamToolsItemFunction(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaNamespaceToolParamToolsItemCustom extends BetaNamespaceToolParamToolsItem {
+final class BetaNamespaceToolParamToolsItemCustom
+    extends BetaNamespaceToolParamToolsItem {
   final BetaCustomToolParam value;
   const BetaNamespaceToolParamToolsItemCustom(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaNamespaceToolParamToolsItem] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaNamespaceToolParamToolsItem extends BetaNamespaceToolParamToolsItem {
+final class UnknownBetaNamespaceToolParamToolsItem
+    extends BetaNamespaceToolParamToolsItem {
   final Map<String, dynamic> raw;
   const UnknownBetaNamespaceToolParamToolsItem(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

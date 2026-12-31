@@ -5,12 +5,12 @@ part of 'usage.dart';
 
 // usage domain models
 final class UsageFileSearchCallsBucketWidth {
-
   final String value;
 
   const UsageFileSearchCallsBucketWidth._(this.value);
 
-  factory UsageFileSearchCallsBucketWidth.fromJson(String value) => UsageFileSearchCallsBucketWidth._(value);
+  factory UsageFileSearchCallsBucketWidth.fromJson(String value) =>
+      UsageFileSearchCallsBucketWidth._(value);
 
   static const v1m = UsageFileSearchCallsBucketWidth._('1m');
   static const v1h = UsageFileSearchCallsBucketWidth._('1h');
@@ -18,21 +18,24 @@ final class UsageFileSearchCallsBucketWidth {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UsageFileSearchCallsBucketWidth && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UsageFileSearchCallsBucketWidth && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class UsageFileSearchCallsGroupBy {
-
   final String value;
 
   const UsageFileSearchCallsGroupBy._(this.value);
 
-  factory UsageFileSearchCallsGroupBy.fromJson(String value) => UsageFileSearchCallsGroupBy._(value);
+  factory UsageFileSearchCallsGroupBy.fromJson(String value) =>
+      UsageFileSearchCallsGroupBy._(value);
 
   static const projectId = UsageFileSearchCallsGroupBy._('project_id');
   static const userId = UsageFileSearchCallsGroupBy._('user_id');
@@ -41,10 +44,13 @@ final class UsageFileSearchCallsGroupBy {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UsageFileSearchCallsGroupBy && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UsageFileSearchCallsGroupBy && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

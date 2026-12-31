@@ -9,12 +9,15 @@ class BetaComputerScreenshotImage implements SdkJsonModel {
   /// Specifies the event type. For a computer screenshot, this property is
   /// always set to `computer_screenshot`.
   final BetaComputerScreenshotImageType type;
+
   /// The URL of the screenshot image.
   final String? imageUrl;
+
   /// The identifier of an uploaded file that contains the screenshot.
   final String? fileId;
 
-  const BetaComputerScreenshotImage({required this.type, this.imageUrl, this.fileId});
+  const BetaComputerScreenshotImage(
+      {required this.type, this.imageUrl, this.fileId});
 
   BetaComputerScreenshotImage Function({
     BetaComputerScreenshotImageType type,
@@ -26,25 +29,38 @@ class BetaComputerScreenshotImage implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? imageUrl = sdkOmittedValue,
     Object? fileId = sdkOmittedValue,
-  }) => BetaComputerScreenshotImage(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaComputerScreenshotImageType,
-    imageUrl: identical(imageUrl, sdkOmittedValue) ? this.imageUrl : imageUrl as String?,
-    fileId: identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String?,
-  );
+  }) =>
+      BetaComputerScreenshotImage(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaComputerScreenshotImageType,
+        imageUrl: identical(imageUrl, sdkOmittedValue)
+            ? this.imageUrl
+            : imageUrl as String?,
+        fileId: identical(fileId, sdkOmittedValue)
+            ? this.fileId
+            : fileId as String?,
+      );
 
-  factory BetaComputerScreenshotImage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaComputerScreenshotImage(
-    type: sdkRequired<BetaComputerScreenshotImageType>(
-      json['type'] != null ? BetaComputerScreenshotImageType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    imageUrl: json['image_url'] as String?,
-    fileId: json['file_id'] as String?,
-  ), json);
+  factory BetaComputerScreenshotImage.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaComputerScreenshotImage(
+            type: sdkRequired<BetaComputerScreenshotImageType>(
+              json['type'] != null
+                  ? BetaComputerScreenshotImageType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            imageUrl: json['image_url'] as String?,
+            fileId: json['file_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (imageUrl case final value?) 'image_url': value,
-    if (fileId case final value?) 'file_id': value,
-  };
+        'type': type.toJson(),
+        if (imageUrl case final value?) 'image_url': value,
+        if (fileId case final value?) 'file_id': value,
+      };
 }

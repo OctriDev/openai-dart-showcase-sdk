@@ -10,33 +10,42 @@ sealed class RunObjectToolsItem extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = AssistantToolsCode.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RunObjectToolsItemAssistantCode(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RunObjectToolsItemAssistantCode(value);
+        }
       } catch (_) {}
       try {
         final value = AssistantToolsFileSearch.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RunObjectToolsItemAssistantFileSearch(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RunObjectToolsItemAssistantFileSearch(value);
+        }
       } catch (_) {}
       try {
         final value = AssistantToolsFunction.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RunObjectToolsItemAssistantFunction(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RunObjectToolsItemAssistantFunction(value);
+        }
       } catch (_) {}
     }
     try {
-      return RunObjectToolsItemAssistantCode(AssistantToolsCode.fromJson(json as Map<String, dynamic>));
+      return RunObjectToolsItemAssistantCode(
+          AssistantToolsCode.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return RunObjectToolsItemAssistantFileSearch(AssistantToolsFileSearch.fromJson(json as Map<String, dynamic>));
+      return RunObjectToolsItemAssistantFileSearch(
+          AssistantToolsFileSearch.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return RunObjectToolsItemAssistantFunction(AssistantToolsFunction.fromJson(json as Map<String, dynamic>));
+      return RunObjectToolsItemAssistantFunction(
+          AssistantToolsFunction.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "code_interpreter",
-        "file_search",
-        "function",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "code_interpreter",
+          "file_search",
+          "function",
+        }.contains(json["type"])) {
       return UnknownRunObjectToolsItem(json);
     }
     throw FormatException("No variant matched for RunObjectToolsItem");
@@ -46,25 +55,30 @@ sealed class RunObjectToolsItem extends SdkUnion {
 final class RunObjectToolsItemAssistantCode extends RunObjectToolsItem {
   final AssistantToolsCode value;
   const RunObjectToolsItemAssistantCode(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RunObjectToolsItemAssistantFileSearch extends RunObjectToolsItem {
   final AssistantToolsFileSearch value;
   const RunObjectToolsItemAssistantFileSearch(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RunObjectToolsItemAssistantFunction extends RunObjectToolsItem {
   final AssistantToolsFunction value;
   const RunObjectToolsItemAssistantFunction(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [RunObjectToolsItem] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownRunObjectToolsItem extends RunObjectToolsItem {
   final Map<String, dynamic> raw;
   const UnknownRunObjectToolsItem(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

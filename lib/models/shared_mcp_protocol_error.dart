@@ -8,38 +8,54 @@ part of 'shared.dart';
 class MCPProtocolError implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final MCPProtocolErrorType type;
+
   /// Required `integer` value serialized in the `code` wire field.
   final int code;
+
   /// Required `string` value serialized in the `message` wire field.
   final String message;
 
-  const MCPProtocolError({required this.type, required this.code, required this.message});
+  const MCPProtocolError(
+      {required this.type, required this.code, required this.message});
 
-  MCPProtocolError Function({MCPProtocolErrorType type, int code, String message}) get copyWith => _copyWith;
+  MCPProtocolError Function(
+      {MCPProtocolErrorType type,
+      int code,
+      String message}) get copyWith => _copyWith;
 
   MCPProtocolError _copyWith({
     Object? type = sdkOmittedValue,
     Object? code = sdkOmittedValue,
     Object? message = sdkOmittedValue,
-  }) => MCPProtocolError(
-    type: identical(type, sdkOmittedValue) ? this.type : type as MCPProtocolErrorType,
-    code: identical(code, sdkOmittedValue) ? this.code : code as int,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-  );
+  }) =>
+      MCPProtocolError(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as MCPProtocolErrorType,
+        code: identical(code, sdkOmittedValue) ? this.code : code as int,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+      );
 
-  factory MCPProtocolError.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(MCPProtocolError(
-    type: sdkRequired<MCPProtocolErrorType>(
-      json['type'] != null ? MCPProtocolErrorType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    code: sdkRequired<int>((json['code'] as num?)?.toInt(), 'code'),
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-  ), json);
+  factory MCPProtocolError.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MCPProtocolError(
+            type: sdkRequired<MCPProtocolErrorType>(
+              json['type'] != null
+                  ? MCPProtocolErrorType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            code: sdkRequired<int>((json['code'] as num?)?.toInt(), 'code'),
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'code': code,
-    'message': message,
-  };
+        'type': type.toJson(),
+        'code': code,
+        'message': message,
+      };
 }

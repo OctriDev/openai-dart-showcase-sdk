@@ -9,13 +9,17 @@ part of 'live_live_delegation.dart';
 class LiveDelegationCreated implements SdkJsonModel {
   /// The unique ID of the Live server event.
   final String eventId;
+
   /// The event_id of the client command associated with this server event, when supplied.
   final String? clientEventId;
+
   /// The event type, always `session.delegation.created`.
   final LiveDelegationCreatedType type;
+
   /// The position on the Live session timeline where the delegation was created, in milliseconds from the beginning of
   /// the session.
   final int offsetMs;
+
   /// The delegated work identifier and destination. This object contains metadata, not the task text.
   final LiveDelegationItem delegation;
 
@@ -41,36 +45,57 @@ class LiveDelegationCreated implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? offsetMs = sdkOmittedValue,
     Object? delegation = sdkOmittedValue,
-  }) => LiveDelegationCreated(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String,
-    clientEventId: identical(clientEventId, sdkOmittedValue) ? this.clientEventId : clientEventId as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveDelegationCreatedType,
-    offsetMs: identical(offsetMs, sdkOmittedValue) ? this.offsetMs : offsetMs as int,
-    delegation: identical(delegation, sdkOmittedValue) ? this.delegation : delegation as LiveDelegationItem,
-  );
+  }) =>
+      LiveDelegationCreated(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String,
+        clientEventId: identical(clientEventId, sdkOmittedValue)
+            ? this.clientEventId
+            : clientEventId as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveDelegationCreatedType,
+        offsetMs: identical(offsetMs, sdkOmittedValue)
+            ? this.offsetMs
+            : offsetMs as int,
+        delegation: identical(delegation, sdkOmittedValue)
+            ? this.delegation
+            : delegation as LiveDelegationItem,
+      );
 
-  factory LiveDelegationCreated.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveDelegationCreated(
-    eventId: sdkRequired<String>(json['event_id'] as String?, 'event_id'),
-    clientEventId: json['client_event_id'] as String?,
-    type: sdkRequired<LiveDelegationCreatedType>(
-      json['type'] != null ? LiveDelegationCreatedType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    offsetMs: sdkRequired<int>((json['offset_ms'] as num?)?.toInt(), 'offset_ms'),
-    delegation: sdkRequired<LiveDelegationItem>(
-      json['delegation'] != null ? LiveDelegationItem.fromJson(json['delegation'] as Map<String, dynamic>) : null,
-      'delegation',
-    ),
-  ), json);
+  factory LiveDelegationCreated.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveDelegationCreated(
+            eventId:
+                sdkRequired<String>(json['event_id'] as String?, 'event_id'),
+            clientEventId: json['client_event_id'] as String?,
+            type: sdkRequired<LiveDelegationCreatedType>(
+              json['type'] != null
+                  ? LiveDelegationCreatedType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            offsetMs: sdkRequired<int>(
+                (json['offset_ms'] as num?)?.toInt(), 'offset_ms'),
+            delegation: sdkRequired<LiveDelegationItem>(
+              json['delegation'] != null
+                  ? LiveDelegationItem.fromJson(
+                      json['delegation'] as Map<String, dynamic>)
+                  : null,
+              'delegation',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event_id': eventId,
-    if (clientEventId case final value?) 'client_event_id': value,
-    'type': type.toJson(),
-    'offset_ms': offsetMs,
-    'delegation': delegation.toJson(),
-  };
+        'event_id': eventId,
+        if (clientEventId case final value?) 'client_event_id': value,
+        'type': type.toJson(),
+        'offset_ms': offsetMs,
+        'delegation': delegation.toJson(),
+      };
 }
 
 /// Metadata for work delegated by the Live model to your application, Responses, or Decisions.
@@ -78,14 +103,21 @@ class LiveDelegationItem implements SdkJsonModel {
   /// The unique ID of the delegation. Use this as delegation_id when replying to client-owned work or correlating
   /// backend events.
   final String id;
+
   /// The object type, always `delegation`.
   final LiveDelegationItemType type;
+
   /// Where the Live model delegated the work: `client`, `responses`, or `decisions`.
   final LiveDelegationItemTarget target;
+
   /// The ID of the Responses API response associated with a Responses delegation. Omitted for client delegations.
   final String? responseId;
 
-  const LiveDelegationItem({required this.id, required this.type, required this.target, this.responseId});
+  const LiveDelegationItem(
+      {required this.id,
+      required this.type,
+      required this.target,
+      this.responseId});
 
   LiveDelegationItem Function({
     String id,
@@ -99,45 +131,62 @@ class LiveDelegationItem implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? target = sdkOmittedValue,
     Object? responseId = sdkOmittedValue,
-  }) => LiveDelegationItem(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveDelegationItemType,
-    target: identical(target, sdkOmittedValue) ? this.target : target as LiveDelegationItemTarget,
-    responseId: identical(responseId, sdkOmittedValue) ? this.responseId : responseId as String?,
-  );
+  }) =>
+      LiveDelegationItem(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveDelegationItemType,
+        target: identical(target, sdkOmittedValue)
+            ? this.target
+            : target as LiveDelegationItemTarget,
+        responseId: identical(responseId, sdkOmittedValue)
+            ? this.responseId
+            : responseId as String?,
+      );
 
-  factory LiveDelegationItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveDelegationItem(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    type: sdkRequired<LiveDelegationItemType>(
-      json['type'] != null ? LiveDelegationItemType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    target: sdkRequired<LiveDelegationItemTarget>(
-      json['target'] != null ? LiveDelegationItemTarget.fromJson(json['target'] as String) : null,
-      'target',
-    ),
-    responseId: json['response_id'] as String?,
-  ), json);
+  factory LiveDelegationItem.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveDelegationItem(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            type: sdkRequired<LiveDelegationItemType>(
+              json['type'] != null
+                  ? LiveDelegationItemType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            target: sdkRequired<LiveDelegationItemTarget>(
+              json['target'] != null
+                  ? LiveDelegationItemTarget.fromJson(json['target'] as String)
+                  : null,
+              'target',
+            ),
+            responseId: json['response_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'type': type.toJson(),
-    'target': target.toJson(),
-    if (responseId case final value?) 'response_id': value,
-  };
+        'id': id,
+        'type': type.toJson(),
+        'target': target.toJson(),
+        if (responseId case final value?) 'response_id': value,
+      };
 }
 
 /// Reasoning options for Responses requests made on behalf of the Live session.
 class LiveDelegationReasoningInputParam implements SdkJsonModel {
   /// Optional API value serialized in the `effort` wire field.
   final LiveReasoningEffort? effort;
+
   /// Optional API value serialized in the `summary` wire field.
   final LiveReasoningSummary? summary;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const LiveDelegationReasoningInputParam({this.effort, this.summary, this.clear = const {}});
+  const LiveDelegationReasoningInputParam(
+      {this.effort, this.summary, this.clear = const {}});
 
   LiveDelegationReasoningInputParam Function({
     LiveReasoningEffort? effort,
@@ -147,50 +196,72 @@ class LiveDelegationReasoningInputParam implements SdkJsonModel {
   LiveDelegationReasoningInputParam _copyWith({
     Object? effort = sdkOmittedValue,
     Object? summary = sdkOmittedValue,
-  }) => LiveDelegationReasoningInputParam(
-    effort: identical(effort, sdkOmittedValue) ? this.effort : effort as LiveReasoningEffort?,
-    summary: identical(summary, sdkOmittedValue) ? this.summary : summary as LiveReasoningSummary?,
-    clear: clear,
-  );
+  }) =>
+      LiveDelegationReasoningInputParam(
+        effort: identical(effort, sdkOmittedValue)
+            ? this.effort
+            : effort as LiveReasoningEffort?,
+        summary: identical(summary, sdkOmittedValue)
+            ? this.summary
+            : summary as LiveReasoningSummary?,
+        clear: clear,
+      );
 
-  factory LiveDelegationReasoningInputParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(LiveDelegationReasoningInputParam(
-    effort: json['effort'] != null ? LiveReasoningEffort.fromJson(json['effort'] as String) : null,
-    summary: json['summary'] != null ? LiveReasoningSummary.fromJson(json['summary'] as String) : null,
-  ), json);
+  factory LiveDelegationReasoningInputParam.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveDelegationReasoningInputParam(
+            effort: json['effort'] != null
+                ? LiveReasoningEffort.fromJson(json['effort'] as String)
+                : null,
+            summary: json['summary'] != null
+                ? LiveReasoningSummary.fromJson(json['summary'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'effort', 'summary'}),
-    if (effort case final value?) 'effort': value.toJson(),
-    if (summary case final value?) 'summary': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'effort', 'summary'}),
+        if (effort case final value?) 'effort': value.toJson(),
+        if (summary case final value?) 'summary': value.toJson(),
+      };
 }
 
 /// Text generation options for the Live session’s Responses backend.
 class LiveDelegationTextInputParam implements SdkJsonModel {
   /// Optional API value serialized in the `verbosity` wire field.
   final LiveTextVerbosity? verbosity;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
   const LiveDelegationTextInputParam({this.verbosity, this.clear = const {}});
 
-  LiveDelegationTextInputParam Function({LiveTextVerbosity? verbosity}) get copyWith => _copyWith;
+  LiveDelegationTextInputParam Function({LiveTextVerbosity? verbosity})
+      get copyWith => _copyWith;
 
-  LiveDelegationTextInputParam _copyWith({Object? verbosity = sdkOmittedValue}) => LiveDelegationTextInputParam(
-    verbosity: identical(verbosity, sdkOmittedValue) ? this.verbosity : verbosity as LiveTextVerbosity?,
-    clear: clear,
-  );
+  LiveDelegationTextInputParam _copyWith(
+          {Object? verbosity = sdkOmittedValue}) =>
+      LiveDelegationTextInputParam(
+        verbosity: identical(verbosity, sdkOmittedValue)
+            ? this.verbosity
+            : verbosity as LiveTextVerbosity?,
+        clear: clear,
+      );
 
   factory LiveDelegationTextInputParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(LiveDelegationTextInputParam(
-    verbosity: json['verbosity'] != null ? LiveTextVerbosity.fromJson(json['verbosity'] as String) : null,
-  ), json);
+      sdkKeepRawJson(
+          LiveDelegationTextInputParam(
+            verbosity: json['verbosity'] != null
+                ? LiveTextVerbosity.fromJson(json['verbosity'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'verbosity'}),
-    if (verbosity case final value?) 'verbosity': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'verbosity'}),
+        if (verbosity case final value?) 'verbosity': value.toJson(),
+      };
 }

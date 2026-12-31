@@ -8,16 +8,22 @@ part of 'responses_beta_response_refusal.dart';
 class BetaResponseRefusalDeltaEvent implements SdkJsonModel {
   /// The agent that owns this multi-agent streaming event.
   final BetaAgentTag? agent;
+
   /// The type of the event. Always `response.refusal.delta`.
   final BetaResponseRefusalDeltaEventType type;
+
   /// The ID of the output item that the refusal text is added to.
   final String itemId;
+
   /// The index of the output item that the refusal text is added to.
   final int outputIndex;
+
   /// The index of the content part that the refusal text is added to.
   final int contentIndex;
+
   /// The refusal text that is added.
   final String delta;
+
   /// The sequence number of this event.
   final int sequenceNumber;
 
@@ -49,56 +55,84 @@ class BetaResponseRefusalDeltaEvent implements SdkJsonModel {
     Object? contentIndex = sdkOmittedValue,
     Object? delta = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
-  }) => BetaResponseRefusalDeltaEvent(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as BetaAgentTag?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaResponseRefusalDeltaEventType,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    contentIndex: identical(contentIndex, sdkOmittedValue) ? this.contentIndex : contentIndex as int,
-    delta: identical(delta, sdkOmittedValue) ? this.delta : delta as String,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-  );
+  }) =>
+      BetaResponseRefusalDeltaEvent(
+        agent: identical(agent, sdkOmittedValue)
+            ? this.agent
+            : agent as BetaAgentTag?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaResponseRefusalDeltaEventType,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        contentIndex: identical(contentIndex, sdkOmittedValue)
+            ? this.contentIndex
+            : contentIndex as int,
+        delta: identical(delta, sdkOmittedValue) ? this.delta : delta as String,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+      );
 
   factory BetaResponseRefusalDeltaEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaResponseRefusalDeltaEvent(
-    agent: json['agent'] != null ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>) : null,
-    type: sdkRequired<BetaResponseRefusalDeltaEventType>(
-      json['type'] != null ? BetaResponseRefusalDeltaEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    contentIndex: sdkRequired<int>((json['content_index'] as num?)?.toInt(), 'content_index'),
-    delta: sdkRequired<String>(json['delta'] as String?, 'delta'),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-  ), json);
+      sdkKeepRawJson(
+          BetaResponseRefusalDeltaEvent(
+            agent: json['agent'] != null
+                ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>)
+                : null,
+            type: sdkRequired<BetaResponseRefusalDeltaEventType>(
+              json['type'] != null
+                  ? BetaResponseRefusalDeltaEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            contentIndex: sdkRequired<int>(
+                (json['content_index'] as num?)?.toInt(), 'content_index'),
+            delta: sdkRequired<String>(json['delta'] as String?, 'delta'),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (agent case final value?) 'agent': value.toJson(),
-    'type': type.toJson(),
-    'item_id': itemId,
-    'output_index': outputIndex,
-    'content_index': contentIndex,
-    'delta': delta,
-    'sequence_number': sequenceNumber,
-  };
+        if (agent case final value?) 'agent': value.toJson(),
+        'type': type.toJson(),
+        'item_id': itemId,
+        'output_index': outputIndex,
+        'content_index': contentIndex,
+        'delta': delta,
+        'sequence_number': sequenceNumber,
+      };
 }
 
 /// Emitted when refusal text is finalized.
 class BetaResponseRefusalDoneEvent implements SdkJsonModel {
   /// The agent that owns this multi-agent streaming event.
   final BetaAgentTag? agent;
+
   /// The type of the event. Always `response.refusal.done`.
   final BetaResponseRefusalDoneEventType type;
+
   /// The ID of the output item that the refusal text is finalized.
   final String itemId;
+
   /// The index of the output item that the refusal text is finalized.
   final int outputIndex;
+
   /// The index of the content part that the refusal text is finalized.
   final int contentIndex;
+
   /// The refusal text that is finalized.
   final String refusal;
+
   /// The sequence number of this event.
   final int sequenceNumber;
 
@@ -130,38 +164,62 @@ class BetaResponseRefusalDoneEvent implements SdkJsonModel {
     Object? contentIndex = sdkOmittedValue,
     Object? refusal = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
-  }) => BetaResponseRefusalDoneEvent(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as BetaAgentTag?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaResponseRefusalDoneEventType,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    contentIndex: identical(contentIndex, sdkOmittedValue) ? this.contentIndex : contentIndex as int,
-    refusal: identical(refusal, sdkOmittedValue) ? this.refusal : refusal as String,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-  );
+  }) =>
+      BetaResponseRefusalDoneEvent(
+        agent: identical(agent, sdkOmittedValue)
+            ? this.agent
+            : agent as BetaAgentTag?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaResponseRefusalDoneEventType,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        contentIndex: identical(contentIndex, sdkOmittedValue)
+            ? this.contentIndex
+            : contentIndex as int,
+        refusal: identical(refusal, sdkOmittedValue)
+            ? this.refusal
+            : refusal as String,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+      );
 
   factory BetaResponseRefusalDoneEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaResponseRefusalDoneEvent(
-    agent: json['agent'] != null ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>) : null,
-    type: sdkRequired<BetaResponseRefusalDoneEventType>(
-      json['type'] != null ? BetaResponseRefusalDoneEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    contentIndex: sdkRequired<int>((json['content_index'] as num?)?.toInt(), 'content_index'),
-    refusal: sdkRequired<String>(json['refusal'] as String?, 'refusal'),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-  ), json);
+      sdkKeepRawJson(
+          BetaResponseRefusalDoneEvent(
+            agent: json['agent'] != null
+                ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>)
+                : null,
+            type: sdkRequired<BetaResponseRefusalDoneEventType>(
+              json['type'] != null
+                  ? BetaResponseRefusalDoneEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            contentIndex: sdkRequired<int>(
+                (json['content_index'] as num?)?.toInt(), 'content_index'),
+            refusal: sdkRequired<String>(json['refusal'] as String?, 'refusal'),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (agent case final value?) 'agent': value.toJson(),
-    'type': type.toJson(),
-    'item_id': itemId,
-    'output_index': outputIndex,
-    'content_index': contentIndex,
-    'refusal': refusal,
-    'sequence_number': sequenceNumber,
-  };
+        if (agent case final value?) 'agent': value.toJson(),
+        'type': type.toJson(),
+        'item_id': itemId,
+        'output_index': outputIndex,
+        'content_index': contentIndex,
+        'refusal': refusal,
+        'sequence_number': sequenceNumber,
+      };
 }

@@ -4,9 +4,11 @@
 part of 'assistants_run.dart';
 
 // assistants_run domain models
-sealed class RunStepDeltaStepDetailsToolCallsObjectToolCallsItem extends SdkUnion {
+sealed class RunStepDeltaStepDetailsToolCallsObjectToolCallsItem
+    extends SdkUnion {
   const RunStepDeltaStepDetailsToolCallsObjectToolCallsItem();
-  factory RunStepDeltaStepDetailsToolCallsObjectToolCallsItem.fromJson(Object? json) {
+  factory RunStepDeltaStepDetailsToolCallsObjectToolCallsItem.fromJson(
+      Object? json) {
     if (json is Map<String, dynamic>) {
       try {
         final value = RunStepDeltaStepDetailsToolCallsCodeObject.fromJson(json);
@@ -15,73 +17,84 @@ sealed class RunStepDeltaStepDetailsToolCallsObjectToolCallsItem extends SdkUnio
         }
       } catch (_) {}
       try {
-        final value = RunStepDeltaStepDetailsToolCallsFileSearchObject.fromJson(json);
+        final value =
+            RunStepDeltaStepDetailsToolCallsFileSearchObject.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return RunStepDeltaStepDetailsToolCallsObjectToolCallsItemFileSearch(value);
+          return RunStepDeltaStepDetailsToolCallsObjectToolCallsItemFileSearch(
+              value);
         }
       } catch (_) {}
       try {
-        final value = RunStepDeltaStepDetailsToolCallsFunctionObject.fromJson(json);
+        final value =
+            RunStepDeltaStepDetailsToolCallsFunctionObject.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return RunStepDeltaStepDetailsToolCallsObjectToolCallsItemFunction(value);
+          return RunStepDeltaStepDetailsToolCallsObjectToolCallsItemFunction(
+              value);
         }
       } catch (_) {}
     }
     try {
       return RunStepDeltaStepDetailsToolCallsObjectToolCallsItemCode(
-        RunStepDeltaStepDetailsToolCallsCodeObject.fromJson(json as Map<String, dynamic>)
-      );
+          RunStepDeltaStepDetailsToolCallsCodeObject.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return RunStepDeltaStepDetailsToolCallsObjectToolCallsItemFileSearch(
-        RunStepDeltaStepDetailsToolCallsFileSearchObject.fromJson(json as Map<String, dynamic>)
-      );
+          RunStepDeltaStepDetailsToolCallsFileSearchObject.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return RunStepDeltaStepDetailsToolCallsObjectToolCallsItemFunction(
-        RunStepDeltaStepDetailsToolCallsFunctionObject.fromJson(json as Map<String, dynamic>)
-      );
+          RunStepDeltaStepDetailsToolCallsFunctionObject.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "code_interpreter",
-        "file_search",
-        "function",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "code_interpreter",
+          "file_search",
+          "function",
+        }.contains(json["type"])) {
       return UnknownRunStepDeltaStepDetailsToolCallsObjectToolCallsItem(json);
     }
-    throw FormatException("No variant matched for RunStepDeltaStepDetailsToolCallsObjectToolCallsItem");
+    throw FormatException(
+        "No variant matched for RunStepDeltaStepDetailsToolCallsObjectToolCallsItem");
   }
 }
 
 final class RunStepDeltaStepDetailsToolCallsObjectToolCallsItemCode
-  extends RunStepDeltaStepDetailsToolCallsObjectToolCallsItem {
+    extends RunStepDeltaStepDetailsToolCallsObjectToolCallsItem {
   final RunStepDeltaStepDetailsToolCallsCodeObject value;
   const RunStepDeltaStepDetailsToolCallsObjectToolCallsItemCode(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RunStepDeltaStepDetailsToolCallsObjectToolCallsItemFileSearch
-  extends RunStepDeltaStepDetailsToolCallsObjectToolCallsItem {
+    extends RunStepDeltaStepDetailsToolCallsObjectToolCallsItem {
   final RunStepDeltaStepDetailsToolCallsFileSearchObject value;
-  const RunStepDeltaStepDetailsToolCallsObjectToolCallsItemFileSearch(this.value);
-  @override Object? toJson() => value.toJson();
+  const RunStepDeltaStepDetailsToolCallsObjectToolCallsItemFileSearch(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RunStepDeltaStepDetailsToolCallsObjectToolCallsItemFunction
-  extends RunStepDeltaStepDetailsToolCallsObjectToolCallsItem {
+    extends RunStepDeltaStepDetailsToolCallsObjectToolCallsItem {
   final RunStepDeltaStepDetailsToolCallsFunctionObject value;
   const RunStepDeltaStepDetailsToolCallsObjectToolCallsItemFunction(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [RunStepDeltaStepDetailsToolCallsObjectToolCallsItem] whose `type` names no branch this SDK knows, kept as
 /// received.
 final class UnknownRunStepDeltaStepDetailsToolCallsObjectToolCallsItem
-  extends RunStepDeltaStepDetailsToolCallsObjectToolCallsItem {
+    extends RunStepDeltaStepDetailsToolCallsObjectToolCallsItem {
   final Map<String, dynamic> raw;
   const UnknownRunStepDeltaStepDetailsToolCallsObjectToolCallsItem(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

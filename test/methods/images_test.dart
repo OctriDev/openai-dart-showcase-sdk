@@ -5,7 +5,8 @@ import 'dart:convert';
 
 import 'package:octridev_openai/octridev_openai.dart';
 import 'package:octridev_openai/methods/images.dart' as images_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -64,8 +65,8 @@ void main() {
       final actual = await images_methods.createImageEdit(
         config,
         body: CreateImageEditBody.editImageBodyJsonParam(
-          EditImageBodyJsonParam.fromJson((example.argument('body') as Map).cast<String, dynamic>())
-        ),
+            EditImageBodyJsonParam.fromJson(
+                (example.argument('body') as Map).cast<String, dynamic>())),
       );
       example.expectAnswer(actual);
     });
@@ -77,8 +78,8 @@ void main() {
         () => images_methods.createImageEdit(
           config,
           body: CreateImageEditBody.editImageBodyJsonParam(
-            EditImageBodyJsonParam.fromJson((example.argument('body') as Map).cast<String, dynamic>())
-          ),
+              EditImageBodyJsonParam.fromJson(
+                  (example.argument('body') as Map).cast<String, dynamic>())),
         ),
       );
     });
@@ -88,8 +89,8 @@ void main() {
       final actual = await images_methods.createImageEdit(
         config,
         body: CreateImageEditBody.createImageEditRequest(
-          CreateImageEditRequest.fromJson((example.argument('body') as Map).cast<String, dynamic>())
-        ),
+            CreateImageEditRequest.fromJson(
+                (example.argument('body') as Map).cast<String, dynamic>())),
         contentType: 'multipart/form-data',
       );
       example.expectAnswer(actual);
@@ -97,34 +98,38 @@ void main() {
 
     test('createImageEditStream', () async {
       final example = MethodExample('createImageEdit', 'createImageEditStream');
-      final actual = await images_methods.createImageEditStream(
-        config,
-        body: CreateImageEditStreamBody.editImageBodyJsonParam(
-          EditImageBodyJsonParam.fromJson((example.argument('body') as Map).cast<String, dynamic>())
-        ),
-      ).first;
+      final actual = await images_methods
+          .createImageEditStream(
+            config,
+            body: CreateImageEditStreamBody.editImageBodyJsonParam(
+                EditImageBodyJsonParam.fromJson(
+                    (example.argument('body') as Map).cast<String, dynamic>())),
+          )
+          .first;
       example.expectAnswer(actual);
     });
 
     test('createImageStream', () async {
       final example = MethodExample('createImage', 'createImageStream');
-      final actual = await images_methods.createImageStream(
-        config,
-        prompt: 'A cute baby sea otter',
-        model: 'gpt-image-2.5-flare',
-        n: 1,
-        quality: 'medium',
-        responseFormat: CreateImageRequestResponseFormat.fromJson('url'),
-        outputFormat: 'png',
-        outputCompression: 100,
-        partialImages: PartialImages.fromJson(1),
-        size: '1024x1024',
-        moderation: 'low',
-        background: 'transparent',
-        style: CreateImageRequestStyle.fromJson('vivid'),
-        safetyIdentifier: 'user-1234',
-        user: 'user-1234',
-      ).first;
+      final actual = await images_methods
+          .createImageStream(
+            config,
+            prompt: 'A cute baby sea otter',
+            model: 'gpt-image-2.5-flare',
+            n: 1,
+            quality: 'medium',
+            responseFormat: CreateImageRequestResponseFormat.fromJson('url'),
+            outputFormat: 'png',
+            outputCompression: 100,
+            partialImages: PartialImages.fromJson(1),
+            size: '1024x1024',
+            moderation: 'low',
+            background: 'transparent',
+            style: CreateImageRequestStyle.fromJson('vivid'),
+            safetyIdentifier: 'user-1234',
+            user: 'user-1234',
+          )
+          .first;
       example.expectAnswer(actual);
     });
 
@@ -132,26 +137,31 @@ void main() {
       final example = MethodExample('createImageVariation');
       final actual = await images_methods.createImageVariation(
         config,
-        image: SdkUploadFile(utf8.encode(example.argument('image') as String), filename: 'mock.bin'),
+        image: SdkUploadFile(utf8.encode(example.argument('image') as String),
+            filename: 'mock.bin'),
         model: 'dall-e-2',
         n: 1,
-        responseFormat: CreateImageVariationRequestResponseFormat.fromJson('url'),
+        responseFormat:
+            CreateImageVariationRequestResponseFormat.fromJson('url'),
         size: CreateImageVariationRequestSize.fromJson('1024x1024'),
         user: 'user-1234',
       );
       example.expectAnswer(actual);
     });
 
-    test('createImageVariation answers 400 with its declared error body', () async {
+    test('createImageVariation answers 400 with its declared error body',
+        () async {
       final example = MethodExample('createImageVariation', '400');
       await example.expectError(
         400,
         () => images_methods.createImageVariation(
           config,
-          image: SdkUploadFile(utf8.encode(example.argument('image') as String), filename: 'mock.bin'),
+          image: SdkUploadFile(utf8.encode(example.argument('image') as String),
+              filename: 'mock.bin'),
           model: 'dall-e-2',
           n: 1,
-          responseFormat: CreateImageVariationRequestResponseFormat.fromJson('url'),
+          responseFormat:
+              CreateImageVariationRequestResponseFormat.fromJson('url'),
           size: CreateImageVariationRequestSize.fromJson('1024x1024'),
           user: 'user-1234',
         ),

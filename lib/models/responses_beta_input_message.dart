@@ -10,16 +10,21 @@ part of 'responses_beta_input.dart';
 class BetaInputMessage implements SdkJsonModel {
   /// The agent that produced this item.
   final BetaAgentTag? agent;
+
   /// The type of the message input. Always set to `message`.
   final BetaInputMessageType? type;
+
   /// The role of the message input. One of `user`, `system`, or `developer`.
   final BetaInputMessageRole role;
+
   /// The status of item. One of `in_progress`, `completed`, or
   /// `incomplete`. Populated when items are returned via API.
   final BetaInputMessageStatus? status;
+
   /// A list of one or many input items to the model, containing different content
   /// types.
   final List<BetaInputContent> content;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -46,36 +51,60 @@ class BetaInputMessage implements SdkJsonModel {
     Object? role = sdkOmittedValue,
     Object? status = sdkOmittedValue,
     Object? content = sdkOmittedValue,
-  }) => BetaInputMessage(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as BetaAgentTag?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaInputMessageType?,
-    role: identical(role, sdkOmittedValue) ? this.role : role as BetaInputMessageRole,
-    status: identical(status, sdkOmittedValue) ? this.status : status as BetaInputMessageStatus?,
-    content: identical(content, sdkOmittedValue) ? this.content : content as List<BetaInputContent>,
-    clear: clear,
-  );
+  }) =>
+      BetaInputMessage(
+        agent: identical(agent, sdkOmittedValue)
+            ? this.agent
+            : agent as BetaAgentTag?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaInputMessageType?,
+        role: identical(role, sdkOmittedValue)
+            ? this.role
+            : role as BetaInputMessageRole,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as BetaInputMessageStatus?,
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as List<BetaInputContent>,
+        clear: clear,
+      );
 
-  factory BetaInputMessage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaInputMessage(
-    agent: json['agent'] != null ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>) : null,
-    type: json['type'] != null ? BetaInputMessageType.fromJson(json['type'] as String) : null,
-    role: sdkRequired<BetaInputMessageRole>(
-      json['role'] != null ? BetaInputMessageRole.fromJson(json['role'] as String) : null,
-      'role',
-    ),
-    status: json['status'] != null ? BetaInputMessageStatus.fromJson(json['status'] as String) : null,
-    content: sdkRequired<List<BetaInputContent>>(
-      (json['content'] as List?)?.map((e) => BetaInputContent.fromJson(e)).toList(),
-      'content',
-    ),
-  ), json);
+  factory BetaInputMessage.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaInputMessage(
+            agent: json['agent'] != null
+                ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>)
+                : null,
+            type: json['type'] != null
+                ? BetaInputMessageType.fromJson(json['type'] as String)
+                : null,
+            role: sdkRequired<BetaInputMessageRole>(
+              json['role'] != null
+                  ? BetaInputMessageRole.fromJson(json['role'] as String)
+                  : null,
+              'role',
+            ),
+            status: json['status'] != null
+                ? BetaInputMessageStatus.fromJson(json['status'] as String)
+                : null,
+            content: sdkRequired<List<BetaInputContent>>(
+              (json['content'] as List?)
+                  ?.map((e) => BetaInputContent.fromJson(e))
+                  .toList(),
+              'content',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'agent'}),
-    if (agent case final value?) 'agent': value.toJson(),
-    if (type case final value?) 'type': value.toJson(),
-    'role': role.toJson(),
-    if (status case final value?) 'status': value.toJson(),
-    'content': content.map((item) => item.toJson()).toList(),
-  };
+        ...sdkClearedFields(clear, const {'agent'}),
+        if (agent case final value?) 'agent': value.toJson(),
+        if (type case final value?) 'type': value.toJson(),
+        'role': role.toJson(),
+        if (status case final value?) 'status': value.toJson(),
+        'content': content.map((item) => item.toJson()).toList(),
+      };
 }

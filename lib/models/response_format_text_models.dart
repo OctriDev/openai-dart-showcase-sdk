@@ -10,34 +10,48 @@ part of 'response_format_text.dart';
 class ResponseFormatTextGrammar implements SdkJsonModel {
   /// The type of response format being defined. Always `grammar`.
   final ResponseFormatTextGrammarType type;
+
   /// The custom grammar for the model to follow.
   final String grammar;
 
   const ResponseFormatTextGrammar({required this.type, required this.grammar});
 
-  ResponseFormatTextGrammar Function({ResponseFormatTextGrammarType type, String grammar}) get copyWith => _copyWith;
+  ResponseFormatTextGrammar Function(
+      {ResponseFormatTextGrammarType type,
+      String grammar}) get copyWith => _copyWith;
 
   ResponseFormatTextGrammar _copyWith({
     Object? type = sdkOmittedValue,
     Object? grammar = sdkOmittedValue,
-  }) => ResponseFormatTextGrammar(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseFormatTextGrammarType,
-    grammar: identical(grammar, sdkOmittedValue) ? this.grammar : grammar as String,
-  );
+  }) =>
+      ResponseFormatTextGrammar(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseFormatTextGrammarType,
+        grammar: identical(grammar, sdkOmittedValue)
+            ? this.grammar
+            : grammar as String,
+      );
 
-  factory ResponseFormatTextGrammar.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ResponseFormatTextGrammar(
-    type: sdkRequired<ResponseFormatTextGrammarType>(
-      json['type'] != null ? ResponseFormatTextGrammarType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    grammar: sdkRequired<String>(json['grammar'] as String?, 'grammar'),
-  ), json);
+  factory ResponseFormatTextGrammar.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseFormatTextGrammar(
+            type: sdkRequired<ResponseFormatTextGrammarType>(
+              json['type'] != null
+                  ? ResponseFormatTextGrammarType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            grammar: sdkRequired<String>(json['grammar'] as String?, 'grammar'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'grammar': grammar,
-  };
+        'type': type.toJson(),
+        'grammar': grammar,
+      };
 }
 
 /// Configure the model to generate valid Python code. See the
@@ -49,21 +63,31 @@ class ResponseFormatTextPython implements SdkJsonModel {
 
   const ResponseFormatTextPython({required this.type});
 
-  ResponseFormatTextPython Function({ResponseFormatTextPythonType type}) get copyWith => _copyWith;
+  ResponseFormatTextPython Function({ResponseFormatTextPythonType type})
+      get copyWith => _copyWith;
 
-  ResponseFormatTextPython _copyWith({Object? type = sdkOmittedValue}) => ResponseFormatTextPython(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseFormatTextPythonType,
-  );
+  ResponseFormatTextPython _copyWith({Object? type = sdkOmittedValue}) =>
+      ResponseFormatTextPython(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseFormatTextPythonType,
+      );
 
-  factory ResponseFormatTextPython.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ResponseFormatTextPython(
-    type: sdkRequired<ResponseFormatTextPythonType>(
-      json['type'] != null ? ResponseFormatTextPythonType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory ResponseFormatTextPython.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseFormatTextPython(
+            type: sdkRequired<ResponseFormatTextPythonType>(
+              json['type'] != null
+                  ? ResponseFormatTextPythonType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

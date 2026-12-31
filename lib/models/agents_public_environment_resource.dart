@@ -8,16 +8,22 @@ part of 'agents.dart';
 class PublicEnvironmentResource implements SdkJsonModel {
   /// Whether the environment is hosted by OpenAI or by the application.
   final EnvironmentTypeResource type;
+
   /// The ID of the environment.
   final String id;
+
   /// The object type. Always `agent.environment`.
   final PublicEnvironmentResourceObject object;
+
   /// The current environment connection status.
   final EnvironmentStatusResource status;
+
   /// Files installed in the environment, without their contents.
   final List<HostedEnvironmentFileResource> files;
+
   /// Skills installed in the environment, without their archive contents.
   final List<HostedSkillResource> skills;
+
   /// Plugins installed in the environment, without their archive contents.
   final List<HostedPluginResource> plugins;
 
@@ -49,52 +55,81 @@ class PublicEnvironmentResource implements SdkJsonModel {
     Object? files = sdkOmittedValue,
     Object? skills = sdkOmittedValue,
     Object? plugins = sdkOmittedValue,
-  }) => PublicEnvironmentResource(
-    type: identical(type, sdkOmittedValue) ? this.type : type as EnvironmentTypeResource,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    object: identical(object, sdkOmittedValue) ? this.object : object as PublicEnvironmentResourceObject,
-    status: identical(status, sdkOmittedValue) ? this.status : status as EnvironmentStatusResource,
-    files: identical(files, sdkOmittedValue) ? this.files : files as List<HostedEnvironmentFileResource>,
-    skills: identical(skills, sdkOmittedValue) ? this.skills : skills as List<HostedSkillResource>,
-    plugins: identical(plugins, sdkOmittedValue) ? this.plugins : plugins as List<HostedPluginResource>,
-  );
+  }) =>
+      PublicEnvironmentResource(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as EnvironmentTypeResource,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as PublicEnvironmentResourceObject,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as EnvironmentStatusResource,
+        files: identical(files, sdkOmittedValue)
+            ? this.files
+            : files as List<HostedEnvironmentFileResource>,
+        skills: identical(skills, sdkOmittedValue)
+            ? this.skills
+            : skills as List<HostedSkillResource>,
+        plugins: identical(plugins, sdkOmittedValue)
+            ? this.plugins
+            : plugins as List<HostedPluginResource>,
+      );
 
-  factory PublicEnvironmentResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PublicEnvironmentResource(
-    type: sdkRequired<EnvironmentTypeResource>(
-      json['type'] != null ? EnvironmentTypeResource.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    object: sdkRequired<PublicEnvironmentResourceObject>(
-      json['object'] != null ? PublicEnvironmentResourceObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    status: sdkRequired<EnvironmentStatusResource>(
-      json['status'] != null ? EnvironmentStatusResource.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    files: sdkRequired<List<HostedEnvironmentFileResource>>(
-      (json['files'] as List?)?.map((e) => HostedEnvironmentFileResource.fromJson(e)).toList(),
-      'files',
-    ),
-    skills: sdkRequired<List<HostedSkillResource>>(
-      (json['skills'] as List?)?.map((e) => HostedSkillResource.fromJson(e)).toList(),
-      'skills',
-    ),
-    plugins: sdkRequired<List<HostedPluginResource>>(
-      (json['plugins'] as List?)?.map((e) => HostedPluginResource.fromJson(e)).toList(),
-      'plugins',
-    ),
-  ), json);
+  factory PublicEnvironmentResource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PublicEnvironmentResource(
+            type: sdkRequired<EnvironmentTypeResource>(
+              json['type'] != null
+                  ? EnvironmentTypeResource.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            object: sdkRequired<PublicEnvironmentResourceObject>(
+              json['object'] != null
+                  ? PublicEnvironmentResourceObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            status: sdkRequired<EnvironmentStatusResource>(
+              json['status'] != null
+                  ? EnvironmentStatusResource.fromJson(json['status'] as String)
+                  : null,
+              'status',
+            ),
+            files: sdkRequired<List<HostedEnvironmentFileResource>>(
+              (json['files'] as List?)
+                  ?.map((e) => HostedEnvironmentFileResource.fromJson(e))
+                  .toList(),
+              'files',
+            ),
+            skills: sdkRequired<List<HostedSkillResource>>(
+              (json['skills'] as List?)
+                  ?.map((e) => HostedSkillResource.fromJson(e))
+                  .toList(),
+              'skills',
+            ),
+            plugins: sdkRequired<List<HostedPluginResource>>(
+              (json['plugins'] as List?)
+                  ?.map((e) => HostedPluginResource.fromJson(e))
+                  .toList(),
+              'plugins',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'object': object.toJson(),
-    'status': status.toJson(),
-    'files': files.map((item) => item.toJson()).toList(),
-    'skills': skills.map((item) => item.toJson()).toList(),
-    'plugins': plugins.map((item) => item.toJson()).toList(),
-  };
+        'type': type.toJson(),
+        'id': id,
+        'object': object.toJson(),
+        'status': status.toJson(),
+        'files': files.map((item) => item.toJson()).toList(),
+        'skills': skills.map((item) => item.toJson()).toList(),
+        'plugins': plugins.map((item) => item.toJson()).toList(),
+      };
 }

@@ -8,14 +8,19 @@ part of 'responses_beta_agent.dart';
 class BetaAgentMessage implements SdkJsonModel {
   /// The agent that produced this item.
   final BetaAgentTag? agent;
+
   /// The type of the item. Always `agent_message`.
   final BetaAgentMessageType type;
+
   /// The unique ID of the agent message.
   final String id;
+
   /// The sending agent identity.
   final String author;
+
   /// The destination agent identity.
   final String recipient;
+
   /// Encrypted content sent between agents.
   final List<BetaAgentMessageContentItem> content;
 
@@ -44,37 +49,57 @@ class BetaAgentMessage implements SdkJsonModel {
     Object? author = sdkOmittedValue,
     Object? recipient = sdkOmittedValue,
     Object? content = sdkOmittedValue,
-  }) => BetaAgentMessage(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as BetaAgentTag?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaAgentMessageType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    author: identical(author, sdkOmittedValue) ? this.author : author as String,
-    recipient: identical(recipient, sdkOmittedValue) ? this.recipient : recipient as String,
-    content: identical(content, sdkOmittedValue) ? this.content : content as List<BetaAgentMessageContentItem>,
-  );
+  }) =>
+      BetaAgentMessage(
+        agent: identical(agent, sdkOmittedValue)
+            ? this.agent
+            : agent as BetaAgentTag?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaAgentMessageType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        author:
+            identical(author, sdkOmittedValue) ? this.author : author as String,
+        recipient: identical(recipient, sdkOmittedValue)
+            ? this.recipient
+            : recipient as String,
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as List<BetaAgentMessageContentItem>,
+      );
 
-  factory BetaAgentMessage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaAgentMessage(
-    agent: json['agent'] != null ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>) : null,
-    type: sdkRequired<BetaAgentMessageType>(
-      json['type'] != null ? BetaAgentMessageType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    author: sdkRequired<String>(json['author'] as String?, 'author'),
-    recipient: sdkRequired<String>(json['recipient'] as String?, 'recipient'),
-    content: sdkRequired<List<BetaAgentMessageContentItem>>(
-      (json['content'] as List?)?.map((e) => BetaAgentMessageContentItem.fromJson(e)).toList(),
-      'content',
-    ),
-  ), json);
+  factory BetaAgentMessage.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaAgentMessage(
+            agent: json['agent'] != null
+                ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>)
+                : null,
+            type: sdkRequired<BetaAgentMessageType>(
+              json['type'] != null
+                  ? BetaAgentMessageType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            author: sdkRequired<String>(json['author'] as String?, 'author'),
+            recipient:
+                sdkRequired<String>(json['recipient'] as String?, 'recipient'),
+            content: sdkRequired<List<BetaAgentMessageContentItem>>(
+              (json['content'] as List?)
+                  ?.map((e) => BetaAgentMessageContentItem.fromJson(e))
+                  .toList(),
+              'content',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (agent case final value?) 'agent': value.toJson(),
-    'type': type.toJson(),
-    'id': id,
-    'author': author,
-    'recipient': recipient,
-    'content': content.map((item) => item.toJson()).toList(),
-  };
+        if (agent case final value?) 'agent': value.toJson(),
+        'type': type.toJson(),
+        'id': id,
+        'author': author,
+        'recipient': recipient,
+        'content': content.map((item) => item.toJson()).toList(),
+      };
 }

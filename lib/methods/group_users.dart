@@ -29,25 +29,30 @@ Future<UserListResource> listGroupUsers(ClientConfig config,
     validateRange('limit', limit, min: 0, max: 1000);
   }
 
-  return (await sdkRequest<UserListResource>('GET',
+  return (await sdkRequest<UserListResource>(
+          'GET',
           '/organization/groups/${SdkUtils.pathSegment('group_id', groupId)}'
-'/users',
+              '/users',
           config: config,
           query: {'limit': limit, 'after': after, 'order': order},
           operationId: 'listGroupUsers',
-          fromJsonRaw: (value) => UserListResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              UserListResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '502': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '502': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Lists the users assigned to a group. Use `after` to continue from the last user's identifier in a previous response,
 /// and use `limit` and `order` to control the page size and sort order. The response indicates whether more users are
@@ -61,29 +66,32 @@ Future<UserListResource> listGroupUsers(ClientConfig config,
 /// [after] A cursor for use in pagination. Provide the ID of the last user from
 ///   the previous list response to retrieve the next page.
 /// [order] Specifies the sort order of users in the list.
-Stream<GroupUser> listGroupUsersPaginated(
-  ClientConfig config,
-  {required String groupId, int? limit, String? after, ListGroupUsersOrder? order, RequestOptions? requestOptions}
-) async* {
-  await for (
-    final sdkPage in listGroupUsersPages(
-      config,
-      groupId: groupId,
-      limit: limit,
-      after: after,
-      order: order,
-      requestOptions: requestOptions,
-    )
-  ) {
+Stream<GroupUser> listGroupUsersPaginated(ClientConfig config,
+    {required String groupId,
+    int? limit,
+    String? after,
+    ListGroupUsersOrder? order,
+    RequestOptions? requestOptions}) async* {
+  await for (final sdkPage in listGroupUsersPages(
+    config,
+    groupId: groupId,
+    limit: limit,
+    after: after,
+    order: order,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listGroupUsersPaginated], each with the answer it came in.
 Stream<SdkPage<UserListResource, GroupUser>> listGroupUsersPages(
-  ClientConfig config,
-  {required String groupId, int? limit, String? after, ListGroupUsersOrder? order, RequestOptions? requestOptions}
-) async* {
+    ClientConfig config,
+    {required String groupId,
+    int? limit,
+    String? after,
+    ListGroupUsersOrder? order,
+    RequestOptions? requestOptions}) async* {
   var sdkCursor = after;
   while (true) {
     final sdkPage = await listGroupUsers(
@@ -104,7 +112,6 @@ Stream<SdkPage<UserListResource, GroupUser>> listGroupUsersPages(
   }
 }
 
-
 /// Adds a user to a group in the organization. Supply the user's identifier in `user_id` to specify the membership to
 /// create. The response confirms the added user and the group they were added to.
 ///
@@ -116,24 +123,30 @@ Future<GroupUserAssignment> addGroupUser(ClientConfig config,
     {required String groupId,
     required String userId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<GroupUserAssignment>('POST',
+  return (await sdkRequest<GroupUserAssignment>(
+          'POST',
           '/organization/groups/${SdkUtils.pathSegment('group_id', groupId)}'
-'/users',
+              '/users',
           config: config,
           body: {'user_id': userId},
           operationId: 'addGroupUser',
-          fromJsonRaw: (value) => GroupUserAssignment.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GroupUserAssignment.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Retrieves a user's membership details for a group. Provide both `group_id` and `user_id` to identify the membership
 /// to inspect. The response includes the user's name, email, profile picture, account type, and service-account status.
@@ -146,22 +159,24 @@ Future<GroupMemberUser> retrieveGroupUser(ClientConfig config,
     {required String groupId,
     required String userId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<GroupMemberUser>('GET',
+  return (await sdkRequest<GroupMemberUser>(
+          'GET',
           '/organization/groups/${SdkUtils.pathSegment('group_id', groupId)}'
-'/users/${SdkUtils.pathSegment('user_id', userId)}',
+              '/users/${SdkUtils.pathSegment('user_id', userId)}',
           config: config,
           operationId: 'retrieveGroupUser',
-          fromJsonRaw: (value) => GroupMemberUser.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GroupMemberUser.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '403': (value) =>
+            PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Removes a user's membership from a group. Supply `group_id` and `user_id` to identify the group membership to
 /// remove. The response confirms whether the membership was deleted.
@@ -174,19 +189,22 @@ Future<GroupUserDeletedResource> removeGroupUser(ClientConfig config,
     {required String groupId,
     required String userId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<GroupUserDeletedResource>('DELETE',
+  return (await sdkRequest<GroupUserDeletedResource>(
+          'DELETE',
           '/organization/groups/${SdkUtils.pathSegment('group_id', groupId)}'
-'/users/${SdkUtils.pathSegment('user_id', userId)}',
+              '/users/${SdkUtils.pathSegment('user_id', userId)}',
           config: config,
           operationId: 'removeGroupUser',
-          fromJsonRaw: (value) => GroupUserDeletedResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GroupUserDeletedResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '403': (value) =>
+            PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '409': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

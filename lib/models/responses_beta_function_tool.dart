@@ -9,22 +9,31 @@ part of 'responses_beta_function.dart';
 class BetaFunctionTool implements SdkJsonModel {
   /// The type of the function tool. Always `function`.
   final BetaFunctionToolType type;
+
   /// The name of the function to call.
   final String name;
+
   /// Optional `boolean` value serialized in the `async` wire field.
   final bool? async_;
+
   /// Optional `string` value serialized in the `description` wire field.
   final String? description;
+
   /// A JSON schema object describing the parameters of the function.
   final Map<String, dynamic>? parameters;
+
   /// A JSON schema object describing the JSON value encoded in string outputs for this function.
   final Map<String, dynamic>? outputSchema;
+
   /// Required `boolean` value serialized in the `strict` wire field.
   final bool? strict;
+
   /// Whether this function is deferred and loaded via tool search.
   final bool? deferLoading;
+
   /// The tool invocation context(s).
   final List<BetaCallableToolAllowedCaller>? allowedCallers;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -63,50 +72,77 @@ class BetaFunctionTool implements SdkJsonModel {
     Object? strict = sdkOmittedValue,
     Object? deferLoading = sdkOmittedValue,
     Object? allowedCallers = sdkOmittedValue,
-  }) => BetaFunctionTool(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaFunctionToolType,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    async_: identical(async_, sdkOmittedValue) ? this.async_ : async_ as bool?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    parameters: identical(parameters, sdkOmittedValue) ? this.parameters : parameters as Map<String, dynamic>?,
-    outputSchema: identical(outputSchema, sdkOmittedValue) ? this.outputSchema : outputSchema as Map<String, dynamic>?,
-    strict: identical(strict, sdkOmittedValue) ? this.strict : strict as bool?,
-    deferLoading: identical(deferLoading, sdkOmittedValue) ? this.deferLoading : deferLoading as bool?,
-    allowedCallers: identical(
-      allowedCallers,
-      sdkOmittedValue,
-    ) ? this.allowedCallers : allowedCallers as List<BetaCallableToolAllowedCaller>?,
-    clear: clear,
-  );
+  }) =>
+      BetaFunctionTool(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaFunctionToolType,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        async_:
+            identical(async_, sdkOmittedValue) ? this.async_ : async_ as bool?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        parameters: identical(parameters, sdkOmittedValue)
+            ? this.parameters
+            : parameters as Map<String, dynamic>?,
+        outputSchema: identical(outputSchema, sdkOmittedValue)
+            ? this.outputSchema
+            : outputSchema as Map<String, dynamic>?,
+        strict:
+            identical(strict, sdkOmittedValue) ? this.strict : strict as bool?,
+        deferLoading: identical(deferLoading, sdkOmittedValue)
+            ? this.deferLoading
+            : deferLoading as bool?,
+        allowedCallers: identical(
+          allowedCallers,
+          sdkOmittedValue,
+        )
+            ? this.allowedCallers
+            : allowedCallers as List<BetaCallableToolAllowedCaller>?,
+        clear: clear,
+      );
 
-  factory BetaFunctionTool.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaFunctionTool(
-    type: sdkRequired<BetaFunctionToolType>(
-      json['type'] != null ? BetaFunctionToolType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    async_: json['async'] as bool?,
-    description: json['description'] as String?,
-    parameters: json['parameters'] == null ? null : json['parameters'] as Map<String, dynamic>,
-    outputSchema: json['output_schema'] == null ? null : json['output_schema'] as Map<String, dynamic>,
-    strict: json['strict'] as bool?,
-    deferLoading: json['defer_loading'] as bool?,
-    allowedCallers: (json['allowed_callers'] as List?)?.map(
-      (e) => BetaCallableToolAllowedCaller.fromJson(e as String)
-    ).toList(),
-  ), json);
+  factory BetaFunctionTool.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaFunctionTool(
+            type: sdkRequired<BetaFunctionToolType>(
+              json['type'] != null
+                  ? BetaFunctionToolType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            async_: json['async'] as bool?,
+            description: json['description'] as String?,
+            parameters: json['parameters'] == null
+                ? null
+                : json['parameters'] as Map<String, dynamic>,
+            outputSchema: json['output_schema'] == null
+                ? null
+                : json['output_schema'] as Map<String, dynamic>,
+            strict: json['strict'] as bool?,
+            deferLoading: json['defer_loading'] as bool?,
+            allowedCallers: (json['allowed_callers'] as List?)
+                ?.map(
+                    (e) => BetaCallableToolAllowedCaller.fromJson(e as String))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'description', 'output_schema', 'allowed_callers'}),
-    'type': type.toJson(),
-    'name': name,
-    if (async_ case final value?) 'async': value,
-    if (description case final value?) 'description': value,
-    'parameters': parameters,
-    if (outputSchema case final value?) 'output_schema': value,
-    'strict': strict,
-    if (deferLoading case final value?) 'defer_loading': value,
-    if (allowedCallers case final value?) 'allowed_callers': value.map((item) => item.toJson()).toList(),
-  };
+        ...sdkClearedFields(
+            clear, const {'description', 'output_schema', 'allowed_callers'}),
+        'type': type.toJson(),
+        'name': name,
+        if (async_ case final value?) 'async': value,
+        if (description case final value?) 'description': value,
+        'parameters': parameters,
+        if (outputSchema case final value?) 'output_schema': value,
+        'strict': strict,
+        if (deferLoading case final value?) 'defer_loading': value,
+        if (allowedCallers case final value?)
+          'allowed_callers': value.map((item) => item.toJson()).toList(),
+      };
 }

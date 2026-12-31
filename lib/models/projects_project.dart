@@ -7,7 +7,9 @@ part of 'projects.dart';
 sealed class ProjectArchivedAt extends SdkUnion {
   const ProjectArchivedAt();
   factory ProjectArchivedAt.fromJson(Object? json) {
-    if (json is num) { return ProjectArchivedAtInt(json.toInt()); }
+    if (json is num) {
+      return ProjectArchivedAtInt(json.toInt());
+    }
     throw FormatException("No variant matched for ProjectArchivedAt");
   }
 }
@@ -15,25 +17,33 @@ sealed class ProjectArchivedAt extends SdkUnion {
 final class ProjectArchivedAtInt extends ProjectArchivedAt {
   final int value;
   const ProjectArchivedAtInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Represents an individual project.
 class Project implements SdkJsonModel {
   /// The identifier, which can be referenced in API endpoints
   final String id;
+
   /// The object type, which is always `organization.project`
   final ProjectObject object;
+
   /// The name of the project. This appears in reporting.
   final String? name;
+
   /// The Unix timestamp (in seconds) of when the project was created.
   final int createdAt;
+
   /// Optional API value serialized in the `archived_at` wire field.
   final int? archivedAt;
+
   /// `active` or `archived`
   final String? status;
+
   /// The external key associated with the project.
   final String? externalKeyId;
+
   /// The residency configuration for the project.
   final PublicProjectResidency? residency;
 
@@ -68,40 +78,60 @@ class Project implements SdkJsonModel {
     Object? status = sdkOmittedValue,
     Object? externalKeyId = sdkOmittedValue,
     Object? residency = sdkOmittedValue,
-  }) => Project(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    object: identical(object, sdkOmittedValue) ? this.object : object as ProjectObject,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int,
-    archivedAt: identical(archivedAt, sdkOmittedValue) ? this.archivedAt : archivedAt as int?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as String?,
-    externalKeyId: identical(externalKeyId, sdkOmittedValue) ? this.externalKeyId : externalKeyId as String?,
-    residency: identical(residency, sdkOmittedValue) ? this.residency : residency as PublicProjectResidency?,
-  );
+  }) =>
+      Project(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as ProjectObject,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int,
+        archivedAt: identical(archivedAt, sdkOmittedValue)
+            ? this.archivedAt
+            : archivedAt as int?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as String?,
+        externalKeyId: identical(externalKeyId, sdkOmittedValue)
+            ? this.externalKeyId
+            : externalKeyId as String?,
+        residency: identical(residency, sdkOmittedValue)
+            ? this.residency
+            : residency as PublicProjectResidency?,
+      );
 
-  factory Project.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Project(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    object: sdkRequired<ProjectObject>(
-      json['object'] != null ? ProjectObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    name: json['name'] as String?,
-    createdAt: sdkRequired<int>((json['created_at'] as num?)?.toInt(), 'created_at'),
-    archivedAt: (json['archived_at'] as num?)?.toInt(),
-    status: json['status'] as String?,
-    externalKeyId: json['external_key_id'] as String?,
-    residency: json['residency'] != null ? PublicProjectResidency.fromJson(json['residency'] as String) : null,
-  ), json);
+  factory Project.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Project(
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        object: sdkRequired<ProjectObject>(
+          json['object'] != null
+              ? ProjectObject.fromJson(json['object'] as String)
+              : null,
+          'object',
+        ),
+        name: json['name'] as String?,
+        createdAt: sdkRequired<int>(
+            (json['created_at'] as num?)?.toInt(), 'created_at'),
+        archivedAt: (json['archived_at'] as num?)?.toInt(),
+        status: json['status'] as String?,
+        externalKeyId: json['external_key_id'] as String?,
+        residency: json['residency'] != null
+            ? PublicProjectResidency.fromJson(json['residency'] as String)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'object': object.toJson(),
-    if (name case final value?) 'name': value,
-    'created_at': createdAt,
-    if (archivedAt case final value?) 'archived_at': value,
-    if (status case final value?) 'status': value,
-    if (externalKeyId case final value?) 'external_key_id': value,
-    if (residency case final value?) 'residency': value.toJson(),
-  };
+        'id': id,
+        'object': object.toJson(),
+        if (name case final value?) 'name': value,
+        'created_at': createdAt,
+        if (archivedAt case final value?) 'archived_at': value,
+        if (status case final value?) 'status': value,
+        if (externalKeyId case final value?) 'external_key_id': value,
+        if (residency case final value?) 'residency': value.toJson(),
+      };
 }

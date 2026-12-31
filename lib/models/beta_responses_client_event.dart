@@ -10,63 +10,79 @@ sealed class BetaResponsesClientEvent extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = BetaResponsesClientEventResponseCreate.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaResponsesClientEventResponseCreateModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaResponsesClientEventResponseCreateModel(value);
+        }
       } catch (_) {}
       try {
         final value = BetaResponseSteerEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaResponsesClientEventResponseSteer(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaResponsesClientEventResponseSteer(value);
+        }
       } catch (_) {}
       try {
         final value = BetaResponseInjectEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaResponsesClientEventResponseInject(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaResponsesClientEventResponseInject(value);
+        }
       } catch (_) {}
     }
     try {
       return BetaResponsesClientEventResponseCreateModel(
-        BetaResponsesClientEventResponseCreate.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponsesClientEventResponseCreate.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return BetaResponsesClientEventResponseSteer(BetaResponseSteerEvent.fromJson(json as Map<String, dynamic>));
+      return BetaResponsesClientEventResponseSteer(
+          BetaResponseSteerEvent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return BetaResponsesClientEventResponseInject(BetaResponseInjectEvent.fromJson(json as Map<String, dynamic>));
+      return BetaResponsesClientEventResponseInject(
+          BetaResponseInjectEvent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "response.create",
-        "response.steer",
-        "response.inject",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "response.create",
+          "response.steer",
+          "response.inject",
+        }.contains(json["type"])) {
       return UnknownBetaResponsesClientEvent(json);
     }
     throw FormatException("No variant matched for BetaResponsesClientEvent");
   }
 }
 
-final class BetaResponsesClientEventResponseCreateModel extends BetaResponsesClientEvent {
+final class BetaResponsesClientEventResponseCreateModel
+    extends BetaResponsesClientEvent {
   final BetaResponsesClientEventResponseCreate value;
   const BetaResponsesClientEventResponseCreateModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponsesClientEventResponseSteer extends BetaResponsesClientEvent {
+final class BetaResponsesClientEventResponseSteer
+    extends BetaResponsesClientEvent {
   final BetaResponseSteerEvent value;
   const BetaResponsesClientEventResponseSteer(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponsesClientEventResponseInject extends BetaResponsesClientEvent {
+final class BetaResponsesClientEventResponseInject
+    extends BetaResponsesClientEvent {
   final BetaResponseInjectEvent value;
   const BetaResponsesClientEventResponseInject(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaResponsesClientEvent] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownBetaResponsesClientEvent extends BetaResponsesClientEvent {
   final Map<String, dynamic> raw;
   const UnknownBetaResponsesClientEvent(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

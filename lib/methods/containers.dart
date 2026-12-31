@@ -30,16 +30,17 @@ Future<ContainerListResource> listContainers(ClientConfig config,
           config: config,
           query: {'limit': limit, 'order': order, 'after': after, 'name': name},
           operationId: 'listContainers',
-          fromJsonRaw: (value) => ContainerListResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ContainerListResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Lists containers available to the authenticated user. Filter the results by `name` and use `after` to continue from
 /// a container ID returned in a previous page. Results are ordered by creation time, descending by default.
@@ -55,29 +56,32 @@ Future<ContainerListResource> listContainers(ClientConfig config,
 ///   100 objects, ending with obj_foo, your subsequent call can include
 ///   after=obj_foo in order to fetch the next page of the list.
 /// [name] Filter results by container name.
-Stream<ContainerResource> listContainersPaginated(
-  ClientConfig config,
-  {int? limit, ListContainersOrder? order, String? after, String? name, RequestOptions? requestOptions}
-) async* {
-  await for (
-    final sdkPage in listContainersPages(
-      config,
-      limit: limit,
-      order: order,
-      after: after,
-      name: name,
-      requestOptions: requestOptions,
-    )
-  ) {
+Stream<ContainerResource> listContainersPaginated(ClientConfig config,
+    {int? limit,
+    ListContainersOrder? order,
+    String? after,
+    String? name,
+    RequestOptions? requestOptions}) async* {
+  await for (final sdkPage in listContainersPages(
+    config,
+    limit: limit,
+    order: order,
+    after: after,
+    name: name,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listContainersPaginated], each with the answer it came in.
 Stream<SdkPage<ContainerListResource, ContainerResource>> listContainersPages(
-  ClientConfig config,
-  {int? limit, ListContainersOrder? order, String? after, String? name, RequestOptions? requestOptions}
-) async* {
+    ClientConfig config,
+    {int? limit,
+    ListContainersOrder? order,
+    String? after,
+    String? name,
+    RequestOptions? requestOptions}) async* {
   var sdkCursor = after;
   while (true) {
     final sdkPage = await listContainers(
@@ -97,7 +101,6 @@ Stream<SdkPage<ContainerListResource, ContainerResource>> listContainersPages(
     sdkCursor = sdkNext;
   }
 }
-
 
 /// Creates a container with the specified name and optional configuration. Use `file_ids` to copy files into the
 /// container and configure expiration, memory, network access, or skills as needed. The memory limit defaults to `1g`
@@ -131,15 +134,17 @@ Future<ContainerResource> createContainer(ClientConfig config,
             'network_policy': SdkUtils.optional(networkPolicy)
           },
           operationId: 'createContainer',
-          fromJsonRaw: (value) => ContainerResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ContainerResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Retrieves a container by its unique identifier. Use this operation to inspect the container's status and
 /// configuration, including its expiration, memory limit, and network policy.
@@ -151,15 +156,15 @@ Future<ContainerResource> retrieveContainer(ClientConfig config,
           '/containers/${SdkUtils.pathSegment('container_id', containerId)}',
           config: config,
           operationId: 'retrieveContainer',
-          fromJsonRaw: (value) => ContainerResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ContainerResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Deletes a container by its unique identifier. Use this operation when the container is no longer needed; the
 /// response confirms whether the container was deleted.
@@ -173,15 +178,15 @@ Future<DeleteContainerResponse> deleteContainer(ClientConfig config,
           '/containers/${SdkUtils.pathSegment('container_id', containerId)}',
           config: config,
           operationId: 'deleteContainer',
-          fromJsonRaw: (value) => DeleteContainerResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DeleteContainerResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Creates a file in a container from raw multipart file content or a file ID supplied in a JSON request. Choose the
 /// request format based on whether you are uploading file content or referencing a file, and use `container_id` to
@@ -198,9 +203,10 @@ Future<ContainerFileResource> createContainerFile(ClientConfig config,
     List<int>? file,
     String? contentType,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ContainerFileResource>('POST',
+  return (await sdkRequest<ContainerFileResource>(
+          'POST',
           '/containers/${SdkUtils.pathSegment('container_id', containerId)}'
-'/files',
+              '/files',
           config: config,
           body: {
             'file_id': SdkUtils.optional(fileId),
@@ -208,16 +214,19 @@ Future<ContainerFileResource> createContainerFile(ClientConfig config,
           },
           contentType: contentType ?? 'application/json',
           operationId: 'createContainerFile',
-          fromJsonRaw: (value) => ContainerFileResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ContainerFileResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Lists files associated with a container. Use `after` to continue from a file ID returned in a previous page, and
 /// `limit` and `order` to control the result page. The container must exist and must not have expired.
@@ -238,22 +247,24 @@ Future<ContainerFileListResource> listContainerFiles(ClientConfig config,
     ListContainerFilesOrder? order,
     String? after,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ContainerFileListResource>('GET',
+  return (await sdkRequest<ContainerFileListResource>(
+          'GET',
           '/containers/${SdkUtils.pathSegment('container_id', containerId)}'
-'/files',
+              '/files',
           config: config,
           query: {'limit': limit, 'order': order, 'after': after},
           operationId: 'listContainerFiles',
-          fromJsonRaw: (value) => ContainerFileListResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ContainerFileListResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Lists files associated with a container. Use `after` to continue from a file ID returned in a previous page, and
 /// `limit` and `order` to control the result page. The container must exist and must not have expired.
@@ -269,40 +280,35 @@ Future<ContainerFileListResource> listContainerFiles(ClientConfig config,
 ///   100 objects, ending with obj_foo, your subsequent call can include
 ///   after=obj_foo in order to fetch the next page of the list.
 Stream<ContainerFileResource> listContainerFilesPaginated(
-  ClientConfig config,
-  {
-    required String containerId,
-    int? limit,
-    ListContainerFilesOrder? order,
-    String? after,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in listContainerFilesPages(
-      config,
-      containerId: containerId,
-      limit: limit,
-      order: order,
-      after: after,
-      requestOptions: requestOptions,
-    )
-  ) {
+  ClientConfig config, {
+  required String containerId,
+  int? limit,
+  ListContainerFilesOrder? order,
+  String? after,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in listContainerFilesPages(
+    config,
+    containerId: containerId,
+    limit: limit,
+    order: order,
+    after: after,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listContainerFilesPaginated], each with the answer it came in.
-Stream<SdkPage<ContainerFileListResource, ContainerFileResource>> listContainerFilesPages(
-  ClientConfig config,
-  {
-    required String containerId,
-    int? limit,
-    ListContainerFilesOrder? order,
-    String? after,
-    RequestOptions? requestOptions,
-  }
-) async* {
+Stream<SdkPage<ContainerFileListResource, ContainerFileResource>>
+    listContainerFilesPages(
+  ClientConfig config, {
+  required String containerId,
+  int? limit,
+  ListContainerFilesOrder? order,
+  String? after,
+  RequestOptions? requestOptions,
+}) async* {
   var sdkCursor = after;
   while (true) {
     final sdkPage = await listContainerFiles(
@@ -323,7 +329,6 @@ Stream<SdkPage<ContainerFileListResource, ContainerFileResource>> listContainerF
   }
 }
 
-
 /// Retrieves a file's metadata from a container. Use `container_id` and `file_id` to identify the container and file
 /// whose details you need.
 ///
@@ -332,20 +337,21 @@ Future<ContainerFileResource> retrieveContainerFile(ClientConfig config,
     {required String containerId,
     required String fileId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ContainerFileResource>('GET',
+  return (await sdkRequest<ContainerFileResource>(
+          'GET',
           '/containers/${SdkUtils.pathSegment('container_id', containerId)}'
-'/files/${SdkUtils.pathSegment('file_id', fileId)}',
+              '/files/${SdkUtils.pathSegment('file_id', fileId)}',
           config: config,
           operationId: 'retrieveContainerFile',
-          fromJsonRaw: (value) => ContainerFileResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ContainerFileResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Deletes a file from a container. Use `container_id` and `file_id` to identify the file to remove.
 ///
@@ -354,20 +360,21 @@ Future<DeleteContainerFileResponse> deleteContainerFile(ClientConfig config,
     {required String containerId,
     required String fileId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<DeleteContainerFileResponse>('DELETE',
+  return (await sdkRequest<DeleteContainerFileResponse>(
+          'DELETE',
           '/containers/${SdkUtils.pathSegment('container_id', containerId)}'
-'/files/${SdkUtils.pathSegment('file_id', fileId)}',
+              '/files/${SdkUtils.pathSegment('file_id', fileId)}',
           config: config,
           operationId: 'deleteContainerFile',
-          fromJsonRaw: (value) => DeleteContainerFileResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => DeleteContainerFileResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Retrieves the raw content of a file in a container. Use `container_id` and `file_id` to identify the file whose
 /// content you want to download.
@@ -377,16 +384,17 @@ Future<List<int>> retrieveContainerFileContent(ClientConfig config,
     {required String containerId,
     required String fileId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<int>>('GET',
+  return (await sdkRequest<List<int>>(
+          'GET',
           '/containers/${SdkUtils.pathSegment('container_id', containerId)}'
-'/files/${SdkUtils.pathSegment('file_id', fileId)}/content',
+              '/files/${SdkUtils.pathSegment('file_id', fileId)}/content',
           config: config,
           decoder: SdkResponseDecoder.bytes,
           operationId: 'retrieveContainerFileContent',
           options: requestOptions,
           errors: {
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

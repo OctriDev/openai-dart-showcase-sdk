@@ -7,13 +7,16 @@ part of 'agents_session_event.dart';
 final class SessionEventAgentTurnReasoningSummaryTextDone extends SessionEvent {
   final SessionEventAgentSessionTurnReasoningSummaryTextDone value;
   const SessionEventAgentTurnReasoningSummaryTextDone(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [SessionEvent] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownSessionEvent extends SessionEvent {
   final Map<String, dynamic> raw;
   const UnknownSessionEvent(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

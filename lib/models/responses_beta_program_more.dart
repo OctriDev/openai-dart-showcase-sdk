@@ -8,14 +8,19 @@ part of 'responses_beta_program.dart';
 class BetaProgram implements SdkJsonModel {
   /// The agent that produced this item.
   final BetaAgentTag? agent;
+
   /// The type of the item. Always `program`.
   final BetaProgramType type;
+
   /// The unique ID of the program item.
   final String id;
+
   /// The stable call ID of the program item.
   final String callId;
+
   /// The JavaScript source executed by programmatic tool calling.
   final String code;
+
   /// Opaque program replay fingerprint that must be round-tripped.
   final String fingerprint;
 
@@ -44,34 +49,49 @@ class BetaProgram implements SdkJsonModel {
     Object? callId = sdkOmittedValue,
     Object? code = sdkOmittedValue,
     Object? fingerprint = sdkOmittedValue,
-  }) => BetaProgram(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as BetaAgentTag?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaProgramType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    callId: identical(callId, sdkOmittedValue) ? this.callId : callId as String,
-    code: identical(code, sdkOmittedValue) ? this.code : code as String,
-    fingerprint: identical(fingerprint, sdkOmittedValue) ? this.fingerprint : fingerprint as String,
-  );
+  }) =>
+      BetaProgram(
+        agent: identical(agent, sdkOmittedValue)
+            ? this.agent
+            : agent as BetaAgentTag?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaProgramType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        callId:
+            identical(callId, sdkOmittedValue) ? this.callId : callId as String,
+        code: identical(code, sdkOmittedValue) ? this.code : code as String,
+        fingerprint: identical(fingerprint, sdkOmittedValue)
+            ? this.fingerprint
+            : fingerprint as String,
+      );
 
-  factory BetaProgram.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaProgram(
-    agent: json['agent'] != null ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>) : null,
-    type: sdkRequired<BetaProgramType>(
-      json['type'] != null ? BetaProgramType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    callId: sdkRequired<String>(json['call_id'] as String?, 'call_id'),
-    code: sdkRequired<String>(json['code'] as String?, 'code'),
-    fingerprint: sdkRequired<String>(json['fingerprint'] as String?, 'fingerprint'),
-  ), json);
+  factory BetaProgram.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      BetaProgram(
+        agent: json['agent'] != null
+            ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>)
+            : null,
+        type: sdkRequired<BetaProgramType>(
+          json['type'] != null
+              ? BetaProgramType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        callId: sdkRequired<String>(json['call_id'] as String?, 'call_id'),
+        code: sdkRequired<String>(json['code'] as String?, 'code'),
+        fingerprint:
+            sdkRequired<String>(json['fingerprint'] as String?, 'fingerprint'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (agent case final value?) 'agent': value.toJson(),
-    'type': type.toJson(),
-    'id': id,
-    'call_id': callId,
-    'code': code,
-    'fingerprint': fingerprint,
-  };
+        if (agent case final value?) 'agent': value.toJson(),
+        'type': type.toJson(),
+        'id': id,
+        'call_id': callId,
+        'code': code,
+        'fingerprint': fingerprint,
+      };
 }

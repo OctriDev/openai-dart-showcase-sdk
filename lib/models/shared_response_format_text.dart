@@ -11,21 +11,30 @@ class ResponseFormatText implements SdkJsonModel {
 
   const ResponseFormatText({required this.type});
 
-  ResponseFormatText Function({ResponseFormatTextType type}) get copyWith => _copyWith;
+  ResponseFormatText Function({ResponseFormatTextType type}) get copyWith =>
+      _copyWith;
 
-  ResponseFormatText _copyWith({Object? type = sdkOmittedValue}) => ResponseFormatText(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseFormatTextType,
-  );
+  ResponseFormatText _copyWith({Object? type = sdkOmittedValue}) =>
+      ResponseFormatText(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseFormatTextType,
+      );
 
-  factory ResponseFormatText.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ResponseFormatText(
-    type: sdkRequired<ResponseFormatTextType>(
-      json['type'] != null ? ResponseFormatTextType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory ResponseFormatText.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseFormatText(
+            type: sdkRequired<ResponseFormatTextType>(
+              json['type'] != null
+                  ? ResponseFormatTextType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

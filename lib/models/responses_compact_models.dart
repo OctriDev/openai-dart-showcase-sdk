@@ -8,12 +8,16 @@ part of 'responses_compact.dart';
 class CompactResource implements SdkJsonModel {
   /// The unique identifier for the compacted response.
   final String id;
+
   /// The object type. Always `response.compaction`.
   final CompactResourceObject object;
+
   /// The compacted list of output items.
   final List<ItemField> output;
+
   /// Unix timestamp (in seconds) when the compacted conversation was created.
   final int createdAt;
+
   /// Token accounting for the compaction pass, including cached, reasoning, and total tokens.
   final ResponseUsage usage;
 
@@ -39,53 +43,74 @@ class CompactResource implements SdkJsonModel {
     Object? output = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? usage = sdkOmittedValue,
-  }) => CompactResource(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    object: identical(object, sdkOmittedValue) ? this.object : object as CompactResourceObject,
-    output: identical(output, sdkOmittedValue) ? this.output : output as List<ItemField>,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int,
-    usage: identical(usage, sdkOmittedValue) ? this.usage : usage as ResponseUsage,
-  );
+  }) =>
+      CompactResource(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as CompactResourceObject,
+        output: identical(output, sdkOmittedValue)
+            ? this.output
+            : output as List<ItemField>,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int,
+        usage: identical(usage, sdkOmittedValue)
+            ? this.usage
+            : usage as ResponseUsage,
+      );
 
-  factory CompactResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CompactResource(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    object: sdkRequired<CompactResourceObject>(
-      json['object'] != null ? CompactResourceObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    output: sdkRequired<List<ItemField>>(
-      (json['output'] as List?)?.map((e) => ItemField.fromJson(e)).toList(),
-      'output',
-    ),
-    createdAt: sdkRequired<int>((json['created_at'] as num?)?.toInt(), 'created_at'),
-    usage: sdkRequired<ResponseUsage>(
-      json['usage'] != null ? ResponseUsage.fromJson(json['usage'] as Map<String, dynamic>) : null,
-      'usage',
-    ),
-  ), json);
+  factory CompactResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      CompactResource(
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        object: sdkRequired<CompactResourceObject>(
+          json['object'] != null
+              ? CompactResourceObject.fromJson(json['object'] as String)
+              : null,
+          'object',
+        ),
+        output: sdkRequired<List<ItemField>>(
+          (json['output'] as List?)?.map((e) => ItemField.fromJson(e)).toList(),
+          'output',
+        ),
+        createdAt: sdkRequired<int>(
+            (json['created_at'] as num?)?.toInt(), 'created_at'),
+        usage: sdkRequired<ResponseUsage>(
+          json['usage'] != null
+              ? ResponseUsage.fromJson(json['usage'] as Map<String, dynamic>)
+              : null,
+          'usage',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'object': object.toJson(),
-    'output': output.map((item) => item.toJson()).toList(),
-    'created_at': createdAt,
-    'usage': usage.toJson(),
-  };
+        'id': id,
+        'object': object.toJson(),
+        'output': output.map((item) => item.toJson()).toList(),
+        'created_at': createdAt,
+        'usage': usage.toJson(),
+      };
 }
 
 sealed class CompactResponseMethodPublicBodyPromptCacheKey extends SdkUnion {
   const CompactResponseMethodPublicBodyPromptCacheKey();
   factory CompactResponseMethodPublicBodyPromptCacheKey.fromJson(Object? json) {
-    if (json is String) { return CompactResponseMethodPublicBodyPromptCacheKeyString(json); }
-    throw FormatException("No variant matched for CompactResponseMethodPublicBodyPromptCacheKey");
+    if (json is String) {
+      return CompactResponseMethodPublicBodyPromptCacheKeyString(json);
+    }
+    throw FormatException(
+        "No variant matched for CompactResponseMethodPublicBodyPromptCacheKey");
   }
 }
 
-final class CompactResponseMethodPublicBodyPromptCacheKeyString extends CompactResponseMethodPublicBodyPromptCacheKey {
+final class CompactResponseMethodPublicBodyPromptCacheKeyString
+    extends CompactResponseMethodPublicBodyPromptCacheKey {
   final String value;
   const CompactResponseMethodPublicBodyPromptCacheKeyString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Typed representation of the `CompactResponseMethodPublicBody` API schema.
@@ -94,20 +119,28 @@ class CompactResponseMethodPublicBody implements SdkJsonModel {
   /// capabilities, performance characteristics, and price points. Refer to the [model
   /// guide](https://developers.openai.com/api/docs/models) to browse and compare available models.
   final ModelIdsCompaction? model;
+
   /// Optional API value serialized in the `input` wire field.
   final CompactResponseMethodPublicBodyInput? input;
+
   /// Optional `string` value serialized in the `previous_response_id` wire field.
   final String? previousResponseId;
+
   /// Optional `string` value serialized in the `instructions` wire field.
   final String? instructions;
+
   /// Optional API value serialized in the `prompt_cache_key` wire field.
   final String? promptCacheKey;
+
   /// Optional API value serialized in the `prompt_cache_retention` wire field.
   final PromptCacheRetentionEnum? promptCacheRetention;
+
   /// Optional API value serialized in the `prompt_cache_options` wire field.
   final PromptCacheOptionsParam? promptCacheOptions;
+
   /// Optional API value serialized in the `service_tier` wire field.
   final ServiceTierEnum? serviceTier;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -143,87 +176,124 @@ class CompactResponseMethodPublicBody implements SdkJsonModel {
     Object? promptCacheRetention = sdkOmittedValue,
     Object? promptCacheOptions = sdkOmittedValue,
     Object? serviceTier = sdkOmittedValue,
-  }) => CompactResponseMethodPublicBody(
-    model: identical(model, sdkOmittedValue) ? this.model : model as ModelIdsCompaction?,
-    input: identical(input, sdkOmittedValue) ? this.input : input as CompactResponseMethodPublicBodyInput?,
-    previousResponseId: identical(
-      previousResponseId,
-      sdkOmittedValue,
-    ) ? this.previousResponseId : previousResponseId as String?,
-    instructions: identical(instructions, sdkOmittedValue) ? this.instructions : instructions as String?,
-    promptCacheKey: identical(promptCacheKey, sdkOmittedValue) ? this.promptCacheKey : promptCacheKey as String?,
-    promptCacheRetention: identical(
-      promptCacheRetention,
-      sdkOmittedValue,
-    ) ? this.promptCacheRetention : promptCacheRetention as PromptCacheRetentionEnum?,
-    promptCacheOptions: identical(
-      promptCacheOptions,
-      sdkOmittedValue,
-    ) ? this.promptCacheOptions : promptCacheOptions as PromptCacheOptionsParam?,
-    serviceTier: identical(serviceTier, sdkOmittedValue) ? this.serviceTier : serviceTier as ServiceTierEnum?,
-    clear: clear,
-  );
+  }) =>
+      CompactResponseMethodPublicBody(
+        model: identical(model, sdkOmittedValue)
+            ? this.model
+            : model as ModelIdsCompaction?,
+        input: identical(input, sdkOmittedValue)
+            ? this.input
+            : input as CompactResponseMethodPublicBodyInput?,
+        previousResponseId: identical(
+          previousResponseId,
+          sdkOmittedValue,
+        )
+            ? this.previousResponseId
+            : previousResponseId as String?,
+        instructions: identical(instructions, sdkOmittedValue)
+            ? this.instructions
+            : instructions as String?,
+        promptCacheKey: identical(promptCacheKey, sdkOmittedValue)
+            ? this.promptCacheKey
+            : promptCacheKey as String?,
+        promptCacheRetention: identical(
+          promptCacheRetention,
+          sdkOmittedValue,
+        )
+            ? this.promptCacheRetention
+            : promptCacheRetention as PromptCacheRetentionEnum?,
+        promptCacheOptions: identical(
+          promptCacheOptions,
+          sdkOmittedValue,
+        )
+            ? this.promptCacheOptions
+            : promptCacheOptions as PromptCacheOptionsParam?,
+        serviceTier: identical(serviceTier, sdkOmittedValue)
+            ? this.serviceTier
+            : serviceTier as ServiceTierEnum?,
+        clear: clear,
+      );
 
   factory CompactResponseMethodPublicBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CompactResponseMethodPublicBody(
-    model: json['model'] != null ? ModelIdsCompaction.fromJson(json['model'] as String) : null,
-    input: json['input'] != null ? CompactResponseMethodPublicBodyInput.fromJson(json['input']) : null,
-    previousResponseId: json['previous_response_id'] as String?,
-    instructions: json['instructions'] as String?,
-    promptCacheKey: json['prompt_cache_key'] as String?,
-    promptCacheRetention: json['prompt_cache_retention'] != null ? PromptCacheRetentionEnum.fromJson(
-      json['prompt_cache_retention'] as String
-    ) : null,
-    promptCacheOptions: json['prompt_cache_options'] != null ? PromptCacheOptionsParam.fromJson(
-      json['prompt_cache_options'] as Map<String, dynamic>
-    ) : null,
-    serviceTier: json['service_tier'] != null ? ServiceTierEnum.fromJson(json['service_tier'] as String) : null,
-  ), json);
+      sdkKeepRawJson(
+          CompactResponseMethodPublicBody(
+            model: json['model'] != null
+                ? ModelIdsCompaction.fromJson(json['model'] as String)
+                : null,
+            input: json['input'] != null
+                ? CompactResponseMethodPublicBodyInput.fromJson(json['input'])
+                : null,
+            previousResponseId: json['previous_response_id'] as String?,
+            instructions: json['instructions'] as String?,
+            promptCacheKey: json['prompt_cache_key'] as String?,
+            promptCacheRetention: json['prompt_cache_retention'] != null
+                ? PromptCacheRetentionEnum.fromJson(
+                    json['prompt_cache_retention'] as String)
+                : null,
+            promptCacheOptions: json['prompt_cache_options'] != null
+                ? PromptCacheOptionsParam.fromJson(
+                    json['prompt_cache_options'] as Map<String, dynamic>)
+                : null,
+            serviceTier: json['service_tier'] != null
+                ? ServiceTierEnum.fromJson(json['service_tier'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(
-      clear,
-      const {
-        'input',
-        'previous_response_id',
-        'instructions',
-        'prompt_cache_key',
-        'prompt_cache_retention',
-        'prompt_cache_options',
-        'service_tier',
-      },
-    ),
-    'model': model,
-    if (input case final value?) 'input': value.toJson(),
-    if (previousResponseId case final value?) 'previous_response_id': value,
-    if (instructions case final value?) 'instructions': value,
-    if (promptCacheKey case final value?) 'prompt_cache_key': value,
-    if (promptCacheRetention case final value?) 'prompt_cache_retention': value.toJson(),
-    if (promptCacheOptions case final value?) 'prompt_cache_options': value.toJson(),
-    if (serviceTier case final value?) 'service_tier': value.toJson(),
-  };
+        ...sdkClearedFields(
+          clear,
+          const {
+            'input',
+            'previous_response_id',
+            'instructions',
+            'prompt_cache_key',
+            'prompt_cache_retention',
+            'prompt_cache_options',
+            'service_tier',
+          },
+        ),
+        'model': model,
+        if (input case final value?) 'input': value.toJson(),
+        if (previousResponseId case final value?) 'previous_response_id': value,
+        if (instructions case final value?) 'instructions': value,
+        if (promptCacheKey case final value?) 'prompt_cache_key': value,
+        if (promptCacheRetention case final value?)
+          'prompt_cache_retention': value.toJson(),
+        if (promptCacheOptions case final value?)
+          'prompt_cache_options': value.toJson(),
+        if (serviceTier case final value?) 'service_tier': value.toJson(),
+      };
 }
 
 sealed class CompactResponseMethodPublicBodyInput extends SdkUnion {
   const CompactResponseMethodPublicBodyInput();
   factory CompactResponseMethodPublicBodyInput.fromJson(Object? json) {
-    if (json is String) { return CompactResponseMethodPublicBodyInputString(json); }
-    if (json is List) {
-      return CompactResponseMethodPublicBodyInputList(json.map((item) => InputItem.fromJson(item)).toList());
+    if (json is String) {
+      return CompactResponseMethodPublicBodyInputString(json);
     }
-    throw FormatException("No variant matched for CompactResponseMethodPublicBodyInput");
+    if (json is List) {
+      return CompactResponseMethodPublicBodyInputList(
+          json.map((item) => InputItem.fromJson(item)).toList());
+    }
+    throw FormatException(
+        "No variant matched for CompactResponseMethodPublicBodyInput");
   }
 }
 
-final class CompactResponseMethodPublicBodyInputString extends CompactResponseMethodPublicBodyInput {
+final class CompactResponseMethodPublicBodyInputString
+    extends CompactResponseMethodPublicBodyInput {
   final String value;
   const CompactResponseMethodPublicBodyInputString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class CompactResponseMethodPublicBodyInputList extends CompactResponseMethodPublicBodyInput {
+final class CompactResponseMethodPublicBodyInputList
+    extends CompactResponseMethodPublicBodyInput {
   final List<InputItem> value;
   const CompactResponseMethodPublicBodyInputList(this.value);
-  @override Object? toJson() => value.map((item) => item.toJson()).toList();
+  @override
+  Object? toJson() => value.map((item) => item.toJson()).toList();
 }

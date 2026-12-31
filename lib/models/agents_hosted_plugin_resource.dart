@@ -8,9 +8,12 @@ sealed class HostedPluginResource extends SdkUnion {
   const HostedPluginResource();
   factory HostedPluginResource.fromJson(Object? json) {
     try {
-      return HostedPluginResourceInlineModel(HostedPluginResourceInline.fromJson(json as Map<String, dynamic>));
+      return HostedPluginResourceInlineModel(
+          HostedPluginResourceInline.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"inline"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"inline"}.contains(json["type"])) {
       return UnknownHostedPluginResource(json);
     }
     throw FormatException("No variant matched for HostedPluginResource");
@@ -20,13 +23,16 @@ sealed class HostedPluginResource extends SdkUnion {
 final class HostedPluginResourceInlineModel extends HostedPluginResource {
   final HostedPluginResourceInline value;
   const HostedPluginResourceInlineModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [HostedPluginResource] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownHostedPluginResource extends HostedPluginResource {
   final Map<String, dynamic> raw;
   const UnknownHostedPluginResource(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

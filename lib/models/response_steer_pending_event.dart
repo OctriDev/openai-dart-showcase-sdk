@@ -8,35 +8,45 @@ part of 'response_steer.dart';
 class ResponseSteerPendingEventSteer implements SdkJsonModel {
   /// The ID assigned to the steering submission.
   final String id;
+
   /// The ID of the response being steered.
   final String previousResponseId;
 
-  const ResponseSteerPendingEventSteer({required this.id, required this.previousResponseId});
+  const ResponseSteerPendingEventSteer(
+      {required this.id, required this.previousResponseId});
 
-  ResponseSteerPendingEventSteer Function({String id, String previousResponseId}) get copyWith => _copyWith;
+  ResponseSteerPendingEventSteer Function(
+      {String id, String previousResponseId}) get copyWith => _copyWith;
 
   ResponseSteerPendingEventSteer _copyWith({
     Object? id = sdkOmittedValue,
     Object? previousResponseId = sdkOmittedValue,
-  }) => ResponseSteerPendingEventSteer(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    previousResponseId: identical(
-      previousResponseId,
-      sdkOmittedValue,
-    ) ? this.previousResponseId : previousResponseId as String,
-  );
+  }) =>
+      ResponseSteerPendingEventSteer(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        previousResponseId: identical(
+          previousResponseId,
+          sdkOmittedValue,
+        )
+            ? this.previousResponseId
+            : previousResponseId as String,
+      );
 
   factory ResponseSteerPendingEventSteer.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponseSteerPendingEventSteer(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    previousResponseId: sdkRequired<String>(json['previous_response_id'] as String?, 'previous_response_id'),
-  ), json);
+      sdkKeepRawJson(
+          ResponseSteerPendingEventSteer(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            previousResponseId: sdkRequired<String>(
+                json['previous_response_id'] as String?,
+                'previous_response_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'previous_response_id': previousResponseId,
-  };
+        'id': id,
+        'previous_response_id': previousResponseId,
+      };
 }
 
 /// Emitted when accepted steering input remains queued after the target
@@ -56,20 +66,25 @@ class ResponseSteerPendingEventSteer implements SdkJsonModel {
 class ResponseSteerPendingEvent implements SdkJsonModel {
   /// The event discriminator. Always `response.steer.pending`.
   final ResponseSteerPendingEventType type;
+
   /// The sequence number for this event.
   final int sequenceNumber;
+
   /// The steering submission that remains queued.
   final ResponseSteerPendingEventSteer steer;
+
   /// An extensible enum describing why accepted steering input is still queued.
   /// Clients should handle unknown values because additional reasons may be
   /// introduced. Known values include:
   /// - `waiting_for_required_input`: The response is waiting for the tool results or approval decisions identified by
   ///   `required_input`.
   final String reason;
+
   /// Input stubs identifying outstanding client-owned tool results or
   /// approval decisions. Each stub contains identifying fields only; the
   /// client supplies the result before including it in `response.create`.
   final List<ResponseSteerRequiredInput> requiredInput;
+
   /// The WebSocket lane that emitted this event. This field is present when
   /// the target response's `response.create` event supplied a `stream_id`.
   final String? streamId;
@@ -99,43 +114,67 @@ class ResponseSteerPendingEvent implements SdkJsonModel {
     Object? reason = sdkOmittedValue,
     Object? requiredInput = sdkOmittedValue,
     Object? streamId = sdkOmittedValue,
-  }) => ResponseSteerPendingEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseSteerPendingEventType,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-    steer: identical(steer, sdkOmittedValue) ? this.steer : steer as ResponseSteerPendingEventSteer,
-    reason: identical(reason, sdkOmittedValue) ? this.reason : reason as String,
-    requiredInput: identical(
-      requiredInput,
-      sdkOmittedValue,
-    ) ? this.requiredInput : requiredInput as List<ResponseSteerRequiredInput>,
-    streamId: identical(streamId, sdkOmittedValue) ? this.streamId : streamId as String?,
-  );
+  }) =>
+      ResponseSteerPendingEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseSteerPendingEventType,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+        steer: identical(steer, sdkOmittedValue)
+            ? this.steer
+            : steer as ResponseSteerPendingEventSteer,
+        reason:
+            identical(reason, sdkOmittedValue) ? this.reason : reason as String,
+        requiredInput: identical(
+          requiredInput,
+          sdkOmittedValue,
+        )
+            ? this.requiredInput
+            : requiredInput as List<ResponseSteerRequiredInput>,
+        streamId: identical(streamId, sdkOmittedValue)
+            ? this.streamId
+            : streamId as String?,
+      );
 
-  factory ResponseSteerPendingEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ResponseSteerPendingEvent(
-    type: sdkRequired<ResponseSteerPendingEventType>(
-      json['type'] != null ? ResponseSteerPendingEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-    steer: sdkRequired<ResponseSteerPendingEventSteer>(
-      json['steer'] != null ? ResponseSteerPendingEventSteer.fromJson(json['steer'] as Map<String, dynamic>) : null,
-      'steer',
-    ),
-    reason: sdkRequired<String>(json['reason'] as String?, 'reason'),
-    requiredInput: sdkRequired<List<ResponseSteerRequiredInput>>(
-      (json['required_input'] as List?)?.map((e) => ResponseSteerRequiredInput.fromJson(e)).toList(),
-      'required_input',
-    ),
-    streamId: json['stream_id'] as String?,
-  ), json);
+  factory ResponseSteerPendingEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseSteerPendingEvent(
+            type: sdkRequired<ResponseSteerPendingEventType>(
+              json['type'] != null
+                  ? ResponseSteerPendingEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+            steer: sdkRequired<ResponseSteerPendingEventSteer>(
+              json['steer'] != null
+                  ? ResponseSteerPendingEventSteer.fromJson(
+                      json['steer'] as Map<String, dynamic>)
+                  : null,
+              'steer',
+            ),
+            reason: sdkRequired<String>(json['reason'] as String?, 'reason'),
+            requiredInput: sdkRequired<List<ResponseSteerRequiredInput>>(
+              (json['required_input'] as List?)
+                  ?.map((e) => ResponseSteerRequiredInput.fromJson(e))
+                  .toList(),
+              'required_input',
+            ),
+            streamId: json['stream_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'sequence_number': sequenceNumber,
-    'steer': steer.toJson(),
-    'reason': reason,
-    'required_input': requiredInput.map((item) => item.toJson()).toList(),
-    if (streamId case final value?) 'stream_id': value,
-  };
+        'type': type.toJson(),
+        'sequence_number': sequenceNumber,
+        'steer': steer.toJson(),
+        'reason': reason,
+        'required_input': requiredInput.map((item) => item.toJson()).toList(),
+        if (streamId case final value?) 'stream_id': value,
+      };
 }

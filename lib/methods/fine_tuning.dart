@@ -36,15 +36,17 @@ Future<RunGraderResponse> runGrader(ClientConfig config,
             'item': SdkUtils.optional(item)
           },
           operationId: 'runGrader',
-          fromJsonRaw: (value) => RunGraderResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              RunGraderResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Validates a grader definition without running it against a model sample. Supply a `grader` that matches one of the
 /// supported grader types to receive the validated definition.
@@ -60,15 +62,17 @@ Future<ValidateGraderResponse> validateGrader(ClientConfig config,
           config: config,
           body: {'grader': grader},
           operationId: 'validateGrader',
-          fromJsonRaw: (value) => ValidateGraderResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ValidateGraderResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Lists permissions for a fine-tuned model checkpoint. Use `project_id` to filter permissions by project and `after`
 /// to continue from a permission ID; this endpoint requires an admin API key.
@@ -92,10 +96,11 @@ Future<ListFineTuningCheckpointPermissionResponse>
         int? limit,
         ListFineTuningCheckpointPermissionsOrder? order,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ListFineTuningCheckpointPermissionResponse>('GET',
+  return (await sdkRequest<ListFineTuningCheckpointPermissionResponse>(
+          'GET',
           '/fine_tuning/checkpoints'
-'/${SdkUtils.pathSegment('fine_tuned_model_checkpoint', fineTunedModelCheckpoint)}'
-'/permissions',
+              '/${SdkUtils.pathSegment('fine_tuned_model_checkpoint', fineTunedModelCheckpoint)}'
+              '/permissions',
           config: config,
           query: {
             'project_id': projectId,
@@ -104,16 +109,18 @@ Future<ListFineTuningCheckpointPermissionResponse>
             'order': order
           },
           operationId: 'listFineTuningCheckpointPermissions',
-          fromJsonRaw: (value) => ListFineTuningCheckpointPermissionResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListFineTuningCheckpointPermissionResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Lists permissions for a fine-tuned model checkpoint. Use `project_id` to filter permissions by project and `after`
 /// to continue from a permission ID; this endpoint requires an admin API key.
@@ -129,44 +136,42 @@ Future<ListFineTuningCheckpointPermissionResponse>
 ///   request.
 /// [limit] Number of permissions to retrieve.
 /// [order] The order in which to retrieve permissions.
-Stream<FineTuningCheckpointPermission> listFineTuningCheckpointPermissionsPaginated(
-  ClientConfig config,
-  {
-    required String fineTunedModelCheckpoint,
-    String? projectId,
-    String? after,
-    int? limit,
-    ListFineTuningCheckpointPermissionsOrder? order,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in listFineTuningCheckpointPermissionsPages(
-      config,
-      fineTunedModelCheckpoint: fineTunedModelCheckpoint,
-      projectId: projectId,
-      after: after,
-      limit: limit,
-      order: order,
-      requestOptions: requestOptions,
-    )
-  ) {
+Stream<FineTuningCheckpointPermission>
+    listFineTuningCheckpointPermissionsPaginated(
+  ClientConfig config, {
+  required String fineTunedModelCheckpoint,
+  String? projectId,
+  String? after,
+  int? limit,
+  ListFineTuningCheckpointPermissionsOrder? order,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in listFineTuningCheckpointPermissionsPages(
+    config,
+    fineTunedModelCheckpoint: fineTunedModelCheckpoint,
+    projectId: projectId,
+    after: after,
+    limit: limit,
+    order: order,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listFineTuningCheckpointPermissionsPaginated], each with the answer it came in.
-Stream<SdkPage<ListFineTuningCheckpointPermissionResponse, FineTuningCheckpointPermission>> listFineTuningCheckpointPermissionsPages(
-  ClientConfig config,
-  {
-    required String fineTunedModelCheckpoint,
-    String? projectId,
-    String? after,
-    int? limit,
-    ListFineTuningCheckpointPermissionsOrder? order,
-    RequestOptions? requestOptions,
-  }
-) async* {
+Stream<
+        SdkPage<ListFineTuningCheckpointPermissionResponse,
+            FineTuningCheckpointPermission>>
+    listFineTuningCheckpointPermissionsPages(
+  ClientConfig config, {
+  required String fineTunedModelCheckpoint,
+  String? projectId,
+  String? after,
+  int? limit,
+  ListFineTuningCheckpointPermissionsOrder? order,
+  RequestOptions? requestOptions,
+}) async* {
   var sdkCursor = after;
   while (true) {
     final sdkPage = await listFineTuningCheckpointPermissions(
@@ -188,7 +193,6 @@ Stream<SdkPage<ListFineTuningCheckpointPermissionResponse, FineTuningCheckpointP
   }
 }
 
-
 /// Creates permissions that let other projects in the organization access a fine-tuned model checkpoint. Supply the
 /// target project IDs in `project_ids`; this operation requires an admin API key.
 ///
@@ -204,23 +208,28 @@ Future<ListFineTuningCheckpointPermissionResponse>
         {required String fineTunedModelCheckpoint,
         required List<String> projectIds,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ListFineTuningCheckpointPermissionResponse>('POST',
+  return (await sdkRequest<ListFineTuningCheckpointPermissionResponse>(
+          'POST',
           '/fine_tuning/checkpoints'
-'/${SdkUtils.pathSegment('fine_tuned_model_checkpoint', fineTunedModelCheckpoint)}'
-'/permissions',
+              '/${SdkUtils.pathSegment('fine_tuned_model_checkpoint', fineTunedModelCheckpoint)}'
+              '/permissions',
           config: config,
           body: {'project_ids': projectIds},
           operationId: 'createFineTuningCheckpointPermission',
-          fromJsonRaw: (value) => ListFineTuningCheckpointPermissionResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListFineTuningCheckpointPermissionResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Deletes a permission for a fine-tuned model checkpoint. Use an admin API key as an organization owner, and provide
 /// both identifiers to target the permission. The response confirms whether the permission was deleted.
@@ -238,22 +247,24 @@ Future<DeleteFineTuningCheckpointPermissionResponse>
         {required String fineTunedModelCheckpoint,
         required String permissionId,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<DeleteFineTuningCheckpointPermissionResponse>('DELETE',
+  return (await sdkRequest<DeleteFineTuningCheckpointPermissionResponse>(
+          'DELETE',
           '/fine_tuning/checkpoints'
-'/${SdkUtils.pathSegment('fine_tuned_model_checkpoint', fineTunedModelCheckpoint)}'
-'/permissions/${SdkUtils.pathSegment('permission_id', permissionId)}',
+              '/${SdkUtils.pathSegment('fine_tuned_model_checkpoint', fineTunedModelCheckpoint)}'
+              '/permissions/${SdkUtils.pathSegment('permission_id', permissionId)}',
           config: config,
           operationId: 'deleteFineTuningCheckpointPermission',
-          fromJsonRaw: (value) => DeleteFineTuningCheckpointPermissionResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DeleteFineTuningCheckpointPermissionResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Creates and queues a fine-tuning job to train a model on a dataset. Supply `model` and `training_file`, and
 /// optionally configure the training method, validation data, integrations, and metadata. The job runs asynchronously;
@@ -338,15 +349,17 @@ Future<FineTuningJob> createFineTuningJob(ClientConfig config,
             'metadata': SdkUtils.optional(metadata)
           },
           operationId: 'createFineTuningJob',
-          fromJsonRaw: (value) => FineTuningJob.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              FineTuningJob.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Lists fine-tuning jobs belonging to your organization. Use `after` to continue from the last job in a previous page,
 /// and use `limit` to control how many jobs to retrieve. You can filter jobs by metadata using the `metadata[k]=v`
@@ -363,12 +376,12 @@ Future<FineTuningJob> createFineTuningJob(ClientConfig config,
 ///   literal query string `metadata=null`. Nullable caller types do not specify
 ///   how a client serializes null for a deep-object parameter. Use a raw query
 ///   parameter if the client omits null. Do not combine the two query forms.
-Future<ListPaginatedFineTuningJobsResponse>
-    listFineTuningJobs(ClientConfig config,
-        {String? after,
-        int? limit,
-        Map<String, String>? metadata,
-        RequestOptions? requestOptions}) async {
+Future<ListPaginatedFineTuningJobsResponse> listFineTuningJobs(
+    ClientConfig config,
+    {String? after,
+    int? limit,
+    Map<String, String>? metadata,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<ListPaginatedFineTuningJobsResponse>(
           'GET', '/fine_tuning/jobs',
           config: config,
@@ -378,15 +391,17 @@ Future<ListPaginatedFineTuningJobsResponse>
             'metadata': SdkQueryValue(metadata, style: 'deepObject')
           },
           operationId: 'listFineTuningJobs',
-          fromJsonRaw: (value) => ListPaginatedFineTuningJobsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListPaginatedFineTuningJobsResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Retrieves details for a fine-tuning job. Use `fine_tuning_job_id` to identify the job whose status, model, and
 /// training details you need. The response includes result file IDs when they are available.
@@ -397,20 +412,21 @@ Future<ListPaginatedFineTuningJobsResponse>
 /// [fineTuningJobId] The ID of the fine-tuning job.
 Future<FineTuningJob> retrieveFineTuningJob(ClientConfig config,
     {required String fineTuningJobId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<FineTuningJob>('GET',
+  return (await sdkRequest<FineTuningJob>(
+          'GET',
           '/fine_tuning/jobs'
-'/${SdkUtils.pathSegment('fine_tuning_job_id', fineTuningJobId)}',
+              '/${SdkUtils.pathSegment('fine_tuning_job_id', fineTuningJobId)}',
           config: config,
           operationId: 'retrieveFineTuningJob',
-          fromJsonRaw: (value) => FineTuningJob.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              FineTuningJob.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Cancels a fine-tuning job immediately. Use `fine_tuning_job_id` to identify the job you want to stop. The response
 /// returns the job object with its current status.
@@ -420,22 +436,23 @@ Future<FineTuningJob> retrieveFineTuningJob(ClientConfig config,
 /// [fineTuningJobId] The ID of the fine-tuning job to cancel.
 Future<FineTuningJob> cancelFineTuningJob(ClientConfig config,
     {required String fineTuningJobId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<FineTuningJob>('POST',
+  return (await sdkRequest<FineTuningJob>(
+          'POST',
           '/fine_tuning/jobs'
-'/${SdkUtils.pathSegment('fine_tuning_job_id', fineTuningJobId)}'
-'/cancel',
+              '/${SdkUtils.pathSegment('fine_tuning_job_id', fineTuningJobId)}'
+              '/cancel',
           config: config,
           operationId: 'cancelFineTuningJob',
-          fromJsonRaw: (value) => FineTuningJob.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              FineTuningJob.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Lists checkpoints produced by a fine-tuning job. Use `fine_tuning_job_id` to select the job, and use `after` to
 /// continue from a checkpoint on a previous page. Set `limit` to control the number of checkpoints retrieved.
@@ -446,30 +463,33 @@ Future<FineTuningJob> cancelFineTuningJob(ClientConfig config,
 /// [after] Identifier for the last checkpoint ID from the previous pagination
 ///   request.
 /// [limit] Number of checkpoints to retrieve.
-Future<ListFineTuningJobCheckpointsResponse>
-    listFineTuningJobCheckpoints(ClientConfig config,
-        {required String fineTuningJobId,
-        String? after,
-        int? limit,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ListFineTuningJobCheckpointsResponse>('GET',
+Future<ListFineTuningJobCheckpointsResponse> listFineTuningJobCheckpoints(
+    ClientConfig config,
+    {required String fineTuningJobId,
+    String? after,
+    int? limit,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ListFineTuningJobCheckpointsResponse>(
+          'GET',
           '/fine_tuning/jobs'
-'/${SdkUtils.pathSegment('fine_tuning_job_id', fineTuningJobId)}'
-'/checkpoints',
+              '/${SdkUtils.pathSegment('fine_tuning_job_id', fineTuningJobId)}'
+              '/checkpoints',
           config: config,
           query: {'after': after, 'limit': limit},
           operationId: 'listFineTuningJobCheckpoints',
-          fromJsonRaw: (value) => ListFineTuningJobCheckpointsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListFineTuningJobCheckpointsResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Lists checkpoints produced by a fine-tuning job. Use `fine_tuning_job_id` to select the job, and use `after` to
 /// continue from a checkpoint on a previous page. Set `limit` to control the number of checkpoints retrieved.
@@ -481,27 +501,29 @@ Future<ListFineTuningJobCheckpointsResponse>
 ///   request.
 /// [limit] Number of checkpoints to retrieve.
 Stream<FineTuningJobCheckpoint> listFineTuningJobCheckpointsPaginated(
-  ClientConfig config,
-  {required String fineTuningJobId, String? after, int? limit, RequestOptions? requestOptions}
-) async* {
-  await for (
-    final sdkPage in listFineTuningJobCheckpointsPages(
-      config,
-      fineTuningJobId: fineTuningJobId,
-      after: after,
-      limit: limit,
-      requestOptions: requestOptions,
-    )
-  ) {
+    ClientConfig config,
+    {required String fineTuningJobId,
+    String? after,
+    int? limit,
+    RequestOptions? requestOptions}) async* {
+  await for (final sdkPage in listFineTuningJobCheckpointsPages(
+    config,
+    fineTuningJobId: fineTuningJobId,
+    after: after,
+    limit: limit,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listFineTuningJobCheckpointsPaginated], each with the answer it came in.
-Stream<SdkPage<ListFineTuningJobCheckpointsResponse, FineTuningJobCheckpoint>> listFineTuningJobCheckpointsPages(
-  ClientConfig config,
-  {required String fineTuningJobId, String? after, int? limit, RequestOptions? requestOptions}
-) async* {
+Stream<SdkPage<ListFineTuningJobCheckpointsResponse, FineTuningJobCheckpoint>>
+    listFineTuningJobCheckpointsPages(ClientConfig config,
+        {required String fineTuningJobId,
+        String? after,
+        int? limit,
+        RequestOptions? requestOptions}) async* {
   var sdkCursor = after;
   while (true) {
     final sdkPage = await listFineTuningJobCheckpoints(
@@ -521,7 +543,6 @@ Stream<SdkPage<ListFineTuningJobCheckpointsResponse, FineTuningJobCheckpoint>> l
   }
 }
 
-
 /// Lists status-update events for a fine-tuning job. Use `fine_tuning_job_id` to select the job, and use `after` to
 /// continue from an event on a previous page. Set `limit` to control the number of events retrieved.
 ///
@@ -530,29 +551,33 @@ Stream<SdkPage<ListFineTuningJobCheckpointsResponse, FineTuningJobCheckpoint>> l
 /// [fineTuningJobId] The ID of the fine-tuning job to get events for.
 /// [after] Identifier for the last event from the previous pagination request.
 /// [limit] Number of events to retrieve.
-Future<ListFineTuningJobEventsResponse>
-    listFineTuningEvents(ClientConfig config,
-        {required String fineTuningJobId,
-        String? after,
-        int? limit,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ListFineTuningJobEventsResponse>('GET',
+Future<ListFineTuningJobEventsResponse> listFineTuningEvents(
+    ClientConfig config,
+    {required String fineTuningJobId,
+    String? after,
+    int? limit,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ListFineTuningJobEventsResponse>(
+          'GET',
           '/fine_tuning/jobs'
-'/${SdkUtils.pathSegment('fine_tuning_job_id', fineTuningJobId)}'
-'/events',
+              '/${SdkUtils.pathSegment('fine_tuning_job_id', fineTuningJobId)}'
+              '/events',
           config: config,
           query: {'after': after, 'limit': limit},
           operationId: 'listFineTuningEvents',
-          fromJsonRaw: (value) => ListFineTuningJobEventsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListFineTuningJobEventsResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Pauses a fine-tuning job that supports pausing. Use `fine_tuning_job_id` to identify the job you want to pause. The
 /// response returns the job object and its current status.
@@ -562,22 +587,23 @@ Future<ListFineTuningJobEventsResponse>
 /// [fineTuningJobId] The ID of the fine-tuning job to pause.
 Future<FineTuningJob> pauseFineTuningJob(ClientConfig config,
     {required String fineTuningJobId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<FineTuningJob>('POST',
+  return (await sdkRequest<FineTuningJob>(
+          'POST',
           '/fine_tuning/jobs'
-'/${SdkUtils.pathSegment('fine_tuning_job_id', fineTuningJobId)}'
-'/pause',
+              '/${SdkUtils.pathSegment('fine_tuning_job_id', fineTuningJobId)}'
+              '/pause',
           config: config,
           operationId: 'pauseFineTuningJob',
-          fromJsonRaw: (value) => FineTuningJob.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              FineTuningJob.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Resumes a paused fine-tuning job that supports resuming. Use `fine_tuning_job_id` to identify the job you want to
 /// resume. The response returns the job object and its current status.
@@ -587,18 +613,20 @@ Future<FineTuningJob> pauseFineTuningJob(ClientConfig config,
 /// [fineTuningJobId] The ID of the fine-tuning job to resume.
 Future<FineTuningJob> resumeFineTuningJob(ClientConfig config,
     {required String fineTuningJobId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<FineTuningJob>('POST',
+  return (await sdkRequest<FineTuningJob>(
+          'POST',
           '/fine_tuning/jobs'
-'/${SdkUtils.pathSegment('fine_tuning_job_id', fineTuningJobId)}'
-'/resume',
+              '/${SdkUtils.pathSegment('fine_tuning_job_id', fineTuningJobId)}'
+              '/resume',
           config: config,
           operationId: 'resumeFineTuningJob',
-          fromJsonRaw: (value) => FineTuningJob.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              FineTuningJob.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

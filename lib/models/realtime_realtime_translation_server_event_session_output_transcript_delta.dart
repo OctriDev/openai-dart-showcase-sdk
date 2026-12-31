@@ -7,13 +7,17 @@ part of 'realtime_realtime_translation.dart';
 /// Returned when translated transcript text is available.
 /// Transcript deltas are append-only text fragments. Clients should not insert
 /// unconditional spaces between deltas.
-class RealtimeTranslationServerEventSessionOutputTranscriptDelta implements SdkJsonModel {
+class RealtimeTranslationServerEventSessionOutputTranscriptDelta
+    implements SdkJsonModel {
   /// The unique ID of the server event.
   final String eventId;
+
   /// The event type, must be `session.output_transcript.delta`.
   final RealtimeTranslationServerEventSessionOutputTranscriptDeltaType type;
+
   /// Append-only transcript text for the translated output audio.
   final String delta;
+
   /// Optional `integer` value serialized in the `elapsed_ms` wire field.
   final int? elapsedMs;
 
@@ -36,34 +40,48 @@ class RealtimeTranslationServerEventSessionOutputTranscriptDelta implements SdkJ
     Object? type = sdkOmittedValue,
     Object? delta = sdkOmittedValue,
     Object? elapsedMs = sdkOmittedValue,
-  }) => RealtimeTranslationServerEventSessionOutputTranscriptDelta(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String,
-    type: identical(
-      type,
-      sdkOmittedValue,
-    ) ? this.type : type as RealtimeTranslationServerEventSessionOutputTranscriptDeltaType,
-    delta: identical(delta, sdkOmittedValue) ? this.delta : delta as String,
-    elapsedMs: identical(elapsedMs, sdkOmittedValue) ? this.elapsedMs : elapsedMs as int?,
-  );
+  }) =>
+      RealtimeTranslationServerEventSessionOutputTranscriptDelta(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String,
+        type: identical(
+          type,
+          sdkOmittedValue,
+        )
+            ? this.type
+            : type
+                as RealtimeTranslationServerEventSessionOutputTranscriptDeltaType,
+        delta: identical(delta, sdkOmittedValue) ? this.delta : delta as String,
+        elapsedMs: identical(elapsedMs, sdkOmittedValue)
+            ? this.elapsedMs
+            : elapsedMs as int?,
+      );
 
-  factory RealtimeTranslationServerEventSessionOutputTranscriptDelta.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeTranslationServerEventSessionOutputTranscriptDelta(
-    eventId: sdkRequired<String>(json['event_id'] as String?, 'event_id'),
-    type: sdkRequired<RealtimeTranslationServerEventSessionOutputTranscriptDeltaType>(
-      json['type'] != null
-        ? RealtimeTranslationServerEventSessionOutputTranscriptDeltaType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    delta: sdkRequired<String>(json['delta'] as String?, 'delta'),
-    elapsedMs: (json['elapsed_ms'] as num?)?.toInt(),
-  ), json);
+  factory RealtimeTranslationServerEventSessionOutputTranscriptDelta.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeTranslationServerEventSessionOutputTranscriptDelta(
+            eventId:
+                sdkRequired<String>(json['event_id'] as String?, 'event_id'),
+            type: sdkRequired<
+                RealtimeTranslationServerEventSessionOutputTranscriptDeltaType>(
+              json['type'] != null
+                  ? RealtimeTranslationServerEventSessionOutputTranscriptDeltaType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            delta: sdkRequired<String>(json['delta'] as String?, 'delta'),
+            elapsedMs: (json['elapsed_ms'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event_id': eventId,
-    'type': type.toJson(),
-    'delta': delta,
-    if (elapsedMs case final value?) 'elapsed_ms': value,
-  };
+        'event_id': eventId,
+        'type': type.toJson(),
+        'delta': delta,
+        if (elapsedMs case final value?) 'elapsed_ms': value,
+      };
 }

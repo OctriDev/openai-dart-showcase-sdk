@@ -10,11 +10,15 @@ sealed class FunctionShellToolParamEnvironment extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = ContainerAutoParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return FunctionShellToolParamEnvironmentContainerAuto(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return FunctionShellToolParamEnvironmentContainerAuto(value);
+        }
       } catch (_) {}
       try {
         final value = LocalEnvironmentParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return FunctionShellToolParamEnvironmentLocal(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return FunctionShellToolParamEnvironmentLocal(value);
+        }
       } catch (_) {}
       try {
         final value = ContainerReferenceParam.fromJson(json);
@@ -24,51 +28,62 @@ sealed class FunctionShellToolParamEnvironment extends SdkUnion {
       } catch (_) {}
     }
     try {
-      return FunctionShellToolParamEnvironmentContainerAuto(ContainerAutoParam.fromJson(json as Map<String, dynamic>));
+      return FunctionShellToolParamEnvironmentContainerAuto(
+          ContainerAutoParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return FunctionShellToolParamEnvironmentLocal(LocalEnvironmentParam.fromJson(json as Map<String, dynamic>));
+      return FunctionShellToolParamEnvironmentLocal(
+          LocalEnvironmentParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return FunctionShellToolParamEnvironmentContainerReference(
-        ContainerReferenceParam.fromJson(json as Map<String, dynamic>)
-      );
+          ContainerReferenceParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "container_auto",
-        "local",
-        "container_reference",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "container_auto",
+          "local",
+          "container_reference",
+        }.contains(json["type"])) {
       return UnknownFunctionShellToolParamEnvironment(json);
     }
-    throw FormatException("No variant matched for FunctionShellToolParamEnvironment");
+    throw FormatException(
+        "No variant matched for FunctionShellToolParamEnvironment");
   }
 }
 
-final class FunctionShellToolParamEnvironmentContainerAuto extends FunctionShellToolParamEnvironment {
+final class FunctionShellToolParamEnvironmentContainerAuto
+    extends FunctionShellToolParamEnvironment {
   final ContainerAutoParam value;
   const FunctionShellToolParamEnvironmentContainerAuto(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class FunctionShellToolParamEnvironmentLocal extends FunctionShellToolParamEnvironment {
+final class FunctionShellToolParamEnvironmentLocal
+    extends FunctionShellToolParamEnvironment {
   final LocalEnvironmentParam value;
   const FunctionShellToolParamEnvironmentLocal(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class FunctionShellToolParamEnvironmentContainerReference extends FunctionShellToolParamEnvironment {
+final class FunctionShellToolParamEnvironmentContainerReference
+    extends FunctionShellToolParamEnvironment {
   final ContainerReferenceParam value;
   const FunctionShellToolParamEnvironmentContainerReference(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [FunctionShellToolParamEnvironment] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownFunctionShellToolParamEnvironment extends FunctionShellToolParamEnvironment {
+final class UnknownFunctionShellToolParamEnvironment
+    extends FunctionShellToolParamEnvironment {
   final Map<String, dynamic> raw;
   const UnknownFunctionShellToolParamEnvironment(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

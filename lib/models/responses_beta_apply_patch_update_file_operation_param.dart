@@ -8,12 +8,15 @@ part of 'responses_beta_apply.dart';
 class BetaApplyPatchUpdateFileOperationParam implements SdkJsonModel {
   /// The operation type. Always `update_file`.
   final BetaApplyPatchUpdateFileOperationParamType type;
+
   /// Path of the file to update relative to the workspace root.
   final String path;
+
   /// Unified diff content to apply to the existing file.
   final String diff;
 
-  const BetaApplyPatchUpdateFileOperationParam({required this.type, required this.path, required this.diff});
+  const BetaApplyPatchUpdateFileOperationParam(
+      {required this.type, required this.path, required this.diff});
 
   BetaApplyPatchUpdateFileOperationParam Function({
     BetaApplyPatchUpdateFileOperationParamType type,
@@ -25,26 +28,35 @@ class BetaApplyPatchUpdateFileOperationParam implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? path = sdkOmittedValue,
     Object? diff = sdkOmittedValue,
-  }) => BetaApplyPatchUpdateFileOperationParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaApplyPatchUpdateFileOperationParamType,
-    path: identical(path, sdkOmittedValue) ? this.path : path as String,
-    diff: identical(diff, sdkOmittedValue) ? this.diff : diff as String,
-  );
+  }) =>
+      BetaApplyPatchUpdateFileOperationParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaApplyPatchUpdateFileOperationParamType,
+        path: identical(path, sdkOmittedValue) ? this.path : path as String,
+        diff: identical(diff, sdkOmittedValue) ? this.diff : diff as String,
+      );
 
-  factory BetaApplyPatchUpdateFileOperationParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaApplyPatchUpdateFileOperationParam(
-    type: sdkRequired<BetaApplyPatchUpdateFileOperationParamType>(
-      json['type'] != null ? BetaApplyPatchUpdateFileOperationParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    path: sdkRequired<String>(json['path'] as String?, 'path'),
-    diff: sdkRequired<String>(json['diff'] as String?, 'diff'),
-  ), json);
+  factory BetaApplyPatchUpdateFileOperationParam.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaApplyPatchUpdateFileOperationParam(
+            type: sdkRequired<BetaApplyPatchUpdateFileOperationParamType>(
+              json['type'] != null
+                  ? BetaApplyPatchUpdateFileOperationParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            path: sdkRequired<String>(json['path'] as String?, 'path'),
+            diff: sdkRequired<String>(json['diff'] as String?, 'diff'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'path': path,
-    'diff': diff,
-  };
+        'type': type.toJson(),
+        'path': path,
+        'diff': diff,
+      };
 }

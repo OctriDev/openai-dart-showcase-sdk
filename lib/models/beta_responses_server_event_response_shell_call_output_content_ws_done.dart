@@ -4,256 +4,341 @@
 part of 'beta_responses.dart';
 
 // beta_responses domain models
-final class BetaResponsesServerEventResponseShellCallOutputContentWsDone extends BetaResponsesServerEvent {
+final class BetaResponsesServerEventResponseShellCallOutputContentWsDone
+    extends BetaResponsesServerEvent {
   final BetaResponsesServerEventBetaResponseShellCallOutputContentWsDone value;
-  const BetaResponsesServerEventResponseShellCallOutputContentWsDone(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaResponsesServerEventResponseShellCallOutputContentWsDone(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponsesServerEventResponseInWsProgress extends BetaResponsesServerEvent {
+final class BetaResponsesServerEventResponseInWsProgress
+    extends BetaResponsesServerEvent {
   final BetaResponsesServerEventBetaResponseInWsProgress value;
   const BetaResponsesServerEventResponseInWsProgress(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponsesServerEventResponseWsFailed extends BetaResponsesServerEvent {
+final class BetaResponsesServerEventResponseWsFailed
+    extends BetaResponsesServerEvent {
   final BetaResponsesServerEventBetaResponseWsFailed value;
   const BetaResponsesServerEventResponseWsFailed(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponsesServerEventResponseWsIncomplete extends BetaResponsesServerEvent {
+final class BetaResponsesServerEventResponseWsIncomplete
+    extends BetaResponsesServerEvent {
   final BetaResponsesServerEventBetaResponseWsIncomplete value;
   const BetaResponsesServerEventResponseWsIncomplete(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponsesServerEventResponseOutputItemWsAdded extends BetaResponsesServerEvent {
+final class BetaResponsesServerEventResponseOutputItemWsAdded
+    extends BetaResponsesServerEvent {
   final BetaResponsesServerEventBetaResponseOutputItemWsAdded value;
   const BetaResponsesServerEventResponseOutputItemWsAdded(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponsesServerEventResponseOutputItemWsDone extends BetaResponsesServerEvent {
+final class BetaResponsesServerEventResponseOutputItemWsDone
+    extends BetaResponsesServerEvent {
   final BetaResponsesServerEventBetaResponseOutputItemWsDone value;
   const BetaResponsesServerEventResponseOutputItemWsDone(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponsesServerEventResponseReasoningSummaryPartWsAdded extends BetaResponsesServerEvent {
+final class BetaResponsesServerEventResponseReasoningSummaryPartWsAdded
+    extends BetaResponsesServerEvent {
   final BetaResponsesServerEventBetaResponseReasoningSummaryPartWsAdded value;
   const BetaResponsesServerEventResponseReasoningSummaryPartWsAdded(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponsesServerEventResponseReasoningSummaryPartWsDone extends BetaResponsesServerEvent {
+final class BetaResponsesServerEventResponseReasoningSummaryPartWsDone
+    extends BetaResponsesServerEvent {
   final BetaResponsesServerEventBetaResponseReasoningSummaryPartWsDone value;
   const BetaResponsesServerEventResponseReasoningSummaryPartWsDone(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponsesServerEventResponseReasoningSummaryTextWsDelta extends BetaResponsesServerEvent {
+final class BetaResponsesServerEventResponseReasoningSummaryTextWsDelta
+    extends BetaResponsesServerEvent {
   final BetaResponsesServerEventBetaResponseReasoningSummaryTextWsDelta value;
   const BetaResponsesServerEventResponseReasoningSummaryTextWsDelta(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponsesServerEventResponseReasoningSummaryTextWsDone extends BetaResponsesServerEvent {
+final class BetaResponsesServerEventResponseReasoningSummaryTextWsDone
+    extends BetaResponsesServerEvent {
   final BetaResponsesServerEventBetaResponseReasoningSummaryTextWsDone value;
   const BetaResponsesServerEventResponseReasoningSummaryTextWsDone(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponsesServerEventResponseReasoningTextWsDelta extends BetaResponsesServerEvent {
+final class BetaResponsesServerEventResponseReasoningTextWsDelta
+    extends BetaResponsesServerEvent {
   final BetaResponsesServerEventBetaResponseReasoningTextWsDelta value;
   const BetaResponsesServerEventResponseReasoningTextWsDelta(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponsesServerEventResponseReasoningTextWsDone extends BetaResponsesServerEvent {
+final class BetaResponsesServerEventResponseReasoningTextWsDone
+    extends BetaResponsesServerEvent {
   final BetaResponsesServerEventBetaResponseReasoningTextWsDone value;
   const BetaResponsesServerEventResponseReasoningTextWsDone(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponsesServerEventResponseRefusalWsDelta extends BetaResponsesServerEvent {
+final class BetaResponsesServerEventResponseRefusalWsDelta
+    extends BetaResponsesServerEvent {
   final BetaResponsesServerEventBetaResponseRefusalWsDelta value;
   const BetaResponsesServerEventResponseRefusalWsDelta(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponsesServerEventResponseRefusalWsDone extends BetaResponsesServerEvent {
+final class BetaResponsesServerEventResponseRefusalWsDone
+    extends BetaResponsesServerEvent {
   final BetaResponsesServerEventBetaResponseRefusalWsDone value;
   const BetaResponsesServerEventResponseRefusalWsDone(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponsesServerEventResponseTextWsDelta extends BetaResponsesServerEvent {
+final class BetaResponsesServerEventResponseTextWsDelta
+    extends BetaResponsesServerEvent {
   final BetaResponsesServerEventBetaResponseTextWsDelta value;
   const BetaResponsesServerEventResponseTextWsDelta(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponsesServerEventResponseTextWsDone extends BetaResponsesServerEvent {
+final class BetaResponsesServerEventResponseTextWsDone
+    extends BetaResponsesServerEvent {
   final BetaResponsesServerEventBetaResponseTextWsDone value;
   const BetaResponsesServerEventResponseTextWsDone(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponsesServerEventResponseWebSearchCallWsCompleted extends BetaResponsesServerEvent {
+final class BetaResponsesServerEventResponseWebSearchCallWsCompleted
+    extends BetaResponsesServerEvent {
   final BetaResponsesServerEventBetaResponseWebSearchCallWsCompleted value;
   const BetaResponsesServerEventResponseWebSearchCallWsCompleted(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponsesServerEventResponseWebSearchCallInWsProgress extends BetaResponsesServerEvent {
+final class BetaResponsesServerEventResponseWebSearchCallInWsProgress
+    extends BetaResponsesServerEvent {
   final BetaResponsesServerEventBetaResponseWebSearchCallInWsProgress value;
   const BetaResponsesServerEventResponseWebSearchCallInWsProgress(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponsesServerEventResponseWebSearchCallWsSearching extends BetaResponsesServerEvent {
+final class BetaResponsesServerEventResponseWebSearchCallWsSearching
+    extends BetaResponsesServerEvent {
   final BetaResponsesServerEventBetaResponseWebSearchCallWsSearching value;
   const BetaResponsesServerEventResponseWebSearchCallWsSearching(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponsesServerEventResponseImageGenCallWsCompleted extends BetaResponsesServerEvent {
+final class BetaResponsesServerEventResponseImageGenCallWsCompleted
+    extends BetaResponsesServerEvent {
   final BetaResponsesServerEventBetaResponseImageGenCallWsCompleted value;
   const BetaResponsesServerEventResponseImageGenCallWsCompleted(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponsesServerEventResponseImageGenCallWsGenerating extends BetaResponsesServerEvent {
+final class BetaResponsesServerEventResponseImageGenCallWsGenerating
+    extends BetaResponsesServerEvent {
   final BetaResponsesServerEventBetaResponseImageGenCallWsGenerating value;
   const BetaResponsesServerEventResponseImageGenCallWsGenerating(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponsesServerEventResponseImageGenCallInWsProgress extends BetaResponsesServerEvent {
+final class BetaResponsesServerEventResponseImageGenCallInWsProgress
+    extends BetaResponsesServerEvent {
   final BetaResponsesServerEventBetaResponseImageGenCallInWsProgress value;
   const BetaResponsesServerEventResponseImageGenCallInWsProgress(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponsesServerEventResponseImageGenCallPartialWsImage extends BetaResponsesServerEvent {
+final class BetaResponsesServerEventResponseImageGenCallPartialWsImage
+    extends BetaResponsesServerEvent {
   final BetaResponsesServerEventBetaResponseImageGenCallPartialWsImage value;
   const BetaResponsesServerEventResponseImageGenCallPartialWsImage(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponsesServerEventResponseMcpCallArgumentsWsDelta extends BetaResponsesServerEvent {
+final class BetaResponsesServerEventResponseMcpCallArgumentsWsDelta
+    extends BetaResponsesServerEvent {
   final BetaResponsesServerEventBetaResponseMcpCallArgumentsWsDelta value;
   const BetaResponsesServerEventResponseMcpCallArgumentsWsDelta(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponsesServerEventResponseMcpCallArgumentsWsDone extends BetaResponsesServerEvent {
+final class BetaResponsesServerEventResponseMcpCallArgumentsWsDone
+    extends BetaResponsesServerEvent {
   final BetaResponsesServerEventBetaResponseMcpCallArgumentsWsDone value;
   const BetaResponsesServerEventResponseMcpCallArgumentsWsDone(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponsesServerEventResponseMcpCallWsCompleted extends BetaResponsesServerEvent {
+final class BetaResponsesServerEventResponseMcpCallWsCompleted
+    extends BetaResponsesServerEvent {
   final BetaResponsesServerEventBetaResponseMcpCallWsCompleted value;
   const BetaResponsesServerEventResponseMcpCallWsCompleted(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponsesServerEventResponseMcpCallWsFailed extends BetaResponsesServerEvent {
+final class BetaResponsesServerEventResponseMcpCallWsFailed
+    extends BetaResponsesServerEvent {
   final BetaResponsesServerEventBetaResponseMcpCallWsFailed value;
   const BetaResponsesServerEventResponseMcpCallWsFailed(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponsesServerEventResponseMcpCallInWsProgress extends BetaResponsesServerEvent {
+final class BetaResponsesServerEventResponseMcpCallInWsProgress
+    extends BetaResponsesServerEvent {
   final BetaResponsesServerEventBetaResponseMcpCallInWsProgress value;
   const BetaResponsesServerEventResponseMcpCallInWsProgress(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponsesServerEventResponseMcpListToolsWsCompleted extends BetaResponsesServerEvent {
+final class BetaResponsesServerEventResponseMcpListToolsWsCompleted
+    extends BetaResponsesServerEvent {
   final BetaResponsesServerEventBetaResponseMcpListToolsWsCompleted value;
   const BetaResponsesServerEventResponseMcpListToolsWsCompleted(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponsesServerEventResponseMcpListToolsWsFailed extends BetaResponsesServerEvent {
+final class BetaResponsesServerEventResponseMcpListToolsWsFailed
+    extends BetaResponsesServerEvent {
   final BetaResponsesServerEventBetaResponseMcpListToolsWsFailed value;
   const BetaResponsesServerEventResponseMcpListToolsWsFailed(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponsesServerEventResponseMcpListToolsInWsProgress extends BetaResponsesServerEvent {
+final class BetaResponsesServerEventResponseMcpListToolsInWsProgress
+    extends BetaResponsesServerEvent {
   final BetaResponsesServerEventBetaResponseMcpListToolsInWsProgress value;
   const BetaResponsesServerEventResponseMcpListToolsInWsProgress(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponsesServerEventResponseOutputTextAnnotationWsAdded extends BetaResponsesServerEvent {
+final class BetaResponsesServerEventResponseOutputTextAnnotationWsAdded
+    extends BetaResponsesServerEvent {
   final BetaResponsesServerEventBetaResponseOutputTextAnnotationWsAdded value;
   const BetaResponsesServerEventResponseOutputTextAnnotationWsAdded(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponsesServerEventResponseWsQueued extends BetaResponsesServerEvent {
+final class BetaResponsesServerEventResponseWsQueued
+    extends BetaResponsesServerEvent {
   final BetaResponsesServerEventBetaResponseWsQueued value;
   const BetaResponsesServerEventResponseWsQueued(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponsesServerEventResponseCustomToolCallInputWsDelta extends BetaResponsesServerEvent {
+final class BetaResponsesServerEventResponseCustomToolCallInputWsDelta
+    extends BetaResponsesServerEvent {
   final BetaResponsesServerEventBetaResponseCustomToolCallInputWsDelta value;
   const BetaResponsesServerEventResponseCustomToolCallInputWsDelta(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponsesServerEventResponseCustomToolCallInputWsDone extends BetaResponsesServerEvent {
+final class BetaResponsesServerEventResponseCustomToolCallInputWsDone
+    extends BetaResponsesServerEvent {
   final BetaResponsesServerEventBetaResponseCustomToolCallInputWsDone value;
   const BetaResponsesServerEventResponseCustomToolCallInputWsDone(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponsesServerEventResponseWsError extends BetaResponsesServerEvent {
+final class BetaResponsesServerEventResponseWsError
+    extends BetaResponsesServerEvent {
   final BetaResponseWsError value;
   const BetaResponsesServerEventResponseWsError(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponsesServerEventResponseSteerAccepted extends BetaResponsesServerEvent {
+final class BetaResponsesServerEventResponseSteerAccepted
+    extends BetaResponsesServerEvent {
   final BetaResponseSteerAcceptedEvent value;
   const BetaResponsesServerEventResponseSteerAccepted(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponsesServerEventResponseSteerPending extends BetaResponsesServerEvent {
+final class BetaResponsesServerEventResponseSteerPending
+    extends BetaResponsesServerEvent {
   final BetaResponseSteerPendingEvent value;
   const BetaResponsesServerEventResponseSteerPending(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponsesServerEventResponseSteerFailed extends BetaResponsesServerEvent {
+final class BetaResponsesServerEventResponseSteerFailed
+    extends BetaResponsesServerEvent {
   final BetaResponseSteerFailedEvent value;
   const BetaResponsesServerEventResponseSteerFailed(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponsesServerEventResponseInjectCreated extends BetaResponsesServerEvent {
+final class BetaResponsesServerEventResponseInjectCreated
+    extends BetaResponsesServerEvent {
   final BetaResponseInjectCreatedEvent value;
   const BetaResponsesServerEventResponseInjectCreated(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponsesServerEventResponseInjectFailed extends BetaResponsesServerEvent {
+final class BetaResponsesServerEventResponseInjectFailed
+    extends BetaResponsesServerEvent {
   final BetaResponseInjectFailedEvent value;
   const BetaResponsesServerEventResponseInjectFailed(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaResponsesServerEvent] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownBetaResponsesServerEvent extends BetaResponsesServerEvent {
   final Map<String, dynamic> raw;
   const UnknownBetaResponsesServerEvent(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

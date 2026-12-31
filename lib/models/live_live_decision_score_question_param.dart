@@ -8,10 +8,13 @@ part of 'live_live_decision.dart';
 class LiveDecisionScoreQuestionParam implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final LiveDecisionScoreQuestionParamType type;
+
   /// Optional `string` value serialized in the `name` wire field.
   final String? name;
+
   /// Required `string` value serialized in the `instructions` wire field.
   final String instructions;
+
   /// Required array value serialized in the `levels` wire field.
   final List<LiveDecisionScoreLevelParam> levels;
 
@@ -34,32 +37,48 @@ class LiveDecisionScoreQuestionParam implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? instructions = sdkOmittedValue,
     Object? levels = sdkOmittedValue,
-  }) => LiveDecisionScoreQuestionParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveDecisionScoreQuestionParamType,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    instructions: identical(instructions, sdkOmittedValue) ? this.instructions : instructions as String,
-    levels: identical(levels, sdkOmittedValue) ? this.levels : levels as List<LiveDecisionScoreLevelParam>,
-  );
+  }) =>
+      LiveDecisionScoreQuestionParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveDecisionScoreQuestionParamType,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        instructions: identical(instructions, sdkOmittedValue)
+            ? this.instructions
+            : instructions as String,
+        levels: identical(levels, sdkOmittedValue)
+            ? this.levels
+            : levels as List<LiveDecisionScoreLevelParam>,
+      );
 
   factory LiveDecisionScoreQuestionParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(LiveDecisionScoreQuestionParam(
-    type: sdkRequired<LiveDecisionScoreQuestionParamType>(
-      json['type'] != null ? LiveDecisionScoreQuestionParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    name: json['name'] as String?,
-    instructions: sdkRequired<String>(json['instructions'] as String?, 'instructions'),
-    levels: sdkRequired<List<LiveDecisionScoreLevelParam>>(
-      (json['levels'] as List?)?.map((e) => LiveDecisionScoreLevelParam.fromJson(e as Map<String, dynamic>)).toList(),
-      'levels',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          LiveDecisionScoreQuestionParam(
+            type: sdkRequired<LiveDecisionScoreQuestionParamType>(
+              json['type'] != null
+                  ? LiveDecisionScoreQuestionParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            name: json['name'] as String?,
+            instructions: sdkRequired<String>(
+                json['instructions'] as String?, 'instructions'),
+            levels: sdkRequired<List<LiveDecisionScoreLevelParam>>(
+              (json['levels'] as List?)
+                  ?.map((e) => LiveDecisionScoreLevelParam.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'levels',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (name case final value?) 'name': value,
-    'instructions': instructions,
-    'levels': levels.map((item) => item.toJson()).toList(),
-  };
+        'type': type.toJson(),
+        if (name case final value?) 'name': value,
+        'instructions': instructions,
+        'levels': levels.map((item) => item.toJson()).toList(),
+      };
 }

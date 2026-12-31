@@ -7,25 +7,28 @@ part of 'inline.dart';
 /// The completion status of the summary part. Omitted when the part completed
 /// normally and set to `incomplete` when generation was interrupted.
 final class ResponseReasoningSummaryPartDoneEventStatus {
-
   final String value;
 
   const ResponseReasoningSummaryPartDoneEventStatus._(this.value);
 
   factory ResponseReasoningSummaryPartDoneEventStatus.fromJson(String value) =>
-    ResponseReasoningSummaryPartDoneEventStatus._(value);
+      ResponseReasoningSummaryPartDoneEventStatus._(value);
 
-  static const incomplete = ResponseReasoningSummaryPartDoneEventStatus._('incomplete');
+  static const incomplete =
+      ResponseReasoningSummaryPartDoneEventStatus._('incomplete');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is ResponseReasoningSummaryPartDoneEventStatus && other.value == value;
+  bool operator ==(Object other) =>
+      other is ResponseReasoningSummaryPartDoneEventStatus &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the event. Always `response.reasoning_summary_part.done`.
@@ -34,14 +37,20 @@ enum ResponseReasoningSummaryPartDoneEventType {
 
   static ResponseReasoningSummaryPartDoneEventType fromJson(String value) {
     switch (value) {
-      case 'response.reasoning_summary_part.done': return ResponseReasoningSummaryPartDoneEventType.responseReasoningSummaryPartDone;
-      default: throw ArgumentError('Unknown ResponseReasoningSummaryPartDoneEventType: $value');
+      case 'response.reasoning_summary_part.done':
+        return ResponseReasoningSummaryPartDoneEventType
+            .responseReasoningSummaryPartDone;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseReasoningSummaryPartDoneEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseReasoningSummaryPartDoneEventType.responseReasoningSummaryPartDone: return 'response.reasoning_summary_part.done';
+      case ResponseReasoningSummaryPartDoneEventType
+            .responseReasoningSummaryPartDone:
+        return 'response.reasoning_summary_part.done';
     }
   }
 
@@ -55,14 +64,20 @@ enum ResponseReasoningSummaryTextDeltaEventType {
 
   static ResponseReasoningSummaryTextDeltaEventType fromJson(String value) {
     switch (value) {
-      case 'response.reasoning_summary_text.delta': return ResponseReasoningSummaryTextDeltaEventType.responseReasoningSummaryTextDelta;
-      default: throw ArgumentError('Unknown ResponseReasoningSummaryTextDeltaEventType: $value');
+      case 'response.reasoning_summary_text.delta':
+        return ResponseReasoningSummaryTextDeltaEventType
+            .responseReasoningSummaryTextDelta;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseReasoningSummaryTextDeltaEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseReasoningSummaryTextDeltaEventType.responseReasoningSummaryTextDelta: return 'response.reasoning_summary_text.delta';
+      case ResponseReasoningSummaryTextDeltaEventType
+            .responseReasoningSummaryTextDelta:
+        return 'response.reasoning_summary_text.delta';
     }
   }
 
@@ -76,14 +91,20 @@ enum ResponseReasoningSummaryTextDoneEventType {
 
   static ResponseReasoningSummaryTextDoneEventType fromJson(String value) {
     switch (value) {
-      case 'response.reasoning_summary_text.done': return ResponseReasoningSummaryTextDoneEventType.responseReasoningSummaryTextDone;
-      default: throw ArgumentError('Unknown ResponseReasoningSummaryTextDoneEventType: $value');
+      case 'response.reasoning_summary_text.done':
+        return ResponseReasoningSummaryTextDoneEventType
+            .responseReasoningSummaryTextDone;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseReasoningSummaryTextDoneEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseReasoningSummaryTextDoneEventType.responseReasoningSummaryTextDone: return 'response.reasoning_summary_text.done';
+      case ResponseReasoningSummaryTextDoneEventType
+            .responseReasoningSummaryTextDone:
+        return 'response.reasoning_summary_text.done';
     }
   }
 
@@ -97,14 +118,18 @@ enum ResponseReasoningTextDeltaEventType {
 
   static ResponseReasoningTextDeltaEventType fromJson(String value) {
     switch (value) {
-      case 'response.reasoning_text.delta': return ResponseReasoningTextDeltaEventType.responseReasoningTextDelta;
-      default: throw ArgumentError('Unknown ResponseReasoningTextDeltaEventType: $value');
+      case 'response.reasoning_text.delta':
+        return ResponseReasoningTextDeltaEventType.responseReasoningTextDelta;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseReasoningTextDeltaEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseReasoningTextDeltaEventType.responseReasoningTextDelta: return 'response.reasoning_text.delta';
+      case ResponseReasoningTextDeltaEventType.responseReasoningTextDelta:
+        return 'response.reasoning_text.delta';
     }
   }
 
@@ -118,14 +143,18 @@ enum ResponseReasoningTextDoneEventType {
 
   static ResponseReasoningTextDoneEventType fromJson(String value) {
     switch (value) {
-      case 'response.reasoning_text.done': return ResponseReasoningTextDoneEventType.responseReasoningTextDone;
-      default: throw ArgumentError('Unknown ResponseReasoningTextDoneEventType: $value');
+      case 'response.reasoning_text.done':
+        return ResponseReasoningTextDoneEventType.responseReasoningTextDone;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseReasoningTextDoneEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseReasoningTextDoneEventType.responseReasoningTextDone: return 'response.reasoning_text.done';
+      case ResponseReasoningTextDoneEventType.responseReasoningTextDone:
+        return 'response.reasoning_text.done';
     }
   }
 
@@ -139,14 +168,17 @@ enum ResponseRefusalDeltaEventType {
 
   static ResponseRefusalDeltaEventType fromJson(String value) {
     switch (value) {
-      case 'response.refusal.delta': return ResponseRefusalDeltaEventType.responseRefusalDelta;
-      default: throw ArgumentError('Unknown ResponseRefusalDeltaEventType: $value');
+      case 'response.refusal.delta':
+        return ResponseRefusalDeltaEventType.responseRefusalDelta;
+      default:
+        throw ArgumentError('Unknown ResponseRefusalDeltaEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseRefusalDeltaEventType.responseRefusalDelta: return 'response.refusal.delta';
+      case ResponseRefusalDeltaEventType.responseRefusalDelta:
+        return 'response.refusal.delta';
     }
   }
 
@@ -160,14 +192,17 @@ enum ResponseRefusalDoneEventType {
 
   static ResponseRefusalDoneEventType fromJson(String value) {
     switch (value) {
-      case 'response.refusal.done': return ResponseRefusalDoneEventType.responseRefusalDone;
-      default: throw ArgumentError('Unknown ResponseRefusalDoneEventType: $value');
+      case 'response.refusal.done':
+        return ResponseRefusalDoneEventType.responseRefusalDone;
+      default:
+        throw ArgumentError('Unknown ResponseRefusalDoneEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseRefusalDoneEventType.responseRefusalDone: return 'response.refusal.done';
+      case ResponseRefusalDoneEventType.responseRefusalDone:
+        return 'response.refusal.done';
     }
   }
 
@@ -181,14 +216,18 @@ enum ResponsesClientEventResponseCreateType {
 
   static ResponsesClientEventResponseCreateType fromJson(String value) {
     switch (value) {
-      case 'response.create': return ResponsesClientEventResponseCreateType.responseCreate;
-      default: throw ArgumentError('Unknown ResponsesClientEventResponseCreateType: $value');
+      case 'response.create':
+        return ResponsesClientEventResponseCreateType.responseCreate;
+      default:
+        throw ArgumentError(
+            'Unknown ResponsesClientEventResponseCreateType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponsesClientEventResponseCreateType.responseCreate: return 'response.create';
+      case ResponsesClientEventResponseCreateType.responseCreate:
+        return 'response.create';
     }
   }
 
@@ -200,16 +239,23 @@ enum ResponsesClientEventResponseCreateType {
 enum ResponseShellCallCommandAddedStreamingEventType {
   responseShellCallCommandAdded;
 
-  static ResponseShellCallCommandAddedStreamingEventType fromJson(String value) {
+  static ResponseShellCallCommandAddedStreamingEventType fromJson(
+      String value) {
     switch (value) {
-      case 'response.shell_call_command.added': return ResponseShellCallCommandAddedStreamingEventType.responseShellCallCommandAdded;
-      default: throw ArgumentError('Unknown ResponseShellCallCommandAddedStreamingEventType: $value');
+      case 'response.shell_call_command.added':
+        return ResponseShellCallCommandAddedStreamingEventType
+            .responseShellCallCommandAdded;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseShellCallCommandAddedStreamingEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseShellCallCommandAddedStreamingEventType.responseShellCallCommandAdded: return 'response.shell_call_command.added';
+      case ResponseShellCallCommandAddedStreamingEventType
+            .responseShellCallCommandAdded:
+        return 'response.shell_call_command.added';
     }
   }
 
@@ -221,16 +267,23 @@ enum ResponseShellCallCommandAddedStreamingEventType {
 enum ResponseShellCallCommandDeltaStreamingEventType {
   responseShellCallCommandDelta;
 
-  static ResponseShellCallCommandDeltaStreamingEventType fromJson(String value) {
+  static ResponseShellCallCommandDeltaStreamingEventType fromJson(
+      String value) {
     switch (value) {
-      case 'response.shell_call_command.delta': return ResponseShellCallCommandDeltaStreamingEventType.responseShellCallCommandDelta;
-      default: throw ArgumentError('Unknown ResponseShellCallCommandDeltaStreamingEventType: $value');
+      case 'response.shell_call_command.delta':
+        return ResponseShellCallCommandDeltaStreamingEventType
+            .responseShellCallCommandDelta;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseShellCallCommandDeltaStreamingEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseShellCallCommandDeltaStreamingEventType.responseShellCallCommandDelta: return 'response.shell_call_command.delta';
+      case ResponseShellCallCommandDeltaStreamingEventType
+            .responseShellCallCommandDelta:
+        return 'response.shell_call_command.delta';
     }
   }
 
@@ -244,14 +297,20 @@ enum ResponseShellCallCommandDoneStreamingEventType {
 
   static ResponseShellCallCommandDoneStreamingEventType fromJson(String value) {
     switch (value) {
-      case 'response.shell_call_command.done': return ResponseShellCallCommandDoneStreamingEventType.responseShellCallCommandDone;
-      default: throw ArgumentError('Unknown ResponseShellCallCommandDoneStreamingEventType: $value');
+      case 'response.shell_call_command.done':
+        return ResponseShellCallCommandDoneStreamingEventType
+            .responseShellCallCommandDone;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseShellCallCommandDoneStreamingEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseShellCallCommandDoneStreamingEventType.responseShellCallCommandDone: return 'response.shell_call_command.done';
+      case ResponseShellCallCommandDoneStreamingEventType
+            .responseShellCallCommandDone:
+        return 'response.shell_call_command.done';
     }
   }
 
@@ -263,16 +322,23 @@ enum ResponseShellCallCommandDoneStreamingEventType {
 enum ResponseShellCallOutputContentDeltaStreamingEventType {
   responseShellCallOutputContentDelta;
 
-  static ResponseShellCallOutputContentDeltaStreamingEventType fromJson(String value) {
+  static ResponseShellCallOutputContentDeltaStreamingEventType fromJson(
+      String value) {
     switch (value) {
-      case 'response.shell_call_output_content.delta': return ResponseShellCallOutputContentDeltaStreamingEventType.responseShellCallOutputContentDelta;
-      default: throw ArgumentError('Unknown ResponseShellCallOutputContentDeltaStreamingEventType: $value');
+      case 'response.shell_call_output_content.delta':
+        return ResponseShellCallOutputContentDeltaStreamingEventType
+            .responseShellCallOutputContentDelta;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseShellCallOutputContentDeltaStreamingEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseShellCallOutputContentDeltaStreamingEventType.responseShellCallOutputContentDelta: return 'response.shell_call_output_content.delta';
+      case ResponseShellCallOutputContentDeltaStreamingEventType
+            .responseShellCallOutputContentDelta:
+        return 'response.shell_call_output_content.delta';
     }
   }
 

@@ -6,6 +6,7 @@ part of '../open_ai.dart';
 class AudioNamespace {
   final ClientConfig _config;
   AudioNamespace(ClientConfig config) : _config = config;
+
   /// Generates audio from text using a selected text-to-speech model and voice. Provide `model`, `input`, and `voice`,
   /// then choose an output format or streaming mode as needed. The response contains audio data or streamed audio
   /// events.
@@ -79,7 +80,8 @@ class AudioNamespace {
       AudioResponseFormat? responseFormat,
       double? temperature,
       List<TranscriptionInclude>? include,
-      List<CreateTranscriptionRequestTimestampGranularitiesItem>? timestampGranularities,
+      List<CreateTranscriptionRequestTimestampGranularitiesItem>?
+          timestampGranularities,
       bool? stream,
       CreateTranscriptionRequestChunkingStrategy? chunkingStrategy,
       List<String>? knownSpeakerNames,
@@ -123,7 +125,8 @@ class AudioNamespace {
     AudioResponseFormat? responseFormat,
     double? temperature,
     List<TranscriptionInclude>? include,
-    List<CreateTranscriptionRequestTimestampGranularitiesItem>? timestampGranularities,
+    List<CreateTranscriptionRequestTimestampGranularitiesItem>?
+        timestampGranularities,
     CreateTranscriptionRequestChunkingStrategy? chunkingStrategy,
     List<String>? knownSpeakerNames,
     List<String>? knownSpeakerReferences,
@@ -197,7 +200,8 @@ class AudioNamespace {
   /// Returns a list of voice consent recordings.
   Future<VoiceConsentListResource> listVoiceConsents(
       {String? after, int? limit, RequestOptions? requestOptions}) async {
-    return audio_methods.listVoiceConsents(_config, after: after, limit: limit, requestOptions: requestOptions);
+    return audio_methods.listVoiceConsents(_config,
+        after: after, limit: limit, requestOptions: requestOptions);
   }
 
   /// Lists voice consent recordings used to authorize creation of custom voices. Use the `after` cursor to continue
@@ -224,7 +228,8 @@ class AudioNamespace {
   /// Retrieves a voice consent recording.
   Future<VoiceConsentResource> getVoiceConsent(
       {required String consentId, RequestOptions? requestOptions}) async {
-    return audio_methods.getVoiceConsent(_config, consentId: consentId, requestOptions: requestOptions);
+    return audio_methods.getVoiceConsent(_config,
+        consentId: consentId, requestOptions: requestOptions);
   }
 
   /// Updates the metadata for a voice consent recording. Supply the required `name` field to change its label; this
@@ -235,7 +240,8 @@ class AudioNamespace {
       {required String consentId,
       required String name,
       RequestOptions? requestOptions}) async {
-    return audio_methods.updateVoiceConsent(_config, consentId: consentId, name: name, requestOptions: requestOptions);
+    return audio_methods.updateVoiceConsent(_config,
+        consentId: consentId, name: name, requestOptions: requestOptions);
   }
 
   /// Deletes a voice consent recording. Use `consent_id` to identify the recording to remove.
@@ -243,7 +249,8 @@ class AudioNamespace {
   /// Deletes a voice consent recording.
   Future<VoiceConsentDeletedResource> deleteVoiceConsent(
       {required String consentId, RequestOptions? requestOptions}) async {
-    return audio_methods.deleteVoiceConsent(_config, consentId: consentId, requestOptions: requestOptions);
+    return audio_methods.deleteVoiceConsent(_config,
+        consentId: consentId, requestOptions: requestOptions);
   }
 
   /// Creates a custom voice for audio output from an audio sample and a previously uploaded consent recording. Send
@@ -259,7 +266,7 @@ class AudioNamespace {
   Future<VoiceResource> createVoice(
       {required CreateVoiceRequest body,
       RequestOptions? requestOptions}) async {
-    return audio_methods.createVoice(_config, body: body, requestOptions: requestOptions);
+    return audio_methods.createVoice(_config,
+        body: body, requestOptions: requestOptions);
   }
-
 }

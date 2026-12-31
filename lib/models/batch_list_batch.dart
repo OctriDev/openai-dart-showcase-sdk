@@ -8,12 +8,16 @@ part of 'batch.dart';
 class ListBatchesResponse implements SdkJsonModel {
   /// Required array value serialized in the `data` wire field.
   final List<Batch> data;
+
   /// Optional `string` value serialized in the `first_id` wire field.
   final String? firstId;
+
   /// Optional `string` value serialized in the `last_id` wire field.
   final String? lastId;
+
   /// Required `boolean` value serialized in the `has_more` wire field.
   final bool hasMore;
+
   /// Required enumerated value serialized in the `object` wire field.
   final ListBatchesResponseObject object;
 
@@ -39,34 +43,51 @@ class ListBatchesResponse implements SdkJsonModel {
     Object? lastId = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
     Object? object = sdkOmittedValue,
-  }) => ListBatchesResponse(
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<Batch>,
-    firstId: identical(firstId, sdkOmittedValue) ? this.firstId : firstId as String?,
-    lastId: identical(lastId, sdkOmittedValue) ? this.lastId : lastId as String?,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool,
-    object: identical(object, sdkOmittedValue) ? this.object : object as ListBatchesResponseObject,
-  );
+  }) =>
+      ListBatchesResponse(
+        data:
+            identical(data, sdkOmittedValue) ? this.data : data as List<Batch>,
+        firstId: identical(firstId, sdkOmittedValue)
+            ? this.firstId
+            : firstId as String?,
+        lastId: identical(lastId, sdkOmittedValue)
+            ? this.lastId
+            : lastId as String?,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as ListBatchesResponseObject,
+      );
 
-  factory ListBatchesResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ListBatchesResponse(
-    data: sdkRequired<List<Batch>>(
-      (json['data'] as List?)?.map((e) => Batch.fromJson(e as Map<String, dynamic>)).toList(),
-      'data',
-    ),
-    firstId: json['first_id'] as String?,
-    lastId: json['last_id'] as String?,
-    hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
-    object: sdkRequired<ListBatchesResponseObject>(
-      json['object'] != null ? ListBatchesResponseObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-  ), json);
+  factory ListBatchesResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListBatchesResponse(
+            data: sdkRequired<List<Batch>>(
+              (json['data'] as List?)
+                  ?.map((e) => Batch.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'data',
+            ),
+            firstId: json['first_id'] as String?,
+            lastId: json['last_id'] as String?,
+            hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
+            object: sdkRequired<ListBatchesResponseObject>(
+              json['object'] != null
+                  ? ListBatchesResponseObject.fromJson(json['object'] as String)
+                  : null,
+              'object',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'data': data.map((item) => item.toJson()).toList(),
-    if (firstId case final value?) 'first_id': value,
-    if (lastId case final value?) 'last_id': value,
-    'has_more': hasMore,
-    'object': object.toJson(),
-  };
+        'data': data.map((item) => item.toJson()).toList(),
+        if (firstId case final value?) 'first_id': value,
+        if (lastId case final value?) 'last_id': value,
+        'has_more': hasMore,
+        'object': object.toJson(),
+      };
 }

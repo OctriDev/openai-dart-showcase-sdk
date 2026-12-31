@@ -14,16 +14,20 @@ class BetaResponsePromptCacheOptionsParam implements SdkJsonModel {
   /// The minimum lifetime applied to every implicit and explicit cache breakpoint written by the request. Defaults to
   /// `30m`, which is currently the only supported value. The backend may retain cache entries for longer.
   final BetaPromptCacheTTLEnum? ttl;
+
   /// Controls whether OpenAI automatically creates an implicit cache breakpoint. Defaults to `implicit`. With
   /// `implicit`, OpenAI creates one implicit breakpoint and writes up to the latest three explicit breakpoints in the
   /// request. With `explicit`, OpenAI does not create an implicit breakpoint and writes up to the latest four explicit
   /// breakpoints. If there are no explicit breakpoints, the request does not use prompt caching.
   final BetaPromptCacheModeEnum? mode;
+
   /// Prepares the prompt cache without generating output. Defaults to `false`. When set to `true`, overrides the
   /// `generate` field to `false`.
   final bool? prewarm;
+
   /// Optional `string` value serialized in the `comparison_response_id` wire field.
   final String? comparisonResponseId;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -47,33 +51,50 @@ class BetaResponsePromptCacheOptionsParam implements SdkJsonModel {
     Object? mode = sdkOmittedValue,
     Object? prewarm = sdkOmittedValue,
     Object? comparisonResponseId = sdkOmittedValue,
-  }) => BetaResponsePromptCacheOptionsParam(
-    ttl: identical(ttl, sdkOmittedValue) ? this.ttl : ttl as BetaPromptCacheTTLEnum?,
-    mode: identical(mode, sdkOmittedValue) ? this.mode : mode as BetaPromptCacheModeEnum?,
-    prewarm: identical(prewarm, sdkOmittedValue) ? this.prewarm : prewarm as bool?,
-    comparisonResponseId: identical(
-      comparisonResponseId,
-      sdkOmittedValue,
-    ) ? this.comparisonResponseId : comparisonResponseId as String?,
-    clear: clear,
-  );
+  }) =>
+      BetaResponsePromptCacheOptionsParam(
+        ttl: identical(ttl, sdkOmittedValue)
+            ? this.ttl
+            : ttl as BetaPromptCacheTTLEnum?,
+        mode: identical(mode, sdkOmittedValue)
+            ? this.mode
+            : mode as BetaPromptCacheModeEnum?,
+        prewarm: identical(prewarm, sdkOmittedValue)
+            ? this.prewarm
+            : prewarm as bool?,
+        comparisonResponseId: identical(
+          comparisonResponseId,
+          sdkOmittedValue,
+        )
+            ? this.comparisonResponseId
+            : comparisonResponseId as String?,
+        clear: clear,
+      );
 
-  factory BetaResponsePromptCacheOptionsParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaResponsePromptCacheOptionsParam(
-    ttl: json['ttl'] != null ? BetaPromptCacheTTLEnum.fromJson(json['ttl'] as String) : null,
-    mode: json['mode'] != null ? BetaPromptCacheModeEnum.fromJson(json['mode'] as String) : null,
-    prewarm: json['prewarm'] as bool?,
-    comparisonResponseId: json['comparison_response_id'] as String?,
-  ), json);
+  factory BetaResponsePromptCacheOptionsParam.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponsePromptCacheOptionsParam(
+            ttl: json['ttl'] != null
+                ? BetaPromptCacheTTLEnum.fromJson(json['ttl'] as String)
+                : null,
+            mode: json['mode'] != null
+                ? BetaPromptCacheModeEnum.fromJson(json['mode'] as String)
+                : null,
+            prewarm: json['prewarm'] as bool?,
+            comparisonResponseId: json['comparison_response_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'comparison_response_id'}),
-    if (ttl case final value?) 'ttl': value.toJson(),
-    if (mode case final value?) 'mode': value.toJson(),
-    if (prewarm case final value?) 'prewarm': value,
-    if (comparisonResponseId case final value?) 'comparison_response_id': value,
-  };
+        ...sdkClearedFields(clear, const {'comparison_response_id'}),
+        if (ttl case final value?) 'ttl': value.toJson(),
+        if (mode case final value?) 'mode': value.toJson(),
+        if (prewarm case final value?) 'prewarm': value,
+        if (comparisonResponseId case final value?)
+          'comparison_response_id': value,
+      };
 }
 
 /// Optional map of values to substitute in for variables in your
@@ -84,13 +105,14 @@ class BetaResponsePromptVariables {
 
   const BetaResponsePromptVariables({this.value = const <String, dynamic>{}});
 
-  factory BetaResponsePromptVariables.fromJson(Map<String, dynamic> json) => BetaResponsePromptVariables(
-    value: json.map((key, value) => MapEntry(key, value)),
-  );
+  factory BetaResponsePromptVariables.fromJson(Map<String, dynamic> json) =>
+      BetaResponsePromptVariables(
+        value: json.map((key, value) => MapEntry(key, value)),
+      );
 
   Map<String, dynamic> toJson() => value.map(
-    (key, value) => MapEntry(key, value),
-  );
+        (key, value) => MapEntry(key, value),
+      );
 
   dynamic operator [](String key) => value[key];
   Iterable<String> get keys => value.keys;
@@ -99,77 +121,94 @@ class BetaResponsePromptVariables {
 sealed class BetaResponsePromptVariablesValue extends SdkUnion {
   const BetaResponsePromptVariablesValue();
   factory BetaResponsePromptVariablesValue.fromJson(Object? json) {
-    if (json is String) { return BetaResponsePromptVariablesValueString(json); }
+    if (json is String) {
+      return BetaResponsePromptVariablesValueString(json);
+    }
     if (json is Map<String, dynamic>) {
       try {
         final value = BetaInputTextContent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaResponsePromptVariablesValueInputTextContent(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaResponsePromptVariablesValueInputTextContent(value);
+        }
       } catch (_) {}
       try {
         final value = BetaInputImageContent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaResponsePromptVariablesValueInputImageContent(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaResponsePromptVariablesValueInputImageContent(value);
+        }
       } catch (_) {}
       try {
         final value = BetaInputFileContent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaResponsePromptVariablesValueInputFileContent(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaResponsePromptVariablesValueInputFileContent(value);
+        }
       } catch (_) {}
     }
     try {
       return BetaResponsePromptVariablesValueInputTextContent(
-        BetaInputTextContent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaInputTextContent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaResponsePromptVariablesValueInputImageContent(
-        BetaInputImageContent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaInputImageContent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaResponsePromptVariablesValueInputFileContent(
-        BetaInputFileContent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaInputFileContent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "input_text",
-        "input_image",
-        "input_file",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "input_text",
+          "input_image",
+          "input_file",
+        }.contains(json["type"])) {
       return UnknownBetaResponsePromptVariablesValue(json);
     }
-    throw FormatException("No variant matched for BetaResponsePromptVariablesValue");
+    throw FormatException(
+        "No variant matched for BetaResponsePromptVariablesValue");
   }
 }
 
-final class BetaResponsePromptVariablesValueString extends BetaResponsePromptVariablesValue {
+final class BetaResponsePromptVariablesValueString
+    extends BetaResponsePromptVariablesValue {
   final String value;
   const BetaResponsePromptVariablesValueString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class BetaResponsePromptVariablesValueInputTextContent extends BetaResponsePromptVariablesValue {
+final class BetaResponsePromptVariablesValueInputTextContent
+    extends BetaResponsePromptVariablesValue {
   final BetaInputTextContent value;
   const BetaResponsePromptVariablesValueInputTextContent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponsePromptVariablesValueInputImageContent extends BetaResponsePromptVariablesValue {
+final class BetaResponsePromptVariablesValueInputImageContent
+    extends BetaResponsePromptVariablesValue {
   final BetaInputImageContent value;
   const BetaResponsePromptVariablesValueInputImageContent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponsePromptVariablesValueInputFileContent extends BetaResponsePromptVariablesValue {
+final class BetaResponsePromptVariablesValueInputFileContent
+    extends BetaResponsePromptVariablesValue {
   final BetaInputFileContent value;
   const BetaResponsePromptVariablesValueInputFileContent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaResponsePromptVariablesValue] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaResponsePromptVariablesValue extends BetaResponsePromptVariablesValue {
+final class UnknownBetaResponsePromptVariablesValue
+    extends BetaResponsePromptVariablesValue {
   final Map<String, dynamic> raw;
   const UnknownBetaResponsePromptVariablesValue(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

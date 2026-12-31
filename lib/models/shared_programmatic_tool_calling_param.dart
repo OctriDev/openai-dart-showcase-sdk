@@ -11,22 +11,31 @@ class ProgrammaticToolCallingParam implements SdkJsonModel {
 
   const ProgrammaticToolCallingParam({required this.type});
 
-  ProgrammaticToolCallingParam Function({ProgrammaticToolCallingParamType type}) get copyWith => _copyWith;
+  ProgrammaticToolCallingParam Function({ProgrammaticToolCallingParamType type})
+      get copyWith => _copyWith;
 
-  ProgrammaticToolCallingParam _copyWith({Object? type = sdkOmittedValue}) => ProgrammaticToolCallingParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ProgrammaticToolCallingParamType,
-  );
+  ProgrammaticToolCallingParam _copyWith({Object? type = sdkOmittedValue}) =>
+      ProgrammaticToolCallingParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ProgrammaticToolCallingParamType,
+      );
 
   factory ProgrammaticToolCallingParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ProgrammaticToolCallingParam(
-    type: sdkRequired<ProgrammaticToolCallingParamType>(
-      json['type'] != null ? ProgrammaticToolCallingParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          ProgrammaticToolCallingParam(
+            type: sdkRequired<ProgrammaticToolCallingParamType>(
+              json['type'] != null
+                  ? ProgrammaticToolCallingParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

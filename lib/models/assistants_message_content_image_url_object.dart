@@ -8,6 +8,7 @@ part of 'assistants_message.dart';
 class MessageContentImageUrlObjectImageUrl implements SdkJsonModel {
   /// The external URL of the image, must be a supported image types: jpeg, jpg, png, gif, webp.
   final String url;
+
   /// Specifies the detail level of the image. `low` uses fewer tokens, you can opt in to high resolution using `high`.
   /// Default value is `auto`
   final MessageContentImageUrlObjectImageUrlDetail? detail;
@@ -22,34 +23,43 @@ class MessageContentImageUrlObjectImageUrl implements SdkJsonModel {
   MessageContentImageUrlObjectImageUrl _copyWith({
     Object? url = sdkOmittedValue,
     Object? detail = sdkOmittedValue,
-  }) => MessageContentImageUrlObjectImageUrl(
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    detail: identical(detail, sdkOmittedValue) ? this.detail : detail as MessageContentImageUrlObjectImageUrlDetail?,
-  );
+  }) =>
+      MessageContentImageUrlObjectImageUrl(
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        detail: identical(detail, sdkOmittedValue)
+            ? this.detail
+            : detail as MessageContentImageUrlObjectImageUrlDetail?,
+      );
 
-  factory MessageContentImageUrlObjectImageUrl.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(MessageContentImageUrlObjectImageUrl(
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    detail: json['detail'] != null
-      ? MessageContentImageUrlObjectImageUrlDetail.fromJson(json['detail'] as String)
-      : null,
-  ), json);
+  factory MessageContentImageUrlObjectImageUrl.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MessageContentImageUrlObjectImageUrl(
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            detail: json['detail'] != null
+                ? MessageContentImageUrlObjectImageUrlDetail.fromJson(
+                    json['detail'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'url': url,
-    if (detail case final value?) 'detail': value.toJson(),
-  };
+        'url': url,
+        if (detail case final value?) 'detail': value.toJson(),
+      };
 }
 
 /// References an image URL in the content of a message.
 class MessageContentImageUrlObject implements SdkJsonModel {
   /// The type of the content part.
   final MessageContentImageUrlObjectType type;
+
   /// Required object value serialized in the `image_url` wire field.
   final MessageContentImageUrlObjectImageUrl imageUrl;
 
-  const MessageContentImageUrlObject({required this.type, required this.imageUrl});
+  const MessageContentImageUrlObject(
+      {required this.type, required this.imageUrl});
 
   MessageContentImageUrlObject Function({
     MessageContentImageUrlObjectType type,
@@ -59,28 +69,39 @@ class MessageContentImageUrlObject implements SdkJsonModel {
   MessageContentImageUrlObject _copyWith({
     Object? type = sdkOmittedValue,
     Object? imageUrl = sdkOmittedValue,
-  }) => MessageContentImageUrlObject(
-    type: identical(type, sdkOmittedValue) ? this.type : type as MessageContentImageUrlObjectType,
-    imageUrl: identical(imageUrl, sdkOmittedValue) ? this.imageUrl : imageUrl as MessageContentImageUrlObjectImageUrl,
-  );
+  }) =>
+      MessageContentImageUrlObject(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as MessageContentImageUrlObjectType,
+        imageUrl: identical(imageUrl, sdkOmittedValue)
+            ? this.imageUrl
+            : imageUrl as MessageContentImageUrlObjectImageUrl,
+      );
 
   factory MessageContentImageUrlObject.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(MessageContentImageUrlObject(
-    type: sdkRequired<MessageContentImageUrlObjectType>(
-      json['type'] != null ? MessageContentImageUrlObjectType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    imageUrl: sdkRequired<MessageContentImageUrlObjectImageUrl>(
-      json['image_url'] != null ? MessageContentImageUrlObjectImageUrl.fromJson(
-        json['image_url'] as Map<String, dynamic>
-      ) : null,
-      'image_url',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          MessageContentImageUrlObject(
+            type: sdkRequired<MessageContentImageUrlObjectType>(
+              json['type'] != null
+                  ? MessageContentImageUrlObjectType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            imageUrl: sdkRequired<MessageContentImageUrlObjectImageUrl>(
+              json['image_url'] != null
+                  ? MessageContentImageUrlObjectImageUrl.fromJson(
+                      json['image_url'] as Map<String, dynamic>)
+                  : null,
+              'image_url',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'image_url': imageUrl.toJson(),
-  };
+        'type': type.toJson(),
+        'image_url': imageUrl.toJson(),
+      };
 }

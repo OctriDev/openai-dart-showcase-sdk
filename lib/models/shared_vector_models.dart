@@ -14,13 +14,14 @@ class VectorStoreFileAttributes {
 
   const VectorStoreFileAttributes({this.value = const <String, dynamic>{}});
 
-  factory VectorStoreFileAttributes.fromJson(Map<String, dynamic> json) => VectorStoreFileAttributes(
-    value: json.map((key, value) => MapEntry(key, value)),
-  );
+  factory VectorStoreFileAttributes.fromJson(Map<String, dynamic> json) =>
+      VectorStoreFileAttributes(
+        value: json.map((key, value) => MapEntry(key, value)),
+      );
 
   Map<String, dynamic> toJson() => value.map(
-    (key, value) => MapEntry(key, value),
-  );
+        (key, value) => MapEntry(key, value),
+      );
 
   dynamic operator [](String key) => value[key];
   Iterable<String> get keys => value.keys;
@@ -29,27 +30,40 @@ class VectorStoreFileAttributes {
 sealed class VectorStoreFileAttributesValue extends SdkUnion {
   const VectorStoreFileAttributesValue();
   factory VectorStoreFileAttributesValue.fromJson(Object? json) {
-    if (json is String) { return VectorStoreFileAttributesValueString(json); }
-    if (json is num) { return VectorStoreFileAttributesValueDouble(json.toDouble()); }
-    if (json is bool) { return VectorStoreFileAttributesValueBool(json); }
-    throw FormatException("No variant matched for VectorStoreFileAttributesValue");
+    if (json is String) {
+      return VectorStoreFileAttributesValueString(json);
+    }
+    if (json is num) {
+      return VectorStoreFileAttributesValueDouble(json.toDouble());
+    }
+    if (json is bool) {
+      return VectorStoreFileAttributesValueBool(json);
+    }
+    throw FormatException(
+        "No variant matched for VectorStoreFileAttributesValue");
   }
 }
 
-final class VectorStoreFileAttributesValueString extends VectorStoreFileAttributesValue {
+final class VectorStoreFileAttributesValueString
+    extends VectorStoreFileAttributesValue {
   final String value;
   const VectorStoreFileAttributesValueString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class VectorStoreFileAttributesValueDouble extends VectorStoreFileAttributesValue {
+final class VectorStoreFileAttributesValueDouble
+    extends VectorStoreFileAttributesValue {
   final double value;
   const VectorStoreFileAttributesValueDouble(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class VectorStoreFileAttributesValueBool extends VectorStoreFileAttributesValue {
+final class VectorStoreFileAttributesValueBool
+    extends VectorStoreFileAttributesValue {
   final bool value;
   const VectorStoreFileAttributesValueBool(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

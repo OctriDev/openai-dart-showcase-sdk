@@ -10,47 +10,60 @@ sealed class UserMessageItemContentItem extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = UserMessageInputText.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return UserMessageItemContentItemInputText(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return UserMessageItemContentItemInputText(value);
+        }
       } catch (_) {}
       try {
         final value = UserMessageQuotedText.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return UserMessageItemContentItemQuotedText(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return UserMessageItemContentItemQuotedText(value);
+        }
       } catch (_) {}
     }
     try {
-      return UserMessageItemContentItemInputText(UserMessageInputText.fromJson(json as Map<String, dynamic>));
+      return UserMessageItemContentItemInputText(
+          UserMessageInputText.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return UserMessageItemContentItemQuotedText(UserMessageQuotedText.fromJson(json as Map<String, dynamic>));
+      return UserMessageItemContentItemQuotedText(
+          UserMessageQuotedText.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "input_text",
-        "quoted_text",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "input_text",
+          "quoted_text",
+        }.contains(json["type"])) {
       return UnknownUserMessageItemContentItem(json);
     }
     throw FormatException("No variant matched for UserMessageItemContentItem");
   }
 }
 
-final class UserMessageItemContentItemInputText extends UserMessageItemContentItem {
+final class UserMessageItemContentItemInputText
+    extends UserMessageItemContentItem {
   final UserMessageInputText value;
   const UserMessageItemContentItemInputText(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class UserMessageItemContentItemQuotedText extends UserMessageItemContentItem {
+final class UserMessageItemContentItemQuotedText
+    extends UserMessageItemContentItem {
   final UserMessageQuotedText value;
   const UserMessageItemContentItemQuotedText(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [UserMessageItemContentItem] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownUserMessageItemContentItem extends UserMessageItemContentItem {
+final class UnknownUserMessageItemContentItem
+    extends UserMessageItemContentItem {
   final Map<String, dynamic> raw;
   const UnknownUserMessageItemContentItem(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

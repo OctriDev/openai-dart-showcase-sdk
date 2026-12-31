@@ -10,71 +10,88 @@ sealed class CreateMcpOauthTokenEndpointAuthParam extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = CreateMcpOauthTokenEndpointAuthParamNone.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return CreateMcpOauthTokenEndpointAuthParamNoneModel(value); }
-      } catch (_) {}
-      try {
-        final value = CreateMcpOauthTokenEndpointAuthParamClientSecretBasic.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return CreateMcpOauthTokenEndpointAuthParamClientSecretBasicModel(value);
+          return CreateMcpOauthTokenEndpointAuthParamNoneModel(value);
         }
       } catch (_) {}
       try {
-        final value = CreateMcpOauthTokenEndpointAuthParamClientSecretPost.fromJson(json);
+        final value =
+            CreateMcpOauthTokenEndpointAuthParamClientSecretBasic.fromJson(
+                json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return CreateMcpOauthTokenEndpointAuthParamClientSecretPostModel(value);
+          return CreateMcpOauthTokenEndpointAuthParamClientSecretBasicModel(
+              value);
+        }
+      } catch (_) {}
+      try {
+        final value =
+            CreateMcpOauthTokenEndpointAuthParamClientSecretPost.fromJson(json);
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return CreateMcpOauthTokenEndpointAuthParamClientSecretPostModel(
+              value);
         }
       } catch (_) {}
     }
     try {
       return CreateMcpOauthTokenEndpointAuthParamNoneModel(
-        CreateMcpOauthTokenEndpointAuthParamNone.fromJson(json as Map<String, dynamic>)
-      );
+          CreateMcpOauthTokenEndpointAuthParamNone.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return CreateMcpOauthTokenEndpointAuthParamClientSecretBasicModel(
-        CreateMcpOauthTokenEndpointAuthParamClientSecretBasic.fromJson(json as Map<String, dynamic>)
-      );
+          CreateMcpOauthTokenEndpointAuthParamClientSecretBasic.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return CreateMcpOauthTokenEndpointAuthParamClientSecretPostModel(
-        CreateMcpOauthTokenEndpointAuthParamClientSecretPost.fromJson(json as Map<String, dynamic>)
-      );
+          CreateMcpOauthTokenEndpointAuthParamClientSecretPost.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "none",
-        "client_secret_basic",
-        "client_secret_post",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "none",
+          "client_secret_basic",
+          "client_secret_post",
+        }.contains(json["type"])) {
       return UnknownCreateMcpOauthTokenEndpointAuthParam(json);
     }
-    throw FormatException("No variant matched for CreateMcpOauthTokenEndpointAuthParam");
+    throw FormatException(
+        "No variant matched for CreateMcpOauthTokenEndpointAuthParam");
   }
 }
 
-final class CreateMcpOauthTokenEndpointAuthParamNoneModel extends CreateMcpOauthTokenEndpointAuthParam {
+final class CreateMcpOauthTokenEndpointAuthParamNoneModel
+    extends CreateMcpOauthTokenEndpointAuthParam {
   final CreateMcpOauthTokenEndpointAuthParamNone value;
   const CreateMcpOauthTokenEndpointAuthParamNoneModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateMcpOauthTokenEndpointAuthParamClientSecretBasicModel extends CreateMcpOauthTokenEndpointAuthParam {
+final class CreateMcpOauthTokenEndpointAuthParamClientSecretBasicModel
+    extends CreateMcpOauthTokenEndpointAuthParam {
   final CreateMcpOauthTokenEndpointAuthParamClientSecretBasic value;
   const CreateMcpOauthTokenEndpointAuthParamClientSecretBasicModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateMcpOauthTokenEndpointAuthParamClientSecretPostModel extends CreateMcpOauthTokenEndpointAuthParam {
+final class CreateMcpOauthTokenEndpointAuthParamClientSecretPostModel
+    extends CreateMcpOauthTokenEndpointAuthParam {
   final CreateMcpOauthTokenEndpointAuthParamClientSecretPost value;
   const CreateMcpOauthTokenEndpointAuthParamClientSecretPostModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [CreateMcpOauthTokenEndpointAuthParam] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownCreateMcpOauthTokenEndpointAuthParam extends CreateMcpOauthTokenEndpointAuthParam {
+final class UnknownCreateMcpOauthTokenEndpointAuthParam
+    extends CreateMcpOauthTokenEndpointAuthParam {
   final Map<String, dynamic> raw;
   const UnknownCreateMcpOauthTokenEndpointAuthParam(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

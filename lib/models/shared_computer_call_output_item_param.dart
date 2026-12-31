@@ -8,16 +8,22 @@ part of 'shared_computer.dart';
 class ComputerCallOutputItemParam implements SdkJsonModel {
   /// Optional `string` value serialized in the `id` wire field.
   final String? id;
+
   /// The ID of the computer tool call that produced the output.
   final String callId;
+
   /// The type of the computer tool call output. Always `computer_call_output`.
   final ComputerCallOutputItemParamType type;
+
   /// A computer screenshot image used with the computer use tool.
   final ComputerScreenshotImage output;
+
   /// The safety checks reported by the API that have been acknowledged by the developer.
   final List<ComputerCallSafetyCheckParam>? acknowledgedSafetyChecks;
+
   /// Optional API value serialized in the `status` wire field.
   final FunctionCallItemStatus? status;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -47,46 +53,70 @@ class ComputerCallOutputItemParam implements SdkJsonModel {
     Object? output = sdkOmittedValue,
     Object? acknowledgedSafetyChecks = sdkOmittedValue,
     Object? status = sdkOmittedValue,
-  }) => ComputerCallOutputItemParam(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    callId: identical(callId, sdkOmittedValue) ? this.callId : callId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as ComputerCallOutputItemParamType,
-    output: identical(output, sdkOmittedValue) ? this.output : output as ComputerScreenshotImage,
-    acknowledgedSafetyChecks: identical(
-      acknowledgedSafetyChecks,
-      sdkOmittedValue,
-    ) ? this.acknowledgedSafetyChecks : acknowledgedSafetyChecks as List<ComputerCallSafetyCheckParam>?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as FunctionCallItemStatus?,
-    clear: clear,
-  );
+  }) =>
+      ComputerCallOutputItemParam(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        callId:
+            identical(callId, sdkOmittedValue) ? this.callId : callId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ComputerCallOutputItemParamType,
+        output: identical(output, sdkOmittedValue)
+            ? this.output
+            : output as ComputerScreenshotImage,
+        acknowledgedSafetyChecks: identical(
+          acknowledgedSafetyChecks,
+          sdkOmittedValue,
+        )
+            ? this.acknowledgedSafetyChecks
+            : acknowledgedSafetyChecks as List<ComputerCallSafetyCheckParam>?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as FunctionCallItemStatus?,
+        clear: clear,
+      );
 
-  factory ComputerCallOutputItemParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ComputerCallOutputItemParam(
-    id: json['id'] as String?,
-    callId: sdkRequired<String>(json['call_id'] as String?, 'call_id'),
-    type: sdkRequired<ComputerCallOutputItemParamType>(
-      json['type'] != null ? ComputerCallOutputItemParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    output: sdkRequired<ComputerScreenshotImage>(
-      json['output'] != null ? ComputerScreenshotImage.fromJson(json['output'] as Map<String, dynamic>) : null,
-      'output',
-    ),
-    acknowledgedSafetyChecks: (json['acknowledged_safety_checks'] as List?)?.map(
-      (e) => ComputerCallSafetyCheckParam.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    status: json['status'] != null ? FunctionCallItemStatus.fromJson(json['status'] as String) : null,
-  ), json);
+  factory ComputerCallOutputItemParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ComputerCallOutputItemParam(
+            id: json['id'] as String?,
+            callId: sdkRequired<String>(json['call_id'] as String?, 'call_id'),
+            type: sdkRequired<ComputerCallOutputItemParamType>(
+              json['type'] != null
+                  ? ComputerCallOutputItemParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            output: sdkRequired<ComputerScreenshotImage>(
+              json['output'] != null
+                  ? ComputerScreenshotImage.fromJson(
+                      json['output'] as Map<String, dynamic>)
+                  : null,
+              'output',
+            ),
+            acknowledgedSafetyChecks:
+                (json['acknowledged_safety_checks'] as List?)
+                    ?.map((e) => ComputerCallSafetyCheckParam.fromJson(
+                        e as Map<String, dynamic>))
+                    .toList(),
+            status: json['status'] != null
+                ? FunctionCallItemStatus.fromJson(json['status'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'id', 'acknowledged_safety_checks', 'status'}),
-    if (id case final value?) 'id': value,
-    'call_id': callId,
-    'type': type.toJson(),
-    'output': output.toJson(),
-    if (
-      acknowledgedSafetyChecks case final value?
-    ) 'acknowledged_safety_checks': value.map((item) => item.toJson()).toList(),
-    if (status case final value?) 'status': value.toJson(),
-  };
+        ...sdkClearedFields(
+            clear, const {'id', 'acknowledged_safety_checks', 'status'}),
+        if (id case final value?) 'id': value,
+        'call_id': callId,
+        'type': type.toJson(),
+        'output': output.toJson(),
+        if (acknowledgedSafetyChecks case final value?)
+          'acknowledged_safety_checks':
+              value.map((item) => item.toJson()).toList(),
+        if (status case final value?) 'status': value.toJson(),
+      };
 }

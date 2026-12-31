@@ -6,6 +6,7 @@ part of '../open_ai.dart';
 class ModerationsNamespace {
   final ClientConfig _config;
   ModerationsNamespace(ClientConfig config) : _config = config;
+
   /// Classifies text and image inputs for potentially harmful content. Supply `input` as a string, an array of strings,
   /// or supported multimodal input; `model` defaults to `omni-moderation-latest`. Use the returned results to review
   /// moderation flags, categories, and category scores.
@@ -16,7 +17,7 @@ class ModerationsNamespace {
       {required CreateModerationRequestInput input,
       String? model,
       RequestOptions? requestOptions}) async {
-    return moderations_methods.createModeration(_config, input: input, model: model, requestOptions: requestOptions);
+    return moderations_methods.createModeration(_config,
+        input: input, model: model, requestOptions: requestOptions);
   }
-
 }

@@ -10,20 +10,28 @@ sealed class McpTransportConfigParam extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = McpTransportConfigParamHttp.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return McpTransportConfigParamHttpModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return McpTransportConfigParamHttpModel(value);
+        }
       } catch (_) {}
       try {
         final value = McpTransportConfigParamStdio.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return McpTransportConfigParamStdioModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return McpTransportConfigParamStdioModel(value);
+        }
       } catch (_) {}
     }
     try {
-      return McpTransportConfigParamHttpModel(McpTransportConfigParamHttp.fromJson(json as Map<String, dynamic>));
+      return McpTransportConfigParamHttpModel(
+          McpTransportConfigParamHttp.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return McpTransportConfigParamStdioModel(McpTransportConfigParamStdio.fromJson(json as Map<String, dynamic>));
+      return McpTransportConfigParamStdioModel(
+          McpTransportConfigParamStdio.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"http", "stdio"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"http", "stdio"}.contains(json["type"])) {
       return UnknownMcpTransportConfigParam(json);
     }
     throw FormatException("No variant matched for McpTransportConfigParam");
@@ -33,33 +41,41 @@ sealed class McpTransportConfigParam extends SdkUnion {
 final class McpTransportConfigParamHttpModel extends McpTransportConfigParam {
   final McpTransportConfigParamHttp value;
   const McpTransportConfigParamHttpModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class McpTransportConfigParamStdioModel extends McpTransportConfigParam {
   final McpTransportConfigParamStdio value;
   const McpTransportConfigParamStdioModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [McpTransportConfigParam] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownMcpTransportConfigParam extends McpTransportConfigParam {
   final Map<String, dynamic> raw;
   const UnknownMcpTransportConfigParam(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 /// Connects to an MCP server over HTTP.
 class McpTransportConfigParamHttp implements SdkJsonModel {
   /// The type of the object. Always `http`.
   final McpTransportConfigParamHttpType type;
+
   /// The URL of the MCP server.
   final String serverUrl;
+
   /// The authorization value sent to the MCP server, if any.
   final String? authorization;
+
   /// Additional HTTP headers sent to the MCP server.
   final Map<String, String>? headers;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -83,50 +99,73 @@ class McpTransportConfigParamHttp implements SdkJsonModel {
     Object? serverUrl = sdkOmittedValue,
     Object? authorization = sdkOmittedValue,
     Object? headers = sdkOmittedValue,
-  }) => McpTransportConfigParamHttp(
-    type: identical(type, sdkOmittedValue) ? this.type : type as McpTransportConfigParamHttpType,
-    serverUrl: identical(serverUrl, sdkOmittedValue) ? this.serverUrl : serverUrl as String,
-    authorization: identical(authorization, sdkOmittedValue) ? this.authorization : authorization as String?,
-    headers: identical(headers, sdkOmittedValue) ? this.headers : headers as Map<String, String>?,
-    clear: clear,
-  );
+  }) =>
+      McpTransportConfigParamHttp(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as McpTransportConfigParamHttpType,
+        serverUrl: identical(serverUrl, sdkOmittedValue)
+            ? this.serverUrl
+            : serverUrl as String,
+        authorization: identical(authorization, sdkOmittedValue)
+            ? this.authorization
+            : authorization as String?,
+        headers: identical(headers, sdkOmittedValue)
+            ? this.headers
+            : headers as Map<String, String>?,
+        clear: clear,
+      );
 
-  factory McpTransportConfigParamHttp.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(McpTransportConfigParamHttp(
-    type: sdkRequired<McpTransportConfigParamHttpType>(
-      json['type'] != null ? McpTransportConfigParamHttpType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    serverUrl: sdkRequired<String>(json['server_url'] as String?, 'server_url'),
-    authorization: json['authorization'] as String?,
-    headers: json['headers'] == null ? null : Map<String, dynamic>.from(json['headers'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-  ), json);
+  factory McpTransportConfigParamHttp.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          McpTransportConfigParamHttp(
+            type: sdkRequired<McpTransportConfigParamHttpType>(
+              json['type'] != null
+                  ? McpTransportConfigParamHttpType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            serverUrl: sdkRequired<String>(
+                json['server_url'] as String?, 'server_url'),
+            authorization: json['authorization'] as String?,
+            headers: json['headers'] == null
+                ? null
+                : Map<String, dynamic>.from(json['headers'] as Map)
+                    .map((key, value) => MapEntry(key, value as String)),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'authorization', 'headers'}),
-    'type': type.toJson(),
-    'server_url': serverUrl,
-    if (authorization case final value?) 'authorization': value,
-    if (headers case final value?) 'headers': value,
-  };
+        ...sdkClearedFields(clear, const {'authorization', 'headers'}),
+        'type': type.toJson(),
+        'server_url': serverUrl,
+        if (authorization case final value?) 'authorization': value,
+        if (headers case final value?) 'headers': value,
+      };
 }
 
 /// Starts an MCP server as a local process.
 class McpTransportConfigParamStdio implements SdkJsonModel {
   /// The type of the object. Always `stdio`.
   final McpTransportConfigParamStdioType type;
+
   /// The command used to start the MCP server.
   final String command;
+
   /// Arguments passed to the MCP server command.
   final List<String>? args;
+
   /// The working directory used to start the MCP server.
   final String cwd;
+
   /// Environment variables set for the MCP server process.
   final Map<String, String>? env;
+
   /// Environment variable names to inherit from the selected execution environment.
   final List<String>? envVars;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -156,39 +195,57 @@ class McpTransportConfigParamStdio implements SdkJsonModel {
     Object? cwd = sdkOmittedValue,
     Object? env = sdkOmittedValue,
     Object? envVars = sdkOmittedValue,
-  }) => McpTransportConfigParamStdio(
-    type: identical(type, sdkOmittedValue) ? this.type : type as McpTransportConfigParamStdioType,
-    command: identical(command, sdkOmittedValue) ? this.command : command as String,
-    args: identical(args, sdkOmittedValue) ? this.args : args as List<String>?,
-    cwd: identical(cwd, sdkOmittedValue) ? this.cwd : cwd as String,
-    env: identical(env, sdkOmittedValue) ? this.env : env as Map<String, String>?,
-    envVars: identical(envVars, sdkOmittedValue) ? this.envVars : envVars as List<String>?,
-    clear: clear,
-  );
+  }) =>
+      McpTransportConfigParamStdio(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as McpTransportConfigParamStdioType,
+        command: identical(command, sdkOmittedValue)
+            ? this.command
+            : command as String,
+        args: identical(args, sdkOmittedValue)
+            ? this.args
+            : args as List<String>?,
+        cwd: identical(cwd, sdkOmittedValue) ? this.cwd : cwd as String,
+        env: identical(env, sdkOmittedValue)
+            ? this.env
+            : env as Map<String, String>?,
+        envVars: identical(envVars, sdkOmittedValue)
+            ? this.envVars
+            : envVars as List<String>?,
+        clear: clear,
+      );
 
   factory McpTransportConfigParamStdio.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(McpTransportConfigParamStdio(
-    type: sdkRequired<McpTransportConfigParamStdioType>(
-      json['type'] != null ? McpTransportConfigParamStdioType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    command: sdkRequired<String>(json['command'] as String?, 'command'),
-    args: (json['args'] as List?)?.map((e) => e as String).toList(),
-    cwd: sdkRequired<String>(json['cwd'] as String?, 'cwd'),
-    env: json['env'] == null ? null : Map<String, dynamic>.from(json['env'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-    envVars: (json['env_vars'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+      sdkKeepRawJson(
+          McpTransportConfigParamStdio(
+            type: sdkRequired<McpTransportConfigParamStdioType>(
+              json['type'] != null
+                  ? McpTransportConfigParamStdioType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            command: sdkRequired<String>(json['command'] as String?, 'command'),
+            args: (json['args'] as List?)?.map((e) => e as String).toList(),
+            cwd: sdkRequired<String>(json['cwd'] as String?, 'cwd'),
+            env: json['env'] == null
+                ? null
+                : Map<String, dynamic>.from(json['env'] as Map)
+                    .map((key, value) => MapEntry(key, value as String)),
+            envVars:
+                (json['env_vars'] as List?)?.map((e) => e as String).toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'args', 'env', 'env_vars'}),
-    'type': type.toJson(),
-    'command': command,
-    if (args case final value?) 'args': value,
-    'cwd': cwd,
-    if (env case final value?) 'env': value,
-    if (envVars case final value?) 'env_vars': value,
-  };
+        ...sdkClearedFields(clear, const {'args', 'env', 'env_vars'}),
+        'type': type.toJson(),
+        'command': command,
+        if (args case final value?) 'args': value,
+        'cwd': cwd,
+        if (env case final value?) 'env': value,
+        if (envVars case final value?) 'env_vars': value,
+      };
 }

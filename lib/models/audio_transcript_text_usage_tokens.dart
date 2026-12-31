@@ -8,44 +8,59 @@ part of 'audio.dart';
 class TranscriptTextUsageTokensInputTokenDetails implements SdkJsonModel {
   /// Number of text tokens billed for this request.
   final int? textTokens;
+
   /// Number of audio tokens billed for this request.
   final int? audioTokens;
 
-  const TranscriptTextUsageTokensInputTokenDetails({this.textTokens, this.audioTokens});
+  const TranscriptTextUsageTokensInputTokenDetails(
+      {this.textTokens, this.audioTokens});
 
-  TranscriptTextUsageTokensInputTokenDetails Function({int? textTokens, int? audioTokens}) get copyWith => _copyWith;
+  TranscriptTextUsageTokensInputTokenDetails Function(
+      {int? textTokens, int? audioTokens}) get copyWith => _copyWith;
 
   TranscriptTextUsageTokensInputTokenDetails _copyWith({
     Object? textTokens = sdkOmittedValue,
     Object? audioTokens = sdkOmittedValue,
-  }) => TranscriptTextUsageTokensInputTokenDetails(
-    textTokens: identical(textTokens, sdkOmittedValue) ? this.textTokens : textTokens as int?,
-    audioTokens: identical(audioTokens, sdkOmittedValue) ? this.audioTokens : audioTokens as int?,
-  );
+  }) =>
+      TranscriptTextUsageTokensInputTokenDetails(
+        textTokens: identical(textTokens, sdkOmittedValue)
+            ? this.textTokens
+            : textTokens as int?,
+        audioTokens: identical(audioTokens, sdkOmittedValue)
+            ? this.audioTokens
+            : audioTokens as int?,
+      );
 
-  factory TranscriptTextUsageTokensInputTokenDetails.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(TranscriptTextUsageTokensInputTokenDetails(
-    textTokens: (json['text_tokens'] as num?)?.toInt(),
-    audioTokens: (json['audio_tokens'] as num?)?.toInt(),
-  ), json);
+  factory TranscriptTextUsageTokensInputTokenDetails.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          TranscriptTextUsageTokensInputTokenDetails(
+            textTokens: (json['text_tokens'] as num?)?.toInt(),
+            audioTokens: (json['audio_tokens'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (textTokens case final value?) 'text_tokens': value,
-    if (audioTokens case final value?) 'audio_tokens': value,
-  };
+        if (textTokens case final value?) 'text_tokens': value,
+        if (audioTokens case final value?) 'audio_tokens': value,
+      };
 }
 
 /// Usage statistics for models billed by token usage.
 class TranscriptTextUsageTokens implements SdkJsonModel {
   /// The type of the usage object. Always `tokens` for this variant.
   final TranscriptTextUsageTokensType type;
+
   /// Number of input tokens billed for this request.
   final int inputTokens;
+
   /// Details about the input tokens billed for this request.
   final TranscriptTextUsageTokensInputTokenDetails? inputTokenDetails;
+
   /// Number of output tokens generated.
   final int outputTokens;
+
   /// Total number of tokens used (input + output).
   final int totalTokens;
 
@@ -71,36 +86,58 @@ class TranscriptTextUsageTokens implements SdkJsonModel {
     Object? inputTokenDetails = sdkOmittedValue,
     Object? outputTokens = sdkOmittedValue,
     Object? totalTokens = sdkOmittedValue,
-  }) => TranscriptTextUsageTokens(
-    type: identical(type, sdkOmittedValue) ? this.type : type as TranscriptTextUsageTokensType,
-    inputTokens: identical(inputTokens, sdkOmittedValue) ? this.inputTokens : inputTokens as int,
-    inputTokenDetails: identical(
-      inputTokenDetails,
-      sdkOmittedValue,
-    ) ? this.inputTokenDetails : inputTokenDetails as TranscriptTextUsageTokensInputTokenDetails?,
-    outputTokens: identical(outputTokens, sdkOmittedValue) ? this.outputTokens : outputTokens as int,
-    totalTokens: identical(totalTokens, sdkOmittedValue) ? this.totalTokens : totalTokens as int,
-  );
+  }) =>
+      TranscriptTextUsageTokens(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as TranscriptTextUsageTokensType,
+        inputTokens: identical(inputTokens, sdkOmittedValue)
+            ? this.inputTokens
+            : inputTokens as int,
+        inputTokenDetails: identical(
+          inputTokenDetails,
+          sdkOmittedValue,
+        )
+            ? this.inputTokenDetails
+            : inputTokenDetails as TranscriptTextUsageTokensInputTokenDetails?,
+        outputTokens: identical(outputTokens, sdkOmittedValue)
+            ? this.outputTokens
+            : outputTokens as int,
+        totalTokens: identical(totalTokens, sdkOmittedValue)
+            ? this.totalTokens
+            : totalTokens as int,
+      );
 
-  factory TranscriptTextUsageTokens.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TranscriptTextUsageTokens(
-    type: sdkRequired<TranscriptTextUsageTokensType>(
-      json['type'] != null ? TranscriptTextUsageTokensType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    inputTokens: sdkRequired<int>((json['input_tokens'] as num?)?.toInt(), 'input_tokens'),
-    inputTokenDetails: json['input_token_details'] != null ? TranscriptTextUsageTokensInputTokenDetails.fromJson(
-      json['input_token_details'] as Map<String, dynamic>
-    ) : null,
-    outputTokens: sdkRequired<int>((json['output_tokens'] as num?)?.toInt(), 'output_tokens'),
-    totalTokens: sdkRequired<int>((json['total_tokens'] as num?)?.toInt(), 'total_tokens'),
-  ), json);
+  factory TranscriptTextUsageTokens.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          TranscriptTextUsageTokens(
+            type: sdkRequired<TranscriptTextUsageTokensType>(
+              json['type'] != null
+                  ? TranscriptTextUsageTokensType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            inputTokens: sdkRequired<int>(
+                (json['input_tokens'] as num?)?.toInt(), 'input_tokens'),
+            inputTokenDetails: json['input_token_details'] != null
+                ? TranscriptTextUsageTokensInputTokenDetails.fromJson(
+                    json['input_token_details'] as Map<String, dynamic>)
+                : null,
+            outputTokens: sdkRequired<int>(
+                (json['output_tokens'] as num?)?.toInt(), 'output_tokens'),
+            totalTokens: sdkRequired<int>(
+                (json['total_tokens'] as num?)?.toInt(), 'total_tokens'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'input_tokens': inputTokens,
-    if (inputTokenDetails case final value?) 'input_token_details': value.toJson(),
-    'output_tokens': outputTokens,
-    'total_tokens': totalTokens,
-  };
+        'type': type.toJson(),
+        'input_tokens': inputTokens,
+        if (inputTokenDetails case final value?)
+          'input_token_details': value.toJson(),
+        'output_tokens': outputTokens,
+        'total_tokens': totalTokens,
+      };
 }

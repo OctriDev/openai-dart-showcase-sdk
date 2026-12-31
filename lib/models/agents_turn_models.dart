@@ -6,48 +6,61 @@ part of 'agents_turn.dart';
 // agents_turn domain models
 /// The object type for a turn.
 final class TurnObjectResource {
-
   final String value;
 
   const TurnObjectResource._(this.value);
 
-  factory TurnObjectResource.fromJson(String value) => TurnObjectResource._(value);
+  factory TurnObjectResource.fromJson(String value) =>
+      TurnObjectResource._(value);
 
   static const agentSessionTurn = TurnObjectResource._('agent.session.turn');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is TurnObjectResource && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is TurnObjectResource && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The canonical public representation of a session turn.
 class TurnResource implements SdkJsonModel {
   /// The ID of the turn.
   final String id;
+
   /// The object type. Always `agent.session.turn`.
   final TurnObjectResource object;
+
   /// The ID of the session that owns the turn.
   final String sessionId;
+
   /// The ID of the agent that ran the turn.
   final String agentId;
+
   /// The ID of the subagent that ran the turn, if applicable.
   final String? subagentId;
+
   /// The current status of the turn.
   final TurnStatusResource status;
+
   /// The Unix timestamp, in seconds, used to order the turn by creation time. Subagent turns use their start time,
   /// falling back to completion time or the subagent opening time when the preceding timestamps are unavailable.
   final int createdAt;
+
   /// The Unix timestamp, in seconds, when the turn started.
   final int? startedAt;
+
   /// The Unix timestamp, in seconds, when the turn reached a terminal state.
   final int? completedAt;
+
   /// A customer-safe error. Non-null only for a failed turn.
   final SessionTurnErrorResource? error;
+
   /// Best-effort token usage for the turn, or null if unknown. Recorded usage may change.
   final TokenUsageResource? usage;
 
@@ -91,64 +104,98 @@ class TurnResource implements SdkJsonModel {
     Object? completedAt = sdkOmittedValue,
     Object? error = sdkOmittedValue,
     Object? usage = sdkOmittedValue,
-  }) => TurnResource(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    object: identical(object, sdkOmittedValue) ? this.object : object as TurnObjectResource,
-    sessionId: identical(sessionId, sdkOmittedValue) ? this.sessionId : sessionId as String,
-    agentId: identical(agentId, sdkOmittedValue) ? this.agentId : agentId as String,
-    subagentId: identical(subagentId, sdkOmittedValue) ? this.subagentId : subagentId as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as TurnStatusResource,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int,
-    startedAt: identical(startedAt, sdkOmittedValue) ? this.startedAt : startedAt as int?,
-    completedAt: identical(completedAt, sdkOmittedValue) ? this.completedAt : completedAt as int?,
-    error: identical(error, sdkOmittedValue) ? this.error : error as SessionTurnErrorResource?,
-    usage: identical(usage, sdkOmittedValue) ? this.usage : usage as TokenUsageResource?,
-  );
+  }) =>
+      TurnResource(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as TurnObjectResource,
+        sessionId: identical(sessionId, sdkOmittedValue)
+            ? this.sessionId
+            : sessionId as String,
+        agentId: identical(agentId, sdkOmittedValue)
+            ? this.agentId
+            : agentId as String,
+        subagentId: identical(subagentId, sdkOmittedValue)
+            ? this.subagentId
+            : subagentId as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as TurnStatusResource,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int,
+        startedAt: identical(startedAt, sdkOmittedValue)
+            ? this.startedAt
+            : startedAt as int?,
+        completedAt: identical(completedAt, sdkOmittedValue)
+            ? this.completedAt
+            : completedAt as int?,
+        error: identical(error, sdkOmittedValue)
+            ? this.error
+            : error as SessionTurnErrorResource?,
+        usage: identical(usage, sdkOmittedValue)
+            ? this.usage
+            : usage as TokenUsageResource?,
+      );
 
-  factory TurnResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TurnResource(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    object: sdkRequired<TurnObjectResource>(
-      json['object'] != null ? TurnObjectResource.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    sessionId: sdkRequired<String>(json['session_id'] as String?, 'session_id'),
-    agentId: sdkRequired<String>(json['agent_id'] as String?, 'agent_id'),
-    subagentId: json['subagent_id'] as String?,
-    status: sdkRequired<TurnStatusResource>(
-      json['status'] != null ? TurnStatusResource.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    createdAt: sdkRequired<int>((json['created_at'] as num?)?.toInt(), 'created_at'),
-    startedAt: (json['started_at'] as num?)?.toInt(),
-    completedAt: (json['completed_at'] as num?)?.toInt(),
-    error: json['error'] != null ? SessionTurnErrorResource.fromJson(json['error'] as Map<String, dynamic>) : null,
-    usage: json['usage'] != null ? TokenUsageResource.fromJson(json['usage'] as Map<String, dynamic>) : null,
-  ), json);
+  factory TurnResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      TurnResource(
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        object: sdkRequired<TurnObjectResource>(
+          json['object'] != null
+              ? TurnObjectResource.fromJson(json['object'] as String)
+              : null,
+          'object',
+        ),
+        sessionId:
+            sdkRequired<String>(json['session_id'] as String?, 'session_id'),
+        agentId: sdkRequired<String>(json['agent_id'] as String?, 'agent_id'),
+        subagentId: json['subagent_id'] as String?,
+        status: sdkRequired<TurnStatusResource>(
+          json['status'] != null
+              ? TurnStatusResource.fromJson(json['status'] as String)
+              : null,
+          'status',
+        ),
+        createdAt: sdkRequired<int>(
+            (json['created_at'] as num?)?.toInt(), 'created_at'),
+        startedAt: (json['started_at'] as num?)?.toInt(),
+        completedAt: (json['completed_at'] as num?)?.toInt(),
+        error: json['error'] != null
+            ? SessionTurnErrorResource.fromJson(
+                json['error'] as Map<String, dynamic>)
+            : null,
+        usage: json['usage'] != null
+            ? TokenUsageResource.fromJson(json['usage'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'object': object.toJson(),
-    'session_id': sessionId,
-    'agent_id': agentId,
-    'subagent_id': subagentId,
-    'status': status.toJson(),
-    'created_at': createdAt,
-    'started_at': startedAt,
-    'completed_at': completedAt,
-    'error': error?.toJson(),
-    'usage': usage?.toJson(),
-  };
+        'id': id,
+        'object': object.toJson(),
+        'session_id': sessionId,
+        'agent_id': agentId,
+        'subagent_id': subagentId,
+        'status': status.toJson(),
+        'created_at': createdAt,
+        'started_at': startedAt,
+        'completed_at': completedAt,
+        'error': error?.toJson(),
+        'usage': usage?.toJson(),
+      };
 }
 
 /// The current status of a turn.
 final class TurnStatusResource {
-
   final String value;
 
   const TurnStatusResource._(this.value);
 
-  factory TurnStatusResource.fromJson(String value) => TurnStatusResource._(value);
+  factory TurnStatusResource.fromJson(String value) =>
+      TurnStatusResource._(value);
 
   static const queued = TurnStatusResource._('queued');
   static const inProgress = TurnStatusResource._('in_progress');
@@ -159,10 +206,13 @@ final class TurnStatusResource {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is TurnStatusResource && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is TurnStatusResource && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

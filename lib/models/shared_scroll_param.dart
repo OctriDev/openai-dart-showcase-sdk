@@ -8,16 +8,22 @@ part of 'shared.dart';
 class ScrollParam implements SdkJsonModel {
   /// Specifies the event type. For a scroll action, this property is always set to `scroll`.
   final ScrollParamType type;
+
   /// The x-coordinate where the scroll occurred.
   final int x;
+
   /// The y-coordinate where the scroll occurred.
   final int y;
+
   /// The horizontal scroll distance.
   final int scrollX;
+
   /// The vertical scroll distance.
   final int scrollY;
+
   /// The keys being held while scrolling.
   final List<String>? keys;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -47,36 +53,49 @@ class ScrollParam implements SdkJsonModel {
     Object? scrollX = sdkOmittedValue,
     Object? scrollY = sdkOmittedValue,
     Object? keys = sdkOmittedValue,
-  }) => ScrollParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ScrollParamType,
-    x: identical(x, sdkOmittedValue) ? this.x : x as int,
-    y: identical(y, sdkOmittedValue) ? this.y : y as int,
-    scrollX: identical(scrollX, sdkOmittedValue) ? this.scrollX : scrollX as int,
-    scrollY: identical(scrollY, sdkOmittedValue) ? this.scrollY : scrollY as int,
-    keys: identical(keys, sdkOmittedValue) ? this.keys : keys as List<String>?,
-    clear: clear,
-  );
+  }) =>
+      ScrollParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ScrollParamType,
+        x: identical(x, sdkOmittedValue) ? this.x : x as int,
+        y: identical(y, sdkOmittedValue) ? this.y : y as int,
+        scrollX:
+            identical(scrollX, sdkOmittedValue) ? this.scrollX : scrollX as int,
+        scrollY:
+            identical(scrollY, sdkOmittedValue) ? this.scrollY : scrollY as int,
+        keys: identical(keys, sdkOmittedValue)
+            ? this.keys
+            : keys as List<String>?,
+        clear: clear,
+      );
 
-  factory ScrollParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ScrollParam(
-    type: sdkRequired<ScrollParamType>(
-      json['type'] != null ? ScrollParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    x: sdkRequired<int>((json['x'] as num?)?.toInt(), 'x'),
-    y: sdkRequired<int>((json['y'] as num?)?.toInt(), 'y'),
-    scrollX: sdkRequired<int>((json['scroll_x'] as num?)?.toInt(), 'scroll_x'),
-    scrollY: sdkRequired<int>((json['scroll_y'] as num?)?.toInt(), 'scroll_y'),
-    keys: (json['keys'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory ScrollParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ScrollParam(
+        type: sdkRequired<ScrollParamType>(
+          json['type'] != null
+              ? ScrollParamType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+        x: sdkRequired<int>((json['x'] as num?)?.toInt(), 'x'),
+        y: sdkRequired<int>((json['y'] as num?)?.toInt(), 'y'),
+        scrollX:
+            sdkRequired<int>((json['scroll_x'] as num?)?.toInt(), 'scroll_x'),
+        scrollY:
+            sdkRequired<int>((json['scroll_y'] as num?)?.toInt(), 'scroll_y'),
+        keys: (json['keys'] as List?)?.map((e) => e as String).toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'keys'}),
-    'type': type.toJson(),
-    'x': x,
-    'y': y,
-    'scroll_x': scrollX,
-    'scroll_y': scrollY,
-    if (keys case final value?) 'keys': value,
-  };
+        ...sdkClearedFields(clear, const {'keys'}),
+        'type': type.toJson(),
+        'x': x,
+        'y': y,
+        'scroll_x': scrollX,
+        'scroll_y': scrollY,
+        if (keys case final value?) 'keys': value,
+      };
 }

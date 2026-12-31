@@ -9,32 +9,46 @@ class BetaResponseUsageInputTokensDetails implements SdkJsonModel {
   /// The number of tokens that were retrieved from the cache.
   /// [More on prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching).
   final int cachedTokens;
+
   /// The number of input tokens that were written to the cache.
   final int cacheWriteTokens;
 
-  const BetaResponseUsageInputTokensDetails({required this.cachedTokens, required this.cacheWriteTokens});
+  const BetaResponseUsageInputTokensDetails(
+      {required this.cachedTokens, required this.cacheWriteTokens});
 
-  BetaResponseUsageInputTokensDetails Function({int cachedTokens, int cacheWriteTokens}) get copyWith => _copyWith;
+  BetaResponseUsageInputTokensDetails Function(
+      {int cachedTokens, int cacheWriteTokens}) get copyWith => _copyWith;
 
   BetaResponseUsageInputTokensDetails _copyWith({
     Object? cachedTokens = sdkOmittedValue,
     Object? cacheWriteTokens = sdkOmittedValue,
-  }) => BetaResponseUsageInputTokensDetails(
-    cachedTokens: identical(cachedTokens, sdkOmittedValue) ? this.cachedTokens : cachedTokens as int,
-    cacheWriteTokens: identical(cacheWriteTokens, sdkOmittedValue) ? this.cacheWriteTokens : cacheWriteTokens as int,
-  );
+  }) =>
+      BetaResponseUsageInputTokensDetails(
+        cachedTokens: identical(cachedTokens, sdkOmittedValue)
+            ? this.cachedTokens
+            : cachedTokens as int,
+        cacheWriteTokens: identical(cacheWriteTokens, sdkOmittedValue)
+            ? this.cacheWriteTokens
+            : cacheWriteTokens as int,
+      );
 
-  factory BetaResponseUsageInputTokensDetails.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaResponseUsageInputTokensDetails(
-    cachedTokens: sdkRequired<int>((json['cached_tokens'] as num?)?.toInt(), 'cached_tokens'),
-    cacheWriteTokens: sdkRequired<int>((json['cache_write_tokens'] as num?)?.toInt(), 'cache_write_tokens'),
-  ), json);
+  factory BetaResponseUsageInputTokensDetails.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponseUsageInputTokensDetails(
+            cachedTokens: sdkRequired<int>(
+                (json['cached_tokens'] as num?)?.toInt(), 'cached_tokens'),
+            cacheWriteTokens: sdkRequired<int>(
+                (json['cache_write_tokens'] as num?)?.toInt(),
+                'cache_write_tokens'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'cached_tokens': cachedTokens,
-    'cache_write_tokens': cacheWriteTokens,
-  };
+        'cached_tokens': cachedTokens,
+        'cache_write_tokens': cacheWriteTokens,
+      };
 }
 
 /// A detailed breakdown of the output tokens.
@@ -44,23 +58,31 @@ class BetaResponseUsageOutputTokensDetails implements SdkJsonModel {
 
   const BetaResponseUsageOutputTokensDetails({required this.reasoningTokens});
 
-  BetaResponseUsageOutputTokensDetails Function({int reasoningTokens}) get copyWith => _copyWith;
+  BetaResponseUsageOutputTokensDetails Function({int reasoningTokens})
+      get copyWith => _copyWith;
 
-  BetaResponseUsageOutputTokensDetails _copyWith({
-    Object? reasoningTokens = sdkOmittedValue
-  }) => BetaResponseUsageOutputTokensDetails(
-    reasoningTokens: identical(reasoningTokens, sdkOmittedValue) ? this.reasoningTokens : reasoningTokens as int,
-  );
+  BetaResponseUsageOutputTokensDetails _copyWith(
+          {Object? reasoningTokens = sdkOmittedValue}) =>
+      BetaResponseUsageOutputTokensDetails(
+        reasoningTokens: identical(reasoningTokens, sdkOmittedValue)
+            ? this.reasoningTokens
+            : reasoningTokens as int,
+      );
 
-  factory BetaResponseUsageOutputTokensDetails.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaResponseUsageOutputTokensDetails(
-    reasoningTokens: sdkRequired<int>((json['reasoning_tokens'] as num?)?.toInt(), 'reasoning_tokens'),
-  ), json);
+  factory BetaResponseUsageOutputTokensDetails.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponseUsageOutputTokensDetails(
+            reasoningTokens: sdkRequired<int>(
+                (json['reasoning_tokens'] as num?)?.toInt(),
+                'reasoning_tokens'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'reasoning_tokens': reasoningTokens,
-  };
+        'reasoning_tokens': reasoningTokens,
+      };
 }
 
 /// Represents token usage details including input tokens, output tokens,
@@ -68,12 +90,16 @@ class BetaResponseUsageOutputTokensDetails implements SdkJsonModel {
 class BetaResponseUsage implements SdkJsonModel {
   /// The number of input tokens.
   final int inputTokens;
+
   /// A detailed breakdown of the input tokens.
   final BetaResponseUsageInputTokensDetails inputTokensDetails;
+
   /// The number of output tokens.
   final int outputTokens;
+
   /// A detailed breakdown of the output tokens.
   final BetaResponseUsageOutputTokensDetails outputTokensDetails;
+
   /// The total number of tokens used.
   final int totalTokens;
 
@@ -99,44 +125,65 @@ class BetaResponseUsage implements SdkJsonModel {
     Object? outputTokens = sdkOmittedValue,
     Object? outputTokensDetails = sdkOmittedValue,
     Object? totalTokens = sdkOmittedValue,
-  }) => BetaResponseUsage(
-    inputTokens: identical(inputTokens, sdkOmittedValue) ? this.inputTokens : inputTokens as int,
-    inputTokensDetails: identical(
-      inputTokensDetails,
-      sdkOmittedValue,
-    ) ? this.inputTokensDetails : inputTokensDetails as BetaResponseUsageInputTokensDetails,
-    outputTokens: identical(outputTokens, sdkOmittedValue) ? this.outputTokens : outputTokens as int,
-    outputTokensDetails: identical(
-      outputTokensDetails,
-      sdkOmittedValue,
-    ) ? this.outputTokensDetails : outputTokensDetails as BetaResponseUsageOutputTokensDetails,
-    totalTokens: identical(totalTokens, sdkOmittedValue) ? this.totalTokens : totalTokens as int,
-  );
+  }) =>
+      BetaResponseUsage(
+        inputTokens: identical(inputTokens, sdkOmittedValue)
+            ? this.inputTokens
+            : inputTokens as int,
+        inputTokensDetails: identical(
+          inputTokensDetails,
+          sdkOmittedValue,
+        )
+            ? this.inputTokensDetails
+            : inputTokensDetails as BetaResponseUsageInputTokensDetails,
+        outputTokens: identical(outputTokens, sdkOmittedValue)
+            ? this.outputTokens
+            : outputTokens as int,
+        outputTokensDetails: identical(
+          outputTokensDetails,
+          sdkOmittedValue,
+        )
+            ? this.outputTokensDetails
+            : outputTokensDetails as BetaResponseUsageOutputTokensDetails,
+        totalTokens: identical(totalTokens, sdkOmittedValue)
+            ? this.totalTokens
+            : totalTokens as int,
+      );
 
-  factory BetaResponseUsage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaResponseUsage(
-    inputTokens: sdkRequired<int>((json['input_tokens'] as num?)?.toInt(), 'input_tokens'),
-    inputTokensDetails: sdkRequired<BetaResponseUsageInputTokensDetails>(
-      json['input_tokens_details'] != null ? BetaResponseUsageInputTokensDetails.fromJson(
-        json['input_tokens_details'] as Map<String, dynamic>
-      ) : null,
-      'input_tokens_details',
-    ),
-    outputTokens: sdkRequired<int>((json['output_tokens'] as num?)?.toInt(), 'output_tokens'),
-    outputTokensDetails: sdkRequired<BetaResponseUsageOutputTokensDetails>(
-      json['output_tokens_details'] != null ? BetaResponseUsageOutputTokensDetails.fromJson(
-        json['output_tokens_details'] as Map<String, dynamic>
-      ) : null,
-      'output_tokens_details',
-    ),
-    totalTokens: sdkRequired<int>((json['total_tokens'] as num?)?.toInt(), 'total_tokens'),
-  ), json);
+  factory BetaResponseUsage.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponseUsage(
+            inputTokens: sdkRequired<int>(
+                (json['input_tokens'] as num?)?.toInt(), 'input_tokens'),
+            inputTokensDetails:
+                sdkRequired<BetaResponseUsageInputTokensDetails>(
+              json['input_tokens_details'] != null
+                  ? BetaResponseUsageInputTokensDetails.fromJson(
+                      json['input_tokens_details'] as Map<String, dynamic>)
+                  : null,
+              'input_tokens_details',
+            ),
+            outputTokens: sdkRequired<int>(
+                (json['output_tokens'] as num?)?.toInt(), 'output_tokens'),
+            outputTokensDetails:
+                sdkRequired<BetaResponseUsageOutputTokensDetails>(
+              json['output_tokens_details'] != null
+                  ? BetaResponseUsageOutputTokensDetails.fromJson(
+                      json['output_tokens_details'] as Map<String, dynamic>)
+                  : null,
+              'output_tokens_details',
+            ),
+            totalTokens: sdkRequired<int>(
+                (json['total_tokens'] as num?)?.toInt(), 'total_tokens'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'input_tokens': inputTokens,
-    'input_tokens_details': inputTokensDetails.toJson(),
-    'output_tokens': outputTokens,
-    'output_tokens_details': outputTokensDetails.toJson(),
-    'total_tokens': totalTokens,
-  };
+        'input_tokens': inputTokens,
+        'input_tokens_details': inputTokensDetails.toJson(),
+        'output_tokens': outputTokens,
+        'output_tokens_details': outputTokensDetails.toJson(),
+        'total_tokens': totalTokens,
+      };
 }

@@ -13,30 +13,38 @@ class WebhookBatchExpiredData implements SdkJsonModel {
 
   WebhookBatchExpiredData Function({String id}) get copyWith => _copyWith;
 
-  WebhookBatchExpiredData _copyWith({Object? id = sdkOmittedValue}) => WebhookBatchExpiredData(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-  );
+  WebhookBatchExpiredData _copyWith({Object? id = sdkOmittedValue}) =>
+      WebhookBatchExpiredData(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+      );
 
-  factory WebhookBatchExpiredData.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhookBatchExpiredData(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-  ), json);
+  factory WebhookBatchExpiredData.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookBatchExpiredData(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-  };
+        'id': id,
+      };
 }
 
 /// Sent when a batch API request has expired.
 class WebhookBatchExpired implements SdkJsonModel {
   /// The Unix timestamp (in seconds) of when the batch API request expired.
   final int createdAt;
+
   /// The unique ID of the event.
   final String id;
+
   /// Event data payload.
   final WebhookBatchExpiredData data;
+
   /// The object of the event. Always `event`.
   final WebhookBatchExpiredObject? object;
+
   /// The type of the event. Always `batch.expired`.
   final WebhookBatchExpiredType type;
 
@@ -62,34 +70,54 @@ class WebhookBatchExpired implements SdkJsonModel {
     Object? data = sdkOmittedValue,
     Object? object = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => WebhookBatchExpired(
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    data: identical(data, sdkOmittedValue) ? this.data : data as WebhookBatchExpiredData,
-    object: identical(object, sdkOmittedValue) ? this.object : object as WebhookBatchExpiredObject?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as WebhookBatchExpiredType,
-  );
+  }) =>
+      WebhookBatchExpired(
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as WebhookBatchExpiredData,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as WebhookBatchExpiredObject?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as WebhookBatchExpiredType,
+      );
 
-  factory WebhookBatchExpired.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhookBatchExpired(
-    createdAt: sdkRequired<int>((json['created_at'] as num?)?.toInt(), 'created_at'),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    data: sdkRequired<WebhookBatchExpiredData>(
-      json['data'] != null ? WebhookBatchExpiredData.fromJson(json['data'] as Map<String, dynamic>) : null,
-      'data',
-    ),
-    object: json['object'] != null ? WebhookBatchExpiredObject.fromJson(json['object'] as String) : null,
-    type: sdkRequired<WebhookBatchExpiredType>(
-      json['type'] != null ? WebhookBatchExpiredType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory WebhookBatchExpired.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookBatchExpired(
+            createdAt: sdkRequired<int>(
+                (json['created_at'] as num?)?.toInt(), 'created_at'),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            data: sdkRequired<WebhookBatchExpiredData>(
+              json['data'] != null
+                  ? WebhookBatchExpiredData.fromJson(
+                      json['data'] as Map<String, dynamic>)
+                  : null,
+              'data',
+            ),
+            object: json['object'] != null
+                ? WebhookBatchExpiredObject.fromJson(json['object'] as String)
+                : null,
+            type: sdkRequired<WebhookBatchExpiredType>(
+              json['type'] != null
+                  ? WebhookBatchExpiredType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'created_at': createdAt,
-    'id': id,
-    'data': data.toJson(),
-    if (object case final value?) 'object': value.toJson(),
-    'type': type.toJson(),
-  };
+        'created_at': createdAt,
+        'id': id,
+        'data': data.toJson(),
+        if (object case final value?) 'object': value.toJson(),
+        'type': type.toJson(),
+      };
 }

@@ -5,13 +5,16 @@ part of 'assistants_message.dart';
 
 // assistants_message domain models
 /// Optional object value serialized in the `file_citation` wire field.
-class MessageDeltaContentTextAnnotationsFileCitationObjectFileCitation implements SdkJsonModel {
+class MessageDeltaContentTextAnnotationsFileCitationObjectFileCitation
+    implements SdkJsonModel {
   /// The ID of the specific File the citation is from.
   final String? fileId;
+
   /// The specific quote in the file.
   final String? quote;
 
-  const MessageDeltaContentTextAnnotationsFileCitationObjectFileCitation({this.fileId, this.quote});
+  const MessageDeltaContentTextAnnotationsFileCitationObjectFileCitation(
+      {this.fileId, this.quote});
 
   MessageDeltaContentTextAnnotationsFileCitationObjectFileCitation Function({
     String? fileId,
@@ -21,37 +24,51 @@ class MessageDeltaContentTextAnnotationsFileCitationObjectFileCitation implement
   MessageDeltaContentTextAnnotationsFileCitationObjectFileCitation _copyWith({
     Object? fileId = sdkOmittedValue,
     Object? quote = sdkOmittedValue,
-  }) => MessageDeltaContentTextAnnotationsFileCitationObjectFileCitation(
-    fileId: identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String?,
-    quote: identical(quote, sdkOmittedValue) ? this.quote : quote as String?,
-  );
+  }) =>
+      MessageDeltaContentTextAnnotationsFileCitationObjectFileCitation(
+        fileId: identical(fileId, sdkOmittedValue)
+            ? this.fileId
+            : fileId as String?,
+        quote:
+            identical(quote, sdkOmittedValue) ? this.quote : quote as String?,
+      );
 
-  factory MessageDeltaContentTextAnnotationsFileCitationObjectFileCitation.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(MessageDeltaContentTextAnnotationsFileCitationObjectFileCitation(
-    fileId: json['file_id'] as String?,
-    quote: json['quote'] as String?,
-  ), json);
+  factory MessageDeltaContentTextAnnotationsFileCitationObjectFileCitation.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MessageDeltaContentTextAnnotationsFileCitationObjectFileCitation(
+            fileId: json['file_id'] as String?,
+            quote: json['quote'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (fileId case final value?) 'file_id': value,
-    if (quote case final value?) 'quote': value,
-  };
+        if (fileId case final value?) 'file_id': value,
+        if (quote case final value?) 'quote': value,
+      };
 }
 
 /// A citation within the message that points to a specific quote from a specific File associated with the assistant or
 /// the message. Generated when the assistant uses the "file_search" tool to search files.
-class MessageDeltaContentTextAnnotationsFileCitationObject implements SdkJsonModel {
+class MessageDeltaContentTextAnnotationsFileCitationObject
+    implements SdkJsonModel {
   /// The index of the annotation in the text content part.
   final int index;
+
   /// Always `file_citation`.
   final MessageDeltaContentTextAnnotationsFileCitationObjectType type;
+
   /// The text in the message content that needs to be replaced.
   final String? text;
+
   /// Optional object value serialized in the `file_citation` wire field.
-  final MessageDeltaContentTextAnnotationsFileCitationObjectFileCitation? fileCitation;
+  final MessageDeltaContentTextAnnotationsFileCitationObjectFileCitation?
+      fileCitation;
+
   /// Optional `integer` value serialized in the `start_index` wire field.
   final int? startIndex;
+
   /// Optional `integer` value serialized in the `end_index` wire field.
   final int? endIndex;
 
@@ -68,7 +85,8 @@ class MessageDeltaContentTextAnnotationsFileCitationObject implements SdkJsonMod
     int index,
     MessageDeltaContentTextAnnotationsFileCitationObjectType type,
     String? text,
-    MessageDeltaContentTextAnnotationsFileCitationObjectFileCitation? fileCitation,
+    MessageDeltaContentTextAnnotationsFileCitationObjectFileCitation?
+        fileCitation,
     int? startIndex,
     int? endIndex,
   }) get copyWith => _copyWith;
@@ -80,46 +98,61 @@ class MessageDeltaContentTextAnnotationsFileCitationObject implements SdkJsonMod
     Object? fileCitation = sdkOmittedValue,
     Object? startIndex = sdkOmittedValue,
     Object? endIndex = sdkOmittedValue,
-  }) => MessageDeltaContentTextAnnotationsFileCitationObject(
-    index: identical(index, sdkOmittedValue) ? this.index : index as int,
-    type: identical(
-      type,
-      sdkOmittedValue,
-    ) ? this.type : type as MessageDeltaContentTextAnnotationsFileCitationObjectType,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String?,
-    fileCitation: identical(
-      fileCitation,
-      sdkOmittedValue,
-    ) ? this.fileCitation : fileCitation as MessageDeltaContentTextAnnotationsFileCitationObjectFileCitation?,
-    startIndex: identical(startIndex, sdkOmittedValue) ? this.startIndex : startIndex as int?,
-    endIndex: identical(endIndex, sdkOmittedValue) ? this.endIndex : endIndex as int?,
-  );
+  }) =>
+      MessageDeltaContentTextAnnotationsFileCitationObject(
+        index: identical(index, sdkOmittedValue) ? this.index : index as int,
+        type: identical(
+          type,
+          sdkOmittedValue,
+        )
+            ? this.type
+            : type as MessageDeltaContentTextAnnotationsFileCitationObjectType,
+        text: identical(text, sdkOmittedValue) ? this.text : text as String?,
+        fileCitation: identical(
+          fileCitation,
+          sdkOmittedValue,
+        )
+            ? this.fileCitation
+            : fileCitation
+                as MessageDeltaContentTextAnnotationsFileCitationObjectFileCitation?,
+        startIndex: identical(startIndex, sdkOmittedValue)
+            ? this.startIndex
+            : startIndex as int?,
+        endIndex: identical(endIndex, sdkOmittedValue)
+            ? this.endIndex
+            : endIndex as int?,
+      );
 
-  factory MessageDeltaContentTextAnnotationsFileCitationObject.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(MessageDeltaContentTextAnnotationsFileCitationObject(
-    index: sdkRequired<int>((json['index'] as num?)?.toInt(), 'index'),
-    type: sdkRequired<MessageDeltaContentTextAnnotationsFileCitationObjectType>(
-      json['type'] != null
-        ? MessageDeltaContentTextAnnotationsFileCitationObjectType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    text: json['text'] as String?,
-    fileCitation: json['file_citation'] != null
-      ? MessageDeltaContentTextAnnotationsFileCitationObjectFileCitation.fromJson(
-      json['file_citation'] as Map<String, dynamic>
-    ) : null,
-    startIndex: (json['start_index'] as num?)?.toInt(),
-    endIndex: (json['end_index'] as num?)?.toInt(),
-  ), json);
+  factory MessageDeltaContentTextAnnotationsFileCitationObject.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MessageDeltaContentTextAnnotationsFileCitationObject(
+            index: sdkRequired<int>((json['index'] as num?)?.toInt(), 'index'),
+            type: sdkRequired<
+                MessageDeltaContentTextAnnotationsFileCitationObjectType>(
+              json['type'] != null
+                  ? MessageDeltaContentTextAnnotationsFileCitationObjectType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            text: json['text'] as String?,
+            fileCitation: json['file_citation'] != null
+                ? MessageDeltaContentTextAnnotationsFileCitationObjectFileCitation
+                    .fromJson(json['file_citation'] as Map<String, dynamic>)
+                : null,
+            startIndex: (json['start_index'] as num?)?.toInt(),
+            endIndex: (json['end_index'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'index': index,
-    'type': type.toJson(),
-    if (text case final value?) 'text': value,
-    if (fileCitation case final value?) 'file_citation': value.toJson(),
-    if (startIndex case final value?) 'start_index': value,
-    if (endIndex case final value?) 'end_index': value,
-  };
+        'index': index,
+        'type': type.toJson(),
+        if (text case final value?) 'text': value,
+        if (fileCitation case final value?) 'file_citation': value.toJson(),
+        if (startIndex case final value?) 'start_index': value,
+        if (endIndex case final value?) 'end_index': value,
+      };
 }

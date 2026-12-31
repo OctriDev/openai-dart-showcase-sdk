@@ -8,12 +8,15 @@ part of 'usage.dart';
 class UsageVectorStoresResult implements SdkJsonModel {
   /// Required enumerated value serialized in the `object` wire field.
   final UsageVectorStoresResultObject object;
+
   /// The vector stores usage in bytes.
   final int usageBytes;
+
   /// Optional `string` value serialized in the `project_id` wire field.
   final String? projectId;
 
-  const UsageVectorStoresResult({required this.object, required this.usageBytes, this.projectId});
+  const UsageVectorStoresResult(
+      {required this.object, required this.usageBytes, this.projectId});
 
   UsageVectorStoresResult Function({
     UsageVectorStoresResultObject object,
@@ -25,25 +28,39 @@ class UsageVectorStoresResult implements SdkJsonModel {
     Object? object = sdkOmittedValue,
     Object? usageBytes = sdkOmittedValue,
     Object? projectId = sdkOmittedValue,
-  }) => UsageVectorStoresResult(
-    object: identical(object, sdkOmittedValue) ? this.object : object as UsageVectorStoresResultObject,
-    usageBytes: identical(usageBytes, sdkOmittedValue) ? this.usageBytes : usageBytes as int,
-    projectId: identical(projectId, sdkOmittedValue) ? this.projectId : projectId as String?,
-  );
+  }) =>
+      UsageVectorStoresResult(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as UsageVectorStoresResultObject,
+        usageBytes: identical(usageBytes, sdkOmittedValue)
+            ? this.usageBytes
+            : usageBytes as int,
+        projectId: identical(projectId, sdkOmittedValue)
+            ? this.projectId
+            : projectId as String?,
+      );
 
-  factory UsageVectorStoresResult.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(UsageVectorStoresResult(
-    object: sdkRequired<UsageVectorStoresResultObject>(
-      json['object'] != null ? UsageVectorStoresResultObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    usageBytes: sdkRequired<int>((json['usage_bytes'] as num?)?.toInt(), 'usage_bytes'),
-    projectId: json['project_id'] as String?,
-  ), json);
+  factory UsageVectorStoresResult.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UsageVectorStoresResult(
+            object: sdkRequired<UsageVectorStoresResultObject>(
+              json['object'] != null
+                  ? UsageVectorStoresResultObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            usageBytes: sdkRequired<int>(
+                (json['usage_bytes'] as num?)?.toInt(), 'usage_bytes'),
+            projectId: json['project_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'usage_bytes': usageBytes,
-    if (projectId case final value?) 'project_id': value,
-  };
+        'object': object.toJson(),
+        'usage_bytes': usageBytes,
+        if (projectId case final value?) 'project_id': value,
+      };
 }

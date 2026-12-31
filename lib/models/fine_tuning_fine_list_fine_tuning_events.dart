@@ -8,16 +8,22 @@ part of 'fine_tuning_fine.dart';
 class FineTuningJobEvent implements SdkJsonModel {
   /// The object type, which is always "fine_tuning.job.event".
   final FineTuningJobEventObject object;
+
   /// The object identifier.
   final String id;
+
   /// The Unix timestamp (in seconds) for when the fine-tuning job was created.
   final int createdAt;
+
   /// The log level of the event.
   final FineTuningJobEventLevel level;
+
   /// The message of the event.
   final String message;
+
   /// The type of event.
   final FineTuningJobEventType? type;
+
   /// The data associated with the event.
   final Map<String, dynamic>? data;
 
@@ -49,40 +55,65 @@ class FineTuningJobEvent implements SdkJsonModel {
     Object? message = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => FineTuningJobEvent(
-    object: identical(object, sdkOmittedValue) ? this.object : object as FineTuningJobEventObject,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int,
-    level: identical(level, sdkOmittedValue) ? this.level : level as FineTuningJobEventLevel,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as FineTuningJobEventType?,
-    data: identical(data, sdkOmittedValue) ? this.data : data as Map<String, dynamic>?,
-  );
+  }) =>
+      FineTuningJobEvent(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as FineTuningJobEventObject,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int,
+        level: identical(level, sdkOmittedValue)
+            ? this.level
+            : level as FineTuningJobEventLevel,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as FineTuningJobEventType?,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as Map<String, dynamic>?,
+      );
 
-  factory FineTuningJobEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(FineTuningJobEvent(
-    object: sdkRequired<FineTuningJobEventObject>(
-      json['object'] != null ? FineTuningJobEventObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    createdAt: sdkRequired<int>((json['created_at'] as num?)?.toInt(), 'created_at'),
-    level: sdkRequired<FineTuningJobEventLevel>(
-      json['level'] != null ? FineTuningJobEventLevel.fromJson(json['level'] as String) : null,
-      'level',
-    ),
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    type: json['type'] != null ? FineTuningJobEventType.fromJson(json['type'] as String) : null,
-    data: json['data'] == null ? null : json['data'] as Map<String, dynamic>,
-  ), json);
+  factory FineTuningJobEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          FineTuningJobEvent(
+            object: sdkRequired<FineTuningJobEventObject>(
+              json['object'] != null
+                  ? FineTuningJobEventObject.fromJson(json['object'] as String)
+                  : null,
+              'object',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            createdAt: sdkRequired<int>(
+                (json['created_at'] as num?)?.toInt(), 'created_at'),
+            level: sdkRequired<FineTuningJobEventLevel>(
+              json['level'] != null
+                  ? FineTuningJobEventLevel.fromJson(json['level'] as String)
+                  : null,
+              'level',
+            ),
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+            type: json['type'] != null
+                ? FineTuningJobEventType.fromJson(json['type'] as String)
+                : null,
+            data: json['data'] == null
+                ? null
+                : json['data'] as Map<String, dynamic>,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'id': id,
-    'created_at': createdAt,
-    'level': level.toJson(),
-    'message': message,
-    if (type case final value?) 'type': value.toJson(),
-    if (data case final value?) 'data': value,
-  };
+        'object': object.toJson(),
+        'id': id,
+        'created_at': createdAt,
+        'level': level.toJson(),
+        'message': message,
+        if (type case final value?) 'type': value.toJson(),
+        if (data case final value?) 'data': value,
+      };
 }

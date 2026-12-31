@@ -8,6 +8,7 @@ part of 'projects.dart';
 class UpdateProjectServiceAccountBody implements SdkJsonModel {
   /// The updated service account name.
   final String? name;
+
   /// The updated service account role.
   final UpdateProjectServiceAccountBodyRole? role;
 
@@ -21,20 +22,28 @@ class UpdateProjectServiceAccountBody implements SdkJsonModel {
   UpdateProjectServiceAccountBody _copyWith({
     Object? name = sdkOmittedValue,
     Object? role = sdkOmittedValue,
-  }) => UpdateProjectServiceAccountBody(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    role: identical(role, sdkOmittedValue) ? this.role : role as UpdateProjectServiceAccountBodyRole?,
-  );
+  }) =>
+      UpdateProjectServiceAccountBody(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        role: identical(role, sdkOmittedValue)
+            ? this.role
+            : role as UpdateProjectServiceAccountBodyRole?,
+      );
 
   factory UpdateProjectServiceAccountBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(UpdateProjectServiceAccountBody(
-    name: json['name'] as String?,
-    role: json['role'] != null ? UpdateProjectServiceAccountBodyRole.fromJson(json['role'] as String) : null,
-  ), json);
+      sdkKeepRawJson(
+          UpdateProjectServiceAccountBody(
+            name: json['name'] as String?,
+            role: json['role'] != null
+                ? UpdateProjectServiceAccountBodyRole.fromJson(
+                    json['role'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (role case final value?) 'role': value.toJson(),
-  };
+        if (name case final value?) 'name': value,
+        if (role case final value?) 'role': value.toJson(),
+      };
 }

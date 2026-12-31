@@ -14,16 +14,20 @@ class BetaResponseConversation implements SdkJsonModel {
 
   BetaResponseConversation Function({String id}) get copyWith => _copyWith;
 
-  BetaResponseConversation _copyWith({Object? id = sdkOmittedValue}) => BetaResponseConversation(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-  );
+  BetaResponseConversation _copyWith({Object? id = sdkOmittedValue}) =>
+      BetaResponseConversation(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+      );
 
-  factory BetaResponseConversation.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaResponseConversation(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-  ), json);
+  factory BetaResponseConversation.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponseConversation(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-  };
+        'id': id,
+      };
 }

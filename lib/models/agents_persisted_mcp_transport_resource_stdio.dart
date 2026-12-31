@@ -8,12 +8,16 @@ part of 'agents_persisted.dart';
 class PersistedMcpTransportResourceStdio implements SdkJsonModel {
   /// The type of the object. Always `stdio`.
   final PersistedMcpTransportResourceStdioType type;
+
   /// The command used to start the MCP server.
   final String command;
+
   /// Arguments passed to the MCP server command.
   final List<String> args;
+
   /// The working directory used to start the MCP server.
   final String cwd;
+
   /// Environment variable names inherited from the execution environment.
   final List<String> envVars;
 
@@ -39,32 +43,50 @@ class PersistedMcpTransportResourceStdio implements SdkJsonModel {
     Object? args = sdkOmittedValue,
     Object? cwd = sdkOmittedValue,
     Object? envVars = sdkOmittedValue,
-  }) => PersistedMcpTransportResourceStdio(
-    type: identical(type, sdkOmittedValue) ? this.type : type as PersistedMcpTransportResourceStdioType,
-    command: identical(command, sdkOmittedValue) ? this.command : command as String,
-    args: identical(args, sdkOmittedValue) ? this.args : args as List<String>,
-    cwd: identical(cwd, sdkOmittedValue) ? this.cwd : cwd as String,
-    envVars: identical(envVars, sdkOmittedValue) ? this.envVars : envVars as List<String>,
-  );
+  }) =>
+      PersistedMcpTransportResourceStdio(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as PersistedMcpTransportResourceStdioType,
+        command: identical(command, sdkOmittedValue)
+            ? this.command
+            : command as String,
+        args:
+            identical(args, sdkOmittedValue) ? this.args : args as List<String>,
+        cwd: identical(cwd, sdkOmittedValue) ? this.cwd : cwd as String,
+        envVars: identical(envVars, sdkOmittedValue)
+            ? this.envVars
+            : envVars as List<String>,
+      );
 
-  factory PersistedMcpTransportResourceStdio.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PersistedMcpTransportResourceStdio(
-    type: sdkRequired<PersistedMcpTransportResourceStdioType>(
-      json['type'] != null ? PersistedMcpTransportResourceStdioType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    command: sdkRequired<String>(json['command'] as String?, 'command'),
-    args: sdkRequired<List<String>>((json['args'] as List?)?.map((e) => e as String).toList(), 'args'),
-    cwd: sdkRequired<String>(json['cwd'] as String?, 'cwd'),
-    envVars: sdkRequired<List<String>>((json['env_vars'] as List?)?.map((e) => e as String).toList(), 'env_vars'),
-  ), json);
+  factory PersistedMcpTransportResourceStdio.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PersistedMcpTransportResourceStdio(
+            type: sdkRequired<PersistedMcpTransportResourceStdioType>(
+              json['type'] != null
+                  ? PersistedMcpTransportResourceStdioType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            command: sdkRequired<String>(json['command'] as String?, 'command'),
+            args: sdkRequired<List<String>>(
+                (json['args'] as List?)?.map((e) => e as String).toList(),
+                'args'),
+            cwd: sdkRequired<String>(json['cwd'] as String?, 'cwd'),
+            envVars: sdkRequired<List<String>>(
+                (json['env_vars'] as List?)?.map((e) => e as String).toList(),
+                'env_vars'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'command': command,
-    'args': args,
-    'cwd': cwd,
-    'env_vars': envVars,
-  };
+        'type': type.toJson(),
+        'command': command,
+        'args': args,
+        'cwd': cwd,
+        'env_vars': envVars,
+      };
 }

@@ -10,27 +10,37 @@ class WebSearchToolFilters implements SdkJsonModel {
   /// Subdomains of the provided domains are allowed as well.
   /// Example: `["pubmed.ncbi.nlm.nih.gov"]`
   final List<String>? allowedDomains;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
   const WebSearchToolFilters({this.allowedDomains, this.clear = const {}});
 
-  WebSearchToolFilters Function({List<String>? allowedDomains}) get copyWith => _copyWith;
+  WebSearchToolFilters Function({List<String>? allowedDomains}) get copyWith =>
+      _copyWith;
 
-  WebSearchToolFilters _copyWith({Object? allowedDomains = sdkOmittedValue}) => WebSearchToolFilters(
-    allowedDomains: identical(allowedDomains, sdkOmittedValue) ? this.allowedDomains : allowedDomains as List<String>?,
-    clear: clear,
-  );
+  WebSearchToolFilters _copyWith({Object? allowedDomains = sdkOmittedValue}) =>
+      WebSearchToolFilters(
+        allowedDomains: identical(allowedDomains, sdkOmittedValue)
+            ? this.allowedDomains
+            : allowedDomains as List<String>?,
+        clear: clear,
+      );
 
-  factory WebSearchToolFilters.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebSearchToolFilters(
-    allowedDomains: (json['allowed_domains'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory WebSearchToolFilters.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebSearchToolFilters(
+            allowedDomains: (json['allowed_domains'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'allowed_domains'}),
-    if (allowedDomains case final value?) 'allowed_domains': value,
-  };
+        ...sdkClearedFields(clear, const {'allowed_domains'}),
+        if (allowedDomains case final value?) 'allowed_domains': value,
+      };
 }
 
 /// Search the Internet for sources related to the prompt. Learn more about the
@@ -38,18 +48,23 @@ class WebSearchToolFilters implements SdkJsonModel {
 class WebSearchTool implements SdkJsonModel {
   /// The type of the web search tool. One of `web_search` or `web_search_2025_08_26`.
   final WebSearchToolType type;
+
   /// Allow live internet access for web search. Defaults to true when omitted. When false, the web search tool runs in
   /// offline/cache-only mode and will not fetch new external content.
   final bool? externalWebAccess;
+
   /// Filters for the search.
   final WebSearchToolFilters? filters;
+
   /// The approximate location of the user. If omitted or null, defaults to the
   /// United States. To avoid this fallback, pass `{"type": "approximate"}` without
   /// location fields. To localize results, provide the relevant location fields.
   final WebSearchApproximateLocation? userLocation;
+
   /// High level guidance for the amount of context window space to use for the search. One of `low`, `medium`, or
   /// `high`. `medium` is the default.
   final WebSearchToolSearchContextSize? searchContextSize;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -76,46 +91,67 @@ class WebSearchTool implements SdkJsonModel {
     Object? filters = sdkOmittedValue,
     Object? userLocation = sdkOmittedValue,
     Object? searchContextSize = sdkOmittedValue,
-  }) => WebSearchTool(
-    type: identical(type, sdkOmittedValue) ? this.type : type as WebSearchToolType,
-    externalWebAccess: identical(
-      externalWebAccess,
-      sdkOmittedValue,
-    ) ? this.externalWebAccess : externalWebAccess as bool?,
-    filters: identical(filters, sdkOmittedValue) ? this.filters : filters as WebSearchToolFilters?,
-    userLocation: identical(
-      userLocation,
-      sdkOmittedValue,
-    ) ? this.userLocation : userLocation as WebSearchApproximateLocation?,
-    searchContextSize: identical(
-      searchContextSize,
-      sdkOmittedValue,
-    ) ? this.searchContextSize : searchContextSize as WebSearchToolSearchContextSize?,
-    clear: clear,
-  );
+  }) =>
+      WebSearchTool(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as WebSearchToolType,
+        externalWebAccess: identical(
+          externalWebAccess,
+          sdkOmittedValue,
+        )
+            ? this.externalWebAccess
+            : externalWebAccess as bool?,
+        filters: identical(filters, sdkOmittedValue)
+            ? this.filters
+            : filters as WebSearchToolFilters?,
+        userLocation: identical(
+          userLocation,
+          sdkOmittedValue,
+        )
+            ? this.userLocation
+            : userLocation as WebSearchApproximateLocation?,
+        searchContextSize: identical(
+          searchContextSize,
+          sdkOmittedValue,
+        )
+            ? this.searchContextSize
+            : searchContextSize as WebSearchToolSearchContextSize?,
+        clear: clear,
+      );
 
-  factory WebSearchTool.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebSearchTool(
-    type: sdkRequired<WebSearchToolType>(
-      json['type'] != null ? WebSearchToolType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    externalWebAccess: json['external_web_access'] as bool?,
-    filters: json['filters'] != null ? WebSearchToolFilters.fromJson(json['filters'] as Map<String, dynamic>) : null,
-    userLocation: json['user_location'] != null ? WebSearchApproximateLocation.fromJson(
-      json['user_location'] as Map<String, dynamic>
-    ) : null,
-    searchContextSize: json['search_context_size'] != null
-      ? WebSearchToolSearchContextSize.fromJson(json['search_context_size'] as String)
-      : null,
-  ), json);
+  factory WebSearchTool.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      WebSearchTool(
+        type: sdkRequired<WebSearchToolType>(
+          json['type'] != null
+              ? WebSearchToolType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+        externalWebAccess: json['external_web_access'] as bool?,
+        filters: json['filters'] != null
+            ? WebSearchToolFilters.fromJson(
+                json['filters'] as Map<String, dynamic>)
+            : null,
+        userLocation: json['user_location'] != null
+            ? WebSearchApproximateLocation.fromJson(
+                json['user_location'] as Map<String, dynamic>)
+            : null,
+        searchContextSize: json['search_context_size'] != null
+            ? WebSearchToolSearchContextSize.fromJson(
+                json['search_context_size'] as String)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'filters', 'user_location'}),
-    'type': type.toJson(),
-    if (externalWebAccess case final value?) 'external_web_access': value,
-    if (filters case final value?) 'filters': value.toJson(),
-    if (userLocation case final value?) 'user_location': value.toJson(),
-    if (searchContextSize case final value?) 'search_context_size': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'filters', 'user_location'}),
+        'type': type.toJson(),
+        if (externalWebAccess case final value?) 'external_web_access': value,
+        if (filters case final value?) 'filters': value.toJson(),
+        if (userLocation case final value?) 'user_location': value.toJson(),
+        if (searchContextSize case final value?)
+          'search_context_size': value.toJson(),
+      };
 }

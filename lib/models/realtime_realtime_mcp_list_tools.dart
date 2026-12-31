@@ -8,14 +8,21 @@ part of 'realtime_realtime.dart';
 class RealtimeMCPListTools implements SdkJsonModel {
   /// The type of the item. Always `mcp_list_tools`.
   final RealtimeMCPListToolsType type;
+
   /// The unique ID of the list.
   final String? id;
+
   /// The label of the MCP server.
   final String serverLabel;
+
   /// The tools available on the server.
   final List<MCPListToolsTool> tools;
 
-  const RealtimeMCPListTools({required this.type, this.id, required this.serverLabel, required this.tools});
+  const RealtimeMCPListTools(
+      {required this.type,
+      this.id,
+      required this.serverLabel,
+      required this.tools});
 
   RealtimeMCPListTools Function({
     RealtimeMCPListToolsType type,
@@ -29,31 +36,47 @@ class RealtimeMCPListTools implements SdkJsonModel {
     Object? id = sdkOmittedValue,
     Object? serverLabel = sdkOmittedValue,
     Object? tools = sdkOmittedValue,
-  }) => RealtimeMCPListTools(
-    type: identical(type, sdkOmittedValue) ? this.type : type as RealtimeMCPListToolsType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    serverLabel: identical(serverLabel, sdkOmittedValue) ? this.serverLabel : serverLabel as String,
-    tools: identical(tools, sdkOmittedValue) ? this.tools : tools as List<MCPListToolsTool>,
-  );
+  }) =>
+      RealtimeMCPListTools(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RealtimeMCPListToolsType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        serverLabel: identical(serverLabel, sdkOmittedValue)
+            ? this.serverLabel
+            : serverLabel as String,
+        tools: identical(tools, sdkOmittedValue)
+            ? this.tools
+            : tools as List<MCPListToolsTool>,
+      );
 
-  factory RealtimeMCPListTools.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RealtimeMCPListTools(
-    type: sdkRequired<RealtimeMCPListToolsType>(
-      json['type'] != null ? RealtimeMCPListToolsType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: json['id'] as String?,
-    serverLabel: sdkRequired<String>(json['server_label'] as String?, 'server_label'),
-    tools: sdkRequired<List<MCPListToolsTool>>(
-      (json['tools'] as List?)?.map((e) => MCPListToolsTool.fromJson(e as Map<String, dynamic>)).toList(),
-      'tools',
-    ),
-  ), json);
+  factory RealtimeMCPListTools.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeMCPListTools(
+            type: sdkRequired<RealtimeMCPListToolsType>(
+              json['type'] != null
+                  ? RealtimeMCPListToolsType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: json['id'] as String?,
+            serverLabel: sdkRequired<String>(
+                json['server_label'] as String?, 'server_label'),
+            tools: sdkRequired<List<MCPListToolsTool>>(
+              (json['tools'] as List?)
+                  ?.map((e) =>
+                      MCPListToolsTool.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'tools',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (id case final value?) 'id': value,
-    'server_label': serverLabel,
-    'tools': tools.map((item) => item.toJson()).toList(),
-  };
+        'type': type.toJson(),
+        if (id case final value?) 'id': value,
+        'server_label': serverLabel,
+        'tools': tools.map((item) => item.toJson()).toList(),
+      };
 }

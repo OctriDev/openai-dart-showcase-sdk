@@ -11,33 +11,39 @@ class CreateModerationRequestInputItemImageUrlImageUrl implements SdkJsonModel {
 
   const CreateModerationRequestInputItemImageUrlImageUrl({required this.url});
 
-  CreateModerationRequestInputItemImageUrlImageUrl Function({String url}) get copyWith => _copyWith;
+  CreateModerationRequestInputItemImageUrlImageUrl Function({String url})
+      get copyWith => _copyWith;
 
   CreateModerationRequestInputItemImageUrlImageUrl _copyWith(
-    {Object? url = sdkOmittedValue}
-  ) => CreateModerationRequestInputItemImageUrlImageUrl(
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-  );
+          {Object? url = sdkOmittedValue}) =>
+      CreateModerationRequestInputItemImageUrlImageUrl(
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+      );
 
-  factory CreateModerationRequestInputItemImageUrlImageUrl.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateModerationRequestInputItemImageUrlImageUrl(
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+  factory CreateModerationRequestInputItemImageUrlImageUrl.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateModerationRequestInputItemImageUrlImageUrl(
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'url': url,
-  };
+        'url': url,
+      };
 }
 
 /// An object describing an image to classify.
 class CreateModerationRequestInputItemImageUrl implements SdkJsonModel {
   /// Always `image_url`.
   final CreateModerationRequestInputItemImageUrlType type;
+
   /// Contains either an image URL or a data URL for a base64 encoded image.
   final CreateModerationRequestInputItemImageUrlImageUrl imageUrl;
 
-  const CreateModerationRequestInputItemImageUrl({required this.type, required this.imageUrl});
+  const CreateModerationRequestInputItemImageUrl(
+      {required this.type, required this.imageUrl});
 
   CreateModerationRequestInputItemImageUrl Function({
     CreateModerationRequestInputItemImageUrlType type,
@@ -47,43 +53,58 @@ class CreateModerationRequestInputItemImageUrl implements SdkJsonModel {
   CreateModerationRequestInputItemImageUrl _copyWith({
     Object? type = sdkOmittedValue,
     Object? imageUrl = sdkOmittedValue,
-  }) => CreateModerationRequestInputItemImageUrl(
-    type: identical(type, sdkOmittedValue) ? this.type : type as CreateModerationRequestInputItemImageUrlType,
-    imageUrl: identical(
-      imageUrl,
-      sdkOmittedValue,
-    ) ? this.imageUrl : imageUrl as CreateModerationRequestInputItemImageUrlImageUrl,
-  );
+  }) =>
+      CreateModerationRequestInputItemImageUrl(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as CreateModerationRequestInputItemImageUrlType,
+        imageUrl: identical(
+          imageUrl,
+          sdkOmittedValue,
+        )
+            ? this.imageUrl
+            : imageUrl as CreateModerationRequestInputItemImageUrlImageUrl,
+      );
 
-  factory CreateModerationRequestInputItemImageUrl.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateModerationRequestInputItemImageUrl(
-    type: sdkRequired<CreateModerationRequestInputItemImageUrlType>(
-      json['type'] != null ? CreateModerationRequestInputItemImageUrlType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    imageUrl: sdkRequired<CreateModerationRequestInputItemImageUrlImageUrl>(
-      json['image_url'] != null ? CreateModerationRequestInputItemImageUrlImageUrl.fromJson(
-        json['image_url'] as Map<String, dynamic>
-      ) : null,
-      'image_url',
-    ),
-  ), json);
+  factory CreateModerationRequestInputItemImageUrl.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateModerationRequestInputItemImageUrl(
+            type: sdkRequired<CreateModerationRequestInputItemImageUrlType>(
+              json['type'] != null
+                  ? CreateModerationRequestInputItemImageUrlType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            imageUrl:
+                sdkRequired<CreateModerationRequestInputItemImageUrlImageUrl>(
+              json['image_url'] != null
+                  ? CreateModerationRequestInputItemImageUrlImageUrl.fromJson(
+                      json['image_url'] as Map<String, dynamic>)
+                  : null,
+              'image_url',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'image_url': imageUrl.toJson(),
-  };
+        'type': type.toJson(),
+        'image_url': imageUrl.toJson(),
+      };
 }
 
 /// An object describing text to classify.
 class CreateModerationRequestInputItemText implements SdkJsonModel {
   /// Always `text`.
   final CreateModerationRequestInputItemTextType type;
+
   /// A string of text to classify.
   final String text;
 
-  const CreateModerationRequestInputItemText({required this.type, required this.text});
+  const CreateModerationRequestInputItemText(
+      {required this.type, required this.text});
 
   CreateModerationRequestInputItemText Function({
     CreateModerationRequestInputItemTextType type,
@@ -93,25 +114,34 @@ class CreateModerationRequestInputItemText implements SdkJsonModel {
   CreateModerationRequestInputItemText _copyWith({
     Object? type = sdkOmittedValue,
     Object? text = sdkOmittedValue,
-  }) => CreateModerationRequestInputItemText(
-    type: identical(type, sdkOmittedValue) ? this.type : type as CreateModerationRequestInputItemTextType,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String,
-  );
+  }) =>
+      CreateModerationRequestInputItemText(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as CreateModerationRequestInputItemTextType,
+        text: identical(text, sdkOmittedValue) ? this.text : text as String,
+      );
 
-  factory CreateModerationRequestInputItemText.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateModerationRequestInputItemText(
-    type: sdkRequired<CreateModerationRequestInputItemTextType>(
-      json['type'] != null ? CreateModerationRequestInputItemTextType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    text: sdkRequired<String>(json['text'] as String?, 'text'),
-  ), json);
+  factory CreateModerationRequestInputItemText.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateModerationRequestInputItemText(
+            type: sdkRequired<CreateModerationRequestInputItemTextType>(
+              json['type'] != null
+                  ? CreateModerationRequestInputItemTextType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            text: sdkRequired<String>(json['text'] as String?, 'text'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'text': text,
-  };
+        'type': type.toJson(),
+        'text': text,
+      };
 }
 
 sealed class CreateModerationRequestInputItem extends SdkUnion {
@@ -120,35 +150,44 @@ sealed class CreateModerationRequestInputItem extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = CreateModerationRequestInputItemImageUrl.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return CreateModerationRequestInputItemImageUrlModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return CreateModerationRequestInputItemImageUrlModel(value);
+        }
       } catch (_) {}
       try {
         final value = CreateModerationRequestInputItemText.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return CreateModerationRequestInputItemTextModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return CreateModerationRequestInputItemTextModel(value);
+        }
       } catch (_) {}
     }
     try {
       return CreateModerationRequestInputItemImageUrlModel(
-        CreateModerationRequestInputItemImageUrl.fromJson(json as Map<String, dynamic>)
-      );
+          CreateModerationRequestInputItemImageUrl.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return CreateModerationRequestInputItemTextModel(
-        CreateModerationRequestInputItemText.fromJson(json as Map<String, dynamic>)
-      );
+          CreateModerationRequestInputItemText.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    throw FormatException("No variant matched for CreateModerationRequestInputItem");
+    throw FormatException(
+        "No variant matched for CreateModerationRequestInputItem");
   }
 }
 
-final class CreateModerationRequestInputItemImageUrlModel extends CreateModerationRequestInputItem {
+final class CreateModerationRequestInputItemImageUrlModel
+    extends CreateModerationRequestInputItem {
   final CreateModerationRequestInputItemImageUrl value;
   const CreateModerationRequestInputItemImageUrlModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateModerationRequestInputItemTextModel extends CreateModerationRequestInputItem {
+final class CreateModerationRequestInputItemTextModel
+    extends CreateModerationRequestInputItem {
   final CreateModerationRequestInputItemText value;
   const CreateModerationRequestInputItemTextModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

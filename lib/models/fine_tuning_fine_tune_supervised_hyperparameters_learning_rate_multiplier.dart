@@ -4,29 +4,39 @@
 part of 'fine_tuning_fine.dart';
 
 // fine_tuning_fine domain models
-sealed class FineTuneSupervisedHyperparametersLearningRateMultiplier extends SdkUnion {
+sealed class FineTuneSupervisedHyperparametersLearningRateMultiplier
+    extends SdkUnion {
   const FineTuneSupervisedHyperparametersLearningRateMultiplier();
-  factory FineTuneSupervisedHyperparametersLearningRateMultiplier.fromJson(Object? json) {
-    if (json is num) { return FineTuneSupervisedHyperparametersLearningRateMultiplierDouble(json.toDouble()); }
+  factory FineTuneSupervisedHyperparametersLearningRateMultiplier.fromJson(
+      Object? json) {
+    if (json is num) {
+      return FineTuneSupervisedHyperparametersLearningRateMultiplierDouble(
+          json.toDouble());
+    }
     try {
       return FineTuneSupervisedHyperparametersLearningRateMultiplierAutoModel(
-        FineTuneSupervisedHyperparametersLearningRateMultiplierAuto.fromJson(json as String)
-      );
+          FineTuneSupervisedHyperparametersLearningRateMultiplierAuto.fromJson(
+              json as String));
     } catch (_) {}
-    throw FormatException("No variant matched for FineTuneSupervisedHyperparametersLearningRateMultiplier");
+    throw FormatException(
+        "No variant matched for FineTuneSupervisedHyperparametersLearningRateMultiplier");
   }
 }
 
 final class FineTuneSupervisedHyperparametersLearningRateMultiplierAutoModel
-  extends FineTuneSupervisedHyperparametersLearningRateMultiplier {
+    extends FineTuneSupervisedHyperparametersLearningRateMultiplier {
   final FineTuneSupervisedHyperparametersLearningRateMultiplierAuto value;
-  const FineTuneSupervisedHyperparametersLearningRateMultiplierAutoModel(this.value);
-  @override Object? toJson() => value.toJson();
+  const FineTuneSupervisedHyperparametersLearningRateMultiplierAutoModel(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class FineTuneSupervisedHyperparametersLearningRateMultiplierDouble
-  extends FineTuneSupervisedHyperparametersLearningRateMultiplier {
+    extends FineTuneSupervisedHyperparametersLearningRateMultiplier {
   final double value;
-  const FineTuneSupervisedHyperparametersLearningRateMultiplierDouble(this.value);
-  @override Object? toJson() => value;
+  const FineTuneSupervisedHyperparametersLearningRateMultiplierDouble(
+      this.value);
+  @override
+  Object? toJson() => value;
 }

@@ -8,6 +8,7 @@ part of 'shared.dart';
 class DragParam implements SdkJsonModel {
   /// Specifies the event type. For a drag action, this property is always set to `drag`.
   final DragParamType type;
+
   /// An array of coordinates representing the path of the drag action. Coordinates will appear as an array of objects,
   /// eg
   /// ```
@@ -17,43 +18,65 @@ class DragParam implements SdkJsonModel {
   /// ]
   /// ```
   final List<CoordParam> path;
+
   /// The keys being held while dragging the mouse.
   final List<String>? keys;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const DragParam({required this.type, required this.path, this.keys, this.clear = const {}});
+  const DragParam(
+      {required this.type,
+      required this.path,
+      this.keys,
+      this.clear = const {}});
 
-  DragParam Function({DragParamType type, List<CoordParam> path, List<String>? keys}) get copyWith => _copyWith;
+  DragParam Function(
+      {DragParamType type,
+      List<CoordParam> path,
+      List<String>? keys}) get copyWith => _copyWith;
 
   DragParam _copyWith({
     Object? type = sdkOmittedValue,
     Object? path = sdkOmittedValue,
     Object? keys = sdkOmittedValue,
-  }) => DragParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as DragParamType,
-    path: identical(path, sdkOmittedValue) ? this.path : path as List<CoordParam>,
-    keys: identical(keys, sdkOmittedValue) ? this.keys : keys as List<String>?,
-    clear: clear,
-  );
+  }) =>
+      DragParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as DragParamType,
+        path: identical(path, sdkOmittedValue)
+            ? this.path
+            : path as List<CoordParam>,
+        keys: identical(keys, sdkOmittedValue)
+            ? this.keys
+            : keys as List<String>?,
+        clear: clear,
+      );
 
-  factory DragParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DragParam(
-    type: sdkRequired<DragParamType>(
-      json['type'] != null ? DragParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    path: sdkRequired<List<CoordParam>>(
-      (json['path'] as List?)?.map((e) => CoordParam.fromJson(e as Map<String, dynamic>)).toList(),
-      'path',
-    ),
-    keys: (json['keys'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory DragParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      DragParam(
+        type: sdkRequired<DragParamType>(
+          json['type'] != null
+              ? DragParamType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+        path: sdkRequired<List<CoordParam>>(
+          (json['path'] as List?)
+              ?.map((e) => CoordParam.fromJson(e as Map<String, dynamic>))
+              .toList(),
+          'path',
+        ),
+        keys: (json['keys'] as List?)?.map((e) => e as String).toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'keys'}),
-    'type': type.toJson(),
-    'path': path.map((item) => item.toJson()).toList(),
-    if (keys case final value?) 'keys': value,
-  };
+        ...sdkClearedFields(clear, const {'keys'}),
+        'type': type.toJson(),
+        'path': path.map((item) => item.toJson()).toList(),
+        if (keys case final value?) 'keys': value,
+      };
 }

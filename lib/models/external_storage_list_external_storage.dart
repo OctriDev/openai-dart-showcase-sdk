@@ -8,12 +8,16 @@ part of 'external_storage.dart';
 class ExternalStorageListResource implements SdkJsonModel {
   /// Required enumerated value serialized in the `object` wire field.
   final ExternalStorageListResourceObject object;
+
   /// Required array value serialized in the `data` wire field.
   final List<ExternalStorageResponse> data;
+
   /// Required `string` value serialized in the `first_id` wire field.
   final String? firstId;
+
   /// Required `string` value serialized in the `last_id` wire field.
   final String? lastId;
+
   /// Required `boolean` value serialized in the `has_more` wire field.
   final bool hasMore;
 
@@ -39,56 +43,79 @@ class ExternalStorageListResource implements SdkJsonModel {
     Object? firstId = sdkOmittedValue,
     Object? lastId = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
-  }) => ExternalStorageListResource(
-    object: identical(object, sdkOmittedValue) ? this.object : object as ExternalStorageListResourceObject,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<ExternalStorageResponse>,
-    firstId: identical(firstId, sdkOmittedValue) ? this.firstId : firstId as String?,
-    lastId: identical(lastId, sdkOmittedValue) ? this.lastId : lastId as String?,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool,
-  );
+  }) =>
+      ExternalStorageListResource(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as ExternalStorageListResourceObject,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<ExternalStorageResponse>,
+        firstId: identical(firstId, sdkOmittedValue)
+            ? this.firstId
+            : firstId as String?,
+        lastId: identical(lastId, sdkOmittedValue)
+            ? this.lastId
+            : lastId as String?,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool,
+      );
 
-  factory ExternalStorageListResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ExternalStorageListResource(
-    object: sdkRequired<ExternalStorageListResourceObject>(
-      json['object'] != null ? ExternalStorageListResourceObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    data: sdkRequired<List<ExternalStorageResponse>>(
-      (json['data'] as List?)?.map((e) => ExternalStorageResponse.fromJson(e as Map<String, dynamic>)).toList(),
-      'data',
-    ),
-    firstId: json['first_id'] as String?,
-    lastId: json['last_id'] as String?,
-    hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
-  ), json);
+  factory ExternalStorageListResource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ExternalStorageListResource(
+            object: sdkRequired<ExternalStorageListResourceObject>(
+              json['object'] != null
+                  ? ExternalStorageListResourceObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            data: sdkRequired<List<ExternalStorageResponse>>(
+              (json['data'] as List?)
+                  ?.map((e) => ExternalStorageResponse.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'data',
+            ),
+            firstId: json['first_id'] as String?,
+            lastId: json['last_id'] as String?,
+            hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'data': data.map((item) => item.toJson()).toList(),
-    'first_id': firstId,
-    'last_id': lastId,
-    'has_more': hasMore,
-  };
+        'object': object.toJson(),
+        'data': data.map((item) => item.toJson()).toList(),
+        'first_id': firstId,
+        'last_id': lastId,
+        'has_more': hasMore,
+      };
 }
 
 /// Typed representation of the `ExternalStorageOrder` API schema.
 final class ExternalStorageOrder {
-
   final String value;
 
   const ExternalStorageOrder._(this.value);
 
-  factory ExternalStorageOrder.fromJson(String value) => ExternalStorageOrder._(value);
+  factory ExternalStorageOrder.fromJson(String value) =>
+      ExternalStorageOrder._(value);
 
   static const asc = ExternalStorageOrder._('asc');
   static const desc = ExternalStorageOrder._('desc');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ExternalStorageOrder && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ExternalStorageOrder && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

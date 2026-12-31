@@ -8,14 +8,21 @@ part of 'agents_session_event.dart';
 class SessionEventError implements SdkJsonModel {
   /// The type of the object. Always `error`.
   final SessionEventErrorType type;
+
   /// The unique ID of the event.
   final String eventId;
+
   /// The ID of the session associated with the event.
   final String sessionId;
+
   /// The error that occurred.
   final SessionErrorResource error;
 
-  const SessionEventError({required this.type, required this.eventId, required this.sessionId, required this.error});
+  const SessionEventError(
+      {required this.type,
+      required this.eventId,
+      required this.sessionId,
+      required this.error});
 
   SessionEventError Function({
     SessionEventErrorType type,
@@ -29,31 +36,50 @@ class SessionEventError implements SdkJsonModel {
     Object? eventId = sdkOmittedValue,
     Object? sessionId = sdkOmittedValue,
     Object? error = sdkOmittedValue,
-  }) => SessionEventError(
-    type: identical(type, sdkOmittedValue) ? this.type : type as SessionEventErrorType,
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String,
-    sessionId: identical(sessionId, sdkOmittedValue) ? this.sessionId : sessionId as String,
-    error: identical(error, sdkOmittedValue) ? this.error : error as SessionErrorResource,
-  );
+  }) =>
+      SessionEventError(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as SessionEventErrorType,
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String,
+        sessionId: identical(sessionId, sdkOmittedValue)
+            ? this.sessionId
+            : sessionId as String,
+        error: identical(error, sdkOmittedValue)
+            ? this.error
+            : error as SessionErrorResource,
+      );
 
-  factory SessionEventError.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SessionEventError(
-    type: sdkRequired<SessionEventErrorType>(
-      json['type'] != null ? SessionEventErrorType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    eventId: sdkRequired<String>(json['event_id'] as String?, 'event_id'),
-    sessionId: sdkRequired<String>(json['session_id'] as String?, 'session_id'),
-    error: sdkRequired<SessionErrorResource>(
-      json['error'] != null ? SessionErrorResource.fromJson(json['error'] as Map<String, dynamic>) : null,
-      'error',
-    ),
-  ), json);
+  factory SessionEventError.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SessionEventError(
+            type: sdkRequired<SessionEventErrorType>(
+              json['type'] != null
+                  ? SessionEventErrorType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            eventId:
+                sdkRequired<String>(json['event_id'] as String?, 'event_id'),
+            sessionId: sdkRequired<String>(
+                json['session_id'] as String?, 'session_id'),
+            error: sdkRequired<SessionErrorResource>(
+              json['error'] != null
+                  ? SessionErrorResource.fromJson(
+                      json['error'] as Map<String, dynamic>)
+                  : null,
+              'error',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'event_id': eventId,
-    'session_id': sessionId,
-    'error': error.toJson(),
-  };
+        'type': type.toJson(),
+        'event_id': eventId,
+        'session_id': sessionId,
+        'error': error.toJson(),
+      };
 }

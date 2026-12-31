@@ -12,10 +12,12 @@ part of 'realtime_realtime_client.dart';
 class RealtimeClientEventInputAudioBufferCommit implements SdkJsonModel {
   /// Optional client-generated ID used to identify this event.
   final String? eventId;
+
   /// The event type, must be `input_audio_buffer.commit`.
   final RealtimeClientEventInputAudioBufferCommitType type;
 
-  const RealtimeClientEventInputAudioBufferCommit({this.eventId, required this.type});
+  const RealtimeClientEventInputAudioBufferCommit(
+      {this.eventId, required this.type});
 
   RealtimeClientEventInputAudioBufferCommit Function({
     String? eventId,
@@ -25,23 +27,34 @@ class RealtimeClientEventInputAudioBufferCommit implements SdkJsonModel {
   RealtimeClientEventInputAudioBufferCommit _copyWith({
     Object? eventId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => RealtimeClientEventInputAudioBufferCommit(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RealtimeClientEventInputAudioBufferCommitType,
-  );
+  }) =>
+      RealtimeClientEventInputAudioBufferCommit(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RealtimeClientEventInputAudioBufferCommitType,
+      );
 
-  factory RealtimeClientEventInputAudioBufferCommit.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeClientEventInputAudioBufferCommit(
-    eventId: json['event_id'] as String?,
-    type: sdkRequired<RealtimeClientEventInputAudioBufferCommitType>(
-      json['type'] != null ? RealtimeClientEventInputAudioBufferCommitType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory RealtimeClientEventInputAudioBufferCommit.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeClientEventInputAudioBufferCommit(
+            eventId: json['event_id'] as String?,
+            type: sdkRequired<RealtimeClientEventInputAudioBufferCommitType>(
+              json['type'] != null
+                  ? RealtimeClientEventInputAudioBufferCommitType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (eventId case final value?) 'event_id': value,
-    'type': type.toJson(),
-  };
+        if (eventId case final value?) 'event_id': value,
+        'type': type.toJson(),
+      };
 }

@@ -8,14 +8,17 @@ part of 'responses_beta.dart';
 class BetaRankingOptions implements SdkJsonModel {
   /// The ranker to use for the file search.
   final BetaRankerVersionType? ranker;
+
   /// The score threshold for the file search, a number between 0 and 1. Numbers closer to 1 will attempt to return only
   /// the most relevant results, but may return fewer results.
   final double? scoreThreshold;
+
   /// Weights that control how reciprocal rank fusion balances semantic embedding matches versus sparse keyword matches
   /// when hybrid search is enabled.
   final BetaHybridSearchOptions? hybridSearch;
 
-  const BetaRankingOptions({this.ranker, this.scoreThreshold, this.hybridSearch});
+  const BetaRankingOptions(
+      {this.ranker, this.scoreThreshold, this.hybridSearch});
 
   BetaRankingOptions Function({
     BetaRankerVersionType? ranker,
@@ -27,27 +30,40 @@ class BetaRankingOptions implements SdkJsonModel {
     Object? ranker = sdkOmittedValue,
     Object? scoreThreshold = sdkOmittedValue,
     Object? hybridSearch = sdkOmittedValue,
-  }) => BetaRankingOptions(
-    ranker: identical(ranker, sdkOmittedValue) ? this.ranker : ranker as BetaRankerVersionType?,
-    scoreThreshold: identical(scoreThreshold, sdkOmittedValue) ? this.scoreThreshold : scoreThreshold as double?,
-    hybridSearch: identical(
-      hybridSearch,
-      sdkOmittedValue,
-    ) ? this.hybridSearch : hybridSearch as BetaHybridSearchOptions?,
-  );
+  }) =>
+      BetaRankingOptions(
+        ranker: identical(ranker, sdkOmittedValue)
+            ? this.ranker
+            : ranker as BetaRankerVersionType?,
+        scoreThreshold: identical(scoreThreshold, sdkOmittedValue)
+            ? this.scoreThreshold
+            : scoreThreshold as double?,
+        hybridSearch: identical(
+          hybridSearch,
+          sdkOmittedValue,
+        )
+            ? this.hybridSearch
+            : hybridSearch as BetaHybridSearchOptions?,
+      );
 
-  factory BetaRankingOptions.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaRankingOptions(
-    ranker: json['ranker'] != null ? BetaRankerVersionType.fromJson(json['ranker'] as String) : null,
-    scoreThreshold: (json['score_threshold'] as num?)?.toDouble(),
-    hybridSearch: json['hybrid_search'] != null ? BetaHybridSearchOptions.fromJson(
-      json['hybrid_search'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory BetaRankingOptions.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaRankingOptions(
+            ranker: json['ranker'] != null
+                ? BetaRankerVersionType.fromJson(json['ranker'] as String)
+                : null,
+            scoreThreshold: (json['score_threshold'] as num?)?.toDouble(),
+            hybridSearch: json['hybrid_search'] != null
+                ? BetaHybridSearchOptions.fromJson(
+                    json['hybrid_search'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (ranker case final value?) 'ranker': value.toJson(),
-    if (scoreThreshold case final value?) 'score_threshold': value,
-    if (hybridSearch case final value?) 'hybrid_search': value.toJson(),
-  };
+        if (ranker case final value?) 'ranker': value.toJson(),
+        if (scoreThreshold case final value?) 'score_threshold': value,
+        if (hybridSearch case final value?) 'hybrid_search': value.toJson(),
+      };
 }

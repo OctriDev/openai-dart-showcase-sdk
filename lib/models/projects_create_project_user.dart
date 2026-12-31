@@ -8,39 +8,51 @@ part of 'projects.dart';
 class ProjectUserCreateRequest implements SdkJsonModel {
   /// The ID of the user.
   final String? userId;
+
   /// Email of the user to add.
   final String? email;
+
   /// `owner` or `member`
   final String role;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const ProjectUserCreateRequest({this.userId, this.email, required this.role, this.clear = const {}});
+  const ProjectUserCreateRequest(
+      {this.userId, this.email, required this.role, this.clear = const {}});
 
-  ProjectUserCreateRequest Function({String? userId, String? email, String role}) get copyWith => _copyWith;
+  ProjectUserCreateRequest Function(
+      {String? userId, String? email, String role}) get copyWith => _copyWith;
 
   ProjectUserCreateRequest _copyWith({
     Object? userId = sdkOmittedValue,
     Object? email = sdkOmittedValue,
     Object? role = sdkOmittedValue,
-  }) => ProjectUserCreateRequest(
-    userId: identical(userId, sdkOmittedValue) ? this.userId : userId as String?,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
-    role: identical(role, sdkOmittedValue) ? this.role : role as String,
-    clear: clear,
-  );
+  }) =>
+      ProjectUserCreateRequest(
+        userId: identical(userId, sdkOmittedValue)
+            ? this.userId
+            : userId as String?,
+        email:
+            identical(email, sdkOmittedValue) ? this.email : email as String?,
+        role: identical(role, sdkOmittedValue) ? this.role : role as String,
+        clear: clear,
+      );
 
-  factory ProjectUserCreateRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ProjectUserCreateRequest(
-    userId: json['user_id'] as String?,
-    email: json['email'] as String?,
-    role: sdkRequired<String>(json['role'] as String?, 'role'),
-  ), json);
+  factory ProjectUserCreateRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ProjectUserCreateRequest(
+            userId: json['user_id'] as String?,
+            email: json['email'] as String?,
+            role: sdkRequired<String>(json['role'] as String?, 'role'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'user_id', 'email'}),
-    if (userId case final value?) 'user_id': value,
-    if (email case final value?) 'email': value,
-    'role': role,
-  };
+        ...sdkClearedFields(clear, const {'user_id', 'email'}),
+        if (userId case final value?) 'user_id': value,
+        if (email case final value?) 'email': value,
+        'role': role,
+      };
 }

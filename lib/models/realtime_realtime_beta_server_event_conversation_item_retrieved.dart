@@ -8,8 +8,10 @@ part of 'realtime_realtime_beta_server.dart';
 class RealtimeBetaServerEventConversationItemRetrieved implements SdkJsonModel {
   /// The unique ID of the server event.
   final String eventId;
+
   /// The event type, must be `conversation.item.retrieved`.
   final RealtimeBetaServerEventConversationItemRetrievedType type;
+
   /// A single item within a Realtime conversation.
   final RealtimeConversationItem item;
 
@@ -29,31 +31,46 @@ class RealtimeBetaServerEventConversationItemRetrieved implements SdkJsonModel {
     Object? eventId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? item = sdkOmittedValue,
-  }) => RealtimeBetaServerEventConversationItemRetrieved(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RealtimeBetaServerEventConversationItemRetrievedType,
-    item: identical(item, sdkOmittedValue) ? this.item : item as RealtimeConversationItem,
-  );
+  }) =>
+      RealtimeBetaServerEventConversationItemRetrieved(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RealtimeBetaServerEventConversationItemRetrievedType,
+        item: identical(item, sdkOmittedValue)
+            ? this.item
+            : item as RealtimeConversationItem,
+      );
 
-  factory RealtimeBetaServerEventConversationItemRetrieved.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeBetaServerEventConversationItemRetrieved(
-    eventId: sdkRequired<String>(json['event_id'] as String?, 'event_id'),
-    type: sdkRequired<RealtimeBetaServerEventConversationItemRetrievedType>(
-      json['type'] != null
-        ? RealtimeBetaServerEventConversationItemRetrievedType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    item: sdkRequired<RealtimeConversationItem>(
-      json['item'] != null ? RealtimeConversationItem.fromJson(json['item']) : null,
-      'item',
-    ),
-  ), json);
+  factory RealtimeBetaServerEventConversationItemRetrieved.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeBetaServerEventConversationItemRetrieved(
+            eventId:
+                sdkRequired<String>(json['event_id'] as String?, 'event_id'),
+            type: sdkRequired<
+                RealtimeBetaServerEventConversationItemRetrievedType>(
+              json['type'] != null
+                  ? RealtimeBetaServerEventConversationItemRetrievedType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            item: sdkRequired<RealtimeConversationItem>(
+              json['item'] != null
+                  ? RealtimeConversationItem.fromJson(json['item'])
+                  : null,
+              'item',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event_id': eventId,
-    'type': type.toJson(),
-    'item': item.toJson(),
-  };
+        'event_id': eventId,
+        'type': type.toJson(),
+        'item': item.toJson(),
+      };
 }

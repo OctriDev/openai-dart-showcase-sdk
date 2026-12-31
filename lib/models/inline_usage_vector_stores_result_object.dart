@@ -10,14 +10,18 @@ enum UsageVectorStoresResultObject {
 
   static UsageVectorStoresResultObject fromJson(String value) {
     switch (value) {
-      case 'organization.usage.vector_stores.result': return UsageVectorStoresResultObject.organizationUsageVectorStoresResult;
-      default: throw ArgumentError('Unknown UsageVectorStoresResultObject: $value');
+      case 'organization.usage.vector_stores.result':
+        return UsageVectorStoresResultObject
+            .organizationUsageVectorStoresResult;
+      default:
+        throw ArgumentError('Unknown UsageVectorStoresResultObject: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case UsageVectorStoresResultObject.organizationUsageVectorStoresResult: return 'organization.usage.vector_stores.result';
+      case UsageVectorStoresResultObject.organizationUsageVectorStoresResult:
+        return 'organization.usage.vector_stores.result';
     }
   }
 
@@ -27,25 +31,29 @@ enum UsageVectorStoresResultObject {
 
 /// Optional enumerated value serialized in the `api_source` wire field.
 final class UsageWebSearchCallsResultApiSourcePreset {
-
   final String value;
 
   const UsageWebSearchCallsResultApiSourcePreset._(this.value);
 
   factory UsageWebSearchCallsResultApiSourcePreset.fromJson(String value) =>
-    UsageWebSearchCallsResultApiSourcePreset._(value);
+      UsageWebSearchCallsResultApiSourcePreset._(value);
 
-  static const agentsApi = UsageWebSearchCallsResultApiSourcePreset._('agents_api');
-  static const unlabeled = UsageWebSearchCallsResultApiSourcePreset._('unlabeled');
+  static const agentsApi =
+      UsageWebSearchCallsResultApiSourcePreset._('agents_api');
+  static const unlabeled =
+      UsageWebSearchCallsResultApiSourcePreset._('unlabeled');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UsageWebSearchCallsResultApiSourcePreset && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UsageWebSearchCallsResultApiSourcePreset && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `object` wire field.
@@ -54,14 +62,18 @@ enum UsageWebSearchCallsResultObject {
 
   static UsageWebSearchCallsResultObject fromJson(String value) {
     switch (value) {
-      case 'organization.usage.web_searches.result': return UsageWebSearchCallsResultObject.organizationUsageWebSearchesResult;
-      default: throw ArgumentError('Unknown UsageWebSearchCallsResultObject: $value');
+      case 'organization.usage.web_searches.result':
+        return UsageWebSearchCallsResultObject
+            .organizationUsageWebSearchesResult;
+      default:
+        throw ArgumentError('Unknown UsageWebSearchCallsResultObject: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case UsageWebSearchCallsResultObject.organizationUsageWebSearchesResult: return 'organization.usage.web_searches.result';
+      case UsageWebSearchCallsResultObject.organizationUsageWebSearchesResult:
+        return 'organization.usage.web_searches.result';
     }
   }
 
@@ -71,7 +83,6 @@ enum UsageWebSearchCallsResultObject {
 
 /// The object type, which is always `organization.user`
 final class UserObject {
-
   final String value;
 
   const UserObject._(this.value);
@@ -82,38 +93,42 @@ final class UserObject {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UserObject && other.value == value;
+  @override
+  bool operator ==(Object other) => other is UserObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `object` wire field.
 final class UserProjectsObject {
-
   final String value;
 
   const UserProjectsObject._(this.value);
 
-  factory UserProjectsObject.fromJson(String value) => UserProjectsObject._(value);
+  factory UserProjectsObject.fromJson(String value) =>
+      UserProjectsObject._(value);
 
   static const list = UserProjectsObject._('list');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UserProjectsObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UserProjectsObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `object` wire field.
 final class UserUserObject {
-
   final String value;
 
   const UserUserObject._(this.value);
@@ -124,75 +139,88 @@ final class UserUserObject {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UserUserObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UserUserObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `object` wire field.
 final class UserDeleteResponseObject {
-
   final String value;
 
   const UserDeleteResponseObject._(this.value);
 
-  factory UserDeleteResponseObject.fromJson(String value) => UserDeleteResponseObject._(value);
+  factory UserDeleteResponseObject.fromJson(String value) =>
+      UserDeleteResponseObject._(value);
 
-  static const organizationUserDeleted = UserDeleteResponseObject._('organization.user.deleted');
+  static const organizationUserDeleted =
+      UserDeleteResponseObject._('organization.user.deleted');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UserDeleteResponseObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UserDeleteResponseObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Always `list`.
 final class UserListResourceObject {
-
   final String value;
 
   const UserListResourceObject._(this.value);
 
-  factory UserListResourceObject.fromJson(String value) => UserListResourceObject._(value);
+  factory UserListResourceObject.fromJson(String value) =>
+      UserListResourceObject._(value);
 
   static const list = UserListResourceObject._('list');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UserListResourceObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UserListResourceObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `object` wire field.
 final class UserListResponseObject {
-
   final String value;
 
   const UserListResponseObject._(this.value);
 
-  factory UserListResponseObject.fromJson(String value) => UserListResponseObject._(value);
+  factory UserListResponseObject.fromJson(String value) =>
+      UserListResponseObject._(value);
 
   static const list = UserListResponseObject._('list');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UserListResponseObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UserListResponseObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Type discriminator that is always `input_text`.
@@ -201,14 +229,17 @@ enum UserMessageInputTextType {
 
   static UserMessageInputTextType fromJson(String value) {
     switch (value) {
-      case 'input_text': return UserMessageInputTextType.inputText;
-      default: throw ArgumentError('Unknown UserMessageInputTextType: $value');
+      case 'input_text':
+        return UserMessageInputTextType.inputText;
+      default:
+        throw ArgumentError('Unknown UserMessageInputTextType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case UserMessageInputTextType.inputText: return 'input_text';
+      case UserMessageInputTextType.inputText:
+        return 'input_text';
     }
   }
 
@@ -218,23 +249,27 @@ enum UserMessageInputTextType {
 
 /// Type discriminator that is always `chatkit.thread_item`.
 final class UserMessageItemObject {
-
   final String value;
 
   const UserMessageItemObject._(this.value);
 
-  factory UserMessageItemObject.fromJson(String value) => UserMessageItemObject._(value);
+  factory UserMessageItemObject.fromJson(String value) =>
+      UserMessageItemObject._(value);
 
-  static const chatkitThreadItem = UserMessageItemObject._('chatkit.thread_item');
+  static const chatkitThreadItem =
+      UserMessageItemObject._('chatkit.thread_item');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UserMessageItemObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UserMessageItemObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `type` wire field.
@@ -243,14 +278,17 @@ enum UserMessageItemType {
 
   static UserMessageItemType fromJson(String value) {
     switch (value) {
-      case 'chatkit.user_message': return UserMessageItemType.chatkitUserMessage;
-      default: throw ArgumentError('Unknown UserMessageItemType: $value');
+      case 'chatkit.user_message':
+        return UserMessageItemType.chatkitUserMessage;
+      default:
+        throw ArgumentError('Unknown UserMessageItemType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case UserMessageItemType.chatkitUserMessage: return 'chatkit.user_message';
+      case UserMessageItemType.chatkitUserMessage:
+        return 'chatkit.user_message';
     }
   }
 
@@ -260,21 +298,24 @@ enum UserMessageItemType {
 
 /// The message role. Always `user`.
 final class UserMessageItemParamRole {
-
   final String value;
 
   const UserMessageItemParamRole._(this.value);
 
-  factory UserMessageItemParamRole.fromJson(String value) => UserMessageItemParamRole._(value);
+  factory UserMessageItemParamRole.fromJson(String value) =>
+      UserMessageItemParamRole._(value);
 
   static const user = UserMessageItemParamRole._('user');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UserMessageItemParamRole && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UserMessageItemParamRole && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

@@ -9,54 +9,65 @@ sealed class VaultCredentialNetworkingResource extends SdkUnion {
   factory VaultCredentialNetworkingResource.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       try {
-        final value = VaultCredentialNetworkingResourceUnrestricted.fromJson(json);
+        final value =
+            VaultCredentialNetworkingResourceUnrestricted.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
           return VaultCredentialNetworkingResourceUnrestrictedModel(value);
         }
       } catch (_) {}
       try {
         final value = VaultCredentialNetworkingResourceLimited.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return VaultCredentialNetworkingResourceLimitedModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return VaultCredentialNetworkingResourceLimitedModel(value);
+        }
       } catch (_) {}
     }
     try {
       return VaultCredentialNetworkingResourceUnrestrictedModel(
-        VaultCredentialNetworkingResourceUnrestricted.fromJson(json as Map<String, dynamic>)
-      );
+          VaultCredentialNetworkingResourceUnrestricted.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return VaultCredentialNetworkingResourceLimitedModel(
-        VaultCredentialNetworkingResourceLimited.fromJson(json as Map<String, dynamic>)
-      );
+          VaultCredentialNetworkingResourceLimited.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "unrestricted",
-        "limited",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "unrestricted",
+          "limited",
+        }.contains(json["type"])) {
       return UnknownVaultCredentialNetworkingResource(json);
     }
-    throw FormatException("No variant matched for VaultCredentialNetworkingResource");
+    throw FormatException(
+        "No variant matched for VaultCredentialNetworkingResource");
   }
 }
 
-final class VaultCredentialNetworkingResourceUnrestrictedModel extends VaultCredentialNetworkingResource {
+final class VaultCredentialNetworkingResourceUnrestrictedModel
+    extends VaultCredentialNetworkingResource {
   final VaultCredentialNetworkingResourceUnrestricted value;
   const VaultCredentialNetworkingResourceUnrestrictedModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class VaultCredentialNetworkingResourceLimitedModel extends VaultCredentialNetworkingResource {
+final class VaultCredentialNetworkingResourceLimitedModel
+    extends VaultCredentialNetworkingResource {
   final VaultCredentialNetworkingResourceLimited value;
   const VaultCredentialNetworkingResourceLimitedModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [VaultCredentialNetworkingResource] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownVaultCredentialNetworkingResource extends VaultCredentialNetworkingResource {
+final class UnknownVaultCredentialNetworkingResource
+    extends VaultCredentialNetworkingResource {
   final Map<String, dynamic> raw;
   const UnknownVaultCredentialNetworkingResource(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

@@ -8,36 +8,46 @@ part of 'realtime_realtime_session.dart';
 /// Noise reduction filters audio added to the input audio buffer before it is sent to VAD and the model.
 /// Filtering the audio can improve VAD and turn detection accuracy (reducing false positives) and model performance by
 /// improving perception of the input audio.
-class RealtimeSessionCreateRequestGAAudioInputNoiseReduction implements SdkJsonModel {
+class RealtimeSessionCreateRequestGAAudioInputNoiseReduction
+    implements SdkJsonModel {
   /// Type of noise reduction. `near_field` is for close-talking microphones such as headphones, `far_field` is for
   /// far-field microphones such as laptop or conference room microphones.
   final NoiseReductionType? type;
 
   const RealtimeSessionCreateRequestGAAudioInputNoiseReduction({this.type});
 
-  RealtimeSessionCreateRequestGAAudioInputNoiseReduction Function({NoiseReductionType? type}) get copyWith => _copyWith;
+  RealtimeSessionCreateRequestGAAudioInputNoiseReduction Function(
+      {NoiseReductionType? type}) get copyWith => _copyWith;
 
   RealtimeSessionCreateRequestGAAudioInputNoiseReduction _copyWith(
-    {Object? type = sdkOmittedValue}
-  ) => RealtimeSessionCreateRequestGAAudioInputNoiseReduction(
-    type: identical(type, sdkOmittedValue) ? this.type : type as NoiseReductionType?,
-  );
+          {Object? type = sdkOmittedValue}) =>
+      RealtimeSessionCreateRequestGAAudioInputNoiseReduction(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as NoiseReductionType?,
+      );
 
-  factory RealtimeSessionCreateRequestGAAudioInputNoiseReduction.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeSessionCreateRequestGAAudioInputNoiseReduction(
-    type: json['type'] != null ? NoiseReductionType.fromJson(json['type'] as String) : null,
-  ), json);
+  factory RealtimeSessionCreateRequestGAAudioInputNoiseReduction.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeSessionCreateRequestGAAudioInputNoiseReduction(
+            type: json['type'] != null
+                ? NoiseReductionType.fromJson(json['type'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-  };
+        if (type case final value?) 'type': value.toJson(),
+      };
 }
 
 /// Optional object value serialized in the `input` wire field.
 class RealtimeSessionCreateRequestGAAudioInput implements SdkJsonModel {
   /// The format of the input audio.
   final RealtimeAudioFormats? format;
+
   /// Configuration for input audio transcription, defaults to off and can be set to `null` to turn off once on. Input
   /// audio transcription is not native to the model, since the model consumes audio directly. Transcription runs
   /// asynchronously through [the /audio/transcriptions
@@ -46,11 +56,13 @@ class RealtimeSessionCreateRequestGAAudioInput implements SdkJsonModel {
   /// can optionally set the language and prompt for transcription, these offer additional guidance to the transcription
   /// service.
   final AudioTranscription? transcription;
+
   /// Configuration for input audio noise reduction. This can be set to `null` to turn off.
   /// Noise reduction filters audio added to the input audio buffer before it is sent to VAD and the model.
   /// Filtering the audio can improve VAD and turn detection accuracy (reducing false positives) and model performance
   /// by improving perception of the input audio.
   final RealtimeSessionCreateRequestGAAudioInputNoiseReduction? noiseReduction;
+
   /// Configuration for turn detection, ether Server VAD or Semantic VAD. This can be set to `null` to turn off, in
   /// which case the client must manually trigger model response.
   /// Server VAD means that the model will detect the start and end of speech based on audio volume and respond at the
@@ -62,6 +74,7 @@ class RealtimeSessionCreateRequestGAAudioInput implements SdkJsonModel {
   /// For `gpt-realtime-whisper` transcription sessions, turn detection must be
   /// set to `null`; VAD is not supported.
   final RealtimeTurnDetection? turnDetection;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -85,49 +98,69 @@ class RealtimeSessionCreateRequestGAAudioInput implements SdkJsonModel {
     Object? transcription = sdkOmittedValue,
     Object? noiseReduction = sdkOmittedValue,
     Object? turnDetection = sdkOmittedValue,
-  }) => RealtimeSessionCreateRequestGAAudioInput(
-    format: identical(format, sdkOmittedValue) ? this.format : format as RealtimeAudioFormats?,
-    transcription: identical(
-      transcription,
-      sdkOmittedValue,
-    ) ? this.transcription : transcription as AudioTranscription?,
-    noiseReduction: identical(
-      noiseReduction,
-      sdkOmittedValue,
-    ) ? this.noiseReduction : noiseReduction as RealtimeSessionCreateRequestGAAudioInputNoiseReduction?,
-    turnDetection: identical(
-      turnDetection,
-      sdkOmittedValue,
-    ) ? this.turnDetection : turnDetection as RealtimeTurnDetection?,
-    clear: clear,
-  );
+  }) =>
+      RealtimeSessionCreateRequestGAAudioInput(
+        format: identical(format, sdkOmittedValue)
+            ? this.format
+            : format as RealtimeAudioFormats?,
+        transcription: identical(
+          transcription,
+          sdkOmittedValue,
+        )
+            ? this.transcription
+            : transcription as AudioTranscription?,
+        noiseReduction: identical(
+          noiseReduction,
+          sdkOmittedValue,
+        )
+            ? this.noiseReduction
+            : noiseReduction
+                as RealtimeSessionCreateRequestGAAudioInputNoiseReduction?,
+        turnDetection: identical(
+          turnDetection,
+          sdkOmittedValue,
+        )
+            ? this.turnDetection
+            : turnDetection as RealtimeTurnDetection?,
+        clear: clear,
+      );
 
-  factory RealtimeSessionCreateRequestGAAudioInput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeSessionCreateRequestGAAudioInput(
-    format: json['format'] != null ? RealtimeAudioFormats.fromJson(json['format']) : null,
-    transcription: json['transcription'] != null ? AudioTranscription.fromJson(
-      json['transcription'] as Map<String, dynamic>
-    ) : null,
-    noiseReduction: json['noise_reduction'] != null ? RealtimeSessionCreateRequestGAAudioInputNoiseReduction.fromJson(
-      json['noise_reduction'] as Map<String, dynamic>
-    ) : null,
-    turnDetection: json['turn_detection'] != null ? RealtimeTurnDetection.fromJson(json['turn_detection']) : null,
-  ), json);
+  factory RealtimeSessionCreateRequestGAAudioInput.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeSessionCreateRequestGAAudioInput(
+            format: json['format'] != null
+                ? RealtimeAudioFormats.fromJson(json['format'])
+                : null,
+            transcription: json['transcription'] != null
+                ? AudioTranscription.fromJson(
+                    json['transcription'] as Map<String, dynamic>)
+                : null,
+            noiseReduction: json['noise_reduction'] != null
+                ? RealtimeSessionCreateRequestGAAudioInputNoiseReduction
+                    .fromJson(json['noise_reduction'] as Map<String, dynamic>)
+                : null,
+            turnDetection: json['turn_detection'] != null
+                ? RealtimeTurnDetection.fromJson(json['turn_detection'])
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'turn_detection'}),
-    if (format case final value?) 'format': value.toJson(),
-    if (transcription case final value?) 'transcription': value.toJson(),
-    if (noiseReduction case final value?) 'noise_reduction': value.toJson(),
-    if (turnDetection case final value?) 'turn_detection': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'turn_detection'}),
+        if (format case final value?) 'format': value.toJson(),
+        if (transcription case final value?) 'transcription': value.toJson(),
+        if (noiseReduction case final value?) 'noise_reduction': value.toJson(),
+        if (turnDetection case final value?) 'turn_detection': value.toJson(),
+      };
 }
 
 /// Optional object value serialized in the `output` wire field.
 class RealtimeSessionCreateRequestGAAudioOutput implements SdkJsonModel {
   /// The format of the output audio.
   final RealtimeAudioFormats? format;
+
   /// The voice the model uses to respond. Supported built-in voices are
   /// `alloy`, `ash`, `ballad`, `coral`, `echo`, `sage`, `shimmer`, `verse`,
   /// `marin`, and `cedar`. You may also provide a custom voice object with
@@ -136,6 +169,7 @@ class RealtimeSessionCreateRequestGAAudioOutput implements SdkJsonModel {
   /// Custom voices must be created from audio samples.
   /// We recommend `marin` and `cedar` for best quality.
   final VoiceIdsOrCustomVoice? voice;
+
   /// The speed of the model's spoken response as a multiple of the original speed.
   /// 1.0 is the default speed. 0.25 is the minimum speed. 1.5 is the maximum speed. This value can only be changed in
   /// between model turns, not while a response is in progress.
@@ -143,7 +177,8 @@ class RealtimeSessionCreateRequestGAAudioOutput implements SdkJsonModel {
   /// also possible to prompt the model to speak faster or slower.
   final double? speed;
 
-  const RealtimeSessionCreateRequestGAAudioOutput({this.format, this.voice, this.speed});
+  const RealtimeSessionCreateRequestGAAudioOutput(
+      {this.format, this.voice, this.speed});
 
   RealtimeSessionCreateRequestGAAudioOutput Function({
     RealtimeAudioFormats? format,
@@ -155,31 +190,45 @@ class RealtimeSessionCreateRequestGAAudioOutput implements SdkJsonModel {
     Object? format = sdkOmittedValue,
     Object? voice = sdkOmittedValue,
     Object? speed = sdkOmittedValue,
-  }) => RealtimeSessionCreateRequestGAAudioOutput(
-    format: identical(format, sdkOmittedValue) ? this.format : format as RealtimeAudioFormats?,
-    voice: identical(voice, sdkOmittedValue) ? this.voice : voice as VoiceIdsOrCustomVoice?,
-    speed: identical(speed, sdkOmittedValue) ? this.speed : speed as double?,
-  );
+  }) =>
+      RealtimeSessionCreateRequestGAAudioOutput(
+        format: identical(format, sdkOmittedValue)
+            ? this.format
+            : format as RealtimeAudioFormats?,
+        voice: identical(voice, sdkOmittedValue)
+            ? this.voice
+            : voice as VoiceIdsOrCustomVoice?,
+        speed:
+            identical(speed, sdkOmittedValue) ? this.speed : speed as double?,
+      );
 
-  factory RealtimeSessionCreateRequestGAAudioOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeSessionCreateRequestGAAudioOutput(
-    format: json['format'] != null ? RealtimeAudioFormats.fromJson(json['format']) : null,
-    voice: json['voice'] != null ? VoiceIdsOrCustomVoice.fromJson(json['voice']) : null,
-    speed: (json['speed'] as num?)?.toDouble(),
-  ), json);
+  factory RealtimeSessionCreateRequestGAAudioOutput.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeSessionCreateRequestGAAudioOutput(
+            format: json['format'] != null
+                ? RealtimeAudioFormats.fromJson(json['format'])
+                : null,
+            voice: json['voice'] != null
+                ? VoiceIdsOrCustomVoice.fromJson(json['voice'])
+                : null,
+            speed: (json['speed'] as num?)?.toDouble(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (format case final value?) 'format': value.toJson(),
-    if (voice case final value?) 'voice': value.toJson(),
-    if (speed case final value?) 'speed': value,
-  };
+        if (format case final value?) 'format': value.toJson(),
+        if (voice case final value?) 'voice': value.toJson(),
+        if (speed case final value?) 'speed': value,
+      };
 }
 
 /// Configuration for input and output audio.
 class RealtimeSessionCreateRequestGAAudio implements SdkJsonModel {
   /// Optional object value serialized in the `input` wire field.
   final RealtimeSessionCreateRequestGAAudioInput? input;
+
   /// Optional object value serialized in the `output` wire field.
   final RealtimeSessionCreateRequestGAAudioOutput? output;
 
@@ -193,38 +242,52 @@ class RealtimeSessionCreateRequestGAAudio implements SdkJsonModel {
   RealtimeSessionCreateRequestGAAudio _copyWith({
     Object? input = sdkOmittedValue,
     Object? output = sdkOmittedValue,
-  }) => RealtimeSessionCreateRequestGAAudio(
-    input: identical(input, sdkOmittedValue) ? this.input : input as RealtimeSessionCreateRequestGAAudioInput?,
-    output: identical(output, sdkOmittedValue) ? this.output : output as RealtimeSessionCreateRequestGAAudioOutput?,
-  );
+  }) =>
+      RealtimeSessionCreateRequestGAAudio(
+        input: identical(input, sdkOmittedValue)
+            ? this.input
+            : input as RealtimeSessionCreateRequestGAAudioInput?,
+        output: identical(output, sdkOmittedValue)
+            ? this.output
+            : output as RealtimeSessionCreateRequestGAAudioOutput?,
+      );
 
-  factory RealtimeSessionCreateRequestGAAudio.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeSessionCreateRequestGAAudio(
-    input: json['input'] != null
-      ? RealtimeSessionCreateRequestGAAudioInput.fromJson(json['input'] as Map<String, dynamic>)
-      : null,
-    output: json['output'] != null
-      ? RealtimeSessionCreateRequestGAAudioOutput.fromJson(json['output'] as Map<String, dynamic>)
-      : null,
-  ), json);
+  factory RealtimeSessionCreateRequestGAAudio.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeSessionCreateRequestGAAudio(
+            input: json['input'] != null
+                ? RealtimeSessionCreateRequestGAAudioInput.fromJson(
+                    json['input'] as Map<String, dynamic>)
+                : null,
+            output: json['output'] != null
+                ? RealtimeSessionCreateRequestGAAudioOutput.fromJson(
+                    json['output'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (input case final value?) 'input': value.toJson(),
-    if (output case final value?) 'output': value.toJson(),
-  };
+        if (input case final value?) 'input': value.toJson(),
+        if (output case final value?) 'output': value.toJson(),
+      };
 }
 
 /// Realtime session object configuration.
 class RealtimeSessionCreateRequestGA implements SdkJsonModel {
   /// The type of session to create. Always `realtime` for the Realtime API.
   final RealtimeSessionCreateRequestGAType type;
+
   /// The set of modalities the model can respond with. It defaults to `["audio"]`, indicating
   /// that the model will respond with audio plus a transcript. `["text"]` can be used to make
   /// the model respond with text only. It is not possible to request both `text` and `audio` at the same time.
-  final List<RealtimeSessionCreateRequestGAOutputModalitiesItem>? outputModalities;
+  final List<RealtimeSessionCreateRequestGAOutputModalitiesItem>?
+      outputModalities;
+
   /// The Realtime model used for this session.
   final String? model;
+
   /// The default system instructions (i.e. system message) prepended to model calls. This field allows the client to
   /// guide the model on desired responses. The model can be instructed on response content and format, (e.g. "be
   /// extremely succinct", "act friendly", "here are examples of good responses") and on audio behavior (e.g. "talk
@@ -233,32 +296,41 @@ class RealtimeSessionCreateRequestGA implements SdkJsonModel {
   /// Note that the server sets default instructions which will be used if this field is not set and are visible in the
   /// `session.created` event at the start of the session.
   final String? instructions;
+
   /// Configuration for input and output audio.
   final RealtimeSessionCreateRequestGAAudio? audio;
+
   /// Additional fields to include in server outputs.
   /// `item.input_audio_transcription.logprobs`: Include logprobs for input audio transcription.
   final List<RealtimeSessionCreateRequestGAIncludeItem>? include;
+
   /// Realtime API can write session traces to the [Traces Dashboard](https://platform.openai.com/logs?api=traces). Set
   /// to null to disable tracing. Once
   /// tracing is enabled for a session, the configuration cannot be modified.
   /// `auto` will create a trace for the session with default values for the
   /// workflow name, group id, and metadata.
   final RealtimeSessionCreateRequestGATracing? tracing;
+
   /// Tools available to the model.
   final List<RealtimeSessionCreateRequestGAToolsItem>? tools;
+
   /// How the model chooses tools. Provide one of the string modes or force a specific
   /// function/MCP tool.
   final RealtimeSessionCreateRequestGAToolChoice? toolChoice;
+
   /// Whether the model may call multiple tools in parallel. Only supported by
   /// reasoning Realtime models such as `gpt-realtime-2`.
   final bool? parallelToolCalls;
+
   /// Configuration for reasoning-capable Realtime models such as `gpt-realtime-2`.
   final RealtimeReasoning? reasoning;
+
   /// Maximum number of output tokens for a single assistant response,
   /// inclusive of tool calls. Provide an integer between 1 and 4096 to
   /// limit output tokens, or `inf` for the maximum available tokens for a
   /// given model. Defaults to `inf`.
   final RealtimeSessionCreateRequestGAMaxOutputTokens? maxOutputTokens;
+
   /// When the number of tokens in a conversation exceeds the model's input token limit, the conversation be truncated,
   /// meaning messages (starting from the oldest) will not be included in the model's context. A 32k context model with
   /// 4,096 max output tokens can only include 28,224 tokens in the context before truncation occurs.
@@ -271,9 +343,11 @@ class RealtimeSessionCreateRequestGA implements SdkJsonModel {
   /// Truncation can be disabled entirely, which means the server will never truncate but would instead return an error
   /// if the conversation exceeds the model's input token limit.
   final RealtimeTruncation? truncation;
+
   /// Reference to a prompt template and its variables.
   /// [Learn more](https://developers.openai.com/api/docs/guides/text?api-mode=responses#version-prompts-in-code).
   final Prompt? prompt;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -327,86 +401,143 @@ class RealtimeSessionCreateRequestGA implements SdkJsonModel {
     Object? maxOutputTokens = sdkOmittedValue,
     Object? truncation = sdkOmittedValue,
     Object? prompt = sdkOmittedValue,
-  }) => RealtimeSessionCreateRequestGA(
-    type: identical(type, sdkOmittedValue) ? this.type : type as RealtimeSessionCreateRequestGAType,
-    outputModalities: identical(
-      outputModalities,
-      sdkOmittedValue,
-    ) ? this.outputModalities : outputModalities as List<RealtimeSessionCreateRequestGAOutputModalitiesItem>?,
-    model: identical(model, sdkOmittedValue) ? this.model : model as String?,
-    instructions: identical(instructions, sdkOmittedValue) ? this.instructions : instructions as String?,
-    audio: identical(audio, sdkOmittedValue) ? this.audio : audio as RealtimeSessionCreateRequestGAAudio?,
-    include: identical(
-      include,
-      sdkOmittedValue,
-    ) ? this.include : include as List<RealtimeSessionCreateRequestGAIncludeItem>?,
-    tracing: identical(tracing, sdkOmittedValue) ? this.tracing : tracing as RealtimeSessionCreateRequestGATracing?,
-    tools: identical(tools, sdkOmittedValue) ? this.tools : tools as List<RealtimeSessionCreateRequestGAToolsItem>?,
-    toolChoice: identical(
-      toolChoice,
-      sdkOmittedValue,
-    ) ? this.toolChoice : toolChoice as RealtimeSessionCreateRequestGAToolChoice?,
-    parallelToolCalls: identical(
-      parallelToolCalls,
-      sdkOmittedValue,
-    ) ? this.parallelToolCalls : parallelToolCalls as bool?,
-    reasoning: identical(reasoning, sdkOmittedValue) ? this.reasoning : reasoning as RealtimeReasoning?,
-    maxOutputTokens: identical(
-      maxOutputTokens,
-      sdkOmittedValue,
-    ) ? this.maxOutputTokens : maxOutputTokens as RealtimeSessionCreateRequestGAMaxOutputTokens?,
-    truncation: identical(truncation, sdkOmittedValue) ? this.truncation : truncation as RealtimeTruncation?,
-    prompt: identical(prompt, sdkOmittedValue) ? this.prompt : prompt as Prompt?,
-    clear: clear,
-  );
+  }) =>
+      RealtimeSessionCreateRequestGA(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RealtimeSessionCreateRequestGAType,
+        outputModalities: identical(
+          outputModalities,
+          sdkOmittedValue,
+        )
+            ? this.outputModalities
+            : outputModalities
+                as List<RealtimeSessionCreateRequestGAOutputModalitiesItem>?,
+        model:
+            identical(model, sdkOmittedValue) ? this.model : model as String?,
+        instructions: identical(instructions, sdkOmittedValue)
+            ? this.instructions
+            : instructions as String?,
+        audio: identical(audio, sdkOmittedValue)
+            ? this.audio
+            : audio as RealtimeSessionCreateRequestGAAudio?,
+        include: identical(
+          include,
+          sdkOmittedValue,
+        )
+            ? this.include
+            : include as List<RealtimeSessionCreateRequestGAIncludeItem>?,
+        tracing: identical(tracing, sdkOmittedValue)
+            ? this.tracing
+            : tracing as RealtimeSessionCreateRequestGATracing?,
+        tools: identical(tools, sdkOmittedValue)
+            ? this.tools
+            : tools as List<RealtimeSessionCreateRequestGAToolsItem>?,
+        toolChoice: identical(
+          toolChoice,
+          sdkOmittedValue,
+        )
+            ? this.toolChoice
+            : toolChoice as RealtimeSessionCreateRequestGAToolChoice?,
+        parallelToolCalls: identical(
+          parallelToolCalls,
+          sdkOmittedValue,
+        )
+            ? this.parallelToolCalls
+            : parallelToolCalls as bool?,
+        reasoning: identical(reasoning, sdkOmittedValue)
+            ? this.reasoning
+            : reasoning as RealtimeReasoning?,
+        maxOutputTokens: identical(
+          maxOutputTokens,
+          sdkOmittedValue,
+        )
+            ? this.maxOutputTokens
+            : maxOutputTokens as RealtimeSessionCreateRequestGAMaxOutputTokens?,
+        truncation: identical(truncation, sdkOmittedValue)
+            ? this.truncation
+            : truncation as RealtimeTruncation?,
+        prompt: identical(prompt, sdkOmittedValue)
+            ? this.prompt
+            : prompt as Prompt?,
+        clear: clear,
+      );
 
   factory RealtimeSessionCreateRequestGA.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeSessionCreateRequestGA(
-    type: sdkRequired<RealtimeSessionCreateRequestGAType>(
-      json['type'] != null ? RealtimeSessionCreateRequestGAType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    outputModalities: (json['output_modalities'] as List?)?.map(
-      (e) => RealtimeSessionCreateRequestGAOutputModalitiesItem.fromJson(e as String)
-    ).toList(),
-    model: json['model'] as String?,
-    instructions: json['instructions'] as String?,
-    audio: json['audio'] != null
-      ? RealtimeSessionCreateRequestGAAudio.fromJson(json['audio'] as Map<String, dynamic>)
-      : null,
-    include: (json['include'] as List?)?.map(
-      (e) => RealtimeSessionCreateRequestGAIncludeItem.fromJson(e as String)
-    ).toList(),
-    tracing: json['tracing'] != null ? RealtimeSessionCreateRequestGATracing.fromJson(json['tracing']) : null,
-    tools: (json['tools'] as List?)?.map((e) => RealtimeSessionCreateRequestGAToolsItem.fromJson(e)).toList(),
-    toolChoice: json['tool_choice'] != null
-      ? RealtimeSessionCreateRequestGAToolChoice.fromJson(json['tool_choice'])
-      : null,
-    parallelToolCalls: json['parallel_tool_calls'] as bool?,
-    reasoning: json['reasoning'] != null ? RealtimeReasoning.fromJson(json['reasoning'] as Map<String, dynamic>) : null,
-    maxOutputTokens: json['max_output_tokens'] != null
-      ? RealtimeSessionCreateRequestGAMaxOutputTokens.fromJson(json['max_output_tokens'])
-      : null,
-    truncation: json['truncation'] != null ? RealtimeTruncation.fromJson(json['truncation']) : null,
-    prompt: json['prompt'] != null ? Prompt.fromJson(json['prompt'] as Map<String, dynamic>) : null,
-  ), json);
+      sdkKeepRawJson(
+          RealtimeSessionCreateRequestGA(
+            type: sdkRequired<RealtimeSessionCreateRequestGAType>(
+              json['type'] != null
+                  ? RealtimeSessionCreateRequestGAType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            outputModalities: (json['output_modalities'] as List?)
+                ?.map((e) =>
+                    RealtimeSessionCreateRequestGAOutputModalitiesItem.fromJson(
+                        e as String))
+                .toList(),
+            model: json['model'] as String?,
+            instructions: json['instructions'] as String?,
+            audio: json['audio'] != null
+                ? RealtimeSessionCreateRequestGAAudio.fromJson(
+                    json['audio'] as Map<String, dynamic>)
+                : null,
+            include: (json['include'] as List?)
+                ?.map((e) => RealtimeSessionCreateRequestGAIncludeItem.fromJson(
+                    e as String))
+                .toList(),
+            tracing: json['tracing'] != null
+                ? RealtimeSessionCreateRequestGATracing.fromJson(
+                    json['tracing'])
+                : null,
+            tools: (json['tools'] as List?)
+                ?.map(
+                    (e) => RealtimeSessionCreateRequestGAToolsItem.fromJson(e))
+                .toList(),
+            toolChoice: json['tool_choice'] != null
+                ? RealtimeSessionCreateRequestGAToolChoice.fromJson(
+                    json['tool_choice'])
+                : null,
+            parallelToolCalls: json['parallel_tool_calls'] as bool?,
+            reasoning: json['reasoning'] != null
+                ? RealtimeReasoning.fromJson(
+                    json['reasoning'] as Map<String, dynamic>)
+                : null,
+            maxOutputTokens: json['max_output_tokens'] != null
+                ? RealtimeSessionCreateRequestGAMaxOutputTokens.fromJson(
+                    json['max_output_tokens'])
+                : null,
+            truncation: json['truncation'] != null
+                ? RealtimeTruncation.fromJson(json['truncation'])
+                : null,
+            prompt: json['prompt'] != null
+                ? Prompt.fromJson(json['prompt'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'tracing', 'prompt'}),
-    'type': type.toJson(),
-    if (outputModalities case final value?) 'output_modalities': value.map((item) => item.toJson()).toList(),
-    if (model case final value?) 'model': value,
-    if (instructions case final value?) 'instructions': value,
-    if (audio case final value?) 'audio': value.toJson(),
-    if (include case final value?) 'include': value.map((item) => item.toJson()).toList(),
-    if (tracing case final value?) 'tracing': value.toJson(),
-    if (tools case final value?) 'tools': value.map((item) => item.toJson()).toList(),
-    if (toolChoice case final value?) 'tool_choice': value.toJson(),
-    if (parallelToolCalls case final value?) 'parallel_tool_calls': value,
-    if (reasoning case final value?) 'reasoning': value.toJson(),
-    if (maxOutputTokens case final value?) 'max_output_tokens': value.toJson(),
-    if (truncation case final value?) 'truncation': value.toJson(),
-    if (prompt case final value?) 'prompt': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'tracing', 'prompt'}),
+        'type': type.toJson(),
+        if (outputModalities case final value?)
+          'output_modalities': value.map((item) => item.toJson()).toList(),
+        if (model case final value?) 'model': value,
+        if (instructions case final value?) 'instructions': value,
+        if (audio case final value?) 'audio': value.toJson(),
+        if (include case final value?)
+          'include': value.map((item) => item.toJson()).toList(),
+        if (tracing case final value?) 'tracing': value.toJson(),
+        if (tools case final value?)
+          'tools': value.map((item) => item.toJson()).toList(),
+        if (toolChoice case final value?) 'tool_choice': value.toJson(),
+        if (parallelToolCalls case final value?) 'parallel_tool_calls': value,
+        if (reasoning case final value?) 'reasoning': value.toJson(),
+        if (maxOutputTokens case final value?)
+          'max_output_tokens': value.toJson(),
+        if (truncation case final value?) 'truncation': value.toJson(),
+        if (prompt case final value?) 'prompt': value.toJson(),
+      };
 }

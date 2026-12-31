@@ -8,12 +8,15 @@ part of 'items.dart';
 class ResponseOutputText implements SdkJsonModel {
   /// Type discriminator that is always `output_text`.
   final ResponseOutputTextType type;
+
   /// Assistant generated text.
   final String text;
+
   /// Ordered list of annotations attached to the response text.
   final List<ResponseOutputTextAnnotationsItem> annotations;
 
-  const ResponseOutputText({required this.type, required this.text, required this.annotations});
+  const ResponseOutputText(
+      {required this.type, required this.text, required this.annotations});
 
   ResponseOutputText Function({
     ResponseOutputTextType type,
@@ -25,31 +28,43 @@ class ResponseOutputText implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? text = sdkOmittedValue,
     Object? annotations = sdkOmittedValue,
-  }) => ResponseOutputText(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseOutputTextType,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String,
-    annotations: identical(
-      annotations,
-      sdkOmittedValue,
-    ) ? this.annotations : annotations as List<ResponseOutputTextAnnotationsItem>,
-  );
+  }) =>
+      ResponseOutputText(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseOutputTextType,
+        text: identical(text, sdkOmittedValue) ? this.text : text as String,
+        annotations: identical(
+          annotations,
+          sdkOmittedValue,
+        )
+            ? this.annotations
+            : annotations as List<ResponseOutputTextAnnotationsItem>,
+      );
 
-  factory ResponseOutputText.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ResponseOutputText(
-    type: sdkRequired<ResponseOutputTextType>(
-      json['type'] != null ? ResponseOutputTextType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    text: sdkRequired<String>(json['text'] as String?, 'text'),
-    annotations: sdkRequired<List<ResponseOutputTextAnnotationsItem>>(
-      (json['annotations'] as List?)?.map((e) => ResponseOutputTextAnnotationsItem.fromJson(e)).toList(),
-      'annotations',
-    ),
-  ), json);
+  factory ResponseOutputText.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseOutputText(
+            type: sdkRequired<ResponseOutputTextType>(
+              json['type'] != null
+                  ? ResponseOutputTextType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            text: sdkRequired<String>(json['text'] as String?, 'text'),
+            annotations: sdkRequired<List<ResponseOutputTextAnnotationsItem>>(
+              (json['annotations'] as List?)
+                  ?.map((e) => ResponseOutputTextAnnotationsItem.fromJson(e))
+                  .toList(),
+              'annotations',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'text': text,
-    'annotations': annotations.map((item) => item.toJson()).toList(),
-  };
+        'type': type.toJson(),
+        'text': text,
+        'annotations': annotations.map((item) => item.toJson()).toList(),
+      };
 }

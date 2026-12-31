@@ -8,32 +8,47 @@ part of 'shared_container.dart';
 class ContainerReferenceParam implements SdkJsonModel {
   /// References a container created with the /v1/containers endpoint
   final ContainerReferenceParamType type;
+
   /// The ID of the referenced container.
   final String containerId;
 
-  const ContainerReferenceParam({required this.type, required this.containerId});
+  const ContainerReferenceParam(
+      {required this.type, required this.containerId});
 
-  ContainerReferenceParam Function({ContainerReferenceParamType type, String containerId}) get copyWith => _copyWith;
+  ContainerReferenceParam Function(
+      {ContainerReferenceParamType type,
+      String containerId}) get copyWith => _copyWith;
 
   ContainerReferenceParam _copyWith({
     Object? type = sdkOmittedValue,
     Object? containerId = sdkOmittedValue,
-  }) => ContainerReferenceParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ContainerReferenceParamType,
-    containerId: identical(containerId, sdkOmittedValue) ? this.containerId : containerId as String,
-  );
+  }) =>
+      ContainerReferenceParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ContainerReferenceParamType,
+        containerId: identical(containerId, sdkOmittedValue)
+            ? this.containerId
+            : containerId as String,
+      );
 
-  factory ContainerReferenceParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ContainerReferenceParam(
-    type: sdkRequired<ContainerReferenceParamType>(
-      json['type'] != null ? ContainerReferenceParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    containerId: sdkRequired<String>(json['container_id'] as String?, 'container_id'),
-  ), json);
+  factory ContainerReferenceParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ContainerReferenceParam(
+            type: sdkRequired<ContainerReferenceParamType>(
+              json['type'] != null
+                  ? ContainerReferenceParamType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            containerId: sdkRequired<String>(
+                json['container_id'] as String?, 'container_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'container_id': containerId,
-  };
+        'type': type.toJson(),
+        'container_id': containerId,
+      };
 }

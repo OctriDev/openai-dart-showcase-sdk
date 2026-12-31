@@ -6,23 +6,26 @@ part of 'inline.dart';
 // Inline operation models
 /// The type of location approximation. Always `approximate`.
 final class WebSearchApproximateLocationType {
-
   final String value;
 
   const WebSearchApproximateLocationType._(this.value);
 
-  factory WebSearchApproximateLocationType.fromJson(String value) => WebSearchApproximateLocationType._(value);
+  factory WebSearchApproximateLocationType.fromJson(String value) =>
+      WebSearchApproximateLocationType._(value);
 
   static const approximate = WebSearchApproximateLocationType._('approximate');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebSearchApproximateLocationType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebSearchApproximateLocationType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The item type. Always `web_search_call`.
@@ -31,14 +34,17 @@ enum WebSearchCallItemResourceType {
 
   static WebSearchCallItemResourceType fromJson(String value) {
     switch (value) {
-      case 'web_search_call': return WebSearchCallItemResourceType.webSearchCall;
-      default: throw ArgumentError('Unknown WebSearchCallItemResourceType: $value');
+      case 'web_search_call':
+        return WebSearchCallItemResourceType.webSearchCall;
+      default:
+        throw ArgumentError('Unknown WebSearchCallItemResourceType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case WebSearchCallItemResourceType.webSearchCall: return 'web_search_call';
+      case WebSearchCallItemResourceType.webSearchCall:
+        return 'web_search_call';
     }
   }
 
@@ -53,16 +59,21 @@ enum WebSearchPreviewToolType {
 
   static WebSearchPreviewToolType fromJson(String value) {
     switch (value) {
-      case 'web_search_preview': return WebSearchPreviewToolType.webSearchPreview;
-      case 'web_search_preview_2025_03_11': return WebSearchPreviewToolType.webSearchPreview20250311;
-      default: throw ArgumentError('Unknown WebSearchPreviewToolType: $value');
+      case 'web_search_preview':
+        return WebSearchPreviewToolType.webSearchPreview;
+      case 'web_search_preview_2025_03_11':
+        return WebSearchPreviewToolType.webSearchPreview20250311;
+      default:
+        throw ArgumentError('Unknown WebSearchPreviewToolType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case WebSearchPreviewToolType.webSearchPreview: return 'web_search_preview';
-      case WebSearchPreviewToolType.webSearchPreview20250311: return 'web_search_preview_2025_03_11';
+      case WebSearchPreviewToolType.webSearchPreview:
+        return 'web_search_preview';
+      case WebSearchPreviewToolType.webSearchPreview20250311:
+        return 'web_search_preview_2025_03_11';
     }
   }
 
@@ -73,12 +84,12 @@ enum WebSearchPreviewToolType {
 /// High level guidance for the amount of context window space to use for the search. One of `low`, `medium`, or `high`.
 /// `medium` is the default.
 final class WebSearchToolSearchContextSize {
-
   final String value;
 
   const WebSearchToolSearchContextSize._(this.value);
 
-  factory WebSearchToolSearchContextSize.fromJson(String value) => WebSearchToolSearchContextSize._(value);
+  factory WebSearchToolSearchContextSize.fromJson(String value) =>
+      WebSearchToolSearchContextSize._(value);
 
   static const low = WebSearchToolSearchContextSize._('low');
   static const medium = WebSearchToolSearchContextSize._('medium');
@@ -86,12 +97,15 @@ final class WebSearchToolSearchContextSize {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebSearchToolSearchContextSize && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebSearchToolSearchContextSize && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the web search tool. One of `web_search` or `web_search_2025_08_26`.
@@ -101,16 +115,21 @@ enum WebSearchToolType {
 
   static WebSearchToolType fromJson(String value) {
     switch (value) {
-      case 'web_search': return WebSearchToolType.webSearch;
-      case 'web_search_2025_08_26': return WebSearchToolType.webSearch20250826;
-      default: throw ArgumentError('Unknown WebSearchToolType: $value');
+      case 'web_search':
+        return WebSearchToolType.webSearch;
+      case 'web_search_2025_08_26':
+        return WebSearchToolType.webSearch20250826;
+      default:
+        throw ArgumentError('Unknown WebSearchToolType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case WebSearchToolType.webSearch: return 'web_search';
-      case WebSearchToolType.webSearch20250826: return 'web_search_2025_08_26';
+      case WebSearchToolType.webSearch:
+        return 'web_search';
+      case WebSearchToolType.webSearch20250826:
+        return 'web_search_2025_08_26';
     }
   }
 
@@ -124,14 +143,17 @@ enum WebSearchToolCallType {
 
   static WebSearchToolCallType fromJson(String value) {
     switch (value) {
-      case 'web_search_call': return WebSearchToolCallType.webSearchCall;
-      default: throw ArgumentError('Unknown WebSearchToolCallType: $value');
+      case 'web_search_call':
+        return WebSearchToolCallType.webSearchCall;
+      default:
+        throw ArgumentError('Unknown WebSearchToolCallType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case WebSearchToolCallType.webSearchCall: return 'web_search_call';
+      case WebSearchToolCallType.webSearchCall:
+        return 'web_search_call';
     }
   }
 
@@ -141,23 +163,27 @@ enum WebSearchToolCallType {
 
 /// Type discriminator that is always `chatkit.thread_item`.
 final class WidgetMessageItemObject {
-
   final String value;
 
   const WidgetMessageItemObject._(this.value);
 
-  factory WidgetMessageItemObject.fromJson(String value) => WidgetMessageItemObject._(value);
+  factory WidgetMessageItemObject.fromJson(String value) =>
+      WidgetMessageItemObject._(value);
 
-  static const chatkitThreadItem = WidgetMessageItemObject._('chatkit.thread_item');
+  static const chatkitThreadItem =
+      WidgetMessageItemObject._('chatkit.thread_item');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WidgetMessageItemObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WidgetMessageItemObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Type discriminator that is always `chatkit.widget`.
@@ -166,14 +192,17 @@ enum WidgetMessageItemType {
 
   static WidgetMessageItemType fromJson(String value) {
     switch (value) {
-      case 'chatkit.widget': return WidgetMessageItemType.chatkitWidget;
-      default: throw ArgumentError('Unknown WidgetMessageItemType: $value');
+      case 'chatkit.widget':
+        return WidgetMessageItemType.chatkitWidget;
+      default:
+        throw ArgumentError('Unknown WidgetMessageItemType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case WidgetMessageItemType.chatkitWidget: return 'chatkit.widget';
+      case WidgetMessageItemType.chatkitWidget:
+        return 'chatkit.widget';
     }
   }
 
@@ -183,103 +212,120 @@ enum WidgetMessageItemType {
 
 /// The object type, which is always `list`.
 final class ListAgentSessionSubagentsResponseObject {
-
   final String value;
 
   const ListAgentSessionSubagentsResponseObject._(this.value);
 
   factory ListAgentSessionSubagentsResponseObject.fromJson(String value) =>
-    ListAgentSessionSubagentsResponseObject._(value);
+      ListAgentSessionSubagentsResponseObject._(value);
 
   static const list = ListAgentSessionSubagentsResponseObject._('list');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ListAgentSessionSubagentsResponseObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ListAgentSessionSubagentsResponseObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class DeleteContainerResponseObject {
-
   final String value;
 
   const DeleteContainerResponseObject._(this.value);
 
-  factory DeleteContainerResponseObject.fromJson(String value) => DeleteContainerResponseObject._(value);
+  factory DeleteContainerResponseObject.fromJson(String value) =>
+      DeleteContainerResponseObject._(value);
 
-  static const containerDeleted = DeleteContainerResponseObject._('container.deleted');
+  static const containerDeleted =
+      DeleteContainerResponseObject._('container.deleted');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is DeleteContainerResponseObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is DeleteContainerResponseObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class DeleteContainerFileResponseObject {
-
   final String value;
 
   const DeleteContainerFileResponseObject._(this.value);
 
-  factory DeleteContainerFileResponseObject.fromJson(String value) => DeleteContainerFileResponseObject._(value);
+  factory DeleteContainerFileResponseObject.fromJson(String value) =>
+      DeleteContainerFileResponseObject._(value);
 
-  static const containerFileDeleted = DeleteContainerFileResponseObject._('container.file.deleted');
+  static const containerFileDeleted =
+      DeleteContainerFileResponseObject._('container.file.deleted');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is DeleteContainerFileResponseObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is DeleteContainerFileResponseObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class DeleteAdminApiKeysResponseObject {
-
   final String value;
 
   const DeleteAdminApiKeysResponseObject._(this.value);
 
-  factory DeleteAdminApiKeysResponseObject.fromJson(String value) => DeleteAdminApiKeysResponseObject._(value);
+  factory DeleteAdminApiKeysResponseObject.fromJson(String value) =>
+      DeleteAdminApiKeysResponseObject._(value);
 
   static const organizationAdminApiKeyDeleted =
-    DeleteAdminApiKeysResponseObject._('organization.admin_api_key.deleted');
+      DeleteAdminApiKeysResponseObject._('organization.admin_api_key.deleted');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is DeleteAdminApiKeysResponseObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is DeleteAdminApiKeysResponseObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class BetaDeleteResponseResponseObject {
-
   final String value;
 
   const BetaDeleteResponseResponseObject._(this.value);
 
-  factory BetaDeleteResponseResponseObject.fromJson(String value) => BetaDeleteResponseResponseObject._(value);
+  factory BetaDeleteResponseResponseObject.fromJson(String value) =>
+      BetaDeleteResponseResponseObject._(value);
 
-  static const responseDeleted = BetaDeleteResponseResponseObject._('response.deleted');
+  static const responseDeleted =
+      BetaDeleteResponseResponseObject._('response.deleted');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaDeleteResponseResponseObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaDeleteResponseResponseObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

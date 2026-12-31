@@ -8,12 +8,16 @@ part of 'evals_eval.dart';
 class EvalRunOutputItemList implements SdkJsonModel {
   /// The type of this object. It is always set to "list".
   final EvalRunOutputItemListObject object;
+
   /// An array of eval run output item objects.
   final List<EvalRunOutputItem> data;
+
   /// The identifier of the first eval run output item in the data array.
   final String firstId;
+
   /// The identifier of the last eval run output item in the data array.
   final String lastId;
+
   /// Indicates whether there are more eval run output items available.
   final bool hasMore;
 
@@ -39,34 +43,54 @@ class EvalRunOutputItemList implements SdkJsonModel {
     Object? firstId = sdkOmittedValue,
     Object? lastId = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
-  }) => EvalRunOutputItemList(
-    object: identical(object, sdkOmittedValue) ? this.object : object as EvalRunOutputItemListObject,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<EvalRunOutputItem>,
-    firstId: identical(firstId, sdkOmittedValue) ? this.firstId : firstId as String,
-    lastId: identical(lastId, sdkOmittedValue) ? this.lastId : lastId as String,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool,
-  );
+  }) =>
+      EvalRunOutputItemList(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as EvalRunOutputItemListObject,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<EvalRunOutputItem>,
+        firstId: identical(firstId, sdkOmittedValue)
+            ? this.firstId
+            : firstId as String,
+        lastId:
+            identical(lastId, sdkOmittedValue) ? this.lastId : lastId as String,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool,
+      );
 
-  factory EvalRunOutputItemList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(EvalRunOutputItemList(
-    object: sdkRequired<EvalRunOutputItemListObject>(
-      json['object'] != null ? EvalRunOutputItemListObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    data: sdkRequired<List<EvalRunOutputItem>>(
-      (json['data'] as List?)?.map((e) => EvalRunOutputItem.fromJson(e as Map<String, dynamic>)).toList(),
-      'data',
-    ),
-    firstId: sdkRequired<String>(json['first_id'] as String?, 'first_id'),
-    lastId: sdkRequired<String>(json['last_id'] as String?, 'last_id'),
-    hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
-  ), json);
+  factory EvalRunOutputItemList.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          EvalRunOutputItemList(
+            object: sdkRequired<EvalRunOutputItemListObject>(
+              json['object'] != null
+                  ? EvalRunOutputItemListObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            data: sdkRequired<List<EvalRunOutputItem>>(
+              (json['data'] as List?)
+                  ?.map((e) =>
+                      EvalRunOutputItem.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'data',
+            ),
+            firstId:
+                sdkRequired<String>(json['first_id'] as String?, 'first_id'),
+            lastId: sdkRequired<String>(json['last_id'] as String?, 'last_id'),
+            hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'data': data.map((item) => item.toJson()).toList(),
-    'first_id': firstId,
-    'last_id': lastId,
-    'has_more': hasMore,
-  };
+        'object': object.toJson(),
+        'data': data.map((item) => item.toJson()).toList(),
+        'first_id': firstId,
+        'last_id': lastId,
+        'has_more': hasMore,
+      };
 }

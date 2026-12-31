@@ -21,18 +21,18 @@ Future<SafetyCaseResource> retrieveSafetyCase(ClientConfig config,
           'GET', '/safety/cases/${SdkUtils.pathSegment('id', id)}',
           config: config,
           operationId: 'retrieveSafetyCase',
-          fromJsonRaw: (value) => SafetyCaseResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SafetyCaseResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '503': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Get a safety alert belonging to the authenticated API project.
 ///
@@ -45,13 +45,14 @@ Future<SafetyAlertResource> retrieveSafetyAlert(ClientConfig config,
           'GET', '/safety/alerts/${SdkUtils.pathSegment('id', id)}',
           config: config,
           operationId: 'retrieveSafetyAlert',
-          fromJsonRaw: (value) => SafetyAlertResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SafetyAlertResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '503': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

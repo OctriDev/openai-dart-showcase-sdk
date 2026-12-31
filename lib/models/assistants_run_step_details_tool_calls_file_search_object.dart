@@ -5,13 +5,16 @@ part of 'assistants_run.dart';
 
 // assistants_run domain models
 /// For now, this is always going to be an empty object.
-class RunStepDetailsToolCallsFileSearchObjectFileSearch implements SdkJsonModel {
+class RunStepDetailsToolCallsFileSearchObjectFileSearch
+    implements SdkJsonModel {
   /// The ranking options for the file search.
   final RunStepDetailsToolCallsFileSearchRankingOptionsObject? rankingOptions;
+
   /// The results of the file search.
   final List<RunStepDetailsToolCallsFileSearchResultObject>? results;
 
-  const RunStepDetailsToolCallsFileSearchObjectFileSearch({this.rankingOptions, this.results});
+  const RunStepDetailsToolCallsFileSearchObjectFileSearch(
+      {this.rankingOptions, this.results});
 
   RunStepDetailsToolCallsFileSearchObjectFileSearch Function({
     RunStepDetailsToolCallsFileSearchRankingOptionsObject? rankingOptions,
@@ -21,44 +24,60 @@ class RunStepDetailsToolCallsFileSearchObjectFileSearch implements SdkJsonModel 
   RunStepDetailsToolCallsFileSearchObjectFileSearch _copyWith({
     Object? rankingOptions = sdkOmittedValue,
     Object? results = sdkOmittedValue,
-  }) => RunStepDetailsToolCallsFileSearchObjectFileSearch(
-    rankingOptions: identical(
-      rankingOptions,
-      sdkOmittedValue,
-    ) ? this.rankingOptions : rankingOptions as RunStepDetailsToolCallsFileSearchRankingOptionsObject?,
-    results: identical(
-      results,
-      sdkOmittedValue,
-    ) ? this.results : results as List<RunStepDetailsToolCallsFileSearchResultObject>?,
-  );
+  }) =>
+      RunStepDetailsToolCallsFileSearchObjectFileSearch(
+        rankingOptions: identical(
+          rankingOptions,
+          sdkOmittedValue,
+        )
+            ? this.rankingOptions
+            : rankingOptions
+                as RunStepDetailsToolCallsFileSearchRankingOptionsObject?,
+        results: identical(
+          results,
+          sdkOmittedValue,
+        )
+            ? this.results
+            : results as List<RunStepDetailsToolCallsFileSearchResultObject>?,
+      );
 
-  factory RunStepDetailsToolCallsFileSearchObjectFileSearch.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RunStepDetailsToolCallsFileSearchObjectFileSearch(
-    rankingOptions: json['ranking_options'] != null ? RunStepDetailsToolCallsFileSearchRankingOptionsObject.fromJson(
-      json['ranking_options'] as Map<String, dynamic>
-    ) : null,
-    results: (json['results'] as List?)?.map(
-      (e) => RunStepDetailsToolCallsFileSearchResultObject.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory RunStepDetailsToolCallsFileSearchObjectFileSearch.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RunStepDetailsToolCallsFileSearchObjectFileSearch(
+            rankingOptions: json['ranking_options'] != null
+                ? RunStepDetailsToolCallsFileSearchRankingOptionsObject
+                    .fromJson(json['ranking_options'] as Map<String, dynamic>)
+                : null,
+            results: (json['results'] as List?)
+                ?.map((e) =>
+                    RunStepDetailsToolCallsFileSearchResultObject.fromJson(
+                        e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (rankingOptions case final value?) 'ranking_options': value.toJson(),
-    if (results case final value?) 'results': value.map((item) => item.toJson()).toList(),
-  };
+        if (rankingOptions case final value?) 'ranking_options': value.toJson(),
+        if (results case final value?)
+          'results': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// Typed representation of the `RunStepDetailsToolCallsFileSearchObject` API schema.
 class RunStepDetailsToolCallsFileSearchObject implements SdkJsonModel {
   /// The ID of the tool call object.
   final String id;
+
   /// The type of tool call. This is always going to be `file_search` for this type of tool call.
   final RunStepDetailsToolCallsFileSearchObjectType type;
+
   /// For now, this is always going to be an empty object.
   final RunStepDetailsToolCallsFileSearchObjectFileSearch fileSearch;
 
-  const RunStepDetailsToolCallsFileSearchObject({required this.id, required this.type, required this.fileSearch});
+  const RunStepDetailsToolCallsFileSearchObject(
+      {required this.id, required this.type, required this.fileSearch});
 
   RunStepDetailsToolCallsFileSearchObject Function({
     String id,
@@ -70,34 +89,47 @@ class RunStepDetailsToolCallsFileSearchObject implements SdkJsonModel {
     Object? id = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? fileSearch = sdkOmittedValue,
-  }) => RunStepDetailsToolCallsFileSearchObject(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RunStepDetailsToolCallsFileSearchObjectType,
-    fileSearch: identical(
-      fileSearch,
-      sdkOmittedValue,
-    ) ? this.fileSearch : fileSearch as RunStepDetailsToolCallsFileSearchObjectFileSearch,
-  );
+  }) =>
+      RunStepDetailsToolCallsFileSearchObject(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RunStepDetailsToolCallsFileSearchObjectType,
+        fileSearch: identical(
+          fileSearch,
+          sdkOmittedValue,
+        )
+            ? this.fileSearch
+            : fileSearch as RunStepDetailsToolCallsFileSearchObjectFileSearch,
+      );
 
-  factory RunStepDetailsToolCallsFileSearchObject.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RunStepDetailsToolCallsFileSearchObject(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    type: sdkRequired<RunStepDetailsToolCallsFileSearchObjectType>(
-      json['type'] != null ? RunStepDetailsToolCallsFileSearchObjectType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    fileSearch: sdkRequired<RunStepDetailsToolCallsFileSearchObjectFileSearch>(
-      json['file_search'] != null ? RunStepDetailsToolCallsFileSearchObjectFileSearch.fromJson(
-        json['file_search'] as Map<String, dynamic>
-      ) : null,
-      'file_search',
-    ),
-  ), json);
+  factory RunStepDetailsToolCallsFileSearchObject.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RunStepDetailsToolCallsFileSearchObject(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            type: sdkRequired<RunStepDetailsToolCallsFileSearchObjectType>(
+              json['type'] != null
+                  ? RunStepDetailsToolCallsFileSearchObjectType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            fileSearch:
+                sdkRequired<RunStepDetailsToolCallsFileSearchObjectFileSearch>(
+              json['file_search'] != null
+                  ? RunStepDetailsToolCallsFileSearchObjectFileSearch.fromJson(
+                      json['file_search'] as Map<String, dynamic>)
+                  : null,
+              'file_search',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'type': type.toJson(),
-    'file_search': fileSearch.toJson(),
-  };
+        'id': id,
+        'type': type.toJson(),
+        'file_search': fileSearch.toJson(),
+      };
 }

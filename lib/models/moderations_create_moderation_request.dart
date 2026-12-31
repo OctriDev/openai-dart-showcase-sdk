@@ -9,6 +9,7 @@ class CreateModerationRequest implements SdkJsonModel {
   /// Input (or inputs) to classify. Can be a single string, an array of strings, or
   /// an array of multi-modal input objects similar to other models.
   final CreateModerationRequestInput input;
+
   /// The content moderation model you would like to use. Learn more in
   /// [the moderation guide](https://developers.openai.com/api/docs/guides/moderation), and learn about
   /// available models [here](https://developers.openai.com/api/docs/guides/moderation).
@@ -16,27 +17,38 @@ class CreateModerationRequest implements SdkJsonModel {
 
   const CreateModerationRequest({required this.input, this.model});
 
-  CreateModerationRequest Function({CreateModerationRequestInput input, String? model}) get copyWith => _copyWith;
+  CreateModerationRequest Function(
+      {CreateModerationRequestInput input,
+      String? model}) get copyWith => _copyWith;
 
   CreateModerationRequest _copyWith({
     Object? input = sdkOmittedValue,
     Object? model = sdkOmittedValue,
-  }) => CreateModerationRequest(
-    input: identical(input, sdkOmittedValue) ? this.input : input as CreateModerationRequestInput,
-    model: identical(model, sdkOmittedValue) ? this.model : model as String?,
-  );
+  }) =>
+      CreateModerationRequest(
+        input: identical(input, sdkOmittedValue)
+            ? this.input
+            : input as CreateModerationRequestInput,
+        model:
+            identical(model, sdkOmittedValue) ? this.model : model as String?,
+      );
 
-  factory CreateModerationRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateModerationRequest(
-    input: sdkRequired<CreateModerationRequestInput>(
-      json['input'] != null ? CreateModerationRequestInput.fromJson(json['input']) : null,
-      'input',
-    ),
-    model: json['model'] as String?,
-  ), json);
+  factory CreateModerationRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateModerationRequest(
+            input: sdkRequired<CreateModerationRequestInput>(
+              json['input'] != null
+                  ? CreateModerationRequestInput.fromJson(json['input'])
+                  : null,
+              'input',
+            ),
+            model: json['model'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'input': input.toJson(),
-    if (model case final value?) 'model': value,
-  };
+        'input': input.toJson(),
+        if (model case final value?) 'model': value,
+      };
 }

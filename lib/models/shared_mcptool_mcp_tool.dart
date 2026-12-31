@@ -9,11 +9,14 @@ part of 'shared_mcptool.dart';
 class MCPTool implements SdkJsonModel {
   /// The type of the MCP tool. Always `mcp`.
   final MCPToolType type;
+
   /// A label for this MCP server, used to identify it in tool calls.
   final String serverLabel;
+
   /// The URL for the MCP server. One of `server_url`, `connector_id`, or
   /// `tunnel_id` must be provided.
   final String? serverUrl;
+
   /// Identifier for service connectors, like those available in ChatGPT. One of
   /// `server_url`, `connector_id`, or `tunnel_id` must be provided. Learn more
   /// about service connectors [here](https://developers.openai.com/api/docs/guides/tools-connectors-mcp#connectors).
@@ -30,26 +33,35 @@ class MCPTool implements SdkJsonModel {
   /// - Outlook Email: `connector_outlookemail`
   /// - SharePoint: `connector_sharepoint`
   final MCPToolConnectorId? connectorId;
+
   /// The Secure MCP Tunnel ID to use instead of a direct server URL. One of
   /// `server_url`, `connector_id`, or `tunnel_id` must be provided.
   final String? tunnelId;
+
   /// An OAuth access token that can be used with a remote MCP server, either
   /// with a custom MCP server URL or a service connector. Your application
   /// must handle the OAuth authorization flow and provide the token here.
   final String? authorization;
+
   /// Optional description of the MCP server, used to provide more context.
   final String? serverDescription;
+
   /// Optional HTTP headers to send to the MCP server. Use for authentication
   /// or other purposes.
   final Map<String, String>? headers;
+
   /// Optional API value serialized in the `allowed_tools` wire field.
   final MCPToolAllowedTools? allowedTools;
+
   /// The tool invocation context(s).
   final List<CallableToolAllowedCaller>? allowedCallers;
+
   /// Specify which of the MCP server's tools require approval.
   final MCPToolRequireApproval? requireApproval;
+
   /// Whether this MCP tool is deferred and discovered via tool search.
   final bool? deferLoading;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -97,66 +109,109 @@ class MCPTool implements SdkJsonModel {
     Object? allowedCallers = sdkOmittedValue,
     Object? requireApproval = sdkOmittedValue,
     Object? deferLoading = sdkOmittedValue,
-  }) => MCPTool(
-    type: identical(type, sdkOmittedValue) ? this.type : type as MCPToolType,
-    serverLabel: identical(serverLabel, sdkOmittedValue) ? this.serverLabel : serverLabel as String,
-    serverUrl: identical(serverUrl, sdkOmittedValue) ? this.serverUrl : serverUrl as String?,
-    connectorId: identical(connectorId, sdkOmittedValue) ? this.connectorId : connectorId as MCPToolConnectorId?,
-    tunnelId: identical(tunnelId, sdkOmittedValue) ? this.tunnelId : tunnelId as String?,
-    authorization: identical(authorization, sdkOmittedValue) ? this.authorization : authorization as String?,
-    serverDescription: identical(
-      serverDescription,
-      sdkOmittedValue,
-    ) ? this.serverDescription : serverDescription as String?,
-    headers: identical(headers, sdkOmittedValue) ? this.headers : headers as Map<String, String>?,
-    allowedTools: identical(allowedTools, sdkOmittedValue) ? this.allowedTools : allowedTools as MCPToolAllowedTools?,
-    allowedCallers: identical(
-      allowedCallers,
-      sdkOmittedValue,
-    ) ? this.allowedCallers : allowedCallers as List<CallableToolAllowedCaller>?,
-    requireApproval: identical(
-      requireApproval,
-      sdkOmittedValue,
-    ) ? this.requireApproval : requireApproval as MCPToolRequireApproval?,
-    deferLoading: identical(deferLoading, sdkOmittedValue) ? this.deferLoading : deferLoading as bool?,
-    clear: clear,
-  );
+  }) =>
+      MCPTool(
+        type:
+            identical(type, sdkOmittedValue) ? this.type : type as MCPToolType,
+        serverLabel: identical(serverLabel, sdkOmittedValue)
+            ? this.serverLabel
+            : serverLabel as String,
+        serverUrl: identical(serverUrl, sdkOmittedValue)
+            ? this.serverUrl
+            : serverUrl as String?,
+        connectorId: identical(connectorId, sdkOmittedValue)
+            ? this.connectorId
+            : connectorId as MCPToolConnectorId?,
+        tunnelId: identical(tunnelId, sdkOmittedValue)
+            ? this.tunnelId
+            : tunnelId as String?,
+        authorization: identical(authorization, sdkOmittedValue)
+            ? this.authorization
+            : authorization as String?,
+        serverDescription: identical(
+          serverDescription,
+          sdkOmittedValue,
+        )
+            ? this.serverDescription
+            : serverDescription as String?,
+        headers: identical(headers, sdkOmittedValue)
+            ? this.headers
+            : headers as Map<String, String>?,
+        allowedTools: identical(allowedTools, sdkOmittedValue)
+            ? this.allowedTools
+            : allowedTools as MCPToolAllowedTools?,
+        allowedCallers: identical(
+          allowedCallers,
+          sdkOmittedValue,
+        )
+            ? this.allowedCallers
+            : allowedCallers as List<CallableToolAllowedCaller>?,
+        requireApproval: identical(
+          requireApproval,
+          sdkOmittedValue,
+        )
+            ? this.requireApproval
+            : requireApproval as MCPToolRequireApproval?,
+        deferLoading: identical(deferLoading, sdkOmittedValue)
+            ? this.deferLoading
+            : deferLoading as bool?,
+        clear: clear,
+      );
 
-  factory MCPTool.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(MCPTool(
-    type: sdkRequired<MCPToolType>(json['type'] != null ? MCPToolType.fromJson(json['type'] as String) : null, 'type'),
-    serverLabel: sdkRequired<String>(json['server_label'] as String?, 'server_label'),
-    serverUrl: json['server_url'] as String?,
-    connectorId: json['connector_id'] != null ? MCPToolConnectorId.fromJson(json['connector_id'] as String) : null,
-    tunnelId: json['tunnel_id'] as String?,
-    authorization: json['authorization'] as String?,
-    serverDescription: json['server_description'] as String?,
-    headers: json['headers'] == null ? null : Map<String, dynamic>.from(json['headers'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-    allowedTools: json['allowed_tools'] != null ? MCPToolAllowedTools.fromJson(json['allowed_tools']) : null,
-    allowedCallers: (json['allowed_callers'] as List?)?.map(
-      (e) => CallableToolAllowedCaller.fromJson(e as String)
-    ).toList(),
-    requireApproval: json['require_approval'] != null
-      ? MCPToolRequireApproval.fromJson(json['require_approval'])
-      : null,
-    deferLoading: json['defer_loading'] as bool?,
-  ), json);
+  factory MCPTool.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      MCPTool(
+        type: sdkRequired<MCPToolType>(
+            json['type'] != null
+                ? MCPToolType.fromJson(json['type'] as String)
+                : null,
+            'type'),
+        serverLabel: sdkRequired<String>(
+            json['server_label'] as String?, 'server_label'),
+        serverUrl: json['server_url'] as String?,
+        connectorId: json['connector_id'] != null
+            ? MCPToolConnectorId.fromJson(json['connector_id'] as String)
+            : null,
+        tunnelId: json['tunnel_id'] as String?,
+        authorization: json['authorization'] as String?,
+        serverDescription: json['server_description'] as String?,
+        headers: json['headers'] == null
+            ? null
+            : Map<String, dynamic>.from(json['headers'] as Map)
+                .map((key, value) => MapEntry(key, value as String)),
+        allowedTools: json['allowed_tools'] != null
+            ? MCPToolAllowedTools.fromJson(json['allowed_tools'])
+            : null,
+        allowedCallers: (json['allowed_callers'] as List?)
+            ?.map((e) => CallableToolAllowedCaller.fromJson(e as String))
+            .toList(),
+        requireApproval: json['require_approval'] != null
+            ? MCPToolRequireApproval.fromJson(json['require_approval'])
+            : null,
+        deferLoading: json['defer_loading'] as bool?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'headers', 'allowed_tools', 'allowed_callers', 'require_approval'}),
-    'type': type.toJson(),
-    'server_label': serverLabel,
-    if (serverUrl case final value?) 'server_url': value,
-    if (connectorId case final value?) 'connector_id': value.toJson(),
-    if (tunnelId case final value?) 'tunnel_id': value,
-    if (authorization case final value?) 'authorization': value,
-    if (serverDescription case final value?) 'server_description': value,
-    if (headers case final value?) 'headers': value,
-    if (allowedTools case final value?) 'allowed_tools': value.toJson(),
-    if (allowedCallers case final value?) 'allowed_callers': value.map((item) => item.toJson()).toList(),
-    if (requireApproval case final value?) 'require_approval': value.toJson(),
-    if (deferLoading case final value?) 'defer_loading': value,
-  };
+        ...sdkClearedFields(clear, const {
+          'headers',
+          'allowed_tools',
+          'allowed_callers',
+          'require_approval'
+        }),
+        'type': type.toJson(),
+        'server_label': serverLabel,
+        if (serverUrl case final value?) 'server_url': value,
+        if (connectorId case final value?) 'connector_id': value.toJson(),
+        if (tunnelId case final value?) 'tunnel_id': value,
+        if (authorization case final value?) 'authorization': value,
+        if (serverDescription case final value?) 'server_description': value,
+        if (headers case final value?) 'headers': value,
+        if (allowedTools case final value?) 'allowed_tools': value.toJson(),
+        if (allowedCallers case final value?)
+          'allowed_callers': value.map((item) => item.toJson()).toList(),
+        if (requireApproval case final value?)
+          'require_approval': value.toJson(),
+        if (deferLoading case final value?) 'defer_loading': value,
+      };
 }

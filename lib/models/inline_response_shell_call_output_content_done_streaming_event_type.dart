@@ -8,16 +8,23 @@ part of 'inline.dart';
 enum ResponseShellCallOutputContentDoneStreamingEventType {
   responseShellCallOutputContentDone;
 
-  static ResponseShellCallOutputContentDoneStreamingEventType fromJson(String value) {
+  static ResponseShellCallOutputContentDoneStreamingEventType fromJson(
+      String value) {
     switch (value) {
-      case 'response.shell_call_output_content.done': return ResponseShellCallOutputContentDoneStreamingEventType.responseShellCallOutputContentDone;
-      default: throw ArgumentError('Unknown ResponseShellCallOutputContentDoneStreamingEventType: $value');
+      case 'response.shell_call_output_content.done':
+        return ResponseShellCallOutputContentDoneStreamingEventType
+            .responseShellCallOutputContentDone;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseShellCallOutputContentDoneStreamingEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseShellCallOutputContentDoneStreamingEventType.responseShellCallOutputContentDone: return 'response.shell_call_output_content.done';
+      case ResponseShellCallOutputContentDoneStreamingEventType
+            .responseShellCallOutputContentDone:
+        return 'response.shell_call_output_content.done';
     }
   }
 
@@ -31,14 +38,17 @@ enum ResponseSteerAcceptedEventType {
 
   static ResponseSteerAcceptedEventType fromJson(String value) {
     switch (value) {
-      case 'response.steer.accepted': return ResponseSteerAcceptedEventType.responseSteerAccepted;
-      default: throw ArgumentError('Unknown ResponseSteerAcceptedEventType: $value');
+      case 'response.steer.accepted':
+        return ResponseSteerAcceptedEventType.responseSteerAccepted;
+      default:
+        throw ArgumentError('Unknown ResponseSteerAcceptedEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseSteerAcceptedEventType.responseSteerAccepted: return 'response.steer.accepted';
+      case ResponseSteerAcceptedEventType.responseSteerAccepted:
+        return 'response.steer.accepted';
     }
   }
 
@@ -52,14 +62,17 @@ enum ResponseSteerEventType {
 
   static ResponseSteerEventType fromJson(String value) {
     switch (value) {
-      case 'response.steer': return ResponseSteerEventType.responseSteer;
-      default: throw ArgumentError('Unknown ResponseSteerEventType: $value');
+      case 'response.steer':
+        return ResponseSteerEventType.responseSteer;
+      default:
+        throw ArgumentError('Unknown ResponseSteerEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseSteerEventType.responseSteer: return 'response.steer';
+      case ResponseSteerEventType.responseSteer:
+        return 'response.steer';
     }
   }
 
@@ -69,23 +82,27 @@ enum ResponseSteerEventType {
 
 /// The error type. Always `invalid_request_error`.
 final class ResponseSteerFailedEventErrorType {
-
   final String value;
 
   const ResponseSteerFailedEventErrorType._(this.value);
 
-  factory ResponseSteerFailedEventErrorType.fromJson(String value) => ResponseSteerFailedEventErrorType._(value);
+  factory ResponseSteerFailedEventErrorType.fromJson(String value) =>
+      ResponseSteerFailedEventErrorType._(value);
 
-  static const invalidRequestError = ResponseSteerFailedEventErrorType._('invalid_request_error');
+  static const invalidRequestError =
+      ResponseSteerFailedEventErrorType._('invalid_request_error');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ResponseSteerFailedEventErrorType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ResponseSteerFailedEventErrorType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The event discriminator. Always `response.steer.failed`.
@@ -94,14 +111,17 @@ enum ResponseSteerFailedEventType {
 
   static ResponseSteerFailedEventType fromJson(String value) {
     switch (value) {
-      case 'response.steer.failed': return ResponseSteerFailedEventType.responseSteerFailed;
-      default: throw ArgumentError('Unknown ResponseSteerFailedEventType: $value');
+      case 'response.steer.failed':
+        return ResponseSteerFailedEventType.responseSteerFailed;
+      default:
+        throw ArgumentError('Unknown ResponseSteerFailedEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseSteerFailedEventType.responseSteerFailed: return 'response.steer.failed';
+      case ResponseSteerFailedEventType.responseSteerFailed:
+        return 'response.steer.failed';
     }
   }
 
@@ -115,14 +135,17 @@ enum ResponseSteerPendingEventType {
 
   static ResponseSteerPendingEventType fromJson(String value) {
     switch (value) {
-      case 'response.steer.pending': return ResponseSteerPendingEventType.responseSteerPending;
-      default: throw ArgumentError('Unknown ResponseSteerPendingEventType: $value');
+      case 'response.steer.pending':
+        return ResponseSteerPendingEventType.responseSteerPending;
+      default:
+        throw ArgumentError('Unknown ResponseSteerPendingEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseSteerPendingEventType.responseSteerPending: return 'response.steer.pending';
+      case ResponseSteerPendingEventType.responseSteerPending:
+        return 'response.steer.pending';
     }
   }
 
@@ -134,16 +157,23 @@ enum ResponseSteerPendingEventType {
 enum ResponseSteerRequiredInputRequiredFunctionToolCallOutputType {
   functionCallOutput;
 
-  static ResponseSteerRequiredInputRequiredFunctionToolCallOutputType fromJson(String value) {
+  static ResponseSteerRequiredInputRequiredFunctionToolCallOutputType fromJson(
+      String value) {
     switch (value) {
-      case 'function_call_output': return ResponseSteerRequiredInputRequiredFunctionToolCallOutputType.functionCallOutput;
-      default: throw ArgumentError('Unknown ResponseSteerRequiredInputRequiredFunctionToolCallOutputType: $value');
+      case 'function_call_output':
+        return ResponseSteerRequiredInputRequiredFunctionToolCallOutputType
+            .functionCallOutput;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseSteerRequiredInputRequiredFunctionToolCallOutputType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseSteerRequiredInputRequiredFunctionToolCallOutputType.functionCallOutput: return 'function_call_output';
+      case ResponseSteerRequiredInputRequiredFunctionToolCallOutputType
+            .functionCallOutput:
+        return 'function_call_output';
     }
   }
 
@@ -155,16 +185,23 @@ enum ResponseSteerRequiredInputRequiredFunctionToolCallOutputType {
 enum ResponseSteerRequiredInputRequiredCustomToolCallOutputType {
   customToolCallOutput;
 
-  static ResponseSteerRequiredInputRequiredCustomToolCallOutputType fromJson(String value) {
+  static ResponseSteerRequiredInputRequiredCustomToolCallOutputType fromJson(
+      String value) {
     switch (value) {
-      case 'custom_tool_call_output': return ResponseSteerRequiredInputRequiredCustomToolCallOutputType.customToolCallOutput;
-      default: throw ArgumentError('Unknown ResponseSteerRequiredInputRequiredCustomToolCallOutputType: $value');
+      case 'custom_tool_call_output':
+        return ResponseSteerRequiredInputRequiredCustomToolCallOutputType
+            .customToolCallOutput;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseSteerRequiredInputRequiredCustomToolCallOutputType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseSteerRequiredInputRequiredCustomToolCallOutputType.customToolCallOutput: return 'custom_tool_call_output';
+      case ResponseSteerRequiredInputRequiredCustomToolCallOutputType
+            .customToolCallOutput:
+        return 'custom_tool_call_output';
     }
   }
 
@@ -176,16 +213,23 @@ enum ResponseSteerRequiredInputRequiredCustomToolCallOutputType {
 enum ResponseSteerRequiredInputRequiredComputerToolCallOutputType {
   computerCallOutput;
 
-  static ResponseSteerRequiredInputRequiredComputerToolCallOutputType fromJson(String value) {
+  static ResponseSteerRequiredInputRequiredComputerToolCallOutputType fromJson(
+      String value) {
     switch (value) {
-      case 'computer_call_output': return ResponseSteerRequiredInputRequiredComputerToolCallOutputType.computerCallOutput;
-      default: throw ArgumentError('Unknown ResponseSteerRequiredInputRequiredComputerToolCallOutputType: $value');
+      case 'computer_call_output':
+        return ResponseSteerRequiredInputRequiredComputerToolCallOutputType
+            .computerCallOutput;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseSteerRequiredInputRequiredComputerToolCallOutputType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseSteerRequiredInputRequiredComputerToolCallOutputType.computerCallOutput: return 'computer_call_output';
+      case ResponseSteerRequiredInputRequiredComputerToolCallOutputType
+            .computerCallOutput:
+        return 'computer_call_output';
     }
   }
 
@@ -197,16 +241,23 @@ enum ResponseSteerRequiredInputRequiredComputerToolCallOutputType {
 enum ResponseSteerRequiredInputRequiredShellToolCallOutputType {
   shellCallOutput;
 
-  static ResponseSteerRequiredInputRequiredShellToolCallOutputType fromJson(String value) {
+  static ResponseSteerRequiredInputRequiredShellToolCallOutputType fromJson(
+      String value) {
     switch (value) {
-      case 'shell_call_output': return ResponseSteerRequiredInputRequiredShellToolCallOutputType.shellCallOutput;
-      default: throw ArgumentError('Unknown ResponseSteerRequiredInputRequiredShellToolCallOutputType: $value');
+      case 'shell_call_output':
+        return ResponseSteerRequiredInputRequiredShellToolCallOutputType
+            .shellCallOutput;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseSteerRequiredInputRequiredShellToolCallOutputType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseSteerRequiredInputRequiredShellToolCallOutputType.shellCallOutput: return 'shell_call_output';
+      case ResponseSteerRequiredInputRequiredShellToolCallOutputType
+            .shellCallOutput:
+        return 'shell_call_output';
     }
   }
 
@@ -218,16 +269,23 @@ enum ResponseSteerRequiredInputRequiredShellToolCallOutputType {
 enum ResponseSteerRequiredInputRequiredApplyPatchToolCallOutputType {
   applyPatchCallOutput;
 
-  static ResponseSteerRequiredInputRequiredApplyPatchToolCallOutputType fromJson(String value) {
+  static ResponseSteerRequiredInputRequiredApplyPatchToolCallOutputType
+      fromJson(String value) {
     switch (value) {
-      case 'apply_patch_call_output': return ResponseSteerRequiredInputRequiredApplyPatchToolCallOutputType.applyPatchCallOutput;
-      default: throw ArgumentError('Unknown ResponseSteerRequiredInputRequiredApplyPatchToolCallOutputType: $value');
+      case 'apply_patch_call_output':
+        return ResponseSteerRequiredInputRequiredApplyPatchToolCallOutputType
+            .applyPatchCallOutput;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseSteerRequiredInputRequiredApplyPatchToolCallOutputType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseSteerRequiredInputRequiredApplyPatchToolCallOutputType.applyPatchCallOutput: return 'apply_patch_call_output';
+      case ResponseSteerRequiredInputRequiredApplyPatchToolCallOutputType
+            .applyPatchCallOutput:
+        return 'apply_patch_call_output';
     }
   }
 
@@ -237,42 +295,53 @@ enum ResponseSteerRequiredInputRequiredApplyPatchToolCallOutputType {
 
 /// Required enumerated value serialized in the `execution` wire field.
 final class ResponseSteerRequiredInputRequiredToolSearchOutputExecution {
-
   final String value;
 
-  const ResponseSteerRequiredInputRequiredToolSearchOutputExecution._(this.value);
+  const ResponseSteerRequiredInputRequiredToolSearchOutputExecution._(
+      this.value);
 
-  factory ResponseSteerRequiredInputRequiredToolSearchOutputExecution.fromJson(String value) =>
-    ResponseSteerRequiredInputRequiredToolSearchOutputExecution._(value);
+  factory ResponseSteerRequiredInputRequiredToolSearchOutputExecution.fromJson(
+          String value) =>
+      ResponseSteerRequiredInputRequiredToolSearchOutputExecution._(value);
 
-  static const client = ResponseSteerRequiredInputRequiredToolSearchOutputExecution._('client');
+  static const client =
+      ResponseSteerRequiredInputRequiredToolSearchOutputExecution._('client');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is ResponseSteerRequiredInputRequiredToolSearchOutputExecution && other.value == value;
+      other is ResponseSteerRequiredInputRequiredToolSearchOutputExecution &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `type` wire field.
 enum ResponseSteerRequiredInputRequiredToolSearchOutputType {
   toolSearchOutput;
 
-  static ResponseSteerRequiredInputRequiredToolSearchOutputType fromJson(String value) {
+  static ResponseSteerRequiredInputRequiredToolSearchOutputType fromJson(
+      String value) {
     switch (value) {
-      case 'tool_search_output': return ResponseSteerRequiredInputRequiredToolSearchOutputType.toolSearchOutput;
-      default: throw ArgumentError('Unknown ResponseSteerRequiredInputRequiredToolSearchOutputType: $value');
+      case 'tool_search_output':
+        return ResponseSteerRequiredInputRequiredToolSearchOutputType
+            .toolSearchOutput;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseSteerRequiredInputRequiredToolSearchOutputType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseSteerRequiredInputRequiredToolSearchOutputType.toolSearchOutput: return 'tool_search_output';
+      case ResponseSteerRequiredInputRequiredToolSearchOutputType
+            .toolSearchOutput:
+        return 'tool_search_output';
     }
   }
 

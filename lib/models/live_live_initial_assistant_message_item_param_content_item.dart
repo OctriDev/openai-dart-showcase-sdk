@@ -6,7 +6,8 @@ part of 'live_live_initial.dart';
 // live_live_initial domain models
 sealed class LiveInitialAssistantMessageItemParamContentItem extends SdkUnion {
   const LiveInitialAssistantMessageItemParamContentItem();
-  factory LiveInitialAssistantMessageItemParamContentItem.fromJson(Object? json) {
+  factory LiveInitialAssistantMessageItemParamContentItem.fromJson(
+      Object? json) {
     if (json is Map<String, dynamic>) {
       try {
         final value = LiveInitialTextContentPartParam.fromJson(json);
@@ -17,48 +18,55 @@ sealed class LiveInitialAssistantMessageItemParamContentItem extends SdkUnion {
       try {
         final value = LiveInitialOutputTextContentPartParam.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return LiveInitialAssistantMessageItemParamContentItemOutputTextPart(value);
+          return LiveInitialAssistantMessageItemParamContentItemOutputTextPart(
+              value);
         }
       } catch (_) {}
     }
     try {
       return LiveInitialAssistantMessageItemParamContentItemTextPart(
-        LiveInitialTextContentPartParam.fromJson(json as Map<String, dynamic>)
-      );
+          LiveInitialTextContentPartParam.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return LiveInitialAssistantMessageItemParamContentItemOutputTextPart(
-        LiveInitialOutputTextContentPartParam.fromJson(json as Map<String, dynamic>)
-      );
+          LiveInitialOutputTextContentPartParam.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {"text", "output_text"}.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"text", "output_text"}.contains(json["type"])) {
       return UnknownLiveInitialAssistantMessageItemParamContentItem(json);
     }
-    throw FormatException("No variant matched for LiveInitialAssistantMessageItemParamContentItem");
+    throw FormatException(
+        "No variant matched for LiveInitialAssistantMessageItemParamContentItem");
   }
 }
 
 final class LiveInitialAssistantMessageItemParamContentItemTextPart
-  extends LiveInitialAssistantMessageItemParamContentItem {
+    extends LiveInitialAssistantMessageItemParamContentItem {
   final LiveInitialTextContentPartParam value;
   const LiveInitialAssistantMessageItemParamContentItemTextPart(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class LiveInitialAssistantMessageItemParamContentItemOutputTextPart
-  extends LiveInitialAssistantMessageItemParamContentItem {
+    extends LiveInitialAssistantMessageItemParamContentItem {
   final LiveInitialOutputTextContentPartParam value;
-  const LiveInitialAssistantMessageItemParamContentItemOutputTextPart(this.value);
-  @override Object? toJson() => value.toJson();
+  const LiveInitialAssistantMessageItemParamContentItemOutputTextPart(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [LiveInitialAssistantMessageItemParamContentItem] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownLiveInitialAssistantMessageItemParamContentItem
-  extends LiveInitialAssistantMessageItemParamContentItem {
+    extends LiveInitialAssistantMessageItemParamContentItem {
   final Map<String, dynamic> raw;
   const UnknownLiveInitialAssistantMessageItemParamContentItem(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

@@ -13,16 +13,20 @@ class UpdateVoiceConsentRequest implements SdkJsonModel {
 
   UpdateVoiceConsentRequest Function({String name}) get copyWith => _copyWith;
 
-  UpdateVoiceConsentRequest _copyWith({Object? name = sdkOmittedValue}) => UpdateVoiceConsentRequest(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-  );
+  UpdateVoiceConsentRequest _copyWith({Object? name = sdkOmittedValue}) =>
+      UpdateVoiceConsentRequest(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+      );
 
-  factory UpdateVoiceConsentRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(UpdateVoiceConsentRequest(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-  ), json);
+  factory UpdateVoiceConsentRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UpdateVoiceConsentRequest(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-  };
+        'name': name,
+      };
 }

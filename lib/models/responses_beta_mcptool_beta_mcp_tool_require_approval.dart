@@ -10,10 +10,12 @@ part of 'responses_beta_mcptool.dart';
 class BetaMCPToolRequireApprovalMCPToolApprovalFilter implements SdkJsonModel {
   /// A filter object to specify which tools are allowed.
   final BetaMCPToolFilter? always;
+
   /// A filter object to specify which tools are allowed.
   final BetaMCPToolFilter? never;
 
-  const BetaMCPToolRequireApprovalMCPToolApprovalFilter({this.always, this.never});
+  const BetaMCPToolRequireApprovalMCPToolApprovalFilter(
+      {this.always, this.never});
 
   BetaMCPToolRequireApprovalMCPToolApprovalFilter Function({
     BetaMCPToolFilter? always,
@@ -23,22 +25,36 @@ class BetaMCPToolRequireApprovalMCPToolApprovalFilter implements SdkJsonModel {
   BetaMCPToolRequireApprovalMCPToolApprovalFilter _copyWith({
     Object? always = sdkOmittedValue,
     Object? never = sdkOmittedValue,
-  }) => BetaMCPToolRequireApprovalMCPToolApprovalFilter(
-    always: identical(always, sdkOmittedValue) ? this.always : always as BetaMCPToolFilter?,
-    never: identical(never, sdkOmittedValue) ? this.never : never as BetaMCPToolFilter?,
-  );
+  }) =>
+      BetaMCPToolRequireApprovalMCPToolApprovalFilter(
+        always: identical(always, sdkOmittedValue)
+            ? this.always
+            : always as BetaMCPToolFilter?,
+        never: identical(never, sdkOmittedValue)
+            ? this.never
+            : never as BetaMCPToolFilter?,
+      );
 
-  factory BetaMCPToolRequireApprovalMCPToolApprovalFilter.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaMCPToolRequireApprovalMCPToolApprovalFilter(
-    always: json['always'] != null ? BetaMCPToolFilter.fromJson(json['always'] as Map<String, dynamic>) : null,
-    never: json['never'] != null ? BetaMCPToolFilter.fromJson(json['never'] as Map<String, dynamic>) : null,
-  ), json);
+  factory BetaMCPToolRequireApprovalMCPToolApprovalFilter.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaMCPToolRequireApprovalMCPToolApprovalFilter(
+            always: json['always'] != null
+                ? BetaMCPToolFilter.fromJson(
+                    json['always'] as Map<String, dynamic>)
+                : null,
+            never: json['never'] != null
+                ? BetaMCPToolFilter.fromJson(
+                    json['never'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (always case final value?) 'always': value.toJson(),
-    if (never case final value?) 'never': value.toJson(),
-  };
+        if (always case final value?) 'always': value.toJson(),
+        if (never case final value?) 'never': value.toJson(),
+      };
 }
 
 sealed class BetaMCPToolRequireApproval extends SdkUnion {
@@ -46,26 +62,30 @@ sealed class BetaMCPToolRequireApproval extends SdkUnion {
   factory BetaMCPToolRequireApproval.fromJson(Object? json) {
     try {
       return BetaMCPToolRequireApprovalFilter(
-        BetaMCPToolRequireApprovalMCPToolApprovalFilter.fromJson(json as Map<String, dynamic>)
-      );
+          BetaMCPToolRequireApprovalMCPToolApprovalFilter.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaMCPToolRequireApprovalSetting(
-        BetaMCPToolRequireApprovalMCPToolApprovalSetting.fromJson(json as String)
-      );
+          BetaMCPToolRequireApprovalMCPToolApprovalSetting.fromJson(
+              json as String));
     } catch (_) {}
     throw FormatException("No variant matched for BetaMCPToolRequireApproval");
   }
 }
 
-final class BetaMCPToolRequireApprovalFilter extends BetaMCPToolRequireApproval {
+final class BetaMCPToolRequireApprovalFilter
+    extends BetaMCPToolRequireApproval {
   final BetaMCPToolRequireApprovalMCPToolApprovalFilter value;
   const BetaMCPToolRequireApprovalFilter(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaMCPToolRequireApprovalSetting extends BetaMCPToolRequireApproval {
+final class BetaMCPToolRequireApprovalSetting
+    extends BetaMCPToolRequireApproval {
   final BetaMCPToolRequireApprovalMCPToolApprovalSetting value;
   const BetaMCPToolRequireApprovalSetting(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

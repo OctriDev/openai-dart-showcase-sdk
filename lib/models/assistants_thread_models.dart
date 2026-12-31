@@ -12,23 +12,30 @@ class ThreadObjectToolResourcesCodeInterpreter implements SdkJsonModel {
 
   const ThreadObjectToolResourcesCodeInterpreter({this.fileIds});
 
-  ThreadObjectToolResourcesCodeInterpreter Function({List<String>? fileIds}) get copyWith => _copyWith;
+  ThreadObjectToolResourcesCodeInterpreter Function({List<String>? fileIds})
+      get copyWith => _copyWith;
 
   ThreadObjectToolResourcesCodeInterpreter _copyWith(
-    {Object? fileIds = sdkOmittedValue}
-  ) => ThreadObjectToolResourcesCodeInterpreter(
-    fileIds: identical(fileIds, sdkOmittedValue) ? this.fileIds : fileIds as List<String>?,
-  );
+          {Object? fileIds = sdkOmittedValue}) =>
+      ThreadObjectToolResourcesCodeInterpreter(
+        fileIds: identical(fileIds, sdkOmittedValue)
+            ? this.fileIds
+            : fileIds as List<String>?,
+      );
 
-  factory ThreadObjectToolResourcesCodeInterpreter.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ThreadObjectToolResourcesCodeInterpreter(
-    fileIds: (json['file_ids'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory ThreadObjectToolResourcesCodeInterpreter.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ThreadObjectToolResourcesCodeInterpreter(
+            fileIds:
+                (json['file_ids'] as List?)?.map((e) => e as String).toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (fileIds case final value?) 'file_ids': value,
-  };
+        if (fileIds case final value?) 'file_ids': value,
+      };
 }
 
 /// Optional object value serialized in the `file_search` wire field.
@@ -39,23 +46,31 @@ class ThreadObjectToolResourcesFileSearch implements SdkJsonModel {
 
   const ThreadObjectToolResourcesFileSearch({this.vectorStoreIds});
 
-  ThreadObjectToolResourcesFileSearch Function({List<String>? vectorStoreIds}) get copyWith => _copyWith;
+  ThreadObjectToolResourcesFileSearch Function({List<String>? vectorStoreIds})
+      get copyWith => _copyWith;
 
-  ThreadObjectToolResourcesFileSearch _copyWith({
-    Object? vectorStoreIds = sdkOmittedValue
-  }) => ThreadObjectToolResourcesFileSearch(
-    vectorStoreIds: identical(vectorStoreIds, sdkOmittedValue) ? this.vectorStoreIds : vectorStoreIds as List<String>?,
-  );
+  ThreadObjectToolResourcesFileSearch _copyWith(
+          {Object? vectorStoreIds = sdkOmittedValue}) =>
+      ThreadObjectToolResourcesFileSearch(
+        vectorStoreIds: identical(vectorStoreIds, sdkOmittedValue)
+            ? this.vectorStoreIds
+            : vectorStoreIds as List<String>?,
+      );
 
-  factory ThreadObjectToolResourcesFileSearch.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ThreadObjectToolResourcesFileSearch(
-    vectorStoreIds: (json['vector_store_ids'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory ThreadObjectToolResourcesFileSearch.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ThreadObjectToolResourcesFileSearch(
+            vectorStoreIds: (json['vector_store_ids'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (vectorStoreIds case final value?) 'vector_store_ids': value,
-  };
+        if (vectorStoreIds case final value?) 'vector_store_ids': value,
+      };
 }
 
 /// A set of resources that are made available to the assistant's tools in this thread. The resources are specific to
@@ -64,6 +79,7 @@ class ThreadObjectToolResourcesFileSearch implements SdkJsonModel {
 class ThreadObjectToolResources implements SdkJsonModel {
   /// Optional object value serialized in the `code_interpreter` wire field.
   final ThreadObjectToolResourcesCodeInterpreter? codeInterpreter;
+
   /// Optional object value serialized in the `file_search` wire field.
   final ThreadObjectToolResourcesFileSearch? fileSearch;
 
@@ -77,45 +93,60 @@ class ThreadObjectToolResources implements SdkJsonModel {
   ThreadObjectToolResources _copyWith({
     Object? codeInterpreter = sdkOmittedValue,
     Object? fileSearch = sdkOmittedValue,
-  }) => ThreadObjectToolResources(
-    codeInterpreter: identical(
-      codeInterpreter,
-      sdkOmittedValue,
-    ) ? this.codeInterpreter : codeInterpreter as ThreadObjectToolResourcesCodeInterpreter?,
-    fileSearch: identical(
-      fileSearch,
-      sdkOmittedValue,
-    ) ? this.fileSearch : fileSearch as ThreadObjectToolResourcesFileSearch?,
-  );
+  }) =>
+      ThreadObjectToolResources(
+        codeInterpreter: identical(
+          codeInterpreter,
+          sdkOmittedValue,
+        )
+            ? this.codeInterpreter
+            : codeInterpreter as ThreadObjectToolResourcesCodeInterpreter?,
+        fileSearch: identical(
+          fileSearch,
+          sdkOmittedValue,
+        )
+            ? this.fileSearch
+            : fileSearch as ThreadObjectToolResourcesFileSearch?,
+      );
 
-  factory ThreadObjectToolResources.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ThreadObjectToolResources(
-    codeInterpreter: json['code_interpreter'] != null ? ThreadObjectToolResourcesCodeInterpreter.fromJson(
-      json['code_interpreter'] as Map<String, dynamic>
-    ) : null,
-    fileSearch: json['file_search'] != null ? ThreadObjectToolResourcesFileSearch.fromJson(
-      json['file_search'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ThreadObjectToolResources.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ThreadObjectToolResources(
+            codeInterpreter: json['code_interpreter'] != null
+                ? ThreadObjectToolResourcesCodeInterpreter.fromJson(
+                    json['code_interpreter'] as Map<String, dynamic>)
+                : null,
+            fileSearch: json['file_search'] != null
+                ? ThreadObjectToolResourcesFileSearch.fromJson(
+                    json['file_search'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (codeInterpreter case final value?) 'code_interpreter': value.toJson(),
-    if (fileSearch case final value?) 'file_search': value.toJson(),
-  };
+        if (codeInterpreter case final value?)
+          'code_interpreter': value.toJson(),
+        if (fileSearch case final value?) 'file_search': value.toJson(),
+      };
 }
 
 /// Represents a thread that contains [messages](https://developers.openai.com/api/docs/assistants/migration).
 class ThreadObject implements SdkJsonModel {
   /// The identifier, which can be referenced in API endpoints.
   final String id;
+
   /// The object type, which is always `thread`.
   final ThreadObjectObject object;
+
   /// The Unix timestamp (in seconds) for when the thread was created.
   final int createdAt;
+
   /// A set of resources that are made available to the assistant's tools in this thread. The resources are specific to
   /// the type of tool. For example, the `code_interpreter` tool requires a list of file IDs, while the `file_search`
   /// tool requires a list of vector store IDs.
   final ThreadObjectToolResources? toolResources;
+
   /// Set of 16 key-value pairs that can be attached to an object. This can be
   /// useful for storing additional information about the object in a structured
   /// format, and querying for objects via API or the dashboard.
@@ -145,50 +176,70 @@ class ThreadObject implements SdkJsonModel {
     Object? createdAt = sdkOmittedValue,
     Object? toolResources = sdkOmittedValue,
     Object? metadata = sdkOmittedValue,
-  }) => ThreadObject(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    object: identical(object, sdkOmittedValue) ? this.object : object as ThreadObjectObject,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int,
-    toolResources: identical(
-      toolResources,
-      sdkOmittedValue,
-    ) ? this.toolResources : toolResources as ThreadObjectToolResources?,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as Map<String, dynamic>?,
-  );
+  }) =>
+      ThreadObject(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as ThreadObjectObject,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int,
+        toolResources: identical(
+          toolResources,
+          sdkOmittedValue,
+        )
+            ? this.toolResources
+            : toolResources as ThreadObjectToolResources?,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as Map<String, dynamic>?,
+      );
 
-  factory ThreadObject.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ThreadObject(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    object: sdkRequired<ThreadObjectObject>(
-      json['object'] != null ? ThreadObjectObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    createdAt: sdkRequired<int>((json['created_at'] as num?)?.toInt(), 'created_at'),
-    toolResources: json['tool_resources'] != null ? ThreadObjectToolResources.fromJson(
-      json['tool_resources'] as Map<String, dynamic>
-    ) : null,
-    metadata: json['metadata'] == null ? null : json['metadata'] as Map<String, dynamic>,
-  ), json);
+  factory ThreadObject.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ThreadObject(
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        object: sdkRequired<ThreadObjectObject>(
+          json['object'] != null
+              ? ThreadObjectObject.fromJson(json['object'] as String)
+              : null,
+          'object',
+        ),
+        createdAt: sdkRequired<int>(
+            (json['created_at'] as num?)?.toInt(), 'created_at'),
+        toolResources: json['tool_resources'] != null
+            ? ThreadObjectToolResources.fromJson(
+                json['tool_resources'] as Map<String, dynamic>)
+            : null,
+        metadata: json['metadata'] == null
+            ? null
+            : json['metadata'] as Map<String, dynamic>,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'object': object.toJson(),
-    'created_at': createdAt,
-    'tool_resources': toolResources?.toJson(),
-    'metadata': metadata,
-  };
+        'id': id,
+        'object': object.toJson(),
+        'created_at': createdAt,
+        'tool_resources': toolResources?.toJson(),
+        'metadata': metadata,
+      };
 }
 
 /// Occurs when a new [thread](https://developers.openai.com/api/docs/assistants/migration) is created.
 class ThreadStreamEvent implements SdkJsonModel {
   /// Whether to enable input audio transcription.
   final bool? enabled;
+
   /// Required enumerated value serialized in the `event` wire field.
   final ThreadStreamEventEvent event;
+
   /// Represents a thread that contains [messages](https://developers.openai.com/api/docs/assistants/migration).
   final ThreadObject data;
 
-  const ThreadStreamEvent({this.enabled, required this.event, required this.data});
+  const ThreadStreamEvent(
+      {this.enabled, required this.event, required this.data});
 
   ThreadStreamEvent Function({
     bool? enabled,
@@ -200,28 +251,41 @@ class ThreadStreamEvent implements SdkJsonModel {
     Object? enabled = sdkOmittedValue,
     Object? event = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => ThreadStreamEvent(
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool?,
-    event: identical(event, sdkOmittedValue) ? this.event : event as ThreadStreamEventEvent,
-    data: identical(data, sdkOmittedValue) ? this.data : data as ThreadObject,
-  );
+  }) =>
+      ThreadStreamEvent(
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool?,
+        event: identical(event, sdkOmittedValue)
+            ? this.event
+            : event as ThreadStreamEventEvent,
+        data:
+            identical(data, sdkOmittedValue) ? this.data : data as ThreadObject,
+      );
 
-  factory ThreadStreamEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ThreadStreamEvent(
-    enabled: json['enabled'] as bool?,
-    event: sdkRequired<ThreadStreamEventEvent>(
-      json['event'] != null ? ThreadStreamEventEvent.fromJson(json['event'] as String) : null,
-      'event',
-    ),
-    data: sdkRequired<ThreadObject>(
-      json['data'] != null ? ThreadObject.fromJson(json['data'] as Map<String, dynamic>) : null,
-      'data',
-    ),
-  ), json);
+  factory ThreadStreamEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ThreadStreamEvent(
+            enabled: json['enabled'] as bool?,
+            event: sdkRequired<ThreadStreamEventEvent>(
+              json['event'] != null
+                  ? ThreadStreamEventEvent.fromJson(json['event'] as String)
+                  : null,
+              'event',
+            ),
+            data: sdkRequired<ThreadObject>(
+              json['data'] != null
+                  ? ThreadObject.fromJson(json['data'] as Map<String, dynamic>)
+                  : null,
+              'data',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (enabled case final value?) 'enabled': value,
-    'event': event.toJson(),
-    'data': data.toJson(),
-  };
+        if (enabled case final value?) 'enabled': value,
+        'event': event.toJson(),
+        'data': data.toJson(),
+      };
 }

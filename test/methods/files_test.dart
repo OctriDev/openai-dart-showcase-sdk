@@ -5,7 +5,8 @@ import 'dart:convert';
 
 import 'package:octridev_openai/octridev_openai.dart';
 import 'package:octridev_openai/methods/files.dart' as files_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -15,9 +16,11 @@ void main() {
       final example = MethodExample('createFile');
       final actual = await files_methods.createFile(
         config,
-        file: SdkUploadFile(utf8.encode(example.argument('file') as String), filename: 'mock.bin'),
+        file: SdkUploadFile(utf8.encode(example.argument('file') as String),
+            filename: 'mock.bin'),
         purpose: CreateFileRequestPurpose.fromJson('assistants'),
-        expiresAfter: FileExpirationAfter.fromJson({'anchor': 'created_at', 'seconds': 3600}),
+        expiresAfter: FileExpirationAfter.fromJson(
+            {'anchor': 'created_at', 'seconds': 3600}),
       );
       example.expectAnswer(actual);
     });
@@ -28,9 +31,11 @@ void main() {
         400,
         () => files_methods.createFile(
           config,
-          file: SdkUploadFile(utf8.encode(example.argument('file') as String), filename: 'mock.bin'),
+          file: SdkUploadFile(utf8.encode(example.argument('file') as String),
+              filename: 'mock.bin'),
           purpose: CreateFileRequestPurpose.fromJson('assistants'),
-          expiresAfter: FileExpirationAfter.fromJson({'anchor': 'created_at', 'seconds': 3600}),
+          expiresAfter: FileExpirationAfter.fromJson(
+              {'anchor': 'created_at', 'seconds': 3600}),
         ),
       );
     });
@@ -43,7 +48,8 @@ void main() {
 
     test('deleteFile answers 404 with its declared error body', () async {
       final example = MethodExample('deleteFile', '404');
-      await example.expectError(404, () => files_methods.deleteFile(config, fileId: 'file-1'));
+      await example.expectError(
+          404, () => files_methods.deleteFile(config, fileId: 'file-1'));
     });
 
     test('downloadFile', () async {
@@ -53,7 +59,8 @@ void main() {
 
     test('downloadFile answers 400 with its declared error body', () async {
       final example = MethodExample('downloadFile', '400');
-      await example.expectError(400, () => files_methods.downloadFile(config, fileId: 'file-1'));
+      await example.expectError(
+          400, () => files_methods.downloadFile(config, fileId: 'file-1'));
     });
 
     test('listFiles', () async {
@@ -90,7 +97,8 @@ void main() {
 
     test('retrieveFile answers 404 with its declared error body', () async {
       final example = MethodExample('retrieveFile', '404');
-      await example.expectError(404, () => files_methods.retrieveFile(config, fileId: 'file-1'));
+      await example.expectError(
+          404, () => files_methods.retrieveFile(config, fileId: 'file-1'));
     });
   });
 }

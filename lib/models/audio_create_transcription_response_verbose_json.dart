@@ -8,14 +8,19 @@ part of 'audio.dart';
 class CreateTranscriptionResponseVerboseJson implements SdkJsonModel {
   /// The language of the input audio.
   final String language;
+
   /// The duration of the input audio.
   final double duration;
+
   /// The transcribed text.
   final String text;
+
   /// Extracted words and their corresponding timestamps.
   final List<TranscriptionWord>? words;
+
   /// Segments of the transcribed text and their corresponding details.
   final List<TranscriptionSegment>? segments;
+
   /// Usage statistics for models billed by audio input duration.
   final TranscriptTextUsageDuration? usage;
 
@@ -44,34 +49,59 @@ class CreateTranscriptionResponseVerboseJson implements SdkJsonModel {
     Object? words = sdkOmittedValue,
     Object? segments = sdkOmittedValue,
     Object? usage = sdkOmittedValue,
-  }) => CreateTranscriptionResponseVerboseJson(
-    language: identical(language, sdkOmittedValue) ? this.language : language as String,
-    duration: identical(duration, sdkOmittedValue) ? this.duration : duration as double,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String,
-    words: identical(words, sdkOmittedValue) ? this.words : words as List<TranscriptionWord>?,
-    segments: identical(segments, sdkOmittedValue) ? this.segments : segments as List<TranscriptionSegment>?,
-    usage: identical(usage, sdkOmittedValue) ? this.usage : usage as TranscriptTextUsageDuration?,
-  );
+  }) =>
+      CreateTranscriptionResponseVerboseJson(
+        language: identical(language, sdkOmittedValue)
+            ? this.language
+            : language as String,
+        duration: identical(duration, sdkOmittedValue)
+            ? this.duration
+            : duration as double,
+        text: identical(text, sdkOmittedValue) ? this.text : text as String,
+        words: identical(words, sdkOmittedValue)
+            ? this.words
+            : words as List<TranscriptionWord>?,
+        segments: identical(segments, sdkOmittedValue)
+            ? this.segments
+            : segments as List<TranscriptionSegment>?,
+        usage: identical(usage, sdkOmittedValue)
+            ? this.usage
+            : usage as TranscriptTextUsageDuration?,
+      );
 
-  factory CreateTranscriptionResponseVerboseJson.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateTranscriptionResponseVerboseJson(
-    language: sdkRequired<String>(json['language'] as String?, 'language'),
-    duration: sdkRequired<double>((json['duration'] as num?)?.toDouble(), 'duration'),
-    text: sdkRequired<String>(json['text'] as String?, 'text'),
-    words: (json['words'] as List?)?.map((e) => TranscriptionWord.fromJson(e as Map<String, dynamic>)).toList(),
-    segments: (json['segments'] as List?)?.map(
-      (e) => TranscriptionSegment.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    usage: json['usage'] != null ? TranscriptTextUsageDuration.fromJson(json['usage'] as Map<String, dynamic>) : null,
-  ), json);
+  factory CreateTranscriptionResponseVerboseJson.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateTranscriptionResponseVerboseJson(
+            language:
+                sdkRequired<String>(json['language'] as String?, 'language'),
+            duration: sdkRequired<double>(
+                (json['duration'] as num?)?.toDouble(), 'duration'),
+            text: sdkRequired<String>(json['text'] as String?, 'text'),
+            words: (json['words'] as List?)
+                ?.map((e) =>
+                    TranscriptionWord.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            segments: (json['segments'] as List?)
+                ?.map((e) =>
+                    TranscriptionSegment.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            usage: json['usage'] != null
+                ? TranscriptTextUsageDuration.fromJson(
+                    json['usage'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'language': language,
-    'duration': duration,
-    'text': text,
-    if (words case final value?) 'words': value.map((item) => item.toJson()).toList(),
-    if (segments case final value?) 'segments': value.map((item) => item.toJson()).toList(),
-    if (usage case final value?) 'usage': value.toJson(),
-  };
+        'language': language,
+        'duration': duration,
+        'text': text,
+        if (words case final value?)
+          'words': value.map((item) => item.toJson()).toList(),
+        if (segments case final value?)
+          'segments': value.map((item) => item.toJson()).toList(),
+        if (usage case final value?) 'usage': value.toJson(),
+      };
 }

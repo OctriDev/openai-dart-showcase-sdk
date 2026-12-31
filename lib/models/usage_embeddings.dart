@@ -5,12 +5,12 @@ part of 'usage.dart';
 
 // usage domain models
 final class UsageEmbeddingsBucketWidth {
-
   final String value;
 
   const UsageEmbeddingsBucketWidth._(this.value);
 
-  factory UsageEmbeddingsBucketWidth.fromJson(String value) => UsageEmbeddingsBucketWidth._(value);
+  factory UsageEmbeddingsBucketWidth.fromJson(String value) =>
+      UsageEmbeddingsBucketWidth._(value);
 
   static const v1m = UsageEmbeddingsBucketWidth._('1m');
   static const v1h = UsageEmbeddingsBucketWidth._('1h');
@@ -18,21 +18,24 @@ final class UsageEmbeddingsBucketWidth {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UsageEmbeddingsBucketWidth && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UsageEmbeddingsBucketWidth && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class UsageEmbeddingsGroupBy {
-
   final String value;
 
   const UsageEmbeddingsGroupBy._(this.value);
 
-  factory UsageEmbeddingsGroupBy.fromJson(String value) => UsageEmbeddingsGroupBy._(value);
+  factory UsageEmbeddingsGroupBy.fromJson(String value) =>
+      UsageEmbeddingsGroupBy._(value);
 
   static const projectId = UsageEmbeddingsGroupBy._('project_id');
   static const userId = UsageEmbeddingsGroupBy._('user_id');
@@ -41,10 +44,13 @@ final class UsageEmbeddingsGroupBy {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UsageEmbeddingsGroupBy && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UsageEmbeddingsGroupBy && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

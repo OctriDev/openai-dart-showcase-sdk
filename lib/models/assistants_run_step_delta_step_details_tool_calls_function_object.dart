@@ -5,15 +5,19 @@ part of 'assistants_run.dart';
 
 // assistants_run domain models
 /// The definition of the function that was called.
-class RunStepDeltaStepDetailsToolCallsFunctionObjectFunction implements SdkJsonModel {
+class RunStepDeltaStepDetailsToolCallsFunctionObjectFunction
+    implements SdkJsonModel {
   /// The name of the function.
   final String? name;
+
   /// The arguments passed to the function.
   final String? arguments;
+
   /// Optional `string` value serialized in the `output` wire field.
   final String? output;
 
-  const RunStepDeltaStepDetailsToolCallsFunctionObjectFunction({this.name, this.arguments, this.output});
+  const RunStepDeltaStepDetailsToolCallsFunctionObjectFunction(
+      {this.name, this.arguments, this.output});
 
   RunStepDeltaStepDetailsToolCallsFunctionObjectFunction Function({
     String? name,
@@ -25,35 +29,46 @@ class RunStepDeltaStepDetailsToolCallsFunctionObjectFunction implements SdkJsonM
     Object? name = sdkOmittedValue,
     Object? arguments = sdkOmittedValue,
     Object? output = sdkOmittedValue,
-  }) => RunStepDeltaStepDetailsToolCallsFunctionObjectFunction(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    arguments: identical(arguments, sdkOmittedValue) ? this.arguments : arguments as String?,
-    output: identical(output, sdkOmittedValue) ? this.output : output as String?,
-  );
+  }) =>
+      RunStepDeltaStepDetailsToolCallsFunctionObjectFunction(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        arguments: identical(arguments, sdkOmittedValue)
+            ? this.arguments
+            : arguments as String?,
+        output: identical(output, sdkOmittedValue)
+            ? this.output
+            : output as String?,
+      );
 
-  factory RunStepDeltaStepDetailsToolCallsFunctionObjectFunction.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RunStepDeltaStepDetailsToolCallsFunctionObjectFunction(
-    name: json['name'] as String?,
-    arguments: json['arguments'] as String?,
-    output: json['output'] as String?,
-  ), json);
+  factory RunStepDeltaStepDetailsToolCallsFunctionObjectFunction.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RunStepDeltaStepDetailsToolCallsFunctionObjectFunction(
+            name: json['name'] as String?,
+            arguments: json['arguments'] as String?,
+            output: json['output'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (arguments case final value?) 'arguments': value,
-    if (output case final value?) 'output': value,
-  };
+        if (name case final value?) 'name': value,
+        if (arguments case final value?) 'arguments': value,
+        if (output case final value?) 'output': value,
+      };
 }
 
 /// Typed representation of the `RunStepDeltaStepDetailsToolCallsFunctionObject` API schema.
 class RunStepDeltaStepDetailsToolCallsFunctionObject implements SdkJsonModel {
   /// The index of the tool call in the tool calls array.
   final int index;
+
   /// The ID of the tool call object.
   final String? id;
+
   /// The type of tool call. This is always going to be `function` for this type of tool call.
   final RunStepDeltaStepDetailsToolCallsFunctionObjectType type;
+
   /// The definition of the function that was called.
   final RunStepDeltaStepDetailsToolCallsFunctionObjectFunction? function;
 
@@ -76,34 +91,48 @@ class RunStepDeltaStepDetailsToolCallsFunctionObject implements SdkJsonModel {
     Object? id = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? function = sdkOmittedValue,
-  }) => RunStepDeltaStepDetailsToolCallsFunctionObject(
-    index: identical(index, sdkOmittedValue) ? this.index : index as int,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RunStepDeltaStepDetailsToolCallsFunctionObjectType,
-    function: identical(
-      function,
-      sdkOmittedValue,
-    ) ? this.function : function as RunStepDeltaStepDetailsToolCallsFunctionObjectFunction?,
-  );
+  }) =>
+      RunStepDeltaStepDetailsToolCallsFunctionObject(
+        index: identical(index, sdkOmittedValue) ? this.index : index as int,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RunStepDeltaStepDetailsToolCallsFunctionObjectType,
+        function: identical(
+          function,
+          sdkOmittedValue,
+        )
+            ? this.function
+            : function
+                as RunStepDeltaStepDetailsToolCallsFunctionObjectFunction?,
+      );
 
-  factory RunStepDeltaStepDetailsToolCallsFunctionObject.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RunStepDeltaStepDetailsToolCallsFunctionObject(
-    index: sdkRequired<int>((json['index'] as num?)?.toInt(), 'index'),
-    id: json['id'] as String?,
-    type: sdkRequired<RunStepDeltaStepDetailsToolCallsFunctionObjectType>(
-      json['type'] != null ? RunStepDeltaStepDetailsToolCallsFunctionObjectType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    function: json['function'] != null ? RunStepDeltaStepDetailsToolCallsFunctionObjectFunction.fromJson(
-      json['function'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory RunStepDeltaStepDetailsToolCallsFunctionObject.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RunStepDeltaStepDetailsToolCallsFunctionObject(
+            index: sdkRequired<int>((json['index'] as num?)?.toInt(), 'index'),
+            id: json['id'] as String?,
+            type:
+                sdkRequired<RunStepDeltaStepDetailsToolCallsFunctionObjectType>(
+              json['type'] != null
+                  ? RunStepDeltaStepDetailsToolCallsFunctionObjectType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            function: json['function'] != null
+                ? RunStepDeltaStepDetailsToolCallsFunctionObjectFunction
+                    .fromJson(json['function'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'index': index,
-    if (id case final value?) 'id': value,
-    'type': type.toJson(),
-    if (function case final value?) 'function': value.toJson(),
-  };
+        'index': index,
+        if (id case final value?) 'id': value,
+        'type': type.toJson(),
+        if (function case final value?) 'function': value.toJson(),
+      };
 }

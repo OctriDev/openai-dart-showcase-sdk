@@ -10,20 +10,28 @@ class ImageEditCompletedEvent implements SdkJsonModel {
   /// `safety_identifier` from the request, or the deprecated `user` value when `safety_identifier` is omitted, null, or
   /// empty.
   final String? safetyIdentifier;
+
   /// The type of the event. Always `image_edit.completed`.
   final ImageEditCompletedEventType type;
+
   /// Base64-encoded final edited image data, suitable for rendering as an image.
   final String b64Json;
+
   /// The Unix timestamp when the event was created.
   final int createdAt;
+
   /// The image dimensions as a `WIDTHxHEIGHT` string, for example `1536x864`.
   final String size;
+
   /// The quality setting for the edited image.
   final ImageEditCompletedEventQuality quality;
+
   /// The background setting for the edited image.
   final ImageEditCompletedEventBackground background;
+
   /// The output format for the edited image.
   final ImageEditCompletedEventOutputFormat outputFormat;
+
   /// For the GPT image models only, the token usage information for the image generation.
   final ImagesUsage usage;
 
@@ -61,66 +69,99 @@ class ImageEditCompletedEvent implements SdkJsonModel {
     Object? background = sdkOmittedValue,
     Object? outputFormat = sdkOmittedValue,
     Object? usage = sdkOmittedValue,
-  }) => ImageEditCompletedEvent(
-    safetyIdentifier: identical(
-      safetyIdentifier,
-      sdkOmittedValue,
-    ) ? this.safetyIdentifier : safetyIdentifier as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as ImageEditCompletedEventType,
-    b64Json: identical(b64Json, sdkOmittedValue) ? this.b64Json : b64Json as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int,
-    size: identical(size, sdkOmittedValue) ? this.size : size as String,
-    quality: identical(quality, sdkOmittedValue) ? this.quality : quality as ImageEditCompletedEventQuality,
-    background: identical(
-      background,
-      sdkOmittedValue,
-    ) ? this.background : background as ImageEditCompletedEventBackground,
-    outputFormat: identical(
-      outputFormat,
-      sdkOmittedValue,
-    ) ? this.outputFormat : outputFormat as ImageEditCompletedEventOutputFormat,
-    usage: identical(usage, sdkOmittedValue) ? this.usage : usage as ImagesUsage,
-  );
+  }) =>
+      ImageEditCompletedEvent(
+        safetyIdentifier: identical(
+          safetyIdentifier,
+          sdkOmittedValue,
+        )
+            ? this.safetyIdentifier
+            : safetyIdentifier as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ImageEditCompletedEventType,
+        b64Json: identical(b64Json, sdkOmittedValue)
+            ? this.b64Json
+            : b64Json as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int,
+        size: identical(size, sdkOmittedValue) ? this.size : size as String,
+        quality: identical(quality, sdkOmittedValue)
+            ? this.quality
+            : quality as ImageEditCompletedEventQuality,
+        background: identical(
+          background,
+          sdkOmittedValue,
+        )
+            ? this.background
+            : background as ImageEditCompletedEventBackground,
+        outputFormat: identical(
+          outputFormat,
+          sdkOmittedValue,
+        )
+            ? this.outputFormat
+            : outputFormat as ImageEditCompletedEventOutputFormat,
+        usage: identical(usage, sdkOmittedValue)
+            ? this.usage
+            : usage as ImagesUsage,
+      );
 
-  factory ImageEditCompletedEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ImageEditCompletedEvent(
-    safetyIdentifier: json['safety_identifier'] as String?,
-    type: sdkRequired<ImageEditCompletedEventType>(
-      json['type'] != null ? ImageEditCompletedEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    b64Json: sdkRequired<String>(json['b64_json'] as String?, 'b64_json'),
-    createdAt: sdkRequired<int>((json['created_at'] as num?)?.toInt(), 'created_at'),
-    size: sdkRequired<String>(json['size'] as String?, 'size'),
-    quality: sdkRequired<ImageEditCompletedEventQuality>(
-      json['quality'] != null ? ImageEditCompletedEventQuality.fromJson(json['quality'] as String) : null,
-      'quality',
-    ),
-    background: sdkRequired<ImageEditCompletedEventBackground>(
-      json['background'] != null ? ImageEditCompletedEventBackground.fromJson(json['background'] as String) : null,
-      'background',
-    ),
-    outputFormat: sdkRequired<ImageEditCompletedEventOutputFormat>(
-      json['output_format'] != null
-        ? ImageEditCompletedEventOutputFormat.fromJson(json['output_format'] as String)
-        : null,
-      'output_format',
-    ),
-    usage: sdkRequired<ImagesUsage>(
-      json['usage'] != null ? ImagesUsage.fromJson(json['usage'] as Map<String, dynamic>) : null,
-      'usage',
-    ),
-  ), json);
+  factory ImageEditCompletedEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ImageEditCompletedEvent(
+            safetyIdentifier: json['safety_identifier'] as String?,
+            type: sdkRequired<ImageEditCompletedEventType>(
+              json['type'] != null
+                  ? ImageEditCompletedEventType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            b64Json:
+                sdkRequired<String>(json['b64_json'] as String?, 'b64_json'),
+            createdAt: sdkRequired<int>(
+                (json['created_at'] as num?)?.toInt(), 'created_at'),
+            size: sdkRequired<String>(json['size'] as String?, 'size'),
+            quality: sdkRequired<ImageEditCompletedEventQuality>(
+              json['quality'] != null
+                  ? ImageEditCompletedEventQuality.fromJson(
+                      json['quality'] as String)
+                  : null,
+              'quality',
+            ),
+            background: sdkRequired<ImageEditCompletedEventBackground>(
+              json['background'] != null
+                  ? ImageEditCompletedEventBackground.fromJson(
+                      json['background'] as String)
+                  : null,
+              'background',
+            ),
+            outputFormat: sdkRequired<ImageEditCompletedEventOutputFormat>(
+              json['output_format'] != null
+                  ? ImageEditCompletedEventOutputFormat.fromJson(
+                      json['output_format'] as String)
+                  : null,
+              'output_format',
+            ),
+            usage: sdkRequired<ImagesUsage>(
+              json['usage'] != null
+                  ? ImagesUsage.fromJson(json['usage'] as Map<String, dynamic>)
+                  : null,
+              'usage',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (safetyIdentifier case final value?) 'safety_identifier': value,
-    'type': type.toJson(),
-    'b64_json': b64Json,
-    'created_at': createdAt,
-    'size': size,
-    'quality': quality.toJson(),
-    'background': background.toJson(),
-    'output_format': outputFormat.toJson(),
-    'usage': usage.toJson(),
-  };
+        if (safetyIdentifier case final value?) 'safety_identifier': value,
+        'type': type.toJson(),
+        'b64_json': b64Json,
+        'created_at': createdAt,
+        'size': size,
+        'quality': quality.toJson(),
+        'background': background.toJson(),
+        'output_format': outputFormat.toJson(),
+        'usage': usage.toJson(),
+      };
 }

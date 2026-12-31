@@ -8,35 +8,45 @@ part of 'response_steer.dart';
 class ResponseSteerAcceptedEventSteer implements SdkJsonModel {
   /// The ID assigned to the steering submission.
   final String id;
+
   /// The ID of the response being steered.
   final String previousResponseId;
 
-  const ResponseSteerAcceptedEventSteer({required this.id, required this.previousResponseId});
+  const ResponseSteerAcceptedEventSteer(
+      {required this.id, required this.previousResponseId});
 
-  ResponseSteerAcceptedEventSteer Function({String id, String previousResponseId}) get copyWith => _copyWith;
+  ResponseSteerAcceptedEventSteer Function(
+      {String id, String previousResponseId}) get copyWith => _copyWith;
 
   ResponseSteerAcceptedEventSteer _copyWith({
     Object? id = sdkOmittedValue,
     Object? previousResponseId = sdkOmittedValue,
-  }) => ResponseSteerAcceptedEventSteer(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    previousResponseId: identical(
-      previousResponseId,
-      sdkOmittedValue,
-    ) ? this.previousResponseId : previousResponseId as String,
-  );
+  }) =>
+      ResponseSteerAcceptedEventSteer(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        previousResponseId: identical(
+          previousResponseId,
+          sdkOmittedValue,
+        )
+            ? this.previousResponseId
+            : previousResponseId as String,
+      );
 
   factory ResponseSteerAcceptedEventSteer.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponseSteerAcceptedEventSteer(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    previousResponseId: sdkRequired<String>(json['previous_response_id'] as String?, 'previous_response_id'),
-  ), json);
+      sdkKeepRawJson(
+          ResponseSteerAcceptedEventSteer(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            previousResponseId: sdkRequired<String>(
+                json['previous_response_id'] as String?,
+                'previous_response_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'previous_response_id': previousResponseId,
-  };
+        'id': id,
+        'previous_response_id': previousResponseId,
+      };
 }
 
 /// Emitted when steering input has been validated and queued. Acceptance means
@@ -51,10 +61,13 @@ class ResponseSteerAcceptedEventSteer implements SdkJsonModel {
 class ResponseSteerAcceptedEvent implements SdkJsonModel {
   /// The event discriminator. Always `response.steer.accepted`.
   final ResponseSteerAcceptedEventType type;
+
   /// The sequence number for this event.
   final int sequenceNumber;
+
   /// The accepted steering submission.
   final ResponseSteerAcceptedEventSteer steer;
+
   /// The WebSocket lane that emitted this event. This field is present when
   /// the target response's `response.create` event supplied a `stream_id`.
   final String? streamId;
@@ -78,31 +91,50 @@ class ResponseSteerAcceptedEvent implements SdkJsonModel {
     Object? sequenceNumber = sdkOmittedValue,
     Object? steer = sdkOmittedValue,
     Object? streamId = sdkOmittedValue,
-  }) => ResponseSteerAcceptedEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseSteerAcceptedEventType,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-    steer: identical(steer, sdkOmittedValue) ? this.steer : steer as ResponseSteerAcceptedEventSteer,
-    streamId: identical(streamId, sdkOmittedValue) ? this.streamId : streamId as String?,
-  );
+  }) =>
+      ResponseSteerAcceptedEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseSteerAcceptedEventType,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+        steer: identical(steer, sdkOmittedValue)
+            ? this.steer
+            : steer as ResponseSteerAcceptedEventSteer,
+        streamId: identical(streamId, sdkOmittedValue)
+            ? this.streamId
+            : streamId as String?,
+      );
 
-  factory ResponseSteerAcceptedEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ResponseSteerAcceptedEvent(
-    type: sdkRequired<ResponseSteerAcceptedEventType>(
-      json['type'] != null ? ResponseSteerAcceptedEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-    steer: sdkRequired<ResponseSteerAcceptedEventSteer>(
-      json['steer'] != null ? ResponseSteerAcceptedEventSteer.fromJson(json['steer'] as Map<String, dynamic>) : null,
-      'steer',
-    ),
-    streamId: json['stream_id'] as String?,
-  ), json);
+  factory ResponseSteerAcceptedEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseSteerAcceptedEvent(
+            type: sdkRequired<ResponseSteerAcceptedEventType>(
+              json['type'] != null
+                  ? ResponseSteerAcceptedEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+            steer: sdkRequired<ResponseSteerAcceptedEventSteer>(
+              json['steer'] != null
+                  ? ResponseSteerAcceptedEventSteer.fromJson(
+                      json['steer'] as Map<String, dynamic>)
+                  : null,
+              'steer',
+            ),
+            streamId: json['stream_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'sequence_number': sequenceNumber,
-    'steer': steer.toJson(),
-    if (streamId case final value?) 'stream_id': value,
-  };
+        'type': type.toJson(),
+        'sequence_number': sequenceNumber,
+        'steer': steer.toJson(),
+        if (streamId case final value?) 'stream_id': value,
+      };
 }

@@ -8,12 +8,16 @@ part of 'fine_tuning_list.dart';
 class ListFineTuningCheckpointPermissionResponse implements SdkJsonModel {
   /// Required array value serialized in the `data` wire field.
   final List<FineTuningCheckpointPermission> data;
+
   /// Required enumerated value serialized in the `object` wire field.
   final ListFineTuningCheckpointPermissionResponseObject object;
+
   /// Optional `string` value serialized in the `first_id` wire field.
   final String? firstId;
+
   /// Optional `string` value serialized in the `last_id` wire field.
   final String? lastId;
+
   /// Required `boolean` value serialized in the `has_more` wire field.
   final bool hasMore;
 
@@ -39,76 +43,103 @@ class ListFineTuningCheckpointPermissionResponse implements SdkJsonModel {
     Object? firstId = sdkOmittedValue,
     Object? lastId = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
-  }) => ListFineTuningCheckpointPermissionResponse(
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<FineTuningCheckpointPermission>,
-    object: identical(
-      object,
-      sdkOmittedValue,
-    ) ? this.object : object as ListFineTuningCheckpointPermissionResponseObject,
-    firstId: identical(firstId, sdkOmittedValue) ? this.firstId : firstId as String?,
-    lastId: identical(lastId, sdkOmittedValue) ? this.lastId : lastId as String?,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool,
-  );
+  }) =>
+      ListFineTuningCheckpointPermissionResponse(
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<FineTuningCheckpointPermission>,
+        object: identical(
+          object,
+          sdkOmittedValue,
+        )
+            ? this.object
+            : object as ListFineTuningCheckpointPermissionResponseObject,
+        firstId: identical(firstId, sdkOmittedValue)
+            ? this.firstId
+            : firstId as String?,
+        lastId: identical(lastId, sdkOmittedValue)
+            ? this.lastId
+            : lastId as String?,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool,
+      );
 
-  factory ListFineTuningCheckpointPermissionResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListFineTuningCheckpointPermissionResponse(
-    data: sdkRequired<List<FineTuningCheckpointPermission>>(
-      (json['data'] as List?)?.map((e) => FineTuningCheckpointPermission.fromJson(e as Map<String, dynamic>)).toList(),
-      'data',
-    ),
-    object: sdkRequired<ListFineTuningCheckpointPermissionResponseObject>(
-      json['object'] != null
-        ? ListFineTuningCheckpointPermissionResponseObject.fromJson(json['object'] as String)
-        : null,
-      'object',
-    ),
-    firstId: json['first_id'] as String?,
-    lastId: json['last_id'] as String?,
-    hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
-  ), json);
+  factory ListFineTuningCheckpointPermissionResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListFineTuningCheckpointPermissionResponse(
+            data: sdkRequired<List<FineTuningCheckpointPermission>>(
+              (json['data'] as List?)
+                  ?.map((e) => FineTuningCheckpointPermission.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'data',
+            ),
+            object:
+                sdkRequired<ListFineTuningCheckpointPermissionResponseObject>(
+              json['object'] != null
+                  ? ListFineTuningCheckpointPermissionResponseObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            firstId: json['first_id'] as String?,
+            lastId: json['last_id'] as String?,
+            hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'data': data.map((item) => item.toJson()).toList(),
-    'object': object.toJson(),
-    if (firstId case final value?) 'first_id': value,
-    if (lastId case final value?) 'last_id': value,
-    'has_more': hasMore,
-  };
+        'data': data.map((item) => item.toJson()).toList(),
+        'object': object.toJson(),
+        if (firstId case final value?) 'first_id': value,
+        if (lastId case final value?) 'last_id': value,
+        'has_more': hasMore,
+      };
 }
 
 final class ListFineTuningCheckpointPermissionsOrder {
-
   final String value;
 
   const ListFineTuningCheckpointPermissionsOrder._(this.value);
 
   factory ListFineTuningCheckpointPermissionsOrder.fromJson(String value) =>
-    ListFineTuningCheckpointPermissionsOrder._(value);
+      ListFineTuningCheckpointPermissionsOrder._(value);
 
-  static const ascending = ListFineTuningCheckpointPermissionsOrder._('ascending');
-  static const descending = ListFineTuningCheckpointPermissionsOrder._('descending');
+  static const ascending =
+      ListFineTuningCheckpointPermissionsOrder._('ascending');
+  static const descending =
+      ListFineTuningCheckpointPermissionsOrder._('descending');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ListFineTuningCheckpointPermissionsOrder && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ListFineTuningCheckpointPermissionsOrder && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Typed representation of the `ListFineTuningJobCheckpointsResponse` API schema.
 class ListFineTuningJobCheckpointsResponse implements SdkJsonModel {
   /// Required array value serialized in the `data` wire field.
   final List<FineTuningJobCheckpoint> data;
+
   /// Required enumerated value serialized in the `object` wire field.
   final ListFineTuningJobCheckpointsResponseObject object;
+
   /// Optional `string` value serialized in the `first_id` wire field.
   final String? firstId;
+
   /// Optional `string` value serialized in the `last_id` wire field.
   final String? lastId;
+
   /// Required `boolean` value serialized in the `has_more` wire field.
   final bool hasMore;
 
@@ -134,49 +165,72 @@ class ListFineTuningJobCheckpointsResponse implements SdkJsonModel {
     Object? firstId = sdkOmittedValue,
     Object? lastId = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
-  }) => ListFineTuningJobCheckpointsResponse(
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<FineTuningJobCheckpoint>,
-    object: identical(object, sdkOmittedValue) ? this.object : object as ListFineTuningJobCheckpointsResponseObject,
-    firstId: identical(firstId, sdkOmittedValue) ? this.firstId : firstId as String?,
-    lastId: identical(lastId, sdkOmittedValue) ? this.lastId : lastId as String?,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool,
-  );
+  }) =>
+      ListFineTuningJobCheckpointsResponse(
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<FineTuningJobCheckpoint>,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as ListFineTuningJobCheckpointsResponseObject,
+        firstId: identical(firstId, sdkOmittedValue)
+            ? this.firstId
+            : firstId as String?,
+        lastId: identical(lastId, sdkOmittedValue)
+            ? this.lastId
+            : lastId as String?,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool,
+      );
 
-  factory ListFineTuningJobCheckpointsResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListFineTuningJobCheckpointsResponse(
-    data: sdkRequired<List<FineTuningJobCheckpoint>>(
-      (json['data'] as List?)?.map((e) => FineTuningJobCheckpoint.fromJson(e as Map<String, dynamic>)).toList(),
-      'data',
-    ),
-    object: sdkRequired<ListFineTuningJobCheckpointsResponseObject>(
-      json['object'] != null ? ListFineTuningJobCheckpointsResponseObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    firstId: json['first_id'] as String?,
-    lastId: json['last_id'] as String?,
-    hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
-  ), json);
+  factory ListFineTuningJobCheckpointsResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListFineTuningJobCheckpointsResponse(
+            data: sdkRequired<List<FineTuningJobCheckpoint>>(
+              (json['data'] as List?)
+                  ?.map((e) => FineTuningJobCheckpoint.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'data',
+            ),
+            object: sdkRequired<ListFineTuningJobCheckpointsResponseObject>(
+              json['object'] != null
+                  ? ListFineTuningJobCheckpointsResponseObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            firstId: json['first_id'] as String?,
+            lastId: json['last_id'] as String?,
+            hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'data': data.map((item) => item.toJson()).toList(),
-    'object': object.toJson(),
-    if (firstId case final value?) 'first_id': value,
-    if (lastId case final value?) 'last_id': value,
-    'has_more': hasMore,
-  };
+        'data': data.map((item) => item.toJson()).toList(),
+        'object': object.toJson(),
+        if (firstId case final value?) 'first_id': value,
+        if (lastId case final value?) 'last_id': value,
+        'has_more': hasMore,
+      };
 }
 
 /// Typed representation of the `ListFineTuningJobEventsResponse` API schema.
 class ListFineTuningJobEventsResponse implements SdkJsonModel {
   /// Required array value serialized in the `data` wire field.
   final List<FineTuningJobEvent> data;
+
   /// Required enumerated value serialized in the `object` wire field.
   final ListFineTuningJobEventsResponseObject object;
+
   /// Required `boolean` value serialized in the `has_more` wire field.
   final bool hasMore;
 
-  const ListFineTuningJobEventsResponse({required this.data, required this.object, required this.hasMore});
+  const ListFineTuningJobEventsResponse(
+      {required this.data, required this.object, required this.hasMore});
 
   ListFineTuningJobEventsResponse Function({
     List<FineTuningJobEvent> data,
@@ -188,43 +242,61 @@ class ListFineTuningJobEventsResponse implements SdkJsonModel {
     Object? data = sdkOmittedValue,
     Object? object = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
-  }) => ListFineTuningJobEventsResponse(
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<FineTuningJobEvent>,
-    object: identical(object, sdkOmittedValue) ? this.object : object as ListFineTuningJobEventsResponseObject,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool,
-  );
+  }) =>
+      ListFineTuningJobEventsResponse(
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<FineTuningJobEvent>,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as ListFineTuningJobEventsResponseObject,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool,
+      );
 
   factory ListFineTuningJobEventsResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListFineTuningJobEventsResponse(
-    data: sdkRequired<List<FineTuningJobEvent>>(
-      (json['data'] as List?)?.map((e) => FineTuningJobEvent.fromJson(e as Map<String, dynamic>)).toList(),
-      'data',
-    ),
-    object: sdkRequired<ListFineTuningJobEventsResponseObject>(
-      json['object'] != null ? ListFineTuningJobEventsResponseObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
-  ), json);
+      sdkKeepRawJson(
+          ListFineTuningJobEventsResponse(
+            data: sdkRequired<List<FineTuningJobEvent>>(
+              (json['data'] as List?)
+                  ?.map((e) =>
+                      FineTuningJobEvent.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'data',
+            ),
+            object: sdkRequired<ListFineTuningJobEventsResponseObject>(
+              json['object'] != null
+                  ? ListFineTuningJobEventsResponseObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'data': data.map((item) => item.toJson()).toList(),
-    'object': object.toJson(),
-    'has_more': hasMore,
-  };
+        'data': data.map((item) => item.toJson()).toList(),
+        'object': object.toJson(),
+        'has_more': hasMore,
+      };
 }
 
 /// Typed representation of the `ListPaginatedFineTuningJobsResponse` API schema.
 class ListPaginatedFineTuningJobsResponse implements SdkJsonModel {
   /// Required array value serialized in the `data` wire field.
   final List<FineTuningJob> data;
+
   /// Required `boolean` value serialized in the `has_more` wire field.
   final bool hasMore;
+
   /// Required enumerated value serialized in the `object` wire field.
   final ListPaginatedFineTuningJobsResponseObject object;
 
-  const ListPaginatedFineTuningJobsResponse({required this.data, required this.hasMore, required this.object});
+  const ListPaginatedFineTuningJobsResponse(
+      {required this.data, required this.hasMore, required this.object});
 
   ListPaginatedFineTuningJobsResponse Function({
     List<FineTuningJob> data,
@@ -236,29 +308,45 @@ class ListPaginatedFineTuningJobsResponse implements SdkJsonModel {
     Object? data = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
     Object? object = sdkOmittedValue,
-  }) => ListPaginatedFineTuningJobsResponse(
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<FineTuningJob>,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool,
-    object: identical(object, sdkOmittedValue) ? this.object : object as ListPaginatedFineTuningJobsResponseObject,
-  );
+  }) =>
+      ListPaginatedFineTuningJobsResponse(
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<FineTuningJob>,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as ListPaginatedFineTuningJobsResponseObject,
+      );
 
-  factory ListPaginatedFineTuningJobsResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListPaginatedFineTuningJobsResponse(
-    data: sdkRequired<List<FineTuningJob>>(
-      (json['data'] as List?)?.map((e) => FineTuningJob.fromJson(e as Map<String, dynamic>)).toList(),
-      'data',
-    ),
-    hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
-    object: sdkRequired<ListPaginatedFineTuningJobsResponseObject>(
-      json['object'] != null ? ListPaginatedFineTuningJobsResponseObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-  ), json);
+  factory ListPaginatedFineTuningJobsResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListPaginatedFineTuningJobsResponse(
+            data: sdkRequired<List<FineTuningJob>>(
+              (json['data'] as List?)
+                  ?.map(
+                      (e) => FineTuningJob.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'data',
+            ),
+            hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
+            object: sdkRequired<ListPaginatedFineTuningJobsResponseObject>(
+              json['object'] != null
+                  ? ListPaginatedFineTuningJobsResponseObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'data': data.map((item) => item.toJson()).toList(),
-    'has_more': hasMore,
-    'object': object.toJson(),
-  };
+        'data': data.map((item) => item.toJson()).toList(),
+        'has_more': hasMore,
+        'object': object.toJson(),
+      };
 }

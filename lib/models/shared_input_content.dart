@@ -10,27 +10,42 @@ sealed class InputContent extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = InputTextContent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return InputContentText(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return InputContentText(value);
+        }
       } catch (_) {}
       try {
         final value = InputImageContent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return InputContentImage(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return InputContentImage(value);
+        }
       } catch (_) {}
       try {
         final value = InputFileContent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return InputContentFile(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return InputContentFile(value);
+        }
       } catch (_) {}
     }
-    try { return InputContentText(InputTextContent.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return InputContentImage(InputImageContent.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return InputContentFile(InputFileContent.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "input_text",
-        "input_image",
-        "input_file",
-      }.contains(json["type"])
-    ) {
+    try {
+      return InputContentText(
+          InputTextContent.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return InputContentImage(
+          InputImageContent.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return InputContentFile(
+          InputFileContent.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "input_text",
+          "input_image",
+          "input_file",
+        }.contains(json["type"])) {
       return UnknownInputContent(json);
     }
     throw FormatException("No variant matched for InputContent");
@@ -40,25 +55,30 @@ sealed class InputContent extends SdkUnion {
 final class InputContentText extends InputContent {
   final InputTextContent value;
   const InputContentText(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class InputContentImage extends InputContent {
   final InputImageContent value;
   const InputContentImage(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class InputContentFile extends InputContent {
   final InputFileContent value;
   const InputContentFile(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [InputContent] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownInputContent extends InputContent {
   final Map<String, dynamic> raw;
   const UnknownInputContent(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

@@ -8,12 +8,16 @@ part of 'projects.dart';
 class ProjectRateLimitListResponse implements SdkJsonModel {
   /// Required enumerated value serialized in the `object` wire field.
   final ProjectRateLimitListResponseObject object;
+
   /// Required array value serialized in the `data` wire field.
   final List<ProjectRateLimit> data;
+
   /// Optional `string` value serialized in the `first_id` wire field.
   final String? firstId;
+
   /// Optional `string` value serialized in the `last_id` wire field.
   final String? lastId;
+
   /// Required `boolean` value serialized in the `has_more` wire field.
   final bool hasMore;
 
@@ -39,35 +43,54 @@ class ProjectRateLimitListResponse implements SdkJsonModel {
     Object? firstId = sdkOmittedValue,
     Object? lastId = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
-  }) => ProjectRateLimitListResponse(
-    object: identical(object, sdkOmittedValue) ? this.object : object as ProjectRateLimitListResponseObject,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<ProjectRateLimit>,
-    firstId: identical(firstId, sdkOmittedValue) ? this.firstId : firstId as String?,
-    lastId: identical(lastId, sdkOmittedValue) ? this.lastId : lastId as String?,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool,
-  );
+  }) =>
+      ProjectRateLimitListResponse(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as ProjectRateLimitListResponseObject,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<ProjectRateLimit>,
+        firstId: identical(firstId, sdkOmittedValue)
+            ? this.firstId
+            : firstId as String?,
+        lastId: identical(lastId, sdkOmittedValue)
+            ? this.lastId
+            : lastId as String?,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool,
+      );
 
   factory ProjectRateLimitListResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ProjectRateLimitListResponse(
-    object: sdkRequired<ProjectRateLimitListResponseObject>(
-      json['object'] != null ? ProjectRateLimitListResponseObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    data: sdkRequired<List<ProjectRateLimit>>(
-      (json['data'] as List?)?.map((e) => ProjectRateLimit.fromJson(e as Map<String, dynamic>)).toList(),
-      'data',
-    ),
-    firstId: json['first_id'] as String?,
-    lastId: json['last_id'] as String?,
-    hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
-  ), json);
+      sdkKeepRawJson(
+          ProjectRateLimitListResponse(
+            object: sdkRequired<ProjectRateLimitListResponseObject>(
+              json['object'] != null
+                  ? ProjectRateLimitListResponseObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            data: sdkRequired<List<ProjectRateLimit>>(
+              (json['data'] as List?)
+                  ?.map((e) =>
+                      ProjectRateLimit.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'data',
+            ),
+            firstId: json['first_id'] as String?,
+            lastId: json['last_id'] as String?,
+            hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'data': data.map((item) => item.toJson()).toList(),
-    if (firstId case final value?) 'first_id': value,
-    if (lastId case final value?) 'last_id': value,
-    'has_more': hasMore,
-  };
+        'object': object.toJson(),
+        'data': data.map((item) => item.toJson()).toList(),
+        if (firstId case final value?) 'first_id': value,
+        if (lastId case final value?) 'last_id': value,
+        'has_more': hasMore,
+      };
 }

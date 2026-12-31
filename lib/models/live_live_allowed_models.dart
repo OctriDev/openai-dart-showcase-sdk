@@ -8,45 +8,60 @@ part of 'live_live_allowed.dart';
 class LiveAllowedServerEventParam implements SdkJsonModel {
   /// The outer Live server event type. Use 'response.event' for Responses events.
   final String type;
+
   /// The nested Responses event type. Required when type is 'response.event'; forbidden for other event types.
   final String? responseEvent;
 
   const LiveAllowedServerEventParam({required this.type, this.responseEvent});
 
-  LiveAllowedServerEventParam Function({String type, String? responseEvent}) get copyWith => _copyWith;
+  LiveAllowedServerEventParam Function({String type, String? responseEvent})
+      get copyWith => _copyWith;
 
   LiveAllowedServerEventParam _copyWith({
     Object? type = sdkOmittedValue,
     Object? responseEvent = sdkOmittedValue,
-  }) => LiveAllowedServerEventParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String,
-    responseEvent: identical(responseEvent, sdkOmittedValue) ? this.responseEvent : responseEvent as String?,
-  );
+  }) =>
+      LiveAllowedServerEventParam(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String,
+        responseEvent: identical(responseEvent, sdkOmittedValue)
+            ? this.responseEvent
+            : responseEvent as String?,
+      );
 
-  factory LiveAllowedServerEventParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveAllowedServerEventParam(
-    type: sdkRequired<String>(json['type'] as String?, 'type'),
-    responseEvent: json['response_event'] as String?,
-  ), json);
+  factory LiveAllowedServerEventParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveAllowedServerEventParam(
+            type: sdkRequired<String>(json['type'] as String?, 'type'),
+            responseEvent: json['response_event'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type,
-    if (responseEvent case final value?) 'response_event': value,
-  };
+        'type': type,
+        if (responseEvent case final value?) 'response_event': value,
+      };
 }
 
 /// Typed representation of the `LiveAllowedToolsChoiceParam` API schema.
 class LiveAllowedToolsChoiceParam implements SdkJsonModel {
   /// The tool choice type. Always `allowed_tools`.
   final LiveAllowedToolsChoiceParamType type;
+
   /// The tools that the delegated Responses model may call.
   final List<LiveAllowedToolsChoiceParamToolsItem> tools;
+
   /// Optional API value serialized in the `mode` wire field.
   final LiveToolChoiceValueEnum? mode;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const LiveAllowedToolsChoiceParam({required this.type, required this.tools, this.mode, this.clear = const {}});
+  const LiveAllowedToolsChoiceParam(
+      {required this.type,
+      required this.tools,
+      this.mode,
+      this.clear = const {}});
 
   LiveAllowedToolsChoiceParam Function({
     LiveAllowedToolsChoiceParamType type,
@@ -58,32 +73,49 @@ class LiveAllowedToolsChoiceParam implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? tools = sdkOmittedValue,
     Object? mode = sdkOmittedValue,
-  }) => LiveAllowedToolsChoiceParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveAllowedToolsChoiceParamType,
-    tools: identical(tools, sdkOmittedValue) ? this.tools : tools as List<LiveAllowedToolsChoiceParamToolsItem>,
-    mode: identical(mode, sdkOmittedValue) ? this.mode : mode as LiveToolChoiceValueEnum?,
-    clear: clear,
-  );
+  }) =>
+      LiveAllowedToolsChoiceParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveAllowedToolsChoiceParamType,
+        tools: identical(tools, sdkOmittedValue)
+            ? this.tools
+            : tools as List<LiveAllowedToolsChoiceParamToolsItem>,
+        mode: identical(mode, sdkOmittedValue)
+            ? this.mode
+            : mode as LiveToolChoiceValueEnum?,
+        clear: clear,
+      );
 
-  factory LiveAllowedToolsChoiceParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveAllowedToolsChoiceParam(
-    type: sdkRequired<LiveAllowedToolsChoiceParamType>(
-      json['type'] != null ? LiveAllowedToolsChoiceParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    tools: sdkRequired<List<LiveAllowedToolsChoiceParamToolsItem>>(
-      (json['tools'] as List?)?.map((e) => LiveAllowedToolsChoiceParamToolsItem.fromJson(e)).toList(),
-      'tools',
-    ),
-    mode: json['mode'] != null ? LiveToolChoiceValueEnum.fromJson(json['mode'] as String) : null,
-  ), json);
+  factory LiveAllowedToolsChoiceParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveAllowedToolsChoiceParam(
+            type: sdkRequired<LiveAllowedToolsChoiceParamType>(
+              json['type'] != null
+                  ? LiveAllowedToolsChoiceParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            tools: sdkRequired<List<LiveAllowedToolsChoiceParamToolsItem>>(
+              (json['tools'] as List?)
+                  ?.map((e) => LiveAllowedToolsChoiceParamToolsItem.fromJson(e))
+                  .toList(),
+              'tools',
+            ),
+            mode: json['mode'] != null
+                ? LiveToolChoiceValueEnum.fromJson(json['mode'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'mode'}),
-    'type': type.toJson(),
-    'tools': tools.map((item) => item.toJson()).toList(),
-    if (mode case final value?) 'mode': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'mode'}),
+        'type': type.toJson(),
+        'tools': tools.map((item) => item.toJson()).toList(),
+        if (mode case final value?) 'mode': value.toJson(),
+      };
 }
 
 sealed class LiveAllowedToolsChoiceParamToolsItem extends SdkUnion {
@@ -92,11 +124,15 @@ sealed class LiveAllowedToolsChoiceParamToolsItem extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = LiveFunctionToolChoiceParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return LiveAllowedToolsChoiceParamToolsItemFunctionTool(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return LiveAllowedToolsChoiceParamToolsItemFunctionTool(value);
+        }
       } catch (_) {}
       try {
         final value = LiveMCPToolChoiceParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return LiveAllowedToolsChoiceParamToolsItemMCPTool(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return LiveAllowedToolsChoiceParamToolsItemMCPTool(value);
+        }
       } catch (_) {}
       try {
         final value = LiveSpecificFileSearchParam.fromJson(json);
@@ -113,7 +149,8 @@ sealed class LiveAllowedToolsChoiceParamToolsItem extends SdkUnion {
       try {
         final value = LiveSpecificWebSearchPreviewParam.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return LiveAllowedToolsChoiceParamToolsItemSpecificWebSearchPreview(value);
+          return LiveAllowedToolsChoiceParamToolsItemSpecificWebSearchPreview(
+              value);
         }
       } catch (_) {}
       try {
@@ -131,19 +168,22 @@ sealed class LiveAllowedToolsChoiceParamToolsItem extends SdkUnion {
       try {
         final value = LiveSpecificCodeInterpreterParam.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return LiveAllowedToolsChoiceParamToolsItemSpecificCodeInterpreter(value);
+          return LiveAllowedToolsChoiceParamToolsItemSpecificCodeInterpreter(
+              value);
         }
       } catch (_) {}
       try {
         final value = LiveSpecificProgrammaticToolCallingParam.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return LiveAllowedToolsChoiceParamToolsItemSpecificProgrammaticToolCalling(value);
+          return LiveAllowedToolsChoiceParamToolsItemSpecificProgrammaticToolCalling(
+              value);
         }
       } catch (_) {}
       try {
         final value = LiveSpecificFunctionShellParam.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return LiveAllowedToolsChoiceParamToolsItemSpecificFunctionShell(value);
+          return LiveAllowedToolsChoiceParamToolsItemSpecificFunctionShell(
+              value);
         }
       } catch (_) {}
       try {
@@ -161,161 +201,184 @@ sealed class LiveAllowedToolsChoiceParamToolsItem extends SdkUnion {
     }
     try {
       return LiveAllowedToolsChoiceParamToolsItemFunctionTool(
-        LiveFunctionToolChoiceParam.fromJson(json as Map<String, dynamic>)
-      );
+          LiveFunctionToolChoiceParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return LiveAllowedToolsChoiceParamToolsItemMCPTool(LiveMCPToolChoiceParam.fromJson(json as Map<String, dynamic>));
+      return LiveAllowedToolsChoiceParamToolsItemMCPTool(
+          LiveMCPToolChoiceParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return LiveAllowedToolsChoiceParamToolsItemSpecificFileSearch(
-        LiveSpecificFileSearchParam.fromJson(json as Map<String, dynamic>)
-      );
+          LiveSpecificFileSearchParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return LiveAllowedToolsChoiceParamToolsItemSpecificWebSearch(
-        LiveSpecificWebSearchParam.fromJson(json as Map<String, dynamic>)
-      );
+          LiveSpecificWebSearchParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return LiveAllowedToolsChoiceParamToolsItemSpecificWebSearchPreview(
-        LiveSpecificWebSearchPreviewParam.fromJson(json as Map<String, dynamic>)
-      );
+          LiveSpecificWebSearchPreviewParam.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return LiveAllowedToolsChoiceParamToolsItemSpecificImageGen(
-        LiveSpecificImageGenParam.fromJson(json as Map<String, dynamic>)
-      );
+          LiveSpecificImageGenParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return LiveAllowedToolsChoiceParamToolsItemSpecificComputer(
-        LiveSpecificComputerParam.fromJson(json as Map<String, dynamic>)
-      );
+          LiveSpecificComputerParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return LiveAllowedToolsChoiceParamToolsItemSpecificCodeInterpreter(
-        LiveSpecificCodeInterpreterParam.fromJson(json as Map<String, dynamic>)
-      );
+          LiveSpecificCodeInterpreterParam.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return LiveAllowedToolsChoiceParamToolsItemSpecificProgrammaticToolCalling(
-        LiveSpecificProgrammaticToolCallingParam.fromJson(json as Map<String, dynamic>)
-      );
+          LiveSpecificProgrammaticToolCallingParam.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return LiveAllowedToolsChoiceParamToolsItemSpecificFunctionShell(
-        LiveSpecificFunctionShellParam.fromJson(json as Map<String, dynamic>)
-      );
+          LiveSpecificFunctionShellParam.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return LiveAllowedToolsChoiceParamToolsItemSpecificCustomTool(
-        LiveSpecificCustomToolParam.fromJson(json as Map<String, dynamic>)
-      );
+          LiveSpecificCustomToolParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return LiveAllowedToolsChoiceParamToolsItemSpecificApplyPatch(
-        LiveSpecificApplyPatchParam.fromJson(json as Map<String, dynamic>)
-      );
+          LiveSpecificApplyPatchParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "function",
-        "mcp",
-        "file_search",
-        "web_search",
-        "web_search_preview",
-        "image_generation",
-        "computer",
-        "code_interpreter",
-        "programmatic_tool_calling",
-        "shell",
-        "custom",
-        "apply_patch",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "function",
+          "mcp",
+          "file_search",
+          "web_search",
+          "web_search_preview",
+          "image_generation",
+          "computer",
+          "code_interpreter",
+          "programmatic_tool_calling",
+          "shell",
+          "custom",
+          "apply_patch",
+        }.contains(json["type"])) {
       return UnknownLiveAllowedToolsChoiceParamToolsItem(json);
     }
-    throw FormatException("No variant matched for LiveAllowedToolsChoiceParamToolsItem");
+    throw FormatException(
+        "No variant matched for LiveAllowedToolsChoiceParamToolsItem");
   }
 }
 
-final class LiveAllowedToolsChoiceParamToolsItemFunctionTool extends LiveAllowedToolsChoiceParamToolsItem {
+final class LiveAllowedToolsChoiceParamToolsItemFunctionTool
+    extends LiveAllowedToolsChoiceParamToolsItem {
   final LiveFunctionToolChoiceParam value;
   const LiveAllowedToolsChoiceParamToolsItemFunctionTool(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class LiveAllowedToolsChoiceParamToolsItemMCPTool extends LiveAllowedToolsChoiceParamToolsItem {
+final class LiveAllowedToolsChoiceParamToolsItemMCPTool
+    extends LiveAllowedToolsChoiceParamToolsItem {
   final LiveMCPToolChoiceParam value;
   const LiveAllowedToolsChoiceParamToolsItemMCPTool(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class LiveAllowedToolsChoiceParamToolsItemSpecificFileSearch extends LiveAllowedToolsChoiceParamToolsItem {
+final class LiveAllowedToolsChoiceParamToolsItemSpecificFileSearch
+    extends LiveAllowedToolsChoiceParamToolsItem {
   final LiveSpecificFileSearchParam value;
   const LiveAllowedToolsChoiceParamToolsItemSpecificFileSearch(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class LiveAllowedToolsChoiceParamToolsItemSpecificWebSearch extends LiveAllowedToolsChoiceParamToolsItem {
+final class LiveAllowedToolsChoiceParamToolsItemSpecificWebSearch
+    extends LiveAllowedToolsChoiceParamToolsItem {
   final LiveSpecificWebSearchParam value;
   const LiveAllowedToolsChoiceParamToolsItemSpecificWebSearch(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class LiveAllowedToolsChoiceParamToolsItemSpecificWebSearchPreview extends LiveAllowedToolsChoiceParamToolsItem {
+final class LiveAllowedToolsChoiceParamToolsItemSpecificWebSearchPreview
+    extends LiveAllowedToolsChoiceParamToolsItem {
   final LiveSpecificWebSearchPreviewParam value;
-  const LiveAllowedToolsChoiceParamToolsItemSpecificWebSearchPreview(this.value);
-  @override Object? toJson() => value.toJson();
+  const LiveAllowedToolsChoiceParamToolsItemSpecificWebSearchPreview(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class LiveAllowedToolsChoiceParamToolsItemSpecificImageGen extends LiveAllowedToolsChoiceParamToolsItem {
+final class LiveAllowedToolsChoiceParamToolsItemSpecificImageGen
+    extends LiveAllowedToolsChoiceParamToolsItem {
   final LiveSpecificImageGenParam value;
   const LiveAllowedToolsChoiceParamToolsItemSpecificImageGen(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class LiveAllowedToolsChoiceParamToolsItemSpecificComputer extends LiveAllowedToolsChoiceParamToolsItem {
+final class LiveAllowedToolsChoiceParamToolsItemSpecificComputer
+    extends LiveAllowedToolsChoiceParamToolsItem {
   final LiveSpecificComputerParam value;
   const LiveAllowedToolsChoiceParamToolsItemSpecificComputer(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class LiveAllowedToolsChoiceParamToolsItemSpecificCodeInterpreter extends LiveAllowedToolsChoiceParamToolsItem {
+final class LiveAllowedToolsChoiceParamToolsItemSpecificCodeInterpreter
+    extends LiveAllowedToolsChoiceParamToolsItem {
   final LiveSpecificCodeInterpreterParam value;
   const LiveAllowedToolsChoiceParamToolsItemSpecificCodeInterpreter(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class LiveAllowedToolsChoiceParamToolsItemSpecificProgrammaticToolCalling
-  extends LiveAllowedToolsChoiceParamToolsItem {
+    extends LiveAllowedToolsChoiceParamToolsItem {
   final LiveSpecificProgrammaticToolCallingParam value;
-  const LiveAllowedToolsChoiceParamToolsItemSpecificProgrammaticToolCalling(this.value);
-  @override Object? toJson() => value.toJson();
+  const LiveAllowedToolsChoiceParamToolsItemSpecificProgrammaticToolCalling(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class LiveAllowedToolsChoiceParamToolsItemSpecificFunctionShell extends LiveAllowedToolsChoiceParamToolsItem {
+final class LiveAllowedToolsChoiceParamToolsItemSpecificFunctionShell
+    extends LiveAllowedToolsChoiceParamToolsItem {
   final LiveSpecificFunctionShellParam value;
   const LiveAllowedToolsChoiceParamToolsItemSpecificFunctionShell(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class LiveAllowedToolsChoiceParamToolsItemSpecificCustomTool extends LiveAllowedToolsChoiceParamToolsItem {
+final class LiveAllowedToolsChoiceParamToolsItemSpecificCustomTool
+    extends LiveAllowedToolsChoiceParamToolsItem {
   final LiveSpecificCustomToolParam value;
   const LiveAllowedToolsChoiceParamToolsItemSpecificCustomTool(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class LiveAllowedToolsChoiceParamToolsItemSpecificApplyPatch extends LiveAllowedToolsChoiceParamToolsItem {
+final class LiveAllowedToolsChoiceParamToolsItemSpecificApplyPatch
+    extends LiveAllowedToolsChoiceParamToolsItem {
   final LiveSpecificApplyPatchParam value;
   const LiveAllowedToolsChoiceParamToolsItemSpecificApplyPatch(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [LiveAllowedToolsChoiceParamToolsItem] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownLiveAllowedToolsChoiceParamToolsItem extends LiveAllowedToolsChoiceParamToolsItem {
+final class UnknownLiveAllowedToolsChoiceParamToolsItem
+    extends LiveAllowedToolsChoiceParamToolsItem {
   final Map<String, dynamic> raw;
   const UnknownLiveAllowedToolsChoiceParamToolsItem(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

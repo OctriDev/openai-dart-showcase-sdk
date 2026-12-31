@@ -8,22 +8,31 @@ part of 'shared_mcptool.dart';
 class MCPToolCall implements SdkJsonModel {
   /// The type of the item. Always `mcp_call`.
   final MCPToolCallType type;
+
   /// The unique ID of the tool call.
   final String id;
+
   /// The label of the MCP server running the tool.
   final String serverLabel;
+
   /// The name of the tool that was run.
   final String name;
+
   /// A JSON string of the arguments passed to the tool.
   final String arguments;
+
   /// Optional `string` value serialized in the `output` wire field.
   final String? output;
+
   /// The error from the tool call, if any.
   final MCPToolCallError? error;
+
   /// The status of the tool call. One of `in_progress`, `completed`, `incomplete`, `calling`, or `failed`.
   final MCPToolCallStatus? status;
+
   /// Optional `string` value serialized in the `approval_request_id` wire field.
   final String? approvalRequestId;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -62,48 +71,74 @@ class MCPToolCall implements SdkJsonModel {
     Object? error = sdkOmittedValue,
     Object? status = sdkOmittedValue,
     Object? approvalRequestId = sdkOmittedValue,
-  }) => MCPToolCall(
-    type: identical(type, sdkOmittedValue) ? this.type : type as MCPToolCallType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    serverLabel: identical(serverLabel, sdkOmittedValue) ? this.serverLabel : serverLabel as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    arguments: identical(arguments, sdkOmittedValue) ? this.arguments : arguments as String,
-    output: identical(output, sdkOmittedValue) ? this.output : output as String?,
-    error: identical(error, sdkOmittedValue) ? this.error : error as MCPToolCallError?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as MCPToolCallStatus?,
-    approvalRequestId: identical(
-      approvalRequestId,
-      sdkOmittedValue,
-    ) ? this.approvalRequestId : approvalRequestId as String?,
-    clear: clear,
-  );
+  }) =>
+      MCPToolCall(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as MCPToolCallType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        serverLabel: identical(serverLabel, sdkOmittedValue)
+            ? this.serverLabel
+            : serverLabel as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        arguments: identical(arguments, sdkOmittedValue)
+            ? this.arguments
+            : arguments as String,
+        output: identical(output, sdkOmittedValue)
+            ? this.output
+            : output as String?,
+        error: identical(error, sdkOmittedValue)
+            ? this.error
+            : error as MCPToolCallError?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as MCPToolCallStatus?,
+        approvalRequestId: identical(
+          approvalRequestId,
+          sdkOmittedValue,
+        )
+            ? this.approvalRequestId
+            : approvalRequestId as String?,
+        clear: clear,
+      );
 
-  factory MCPToolCall.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(MCPToolCall(
-    type: sdkRequired<MCPToolCallType>(
-      json['type'] != null ? MCPToolCallType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    serverLabel: sdkRequired<String>(json['server_label'] as String?, 'server_label'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    arguments: sdkRequired<String>(json['arguments'] as String?, 'arguments'),
-    output: json['output'] as String?,
-    error: json['error'] != null ? MCPToolCallError.fromJson(json['error']) : null,
-    status: json['status'] != null ? MCPToolCallStatus.fromJson(json['status'] as String) : null,
-    approvalRequestId: json['approval_request_id'] as String?,
-  ), json);
+  factory MCPToolCall.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      MCPToolCall(
+        type: sdkRequired<MCPToolCallType>(
+          json['type'] != null
+              ? MCPToolCallType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        serverLabel: sdkRequired<String>(
+            json['server_label'] as String?, 'server_label'),
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        arguments:
+            sdkRequired<String>(json['arguments'] as String?, 'arguments'),
+        output: json['output'] as String?,
+        error: json['error'] != null
+            ? MCPToolCallError.fromJson(json['error'])
+            : null,
+        status: json['status'] != null
+            ? MCPToolCallStatus.fromJson(json['status'] as String)
+            : null,
+        approvalRequestId: json['approval_request_id'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'output', 'error', 'approval_request_id'}),
-    'type': type.toJson(),
-    'id': id,
-    'server_label': serverLabel,
-    'name': name,
-    'arguments': arguments,
-    if (output case final value?) 'output': value,
-    if (error case final value?) 'error': value.toJson(),
-    if (status case final value?) 'status': value.toJson(),
-    if (approvalRequestId case final value?) 'approval_request_id': value,
-  };
+        ...sdkClearedFields(
+            clear, const {'output', 'error', 'approval_request_id'}),
+        'type': type.toJson(),
+        'id': id,
+        'server_label': serverLabel,
+        'name': name,
+        'arguments': arguments,
+        if (output case final value?) 'output': value,
+        if (error case final value?) 'error': value.toJson(),
+        if (status case final value?) 'status': value.toJson(),
+        if (approvalRequestId case final value?) 'approval_request_id': value,
+      };
 }

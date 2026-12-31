@@ -8,14 +8,18 @@ part of 'fine_tuning_fine.dart';
 class FineTuneMethod implements SdkJsonModel {
   /// The type of method. Is either `supervised`, `dpo`, or `reinforcement`.
   final FineTuneMethodType type;
+
   /// Configuration for the supervised fine-tuning method.
   final FineTuneSupervisedMethod? supervised;
+
   /// Configuration for the DPO fine-tuning method.
   final FineTuneDPOMethod? dpo;
+
   /// Configuration for the reinforcement fine-tuning method.
   final FineTuneReinforcementMethod? reinforcement;
 
-  const FineTuneMethod({required this.type, this.supervised, this.dpo, this.reinforcement});
+  const FineTuneMethod(
+      {required this.type, this.supervised, this.dpo, this.reinforcement});
 
   FineTuneMethod Function({
     FineTuneMethodType type,
@@ -29,35 +33,52 @@ class FineTuneMethod implements SdkJsonModel {
     Object? supervised = sdkOmittedValue,
     Object? dpo = sdkOmittedValue,
     Object? reinforcement = sdkOmittedValue,
-  }) => FineTuneMethod(
-    type: identical(type, sdkOmittedValue) ? this.type : type as FineTuneMethodType,
-    supervised: identical(supervised, sdkOmittedValue) ? this.supervised : supervised as FineTuneSupervisedMethod?,
-    dpo: identical(dpo, sdkOmittedValue) ? this.dpo : dpo as FineTuneDPOMethod?,
-    reinforcement: identical(
-      reinforcement,
-      sdkOmittedValue,
-    ) ? this.reinforcement : reinforcement as FineTuneReinforcementMethod?,
-  );
+  }) =>
+      FineTuneMethod(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as FineTuneMethodType,
+        supervised: identical(supervised, sdkOmittedValue)
+            ? this.supervised
+            : supervised as FineTuneSupervisedMethod?,
+        dpo: identical(dpo, sdkOmittedValue)
+            ? this.dpo
+            : dpo as FineTuneDPOMethod?,
+        reinforcement: identical(
+          reinforcement,
+          sdkOmittedValue,
+        )
+            ? this.reinforcement
+            : reinforcement as FineTuneReinforcementMethod?,
+      );
 
-  factory FineTuneMethod.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(FineTuneMethod(
-    type: sdkRequired<FineTuneMethodType>(
-      json['type'] != null ? FineTuneMethodType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    supervised: json['supervised'] != null ? FineTuneSupervisedMethod.fromJson(
-      json['supervised'] as Map<String, dynamic>
-    ) : null,
-    dpo: json['dpo'] != null ? FineTuneDPOMethod.fromJson(json['dpo'] as Map<String, dynamic>) : null,
-    reinforcement: json['reinforcement'] != null ? FineTuneReinforcementMethod.fromJson(
-      json['reinforcement'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory FineTuneMethod.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      FineTuneMethod(
+        type: sdkRequired<FineTuneMethodType>(
+          json['type'] != null
+              ? FineTuneMethodType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+        supervised: json['supervised'] != null
+            ? FineTuneSupervisedMethod.fromJson(
+                json['supervised'] as Map<String, dynamic>)
+            : null,
+        dpo: json['dpo'] != null
+            ? FineTuneDPOMethod.fromJson(json['dpo'] as Map<String, dynamic>)
+            : null,
+        reinforcement: json['reinforcement'] != null
+            ? FineTuneReinforcementMethod.fromJson(
+                json['reinforcement'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (supervised case final value?) 'supervised': value.toJson(),
-    if (dpo case final value?) 'dpo': value.toJson(),
-    if (reinforcement case final value?) 'reinforcement': value.toJson(),
-  };
+        'type': type.toJson(),
+        if (supervised case final value?) 'supervised': value.toJson(),
+        if (dpo case final value?) 'dpo': value.toJson(),
+        if (reinforcement case final value?) 'reinforcement': value.toJson(),
+      };
 }

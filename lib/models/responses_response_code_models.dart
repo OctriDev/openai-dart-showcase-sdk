@@ -8,12 +8,16 @@ part of 'responses_response_code.dart';
 class ResponseCodeInterpreterCallCodeDeltaEvent implements SdkJsonModel {
   /// The type of the event. Always `response.code_interpreter_call_code.delta`.
   final ResponseCodeInterpreterCallCodeDeltaEventType type;
+
   /// The index of the output item in the response for which the code is being streamed.
   final int outputIndex;
+
   /// The unique identifier of the code interpreter tool call item.
   final String itemId;
+
   /// The partial code snippet being streamed by the code interpreter.
   final String delta;
+
   /// The sequence number of this event, used to order streaming events.
   final int sequenceNumber;
 
@@ -39,46 +43,66 @@ class ResponseCodeInterpreterCallCodeDeltaEvent implements SdkJsonModel {
     Object? itemId = sdkOmittedValue,
     Object? delta = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
-  }) => ResponseCodeInterpreterCallCodeDeltaEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseCodeInterpreterCallCodeDeltaEventType,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    delta: identical(delta, sdkOmittedValue) ? this.delta : delta as String,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-  );
+  }) =>
+      ResponseCodeInterpreterCallCodeDeltaEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseCodeInterpreterCallCodeDeltaEventType,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        delta: identical(delta, sdkOmittedValue) ? this.delta : delta as String,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+      );
 
-  factory ResponseCodeInterpreterCallCodeDeltaEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponseCodeInterpreterCallCodeDeltaEvent(
-    type: sdkRequired<ResponseCodeInterpreterCallCodeDeltaEventType>(
-      json['type'] != null ? ResponseCodeInterpreterCallCodeDeltaEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    delta: sdkRequired<String>(json['delta'] as String?, 'delta'),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-  ), json);
+  factory ResponseCodeInterpreterCallCodeDeltaEvent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseCodeInterpreterCallCodeDeltaEvent(
+            type: sdkRequired<ResponseCodeInterpreterCallCodeDeltaEventType>(
+              json['type'] != null
+                  ? ResponseCodeInterpreterCallCodeDeltaEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            delta: sdkRequired<String>(json['delta'] as String?, 'delta'),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'output_index': outputIndex,
-    'item_id': itemId,
-    'delta': delta,
-    'sequence_number': sequenceNumber,
-  };
+        'type': type.toJson(),
+        'output_index': outputIndex,
+        'item_id': itemId,
+        'delta': delta,
+        'sequence_number': sequenceNumber,
+      };
 }
 
 /// Emitted when the code snippet is finalized by the code interpreter.
 class ResponseCodeInterpreterCallCodeDoneEvent implements SdkJsonModel {
   /// The type of the event. Always `response.code_interpreter_call_code.done`.
   final ResponseCodeInterpreterCallCodeDoneEventType type;
+
   /// The index of the output item in the response for which the code is finalized.
   final int outputIndex;
+
   /// The unique identifier of the code interpreter tool call item.
   final String itemId;
+
   /// The final code snippet output by the code interpreter.
   final String code;
+
   /// The sequence number of this event, used to order streaming events.
   final int sequenceNumber;
 
@@ -104,44 +128,63 @@ class ResponseCodeInterpreterCallCodeDoneEvent implements SdkJsonModel {
     Object? itemId = sdkOmittedValue,
     Object? code = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
-  }) => ResponseCodeInterpreterCallCodeDoneEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseCodeInterpreterCallCodeDoneEventType,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    code: identical(code, sdkOmittedValue) ? this.code : code as String,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-  );
+  }) =>
+      ResponseCodeInterpreterCallCodeDoneEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseCodeInterpreterCallCodeDoneEventType,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        code: identical(code, sdkOmittedValue) ? this.code : code as String,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+      );
 
-  factory ResponseCodeInterpreterCallCodeDoneEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponseCodeInterpreterCallCodeDoneEvent(
-    type: sdkRequired<ResponseCodeInterpreterCallCodeDoneEventType>(
-      json['type'] != null ? ResponseCodeInterpreterCallCodeDoneEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    code: sdkRequired<String>(json['code'] as String?, 'code'),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-  ), json);
+  factory ResponseCodeInterpreterCallCodeDoneEvent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseCodeInterpreterCallCodeDoneEvent(
+            type: sdkRequired<ResponseCodeInterpreterCallCodeDoneEventType>(
+              json['type'] != null
+                  ? ResponseCodeInterpreterCallCodeDoneEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            code: sdkRequired<String>(json['code'] as String?, 'code'),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'output_index': outputIndex,
-    'item_id': itemId,
-    'code': code,
-    'sequence_number': sequenceNumber,
-  };
+        'type': type.toJson(),
+        'output_index': outputIndex,
+        'item_id': itemId,
+        'code': code,
+        'sequence_number': sequenceNumber,
+      };
 }
 
 /// Emitted when the code interpreter call is completed.
 class ResponseCodeInterpreterCallCompletedEvent implements SdkJsonModel {
   /// The type of the event. Always `response.code_interpreter_call.completed`.
   final ResponseCodeInterpreterCallCompletedEventType type;
+
   /// The index of the output item in the response for which the code interpreter call is completed.
   final int outputIndex;
+
   /// The unique identifier of the code interpreter tool call item.
   final String itemId;
+
   /// The sequence number of this event, used to order streaming events.
   final int sequenceNumber;
 
@@ -164,41 +207,60 @@ class ResponseCodeInterpreterCallCompletedEvent implements SdkJsonModel {
     Object? outputIndex = sdkOmittedValue,
     Object? itemId = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
-  }) => ResponseCodeInterpreterCallCompletedEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseCodeInterpreterCallCompletedEventType,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-  );
+  }) =>
+      ResponseCodeInterpreterCallCompletedEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseCodeInterpreterCallCompletedEventType,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+      );
 
-  factory ResponseCodeInterpreterCallCompletedEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponseCodeInterpreterCallCompletedEvent(
-    type: sdkRequired<ResponseCodeInterpreterCallCompletedEventType>(
-      json['type'] != null ? ResponseCodeInterpreterCallCompletedEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-  ), json);
+  factory ResponseCodeInterpreterCallCompletedEvent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseCodeInterpreterCallCompletedEvent(
+            type: sdkRequired<ResponseCodeInterpreterCallCompletedEventType>(
+              json['type'] != null
+                  ? ResponseCodeInterpreterCallCompletedEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'output_index': outputIndex,
-    'item_id': itemId,
-    'sequence_number': sequenceNumber,
-  };
+        'type': type.toJson(),
+        'output_index': outputIndex,
+        'item_id': itemId,
+        'sequence_number': sequenceNumber,
+      };
 }
 
 /// Emitted when a code interpreter call is in progress.
 class ResponseCodeInterpreterCallInProgressEvent implements SdkJsonModel {
   /// The type of the event. Always `response.code_interpreter_call.in_progress`.
   final ResponseCodeInterpreterCallInProgressEventType type;
+
   /// The index of the output item in the response for which the code interpreter call is in progress.
   final int outputIndex;
+
   /// The unique identifier of the code interpreter tool call item.
   final String itemId;
+
   /// The sequence number of this event, used to order streaming events.
   final int sequenceNumber;
 
@@ -221,41 +283,60 @@ class ResponseCodeInterpreterCallInProgressEvent implements SdkJsonModel {
     Object? outputIndex = sdkOmittedValue,
     Object? itemId = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
-  }) => ResponseCodeInterpreterCallInProgressEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseCodeInterpreterCallInProgressEventType,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-  );
+  }) =>
+      ResponseCodeInterpreterCallInProgressEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseCodeInterpreterCallInProgressEventType,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+      );
 
-  factory ResponseCodeInterpreterCallInProgressEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponseCodeInterpreterCallInProgressEvent(
-    type: sdkRequired<ResponseCodeInterpreterCallInProgressEventType>(
-      json['type'] != null ? ResponseCodeInterpreterCallInProgressEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-  ), json);
+  factory ResponseCodeInterpreterCallInProgressEvent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseCodeInterpreterCallInProgressEvent(
+            type: sdkRequired<ResponseCodeInterpreterCallInProgressEventType>(
+              json['type'] != null
+                  ? ResponseCodeInterpreterCallInProgressEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'output_index': outputIndex,
-    'item_id': itemId,
-    'sequence_number': sequenceNumber,
-  };
+        'type': type.toJson(),
+        'output_index': outputIndex,
+        'item_id': itemId,
+        'sequence_number': sequenceNumber,
+      };
 }
 
 /// Emitted when the code interpreter is actively interpreting the code snippet.
 class ResponseCodeInterpreterCallInterpretingEvent implements SdkJsonModel {
   /// The type of the event. Always `response.code_interpreter_call.interpreting`.
   final ResponseCodeInterpreterCallInterpretingEventType type;
+
   /// The index of the output item in the response for which the code interpreter is interpreting code.
   final int outputIndex;
+
   /// The unique identifier of the code interpreter tool call item.
   final String itemId;
+
   /// The sequence number of this event, used to order streaming events.
   final int sequenceNumber;
 
@@ -278,29 +359,45 @@ class ResponseCodeInterpreterCallInterpretingEvent implements SdkJsonModel {
     Object? outputIndex = sdkOmittedValue,
     Object? itemId = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
-  }) => ResponseCodeInterpreterCallInterpretingEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseCodeInterpreterCallInterpretingEventType,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-  );
+  }) =>
+      ResponseCodeInterpreterCallInterpretingEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseCodeInterpreterCallInterpretingEventType,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+      );
 
-  factory ResponseCodeInterpreterCallInterpretingEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponseCodeInterpreterCallInterpretingEvent(
-    type: sdkRequired<ResponseCodeInterpreterCallInterpretingEventType>(
-      json['type'] != null ? ResponseCodeInterpreterCallInterpretingEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-  ), json);
+  factory ResponseCodeInterpreterCallInterpretingEvent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseCodeInterpreterCallInterpretingEvent(
+            type: sdkRequired<ResponseCodeInterpreterCallInterpretingEventType>(
+              json['type'] != null
+                  ? ResponseCodeInterpreterCallInterpretingEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'output_index': outputIndex,
-    'item_id': itemId,
-    'sequence_number': sequenceNumber,
-  };
+        'type': type.toJson(),
+        'output_index': outputIndex,
+        'item_id': itemId,
+        'sequence_number': sequenceNumber,
+      };
 }

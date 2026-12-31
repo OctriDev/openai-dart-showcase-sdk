@@ -12,25 +12,35 @@ class ModifyRunRequest implements SdkJsonModel {
   /// Keys are strings with a maximum length of 64 characters. Values are strings
   /// with a maximum length of 512 characters.
   final Map<String, dynamic>? metadata;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
   const ModifyRunRequest({this.metadata, this.clear = const {}});
 
-  ModifyRunRequest Function({Map<String, dynamic>? metadata}) get copyWith => _copyWith;
+  ModifyRunRequest Function({Map<String, dynamic>? metadata}) get copyWith =>
+      _copyWith;
 
-  ModifyRunRequest _copyWith({Object? metadata = sdkOmittedValue}) => ModifyRunRequest(
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as Map<String, dynamic>?,
-    clear: clear,
-  );
+  ModifyRunRequest _copyWith({Object? metadata = sdkOmittedValue}) =>
+      ModifyRunRequest(
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as Map<String, dynamic>?,
+        clear: clear,
+      );
 
-  factory ModifyRunRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ModifyRunRequest(
-    metadata: json['metadata'] == null ? null : json['metadata'] as Map<String, dynamic>,
-  ), json);
+  factory ModifyRunRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ModifyRunRequest(
+            metadata: json['metadata'] == null
+                ? null
+                : json['metadata'] as Map<String, dynamic>,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'metadata'}),
-    if (metadata case final value?) 'metadata': value,
-  };
+        ...sdkClearedFields(clear, const {'metadata'}),
+        if (metadata case final value?) 'metadata': value,
+      };
 }

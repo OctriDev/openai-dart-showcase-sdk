@@ -27,17 +27,19 @@ Future<UserListResponse> listUsers(ClientConfig config,
           config: config,
           query: {'limit': limit, 'after': after, 'emails': emails},
           operationId: 'listUsers',
-          fromJsonRaw: (value) => UserListResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              UserListResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Lists users in the organization. Use `emails` to filter the list by email address and `limit` and `after` to control
 /// the page of results. The response includes pagination fields to help you retrieve additional users.
@@ -51,22 +53,26 @@ Future<UserListResponse> listUsers(ClientConfig config,
 ///   100 objects, ending with obj_foo, your subsequent call can include
 ///   after=obj_foo in order to fetch the next page of the list.
 /// [emails] Filter by the email address of users.
-Stream<User> listUsersPaginated(
-  ClientConfig config,
-  {int? limit, String? after, List<String>? emails, RequestOptions? requestOptions}
-) async* {
-  await for (
-    final sdkPage in listUsersPages(config, limit: limit, after: after, emails: emails, requestOptions: requestOptions)
-  ) {
+Stream<User> listUsersPaginated(ClientConfig config,
+    {int? limit,
+    String? after,
+    List<String>? emails,
+    RequestOptions? requestOptions}) async* {
+  await for (final sdkPage in listUsersPages(config,
+      limit: limit,
+      after: after,
+      emails: emails,
+      requestOptions: requestOptions)) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listUsersPaginated], each with the answer it came in.
-Stream<SdkPage<UserListResponse, User>> listUsersPages(
-  ClientConfig config,
-  {int? limit, String? after, List<String>? emails, RequestOptions? requestOptions}
-) async* {
+Stream<SdkPage<UserListResponse, User>> listUsersPages(ClientConfig config,
+    {int? limit,
+    String? after,
+    List<String>? emails,
+    RequestOptions? requestOptions}) async* {
   var sdkCursor = after;
   while (true) {
     final sdkPage = await listUsers(
@@ -86,7 +92,6 @@ Stream<SdkPage<UserListResponse, User>> listUsersPages(
   }
 }
 
-
 /// Retrieves a user from the organization by their identifier. Use this operation to view the user's organization role,
 /// account details, and associated user metadata.
 ///
@@ -102,13 +107,13 @@ Future<User> retrieveUser(ClientConfig config,
           fromJsonRaw: (value) => User.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) =>
+            PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Updates a user's role or metadata in the organization. Supply the body fields you want to change, such as `role`,
 /// `role_id`, `technical_level`, or `developer_persona`. The response contains the updated organization user.
@@ -140,14 +145,17 @@ Future<User> modifyUser(ClientConfig config,
           fromJsonRaw: (value) => User.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Deletes a user from the organization. Use this operation to remove a user who is no longer part of the organization.
 /// The response confirms deletion and includes the user's ID.
@@ -161,13 +169,15 @@ Future<UserDeleteResponse> deleteUser(ClientConfig config,
           '/organization/users/${SdkUtils.pathSegment('user_id', userId)}',
           config: config,
           operationId: 'deleteUser',
-          fromJsonRaw: (value) => UserDeleteResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              UserDeleteResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '403': (value) =>
+            PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

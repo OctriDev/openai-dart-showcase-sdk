@@ -10,33 +10,42 @@ sealed class Delegation extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = LiveClientDelegationParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return DelegationLiveClientParam(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return DelegationLiveClientParam(value);
+        }
       } catch (_) {}
       try {
         final value = LiveResponsesDelegationParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return DelegationLiveResponsesParam(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return DelegationLiveResponsesParam(value);
+        }
       } catch (_) {}
       try {
         final value = LiveDecisionsDelegationParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return DelegationLiveDecisionsParam(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return DelegationLiveDecisionsParam(value);
+        }
       } catch (_) {}
     }
     try {
-      return DelegationLiveClientParam(LiveClientDelegationParam.fromJson(json as Map<String, dynamic>));
+      return DelegationLiveClientParam(
+          LiveClientDelegationParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return DelegationLiveResponsesParam(LiveResponsesDelegationParam.fromJson(json as Map<String, dynamic>));
+      return DelegationLiveResponsesParam(
+          LiveResponsesDelegationParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return DelegationLiveDecisionsParam(LiveDecisionsDelegationParam.fromJson(json as Map<String, dynamic>));
+      return DelegationLiveDecisionsParam(
+          LiveDecisionsDelegationParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "client",
-        "responses",
-        "decisions",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "client",
+          "responses",
+          "decisions",
+        }.contains(json["type"])) {
       return UnknownDelegation(json);
     }
     throw FormatException("No variant matched for Delegation");
@@ -46,27 +55,32 @@ sealed class Delegation extends SdkUnion {
 final class DelegationLiveClientParam extends Delegation {
   final LiveClientDelegationParam value;
   const DelegationLiveClientParam(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class DelegationLiveResponsesParam extends Delegation {
   final LiveResponsesDelegationParam value;
   const DelegationLiveResponsesParam(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class DelegationLiveDecisionsParam extends Delegation {
   final LiveDecisionsDelegationParam value;
   const DelegationLiveDecisionsParam(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [Delegation] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownDelegation extends Delegation {
   final Map<String, dynamic> raw;
   const UnknownDelegation(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 // Input = List<LiveInitialItem>
@@ -87,17 +101,19 @@ class Session implements SdkJsonModel {
   Session Function({String id}) get copyWith => _copyWith;
 
   Session _copyWith({Object? id = sdkOmittedValue}) => Session(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-  );
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+      );
 
-  factory Session.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Session(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-  ), json);
+  factory Session.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Session(
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-  };
+        'id': id,
+      };
 }
 
 // Store = bool

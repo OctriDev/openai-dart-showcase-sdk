@@ -8,12 +8,15 @@ part of 'agents_hosted.dart';
 class HostedTemplateSkillResourceSkillReference implements SdkJsonModel {
   /// The type of the object. Always `skill_reference`.
   final HostedTemplateSkillResourceSkillReferenceType type;
+
   /// The referenced skill ID.
   final String skillId;
+
   /// The requested version selector, including `latest`.
   final String? version;
 
-  const HostedTemplateSkillResourceSkillReference({required this.type, required this.skillId, required this.version});
+  const HostedTemplateSkillResourceSkillReference(
+      {required this.type, required this.skillId, required this.version});
 
   HostedTemplateSkillResourceSkillReference Function({
     HostedTemplateSkillResourceSkillReferenceType type,
@@ -25,26 +28,40 @@ class HostedTemplateSkillResourceSkillReference implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? skillId = sdkOmittedValue,
     Object? version = sdkOmittedValue,
-  }) => HostedTemplateSkillResourceSkillReference(
-    type: identical(type, sdkOmittedValue) ? this.type : type as HostedTemplateSkillResourceSkillReferenceType,
-    skillId: identical(skillId, sdkOmittedValue) ? this.skillId : skillId as String,
-    version: identical(version, sdkOmittedValue) ? this.version : version as String?,
-  );
+  }) =>
+      HostedTemplateSkillResourceSkillReference(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as HostedTemplateSkillResourceSkillReferenceType,
+        skillId: identical(skillId, sdkOmittedValue)
+            ? this.skillId
+            : skillId as String,
+        version: identical(version, sdkOmittedValue)
+            ? this.version
+            : version as String?,
+      );
 
-  factory HostedTemplateSkillResourceSkillReference.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(HostedTemplateSkillResourceSkillReference(
-    type: sdkRequired<HostedTemplateSkillResourceSkillReferenceType>(
-      json['type'] != null ? HostedTemplateSkillResourceSkillReferenceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    skillId: sdkRequired<String>(json['skill_id'] as String?, 'skill_id'),
-    version: json['version'] as String?,
-  ), json);
+  factory HostedTemplateSkillResourceSkillReference.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          HostedTemplateSkillResourceSkillReference(
+            type: sdkRequired<HostedTemplateSkillResourceSkillReferenceType>(
+              json['type'] != null
+                  ? HostedTemplateSkillResourceSkillReferenceType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            skillId:
+                sdkRequired<String>(json['skill_id'] as String?, 'skill_id'),
+            version: json['version'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'skill_id': skillId,
-    'version': version,
-  };
+        'type': type.toJson(),
+        'skill_id': skillId,
+        'version': version,
+      };
 }

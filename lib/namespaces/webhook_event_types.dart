@@ -6,10 +6,11 @@ part of '../open_ai.dart';
 class WebhookEventTypesNamespace {
   final ClientConfig _config;
   WebhookEventTypesNamespace(ClientConfig config) : _config = config;
+
   /// Returns webhook event types visible to the authenticated project.
   Future<WebhookEventTypeListResource> list(
       {RequestOptions? requestOptions}) async {
-    return webhook_event_types_methods.listWebhookEventTypes(_config, requestOptions: requestOptions);
+    return webhook_event_types_methods.listWebhookEventTypes(_config,
+        requestOptions: requestOptions);
   }
-
 }

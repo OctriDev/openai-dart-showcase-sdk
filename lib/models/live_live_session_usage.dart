@@ -14,16 +14,23 @@ class LiveSessionUsage implements SdkJsonModel {
 
   LiveSessionUsage Function({double seconds}) get copyWith => _copyWith;
 
-  LiveSessionUsage _copyWith({Object? seconds = sdkOmittedValue}) => LiveSessionUsage(
-    seconds: identical(seconds, sdkOmittedValue) ? this.seconds : seconds as double,
-  );
+  LiveSessionUsage _copyWith({Object? seconds = sdkOmittedValue}) =>
+      LiveSessionUsage(
+        seconds: identical(seconds, sdkOmittedValue)
+            ? this.seconds
+            : seconds as double,
+      );
 
-  factory LiveSessionUsage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveSessionUsage(
-    seconds: sdkRequired<double>((json['seconds'] as num?)?.toDouble(), 'seconds'),
-  ), json);
+  factory LiveSessionUsage.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveSessionUsage(
+            seconds: sdkRequired<double>(
+                (json['seconds'] as num?)?.toDouble(), 'seconds'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'seconds': seconds,
-  };
+        'seconds': seconds,
+      };
 }

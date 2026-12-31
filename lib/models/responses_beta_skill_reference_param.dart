@@ -8,12 +8,15 @@ part of 'responses_beta.dart';
 class BetaSkillReferenceParam implements SdkJsonModel {
   /// References a skill created with the /v1/skills endpoint.
   final BetaSkillReferenceParamType type;
+
   /// The ID of the referenced skill.
   final String skillId;
+
   /// Optional skill version. Use a positive integer or 'latest'. Omit for default.
   final String? version;
 
-  const BetaSkillReferenceParam({required this.type, required this.skillId, this.version});
+  const BetaSkillReferenceParam(
+      {required this.type, required this.skillId, this.version});
 
   BetaSkillReferenceParam Function({
     BetaSkillReferenceParamType type,
@@ -25,25 +28,38 @@ class BetaSkillReferenceParam implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? skillId = sdkOmittedValue,
     Object? version = sdkOmittedValue,
-  }) => BetaSkillReferenceParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaSkillReferenceParamType,
-    skillId: identical(skillId, sdkOmittedValue) ? this.skillId : skillId as String,
-    version: identical(version, sdkOmittedValue) ? this.version : version as String?,
-  );
+  }) =>
+      BetaSkillReferenceParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaSkillReferenceParamType,
+        skillId: identical(skillId, sdkOmittedValue)
+            ? this.skillId
+            : skillId as String,
+        version: identical(version, sdkOmittedValue)
+            ? this.version
+            : version as String?,
+      );
 
-  factory BetaSkillReferenceParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaSkillReferenceParam(
-    type: sdkRequired<BetaSkillReferenceParamType>(
-      json['type'] != null ? BetaSkillReferenceParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    skillId: sdkRequired<String>(json['skill_id'] as String?, 'skill_id'),
-    version: json['version'] as String?,
-  ), json);
+  factory BetaSkillReferenceParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaSkillReferenceParam(
+            type: sdkRequired<BetaSkillReferenceParamType>(
+              json['type'] != null
+                  ? BetaSkillReferenceParamType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            skillId:
+                sdkRequired<String>(json['skill_id'] as String?, 'skill_id'),
+            version: json['version'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'skill_id': skillId,
-    if (version case final value?) 'version': value,
-  };
+        'type': type.toJson(),
+        'skill_id': skillId,
+        if (version case final value?) 'version': value,
+      };
 }

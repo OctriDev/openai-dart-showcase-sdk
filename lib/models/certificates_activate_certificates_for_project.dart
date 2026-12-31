@@ -8,10 +8,12 @@ part of 'certificates.dart';
 class OrganizationProjectCertificateActivationResponse implements SdkJsonModel {
   /// The project certificate activation result type.
   final OrganizationProjectCertificateActivationResponseObject object;
+
   /// Required array value serialized in the `data` wire field.
   final List<OrganizationProjectCertificate> data;
 
-  const OrganizationProjectCertificateActivationResponse({required this.object, required this.data});
+  const OrganizationProjectCertificateActivationResponse(
+      {required this.object, required this.data});
 
   OrganizationProjectCertificateActivationResponse Function({
     OrganizationProjectCertificateActivationResponseObject object,
@@ -21,31 +23,44 @@ class OrganizationProjectCertificateActivationResponse implements SdkJsonModel {
   OrganizationProjectCertificateActivationResponse _copyWith({
     Object? object = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => OrganizationProjectCertificateActivationResponse(
-    object: identical(
-      object,
-      sdkOmittedValue,
-    ) ? this.object : object as OrganizationProjectCertificateActivationResponseObject,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<OrganizationProjectCertificate>,
-  );
+  }) =>
+      OrganizationProjectCertificateActivationResponse(
+        object: identical(
+          object,
+          sdkOmittedValue,
+        )
+            ? this.object
+            : object as OrganizationProjectCertificateActivationResponseObject,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<OrganizationProjectCertificate>,
+      );
 
-  factory OrganizationProjectCertificateActivationResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(OrganizationProjectCertificateActivationResponse(
-    object: sdkRequired<OrganizationProjectCertificateActivationResponseObject>(
-      json['object'] != null
-        ? OrganizationProjectCertificateActivationResponseObject.fromJson(json['object'] as String)
-        : null,
-      'object',
-    ),
-    data: sdkRequired<List<OrganizationProjectCertificate>>(
-      (json['data'] as List?)?.map((e) => OrganizationProjectCertificate.fromJson(e as Map<String, dynamic>)).toList(),
-      'data',
-    ),
-  ), json);
+  factory OrganizationProjectCertificateActivationResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OrganizationProjectCertificateActivationResponse(
+            object: sdkRequired<
+                OrganizationProjectCertificateActivationResponseObject>(
+              json['object'] != null
+                  ? OrganizationProjectCertificateActivationResponseObject
+                      .fromJson(json['object'] as String)
+                  : null,
+              'object',
+            ),
+            data: sdkRequired<List<OrganizationProjectCertificate>>(
+              (json['data'] as List?)
+                  ?.map((e) => OrganizationProjectCertificate.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'data',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'data': data.map((item) => item.toJson()).toList(),
-  };
+        'object': object.toJson(),
+        'data': data.map((item) => item.toJson()).toList(),
+      };
 }

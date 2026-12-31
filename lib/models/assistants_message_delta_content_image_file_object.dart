@@ -9,6 +9,7 @@ class MessageDeltaContentImageFileObjectImageFile implements SdkJsonModel {
   /// The [File](https://developers.openai.com/api/reference/resources/files) ID of the image in the message content.
   /// Set `purpose="vision"` when uploading the File if you need to later display the file content.
   final String? fileId;
+
   /// Specifies the detail level of the image if specified by the user. `low` uses fewer tokens, you can opt in to high
   /// resolution using `high`.
   final MessageDeltaContentImageFileObjectImageFileDetail? detail;
@@ -23,39 +24,51 @@ class MessageDeltaContentImageFileObjectImageFile implements SdkJsonModel {
   MessageDeltaContentImageFileObjectImageFile _copyWith({
     Object? fileId = sdkOmittedValue,
     Object? detail = sdkOmittedValue,
-  }) => MessageDeltaContentImageFileObjectImageFile(
-    fileId: identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String?,
-    detail: identical(
-      detail,
-      sdkOmittedValue,
-    ) ? this.detail : detail as MessageDeltaContentImageFileObjectImageFileDetail?,
-  );
+  }) =>
+      MessageDeltaContentImageFileObjectImageFile(
+        fileId: identical(fileId, sdkOmittedValue)
+            ? this.fileId
+            : fileId as String?,
+        detail: identical(
+          detail,
+          sdkOmittedValue,
+        )
+            ? this.detail
+            : detail as MessageDeltaContentImageFileObjectImageFileDetail?,
+      );
 
-  factory MessageDeltaContentImageFileObjectImageFile.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(MessageDeltaContentImageFileObjectImageFile(
-    fileId: json['file_id'] as String?,
-    detail: json['detail'] != null
-      ? MessageDeltaContentImageFileObjectImageFileDetail.fromJson(json['detail'] as String)
-      : null,
-  ), json);
+  factory MessageDeltaContentImageFileObjectImageFile.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MessageDeltaContentImageFileObjectImageFile(
+            fileId: json['file_id'] as String?,
+            detail: json['detail'] != null
+                ? MessageDeltaContentImageFileObjectImageFileDetail.fromJson(
+                    json['detail'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (fileId case final value?) 'file_id': value,
-    if (detail case final value?) 'detail': value.toJson(),
-  };
+        if (fileId case final value?) 'file_id': value,
+        if (detail case final value?) 'detail': value.toJson(),
+      };
 }
 
 /// References an image [File](https://developers.openai.com/api/reference/resources/files) in the content of a message.
 class MessageDeltaContentImageFileObject implements SdkJsonModel {
   /// The index of the content part in the message.
   final int index;
+
   /// Always `image_file`.
   final MessageDeltaContentImageFileObjectType type;
+
   /// Optional object value serialized in the `image_file` wire field.
   final MessageDeltaContentImageFileObjectImageFile? imageFile;
 
-  const MessageDeltaContentImageFileObject({required this.index, required this.type, this.imageFile});
+  const MessageDeltaContentImageFileObject(
+      {required this.index, required this.type, this.imageFile});
 
   MessageDeltaContentImageFileObject Function({
     int index,
@@ -67,31 +80,43 @@ class MessageDeltaContentImageFileObject implements SdkJsonModel {
     Object? index = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? imageFile = sdkOmittedValue,
-  }) => MessageDeltaContentImageFileObject(
-    index: identical(index, sdkOmittedValue) ? this.index : index as int,
-    type: identical(type, sdkOmittedValue) ? this.type : type as MessageDeltaContentImageFileObjectType,
-    imageFile: identical(
-      imageFile,
-      sdkOmittedValue,
-    ) ? this.imageFile : imageFile as MessageDeltaContentImageFileObjectImageFile?,
-  );
+  }) =>
+      MessageDeltaContentImageFileObject(
+        index: identical(index, sdkOmittedValue) ? this.index : index as int,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as MessageDeltaContentImageFileObjectType,
+        imageFile: identical(
+          imageFile,
+          sdkOmittedValue,
+        )
+            ? this.imageFile
+            : imageFile as MessageDeltaContentImageFileObjectImageFile?,
+      );
 
-  factory MessageDeltaContentImageFileObject.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(MessageDeltaContentImageFileObject(
-    index: sdkRequired<int>((json['index'] as num?)?.toInt(), 'index'),
-    type: sdkRequired<MessageDeltaContentImageFileObjectType>(
-      json['type'] != null ? MessageDeltaContentImageFileObjectType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    imageFile: json['image_file'] != null ? MessageDeltaContentImageFileObjectImageFile.fromJson(
-      json['image_file'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory MessageDeltaContentImageFileObject.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MessageDeltaContentImageFileObject(
+            index: sdkRequired<int>((json['index'] as num?)?.toInt(), 'index'),
+            type: sdkRequired<MessageDeltaContentImageFileObjectType>(
+              json['type'] != null
+                  ? MessageDeltaContentImageFileObjectType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            imageFile: json['image_file'] != null
+                ? MessageDeltaContentImageFileObjectImageFile.fromJson(
+                    json['image_file'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'index': index,
-    'type': type.toJson(),
-    if (imageFile case final value?) 'image_file': value.toJson(),
-  };
+        'index': index,
+        'type': type.toJson(),
+        if (imageFile case final value?) 'image_file': value.toJson(),
+      };
 }

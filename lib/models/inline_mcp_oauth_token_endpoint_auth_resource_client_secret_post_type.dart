@@ -8,16 +8,23 @@ part of 'inline.dart';
 enum McpOauthTokenEndpointAuthResourceClientSecretPostType {
   clientSecretPost;
 
-  static McpOauthTokenEndpointAuthResourceClientSecretPostType fromJson(String value) {
+  static McpOauthTokenEndpointAuthResourceClientSecretPostType fromJson(
+      String value) {
     switch (value) {
-      case 'client_secret_post': return McpOauthTokenEndpointAuthResourceClientSecretPostType.clientSecretPost;
-      default: throw ArgumentError('Unknown McpOauthTokenEndpointAuthResourceClientSecretPostType: $value');
+      case 'client_secret_post':
+        return McpOauthTokenEndpointAuthResourceClientSecretPostType
+            .clientSecretPost;
+      default:
+        throw ArgumentError(
+            'Unknown McpOauthTokenEndpointAuthResourceClientSecretPostType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case McpOauthTokenEndpointAuthResourceClientSecretPostType.clientSecretPost: return 'client_secret_post';
+      case McpOauthTokenEndpointAuthResourceClientSecretPostType
+            .clientSecretPost:
+        return 'client_secret_post';
     }
   }
 
@@ -31,14 +38,18 @@ enum McpOauthTokenEndpointAuthResourceNoneType {
 
   static McpOauthTokenEndpointAuthResourceNoneType fromJson(String value) {
     switch (value) {
-      case 'none': return McpOauthTokenEndpointAuthResourceNoneType.none;
-      default: throw ArgumentError('Unknown McpOauthTokenEndpointAuthResourceNoneType: $value');
+      case 'none':
+        return McpOauthTokenEndpointAuthResourceNoneType.none;
+      default:
+        throw ArgumentError(
+            'Unknown McpOauthTokenEndpointAuthResourceNoneType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case McpOauthTokenEndpointAuthResourceNoneType.none: return 'none';
+      case McpOauthTokenEndpointAuthResourceNoneType.none:
+        return 'none';
     }
   }
 
@@ -52,14 +63,17 @@ enum MCPProtocolErrorType {
 
   static MCPProtocolErrorType fromJson(String value) {
     switch (value) {
-      case 'mcp_protocol_error': return MCPProtocolErrorType.mcpProtocolError;
-      default: throw ArgumentError('Unknown MCPProtocolErrorType: $value');
+      case 'mcp_protocol_error':
+        return MCPProtocolErrorType.mcpProtocolError;
+      default:
+        throw ArgumentError('Unknown MCPProtocolErrorType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case MCPProtocolErrorType.mcpProtocolError: return 'mcp_protocol_error';
+      case MCPProtocolErrorType.mcpProtocolError:
+        return 'mcp_protocol_error';
     }
   }
 
@@ -83,30 +97,39 @@ enum MCPProtocolErrorType {
 /// - Outlook Email: `connector_outlookemail`
 /// - SharePoint: `connector_sharepoint`
 final class MCPToolConnectorId {
-
   final String value;
 
   const MCPToolConnectorId._(this.value);
 
-  factory MCPToolConnectorId.fromJson(String value) => MCPToolConnectorId._(value);
+  factory MCPToolConnectorId.fromJson(String value) =>
+      MCPToolConnectorId._(value);
 
   static const connectorDropbox = MCPToolConnectorId._('connector_dropbox');
   static const connectorGmail = MCPToolConnectorId._('connector_gmail');
-  static const connectorGooglecalendar = MCPToolConnectorId._('connector_googlecalendar');
-  static const connectorGoogledrive = MCPToolConnectorId._('connector_googledrive');
-  static const connectorMicrosoftteams = MCPToolConnectorId._('connector_microsoftteams');
-  static const connectorOutlookcalendar = MCPToolConnectorId._('connector_outlookcalendar');
-  static const connectorOutlookemail = MCPToolConnectorId._('connector_outlookemail');
-  static const connectorSharepoint = MCPToolConnectorId._('connector_sharepoint');
+  static const connectorGooglecalendar =
+      MCPToolConnectorId._('connector_googlecalendar');
+  static const connectorGoogledrive =
+      MCPToolConnectorId._('connector_googledrive');
+  static const connectorMicrosoftteams =
+      MCPToolConnectorId._('connector_microsoftteams');
+  static const connectorOutlookcalendar =
+      MCPToolConnectorId._('connector_outlookcalendar');
+  static const connectorOutlookemail =
+      MCPToolConnectorId._('connector_outlookemail');
+  static const connectorSharepoint =
+      MCPToolConnectorId._('connector_sharepoint');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is MCPToolConnectorId && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is MCPToolConnectorId && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the MCP tool. Always `mcp`.
@@ -115,14 +138,17 @@ enum MCPToolType {
 
   static MCPToolType fromJson(String value) {
     switch (value) {
-      case 'mcp': return MCPToolType.mcp;
-      default: throw ArgumentError('Unknown MCPToolType: $value');
+      case 'mcp':
+        return MCPToolType.mcp;
+      default:
+        throw ArgumentError('Unknown MCPToolType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case MCPToolType.mcp: return 'mcp';
+      case MCPToolType.mcp:
+        return 'mcp';
     }
   }
 
@@ -136,14 +162,17 @@ enum MCPToolCallType {
 
   static MCPToolCallType fromJson(String value) {
     switch (value) {
-      case 'mcp_call': return MCPToolCallType.mcpCall;
-      default: throw ArgumentError('Unknown MCPToolCallType: $value');
+      case 'mcp_call':
+        return MCPToolCallType.mcpCall;
+      default:
+        throw ArgumentError('Unknown MCPToolCallType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case MCPToolCallType.mcpCall: return 'mcp_call';
+      case MCPToolCallType.mcpCall:
+        return 'mcp_call';
     }
   }
 
@@ -157,14 +186,17 @@ enum MCPToolExecutionErrorType {
 
   static MCPToolExecutionErrorType fromJson(String value) {
     switch (value) {
-      case 'mcp_tool_execution_error': return MCPToolExecutionErrorType.mcpToolExecutionError;
-      default: throw ArgumentError('Unknown MCPToolExecutionErrorType: $value');
+      case 'mcp_tool_execution_error':
+        return MCPToolExecutionErrorType.mcpToolExecutionError;
+      default:
+        throw ArgumentError('Unknown MCPToolExecutionErrorType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case MCPToolExecutionErrorType.mcpToolExecutionError: return 'mcp_tool_execution_error';
+      case MCPToolExecutionErrorType.mcpToolExecutionError:
+        return 'mcp_tool_execution_error';
     }
   }
 
@@ -176,26 +208,29 @@ enum MCPToolExecutionErrorType {
 /// `never`. When set to `always`, all tools will require approval. When
 /// set to `never`, all tools will not require approval.
 final class MCPToolRequireApprovalMCPToolApprovalSetting {
-
   final String value;
 
   const MCPToolRequireApprovalMCPToolApprovalSetting._(this.value);
 
   factory MCPToolRequireApprovalMCPToolApprovalSetting.fromJson(String value) =>
-    MCPToolRequireApprovalMCPToolApprovalSetting._(value);
+      MCPToolRequireApprovalMCPToolApprovalSetting._(value);
 
-  static const always = MCPToolRequireApprovalMCPToolApprovalSetting._('always');
+  static const always =
+      MCPToolRequireApprovalMCPToolApprovalSetting._('always');
   static const never = MCPToolRequireApprovalMCPToolApprovalSetting._('never');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is MCPToolRequireApprovalMCPToolApprovalSetting && other.value == value;
+  bool operator ==(Object other) =>
+      other is MCPToolRequireApprovalMCPToolApprovalSetting &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the object. Always `http`.
@@ -204,14 +239,17 @@ enum McpTransportConfigParamHttpType {
 
   static McpTransportConfigParamHttpType fromJson(String value) {
     switch (value) {
-      case 'http': return McpTransportConfigParamHttpType.http;
-      default: throw ArgumentError('Unknown McpTransportConfigParamHttpType: $value');
+      case 'http':
+        return McpTransportConfigParamHttpType.http;
+      default:
+        throw ArgumentError('Unknown McpTransportConfigParamHttpType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case McpTransportConfigParamHttpType.http: return 'http';
+      case McpTransportConfigParamHttpType.http:
+        return 'http';
     }
   }
 
@@ -225,14 +263,17 @@ enum McpTransportConfigParamStdioType {
 
   static McpTransportConfigParamStdioType fromJson(String value) {
     switch (value) {
-      case 'stdio': return McpTransportConfigParamStdioType.stdio;
-      default: throw ArgumentError('Unknown McpTransportConfigParamStdioType: $value');
+      case 'stdio':
+        return McpTransportConfigParamStdioType.stdio;
+      default:
+        throw ArgumentError('Unknown McpTransportConfigParamStdioType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case McpTransportConfigParamStdioType.stdio: return 'stdio';
+      case McpTransportConfigParamStdioType.stdio:
+        return 'stdio';
     }
   }
 
@@ -246,14 +287,17 @@ enum McpTransportResourceHttpType {
 
   static McpTransportResourceHttpType fromJson(String value) {
     switch (value) {
-      case 'http': return McpTransportResourceHttpType.http;
-      default: throw ArgumentError('Unknown McpTransportResourceHttpType: $value');
+      case 'http':
+        return McpTransportResourceHttpType.http;
+      default:
+        throw ArgumentError('Unknown McpTransportResourceHttpType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case McpTransportResourceHttpType.http: return 'http';
+      case McpTransportResourceHttpType.http:
+        return 'http';
     }
   }
 
@@ -267,14 +311,17 @@ enum McpTransportResourceStdioType {
 
   static McpTransportResourceStdioType fromJson(String value) {
     switch (value) {
-      case 'stdio': return McpTransportResourceStdioType.stdio;
-      default: throw ArgumentError('Unknown McpTransportResourceStdioType: $value');
+      case 'stdio':
+        return McpTransportResourceStdioType.stdio;
+      default:
+        throw ArgumentError('Unknown McpTransportResourceStdioType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case McpTransportResourceStdioType.stdio: return 'stdio';
+      case McpTransportResourceStdioType.stdio:
+        return 'stdio';
     }
   }
 

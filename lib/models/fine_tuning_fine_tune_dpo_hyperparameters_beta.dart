@@ -7,22 +7,30 @@ part of 'fine_tuning_fine.dart';
 sealed class FineTuneDPOHyperparametersBeta extends SdkUnion {
   const FineTuneDPOHyperparametersBeta();
   factory FineTuneDPOHyperparametersBeta.fromJson(Object? json) {
-    if (json is num) { return FineTuneDPOHyperparametersBetaDouble(json.toDouble()); }
+    if (json is num) {
+      return FineTuneDPOHyperparametersBetaDouble(json.toDouble());
+    }
     try {
-      return FineTuneDPOHyperparametersBetaAutoModel(FineTuneDPOHyperparametersBetaAuto.fromJson(json as String));
+      return FineTuneDPOHyperparametersBetaAutoModel(
+          FineTuneDPOHyperparametersBetaAuto.fromJson(json as String));
     } catch (_) {}
-    throw FormatException("No variant matched for FineTuneDPOHyperparametersBeta");
+    throw FormatException(
+        "No variant matched for FineTuneDPOHyperparametersBeta");
   }
 }
 
-final class FineTuneDPOHyperparametersBetaAutoModel extends FineTuneDPOHyperparametersBeta {
+final class FineTuneDPOHyperparametersBetaAutoModel
+    extends FineTuneDPOHyperparametersBeta {
   final FineTuneDPOHyperparametersBetaAuto value;
   const FineTuneDPOHyperparametersBetaAutoModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class FineTuneDPOHyperparametersBetaDouble extends FineTuneDPOHyperparametersBeta {
+final class FineTuneDPOHyperparametersBetaDouble
+    extends FineTuneDPOHyperparametersBeta {
   final double value;
   const FineTuneDPOHyperparametersBetaDouble(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

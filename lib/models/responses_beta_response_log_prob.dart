@@ -8,32 +8,41 @@ part of 'responses_beta_response.dart';
 class BetaResponseLogProbTopLogprobsItem implements SdkJsonModel {
   /// A possible text token.
   final String? token;
+
   /// The log probability of this token.
   final double? logprob;
 
   const BetaResponseLogProbTopLogprobsItem({this.token, this.logprob});
 
-  BetaResponseLogProbTopLogprobsItem Function({String? token, double? logprob}) get copyWith => _copyWith;
+  BetaResponseLogProbTopLogprobsItem Function({String? token, double? logprob})
+      get copyWith => _copyWith;
 
   BetaResponseLogProbTopLogprobsItem _copyWith({
     Object? token = sdkOmittedValue,
     Object? logprob = sdkOmittedValue,
-  }) => BetaResponseLogProbTopLogprobsItem(
-    token: identical(token, sdkOmittedValue) ? this.token : token as String?,
-    logprob: identical(logprob, sdkOmittedValue) ? this.logprob : logprob as double?,
-  );
+  }) =>
+      BetaResponseLogProbTopLogprobsItem(
+        token:
+            identical(token, sdkOmittedValue) ? this.token : token as String?,
+        logprob: identical(logprob, sdkOmittedValue)
+            ? this.logprob
+            : logprob as double?,
+      );
 
-  factory BetaResponseLogProbTopLogprobsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaResponseLogProbTopLogprobsItem(
-    token: json['token'] as String?,
-    logprob: (json['logprob'] as num?)?.toDouble(),
-  ), json);
+  factory BetaResponseLogProbTopLogprobsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponseLogProbTopLogprobsItem(
+            token: json['token'] as String?,
+            logprob: (json['logprob'] as num?)?.toDouble(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (token case final value?) 'token': value,
-    if (logprob case final value?) 'logprob': value,
-  };
+        if (token case final value?) 'token': value,
+        if (logprob case final value?) 'logprob': value,
+      };
 }
 
 /// A logprob is the logarithmic probability that the model assigns to producing
@@ -42,12 +51,15 @@ class BetaResponseLogProbTopLogprobsItem implements SdkJsonModel {
 class BetaResponseLogProb implements SdkJsonModel {
   /// A possible text token.
   final String token;
+
   /// The log probability of this token.
   final double logprob;
+
   /// The log probabilities of up to 20 of the most likely tokens.
   final List<BetaResponseLogProbTopLogprobsItem>? topLogprobs;
 
-  const BetaResponseLogProb({required this.token, required this.logprob, this.topLogprobs});
+  const BetaResponseLogProb(
+      {required this.token, required this.logprob, this.topLogprobs});
 
   BetaResponseLogProb Function({
     String token,
@@ -59,27 +71,38 @@ class BetaResponseLogProb implements SdkJsonModel {
     Object? token = sdkOmittedValue,
     Object? logprob = sdkOmittedValue,
     Object? topLogprobs = sdkOmittedValue,
-  }) => BetaResponseLogProb(
-    token: identical(token, sdkOmittedValue) ? this.token : token as String,
-    logprob: identical(logprob, sdkOmittedValue) ? this.logprob : logprob as double,
-    topLogprobs: identical(
-      topLogprobs,
-      sdkOmittedValue,
-    ) ? this.topLogprobs : topLogprobs as List<BetaResponseLogProbTopLogprobsItem>?,
-  );
+  }) =>
+      BetaResponseLogProb(
+        token: identical(token, sdkOmittedValue) ? this.token : token as String,
+        logprob: identical(logprob, sdkOmittedValue)
+            ? this.logprob
+            : logprob as double,
+        topLogprobs: identical(
+          topLogprobs,
+          sdkOmittedValue,
+        )
+            ? this.topLogprobs
+            : topLogprobs as List<BetaResponseLogProbTopLogprobsItem>?,
+      );
 
-  factory BetaResponseLogProb.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaResponseLogProb(
-    token: sdkRequired<String>(json['token'] as String?, 'token'),
-    logprob: sdkRequired<double>((json['logprob'] as num?)?.toDouble(), 'logprob'),
-    topLogprobs: (json['top_logprobs'] as List?)?.map(
-      (e) => BetaResponseLogProbTopLogprobsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory BetaResponseLogProb.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponseLogProb(
+            token: sdkRequired<String>(json['token'] as String?, 'token'),
+            logprob: sdkRequired<double>(
+                (json['logprob'] as num?)?.toDouble(), 'logprob'),
+            topLogprobs: (json['top_logprobs'] as List?)
+                ?.map((e) => BetaResponseLogProbTopLogprobsItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'token': token,
-    'logprob': logprob,
-    if (topLogprobs case final value?) 'top_logprobs': value.map((item) => item.toJson()).toList(),
-  };
+        'token': token,
+        'logprob': logprob,
+        if (topLogprobs case final value?)
+          'top_logprobs': value.map((item) => item.toJson()).toList(),
+      };
 }

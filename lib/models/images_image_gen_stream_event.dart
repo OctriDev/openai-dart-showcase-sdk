@@ -10,25 +10,31 @@ sealed class ImageGenStreamEvent extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = ImageGenPartialImageEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ImageGenStreamEventPartial(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ImageGenStreamEventPartial(value);
+        }
       } catch (_) {}
       try {
         final value = ImageGenCompletedEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ImageGenStreamEventCompleted(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ImageGenStreamEventCompleted(value);
+        }
       } catch (_) {}
     }
     try {
-      return ImageGenStreamEventPartial(ImageGenPartialImageEvent.fromJson(json as Map<String, dynamic>));
+      return ImageGenStreamEventPartial(
+          ImageGenPartialImageEvent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return ImageGenStreamEventCompleted(ImageGenCompletedEvent.fromJson(json as Map<String, dynamic>));
+      return ImageGenStreamEventCompleted(
+          ImageGenCompletedEvent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "image_generation.partial_image",
-        "image_generation.completed",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "image_generation.partial_image",
+          "image_generation.completed",
+        }.contains(json["type"])) {
       return UnknownImageGenStreamEvent(json);
     }
     throw FormatException("No variant matched for ImageGenStreamEvent");
@@ -38,19 +44,23 @@ sealed class ImageGenStreamEvent extends SdkUnion {
 final class ImageGenStreamEventPartial extends ImageGenStreamEvent {
   final ImageGenPartialImageEvent value;
   const ImageGenStreamEventPartial(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ImageGenStreamEventCompleted extends ImageGenStreamEvent {
   final ImageGenCompletedEvent value;
   const ImageGenStreamEventCompleted(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [ImageGenStreamEvent] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownImageGenStreamEvent extends ImageGenStreamEvent {
   final Map<String, dynamic> raw;
   const UnknownImageGenStreamEvent(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

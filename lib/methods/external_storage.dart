@@ -33,17 +33,19 @@ Future<ExternalStorageListResource> listExternalStorage(ClientConfig config,
             'limit': limit
           },
           operationId: 'listExternalStorage',
-          fromJsonRaw: (value) => ExternalStorageListResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ExternalStorageListResource.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Lists the organization's customer-managed external storage configurations. Use `project_id` to scope the results to
 /// a project, and `after` and `limit` to navigate the list. Set `order` to control the sort direction.
@@ -52,28 +54,32 @@ Future<ExternalStorageListResource> listExternalStorage(ClientConfig config,
 ///
 /// [after] Return external storage configurations after this ID.
 Stream<ExternalStorageResponse> listExternalStoragePaginated(
-  ClientConfig config,
-  {String? projectId, String? after, ExternalStorageOrder? order, int? limit, RequestOptions? requestOptions}
-) async* {
-  await for (
-    final sdkPage in listExternalStoragePages(
-      config,
-      projectId: projectId,
-      after: after,
-      order: order,
-      limit: limit,
-      requestOptions: requestOptions,
-    )
-  ) {
+    ClientConfig config,
+    {String? projectId,
+    String? after,
+    ExternalStorageOrder? order,
+    int? limit,
+    RequestOptions? requestOptions}) async* {
+  await for (final sdkPage in listExternalStoragePages(
+    config,
+    projectId: projectId,
+    after: after,
+    order: order,
+    limit: limit,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listExternalStoragePaginated], each with the answer it came in.
-Stream<SdkPage<ExternalStorageListResource, ExternalStorageResponse>> listExternalStoragePages(
-  ClientConfig config,
-  {String? projectId, String? after, ExternalStorageOrder? order, int? limit, RequestOptions? requestOptions}
-) async* {
+Stream<SdkPage<ExternalStorageListResource, ExternalStorageResponse>>
+    listExternalStoragePages(ClientConfig config,
+        {String? projectId,
+        String? after,
+        ExternalStorageOrder? order,
+        int? limit,
+        RequestOptions? requestOptions}) async* {
   var sdkCursor = after;
   while (true) {
     final sdkPage = await listExternalStorage(
@@ -94,7 +100,6 @@ Stream<SdkPage<ExternalStorageListResource, ExternalStorageResponse>> listExtern
   }
 }
 
-
 /// Creates a customer-managed external storage configuration for a project. Supply `project_id` and a `provider` object
 /// containing the configuration fields required by the selected storage provider. The response includes the
 /// configuration's identifier, geography, and status.
@@ -113,17 +118,21 @@ Future<ExternalStorageResponse> createExternalStorage(ClientConfig config,
           config: config,
           body: {'project_id': projectId, 'provider': provider},
           operationId: 'createExternalStorage',
-          fromJsonRaw: (value) => ExternalStorageResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ExternalStorageResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Retrieves one customer-managed external storage configuration. Use `external_storage_id` to identify the
 /// configuration you want to inspect.
@@ -131,21 +140,22 @@ Future<ExternalStorageResponse> createExternalStorage(ClientConfig config,
 /// Get one customer-managed external storage configuration.
 Future<ExternalStorageResponse> retrieveExternalStorage(ClientConfig config,
     {required String externalStorageId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ExternalStorageResponse>('GET',
+  return (await sdkRequest<ExternalStorageResponse>(
+          'GET',
           '/organization/external_storage'
-'/${SdkUtils.pathSegment('external_storage_id', externalStorageId)}',
+              '/${SdkUtils.pathSegment('external_storage_id', externalStorageId)}',
           config: config,
           operationId: 'retrieveExternalStorage',
-          fromJsonRaw: (value) => ExternalStorageResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ExternalStorageResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '403': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Deletes a customer-managed external storage configuration. Use `external_storage_id` to identify the configuration
 /// to disconnect. Deleting a project's last configuration restores organization-default retention if customer-managed
@@ -154,23 +164,26 @@ Future<ExternalStorageResponse> retrieveExternalStorage(ClientConfig config,
 /// Disconnect a customer-managed external storage configuration. Removing the project's last configuration restores
 /// organization-default retention if customer-managed retention was active. Repeating a deletion also completes any
 /// interrupted retention update. Cloud storage is unchanged.
-Future<ExternalStorageDeletedResource> deleteExternalStorage(ClientConfig config,
-    {required String externalStorageId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ExternalStorageDeletedResource>('DELETE',
+Future<ExternalStorageDeletedResource> deleteExternalStorage(
+    ClientConfig config,
+    {required String externalStorageId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ExternalStorageDeletedResource>(
+          'DELETE',
           '/organization/external_storage'
-'/${SdkUtils.pathSegment('external_storage_id', externalStorageId)}',
+              '/${SdkUtils.pathSegment('external_storage_id', externalStorageId)}',
           config: config,
           operationId: 'deleteExternalStorage',
-          fromJsonRaw: (value) => ExternalStorageDeletedResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ExternalStorageDeletedResource.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '403': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Validates a customer-managed external storage configuration. Use `external_storage_id` to select the configuration
 /// whose provider setup you want to validate. The response returns the configuration and its status.
@@ -178,19 +191,21 @@ Future<ExternalStorageDeletedResource> deleteExternalStorage(ClientConfig config
 /// Validate one customer-managed external storage configuration.
 Future<ExternalStorageResponse> validateExternalStorage(ClientConfig config,
     {required String externalStorageId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ExternalStorageResponse>('POST',
+  return (await sdkRequest<ExternalStorageResponse>(
+          'POST',
           '/organization/external_storage'
-'/${SdkUtils.pathSegment('external_storage_id', externalStorageId)}'
-'/validate',
+              '/${SdkUtils.pathSegment('external_storage_id', externalStorageId)}'
+              '/validate',
           config: config,
           operationId: 'validateExternalStorage',
-          fromJsonRaw: (value) => ExternalStorageResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ExternalStorageResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '403': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '503': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

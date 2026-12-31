@@ -8,17 +8,23 @@ part of 'responses_beta_computer.dart';
 class BetaComputerToolCallOutput implements SdkJsonModel {
   /// The agent that produced this item.
   final BetaAgentTag? agent;
+
   /// The type of the computer tool call output. Always `computer_call_output`.
   final BetaComputerToolCallOutputType type;
+
   /// The ID of the computer tool call output.
   final String? id;
+
   /// The ID of the computer tool call that produced the output.
   final String callId;
+
   /// The safety checks reported by the API that have been acknowledged by the
   /// developer.
   final List<BetaComputerCallSafetyCheckParam>? acknowledgedSafetyChecks;
+
   /// A computer screenshot image used with the computer use tool.
   final BetaComputerScreenshotImage output;
+
   /// The status of the message input. One of `in_progress`, `completed`, or
   /// `incomplete`. Populated when input items are returned via API.
   final BetaComputerToolCallOutputStatus? status;
@@ -51,47 +57,76 @@ class BetaComputerToolCallOutput implements SdkJsonModel {
     Object? acknowledgedSafetyChecks = sdkOmittedValue,
     Object? output = sdkOmittedValue,
     Object? status = sdkOmittedValue,
-  }) => BetaComputerToolCallOutput(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as BetaAgentTag?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaComputerToolCallOutputType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    callId: identical(callId, sdkOmittedValue) ? this.callId : callId as String,
-    acknowledgedSafetyChecks: identical(
-      acknowledgedSafetyChecks,
-      sdkOmittedValue,
-    ) ? this.acknowledgedSafetyChecks : acknowledgedSafetyChecks as List<BetaComputerCallSafetyCheckParam>?,
-    output: identical(output, sdkOmittedValue) ? this.output : output as BetaComputerScreenshotImage,
-    status: identical(status, sdkOmittedValue) ? this.status : status as BetaComputerToolCallOutputStatus?,
-  );
+  }) =>
+      BetaComputerToolCallOutput(
+        agent: identical(agent, sdkOmittedValue)
+            ? this.agent
+            : agent as BetaAgentTag?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaComputerToolCallOutputType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        callId:
+            identical(callId, sdkOmittedValue) ? this.callId : callId as String,
+        acknowledgedSafetyChecks: identical(
+          acknowledgedSafetyChecks,
+          sdkOmittedValue,
+        )
+            ? this.acknowledgedSafetyChecks
+            : acknowledgedSafetyChecks
+                as List<BetaComputerCallSafetyCheckParam>?,
+        output: identical(output, sdkOmittedValue)
+            ? this.output
+            : output as BetaComputerScreenshotImage,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as BetaComputerToolCallOutputStatus?,
+      );
 
-  factory BetaComputerToolCallOutput.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaComputerToolCallOutput(
-    agent: json['agent'] != null ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>) : null,
-    type: sdkRequired<BetaComputerToolCallOutputType>(
-      json['type'] != null ? BetaComputerToolCallOutputType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: json['id'] as String?,
-    callId: sdkRequired<String>(json['call_id'] as String?, 'call_id'),
-    acknowledgedSafetyChecks: (json['acknowledged_safety_checks'] as List?)?.map(
-      (e) => BetaComputerCallSafetyCheckParam.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    output: sdkRequired<BetaComputerScreenshotImage>(
-      json['output'] != null ? BetaComputerScreenshotImage.fromJson(json['output'] as Map<String, dynamic>) : null,
-      'output',
-    ),
-    status: json['status'] != null ? BetaComputerToolCallOutputStatus.fromJson(json['status'] as String) : null,
-  ), json);
+  factory BetaComputerToolCallOutput.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaComputerToolCallOutput(
+            agent: json['agent'] != null
+                ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>)
+                : null,
+            type: sdkRequired<BetaComputerToolCallOutputType>(
+              json['type'] != null
+                  ? BetaComputerToolCallOutputType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: json['id'] as String?,
+            callId: sdkRequired<String>(json['call_id'] as String?, 'call_id'),
+            acknowledgedSafetyChecks:
+                (json['acknowledged_safety_checks'] as List?)
+                    ?.map((e) => BetaComputerCallSafetyCheckParam.fromJson(
+                        e as Map<String, dynamic>))
+                    .toList(),
+            output: sdkRequired<BetaComputerScreenshotImage>(
+              json['output'] != null
+                  ? BetaComputerScreenshotImage.fromJson(
+                      json['output'] as Map<String, dynamic>)
+                  : null,
+              'output',
+            ),
+            status: json['status'] != null
+                ? BetaComputerToolCallOutputStatus.fromJson(
+                    json['status'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (agent case final value?) 'agent': value.toJson(),
-    'type': type.toJson(),
-    if (id case final value?) 'id': value,
-    'call_id': callId,
-    if (
-      acknowledgedSafetyChecks case final value?
-    ) 'acknowledged_safety_checks': value.map((item) => item.toJson()).toList(),
-    'output': output.toJson(),
-    if (status case final value?) 'status': value.toJson(),
-  };
+        if (agent case final value?) 'agent': value.toJson(),
+        'type': type.toJson(),
+        if (id case final value?) 'id': value,
+        'call_id': callId,
+        if (acknowledgedSafetyChecks case final value?)
+          'acknowledged_safety_checks':
+              value.map((item) => item.toJson()).toList(),
+        'output': output.toJson(),
+        if (status case final value?) 'status': value.toJson(),
+      };
 }

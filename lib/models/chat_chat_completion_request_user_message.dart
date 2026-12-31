@@ -9,13 +9,16 @@ part of 'chat_chat_completion_request.dart';
 class ChatCompletionRequestUserMessage implements SdkJsonModel {
   /// The contents of the user message.
   final ChatCompletionRequestUserMessageContent content;
+
   /// The role of the messages author, in this case `user`.
   final ChatCompletionRequestUserMessageRole role;
+
   /// An optional name for the participant. Provides the model information to differentiate between participants of the
   /// same role.
   final String? name;
 
-  const ChatCompletionRequestUserMessage({required this.content, required this.role, this.name});
+  const ChatCompletionRequestUserMessage(
+      {required this.content, required this.role, this.name});
 
   ChatCompletionRequestUserMessage Function({
     ChatCompletionRequestUserMessageContent content,
@@ -27,29 +30,43 @@ class ChatCompletionRequestUserMessage implements SdkJsonModel {
     Object? content = sdkOmittedValue,
     Object? role = sdkOmittedValue,
     Object? name = sdkOmittedValue,
-  }) => ChatCompletionRequestUserMessage(
-    content: identical(content, sdkOmittedValue) ? this.content : content as ChatCompletionRequestUserMessageContent,
-    role: identical(role, sdkOmittedValue) ? this.role : role as ChatCompletionRequestUserMessageRole,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-  );
+  }) =>
+      ChatCompletionRequestUserMessage(
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as ChatCompletionRequestUserMessageContent,
+        role: identical(role, sdkOmittedValue)
+            ? this.role
+            : role as ChatCompletionRequestUserMessageRole,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+      );
 
-  factory ChatCompletionRequestUserMessage.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ChatCompletionRequestUserMessage(
-    content: sdkRequired<ChatCompletionRequestUserMessageContent>(
-      json['content'] != null ? ChatCompletionRequestUserMessageContent.fromJson(json['content']) : null,
-      'content',
-    ),
-    role: sdkRequired<ChatCompletionRequestUserMessageRole>(
-      json['role'] != null ? ChatCompletionRequestUserMessageRole.fromJson(json['role'] as String) : null,
-      'role',
-    ),
-    name: json['name'] as String?,
-  ), json);
+  factory ChatCompletionRequestUserMessage.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ChatCompletionRequestUserMessage(
+            content: sdkRequired<ChatCompletionRequestUserMessageContent>(
+              json['content'] != null
+                  ? ChatCompletionRequestUserMessageContent.fromJson(
+                      json['content'])
+                  : null,
+              'content',
+            ),
+            role: sdkRequired<ChatCompletionRequestUserMessageRole>(
+              json['role'] != null
+                  ? ChatCompletionRequestUserMessageRole.fromJson(
+                      json['role'] as String)
+                  : null,
+              'role',
+            ),
+            name: json['name'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'content': content.toJson(),
-    'role': role.toJson(),
-    if (name case final value?) 'name': value,
-  };
+        'content': content.toJson(),
+        'role': role.toJson(),
+        if (name case final value?) 'name': value,
+      };
 }

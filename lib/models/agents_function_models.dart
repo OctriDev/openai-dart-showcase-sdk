@@ -8,16 +8,22 @@ part of 'agents_function.dart';
 class FunctionCallItemResource implements SdkJsonModel {
   /// The item type. Always `function_call`.
   final FunctionCallItemResourceType type;
+
   /// The ID of the function call item.
   final String id;
+
   /// The ID of the turn that contains this item.
   final String turnId;
+
   /// The ID used to submit the function result.
   final String callId;
+
   /// The name of the function to call.
   final String name;
+
   /// The arguments to pass to the function.
   final dynamic arguments;
+
   /// The status of the function call.
   final FunctionCallStatusResource status;
 
@@ -49,58 +55,82 @@ class FunctionCallItemResource implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? arguments = sdkOmittedValue,
     Object? status = sdkOmittedValue,
-  }) => FunctionCallItemResource(
-    type: identical(type, sdkOmittedValue) ? this.type : type as FunctionCallItemResourceType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    turnId: identical(turnId, sdkOmittedValue) ? this.turnId : turnId as String,
-    callId: identical(callId, sdkOmittedValue) ? this.callId : callId as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    arguments: identical(arguments, sdkOmittedValue) ? this.arguments : arguments as dynamic,
-    status: identical(status, sdkOmittedValue) ? this.status : status as FunctionCallStatusResource,
-  );
+  }) =>
+      FunctionCallItemResource(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as FunctionCallItemResourceType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        turnId:
+            identical(turnId, sdkOmittedValue) ? this.turnId : turnId as String,
+        callId:
+            identical(callId, sdkOmittedValue) ? this.callId : callId as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        arguments: identical(arguments, sdkOmittedValue)
+            ? this.arguments
+            : arguments as dynamic,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as FunctionCallStatusResource,
+      );
 
-  factory FunctionCallItemResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(FunctionCallItemResource(
-    type: sdkRequired<FunctionCallItemResourceType>(
-      json['type'] != null ? FunctionCallItemResourceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    turnId: sdkRequired<String>(json['turn_id'] as String?, 'turn_id'),
-    callId: sdkRequired<String>(json['call_id'] as String?, 'call_id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    arguments: json['arguments'],
-    status: sdkRequired<FunctionCallStatusResource>(
-      json['status'] != null ? FunctionCallStatusResource.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-  ), json);
+  factory FunctionCallItemResource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          FunctionCallItemResource(
+            type: sdkRequired<FunctionCallItemResourceType>(
+              json['type'] != null
+                  ? FunctionCallItemResourceType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            turnId: sdkRequired<String>(json['turn_id'] as String?, 'turn_id'),
+            callId: sdkRequired<String>(json['call_id'] as String?, 'call_id'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            arguments: json['arguments'],
+            status: sdkRequired<FunctionCallStatusResource>(
+              json['status'] != null
+                  ? FunctionCallStatusResource.fromJson(
+                      json['status'] as String)
+                  : null,
+              'status',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'turn_id': turnId,
-    'call_id': callId,
-    'name': name,
-    'arguments': arguments,
-    'status': status.toJson(),
-  };
+        'type': type.toJson(),
+        'id': id,
+        'turn_id': turnId,
+        'call_id': callId,
+        'name': name,
+        'arguments': arguments,
+        'status': status.toJson(),
+      };
 }
 
 /// The result supplied for a function call.
 class FunctionCallOutputItemResource implements SdkJsonModel {
   /// The ID of the function call output item.
   final String id;
+
   /// The ID of the turn that contains this item.
   final String turnId;
+
   /// The item type. Always `function_call_output`.
   final FunctionCallOutputItemResourceType type;
+
   /// The ID of the function call that produced this output.
   final String callId;
+
   /// The status of the function call.
   final FunctionCallStatusResource status;
+
   /// The function result, if the call succeeded.
   final FunctionCallOutputResource? output;
+
   /// The error message, if the call failed.
   final String? error;
 
@@ -132,51 +162,74 @@ class FunctionCallOutputItemResource implements SdkJsonModel {
     Object? status = sdkOmittedValue,
     Object? output = sdkOmittedValue,
     Object? error = sdkOmittedValue,
-  }) => FunctionCallOutputItemResource(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    turnId: identical(turnId, sdkOmittedValue) ? this.turnId : turnId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as FunctionCallOutputItemResourceType,
-    callId: identical(callId, sdkOmittedValue) ? this.callId : callId as String,
-    status: identical(status, sdkOmittedValue) ? this.status : status as FunctionCallStatusResource,
-    output: identical(output, sdkOmittedValue) ? this.output : output as FunctionCallOutputResource?,
-    error: identical(error, sdkOmittedValue) ? this.error : error as String?,
-  );
+  }) =>
+      FunctionCallOutputItemResource(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        turnId:
+            identical(turnId, sdkOmittedValue) ? this.turnId : turnId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as FunctionCallOutputItemResourceType,
+        callId:
+            identical(callId, sdkOmittedValue) ? this.callId : callId as String,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as FunctionCallStatusResource,
+        output: identical(output, sdkOmittedValue)
+            ? this.output
+            : output as FunctionCallOutputResource?,
+        error:
+            identical(error, sdkOmittedValue) ? this.error : error as String?,
+      );
 
   factory FunctionCallOutputItemResource.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(FunctionCallOutputItemResource(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    turnId: sdkRequired<String>(json['turn_id'] as String?, 'turn_id'),
-    type: sdkRequired<FunctionCallOutputItemResourceType>(
-      json['type'] != null ? FunctionCallOutputItemResourceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    callId: sdkRequired<String>(json['call_id'] as String?, 'call_id'),
-    status: sdkRequired<FunctionCallStatusResource>(
-      json['status'] != null ? FunctionCallStatusResource.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    output: json['output'] != null ? FunctionCallOutputResource.fromJson(json['output']) : null,
-    error: json['error'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          FunctionCallOutputItemResource(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            turnId: sdkRequired<String>(json['turn_id'] as String?, 'turn_id'),
+            type: sdkRequired<FunctionCallOutputItemResourceType>(
+              json['type'] != null
+                  ? FunctionCallOutputItemResourceType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            callId: sdkRequired<String>(json['call_id'] as String?, 'call_id'),
+            status: sdkRequired<FunctionCallStatusResource>(
+              json['status'] != null
+                  ? FunctionCallStatusResource.fromJson(
+                      json['status'] as String)
+                  : null,
+              'status',
+            ),
+            output: json['output'] != null
+                ? FunctionCallOutputResource.fromJson(json['output'])
+                : null,
+            error: json['error'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'turn_id': turnId,
-    'type': type.toJson(),
-    'call_id': callId,
-    'status': status.toJson(),
-    'output': output?.toJson(),
-    'error': error,
-  };
+        'id': id,
+        'turn_id': turnId,
+        'type': type.toJson(),
+        'call_id': callId,
+        'status': status.toJson(),
+        'output': output?.toJson(),
+        'error': error,
+      };
 }
 
 sealed class FunctionCallOutputParam extends SdkUnion {
   const FunctionCallOutputParam();
   factory FunctionCallOutputParam.fromJson(Object? json) {
-    if (json is String) { return FunctionCallOutputParamString(json); }
+    if (json is String) {
+      return FunctionCallOutputParamString(json);
+    }
     if (json is List) {
-      return FunctionCallOutputParamList(json.map((item) => InputContentParam.fromJson(item)).toList());
+      return FunctionCallOutputParamList(
+          json.map((item) => InputContentParam.fromJson(item)).toList());
     }
     throw FormatException("No variant matched for FunctionCallOutputParam");
   }
@@ -185,46 +238,54 @@ sealed class FunctionCallOutputParam extends SdkUnion {
 final class FunctionCallOutputParamString extends FunctionCallOutputParam {
   final String value;
   const FunctionCallOutputParamString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class FunctionCallOutputParamList extends FunctionCallOutputParam {
   final List<InputContentParam> value;
   const FunctionCallOutputParamList(this.value);
-  @override Object? toJson() => value.map((item) => item.toJson()).toList();
+  @override
+  Object? toJson() => value.map((item) => item.toJson()).toList();
 }
 
 sealed class FunctionCallOutputResource extends SdkUnion {
   const FunctionCallOutputResource();
   factory FunctionCallOutputResource.fromJson(Object? json) {
-    if (json is String) { return FunctionCallOutputResourceString(json); }
+    if (json is String) {
+      return FunctionCallOutputResourceString(json);
+    }
     if (json is List) {
-      return FunctionCallOutputResourceList(json.map((item) => InputContentResource.fromJson(item)).toList());
+      return FunctionCallOutputResourceList(
+          json.map((item) => InputContentResource.fromJson(item)).toList());
     }
     throw FormatException("No variant matched for FunctionCallOutputResource");
   }
 }
 
-final class FunctionCallOutputResourceString extends FunctionCallOutputResource {
+final class FunctionCallOutputResourceString
+    extends FunctionCallOutputResource {
   final String value;
   const FunctionCallOutputResourceString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class FunctionCallOutputResourceList extends FunctionCallOutputResource {
   final List<InputContentResource> value;
   const FunctionCallOutputResourceList(this.value);
-  @override Object? toJson() => value.map((item) => item.toJson()).toList();
+  @override
+  Object? toJson() => value.map((item) => item.toJson()).toList();
 }
 
 /// The status of a tool call.
 final class FunctionCallStatusResource {
-
   final String value;
 
   const FunctionCallStatusResource._(this.value);
 
-  factory FunctionCallStatusResource.fromJson(String value) => FunctionCallStatusResource._(value);
+  factory FunctionCallStatusResource.fromJson(String value) =>
+      FunctionCallStatusResource._(value);
 
   static const inProgress = FunctionCallStatusResource._('in_progress');
   static const completed = FunctionCallStatusResource._('completed');
@@ -233,10 +294,13 @@ final class FunctionCallStatusResource {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is FunctionCallStatusResource && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is FunctionCallStatusResource && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

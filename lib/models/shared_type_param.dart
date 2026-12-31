@@ -8,29 +8,39 @@ part of 'shared.dart';
 class TypeParam implements SdkJsonModel {
   /// Specifies the event type. For a type action, this property is always set to `type`.
   final TypeParamType type;
+
   /// The text to type.
   final String text;
 
   const TypeParam({required this.type, required this.text});
 
-  TypeParam Function({TypeParamType type, String text}) get copyWith => _copyWith;
+  TypeParam Function({TypeParamType type, String text}) get copyWith =>
+      _copyWith;
 
-  TypeParam _copyWith({Object? type = sdkOmittedValue, Object? text = sdkOmittedValue}) => TypeParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as TypeParamType,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String,
-  );
+  TypeParam _copyWith(
+          {Object? type = sdkOmittedValue, Object? text = sdkOmittedValue}) =>
+      TypeParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as TypeParamType,
+        text: identical(text, sdkOmittedValue) ? this.text : text as String,
+      );
 
-  factory TypeParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TypeParam(
-    type: sdkRequired<TypeParamType>(
-      json['type'] != null ? TypeParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    text: sdkRequired<String>(json['text'] as String?, 'text'),
-  ), json);
+  factory TypeParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      TypeParam(
+        type: sdkRequired<TypeParamType>(
+          json['type'] != null
+              ? TypeParamType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+        text: sdkRequired<String>(json['text'] as String?, 'text'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'text': text,
-  };
+        'type': type.toJson(),
+        'text': text,
+      };
 }

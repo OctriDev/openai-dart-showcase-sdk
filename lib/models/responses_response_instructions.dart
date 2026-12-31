@@ -7,8 +7,13 @@ part of 'responses_response.dart';
 sealed class ResponseInstructions extends SdkUnion {
   const ResponseInstructions();
   factory ResponseInstructions.fromJson(Object? json) {
-    if (json is String) { return ResponseInstructionsString(json); }
-    if (json is List) { return ResponseInstructionsList(json.map((item) => InputItem.fromJson(item)).toList()); }
+    if (json is String) {
+      return ResponseInstructionsString(json);
+    }
+    if (json is List) {
+      return ResponseInstructionsList(
+          json.map((item) => InputItem.fromJson(item)).toList());
+    }
     throw FormatException("No variant matched for ResponseInstructions");
   }
 }
@@ -16,11 +21,13 @@ sealed class ResponseInstructions extends SdkUnion {
 final class ResponseInstructionsString extends ResponseInstructions {
   final String value;
   const ResponseInstructionsString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class ResponseInstructionsList extends ResponseInstructions {
   final List<InputItem> value;
   const ResponseInstructionsList(this.value);
-  @override Object? toJson() => value.map((item) => item.toJson()).toList();
+  @override
+  Object? toJson() => value.map((item) => item.toJson()).toList();
 }

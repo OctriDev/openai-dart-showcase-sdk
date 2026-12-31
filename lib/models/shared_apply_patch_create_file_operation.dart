@@ -8,12 +8,15 @@ part of 'shared_apply.dart';
 class ApplyPatchCreateFileOperation implements SdkJsonModel {
   /// Create a new file with the provided diff.
   final ApplyPatchCreateFileOperationType type;
+
   /// Path of the file to create.
   final String path;
+
   /// Diff to apply.
   final String diff;
 
-  const ApplyPatchCreateFileOperation({required this.type, required this.path, required this.diff});
+  const ApplyPatchCreateFileOperation(
+      {required this.type, required this.path, required this.diff});
 
   ApplyPatchCreateFileOperation Function({
     ApplyPatchCreateFileOperationType type,
@@ -25,26 +28,34 @@ class ApplyPatchCreateFileOperation implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? path = sdkOmittedValue,
     Object? diff = sdkOmittedValue,
-  }) => ApplyPatchCreateFileOperation(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ApplyPatchCreateFileOperationType,
-    path: identical(path, sdkOmittedValue) ? this.path : path as String,
-    diff: identical(diff, sdkOmittedValue) ? this.diff : diff as String,
-  );
+  }) =>
+      ApplyPatchCreateFileOperation(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ApplyPatchCreateFileOperationType,
+        path: identical(path, sdkOmittedValue) ? this.path : path as String,
+        diff: identical(diff, sdkOmittedValue) ? this.diff : diff as String,
+      );
 
   factory ApplyPatchCreateFileOperation.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApplyPatchCreateFileOperation(
-    type: sdkRequired<ApplyPatchCreateFileOperationType>(
-      json['type'] != null ? ApplyPatchCreateFileOperationType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    path: sdkRequired<String>(json['path'] as String?, 'path'),
-    diff: sdkRequired<String>(json['diff'] as String?, 'diff'),
-  ), json);
+      sdkKeepRawJson(
+          ApplyPatchCreateFileOperation(
+            type: sdkRequired<ApplyPatchCreateFileOperationType>(
+              json['type'] != null
+                  ? ApplyPatchCreateFileOperationType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            path: sdkRequired<String>(json['path'] as String?, 'path'),
+            diff: sdkRequired<String>(json['diff'] as String?, 'diff'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'path': path,
-    'diff': diff,
-  };
+        'type': type.toJson(),
+        'path': path,
+        'diff': diff,
+      };
 }

@@ -9,17 +9,21 @@ part of 'live_live_output.dart';
 class LiveOutputAudioDelta implements SdkJsonModel {
   /// The event type, always `session.output_audio.delta`.
   final LiveOutputAudioDeltaType type;
+
   /// Base64-encoded raw audio. Primary WebSocket events use the session's configured format; reflected sideband events
   /// use mono PCM16LE at 24 kHz.
   final String delta;
+
   /// Inclusive session-relative start in milliseconds. Required on reflected sideband events; omitted on the primary
   /// WebSocket.
   final int? startMs;
+
   /// Exclusive session-relative end in milliseconds. Required on reflected sideband events; omitted on the primary
   /// WebSocket. Dropped output frames leave gaps between reflected ranges.
   final int? endMs;
 
-  const LiveOutputAudioDelta({required this.type, required this.delta, this.startMs, this.endMs});
+  const LiveOutputAudioDelta(
+      {required this.type, required this.delta, this.startMs, this.endMs});
 
   LiveOutputAudioDelta Function({
     LiveOutputAudioDeltaType type,
@@ -33,30 +37,40 @@ class LiveOutputAudioDelta implements SdkJsonModel {
     Object? delta = sdkOmittedValue,
     Object? startMs = sdkOmittedValue,
     Object? endMs = sdkOmittedValue,
-  }) => LiveOutputAudioDelta(
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveOutputAudioDeltaType,
-    delta: identical(delta, sdkOmittedValue) ? this.delta : delta as String,
-    startMs: identical(startMs, sdkOmittedValue) ? this.startMs : startMs as int?,
-    endMs: identical(endMs, sdkOmittedValue) ? this.endMs : endMs as int?,
-  );
+  }) =>
+      LiveOutputAudioDelta(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveOutputAudioDeltaType,
+        delta: identical(delta, sdkOmittedValue) ? this.delta : delta as String,
+        startMs: identical(startMs, sdkOmittedValue)
+            ? this.startMs
+            : startMs as int?,
+        endMs: identical(endMs, sdkOmittedValue) ? this.endMs : endMs as int?,
+      );
 
-  factory LiveOutputAudioDelta.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveOutputAudioDelta(
-    type: sdkRequired<LiveOutputAudioDeltaType>(
-      json['type'] != null ? LiveOutputAudioDeltaType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    delta: sdkRequired<String>(json['delta'] as String?, 'delta'),
-    startMs: (json['start_ms'] as num?)?.toInt(),
-    endMs: (json['end_ms'] as num?)?.toInt(),
-  ), json);
+  factory LiveOutputAudioDelta.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveOutputAudioDelta(
+            type: sdkRequired<LiveOutputAudioDeltaType>(
+              json['type'] != null
+                  ? LiveOutputAudioDeltaType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            delta: sdkRequired<String>(json['delta'] as String?, 'delta'),
+            startMs: (json['start_ms'] as num?)?.toInt(),
+            endMs: (json['end_ms'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'delta': delta,
-    if (startMs case final value?) 'start_ms': value,
-    if (endMs case final value?) 'end_ms': value,
-  };
+        'type': type.toJson(),
+        'delta': delta,
+        if (startMs case final value?) 'start_ms': value,
+        if (endMs case final value?) 'end_ms': value,
+      };
 }
 
 /// The complete audio fixture has drained from the server mixer and normal inference has resumed. Transport buffers may
@@ -65,12 +79,15 @@ class LiveOutputAudioDelta implements SdkJsonModel {
 class LiveOutputAudioFixturePlayed implements SdkJsonModel {
   /// The unique ID of the Live server event.
   final String eventId;
+
   /// The event_id of the client command associated with this server event, when supplied.
   final String? clientEventId;
+
   /// Required enumerated value serialized in the `type` wire field.
   final LiveOutputAudioFixturePlayedType type;
 
-  const LiveOutputAudioFixturePlayed({required this.eventId, this.clientEventId, required this.type});
+  const LiveOutputAudioFixturePlayed(
+      {required this.eventId, this.clientEventId, required this.type});
 
   LiveOutputAudioFixturePlayed Function({
     String eventId,
@@ -82,28 +99,41 @@ class LiveOutputAudioFixturePlayed implements SdkJsonModel {
     Object? eventId = sdkOmittedValue,
     Object? clientEventId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => LiveOutputAudioFixturePlayed(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String,
-    clientEventId: identical(clientEventId, sdkOmittedValue) ? this.clientEventId : clientEventId as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveOutputAudioFixturePlayedType,
-  );
+  }) =>
+      LiveOutputAudioFixturePlayed(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String,
+        clientEventId: identical(clientEventId, sdkOmittedValue)
+            ? this.clientEventId
+            : clientEventId as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveOutputAudioFixturePlayedType,
+      );
 
   factory LiveOutputAudioFixturePlayed.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(LiveOutputAudioFixturePlayed(
-    eventId: sdkRequired<String>(json['event_id'] as String?, 'event_id'),
-    clientEventId: json['client_event_id'] as String?,
-    type: sdkRequired<LiveOutputAudioFixturePlayedType>(
-      json['type'] != null ? LiveOutputAudioFixturePlayedType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          LiveOutputAudioFixturePlayed(
+            eventId:
+                sdkRequired<String>(json['event_id'] as String?, 'event_id'),
+            clientEventId: json['client_event_id'] as String?,
+            type: sdkRequired<LiveOutputAudioFixturePlayedType>(
+              json['type'] != null
+                  ? LiveOutputAudioFixturePlayedType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event_id': eventId,
-    if (clientEventId case final value?) 'client_event_id': value,
-    'type': type.toJson(),
-  };
+        'event_id': eventId,
+        if (clientEventId case final value?) 'client_event_id': value,
+        'type': type.toJson(),
+      };
 }
 
 /// The existing playback path has accepted the validated audio fixture. This acknowledgment does not identify when the
@@ -111,12 +141,15 @@ class LiveOutputAudioFixturePlayed implements SdkJsonModel {
 class LiveOutputAudioFixturePlaying implements SdkJsonModel {
   /// The unique ID of the Live server event.
   final String eventId;
+
   /// The event_id of the client command associated with this server event, when supplied.
   final String? clientEventId;
+
   /// Required enumerated value serialized in the `type` wire field.
   final LiveOutputAudioFixturePlayingType type;
 
-  const LiveOutputAudioFixturePlaying({required this.eventId, this.clientEventId, required this.type});
+  const LiveOutputAudioFixturePlaying(
+      {required this.eventId, this.clientEventId, required this.type});
 
   LiveOutputAudioFixturePlaying Function({
     String eventId,
@@ -128,42 +161,60 @@ class LiveOutputAudioFixturePlaying implements SdkJsonModel {
     Object? eventId = sdkOmittedValue,
     Object? clientEventId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => LiveOutputAudioFixturePlaying(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String,
-    clientEventId: identical(clientEventId, sdkOmittedValue) ? this.clientEventId : clientEventId as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveOutputAudioFixturePlayingType,
-  );
+  }) =>
+      LiveOutputAudioFixturePlaying(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String,
+        clientEventId: identical(clientEventId, sdkOmittedValue)
+            ? this.clientEventId
+            : clientEventId as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveOutputAudioFixturePlayingType,
+      );
 
   factory LiveOutputAudioFixturePlaying.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(LiveOutputAudioFixturePlaying(
-    eventId: sdkRequired<String>(json['event_id'] as String?, 'event_id'),
-    clientEventId: json['client_event_id'] as String?,
-    type: sdkRequired<LiveOutputAudioFixturePlayingType>(
-      json['type'] != null ? LiveOutputAudioFixturePlayingType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          LiveOutputAudioFixturePlaying(
+            eventId:
+                sdkRequired<String>(json['event_id'] as String?, 'event_id'),
+            clientEventId: json['client_event_id'] as String?,
+            type: sdkRequired<LiveOutputAudioFixturePlayingType>(
+              json['type'] != null
+                  ? LiveOutputAudioFixturePlayingType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event_id': eventId,
-    if (clientEventId case final value?) 'client_event_id': value,
-    'type': type.toJson(),
-  };
+        'event_id': eventId,
+        if (clientEventId case final value?) 'client_event_id': value,
+        'type': type.toJson(),
+      };
 }
 
 sealed class LiveOutputAudioFixturePlayParamEventId extends SdkUnion {
   const LiveOutputAudioFixturePlayParamEventId();
   factory LiveOutputAudioFixturePlayParamEventId.fromJson(Object? json) {
-    if (json is String) { return LiveOutputAudioFixturePlayParamEventIdString(json); }
-    throw FormatException("No variant matched for LiveOutputAudioFixturePlayParamEventId");
+    if (json is String) {
+      return LiveOutputAudioFixturePlayParamEventIdString(json);
+    }
+    throw FormatException(
+        "No variant matched for LiveOutputAudioFixturePlayParamEventId");
   }
 }
 
-final class LiveOutputAudioFixturePlayParamEventIdString extends LiveOutputAudioFixturePlayParamEventId {
+final class LiveOutputAudioFixturePlayParamEventIdString
+    extends LiveOutputAudioFixturePlayParamEventId {
   final String value;
   const LiveOutputAudioFixturePlayParamEventIdString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Play one complete audio fixture through the session output. Send this event over the primary WebSocket or a server
@@ -174,12 +225,15 @@ final class LiveOutputAudioFixturePlayParamEventIdString extends LiveOutputAudio
 class LiveOutputAudioFixturePlayParam implements SdkJsonModel {
   /// Optional API value serialized in the `event_id` wire field.
   final String? eventId;
+
   /// Required enumerated value serialized in the `type` wire field.
   final LiveOutputAudioFixturePlayParamType type;
+
   /// Base64-encoded raw mono PCM16 audio, little-endian, at 24 kHz. Do not include a WAV or other container header.
   final String audio;
 
-  const LiveOutputAudioFixturePlayParam({this.eventId, required this.type, required this.audio});
+  const LiveOutputAudioFixturePlayParam(
+      {this.eventId, required this.type, required this.audio});
 
   LiveOutputAudioFixturePlayParam Function({
     String? eventId,
@@ -191,28 +245,38 @@ class LiveOutputAudioFixturePlayParam implements SdkJsonModel {
     Object? eventId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? audio = sdkOmittedValue,
-  }) => LiveOutputAudioFixturePlayParam(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveOutputAudioFixturePlayParamType,
-    audio: identical(audio, sdkOmittedValue) ? this.audio : audio as String,
-  );
+  }) =>
+      LiveOutputAudioFixturePlayParam(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveOutputAudioFixturePlayParamType,
+        audio: identical(audio, sdkOmittedValue) ? this.audio : audio as String,
+      );
 
   factory LiveOutputAudioFixturePlayParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(LiveOutputAudioFixturePlayParam(
-    eventId: json['event_id'] as String?,
-    type: sdkRequired<LiveOutputAudioFixturePlayParamType>(
-      json['type'] != null ? LiveOutputAudioFixturePlayParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    audio: sdkRequired<String>(json['audio'] as String?, 'audio'),
-  ), json);
+      sdkKeepRawJson(
+          LiveOutputAudioFixturePlayParam(
+            eventId: json['event_id'] as String?,
+            type: sdkRequired<LiveOutputAudioFixturePlayParamType>(
+              json['type'] != null
+                  ? LiveOutputAudioFixturePlayParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            audio: sdkRequired<String>(json['audio'] as String?, 'audio'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (eventId case final value?) 'event_id': value,
-    'type': type.toJson(),
-    'audio': audio,
-  };
+        if (eventId case final value?) 'event_id': value,
+        'type': type.toJson(),
+        'audio': audio,
+      };
 }
 
 /// A transcript fragment for assistant output audio in the Live session. Accumulate fragments in delivery order; these
@@ -220,16 +284,21 @@ class LiveOutputAudioFixturePlayParam implements SdkJsonModel {
 class LiveOutputTranscriptDelta implements SdkJsonModel {
   /// The unique ID of the Live server event.
   final String eventId;
+
   /// The event_id of the client command associated with this server event, when supplied.
   final String? clientEventId;
+
   /// The start of this event on the Live session timeline, in milliseconds from the beginning of the session.
   final int startMs;
+
   /// The end of this event on the Live session timeline, in milliseconds from the beginning of the session. For
   /// appended context, this can equal start_ms.
   final int endMs;
+
   /// The transcript text fragment for the audio in this time range. Append fragments in delivery order to build the
   /// transcript.
   final String delta;
+
   /// The event type, always `session.output_transcript.delta`.
   final LiveOutputTranscriptDeltaType type;
 
@@ -258,34 +327,51 @@ class LiveOutputTranscriptDelta implements SdkJsonModel {
     Object? endMs = sdkOmittedValue,
     Object? delta = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => LiveOutputTranscriptDelta(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String,
-    clientEventId: identical(clientEventId, sdkOmittedValue) ? this.clientEventId : clientEventId as String?,
-    startMs: identical(startMs, sdkOmittedValue) ? this.startMs : startMs as int,
-    endMs: identical(endMs, sdkOmittedValue) ? this.endMs : endMs as int,
-    delta: identical(delta, sdkOmittedValue) ? this.delta : delta as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveOutputTranscriptDeltaType,
-  );
+  }) =>
+      LiveOutputTranscriptDelta(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String,
+        clientEventId: identical(clientEventId, sdkOmittedValue)
+            ? this.clientEventId
+            : clientEventId as String?,
+        startMs:
+            identical(startMs, sdkOmittedValue) ? this.startMs : startMs as int,
+        endMs: identical(endMs, sdkOmittedValue) ? this.endMs : endMs as int,
+        delta: identical(delta, sdkOmittedValue) ? this.delta : delta as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveOutputTranscriptDeltaType,
+      );
 
-  factory LiveOutputTranscriptDelta.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveOutputTranscriptDelta(
-    eventId: sdkRequired<String>(json['event_id'] as String?, 'event_id'),
-    clientEventId: json['client_event_id'] as String?,
-    startMs: sdkRequired<int>((json['start_ms'] as num?)?.toInt(), 'start_ms'),
-    endMs: sdkRequired<int>((json['end_ms'] as num?)?.toInt(), 'end_ms'),
-    delta: sdkRequired<String>(json['delta'] as String?, 'delta'),
-    type: sdkRequired<LiveOutputTranscriptDeltaType>(
-      json['type'] != null ? LiveOutputTranscriptDeltaType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory LiveOutputTranscriptDelta.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveOutputTranscriptDelta(
+            eventId:
+                sdkRequired<String>(json['event_id'] as String?, 'event_id'),
+            clientEventId: json['client_event_id'] as String?,
+            startMs: sdkRequired<int>(
+                (json['start_ms'] as num?)?.toInt(), 'start_ms'),
+            endMs:
+                sdkRequired<int>((json['end_ms'] as num?)?.toInt(), 'end_ms'),
+            delta: sdkRequired<String>(json['delta'] as String?, 'delta'),
+            type: sdkRequired<LiveOutputTranscriptDeltaType>(
+              json['type'] != null
+                  ? LiveOutputTranscriptDeltaType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event_id': eventId,
-    if (clientEventId case final value?) 'client_event_id': value,
-    'start_ms': startMs,
-    'end_ms': endMs,
-    'delta': delta,
-    'type': type.toJson(),
-  };
+        'event_id': eventId,
+        if (clientEventId case final value?) 'client_event_id': value,
+        'start_ms': startMs,
+        'end_ms': endMs,
+        'delta': delta,
+        'type': type.toJson(),
+      };
 }

@@ -6,6 +6,7 @@ part of '../open_ai.dart';
 class VideosNamespace {
   final ClientConfig _config;
   VideosNamespace(ClientConfig config) : _config = config;
+
   /// Create a new video generation job from a prompt and optional reference assets.
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
@@ -13,7 +14,8 @@ class VideosNamespace {
       {String? contentType,
       CreateVideoBody? body,
       RequestOptions? requestOptions}) async {
-    return videos_methods.createVideo(_config, contentType: contentType, body: body, requestOptions: requestOptions);
+    return videos_methods.createVideo(_config,
+        contentType: contentType, body: body, requestOptions: requestOptions);
   }
 
   /// List recently generated videos for the current project.
@@ -24,7 +26,11 @@ class VideosNamespace {
       OrderEnum? order,
       String? after,
       RequestOptions? requestOptions}) async {
-    return videos_methods.listVideos(_config, limit: limit, order: order, after: after, requestOptions: requestOptions);
+    return videos_methods.listVideos(_config,
+        limit: limit,
+        order: order,
+        after: after,
+        requestOptions: requestOptions);
   }
 
   /// List recently generated videos for the current project.
@@ -55,7 +61,8 @@ class VideosNamespace {
       {required SdkUploadFile video,
       required String name,
       RequestOptions? requestOptions}) async {
-    return videos_methods.createVideoCharacter(_config, video: video, name: name, requestOptions: requestOptions);
+    return videos_methods.createVideoCharacter(_config,
+        video: video, name: name, requestOptions: requestOptions);
   }
 
   /// Retrieves metadata for a video character. Use `character_id` to identify the character whose details you need.
@@ -66,7 +73,8 @@ class VideosNamespace {
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
   Future<VideoCharacterResource> getCharacter(
       {required String characterId, RequestOptions? requestOptions}) async {
-    return videos_methods.getVideoCharacter(_config, characterId: characterId, requestOptions: requestOptions);
+    return videos_methods.getVideoCharacter(_config,
+        characterId: characterId, requestOptions: requestOptions);
   }
 
   /// Create a new video generation job by editing a source video or existing generated video.
@@ -111,7 +119,8 @@ class VideosNamespace {
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
   Future<VideoResource> get(
       {required String videoId, RequestOptions? requestOptions}) async {
-    return videos_methods.getVideo(_config, videoId: videoId, requestOptions: requestOptions);
+    return videos_methods.getVideo(_config,
+        videoId: videoId, requestOptions: requestOptions);
   }
 
   /// Permanently delete a completed or failed video and its stored assets.
@@ -119,7 +128,8 @@ class VideosNamespace {
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
   Future<DeletedVideoResource> delete(
       {required String videoId, RequestOptions? requestOptions}) async {
-    return videos_methods.deleteVideo(_config, videoId: videoId, requestOptions: requestOptions);
+    return videos_methods.deleteVideo(_config,
+        videoId: videoId, requestOptions: requestOptions);
   }
 
   /// Download the generated video bytes or a derived preview asset. Streams the rendered video content for the
@@ -154,5 +164,4 @@ class VideosNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

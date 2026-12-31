@@ -8,12 +8,15 @@ part of 'agents_hosted.dart';
 class HostedEnvironmentFileParamFileId implements SdkJsonModel {
   /// The type of the object. Always `file_id`.
   final HostedEnvironmentFileParamFileIdType type;
+
   /// The ID of the uploaded file.
   final String fileId;
+
   /// The absolute destination path inside `/workspace`.
   final String path;
 
-  const HostedEnvironmentFileParamFileId({required this.type, required this.fileId, required this.path});
+  const HostedEnvironmentFileParamFileId(
+      {required this.type, required this.fileId, required this.path});
 
   HostedEnvironmentFileParamFileId Function({
     HostedEnvironmentFileParamFileIdType type,
@@ -25,26 +28,36 @@ class HostedEnvironmentFileParamFileId implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? fileId = sdkOmittedValue,
     Object? path = sdkOmittedValue,
-  }) => HostedEnvironmentFileParamFileId(
-    type: identical(type, sdkOmittedValue) ? this.type : type as HostedEnvironmentFileParamFileIdType,
-    fileId: identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String,
-    path: identical(path, sdkOmittedValue) ? this.path : path as String,
-  );
+  }) =>
+      HostedEnvironmentFileParamFileId(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as HostedEnvironmentFileParamFileIdType,
+        fileId:
+            identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String,
+        path: identical(path, sdkOmittedValue) ? this.path : path as String,
+      );
 
-  factory HostedEnvironmentFileParamFileId.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(HostedEnvironmentFileParamFileId(
-    type: sdkRequired<HostedEnvironmentFileParamFileIdType>(
-      json['type'] != null ? HostedEnvironmentFileParamFileIdType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    fileId: sdkRequired<String>(json['file_id'] as String?, 'file_id'),
-    path: sdkRequired<String>(json['path'] as String?, 'path'),
-  ), json);
+  factory HostedEnvironmentFileParamFileId.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          HostedEnvironmentFileParamFileId(
+            type: sdkRequired<HostedEnvironmentFileParamFileIdType>(
+              json['type'] != null
+                  ? HostedEnvironmentFileParamFileIdType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            fileId: sdkRequired<String>(json['file_id'] as String?, 'file_id'),
+            path: sdkRequired<String>(json['path'] as String?, 'path'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'file_id': fileId,
-    'path': path,
-  };
+        'type': type.toJson(),
+        'file_id': fileId,
+        'path': path,
+      };
 }

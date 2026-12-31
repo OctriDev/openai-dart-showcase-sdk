@@ -8,74 +8,105 @@ part of 'responses_moderation.dart';
 class Moderation implements SdkJsonModel {
   /// Moderation for the response input.
   final ModerationInput input;
+
   /// Moderation for the response output.
   final ModerationOutput output;
 
   const Moderation({required this.input, required this.output});
 
-  Moderation Function({ModerationInput input, ModerationOutput output}) get copyWith => _copyWith;
+  Moderation Function({ModerationInput input, ModerationOutput output})
+      get copyWith => _copyWith;
 
-  Moderation _copyWith({Object? input = sdkOmittedValue, Object? output = sdkOmittedValue}) => Moderation(
-    input: identical(input, sdkOmittedValue) ? this.input : input as ModerationInput,
-    output: identical(output, sdkOmittedValue) ? this.output : output as ModerationOutput,
-  );
+  Moderation _copyWith(
+          {Object? input = sdkOmittedValue,
+          Object? output = sdkOmittedValue}) =>
+      Moderation(
+        input: identical(input, sdkOmittedValue)
+            ? this.input
+            : input as ModerationInput,
+        output: identical(output, sdkOmittedValue)
+            ? this.output
+            : output as ModerationOutput,
+      );
 
-  factory Moderation.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Moderation(
-    input: sdkRequired<ModerationInput>(
-      json['input'] != null ? ModerationInput.fromJson(json['input']) : null,
-      'input',
-    ),
-    output: sdkRequired<ModerationOutput>(
-      json['output'] != null ? ModerationOutput.fromJson(json['output']) : null,
-      'output',
-    ),
-  ), json);
+  factory Moderation.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Moderation(
+        input: sdkRequired<ModerationInput>(
+          json['input'] != null
+              ? ModerationInput.fromJson(json['input'])
+              : null,
+          'input',
+        ),
+        output: sdkRequired<ModerationOutput>(
+          json['output'] != null
+              ? ModerationOutput.fromJson(json['output'])
+              : null,
+          'output',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'input': input.toJson(),
-    'output': output.toJson(),
-  };
+        'input': input.toJson(),
+        'output': output.toJson(),
+      };
 }
 
 /// An error produced while attempting moderation for the response input or output.
 class ModerationErrorBody implements SdkJsonModel {
   /// The object type, which was always `error` for moderation failures.
   final ModerationErrorBodyType type;
+
   /// The error code.
   final String code;
+
   /// The error message.
   final String message;
 
-  const ModerationErrorBody({required this.type, required this.code, required this.message});
+  const ModerationErrorBody(
+      {required this.type, required this.code, required this.message});
 
-  ModerationErrorBody Function({ModerationErrorBodyType type, String code, String message}) get copyWith => _copyWith;
+  ModerationErrorBody Function(
+      {ModerationErrorBodyType type,
+      String code,
+      String message}) get copyWith => _copyWith;
 
   ModerationErrorBody _copyWith({
     Object? type = sdkOmittedValue,
     Object? code = sdkOmittedValue,
     Object? message = sdkOmittedValue,
-  }) => ModerationErrorBody(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ModerationErrorBodyType,
-    code: identical(code, sdkOmittedValue) ? this.code : code as String,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-  );
+  }) =>
+      ModerationErrorBody(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ModerationErrorBodyType,
+        code: identical(code, sdkOmittedValue) ? this.code : code as String,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+      );
 
-  factory ModerationErrorBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ModerationErrorBody(
-    type: sdkRequired<ModerationErrorBodyType>(
-      json['type'] != null ? ModerationErrorBodyType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    code: sdkRequired<String>(json['code'] as String?, 'code'),
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-  ), json);
+  factory ModerationErrorBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ModerationErrorBody(
+            type: sdkRequired<ModerationErrorBodyType>(
+              json['type'] != null
+                  ? ModerationErrorBodyType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            code: sdkRequired<String>(json['code'] as String?, 'code'),
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'code': code,
-    'message': message,
-  };
+        'type': type.toJson(),
+        'code': code,
+        'message': message,
+      };
 }
 
 sealed class ModerationInput extends SdkUnion {
@@ -84,21 +115,31 @@ sealed class ModerationInput extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = ModerationResultBody.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ModerationInputResultBody(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ModerationInputResultBody(value);
+        }
       } catch (_) {}
       try {
         final value = ModerationErrorBody.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ModerationInputErrorBody(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ModerationInputErrorBody(value);
+        }
       } catch (_) {}
     }
-    try { return ModerationInputResultBody(ModerationResultBody.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return ModerationInputErrorBody(ModerationErrorBody.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "moderation_result",
-        "error",
-      }.contains(json["type"])
-    ) {
+    try {
+      return ModerationInputResultBody(
+          ModerationResultBody.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return ModerationInputErrorBody(
+          ModerationErrorBody.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "moderation_result",
+          "error",
+        }.contains(json["type"])) {
       return UnknownModerationInput(json);
     }
     throw FormatException("No variant matched for ModerationInput");
@@ -108,21 +149,25 @@ sealed class ModerationInput extends SdkUnion {
 final class ModerationInputResultBody extends ModerationInput {
   final ModerationResultBody value;
   const ModerationInputResultBody(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ModerationInputErrorBody extends ModerationInput {
   final ModerationErrorBody value;
   const ModerationInputErrorBody(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [ModerationInput] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownModerationInput extends ModerationInput {
   final Map<String, dynamic> raw;
   const UnknownModerationInput(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 sealed class ModerationOutput extends SdkUnion {
@@ -131,21 +176,31 @@ sealed class ModerationOutput extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = ModerationResultBody.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ModerationOutputResultBody(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ModerationOutputResultBody(value);
+        }
       } catch (_) {}
       try {
         final value = ModerationErrorBody.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ModerationOutputErrorBody(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ModerationOutputErrorBody(value);
+        }
       } catch (_) {}
     }
-    try { return ModerationOutputResultBody(ModerationResultBody.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return ModerationOutputErrorBody(ModerationErrorBody.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "moderation_result",
-        "error",
-      }.contains(json["type"])
-    ) {
+    try {
+      return ModerationOutputResultBody(
+          ModerationResultBody.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return ModerationOutputErrorBody(
+          ModerationErrorBody.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "moderation_result",
+          "error",
+        }.contains(json["type"])) {
       return UnknownModerationOutput(json);
     }
     throw FormatException("No variant matched for ModerationOutput");
@@ -155,19 +210,23 @@ sealed class ModerationOutput extends SdkUnion {
 final class ModerationOutputResultBody extends ModerationOutput {
   final ModerationResultBody value;
   const ModerationOutputResultBody(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ModerationOutputErrorBody extends ModerationOutput {
   final ModerationErrorBody value;
   const ModerationOutputErrorBody(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [ModerationOutput] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownModerationOutput extends ModerationOutput {
   final Map<String, dynamic> raw;
   const UnknownModerationOutput(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

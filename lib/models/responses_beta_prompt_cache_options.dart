@@ -8,12 +8,15 @@ part of 'responses_beta_prompt.dart';
 class BetaPromptCacheOptions implements SdkJsonModel {
   /// The minimum lifetime applied to each cache breakpoint.
   final BetaPromptCacheTTLEnum ttl;
+
   /// Whether implicit prompt-cache breakpoints were enabled.
   final BetaPromptCacheModeEnum mode;
+
   /// Optional `string` value serialized in the `comparison_response_id` wire field.
   final String? comparisonResponseId;
 
-  const BetaPromptCacheOptions({required this.ttl, required this.mode, this.comparisonResponseId});
+  const BetaPromptCacheOptions(
+      {required this.ttl, required this.mode, this.comparisonResponseId});
 
   BetaPromptCacheOptions Function({
     BetaPromptCacheTTLEnum ttl,
@@ -25,31 +28,46 @@ class BetaPromptCacheOptions implements SdkJsonModel {
     Object? ttl = sdkOmittedValue,
     Object? mode = sdkOmittedValue,
     Object? comparisonResponseId = sdkOmittedValue,
-  }) => BetaPromptCacheOptions(
-    ttl: identical(ttl, sdkOmittedValue) ? this.ttl : ttl as BetaPromptCacheTTLEnum,
-    mode: identical(mode, sdkOmittedValue) ? this.mode : mode as BetaPromptCacheModeEnum,
-    comparisonResponseId: identical(
-      comparisonResponseId,
-      sdkOmittedValue,
-    ) ? this.comparisonResponseId : comparisonResponseId as String?,
-  );
+  }) =>
+      BetaPromptCacheOptions(
+        ttl: identical(ttl, sdkOmittedValue)
+            ? this.ttl
+            : ttl as BetaPromptCacheTTLEnum,
+        mode: identical(mode, sdkOmittedValue)
+            ? this.mode
+            : mode as BetaPromptCacheModeEnum,
+        comparisonResponseId: identical(
+          comparisonResponseId,
+          sdkOmittedValue,
+        )
+            ? this.comparisonResponseId
+            : comparisonResponseId as String?,
+      );
 
-  factory BetaPromptCacheOptions.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaPromptCacheOptions(
-    ttl: sdkRequired<BetaPromptCacheTTLEnum>(
-      json['ttl'] != null ? BetaPromptCacheTTLEnum.fromJson(json['ttl'] as String) : null,
-      'ttl',
-    ),
-    mode: sdkRequired<BetaPromptCacheModeEnum>(
-      json['mode'] != null ? BetaPromptCacheModeEnum.fromJson(json['mode'] as String) : null,
-      'mode',
-    ),
-    comparisonResponseId: json['comparison_response_id'] as String?,
-  ), json);
+  factory BetaPromptCacheOptions.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaPromptCacheOptions(
+            ttl: sdkRequired<BetaPromptCacheTTLEnum>(
+              json['ttl'] != null
+                  ? BetaPromptCacheTTLEnum.fromJson(json['ttl'] as String)
+                  : null,
+              'ttl',
+            ),
+            mode: sdkRequired<BetaPromptCacheModeEnum>(
+              json['mode'] != null
+                  ? BetaPromptCacheModeEnum.fromJson(json['mode'] as String)
+                  : null,
+              'mode',
+            ),
+            comparisonResponseId: json['comparison_response_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'ttl': ttl.toJson(),
-    'mode': mode.toJson(),
-    if (comparisonResponseId case final value?) 'comparison_response_id': value,
-  };
+        'ttl': ttl.toJson(),
+        'mode': mode.toJson(),
+        if (comparisonResponseId case final value?)
+          'comparison_response_id': value,
+      };
 }

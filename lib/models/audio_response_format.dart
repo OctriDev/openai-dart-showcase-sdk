@@ -9,12 +9,12 @@ part of 'audio.dart';
 /// `gpt-4o-transcribe-diarize`, the supported formats are `json`, `text`, and `diarized_json`, with `diarized_json`
 /// required to receive speaker annotations.
 final class AudioResponseFormat {
-
   final String value;
 
   const AudioResponseFormat._(this.value);
 
-  factory AudioResponseFormat.fromJson(String value) => AudioResponseFormat._(value);
+  factory AudioResponseFormat.fromJson(String value) =>
+      AudioResponseFormat._(value);
 
   static const json = AudioResponseFormat._('json');
   static const text = AudioResponseFormat._('text');
@@ -25,10 +25,13 @@ final class AudioResponseFormat {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AudioResponseFormat && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AudioResponseFormat && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

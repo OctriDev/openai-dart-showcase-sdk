@@ -8,6 +8,7 @@ part of 'shared_mcptool.dart';
 class MCPToolFilter implements SdkJsonModel {
   /// List of allowed tool names.
   final List<String>? toolNames;
+
   /// Indicates whether or not a tool modifies data or is read-only. If an
   /// MCP server is [annotated with
   /// `readOnlyHint`](https://modelcontextprotocol.io/specification/2025-06-18/schema#toolannotations-readonlyhint),
@@ -16,21 +17,32 @@ class MCPToolFilter implements SdkJsonModel {
 
   const MCPToolFilter({this.toolNames, this.readOnly});
 
-  MCPToolFilter Function({List<String>? toolNames, bool? readOnly}) get copyWith => _copyWith;
+  MCPToolFilter Function({List<String>? toolNames, bool? readOnly})
+      get copyWith => _copyWith;
 
-  MCPToolFilter _copyWith({Object? toolNames = sdkOmittedValue, Object? readOnly = sdkOmittedValue}) => MCPToolFilter(
-    toolNames: identical(toolNames, sdkOmittedValue) ? this.toolNames : toolNames as List<String>?,
-    readOnly: identical(readOnly, sdkOmittedValue) ? this.readOnly : readOnly as bool?,
-  );
+  MCPToolFilter _copyWith(
+          {Object? toolNames = sdkOmittedValue,
+          Object? readOnly = sdkOmittedValue}) =>
+      MCPToolFilter(
+        toolNames: identical(toolNames, sdkOmittedValue)
+            ? this.toolNames
+            : toolNames as List<String>?,
+        readOnly: identical(readOnly, sdkOmittedValue)
+            ? this.readOnly
+            : readOnly as bool?,
+      );
 
-  factory MCPToolFilter.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(MCPToolFilter(
-    toolNames: (json['tool_names'] as List?)?.map((e) => e as String).toList(),
-    readOnly: json['read_only'] as bool?,
-  ), json);
+  factory MCPToolFilter.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      MCPToolFilter(
+        toolNames:
+            (json['tool_names'] as List?)?.map((e) => e as String).toList(),
+        readOnly: json['read_only'] as bool?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (toolNames case final value?) 'tool_names': value,
-    if (readOnly case final value?) 'read_only': value,
-  };
+        if (toolNames case final value?) 'tool_names': value,
+        if (readOnly case final value?) 'read_only': value,
+      };
 }

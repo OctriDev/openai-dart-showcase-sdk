@@ -5,21 +5,29 @@ part of 'beta_responses.dart';
 
 // beta_responses domain models
 /// Emitted when there is a partial refusal text.
-class BetaResponsesServerEventBetaResponseRefusalWsDelta implements SdkJsonModel {
+class BetaResponsesServerEventBetaResponseRefusalWsDelta
+    implements SdkJsonModel {
   /// The agent that owns this multi-agent streaming event.
   final BetaAgentTag? agent;
+
   /// The type of the event. Always `response.refusal.delta`.
   final BetaResponseRefusalDeltaEventType type;
+
   /// The ID of the output item that the refusal text is added to.
   final String itemId;
+
   /// The index of the output item that the refusal text is added to.
   final int outputIndex;
+
   /// The index of the content part that the refusal text is added to.
   final int contentIndex;
+
   /// The refusal text that is added.
   final String delta;
+
   /// The sequence number of this event.
   final int sequenceNumber;
+
   /// The WebSocket lane that emitted this event. This field is present
   /// when the originating `response.create` event supplied a
   /// `stream_id`.
@@ -56,61 +64,94 @@ class BetaResponsesServerEventBetaResponseRefusalWsDelta implements SdkJsonModel
     Object? delta = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
     Object? streamId = sdkOmittedValue,
-  }) => BetaResponsesServerEventBetaResponseRefusalWsDelta(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as BetaAgentTag?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaResponseRefusalDeltaEventType,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    contentIndex: identical(contentIndex, sdkOmittedValue) ? this.contentIndex : contentIndex as int,
-    delta: identical(delta, sdkOmittedValue) ? this.delta : delta as String,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-    streamId: identical(streamId, sdkOmittedValue) ? this.streamId : streamId as String?,
-  );
+  }) =>
+      BetaResponsesServerEventBetaResponseRefusalWsDelta(
+        agent: identical(agent, sdkOmittedValue)
+            ? this.agent
+            : agent as BetaAgentTag?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaResponseRefusalDeltaEventType,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        contentIndex: identical(contentIndex, sdkOmittedValue)
+            ? this.contentIndex
+            : contentIndex as int,
+        delta: identical(delta, sdkOmittedValue) ? this.delta : delta as String,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+        streamId: identical(streamId, sdkOmittedValue)
+            ? this.streamId
+            : streamId as String?,
+      );
 
-  factory BetaResponsesServerEventBetaResponseRefusalWsDelta.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaResponsesServerEventBetaResponseRefusalWsDelta(
-    agent: json['agent'] != null ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>) : null,
-    type: sdkRequired<BetaResponseRefusalDeltaEventType>(
-      json['type'] != null ? BetaResponseRefusalDeltaEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    contentIndex: sdkRequired<int>((json['content_index'] as num?)?.toInt(), 'content_index'),
-    delta: sdkRequired<String>(json['delta'] as String?, 'delta'),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-    streamId: json['stream_id'] as String?,
-  ), json);
+  factory BetaResponsesServerEventBetaResponseRefusalWsDelta.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponsesServerEventBetaResponseRefusalWsDelta(
+            agent: json['agent'] != null
+                ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>)
+                : null,
+            type: sdkRequired<BetaResponseRefusalDeltaEventType>(
+              json['type'] != null
+                  ? BetaResponseRefusalDeltaEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            contentIndex: sdkRequired<int>(
+                (json['content_index'] as num?)?.toInt(), 'content_index'),
+            delta: sdkRequired<String>(json['delta'] as String?, 'delta'),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+            streamId: json['stream_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (agent case final value?) 'agent': value.toJson(),
-    'type': type.toJson(),
-    'item_id': itemId,
-    'output_index': outputIndex,
-    'content_index': contentIndex,
-    'delta': delta,
-    'sequence_number': sequenceNumber,
-    if (streamId case final value?) 'stream_id': value,
-  };
+        if (agent case final value?) 'agent': value.toJson(),
+        'type': type.toJson(),
+        'item_id': itemId,
+        'output_index': outputIndex,
+        'content_index': contentIndex,
+        'delta': delta,
+        'sequence_number': sequenceNumber,
+        if (streamId case final value?) 'stream_id': value,
+      };
 }
 
 /// Emitted when refusal text is finalized.
-class BetaResponsesServerEventBetaResponseRefusalWsDone implements SdkJsonModel {
+class BetaResponsesServerEventBetaResponseRefusalWsDone
+    implements SdkJsonModel {
   /// The agent that owns this multi-agent streaming event.
   final BetaAgentTag? agent;
+
   /// The type of the event. Always `response.refusal.done`.
   final BetaResponseRefusalDoneEventType type;
+
   /// The ID of the output item that the refusal text is finalized.
   final String itemId;
+
   /// The index of the output item that the refusal text is finalized.
   final int outputIndex;
+
   /// The index of the content part that the refusal text is finalized.
   final int contentIndex;
+
   /// The refusal text that is finalized.
   final String refusal;
+
   /// The sequence number of this event.
   final int sequenceNumber;
+
   /// The WebSocket lane that emitted this event. This field is present
   /// when the originating `response.create` event supplied a
   /// `stream_id`.
@@ -147,63 +188,98 @@ class BetaResponsesServerEventBetaResponseRefusalWsDone implements SdkJsonModel 
     Object? refusal = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
     Object? streamId = sdkOmittedValue,
-  }) => BetaResponsesServerEventBetaResponseRefusalWsDone(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as BetaAgentTag?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaResponseRefusalDoneEventType,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    contentIndex: identical(contentIndex, sdkOmittedValue) ? this.contentIndex : contentIndex as int,
-    refusal: identical(refusal, sdkOmittedValue) ? this.refusal : refusal as String,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-    streamId: identical(streamId, sdkOmittedValue) ? this.streamId : streamId as String?,
-  );
+  }) =>
+      BetaResponsesServerEventBetaResponseRefusalWsDone(
+        agent: identical(agent, sdkOmittedValue)
+            ? this.agent
+            : agent as BetaAgentTag?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaResponseRefusalDoneEventType,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        contentIndex: identical(contentIndex, sdkOmittedValue)
+            ? this.contentIndex
+            : contentIndex as int,
+        refusal: identical(refusal, sdkOmittedValue)
+            ? this.refusal
+            : refusal as String,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+        streamId: identical(streamId, sdkOmittedValue)
+            ? this.streamId
+            : streamId as String?,
+      );
 
-  factory BetaResponsesServerEventBetaResponseRefusalWsDone.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaResponsesServerEventBetaResponseRefusalWsDone(
-    agent: json['agent'] != null ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>) : null,
-    type: sdkRequired<BetaResponseRefusalDoneEventType>(
-      json['type'] != null ? BetaResponseRefusalDoneEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    contentIndex: sdkRequired<int>((json['content_index'] as num?)?.toInt(), 'content_index'),
-    refusal: sdkRequired<String>(json['refusal'] as String?, 'refusal'),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-    streamId: json['stream_id'] as String?,
-  ), json);
+  factory BetaResponsesServerEventBetaResponseRefusalWsDone.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponsesServerEventBetaResponseRefusalWsDone(
+            agent: json['agent'] != null
+                ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>)
+                : null,
+            type: sdkRequired<BetaResponseRefusalDoneEventType>(
+              json['type'] != null
+                  ? BetaResponseRefusalDoneEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            contentIndex: sdkRequired<int>(
+                (json['content_index'] as num?)?.toInt(), 'content_index'),
+            refusal: sdkRequired<String>(json['refusal'] as String?, 'refusal'),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+            streamId: json['stream_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (agent case final value?) 'agent': value.toJson(),
-    'type': type.toJson(),
-    'item_id': itemId,
-    'output_index': outputIndex,
-    'content_index': contentIndex,
-    'refusal': refusal,
-    'sequence_number': sequenceNumber,
-    if (streamId case final value?) 'stream_id': value,
-  };
+        if (agent case final value?) 'agent': value.toJson(),
+        'type': type.toJson(),
+        'item_id': itemId,
+        'output_index': outputIndex,
+        'content_index': contentIndex,
+        'refusal': refusal,
+        'sequence_number': sequenceNumber,
+        if (streamId case final value?) 'stream_id': value,
+      };
 }
 
 /// Emitted when there is an additional text delta.
 class BetaResponsesServerEventBetaResponseTextWsDelta implements SdkJsonModel {
   /// The agent that owns this multi-agent streaming event.
   final BetaAgentTag? agent;
+
   /// The type of the event. Always `response.output_text.delta`.
   final BetaResponseTextDeltaEventType type;
+
   /// The ID of the output item that the text delta was added to.
   final String itemId;
+
   /// The index of the output item that the text delta was added to.
   final int outputIndex;
+
   /// The index of the content part that the text delta was added to.
   final int contentIndex;
+
   /// The text delta that was added.
   final String delta;
+
   /// The sequence number for this event.
   final int sequenceNumber;
+
   /// The log probabilities of the tokens in the delta.
   final List<BetaResponseLogProb> logprobs;
+
   /// The WebSocket lane that emitted this event. This field is present
   /// when the originating `response.create` event supplied a
   /// `stream_id`.
@@ -243,69 +319,107 @@ class BetaResponsesServerEventBetaResponseTextWsDelta implements SdkJsonModel {
     Object? sequenceNumber = sdkOmittedValue,
     Object? logprobs = sdkOmittedValue,
     Object? streamId = sdkOmittedValue,
-  }) => BetaResponsesServerEventBetaResponseTextWsDelta(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as BetaAgentTag?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaResponseTextDeltaEventType,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    contentIndex: identical(contentIndex, sdkOmittedValue) ? this.contentIndex : contentIndex as int,
-    delta: identical(delta, sdkOmittedValue) ? this.delta : delta as String,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-    logprobs: identical(logprobs, sdkOmittedValue) ? this.logprobs : logprobs as List<BetaResponseLogProb>,
-    streamId: identical(streamId, sdkOmittedValue) ? this.streamId : streamId as String?,
-  );
+  }) =>
+      BetaResponsesServerEventBetaResponseTextWsDelta(
+        agent: identical(agent, sdkOmittedValue)
+            ? this.agent
+            : agent as BetaAgentTag?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaResponseTextDeltaEventType,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        contentIndex: identical(contentIndex, sdkOmittedValue)
+            ? this.contentIndex
+            : contentIndex as int,
+        delta: identical(delta, sdkOmittedValue) ? this.delta : delta as String,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+        logprobs: identical(logprobs, sdkOmittedValue)
+            ? this.logprobs
+            : logprobs as List<BetaResponseLogProb>,
+        streamId: identical(streamId, sdkOmittedValue)
+            ? this.streamId
+            : streamId as String?,
+      );
 
-  factory BetaResponsesServerEventBetaResponseTextWsDelta.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaResponsesServerEventBetaResponseTextWsDelta(
-    agent: json['agent'] != null ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>) : null,
-    type: sdkRequired<BetaResponseTextDeltaEventType>(
-      json['type'] != null ? BetaResponseTextDeltaEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    contentIndex: sdkRequired<int>((json['content_index'] as num?)?.toInt(), 'content_index'),
-    delta: sdkRequired<String>(json['delta'] as String?, 'delta'),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-    logprobs: sdkRequired<List<BetaResponseLogProb>>(
-      (json['logprobs'] as List?)?.map((e) => BetaResponseLogProb.fromJson(e as Map<String, dynamic>)).toList(),
-      'logprobs',
-    ),
-    streamId: json['stream_id'] as String?,
-  ), json);
+  factory BetaResponsesServerEventBetaResponseTextWsDelta.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponsesServerEventBetaResponseTextWsDelta(
+            agent: json['agent'] != null
+                ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>)
+                : null,
+            type: sdkRequired<BetaResponseTextDeltaEventType>(
+              json['type'] != null
+                  ? BetaResponseTextDeltaEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            contentIndex: sdkRequired<int>(
+                (json['content_index'] as num?)?.toInt(), 'content_index'),
+            delta: sdkRequired<String>(json['delta'] as String?, 'delta'),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+            logprobs: sdkRequired<List<BetaResponseLogProb>>(
+              (json['logprobs'] as List?)
+                  ?.map((e) =>
+                      BetaResponseLogProb.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'logprobs',
+            ),
+            streamId: json['stream_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (agent case final value?) 'agent': value.toJson(),
-    'type': type.toJson(),
-    'item_id': itemId,
-    'output_index': outputIndex,
-    'content_index': contentIndex,
-    'delta': delta,
-    'sequence_number': sequenceNumber,
-    'logprobs': logprobs.map((item) => item.toJson()).toList(),
-    if (streamId case final value?) 'stream_id': value,
-  };
+        if (agent case final value?) 'agent': value.toJson(),
+        'type': type.toJson(),
+        'item_id': itemId,
+        'output_index': outputIndex,
+        'content_index': contentIndex,
+        'delta': delta,
+        'sequence_number': sequenceNumber,
+        'logprobs': logprobs.map((item) => item.toJson()).toList(),
+        if (streamId case final value?) 'stream_id': value,
+      };
 }
 
 /// Emitted when text content is finalized.
 class BetaResponsesServerEventBetaResponseTextWsDone implements SdkJsonModel {
   /// The agent that owns this multi-agent streaming event.
   final BetaAgentTag? agent;
+
   /// The type of the event. Always `response.output_text.done`.
   final BetaResponseTextDoneEventType type;
+
   /// The ID of the output item that the text content is finalized.
   final String itemId;
+
   /// The index of the output item that the text content is finalized.
   final int outputIndex;
+
   /// The index of the content part that the text content is finalized.
   final int contentIndex;
+
   /// The text content that is finalized.
   final String text;
+
   /// The sequence number for this event.
   final int sequenceNumber;
+
   /// The log probabilities of the tokens in the delta.
   final List<BetaResponseLogProb> logprobs;
+
   /// The WebSocket lane that emitted this event. This field is present
   /// when the originating `response.create` event supplied a
   /// `stream_id`.
@@ -345,47 +459,77 @@ class BetaResponsesServerEventBetaResponseTextWsDone implements SdkJsonModel {
     Object? sequenceNumber = sdkOmittedValue,
     Object? logprobs = sdkOmittedValue,
     Object? streamId = sdkOmittedValue,
-  }) => BetaResponsesServerEventBetaResponseTextWsDone(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as BetaAgentTag?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaResponseTextDoneEventType,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    contentIndex: identical(contentIndex, sdkOmittedValue) ? this.contentIndex : contentIndex as int,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-    logprobs: identical(logprobs, sdkOmittedValue) ? this.logprobs : logprobs as List<BetaResponseLogProb>,
-    streamId: identical(streamId, sdkOmittedValue) ? this.streamId : streamId as String?,
-  );
+  }) =>
+      BetaResponsesServerEventBetaResponseTextWsDone(
+        agent: identical(agent, sdkOmittedValue)
+            ? this.agent
+            : agent as BetaAgentTag?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaResponseTextDoneEventType,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        contentIndex: identical(contentIndex, sdkOmittedValue)
+            ? this.contentIndex
+            : contentIndex as int,
+        text: identical(text, sdkOmittedValue) ? this.text : text as String,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+        logprobs: identical(logprobs, sdkOmittedValue)
+            ? this.logprobs
+            : logprobs as List<BetaResponseLogProb>,
+        streamId: identical(streamId, sdkOmittedValue)
+            ? this.streamId
+            : streamId as String?,
+      );
 
-  factory BetaResponsesServerEventBetaResponseTextWsDone.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaResponsesServerEventBetaResponseTextWsDone(
-    agent: json['agent'] != null ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>) : null,
-    type: sdkRequired<BetaResponseTextDoneEventType>(
-      json['type'] != null ? BetaResponseTextDoneEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    contentIndex: sdkRequired<int>((json['content_index'] as num?)?.toInt(), 'content_index'),
-    text: sdkRequired<String>(json['text'] as String?, 'text'),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-    logprobs: sdkRequired<List<BetaResponseLogProb>>(
-      (json['logprobs'] as List?)?.map((e) => BetaResponseLogProb.fromJson(e as Map<String, dynamic>)).toList(),
-      'logprobs',
-    ),
-    streamId: json['stream_id'] as String?,
-  ), json);
+  factory BetaResponsesServerEventBetaResponseTextWsDone.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponsesServerEventBetaResponseTextWsDone(
+            agent: json['agent'] != null
+                ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>)
+                : null,
+            type: sdkRequired<BetaResponseTextDoneEventType>(
+              json['type'] != null
+                  ? BetaResponseTextDoneEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            contentIndex: sdkRequired<int>(
+                (json['content_index'] as num?)?.toInt(), 'content_index'),
+            text: sdkRequired<String>(json['text'] as String?, 'text'),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+            logprobs: sdkRequired<List<BetaResponseLogProb>>(
+              (json['logprobs'] as List?)
+                  ?.map((e) =>
+                      BetaResponseLogProb.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'logprobs',
+            ),
+            streamId: json['stream_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (agent case final value?) 'agent': value.toJson(),
-    'type': type.toJson(),
-    'item_id': itemId,
-    'output_index': outputIndex,
-    'content_index': contentIndex,
-    'text': text,
-    'sequence_number': sequenceNumber,
-    'logprobs': logprobs.map((item) => item.toJson()).toList(),
-    if (streamId case final value?) 'stream_id': value,
-  };
+        if (agent case final value?) 'agent': value.toJson(),
+        'type': type.toJson(),
+        'item_id': itemId,
+        'output_index': outputIndex,
+        'content_index': contentIndex,
+        'text': text,
+        'sequence_number': sequenceNumber,
+        'logprobs': logprobs.map((item) => item.toJson()).toList(),
+        if (streamId case final value?) 'stream_id': value,
+      };
 }

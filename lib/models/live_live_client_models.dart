@@ -12,25 +12,33 @@ class LiveClientConfigParam implements SdkJsonModel {
 
   const LiveClientConfigParam({required this.dataChannel});
 
-  LiveClientConfigParam Function({LiveDataChannelConfigParam dataChannel}) get copyWith => _copyWith;
+  LiveClientConfigParam Function({LiveDataChannelConfigParam dataChannel})
+      get copyWith => _copyWith;
 
-  LiveClientConfigParam _copyWith({Object? dataChannel = sdkOmittedValue}) => LiveClientConfigParam(
-    dataChannel: identical(dataChannel, sdkOmittedValue) ? this.dataChannel : dataChannel as LiveDataChannelConfigParam,
-  );
+  LiveClientConfigParam _copyWith({Object? dataChannel = sdkOmittedValue}) =>
+      LiveClientConfigParam(
+        dataChannel: identical(dataChannel, sdkOmittedValue)
+            ? this.dataChannel
+            : dataChannel as LiveDataChannelConfigParam,
+      );
 
-  factory LiveClientConfigParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveClientConfigParam(
-    dataChannel: sdkRequired<LiveDataChannelConfigParam>(
-      json['data_channel'] != null ? LiveDataChannelConfigParam.fromJson(
-        json['data_channel'] as Map<String, dynamic>
-      ) : null,
-      'data_channel',
-    ),
-  ), json);
+  factory LiveClientConfigParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveClientConfigParam(
+            dataChannel: sdkRequired<LiveDataChannelConfigParam>(
+              json['data_channel'] != null
+                  ? LiveDataChannelConfigParam.fromJson(
+                      json['data_channel'] as Map<String, dynamic>)
+                  : null,
+              'data_channel',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'data_channel': dataChannel.toJson(),
-  };
+        'data_channel': dataChannel.toJson(),
+      };
 }
 
 /// Delegate tasks to your application. The Live session emits delegation events that your backend handles.
@@ -40,23 +48,33 @@ class LiveClientDelegationParam implements SdkJsonModel {
 
   const LiveClientDelegationParam({required this.type});
 
-  LiveClientDelegationParam Function({LiveClientDelegationParamType type}) get copyWith => _copyWith;
+  LiveClientDelegationParam Function({LiveClientDelegationParamType type})
+      get copyWith => _copyWith;
 
-  LiveClientDelegationParam _copyWith({Object? type = sdkOmittedValue}) => LiveClientDelegationParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveClientDelegationParamType,
-  );
+  LiveClientDelegationParam _copyWith({Object? type = sdkOmittedValue}) =>
+      LiveClientDelegationParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveClientDelegationParamType,
+      );
 
-  factory LiveClientDelegationParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveClientDelegationParam(
-    type: sdkRequired<LiveClientDelegationParamType>(
-      json['type'] != null ? LiveClientDelegationParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory LiveClientDelegationParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveClientDelegationParam(
+            type: sdkRequired<LiveClientDelegationParamType>(
+              json['type'] != null
+                  ? LiveClientDelegationParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }
 
 sealed class LiveClientEvent extends SdkUnion {
@@ -65,131 +83,175 @@ sealed class LiveClientEvent extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = LiveSessionStartEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return LiveClientEventSessionStart(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return LiveClientEventSessionStart(value);
+        }
       } catch (_) {}
       try {
         final value = LiveSessionUpdateParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return LiveClientEventSessionUpdateParam(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return LiveClientEventSessionUpdateParam(value);
+        }
       } catch (_) {}
       try {
         final value = LiveInputAudioAppendEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return LiveClientEventInputAudioAppend(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return LiveClientEventInputAudioAppend(value);
+        }
       } catch (_) {}
       try {
         final value = LiveInputAudioMuteParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return LiveClientEventInputAudioMuteParam(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return LiveClientEventInputAudioMuteParam(value);
+        }
       } catch (_) {}
       try {
         final value = LiveInputAudioUnmuteParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return LiveClientEventInputAudioUnmuteParam(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return LiveClientEventInputAudioUnmuteParam(value);
+        }
       } catch (_) {}
       try {
         final value = LiveOutputAudioFixturePlayParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return LiveClientEventOutputAudioFixturePlayParam(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return LiveClientEventOutputAudioFixturePlayParam(value);
+        }
       } catch (_) {}
       try {
         final value = LiveInstructionsAppendParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return LiveClientEventInstructionsAppendParam(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return LiveClientEventInstructionsAppendParam(value);
+        }
       } catch (_) {}
       try {
         final value = LiveThinkingAppendParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return LiveClientEventThinkingAppendParam(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return LiveClientEventThinkingAppendParam(value);
+        }
       } catch (_) {}
       try {
         final value = LiveCommentaryAppendParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return LiveClientEventCommentaryAppendParam(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return LiveClientEventCommentaryAppendParam(value);
+        }
       } catch (_) {}
       try {
         final value = LiveDecisionCreateParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return LiveClientEventDecisionCreateParam(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return LiveClientEventDecisionCreateParam(value);
+        }
       } catch (_) {}
       try {
         final value = LiveDecisionItemCreateParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return LiveClientEventDecisionItemCreateParam(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return LiveClientEventDecisionItemCreateParam(value);
+        }
       } catch (_) {}
       try {
         final value = LiveDecisionItemDeleteParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return LiveClientEventDecisionItemDeleteParam(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return LiveClientEventDecisionItemDeleteParam(value);
+        }
       } catch (_) {}
       try {
         final value = LiveResponseItemCreateParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return LiveClientEventResponseItemCreateParam(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return LiveClientEventResponseItemCreateParam(value);
+        }
       } catch (_) {}
       try {
         final value = LiveResponseCreateParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return LiveClientEventResponseCreateParam(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return LiveClientEventResponseCreateParam(value);
+        }
       } catch (_) {}
       try {
         final value = LiveSessionCloseParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return LiveClientEventSessionCloseParam(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return LiveClientEventSessionCloseParam(value);
+        }
       } catch (_) {}
     }
     try {
-      return LiveClientEventSessionStart(LiveSessionStartEvent.fromJson(json as Map<String, dynamic>));
+      return LiveClientEventSessionStart(
+          LiveSessionStartEvent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return LiveClientEventSessionUpdateParam(LiveSessionUpdateParam.fromJson(json as Map<String, dynamic>));
+      return LiveClientEventSessionUpdateParam(
+          LiveSessionUpdateParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return LiveClientEventInputAudioAppend(LiveInputAudioAppendEvent.fromJson(json as Map<String, dynamic>));
+      return LiveClientEventInputAudioAppend(
+          LiveInputAudioAppendEvent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return LiveClientEventInputAudioMuteParam(LiveInputAudioMuteParam.fromJson(json as Map<String, dynamic>));
+      return LiveClientEventInputAudioMuteParam(
+          LiveInputAudioMuteParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return LiveClientEventInputAudioUnmuteParam(LiveInputAudioUnmuteParam.fromJson(json as Map<String, dynamic>));
+      return LiveClientEventInputAudioUnmuteParam(
+          LiveInputAudioUnmuteParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return LiveClientEventOutputAudioFixturePlayParam(
-        LiveOutputAudioFixturePlayParam.fromJson(json as Map<String, dynamic>)
-      );
+          LiveOutputAudioFixturePlayParam.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return LiveClientEventInstructionsAppendParam(LiveInstructionsAppendParam.fromJson(json as Map<String, dynamic>));
+      return LiveClientEventInstructionsAppendParam(
+          LiveInstructionsAppendParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return LiveClientEventThinkingAppendParam(LiveThinkingAppendParam.fromJson(json as Map<String, dynamic>));
+      return LiveClientEventThinkingAppendParam(
+          LiveThinkingAppendParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return LiveClientEventCommentaryAppendParam(LiveCommentaryAppendParam.fromJson(json as Map<String, dynamic>));
+      return LiveClientEventCommentaryAppendParam(
+          LiveCommentaryAppendParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return LiveClientEventDecisionCreateParam(LiveDecisionCreateParam.fromJson(json as Map<String, dynamic>));
+      return LiveClientEventDecisionCreateParam(
+          LiveDecisionCreateParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return LiveClientEventDecisionItemCreateParam(LiveDecisionItemCreateParam.fromJson(json as Map<String, dynamic>));
+      return LiveClientEventDecisionItemCreateParam(
+          LiveDecisionItemCreateParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return LiveClientEventDecisionItemDeleteParam(LiveDecisionItemDeleteParam.fromJson(json as Map<String, dynamic>));
+      return LiveClientEventDecisionItemDeleteParam(
+          LiveDecisionItemDeleteParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return LiveClientEventResponseItemCreateParam(LiveResponseItemCreateParam.fromJson(json as Map<String, dynamic>));
+      return LiveClientEventResponseItemCreateParam(
+          LiveResponseItemCreateParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return LiveClientEventResponseCreateParam(LiveResponseCreateParam.fromJson(json as Map<String, dynamic>));
+      return LiveClientEventResponseCreateParam(
+          LiveResponseCreateParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return LiveClientEventSessionCloseParam(LiveSessionCloseParam.fromJson(json as Map<String, dynamic>));
+      return LiveClientEventSessionCloseParam(
+          LiveSessionCloseParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "session.start",
-        "session.update",
-        "session.input_audio.append",
-        "session.input_audio.mute",
-        "session.input_audio.unmute",
-        "session.output_audio.fixture.play",
-        "session.instructions.append",
-        "session.thinking.append",
-        "session.commentary.append",
-        "decision.create",
-        "decision.item.create",
-        "decision.item.delete",
-        "response.item.create",
-        "response.create",
-        "session.close",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "session.start",
+          "session.update",
+          "session.input_audio.append",
+          "session.input_audio.mute",
+          "session.input_audio.unmute",
+          "session.output_audio.fixture.play",
+          "session.instructions.append",
+          "session.thinking.append",
+          "session.commentary.append",
+          "decision.create",
+          "decision.item.create",
+          "decision.item.delete",
+          "response.item.create",
+          "response.create",
+          "session.close",
+        }.contains(json["type"])) {
       return UnknownLiveClientEvent(json);
     }
     throw FormatException("No variant matched for LiveClientEvent");
@@ -199,97 +261,114 @@ sealed class LiveClientEvent extends SdkUnion {
 final class LiveClientEventSessionStart extends LiveClientEvent {
   final LiveSessionStartEvent value;
   const LiveClientEventSessionStart(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class LiveClientEventSessionUpdateParam extends LiveClientEvent {
   final LiveSessionUpdateParam value;
   const LiveClientEventSessionUpdateParam(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class LiveClientEventInputAudioAppend extends LiveClientEvent {
   final LiveInputAudioAppendEvent value;
   const LiveClientEventInputAudioAppend(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class LiveClientEventInputAudioMuteParam extends LiveClientEvent {
   final LiveInputAudioMuteParam value;
   const LiveClientEventInputAudioMuteParam(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class LiveClientEventInputAudioUnmuteParam extends LiveClientEvent {
   final LiveInputAudioUnmuteParam value;
   const LiveClientEventInputAudioUnmuteParam(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class LiveClientEventOutputAudioFixturePlayParam extends LiveClientEvent {
   final LiveOutputAudioFixturePlayParam value;
   const LiveClientEventOutputAudioFixturePlayParam(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class LiveClientEventInstructionsAppendParam extends LiveClientEvent {
   final LiveInstructionsAppendParam value;
   const LiveClientEventInstructionsAppendParam(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class LiveClientEventThinkingAppendParam extends LiveClientEvent {
   final LiveThinkingAppendParam value;
   const LiveClientEventThinkingAppendParam(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class LiveClientEventCommentaryAppendParam extends LiveClientEvent {
   final LiveCommentaryAppendParam value;
   const LiveClientEventCommentaryAppendParam(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class LiveClientEventDecisionCreateParam extends LiveClientEvent {
   final LiveDecisionCreateParam value;
   const LiveClientEventDecisionCreateParam(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class LiveClientEventDecisionItemCreateParam extends LiveClientEvent {
   final LiveDecisionItemCreateParam value;
   const LiveClientEventDecisionItemCreateParam(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class LiveClientEventDecisionItemDeleteParam extends LiveClientEvent {
   final LiveDecisionItemDeleteParam value;
   const LiveClientEventDecisionItemDeleteParam(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class LiveClientEventResponseItemCreateParam extends LiveClientEvent {
   final LiveResponseItemCreateParam value;
   const LiveClientEventResponseItemCreateParam(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class LiveClientEventResponseCreateParam extends LiveClientEvent {
   final LiveResponseCreateParam value;
   const LiveClientEventResponseCreateParam(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class LiveClientEventSessionCloseParam extends LiveClientEvent {
   final LiveSessionCloseParam value;
   const LiveClientEventSessionCloseParam(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [LiveClientEvent] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownLiveClientEvent extends LiveClientEvent {
   final Map<String, dynamic> raw;
   const UnknownLiveClientEvent(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

@@ -8,12 +8,15 @@ part of 'agents_create.dart';
 class CreateAgentEnvironmentParams implements SdkJsonModel {
   /// The required hosting type and its configuration.
   final CreateEnvironmentParam environment;
+
   /// The IDs of up to 10 vaults made available to an OpenAI-hosted environment.
   final List<String>? vaultIds;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const CreateAgentEnvironmentParams({required this.environment, this.vaultIds, this.clear = const {}});
+  const CreateAgentEnvironmentParams(
+      {required this.environment, this.vaultIds, this.clear = const {}});
 
   CreateAgentEnvironmentParams Function({
     CreateEnvironmentParam environment,
@@ -23,27 +26,37 @@ class CreateAgentEnvironmentParams implements SdkJsonModel {
   CreateAgentEnvironmentParams _copyWith({
     Object? environment = sdkOmittedValue,
     Object? vaultIds = sdkOmittedValue,
-  }) => CreateAgentEnvironmentParams(
-    environment: identical(environment, sdkOmittedValue) ? this.environment : environment as CreateEnvironmentParam,
-    vaultIds: identical(vaultIds, sdkOmittedValue) ? this.vaultIds : vaultIds as List<String>?,
-    clear: clear,
-  );
+  }) =>
+      CreateAgentEnvironmentParams(
+        environment: identical(environment, sdkOmittedValue)
+            ? this.environment
+            : environment as CreateEnvironmentParam,
+        vaultIds: identical(vaultIds, sdkOmittedValue)
+            ? this.vaultIds
+            : vaultIds as List<String>?,
+        clear: clear,
+      );
 
   factory CreateAgentEnvironmentParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateAgentEnvironmentParams(
-    environment: sdkRequired<CreateEnvironmentParam>(
-      json['environment'] != null ? CreateEnvironmentParam.fromJson(json['environment']) : null,
-      'environment',
-    ),
-    vaultIds: (json['vault_ids'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+      sdkKeepRawJson(
+          CreateAgentEnvironmentParams(
+            environment: sdkRequired<CreateEnvironmentParam>(
+              json['environment'] != null
+                  ? CreateEnvironmentParam.fromJson(json['environment'])
+                  : null,
+              'environment',
+            ),
+            vaultIds:
+                (json['vault_ids'] as List?)?.map((e) => e as String).toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'vault_ids'}),
-    'environment': environment.toJson(),
-    if (vaultIds case final value?) 'vault_ids': value,
-  };
+        ...sdkClearedFields(clear, const {'vault_ids'}),
+        'environment': environment.toJson(),
+        if (vaultIds case final value?) 'vault_ids': value,
+      };
 }
 
 sealed class CreateEnvironmentParam extends SdkUnion {
@@ -51,56 +64,73 @@ sealed class CreateEnvironmentParam extends SdkUnion {
   factory CreateEnvironmentParam.fromJson(Object? json) {
     try {
       return CreateEnvironmentParamOpenaiHostedModel(
-        CreateEnvironmentParamOpenaiHosted.fromJson(json as Map<String, dynamic>)
-      );
+          CreateEnvironmentParamOpenaiHosted.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"openai_hosted"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"openai_hosted"}.contains(json["type"])) {
       return UnknownCreateEnvironmentParam(json);
     }
     throw FormatException("No variant matched for CreateEnvironmentParam");
   }
 }
 
-final class CreateEnvironmentParamOpenaiHostedModel extends CreateEnvironmentParam {
+final class CreateEnvironmentParamOpenaiHostedModel
+    extends CreateEnvironmentParam {
   final CreateEnvironmentParamOpenaiHosted value;
   const CreateEnvironmentParamOpenaiHostedModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [CreateEnvironmentParam] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownCreateEnvironmentParam extends CreateEnvironmentParam {
   final Map<String, dynamic> raw;
   const UnknownCreateEnvironmentParam(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 /// Provision an OpenAI-hosted environment from inline configuration or a template.
 class CreateEnvironmentParamOpenaiHosted implements SdkJsonModel {
   /// The type of the object. Always `openai_hosted`.
   final CreateEnvironmentParamOpenaiHostedType type;
+
   /// Packages to install in the environment. Defaults to empty package lists.
   final EnvironmentPackagesParam? packages;
+
   /// Ordered, confidential setup commands. Command bodies are never returned.
   final List<SetupCommandParam>? setupCommands;
+
   /// Network access policy for the environment. If omitted, the API version determines whether network access is
   /// enabled or disabled.
   final NetworkPolicyParam? network;
+
   /// Desktop provisioning. Omission or null inherits the template setting, or defaults to disabled.
   final DesktopParam? desktop;
+
   /// Environment variables made available to the agent.
   final Map<String, String>? env;
+
   /// Directories that contain capabilities exposed to the agent. Defaults to an empty list.
   final List<String>? capabilityDirectories;
+
   /// Skills referenced by ID or provided as inline ZIP archives. Defaults to an empty list.
   final List<HostedSkillParam>? skills;
+
   /// Plugins provided as inline ZIP archives. Defaults to an empty list.
   final List<HostedPluginParam>? plugins;
+
   /// Files available before the agent starts. Defaults to an empty list.
   final List<HostedEnvironmentFileParam>? files;
+
   /// A reusable hosted template applied before inline configuration. Omitted fields inherit the template; network
   /// overrides cannot broaden its policy.
   final String? environmentTemplateId;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -145,78 +175,131 @@ class CreateEnvironmentParamOpenaiHosted implements SdkJsonModel {
     Object? plugins = sdkOmittedValue,
     Object? files = sdkOmittedValue,
     Object? environmentTemplateId = sdkOmittedValue,
-  }) => CreateEnvironmentParamOpenaiHosted(
-    type: identical(type, sdkOmittedValue) ? this.type : type as CreateEnvironmentParamOpenaiHostedType,
-    packages: identical(packages, sdkOmittedValue) ? this.packages : packages as EnvironmentPackagesParam?,
-    setupCommands: identical(
-      setupCommands,
-      sdkOmittedValue,
-    ) ? this.setupCommands : setupCommands as List<SetupCommandParam>?,
-    network: identical(network, sdkOmittedValue) ? this.network : network as NetworkPolicyParam?,
-    desktop: identical(desktop, sdkOmittedValue) ? this.desktop : desktop as DesktopParam?,
-    env: identical(env, sdkOmittedValue) ? this.env : env as Map<String, String>?,
-    capabilityDirectories: identical(
-      capabilityDirectories,
-      sdkOmittedValue,
-    ) ? this.capabilityDirectories : capabilityDirectories as List<String>?,
-    skills: identical(skills, sdkOmittedValue) ? this.skills : skills as List<HostedSkillParam>?,
-    plugins: identical(plugins, sdkOmittedValue) ? this.plugins : plugins as List<HostedPluginParam>?,
-    files: identical(files, sdkOmittedValue) ? this.files : files as List<HostedEnvironmentFileParam>?,
-    environmentTemplateId: identical(
-      environmentTemplateId,
-      sdkOmittedValue,
-    ) ? this.environmentTemplateId : environmentTemplateId as String?,
-    clear: clear,
-  );
+  }) =>
+      CreateEnvironmentParamOpenaiHosted(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as CreateEnvironmentParamOpenaiHostedType,
+        packages: identical(packages, sdkOmittedValue)
+            ? this.packages
+            : packages as EnvironmentPackagesParam?,
+        setupCommands: identical(
+          setupCommands,
+          sdkOmittedValue,
+        )
+            ? this.setupCommands
+            : setupCommands as List<SetupCommandParam>?,
+        network: identical(network, sdkOmittedValue)
+            ? this.network
+            : network as NetworkPolicyParam?,
+        desktop: identical(desktop, sdkOmittedValue)
+            ? this.desktop
+            : desktop as DesktopParam?,
+        env: identical(env, sdkOmittedValue)
+            ? this.env
+            : env as Map<String, String>?,
+        capabilityDirectories: identical(
+          capabilityDirectories,
+          sdkOmittedValue,
+        )
+            ? this.capabilityDirectories
+            : capabilityDirectories as List<String>?,
+        skills: identical(skills, sdkOmittedValue)
+            ? this.skills
+            : skills as List<HostedSkillParam>?,
+        plugins: identical(plugins, sdkOmittedValue)
+            ? this.plugins
+            : plugins as List<HostedPluginParam>?,
+        files: identical(files, sdkOmittedValue)
+            ? this.files
+            : files as List<HostedEnvironmentFileParam>?,
+        environmentTemplateId: identical(
+          environmentTemplateId,
+          sdkOmittedValue,
+        )
+            ? this.environmentTemplateId
+            : environmentTemplateId as String?,
+        clear: clear,
+      );
 
-  factory CreateEnvironmentParamOpenaiHosted.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateEnvironmentParamOpenaiHosted(
-    type: sdkRequired<CreateEnvironmentParamOpenaiHostedType>(
-      json['type'] != null ? CreateEnvironmentParamOpenaiHostedType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    packages: json['packages'] != null ? EnvironmentPackagesParam.fromJson(json['packages'] as Map<String, dynamic>) : null,
-    setupCommands: (json['setup_commands'] as List?)?.map(
-      (e) => SetupCommandParam.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    network: json['network'] != null ? NetworkPolicyParam.fromJson(json['network'] as Map<String, dynamic>) : null,
-    desktop: json['desktop'] != null ? DesktopParam.fromJson(json['desktop'] as Map<String, dynamic>) : null,
-    env: json['env'] == null ? null : Map<String, dynamic>.from(json['env'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-    capabilityDirectories: (json['capability_directories'] as List?)?.map((e) => e as String).toList(),
-    skills: (json['skills'] as List?)?.map((e) => HostedSkillParam.fromJson(e)).toList(),
-    plugins: (json['plugins'] as List?)?.map((e) => HostedPluginParam.fromJson(e)).toList(),
-    files: (json['files'] as List?)?.map((e) => HostedEnvironmentFileParam.fromJson(e)).toList(),
-    environmentTemplateId: json['environment_template_id'] as String?,
-  ), json);
+  factory CreateEnvironmentParamOpenaiHosted.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateEnvironmentParamOpenaiHosted(
+            type: sdkRequired<CreateEnvironmentParamOpenaiHostedType>(
+              json['type'] != null
+                  ? CreateEnvironmentParamOpenaiHostedType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            packages: json['packages'] != null
+                ? EnvironmentPackagesParam.fromJson(
+                    json['packages'] as Map<String, dynamic>)
+                : null,
+            setupCommands: (json['setup_commands'] as List?)
+                ?.map((e) =>
+                    SetupCommandParam.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            network: json['network'] != null
+                ? NetworkPolicyParam.fromJson(
+                    json['network'] as Map<String, dynamic>)
+                : null,
+            desktop: json['desktop'] != null
+                ? DesktopParam.fromJson(json['desktop'] as Map<String, dynamic>)
+                : null,
+            env: json['env'] == null
+                ? null
+                : Map<String, dynamic>.from(json['env'] as Map)
+                    .map((key, value) => MapEntry(key, value as String)),
+            capabilityDirectories: (json['capability_directories'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            skills: (json['skills'] as List?)
+                ?.map((e) => HostedSkillParam.fromJson(e))
+                .toList(),
+            plugins: (json['plugins'] as List?)
+                ?.map((e) => HostedPluginParam.fromJson(e))
+                .toList(),
+            files: (json['files'] as List?)
+                ?.map((e) => HostedEnvironmentFileParam.fromJson(e))
+                .toList(),
+            environmentTemplateId: json['environment_template_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(
-      clear,
-      const {
-        'packages',
-        'setup_commands',
-        'network',
-        'desktop',
-        'env',
-        'capability_directories',
-        'skills',
-        'plugins',
-        'files',
-      },
-    ),
-    'type': type.toJson(),
-    if (packages case final value?) 'packages': value.toJson(),
-    if (setupCommands case final value?) 'setup_commands': value.map((item) => item.toJson()).toList(),
-    if (network case final value?) 'network': value.toJson(),
-    if (desktop case final value?) 'desktop': value.toJson(),
-    if (env case final value?) 'env': value,
-    if (capabilityDirectories case final value?) 'capability_directories': value,
-    if (skills case final value?) 'skills': value.map((item) => item.toJson()).toList(),
-    if (plugins case final value?) 'plugins': value.map((item) => item.toJson()).toList(),
-    if (files case final value?) 'files': value.map((item) => item.toJson()).toList(),
-    if (environmentTemplateId case final value?) 'environment_template_id': value,
-  };
+        ...sdkClearedFields(
+          clear,
+          const {
+            'packages',
+            'setup_commands',
+            'network',
+            'desktop',
+            'env',
+            'capability_directories',
+            'skills',
+            'plugins',
+            'files',
+          },
+        ),
+        'type': type.toJson(),
+        if (packages case final value?) 'packages': value.toJson(),
+        if (setupCommands case final value?)
+          'setup_commands': value.map((item) => item.toJson()).toList(),
+        if (network case final value?) 'network': value.toJson(),
+        if (desktop case final value?) 'desktop': value.toJson(),
+        if (env case final value?) 'env': value,
+        if (capabilityDirectories case final value?)
+          'capability_directories': value,
+        if (skills case final value?)
+          'skills': value.map((item) => item.toJson()).toList(),
+        if (plugins case final value?)
+          'plugins': value.map((item) => item.toJson()).toList(),
+        if (files case final value?)
+          'files': value.map((item) => item.toJson()).toList(),
+        if (environmentTemplateId case final value?)
+          'environment_template_id': value,
+      };
 }

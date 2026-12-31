@@ -7,27 +7,35 @@ part of 'live_live_decision.dart';
 sealed class LiveDecisionItemDeleteParamEventId extends SdkUnion {
   const LiveDecisionItemDeleteParamEventId();
   factory LiveDecisionItemDeleteParamEventId.fromJson(Object? json) {
-    if (json is String) { return LiveDecisionItemDeleteParamEventIdString(json); }
-    throw FormatException("No variant matched for LiveDecisionItemDeleteParamEventId");
+    if (json is String) {
+      return LiveDecisionItemDeleteParamEventIdString(json);
+    }
+    throw FormatException(
+        "No variant matched for LiveDecisionItemDeleteParamEventId");
   }
 }
 
-final class LiveDecisionItemDeleteParamEventIdString extends LiveDecisionItemDeleteParamEventId {
+final class LiveDecisionItemDeleteParamEventIdString
+    extends LiveDecisionItemDeleteParamEventId {
   final String value;
   const LiveDecisionItemDeleteParamEventIdString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Delete an input item from future decisions without starting an evaluation or changing Live voice context.
 class LiveDecisionItemDeleteParam implements SdkJsonModel {
   /// Optional API value serialized in the `event_id` wire field.
   final String? eventId;
+
   /// Required enumerated value serialized in the `type` wire field.
   final LiveDecisionItemDeleteParamType type;
+
   /// Required `string` value serialized in the `item_id` wire field.
   final String itemId;
 
-  const LiveDecisionItemDeleteParam({this.eventId, required this.type, required this.itemId});
+  const LiveDecisionItemDeleteParam(
+      {this.eventId, required this.type, required this.itemId});
 
   LiveDecisionItemDeleteParam Function({
     String? eventId,
@@ -39,25 +47,37 @@ class LiveDecisionItemDeleteParam implements SdkJsonModel {
     Object? eventId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? itemId = sdkOmittedValue,
-  }) => LiveDecisionItemDeleteParam(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveDecisionItemDeleteParamType,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-  );
+  }) =>
+      LiveDecisionItemDeleteParam(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveDecisionItemDeleteParamType,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+      );
 
-  factory LiveDecisionItemDeleteParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveDecisionItemDeleteParam(
-    eventId: json['event_id'] as String?,
-    type: sdkRequired<LiveDecisionItemDeleteParamType>(
-      json['type'] != null ? LiveDecisionItemDeleteParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-  ), json);
+  factory LiveDecisionItemDeleteParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveDecisionItemDeleteParam(
+            eventId: json['event_id'] as String?,
+            type: sdkRequired<LiveDecisionItemDeleteParamType>(
+              json['type'] != null
+                  ? LiveDecisionItemDeleteParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (eventId case final value?) 'event_id': value,
-    'type': type.toJson(),
-    'item_id': itemId,
-  };
+        if (eventId case final value?) 'event_id': value,
+        'type': type.toJson(),
+        'item_id': itemId,
+      };
 }

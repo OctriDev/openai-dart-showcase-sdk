@@ -7,29 +7,37 @@ part of 'live_live_session.dart';
 sealed class LiveSessionStartEventEventId extends SdkUnion {
   const LiveSessionStartEventEventId();
   factory LiveSessionStartEventEventId.fromJson(Object? json) {
-    if (json is String) { return LiveSessionStartEventEventIdString(json); }
-    throw FormatException("No variant matched for LiveSessionStartEventEventId");
+    if (json is String) {
+      return LiveSessionStartEventEventIdString(json);
+    }
+    throw FormatException(
+        "No variant matched for LiveSessionStartEventEventId");
   }
 }
 
-final class LiveSessionStartEventEventIdString extends LiveSessionStartEventEventId {
+final class LiveSessionStartEventEventIdString
+    extends LiveSessionStartEventEventId {
   final String value;
   const LiveSessionStartEventEventIdString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Start a Live session on a primary WebSocket. Send this event before other commands and wait for `session.started`.
 class LiveSessionStartEvent implements SdkJsonModel {
   /// Optional API value serialized in the `event_id` wire field.
   final String? eventId;
+
   /// The Live client event type. Always `session.start`.
   final LiveSessionStartEventType type;
+
   /// Initial configuration for a primary WebSocket. Send session.start first and wait for session.started before
   /// application commands. WebRTC creation already starts the session; do not send this event again on its data
   /// channel.
   final LiveSessionCreateParams session;
 
-  const LiveSessionStartEvent({this.eventId, required this.type, required this.session});
+  const LiveSessionStartEvent(
+      {this.eventId, required this.type, required this.session});
 
   LiveSessionStartEvent Function({
     String? eventId,
@@ -41,28 +49,43 @@ class LiveSessionStartEvent implements SdkJsonModel {
     Object? eventId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? session = sdkOmittedValue,
-  }) => LiveSessionStartEvent(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveSessionStartEventType,
-    session: identical(session, sdkOmittedValue) ? this.session : session as LiveSessionCreateParams,
-  );
+  }) =>
+      LiveSessionStartEvent(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveSessionStartEventType,
+        session: identical(session, sdkOmittedValue)
+            ? this.session
+            : session as LiveSessionCreateParams,
+      );
 
-  factory LiveSessionStartEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveSessionStartEvent(
-    eventId: json['event_id'] as String?,
-    type: sdkRequired<LiveSessionStartEventType>(
-      json['type'] != null ? LiveSessionStartEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    session: sdkRequired<LiveSessionCreateParams>(
-      json['session'] != null ? LiveSessionCreateParams.fromJson(json['session'] as Map<String, dynamic>) : null,
-      'session',
-    ),
-  ), json);
+  factory LiveSessionStartEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveSessionStartEvent(
+            eventId: json['event_id'] as String?,
+            type: sdkRequired<LiveSessionStartEventType>(
+              json['type'] != null
+                  ? LiveSessionStartEventType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            session: sdkRequired<LiveSessionCreateParams>(
+              json['session'] != null
+                  ? LiveSessionCreateParams.fromJson(
+                      json['session'] as Map<String, dynamic>)
+                  : null,
+              'session',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (eventId case final value?) 'event_id': value,
-    'type': type.toJson(),
-    'session': session.toJson(),
-  };
+        if (eventId case final value?) 'event_id': value,
+        'type': type.toJson(),
+        'session': session.toJson(),
+      };
 }

@@ -13,18 +13,24 @@ class HostedToolPermission implements SdkJsonModel {
 
   HostedToolPermission Function({bool enabled}) get copyWith => _copyWith;
 
-  HostedToolPermission _copyWith({Object? enabled = sdkOmittedValue}) => HostedToolPermission(
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool,
-  );
+  HostedToolPermission _copyWith({Object? enabled = sdkOmittedValue}) =>
+      HostedToolPermission(
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool,
+      );
 
-  factory HostedToolPermission.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(HostedToolPermission(
-    enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
-  ), json);
+  factory HostedToolPermission.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          HostedToolPermission(
+            enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'enabled': enabled,
-  };
+        'enabled': enabled,
+      };
 }
 
 /// Typed representation of the `HostedToolPermissionUpdate` API schema.
@@ -36,30 +42,40 @@ class HostedToolPermissionUpdate implements SdkJsonModel {
 
   HostedToolPermissionUpdate Function({bool enabled}) get copyWith => _copyWith;
 
-  HostedToolPermissionUpdate _copyWith({Object? enabled = sdkOmittedValue}) => HostedToolPermissionUpdate(
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool,
-  );
+  HostedToolPermissionUpdate _copyWith({Object? enabled = sdkOmittedValue}) =>
+      HostedToolPermissionUpdate(
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool,
+      );
 
-  factory HostedToolPermissionUpdate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(HostedToolPermissionUpdate(
-    enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
-  ), json);
+  factory HostedToolPermissionUpdate.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          HostedToolPermissionUpdate(
+            enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'enabled': enabled,
-  };
+        'enabled': enabled,
+      };
 }
 
 /// Represents hosted tool permissions for a project.
 class ProjectHostedToolPermissions implements SdkJsonModel {
   /// Permission state for a single hosted tool on a project.
   final HostedToolPermission fileSearch;
+
   /// Permission state for a single hosted tool on a project.
   final HostedToolPermission webSearch;
+
   /// Permission state for a single hosted tool on a project.
   final HostedToolPermission imageGeneration;
+
   /// Permission state for a single hosted tool on a project.
   final HostedToolPermission mcp;
+
   /// Permission state for a single hosted tool on a project.
   final HostedToolPermission codeInterpreter;
 
@@ -85,70 +101,99 @@ class ProjectHostedToolPermissions implements SdkJsonModel {
     Object? imageGeneration = sdkOmittedValue,
     Object? mcp = sdkOmittedValue,
     Object? codeInterpreter = sdkOmittedValue,
-  }) => ProjectHostedToolPermissions(
-    fileSearch: identical(fileSearch, sdkOmittedValue) ? this.fileSearch : fileSearch as HostedToolPermission,
-    webSearch: identical(webSearch, sdkOmittedValue) ? this.webSearch : webSearch as HostedToolPermission,
-    imageGeneration: identical(
-      imageGeneration,
-      sdkOmittedValue,
-    ) ? this.imageGeneration : imageGeneration as HostedToolPermission,
-    mcp: identical(mcp, sdkOmittedValue) ? this.mcp : mcp as HostedToolPermission,
-    codeInterpreter: identical(
-      codeInterpreter,
-      sdkOmittedValue,
-    ) ? this.codeInterpreter : codeInterpreter as HostedToolPermission,
-  );
+  }) =>
+      ProjectHostedToolPermissions(
+        fileSearch: identical(fileSearch, sdkOmittedValue)
+            ? this.fileSearch
+            : fileSearch as HostedToolPermission,
+        webSearch: identical(webSearch, sdkOmittedValue)
+            ? this.webSearch
+            : webSearch as HostedToolPermission,
+        imageGeneration: identical(
+          imageGeneration,
+          sdkOmittedValue,
+        )
+            ? this.imageGeneration
+            : imageGeneration as HostedToolPermission,
+        mcp: identical(mcp, sdkOmittedValue)
+            ? this.mcp
+            : mcp as HostedToolPermission,
+        codeInterpreter: identical(
+          codeInterpreter,
+          sdkOmittedValue,
+        )
+            ? this.codeInterpreter
+            : codeInterpreter as HostedToolPermission,
+      );
 
   factory ProjectHostedToolPermissions.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ProjectHostedToolPermissions(
-    fileSearch: sdkRequired<HostedToolPermission>(
-      json['file_search'] != null ? HostedToolPermission.fromJson(json['file_search'] as Map<String, dynamic>) : null,
-      'file_search',
-    ),
-    webSearch: sdkRequired<HostedToolPermission>(
-      json['web_search'] != null ? HostedToolPermission.fromJson(json['web_search'] as Map<String, dynamic>) : null,
-      'web_search',
-    ),
-    imageGeneration: sdkRequired<HostedToolPermission>(
-      json['image_generation'] != null ? HostedToolPermission.fromJson(
-        json['image_generation'] as Map<String, dynamic>
-      ) : null,
-      'image_generation',
-    ),
-    mcp: sdkRequired<HostedToolPermission>(
-      json['mcp'] != null ? HostedToolPermission.fromJson(json['mcp'] as Map<String, dynamic>) : null,
-      'mcp',
-    ),
-    codeInterpreter: sdkRequired<HostedToolPermission>(
-      json['code_interpreter'] != null ? HostedToolPermission.fromJson(
-        json['code_interpreter'] as Map<String, dynamic>
-      ) : null,
-      'code_interpreter',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          ProjectHostedToolPermissions(
+            fileSearch: sdkRequired<HostedToolPermission>(
+              json['file_search'] != null
+                  ? HostedToolPermission.fromJson(
+                      json['file_search'] as Map<String, dynamic>)
+                  : null,
+              'file_search',
+            ),
+            webSearch: sdkRequired<HostedToolPermission>(
+              json['web_search'] != null
+                  ? HostedToolPermission.fromJson(
+                      json['web_search'] as Map<String, dynamic>)
+                  : null,
+              'web_search',
+            ),
+            imageGeneration: sdkRequired<HostedToolPermission>(
+              json['image_generation'] != null
+                  ? HostedToolPermission.fromJson(
+                      json['image_generation'] as Map<String, dynamic>)
+                  : null,
+              'image_generation',
+            ),
+            mcp: sdkRequired<HostedToolPermission>(
+              json['mcp'] != null
+                  ? HostedToolPermission.fromJson(
+                      json['mcp'] as Map<String, dynamic>)
+                  : null,
+              'mcp',
+            ),
+            codeInterpreter: sdkRequired<HostedToolPermission>(
+              json['code_interpreter'] != null
+                  ? HostedToolPermission.fromJson(
+                      json['code_interpreter'] as Map<String, dynamic>)
+                  : null,
+              'code_interpreter',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'file_search': fileSearch.toJson(),
-    'web_search': webSearch.toJson(),
-    'image_generation': imageGeneration.toJson(),
-    'mcp': mcp.toJson(),
-    'code_interpreter': codeInterpreter.toJson(),
-  };
+        'file_search': fileSearch.toJson(),
+        'web_search': webSearch.toJson(),
+        'image_generation': imageGeneration.toJson(),
+        'mcp': mcp.toJson(),
+        'code_interpreter': codeInterpreter.toJson(),
+      };
 }
 
 /// Typed representation of the `ProjectHostedToolPermissionsUpdateRequest` API schema.
 class ProjectHostedToolPermissionsUpdateRequest implements SdkJsonModel {
   /// The file search permission update.
   final HostedToolPermissionUpdate? fileSearch;
+
   /// The web search permission update.
   final HostedToolPermissionUpdate? webSearch;
+
   /// The image generation permission update.
   final HostedToolPermissionUpdate? imageGeneration;
+
   /// The MCP permission update.
   final HostedToolPermissionUpdate? mcp;
+
   /// The code interpreter permission update.
   final HostedToolPermissionUpdate? codeInterpreter;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -175,45 +220,74 @@ class ProjectHostedToolPermissionsUpdateRequest implements SdkJsonModel {
     Object? imageGeneration = sdkOmittedValue,
     Object? mcp = sdkOmittedValue,
     Object? codeInterpreter = sdkOmittedValue,
-  }) => ProjectHostedToolPermissionsUpdateRequest(
-    fileSearch: identical(fileSearch, sdkOmittedValue) ? this.fileSearch : fileSearch as HostedToolPermissionUpdate?,
-    webSearch: identical(webSearch, sdkOmittedValue) ? this.webSearch : webSearch as HostedToolPermissionUpdate?,
-    imageGeneration: identical(
-      imageGeneration,
-      sdkOmittedValue,
-    ) ? this.imageGeneration : imageGeneration as HostedToolPermissionUpdate?,
-    mcp: identical(mcp, sdkOmittedValue) ? this.mcp : mcp as HostedToolPermissionUpdate?,
-    codeInterpreter: identical(
-      codeInterpreter,
-      sdkOmittedValue,
-    ) ? this.codeInterpreter : codeInterpreter as HostedToolPermissionUpdate?,
-    clear: clear,
-  );
+  }) =>
+      ProjectHostedToolPermissionsUpdateRequest(
+        fileSearch: identical(fileSearch, sdkOmittedValue)
+            ? this.fileSearch
+            : fileSearch as HostedToolPermissionUpdate?,
+        webSearch: identical(webSearch, sdkOmittedValue)
+            ? this.webSearch
+            : webSearch as HostedToolPermissionUpdate?,
+        imageGeneration: identical(
+          imageGeneration,
+          sdkOmittedValue,
+        )
+            ? this.imageGeneration
+            : imageGeneration as HostedToolPermissionUpdate?,
+        mcp: identical(mcp, sdkOmittedValue)
+            ? this.mcp
+            : mcp as HostedToolPermissionUpdate?,
+        codeInterpreter: identical(
+          codeInterpreter,
+          sdkOmittedValue,
+        )
+            ? this.codeInterpreter
+            : codeInterpreter as HostedToolPermissionUpdate?,
+        clear: clear,
+      );
 
-  factory ProjectHostedToolPermissionsUpdateRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ProjectHostedToolPermissionsUpdateRequest(
-    fileSearch: json['file_search'] != null ? HostedToolPermissionUpdate.fromJson(
-      json['file_search'] as Map<String, dynamic>
-    ) : null,
-    webSearch: json['web_search'] != null ? HostedToolPermissionUpdate.fromJson(
-      json['web_search'] as Map<String, dynamic>
-    ) : null,
-    imageGeneration: json['image_generation'] != null ? HostedToolPermissionUpdate.fromJson(
-      json['image_generation'] as Map<String, dynamic>
-    ) : null,
-    mcp: json['mcp'] != null ? HostedToolPermissionUpdate.fromJson(json['mcp'] as Map<String, dynamic>) : null,
-    codeInterpreter: json['code_interpreter'] != null ? HostedToolPermissionUpdate.fromJson(
-      json['code_interpreter'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ProjectHostedToolPermissionsUpdateRequest.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ProjectHostedToolPermissionsUpdateRequest(
+            fileSearch: json['file_search'] != null
+                ? HostedToolPermissionUpdate.fromJson(
+                    json['file_search'] as Map<String, dynamic>)
+                : null,
+            webSearch: json['web_search'] != null
+                ? HostedToolPermissionUpdate.fromJson(
+                    json['web_search'] as Map<String, dynamic>)
+                : null,
+            imageGeneration: json['image_generation'] != null
+                ? HostedToolPermissionUpdate.fromJson(
+                    json['image_generation'] as Map<String, dynamic>)
+                : null,
+            mcp: json['mcp'] != null
+                ? HostedToolPermissionUpdate.fromJson(
+                    json['mcp'] as Map<String, dynamic>)
+                : null,
+            codeInterpreter: json['code_interpreter'] != null
+                ? HostedToolPermissionUpdate.fromJson(
+                    json['code_interpreter'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'file_search', 'web_search', 'image_generation', 'mcp', 'code_interpreter'}),
-    if (fileSearch case final value?) 'file_search': value.toJson(),
-    if (webSearch case final value?) 'web_search': value.toJson(),
-    if (imageGeneration case final value?) 'image_generation': value.toJson(),
-    if (mcp case final value?) 'mcp': value.toJson(),
-    if (codeInterpreter case final value?) 'code_interpreter': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {
+          'file_search',
+          'web_search',
+          'image_generation',
+          'mcp',
+          'code_interpreter'
+        }),
+        if (fileSearch case final value?) 'file_search': value.toJson(),
+        if (webSearch case final value?) 'web_search': value.toJson(),
+        if (imageGeneration case final value?)
+          'image_generation': value.toJson(),
+        if (mcp case final value?) 'mcp': value.toJson(),
+        if (codeInterpreter case final value?)
+          'code_interpreter': value.toJson(),
+      };
 }

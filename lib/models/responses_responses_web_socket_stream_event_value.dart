@@ -23,49 +23,58 @@ sealed class ResponsesWebSocketStreamEventValue extends SdkUnion {
       try {
         final value = ResponseAudioTranscriptDeltaEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesWebSocketStreamEventValueResponseAudioTranscriptDelta(value);
+          return ResponsesWebSocketStreamEventValueResponseAudioTranscriptDelta(
+              value);
         }
       } catch (_) {}
       try {
         final value = ResponseAudioTranscriptDoneEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesWebSocketStreamEventValueResponseAudioTranscriptDone(value);
+          return ResponsesWebSocketStreamEventValueResponseAudioTranscriptDone(
+              value);
         }
       } catch (_) {}
       try {
         final value = ResponseCodeInterpreterCallCodeDeltaEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesWebSocketStreamEventValueResponseCodeInterpreterCallCodeDelta(value);
+          return ResponsesWebSocketStreamEventValueResponseCodeInterpreterCallCodeDelta(
+              value);
         }
       } catch (_) {}
       try {
         final value = ResponseCodeInterpreterCallCodeDoneEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesWebSocketStreamEventValueResponseCodeInterpreterCallCodeDone(value);
+          return ResponsesWebSocketStreamEventValueResponseCodeInterpreterCallCodeDone(
+              value);
         }
       } catch (_) {}
       try {
         final value = ResponseCodeInterpreterCallCompletedEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesWebSocketStreamEventValueResponseCodeInterpreterCallCompleted(value);
+          return ResponsesWebSocketStreamEventValueResponseCodeInterpreterCallCompleted(
+              value);
         }
       } catch (_) {}
       try {
         final value = ResponseCodeInterpreterCallInProgressEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesWebSocketStreamEventValueResponseCodeInterpreterCallInProgress(value);
+          return ResponsesWebSocketStreamEventValueResponseCodeInterpreterCallInProgress(
+              value);
         }
       } catch (_) {}
       try {
-        final value = ResponseCodeInterpreterCallInterpretingEvent.fromJson(json);
+        final value =
+            ResponseCodeInterpreterCallInterpretingEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesWebSocketStreamEventValueResponseCodeInterpreterCallInterpreting(value);
+          return ResponsesWebSocketStreamEventValueResponseCodeInterpreterCallInterpreting(
+              value);
         }
       } catch (_) {}
       try {
         final value = ResponseCompactionCompactingStreamingEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesWebSocketStreamEventValueResponseCompactionCompactingStreaming(value);
+          return ResponsesWebSocketStreamEventValueResponseCompactionCompactingStreaming(
+              value);
         }
       } catch (_) {}
       try {
@@ -77,77 +86,95 @@ sealed class ResponsesWebSocketStreamEventValue extends SdkUnion {
       try {
         final value = ResponseContentPartAddedEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesWebSocketStreamEventValueResponseContentPartAdded(value);
+          return ResponsesWebSocketStreamEventValueResponseContentPartAdded(
+              value);
         }
       } catch (_) {}
       try {
         final value = ResponseContentPartDoneEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesWebSocketStreamEventValueResponseContentPartDone(value);
+          return ResponsesWebSocketStreamEventValueResponseContentPartDone(
+              value);
         }
       } catch (_) {}
       try {
         final value = ResponseCreatedEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ResponsesWebSocketStreamEventValueResponseCreated(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ResponsesWebSocketStreamEventValueResponseCreated(value);
+        }
       } catch (_) {}
       try {
         final value = ResponseFileSearchCallCompletedEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesWebSocketStreamEventValueResponseFileSearchCallCompleted(value);
+          return ResponsesWebSocketStreamEventValueResponseFileSearchCallCompleted(
+              value);
         }
       } catch (_) {}
       try {
         final value = ResponseFileSearchCallInProgressEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesWebSocketStreamEventValueResponseFileSearchCallInProgress(value);
+          return ResponsesWebSocketStreamEventValueResponseFileSearchCallInProgress(
+              value);
         }
       } catch (_) {}
       try {
         final value = ResponseFileSearchCallSearchingEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesWebSocketStreamEventValueResponseFileSearchCallSearching(value);
+          return ResponsesWebSocketStreamEventValueResponseFileSearchCallSearching(
+              value);
         }
       } catch (_) {}
       try {
         final value = ResponseFunctionCallArgumentsDeltaEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesWebSocketStreamEventValueResponseFunctionCallArgumentsDelta(value);
+          return ResponsesWebSocketStreamEventValueResponseFunctionCallArgumentsDelta(
+              value);
         }
       } catch (_) {}
       try {
         final value = ResponseFunctionCallArgumentsDoneEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesWebSocketStreamEventValueResponseFunctionCallArgumentsDone(value);
+          return ResponsesWebSocketStreamEventValueResponseFunctionCallArgumentsDone(
+              value);
         }
       } catch (_) {}
       try {
-        final value = ResponseShellCallCommandAddedStreamingEvent.fromJson(json);
+        final value =
+            ResponseShellCallCommandAddedStreamingEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesWebSocketStreamEventValueResponseShellCallCommandAddedStreaming(value);
+          return ResponsesWebSocketStreamEventValueResponseShellCallCommandAddedStreaming(
+              value);
         }
       } catch (_) {}
       try {
-        final value = ResponseShellCallCommandDeltaStreamingEvent.fromJson(json);
+        final value =
+            ResponseShellCallCommandDeltaStreamingEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesWebSocketStreamEventValueResponseShellCallCommandDeltaStreaming(value);
+          return ResponsesWebSocketStreamEventValueResponseShellCallCommandDeltaStreaming(
+              value);
         }
       } catch (_) {}
       try {
         final value = ResponseShellCallCommandDoneStreamingEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesWebSocketStreamEventValueResponseShellCallCommandDoneStreaming(value);
+          return ResponsesWebSocketStreamEventValueResponseShellCallCommandDoneStreaming(
+              value);
         }
       } catch (_) {}
       try {
-        final value = ResponseShellCallOutputContentDeltaStreamingEvent.fromJson(json);
+        final value =
+            ResponseShellCallOutputContentDeltaStreamingEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesWebSocketStreamEventValueResponseShellCallOutputContentDeltaStreaming(value);
+          return ResponsesWebSocketStreamEventValueResponseShellCallOutputContentDeltaStreaming(
+              value);
         }
       } catch (_) {}
       try {
-        final value = ResponseShellCallOutputContentDoneStreamingEvent.fromJson(json);
+        final value =
+            ResponseShellCallOutputContentDoneStreamingEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesWebSocketStreamEventValueResponseShellCallOutputContentDoneStreaming(value);
+          return ResponsesWebSocketStreamEventValueResponseShellCallOutputContentDoneStreaming(
+              value);
         }
       } catch (_) {}
       try {
@@ -158,7 +185,9 @@ sealed class ResponsesWebSocketStreamEventValue extends SdkUnion {
       } catch (_) {}
       try {
         final value = ResponseFailedEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ResponsesWebSocketStreamEventValueResponseFailed(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ResponsesWebSocketStreamEventValueResponseFailed(value);
+        }
       } catch (_) {}
       try {
         final value = ResponseIncompleteEvent.fromJson(json);
@@ -169,49 +198,57 @@ sealed class ResponsesWebSocketStreamEventValue extends SdkUnion {
       try {
         final value = ResponseOutputItemAddedEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesWebSocketStreamEventValueResponseOutputItemAdded(value);
+          return ResponsesWebSocketStreamEventValueResponseOutputItemAdded(
+              value);
         }
       } catch (_) {}
       try {
         final value = ResponseOutputItemDoneEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesWebSocketStreamEventValueResponseOutputItemDone(value);
+          return ResponsesWebSocketStreamEventValueResponseOutputItemDone(
+              value);
         }
       } catch (_) {}
       try {
         final value = ResponseReasoningSummaryPartAddedEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesWebSocketStreamEventValueResponseReasoningSummaryPartAdded(value);
+          return ResponsesWebSocketStreamEventValueResponseReasoningSummaryPartAdded(
+              value);
         }
       } catch (_) {}
       try {
         final value = ResponseReasoningSummaryPartDoneEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesWebSocketStreamEventValueResponseReasoningSummaryPartDone(value);
+          return ResponsesWebSocketStreamEventValueResponseReasoningSummaryPartDone(
+              value);
         }
       } catch (_) {}
       try {
         final value = ResponseReasoningSummaryTextDeltaEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesWebSocketStreamEventValueResponseReasoningSummaryTextDelta(value);
+          return ResponsesWebSocketStreamEventValueResponseReasoningSummaryTextDelta(
+              value);
         }
       } catch (_) {}
       try {
         final value = ResponseReasoningSummaryTextDoneEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesWebSocketStreamEventValueResponseReasoningSummaryTextDone(value);
+          return ResponsesWebSocketStreamEventValueResponseReasoningSummaryTextDone(
+              value);
         }
       } catch (_) {}
       try {
         final value = ResponseReasoningTextDeltaEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesWebSocketStreamEventValueResponseReasoningTextDelta(value);
+          return ResponsesWebSocketStreamEventValueResponseReasoningTextDelta(
+              value);
         }
       } catch (_) {}
       try {
         final value = ResponseReasoningTextDoneEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesWebSocketStreamEventValueResponseReasoningTextDone(value);
+          return ResponsesWebSocketStreamEventValueResponseReasoningTextDone(
+              value);
         }
       } catch (_) {}
       try {
@@ -241,61 +278,71 @@ sealed class ResponsesWebSocketStreamEventValue extends SdkUnion {
       try {
         final value = ResponseWebSearchCallCompletedEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesWebSocketStreamEventValueResponseSearchCallCompleted(value);
+          return ResponsesWebSocketStreamEventValueResponseSearchCallCompleted(
+              value);
         }
       } catch (_) {}
       try {
         final value = ResponseWebSearchCallInProgressEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesWebSocketStreamEventValueResponseSearchCallInProgress(value);
+          return ResponsesWebSocketStreamEventValueResponseSearchCallInProgress(
+              value);
         }
       } catch (_) {}
       try {
         final value = ResponseWebSearchCallSearchingEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesWebSocketStreamEventValueResponseSearchCallSearching(value);
+          return ResponsesWebSocketStreamEventValueResponseSearchCallSearching(
+              value);
         }
       } catch (_) {}
       try {
         final value = ResponseImageGenCallCompletedEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesWebSocketStreamEventValueResponseImageGenCallCompleted(value);
+          return ResponsesWebSocketStreamEventValueResponseImageGenCallCompleted(
+              value);
         }
       } catch (_) {}
       try {
         final value = ResponseImageGenCallGeneratingEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesWebSocketStreamEventValueResponseImageGenCallGenerating(value);
+          return ResponsesWebSocketStreamEventValueResponseImageGenCallGenerating(
+              value);
         }
       } catch (_) {}
       try {
         final value = ResponseImageGenCallInProgressEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesWebSocketStreamEventValueResponseImageGenCallInProgress(value);
+          return ResponsesWebSocketStreamEventValueResponseImageGenCallInProgress(
+              value);
         }
       } catch (_) {}
       try {
         final value = ResponseImageGenCallPartialImageEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesWebSocketStreamEventValueResponseImageGenCallPartialImage(value);
+          return ResponsesWebSocketStreamEventValueResponseImageGenCallPartialImage(
+              value);
         }
       } catch (_) {}
       try {
         final value = ResponseMCPCallArgumentsDeltaEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesWebSocketStreamEventValueResponseMCPCallArgumentsDelta(value);
+          return ResponsesWebSocketStreamEventValueResponseMCPCallArgumentsDelta(
+              value);
         }
       } catch (_) {}
       try {
         final value = ResponseMCPCallArgumentsDoneEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesWebSocketStreamEventValueResponseMCPCallArgumentsDone(value);
+          return ResponsesWebSocketStreamEventValueResponseMCPCallArgumentsDone(
+              value);
         }
       } catch (_) {}
       try {
         final value = ResponseMCPCallCompletedEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesWebSocketStreamEventValueResponseMCPCallCompleted(value);
+          return ResponsesWebSocketStreamEventValueResponseMCPCallCompleted(
+              value);
         }
       } catch (_) {}
       try {
@@ -307,570 +354,614 @@ sealed class ResponsesWebSocketStreamEventValue extends SdkUnion {
       try {
         final value = ResponseMCPCallInProgressEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesWebSocketStreamEventValueResponseMCPCallInProgress(value);
+          return ResponsesWebSocketStreamEventValueResponseMCPCallInProgress(
+              value);
         }
       } catch (_) {}
       try {
         final value = ResponseMCPListToolsCompletedEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesWebSocketStreamEventValueResponseMCPListToolsCompleted(value);
+          return ResponsesWebSocketStreamEventValueResponseMCPListToolsCompleted(
+              value);
         }
       } catch (_) {}
       try {
         final value = ResponseMCPListToolsFailedEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesWebSocketStreamEventValueResponseMCPListToolsFailed(value);
+          return ResponsesWebSocketStreamEventValueResponseMCPListToolsFailed(
+              value);
         }
       } catch (_) {}
       try {
         final value = ResponseMCPListToolsInProgressEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesWebSocketStreamEventValueResponseMCPListToolsInProgress(value);
+          return ResponsesWebSocketStreamEventValueResponseMCPListToolsInProgress(
+              value);
         }
       } catch (_) {}
       try {
         final value = ResponseOutputTextAnnotationAddedEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesWebSocketStreamEventValueResponseOutputTextAnnotationAdded(value);
+          return ResponsesWebSocketStreamEventValueResponseOutputTextAnnotationAdded(
+              value);
         }
       } catch (_) {}
       try {
         final value = ResponseQueuedEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ResponsesWebSocketStreamEventValueResponseQueued(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ResponsesWebSocketStreamEventValueResponseQueued(value);
+        }
       } catch (_) {}
       try {
         final value = ResponseCustomToolCallInputDeltaEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesWebSocketStreamEventValueResponseCustomToolCallInputDelta(value);
+          return ResponsesWebSocketStreamEventValueResponseCustomToolCallInputDelta(
+              value);
         }
       } catch (_) {}
       try {
         final value = ResponseCustomToolCallInputDoneEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesWebSocketStreamEventValueResponseCustomToolCallInputDone(value);
+          return ResponsesWebSocketStreamEventValueResponseCustomToolCallInputDone(
+              value);
         }
       } catch (_) {}
     }
     try {
       return ResponsesWebSocketStreamEventValueResponseAudioDelta(
-        ResponseAudioDeltaEvent.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseAudioDeltaEvent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesWebSocketStreamEventValueResponseAudioDone(
-        ResponseAudioDoneEvent.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseAudioDoneEvent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesWebSocketStreamEventValueResponseAudioTranscriptDelta(
-        ResponseAudioTranscriptDeltaEvent.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseAudioTranscriptDeltaEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesWebSocketStreamEventValueResponseAudioTranscriptDone(
-        ResponseAudioTranscriptDoneEvent.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseAudioTranscriptDoneEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesWebSocketStreamEventValueResponseCodeInterpreterCallCodeDelta(
-        ResponseCodeInterpreterCallCodeDeltaEvent.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseCodeInterpreterCallCodeDeltaEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesWebSocketStreamEventValueResponseCodeInterpreterCallCodeDone(
-        ResponseCodeInterpreterCallCodeDoneEvent.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseCodeInterpreterCallCodeDoneEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesWebSocketStreamEventValueResponseCodeInterpreterCallCompleted(
-        ResponseCodeInterpreterCallCompletedEvent.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseCodeInterpreterCallCompletedEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesWebSocketStreamEventValueResponseCodeInterpreterCallInProgress(
-        ResponseCodeInterpreterCallInProgressEvent.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseCodeInterpreterCallInProgressEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesWebSocketStreamEventValueResponseCodeInterpreterCallInterpreting(
-        ResponseCodeInterpreterCallInterpretingEvent.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseCodeInterpreterCallInterpretingEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesWebSocketStreamEventValueResponseCompactionCompactingStreaming(
-        ResponseCompactionCompactingStreamingEvent.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseCompactionCompactingStreamingEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesWebSocketStreamEventValueResponseCompleted(
-        ResponseCompletedEvent.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseCompletedEvent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesWebSocketStreamEventValueResponseContentPartAdded(
-        ResponseContentPartAddedEvent.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseContentPartAddedEvent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesWebSocketStreamEventValueResponseContentPartDone(
-        ResponseContentPartDoneEvent.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseContentPartDoneEvent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesWebSocketStreamEventValueResponseCreated(
-        ResponseCreatedEvent.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseCreatedEvent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesWebSocketStreamEventValueResponseFileSearchCallCompleted(
-        ResponseFileSearchCallCompletedEvent.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseFileSearchCallCompletedEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesWebSocketStreamEventValueResponseFileSearchCallInProgress(
-        ResponseFileSearchCallInProgressEvent.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseFileSearchCallInProgressEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesWebSocketStreamEventValueResponseFileSearchCallSearching(
-        ResponseFileSearchCallSearchingEvent.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseFileSearchCallSearchingEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesWebSocketStreamEventValueResponseFunctionCallArgumentsDelta(
-        ResponseFunctionCallArgumentsDeltaEvent.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseFunctionCallArgumentsDeltaEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesWebSocketStreamEventValueResponseFunctionCallArgumentsDone(
-        ResponseFunctionCallArgumentsDoneEvent.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseFunctionCallArgumentsDoneEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesWebSocketStreamEventValueResponseShellCallCommandAddedStreaming(
-        ResponseShellCallCommandAddedStreamingEvent.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseShellCallCommandAddedStreamingEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesWebSocketStreamEventValueResponseShellCallCommandDeltaStreaming(
-        ResponseShellCallCommandDeltaStreamingEvent.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseShellCallCommandDeltaStreamingEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesWebSocketStreamEventValueResponseShellCallCommandDoneStreaming(
-        ResponseShellCallCommandDoneStreamingEvent.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseShellCallCommandDoneStreamingEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesWebSocketStreamEventValueResponseShellCallOutputContentDeltaStreaming(
-        ResponseShellCallOutputContentDeltaStreamingEvent.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseShellCallOutputContentDeltaStreamingEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesWebSocketStreamEventValueResponseShellCallOutputContentDoneStreaming(
-        ResponseShellCallOutputContentDoneStreamingEvent.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseShellCallOutputContentDoneStreamingEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesWebSocketStreamEventValueResponseInProgress(
-        ResponseInProgressEvent.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseInProgressEvent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesWebSocketStreamEventValueResponseFailed(
-        ResponseFailedEvent.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseFailedEvent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesWebSocketStreamEventValueResponseIncomplete(
-        ResponseIncompleteEvent.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseIncompleteEvent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesWebSocketStreamEventValueResponseOutputItemAdded(
-        ResponseOutputItemAddedEvent.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseOutputItemAddedEvent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesWebSocketStreamEventValueResponseOutputItemDone(
-        ResponseOutputItemDoneEvent.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseOutputItemDoneEvent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesWebSocketStreamEventValueResponseReasoningSummaryPartAdded(
-        ResponseReasoningSummaryPartAddedEvent.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseReasoningSummaryPartAddedEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesWebSocketStreamEventValueResponseReasoningSummaryPartDone(
-        ResponseReasoningSummaryPartDoneEvent.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseReasoningSummaryPartDoneEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesWebSocketStreamEventValueResponseReasoningSummaryTextDelta(
-        ResponseReasoningSummaryTextDeltaEvent.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseReasoningSummaryTextDeltaEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesWebSocketStreamEventValueResponseReasoningSummaryTextDone(
-        ResponseReasoningSummaryTextDoneEvent.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseReasoningSummaryTextDoneEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesWebSocketStreamEventValueResponseReasoningTextDelta(
-        ResponseReasoningTextDeltaEvent.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseReasoningTextDeltaEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesWebSocketStreamEventValueResponseReasoningTextDone(
-        ResponseReasoningTextDoneEvent.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseReasoningTextDoneEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesWebSocketStreamEventValueResponseRefusalDelta(
-        ResponseRefusalDeltaEvent.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseRefusalDeltaEvent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesWebSocketStreamEventValueResponseRefusalDone(
-        ResponseRefusalDoneEvent.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseRefusalDoneEvent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesWebSocketStreamEventValueResponseTextDelta(
-        ResponseTextDeltaEvent.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseTextDeltaEvent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesWebSocketStreamEventValueResponseTextDone(
-        ResponseTextDoneEvent.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseTextDoneEvent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesWebSocketStreamEventValueResponseSearchCallCompleted(
-        ResponseWebSearchCallCompletedEvent.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseWebSearchCallCompletedEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesWebSocketStreamEventValueResponseSearchCallInProgress(
-        ResponseWebSearchCallInProgressEvent.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseWebSearchCallInProgressEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesWebSocketStreamEventValueResponseSearchCallSearching(
-        ResponseWebSearchCallSearchingEvent.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseWebSearchCallSearchingEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesWebSocketStreamEventValueResponseImageGenCallCompleted(
-        ResponseImageGenCallCompletedEvent.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseImageGenCallCompletedEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesWebSocketStreamEventValueResponseImageGenCallGenerating(
-        ResponseImageGenCallGeneratingEvent.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseImageGenCallGeneratingEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesWebSocketStreamEventValueResponseImageGenCallInProgress(
-        ResponseImageGenCallInProgressEvent.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseImageGenCallInProgressEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesWebSocketStreamEventValueResponseImageGenCallPartialImage(
-        ResponseImageGenCallPartialImageEvent.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseImageGenCallPartialImageEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesWebSocketStreamEventValueResponseMCPCallArgumentsDelta(
-        ResponseMCPCallArgumentsDeltaEvent.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseMCPCallArgumentsDeltaEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesWebSocketStreamEventValueResponseMCPCallArgumentsDone(
-        ResponseMCPCallArgumentsDoneEvent.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseMCPCallArgumentsDoneEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesWebSocketStreamEventValueResponseMCPCallCompleted(
-        ResponseMCPCallCompletedEvent.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseMCPCallCompletedEvent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesWebSocketStreamEventValueResponseMCPCallFailed(
-        ResponseMCPCallFailedEvent.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseMCPCallFailedEvent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesWebSocketStreamEventValueResponseMCPCallInProgress(
-        ResponseMCPCallInProgressEvent.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseMCPCallInProgressEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesWebSocketStreamEventValueResponseMCPListToolsCompleted(
-        ResponseMCPListToolsCompletedEvent.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseMCPListToolsCompletedEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesWebSocketStreamEventValueResponseMCPListToolsFailed(
-        ResponseMCPListToolsFailedEvent.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseMCPListToolsFailedEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesWebSocketStreamEventValueResponseMCPListToolsInProgress(
-        ResponseMCPListToolsInProgressEvent.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseMCPListToolsInProgressEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesWebSocketStreamEventValueResponseOutputTextAnnotationAdded(
-        ResponseOutputTextAnnotationAddedEvent.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseOutputTextAnnotationAddedEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesWebSocketStreamEventValueResponseQueued(
-        ResponseQueuedEvent.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseQueuedEvent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesWebSocketStreamEventValueResponseCustomToolCallInputDelta(
-        ResponseCustomToolCallInputDeltaEvent.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseCustomToolCallInputDeltaEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesWebSocketStreamEventValueResponseCustomToolCallInputDone(
-        ResponseCustomToolCallInputDoneEvent.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseCustomToolCallInputDoneEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "response.audio.delta",
-        "response.audio.done",
-        "response.audio.transcript.delta",
-        "response.audio.transcript.done",
-        "response.code_interpreter_call_code.delta",
-        "response.code_interpreter_call_code.done",
-        "response.code_interpreter_call.completed",
-        "response.code_interpreter_call.in_progress",
-        "response.code_interpreter_call.interpreting",
-        "response.compaction.compacting",
-        "response.completed",
-        "response.content_part.added",
-        "response.content_part.done",
-        "response.created",
-        "response.file_search_call.completed",
-        "response.file_search_call.in_progress",
-        "response.file_search_call.searching",
-        "response.function_call_arguments.delta",
-        "response.function_call_arguments.done",
-        "response.shell_call_command.added",
-        "response.shell_call_command.delta",
-        "response.shell_call_command.done",
-        "response.shell_call_output_content.delta",
-        "response.shell_call_output_content.done",
-        "response.in_progress",
-        "response.failed",
-        "response.incomplete",
-        "response.output_item.added",
-        "response.output_item.done",
-        "response.reasoning_summary_part.added",
-        "response.reasoning_summary_part.done",
-        "response.reasoning_summary_text.delta",
-        "response.reasoning_summary_text.done",
-        "response.reasoning_text.delta",
-        "response.reasoning_text.done",
-        "response.refusal.delta",
-        "response.refusal.done",
-        "response.output_text.delta",
-        "response.output_text.done",
-        "response.web_search_call.completed",
-        "response.web_search_call.in_progress",
-        "response.web_search_call.searching",
-        "response.image_generation_call.completed",
-        "response.image_generation_call.generating",
-        "response.image_generation_call.in_progress",
-        "response.image_generation_call.partial_image",
-        "response.mcp_call_arguments.delta",
-        "response.mcp_call_arguments.done",
-        "response.mcp_call.completed",
-        "response.mcp_call.failed",
-        "response.mcp_call.in_progress",
-        "response.mcp_list_tools.completed",
-        "response.mcp_list_tools.failed",
-        "response.mcp_list_tools.in_progress",
-        "response.output_text.annotation.added",
-        "response.queued",
-        "response.custom_tool_call_input.delta",
-        "response.custom_tool_call_input.done",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "response.audio.delta",
+          "response.audio.done",
+          "response.audio.transcript.delta",
+          "response.audio.transcript.done",
+          "response.code_interpreter_call_code.delta",
+          "response.code_interpreter_call_code.done",
+          "response.code_interpreter_call.completed",
+          "response.code_interpreter_call.in_progress",
+          "response.code_interpreter_call.interpreting",
+          "response.compaction.compacting",
+          "response.completed",
+          "response.content_part.added",
+          "response.content_part.done",
+          "response.created",
+          "response.file_search_call.completed",
+          "response.file_search_call.in_progress",
+          "response.file_search_call.searching",
+          "response.function_call_arguments.delta",
+          "response.function_call_arguments.done",
+          "response.shell_call_command.added",
+          "response.shell_call_command.delta",
+          "response.shell_call_command.done",
+          "response.shell_call_output_content.delta",
+          "response.shell_call_output_content.done",
+          "response.in_progress",
+          "response.failed",
+          "response.incomplete",
+          "response.output_item.added",
+          "response.output_item.done",
+          "response.reasoning_summary_part.added",
+          "response.reasoning_summary_part.done",
+          "response.reasoning_summary_text.delta",
+          "response.reasoning_summary_text.done",
+          "response.reasoning_text.delta",
+          "response.reasoning_text.done",
+          "response.refusal.delta",
+          "response.refusal.done",
+          "response.output_text.delta",
+          "response.output_text.done",
+          "response.web_search_call.completed",
+          "response.web_search_call.in_progress",
+          "response.web_search_call.searching",
+          "response.image_generation_call.completed",
+          "response.image_generation_call.generating",
+          "response.image_generation_call.in_progress",
+          "response.image_generation_call.partial_image",
+          "response.mcp_call_arguments.delta",
+          "response.mcp_call_arguments.done",
+          "response.mcp_call.completed",
+          "response.mcp_call.failed",
+          "response.mcp_call.in_progress",
+          "response.mcp_list_tools.completed",
+          "response.mcp_list_tools.failed",
+          "response.mcp_list_tools.in_progress",
+          "response.output_text.annotation.added",
+          "response.queued",
+          "response.custom_tool_call_input.delta",
+          "response.custom_tool_call_input.done",
+        }.contains(json["type"])) {
       return UnknownResponsesWebSocketStreamEventValue(json);
     }
-    throw FormatException("No variant matched for ResponsesWebSocketStreamEventValue");
+    throw FormatException(
+        "No variant matched for ResponsesWebSocketStreamEventValue");
   }
 }
 
-final class ResponsesWebSocketStreamEventValueResponseAudioDelta extends ResponsesWebSocketStreamEventValue {
+final class ResponsesWebSocketStreamEventValueResponseAudioDelta
+    extends ResponsesWebSocketStreamEventValue {
   final ResponseAudioDeltaEvent value;
   const ResponsesWebSocketStreamEventValueResponseAudioDelta(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ResponsesWebSocketStreamEventValueResponseAudioDone extends ResponsesWebSocketStreamEventValue {
+final class ResponsesWebSocketStreamEventValueResponseAudioDone
+    extends ResponsesWebSocketStreamEventValue {
   final ResponseAudioDoneEvent value;
   const ResponsesWebSocketStreamEventValueResponseAudioDone(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ResponsesWebSocketStreamEventValueResponseAudioTranscriptDelta extends ResponsesWebSocketStreamEventValue {
+final class ResponsesWebSocketStreamEventValueResponseAudioTranscriptDelta
+    extends ResponsesWebSocketStreamEventValue {
   final ResponseAudioTranscriptDeltaEvent value;
-  const ResponsesWebSocketStreamEventValueResponseAudioTranscriptDelta(this.value);
-  @override Object? toJson() => value.toJson();
+  const ResponsesWebSocketStreamEventValueResponseAudioTranscriptDelta(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ResponsesWebSocketStreamEventValueResponseAudioTranscriptDone extends ResponsesWebSocketStreamEventValue {
+final class ResponsesWebSocketStreamEventValueResponseAudioTranscriptDone
+    extends ResponsesWebSocketStreamEventValue {
   final ResponseAudioTranscriptDoneEvent value;
-  const ResponsesWebSocketStreamEventValueResponseAudioTranscriptDone(this.value);
-  @override Object? toJson() => value.toJson();
+  const ResponsesWebSocketStreamEventValueResponseAudioTranscriptDone(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ResponsesWebSocketStreamEventValueResponseCodeInterpreterCallCodeDelta
-  extends ResponsesWebSocketStreamEventValue {
+    extends ResponsesWebSocketStreamEventValue {
   final ResponseCodeInterpreterCallCodeDeltaEvent value;
-  const ResponsesWebSocketStreamEventValueResponseCodeInterpreterCallCodeDelta(this.value);
-  @override Object? toJson() => value.toJson();
+  const ResponsesWebSocketStreamEventValueResponseCodeInterpreterCallCodeDelta(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ResponsesWebSocketStreamEventValueResponseCodeInterpreterCallCodeDone
-  extends ResponsesWebSocketStreamEventValue {
+    extends ResponsesWebSocketStreamEventValue {
   final ResponseCodeInterpreterCallCodeDoneEvent value;
-  const ResponsesWebSocketStreamEventValueResponseCodeInterpreterCallCodeDone(this.value);
-  @override Object? toJson() => value.toJson();
+  const ResponsesWebSocketStreamEventValueResponseCodeInterpreterCallCodeDone(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ResponsesWebSocketStreamEventValueResponseCodeInterpreterCallCompleted
-  extends ResponsesWebSocketStreamEventValue {
+    extends ResponsesWebSocketStreamEventValue {
   final ResponseCodeInterpreterCallCompletedEvent value;
-  const ResponsesWebSocketStreamEventValueResponseCodeInterpreterCallCompleted(this.value);
-  @override Object? toJson() => value.toJson();
+  const ResponsesWebSocketStreamEventValueResponseCodeInterpreterCallCompleted(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ResponsesWebSocketStreamEventValueResponseCodeInterpreterCallInProgress
-  extends ResponsesWebSocketStreamEventValue {
+    extends ResponsesWebSocketStreamEventValue {
   final ResponseCodeInterpreterCallInProgressEvent value;
-  const ResponsesWebSocketStreamEventValueResponseCodeInterpreterCallInProgress(this.value);
-  @override Object? toJson() => value.toJson();
+  const ResponsesWebSocketStreamEventValueResponseCodeInterpreterCallInProgress(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ResponsesWebSocketStreamEventValueResponseCodeInterpreterCallInterpreting
-  extends ResponsesWebSocketStreamEventValue {
+    extends ResponsesWebSocketStreamEventValue {
   final ResponseCodeInterpreterCallInterpretingEvent value;
-  const ResponsesWebSocketStreamEventValueResponseCodeInterpreterCallInterpreting(this.value);
-  @override Object? toJson() => value.toJson();
+  const ResponsesWebSocketStreamEventValueResponseCodeInterpreterCallInterpreting(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ResponsesWebSocketStreamEventValueResponseCompactionCompactingStreaming
-  extends ResponsesWebSocketStreamEventValue {
+    extends ResponsesWebSocketStreamEventValue {
   final ResponseCompactionCompactingStreamingEvent value;
-  const ResponsesWebSocketStreamEventValueResponseCompactionCompactingStreaming(this.value);
-  @override Object? toJson() => value.toJson();
+  const ResponsesWebSocketStreamEventValueResponseCompactionCompactingStreaming(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ResponsesWebSocketStreamEventValueResponseCompleted extends ResponsesWebSocketStreamEventValue {
+final class ResponsesWebSocketStreamEventValueResponseCompleted
+    extends ResponsesWebSocketStreamEventValue {
   final ResponseCompletedEvent value;
   const ResponsesWebSocketStreamEventValueResponseCompleted(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ResponsesWebSocketStreamEventValueResponseContentPartAdded extends ResponsesWebSocketStreamEventValue {
+final class ResponsesWebSocketStreamEventValueResponseContentPartAdded
+    extends ResponsesWebSocketStreamEventValue {
   final ResponseContentPartAddedEvent value;
   const ResponsesWebSocketStreamEventValueResponseContentPartAdded(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ResponsesWebSocketStreamEventValueResponseContentPartDone extends ResponsesWebSocketStreamEventValue {
+final class ResponsesWebSocketStreamEventValueResponseContentPartDone
+    extends ResponsesWebSocketStreamEventValue {
   final ResponseContentPartDoneEvent value;
   const ResponsesWebSocketStreamEventValueResponseContentPartDone(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ResponsesWebSocketStreamEventValueResponseCreated extends ResponsesWebSocketStreamEventValue {
+final class ResponsesWebSocketStreamEventValueResponseCreated
+    extends ResponsesWebSocketStreamEventValue {
   final ResponseCreatedEvent value;
   const ResponsesWebSocketStreamEventValueResponseCreated(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ResponsesWebSocketStreamEventValueResponseFileSearchCallCompleted
-  extends ResponsesWebSocketStreamEventValue {
+    extends ResponsesWebSocketStreamEventValue {
   final ResponseFileSearchCallCompletedEvent value;
-  const ResponsesWebSocketStreamEventValueResponseFileSearchCallCompleted(this.value);
-  @override Object? toJson() => value.toJson();
+  const ResponsesWebSocketStreamEventValueResponseFileSearchCallCompleted(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ResponsesWebSocketStreamEventValueResponseFileSearchCallInProgress
-  extends ResponsesWebSocketStreamEventValue {
+    extends ResponsesWebSocketStreamEventValue {
   final ResponseFileSearchCallInProgressEvent value;
-  const ResponsesWebSocketStreamEventValueResponseFileSearchCallInProgress(this.value);
-  @override Object? toJson() => value.toJson();
+  const ResponsesWebSocketStreamEventValueResponseFileSearchCallInProgress(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ResponsesWebSocketStreamEventValueResponseFileSearchCallSearching
-  extends ResponsesWebSocketStreamEventValue {
+    extends ResponsesWebSocketStreamEventValue {
   final ResponseFileSearchCallSearchingEvent value;
-  const ResponsesWebSocketStreamEventValueResponseFileSearchCallSearching(this.value);
-  @override Object? toJson() => value.toJson();
+  const ResponsesWebSocketStreamEventValueResponseFileSearchCallSearching(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ResponsesWebSocketStreamEventValueResponseFunctionCallArgumentsDelta
-  extends ResponsesWebSocketStreamEventValue {
+    extends ResponsesWebSocketStreamEventValue {
   final ResponseFunctionCallArgumentsDeltaEvent value;
-  const ResponsesWebSocketStreamEventValueResponseFunctionCallArgumentsDelta(this.value);
-  @override Object? toJson() => value.toJson();
+  const ResponsesWebSocketStreamEventValueResponseFunctionCallArgumentsDelta(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ResponsesWebSocketStreamEventValueResponseFunctionCallArgumentsDone
-  extends ResponsesWebSocketStreamEventValue {
+    extends ResponsesWebSocketStreamEventValue {
   final ResponseFunctionCallArgumentsDoneEvent value;
-  const ResponsesWebSocketStreamEventValueResponseFunctionCallArgumentsDone(this.value);
-  @override Object? toJson() => value.toJson();
+  const ResponsesWebSocketStreamEventValueResponseFunctionCallArgumentsDone(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ResponsesWebSocketStreamEventValueResponseShellCallCommandAddedStreaming
-  extends ResponsesWebSocketStreamEventValue {
+    extends ResponsesWebSocketStreamEventValue {
   final ResponseShellCallCommandAddedStreamingEvent value;
-  const ResponsesWebSocketStreamEventValueResponseShellCallCommandAddedStreaming(this.value);
-  @override Object? toJson() => value.toJson();
+  const ResponsesWebSocketStreamEventValueResponseShellCallCommandAddedStreaming(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ResponsesWebSocketStreamEventValueResponseShellCallCommandDeltaStreaming
-  extends ResponsesWebSocketStreamEventValue {
+    extends ResponsesWebSocketStreamEventValue {
   final ResponseShellCallCommandDeltaStreamingEvent value;
-  const ResponsesWebSocketStreamEventValueResponseShellCallCommandDeltaStreaming(this.value);
-  @override Object? toJson() => value.toJson();
+  const ResponsesWebSocketStreamEventValueResponseShellCallCommandDeltaStreaming(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ResponsesWebSocketStreamEventValueResponseShellCallCommandDoneStreaming
-  extends ResponsesWebSocketStreamEventValue {
+    extends ResponsesWebSocketStreamEventValue {
   final ResponseShellCallCommandDoneStreamingEvent value;
-  const ResponsesWebSocketStreamEventValueResponseShellCallCommandDoneStreaming(this.value);
-  @override Object? toJson() => value.toJson();
+  const ResponsesWebSocketStreamEventValueResponseShellCallCommandDoneStreaming(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ResponsesWebSocketStreamEventValueResponseShellCallOutputContentDeltaStreaming
-  extends ResponsesWebSocketStreamEventValue {
+    extends ResponsesWebSocketStreamEventValue {
   final ResponseShellCallOutputContentDeltaStreamingEvent value;
-  const ResponsesWebSocketStreamEventValueResponseShellCallOutputContentDeltaStreaming(this.value);
-  @override Object? toJson() => value.toJson();
+  const ResponsesWebSocketStreamEventValueResponseShellCallOutputContentDeltaStreaming(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ResponsesWebSocketStreamEventValueResponseShellCallOutputContentDoneStreaming
-  extends ResponsesWebSocketStreamEventValue {
+    extends ResponsesWebSocketStreamEventValue {
   final ResponseShellCallOutputContentDoneStreamingEvent value;
-  const ResponsesWebSocketStreamEventValueResponseShellCallOutputContentDoneStreaming(this.value);
-  @override Object? toJson() => value.toJson();
+  const ResponsesWebSocketStreamEventValueResponseShellCallOutputContentDoneStreaming(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ResponsesWebSocketStreamEventValueResponseInProgress extends ResponsesWebSocketStreamEventValue {
+final class ResponsesWebSocketStreamEventValueResponseInProgress
+    extends ResponsesWebSocketStreamEventValue {
   final ResponseInProgressEvent value;
   const ResponsesWebSocketStreamEventValueResponseInProgress(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

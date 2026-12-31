@@ -8,14 +8,19 @@ part of 'agents_session_event.dart';
 class SessionEventAgentSessionTurnCompleted implements SdkJsonModel {
   /// The type of the object. Always `agent.session.turn.completed`.
   final SessionEventAgentSessionTurnCompletedType type;
+
   /// The unique ID of the event.
   final String eventId;
+
   /// The ID of the session associated with the event.
   final String sessionId;
+
   /// The ID of the turn associated with the event.
   final String turnId;
+
   /// The completed turn.
   final TurnResource turn;
+
   /// Token usage by the root agent during the turn, when available.
   final TokenUsageResource? usage;
 
@@ -44,38 +49,62 @@ class SessionEventAgentSessionTurnCompleted implements SdkJsonModel {
     Object? turnId = sdkOmittedValue,
     Object? turn = sdkOmittedValue,
     Object? usage = sdkOmittedValue,
-  }) => SessionEventAgentSessionTurnCompleted(
-    type: identical(type, sdkOmittedValue) ? this.type : type as SessionEventAgentSessionTurnCompletedType,
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String,
-    sessionId: identical(sessionId, sdkOmittedValue) ? this.sessionId : sessionId as String,
-    turnId: identical(turnId, sdkOmittedValue) ? this.turnId : turnId as String,
-    turn: identical(turn, sdkOmittedValue) ? this.turn : turn as TurnResource,
-    usage: identical(usage, sdkOmittedValue) ? this.usage : usage as TokenUsageResource?,
-  );
+  }) =>
+      SessionEventAgentSessionTurnCompleted(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as SessionEventAgentSessionTurnCompletedType,
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String,
+        sessionId: identical(sessionId, sdkOmittedValue)
+            ? this.sessionId
+            : sessionId as String,
+        turnId:
+            identical(turnId, sdkOmittedValue) ? this.turnId : turnId as String,
+        turn:
+            identical(turn, sdkOmittedValue) ? this.turn : turn as TurnResource,
+        usage: identical(usage, sdkOmittedValue)
+            ? this.usage
+            : usage as TokenUsageResource?,
+      );
 
-  factory SessionEventAgentSessionTurnCompleted.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SessionEventAgentSessionTurnCompleted(
-    type: sdkRequired<SessionEventAgentSessionTurnCompletedType>(
-      json['type'] != null ? SessionEventAgentSessionTurnCompletedType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    eventId: sdkRequired<String>(json['event_id'] as String?, 'event_id'),
-    sessionId: sdkRequired<String>(json['session_id'] as String?, 'session_id'),
-    turnId: sdkRequired<String>(json['turn_id'] as String?, 'turn_id'),
-    turn: sdkRequired<TurnResource>(
-      json['turn'] != null ? TurnResource.fromJson(json['turn'] as Map<String, dynamic>) : null,
-      'turn',
-    ),
-    usage: json['usage'] != null ? TokenUsageResource.fromJson(json['usage'] as Map<String, dynamic>) : null,
-  ), json);
+  factory SessionEventAgentSessionTurnCompleted.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SessionEventAgentSessionTurnCompleted(
+            type: sdkRequired<SessionEventAgentSessionTurnCompletedType>(
+              json['type'] != null
+                  ? SessionEventAgentSessionTurnCompletedType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            eventId:
+                sdkRequired<String>(json['event_id'] as String?, 'event_id'),
+            sessionId: sdkRequired<String>(
+                json['session_id'] as String?, 'session_id'),
+            turnId: sdkRequired<String>(json['turn_id'] as String?, 'turn_id'),
+            turn: sdkRequired<TurnResource>(
+              json['turn'] != null
+                  ? TurnResource.fromJson(json['turn'] as Map<String, dynamic>)
+                  : null,
+              'turn',
+            ),
+            usage: json['usage'] != null
+                ? TokenUsageResource.fromJson(
+                    json['usage'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'event_id': eventId,
-    'session_id': sessionId,
-    'turn_id': turnId,
-    'turn': turn.toJson(),
-    'usage': usage?.toJson(),
-  };
+        'type': type.toJson(),
+        'event_id': eventId,
+        'session_id': sessionId,
+        'turn_id': turnId,
+        'turn': turn.toJson(),
+        'usage': usage?.toJson(),
+      };
 }

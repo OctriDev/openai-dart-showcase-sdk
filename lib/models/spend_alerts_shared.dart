@@ -8,10 +8,13 @@ part of 'spend_alerts.dart';
 class CreateSpendAlertBody implements SdkJsonModel {
   /// The alert threshold amount, in cents.
   final int thresholdAmount;
+
   /// The currency for the threshold amount.
   final CreateSpendAlertBodyCurrency currency;
+
   /// The time interval for evaluating spend against the threshold.
   final CreateSpendAlertBodyInterval interval;
+
   /// Email notification settings for a spend alert.
   final SpendAlertNotificationChannel notificationChannel;
 
@@ -34,55 +37,81 @@ class CreateSpendAlertBody implements SdkJsonModel {
     Object? currency = sdkOmittedValue,
     Object? interval = sdkOmittedValue,
     Object? notificationChannel = sdkOmittedValue,
-  }) => CreateSpendAlertBody(
-    thresholdAmount: identical(thresholdAmount, sdkOmittedValue) ? this.thresholdAmount : thresholdAmount as int,
-    currency: identical(currency, sdkOmittedValue) ? this.currency : currency as CreateSpendAlertBodyCurrency,
-    interval: identical(interval, sdkOmittedValue) ? this.interval : interval as CreateSpendAlertBodyInterval,
-    notificationChannel: identical(
-      notificationChannel,
-      sdkOmittedValue,
-    ) ? this.notificationChannel : notificationChannel as SpendAlertNotificationChannel,
-  );
+  }) =>
+      CreateSpendAlertBody(
+        thresholdAmount: identical(thresholdAmount, sdkOmittedValue)
+            ? this.thresholdAmount
+            : thresholdAmount as int,
+        currency: identical(currency, sdkOmittedValue)
+            ? this.currency
+            : currency as CreateSpendAlertBodyCurrency,
+        interval: identical(interval, sdkOmittedValue)
+            ? this.interval
+            : interval as CreateSpendAlertBodyInterval,
+        notificationChannel: identical(
+          notificationChannel,
+          sdkOmittedValue,
+        )
+            ? this.notificationChannel
+            : notificationChannel as SpendAlertNotificationChannel,
+      );
 
-  factory CreateSpendAlertBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateSpendAlertBody(
-    thresholdAmount: sdkRequired<int>((json['threshold_amount'] as num?)?.toInt(), 'threshold_amount'),
-    currency: sdkRequired<CreateSpendAlertBodyCurrency>(
-      json['currency'] != null ? CreateSpendAlertBodyCurrency.fromJson(json['currency'] as String) : null,
-      'currency',
-    ),
-    interval: sdkRequired<CreateSpendAlertBodyInterval>(
-      json['interval'] != null ? CreateSpendAlertBodyInterval.fromJson(json['interval'] as String) : null,
-      'interval',
-    ),
-    notificationChannel: sdkRequired<SpendAlertNotificationChannel>(
-      json['notification_channel'] != null ? SpendAlertNotificationChannel.fromJson(
-        json['notification_channel'] as Map<String, dynamic>
-      ) : null,
-      'notification_channel',
-    ),
-  ), json);
+  factory CreateSpendAlertBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateSpendAlertBody(
+            thresholdAmount: sdkRequired<int>(
+                (json['threshold_amount'] as num?)?.toInt(),
+                'threshold_amount'),
+            currency: sdkRequired<CreateSpendAlertBodyCurrency>(
+              json['currency'] != null
+                  ? CreateSpendAlertBodyCurrency.fromJson(
+                      json['currency'] as String)
+                  : null,
+              'currency',
+            ),
+            interval: sdkRequired<CreateSpendAlertBodyInterval>(
+              json['interval'] != null
+                  ? CreateSpendAlertBodyInterval.fromJson(
+                      json['interval'] as String)
+                  : null,
+              'interval',
+            ),
+            notificationChannel: sdkRequired<SpendAlertNotificationChannel>(
+              json['notification_channel'] != null
+                  ? SpendAlertNotificationChannel.fromJson(
+                      json['notification_channel'] as Map<String, dynamic>)
+                  : null,
+              'notification_channel',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'threshold_amount': thresholdAmount,
-    'currency': currency.toJson(),
-    'interval': interval.toJson(),
-    'notification_channel': notificationChannel.toJson(),
-  };
+        'threshold_amount': thresholdAmount,
+        'currency': currency.toJson(),
+        'interval': interval.toJson(),
+        'notification_channel': notificationChannel.toJson(),
+      };
 }
 
 /// Represents a spend alert configured at the organization level.
 class OrganizationSpendAlert implements SdkJsonModel {
   /// The identifier, which can be referenced in API endpoints.
   final String id;
+
   /// The object type, which is always `organization.spend_alert`.
   final OrganizationSpendAlertObject object;
+
   /// The alert threshold amount, in cents.
   final int thresholdAmount;
+
   /// The currency for the threshold amount.
   final OrganizationSpendAlertCurrency currency;
+
   /// The time interval for evaluating spend against the threshold.
   final OrganizationSpendAlertInterval interval;
+
   /// Email notification settings for a spend alert.
   final SpendAlertNotificationChannel notificationChannel;
 
@@ -111,64 +140,95 @@ class OrganizationSpendAlert implements SdkJsonModel {
     Object? currency = sdkOmittedValue,
     Object? interval = sdkOmittedValue,
     Object? notificationChannel = sdkOmittedValue,
-  }) => OrganizationSpendAlert(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    object: identical(object, sdkOmittedValue) ? this.object : object as OrganizationSpendAlertObject,
-    thresholdAmount: identical(thresholdAmount, sdkOmittedValue) ? this.thresholdAmount : thresholdAmount as int,
-    currency: identical(currency, sdkOmittedValue) ? this.currency : currency as OrganizationSpendAlertCurrency,
-    interval: identical(interval, sdkOmittedValue) ? this.interval : interval as OrganizationSpendAlertInterval,
-    notificationChannel: identical(
-      notificationChannel,
-      sdkOmittedValue,
-    ) ? this.notificationChannel : notificationChannel as SpendAlertNotificationChannel,
-  );
+  }) =>
+      OrganizationSpendAlert(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as OrganizationSpendAlertObject,
+        thresholdAmount: identical(thresholdAmount, sdkOmittedValue)
+            ? this.thresholdAmount
+            : thresholdAmount as int,
+        currency: identical(currency, sdkOmittedValue)
+            ? this.currency
+            : currency as OrganizationSpendAlertCurrency,
+        interval: identical(interval, sdkOmittedValue)
+            ? this.interval
+            : interval as OrganizationSpendAlertInterval,
+        notificationChannel: identical(
+          notificationChannel,
+          sdkOmittedValue,
+        )
+            ? this.notificationChannel
+            : notificationChannel as SpendAlertNotificationChannel,
+      );
 
-  factory OrganizationSpendAlert.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(OrganizationSpendAlert(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    object: sdkRequired<OrganizationSpendAlertObject>(
-      json['object'] != null ? OrganizationSpendAlertObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    thresholdAmount: sdkRequired<int>((json['threshold_amount'] as num?)?.toInt(), 'threshold_amount'),
-    currency: sdkRequired<OrganizationSpendAlertCurrency>(
-      json['currency'] != null ? OrganizationSpendAlertCurrency.fromJson(json['currency'] as String) : null,
-      'currency',
-    ),
-    interval: sdkRequired<OrganizationSpendAlertInterval>(
-      json['interval'] != null ? OrganizationSpendAlertInterval.fromJson(json['interval'] as String) : null,
-      'interval',
-    ),
-    notificationChannel: sdkRequired<SpendAlertNotificationChannel>(
-      json['notification_channel'] != null ? SpendAlertNotificationChannel.fromJson(
-        json['notification_channel'] as Map<String, dynamic>
-      ) : null,
-      'notification_channel',
-    ),
-  ), json);
+  factory OrganizationSpendAlert.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OrganizationSpendAlert(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            object: sdkRequired<OrganizationSpendAlertObject>(
+              json['object'] != null
+                  ? OrganizationSpendAlertObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            thresholdAmount: sdkRequired<int>(
+                (json['threshold_amount'] as num?)?.toInt(),
+                'threshold_amount'),
+            currency: sdkRequired<OrganizationSpendAlertCurrency>(
+              json['currency'] != null
+                  ? OrganizationSpendAlertCurrency.fromJson(
+                      json['currency'] as String)
+                  : null,
+              'currency',
+            ),
+            interval: sdkRequired<OrganizationSpendAlertInterval>(
+              json['interval'] != null
+                  ? OrganizationSpendAlertInterval.fromJson(
+                      json['interval'] as String)
+                  : null,
+              'interval',
+            ),
+            notificationChannel: sdkRequired<SpendAlertNotificationChannel>(
+              json['notification_channel'] != null
+                  ? SpendAlertNotificationChannel.fromJson(
+                      json['notification_channel'] as Map<String, dynamic>)
+                  : null,
+              'notification_channel',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'object': object.toJson(),
-    'threshold_amount': thresholdAmount,
-    'currency': currency.toJson(),
-    'interval': interval.toJson(),
-    'notification_channel': notificationChannel.toJson(),
-  };
+        'id': id,
+        'object': object.toJson(),
+        'threshold_amount': thresholdAmount,
+        'currency': currency.toJson(),
+        'interval': interval.toJson(),
+        'notification_channel': notificationChannel.toJson(),
+      };
 }
 
 /// Represents a spend alert configured at the project level.
 class ProjectSpendAlert implements SdkJsonModel {
   /// The identifier, which can be referenced in API endpoints.
   final String id;
+
   /// The object type, which is always `project.spend_alert`.
   final ProjectSpendAlertObject object;
+
   /// The alert threshold amount, in cents.
   final int thresholdAmount;
+
   /// The currency for the threshold amount.
   final ProjectSpendAlertCurrency currency;
+
   /// The time interval for evaluating spend against the threshold.
   final ProjectSpendAlertInterval interval;
+
   /// Email notification settings for a spend alert.
   final SpendAlertNotificationChannel notificationChannel;
 
@@ -197,60 +257,88 @@ class ProjectSpendAlert implements SdkJsonModel {
     Object? currency = sdkOmittedValue,
     Object? interval = sdkOmittedValue,
     Object? notificationChannel = sdkOmittedValue,
-  }) => ProjectSpendAlert(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    object: identical(object, sdkOmittedValue) ? this.object : object as ProjectSpendAlertObject,
-    thresholdAmount: identical(thresholdAmount, sdkOmittedValue) ? this.thresholdAmount : thresholdAmount as int,
-    currency: identical(currency, sdkOmittedValue) ? this.currency : currency as ProjectSpendAlertCurrency,
-    interval: identical(interval, sdkOmittedValue) ? this.interval : interval as ProjectSpendAlertInterval,
-    notificationChannel: identical(
-      notificationChannel,
-      sdkOmittedValue,
-    ) ? this.notificationChannel : notificationChannel as SpendAlertNotificationChannel,
-  );
+  }) =>
+      ProjectSpendAlert(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as ProjectSpendAlertObject,
+        thresholdAmount: identical(thresholdAmount, sdkOmittedValue)
+            ? this.thresholdAmount
+            : thresholdAmount as int,
+        currency: identical(currency, sdkOmittedValue)
+            ? this.currency
+            : currency as ProjectSpendAlertCurrency,
+        interval: identical(interval, sdkOmittedValue)
+            ? this.interval
+            : interval as ProjectSpendAlertInterval,
+        notificationChannel: identical(
+          notificationChannel,
+          sdkOmittedValue,
+        )
+            ? this.notificationChannel
+            : notificationChannel as SpendAlertNotificationChannel,
+      );
 
-  factory ProjectSpendAlert.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ProjectSpendAlert(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    object: sdkRequired<ProjectSpendAlertObject>(
-      json['object'] != null ? ProjectSpendAlertObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    thresholdAmount: sdkRequired<int>((json['threshold_amount'] as num?)?.toInt(), 'threshold_amount'),
-    currency: sdkRequired<ProjectSpendAlertCurrency>(
-      json['currency'] != null ? ProjectSpendAlertCurrency.fromJson(json['currency'] as String) : null,
-      'currency',
-    ),
-    interval: sdkRequired<ProjectSpendAlertInterval>(
-      json['interval'] != null ? ProjectSpendAlertInterval.fromJson(json['interval'] as String) : null,
-      'interval',
-    ),
-    notificationChannel: sdkRequired<SpendAlertNotificationChannel>(
-      json['notification_channel'] != null ? SpendAlertNotificationChannel.fromJson(
-        json['notification_channel'] as Map<String, dynamic>
-      ) : null,
-      'notification_channel',
-    ),
-  ), json);
+  factory ProjectSpendAlert.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ProjectSpendAlert(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            object: sdkRequired<ProjectSpendAlertObject>(
+              json['object'] != null
+                  ? ProjectSpendAlertObject.fromJson(json['object'] as String)
+                  : null,
+              'object',
+            ),
+            thresholdAmount: sdkRequired<int>(
+                (json['threshold_amount'] as num?)?.toInt(),
+                'threshold_amount'),
+            currency: sdkRequired<ProjectSpendAlertCurrency>(
+              json['currency'] != null
+                  ? ProjectSpendAlertCurrency.fromJson(
+                      json['currency'] as String)
+                  : null,
+              'currency',
+            ),
+            interval: sdkRequired<ProjectSpendAlertInterval>(
+              json['interval'] != null
+                  ? ProjectSpendAlertInterval.fromJson(
+                      json['interval'] as String)
+                  : null,
+              'interval',
+            ),
+            notificationChannel: sdkRequired<SpendAlertNotificationChannel>(
+              json['notification_channel'] != null
+                  ? SpendAlertNotificationChannel.fromJson(
+                      json['notification_channel'] as Map<String, dynamic>)
+                  : null,
+              'notification_channel',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'object': object.toJson(),
-    'threshold_amount': thresholdAmount,
-    'currency': currency.toJson(),
-    'interval': interval.toJson(),
-    'notification_channel': notificationChannel.toJson(),
-  };
+        'id': id,
+        'object': object.toJson(),
+        'threshold_amount': thresholdAmount,
+        'currency': currency.toJson(),
+        'interval': interval.toJson(),
+        'notification_channel': notificationChannel.toJson(),
+      };
 }
 
 /// Email notification settings for a spend alert.
 class SpendAlertNotificationChannel implements SdkJsonModel {
   /// The notification channel type. Currently only `email` is supported.
   final SpendAlertNotificationChannelType type;
+
   /// Email addresses that receive the spend alert notification.
   final List<String> recipients;
+
   /// Optional subject prefix for alert emails.
   final String? subjectPrefix;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -271,31 +359,43 @@ class SpendAlertNotificationChannel implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? recipients = sdkOmittedValue,
     Object? subjectPrefix = sdkOmittedValue,
-  }) => SpendAlertNotificationChannel(
-    type: identical(type, sdkOmittedValue) ? this.type : type as SpendAlertNotificationChannelType,
-    recipients: identical(recipients, sdkOmittedValue) ? this.recipients : recipients as List<String>,
-    subjectPrefix: identical(subjectPrefix, sdkOmittedValue) ? this.subjectPrefix : subjectPrefix as String?,
-    clear: clear,
-  );
+  }) =>
+      SpendAlertNotificationChannel(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as SpendAlertNotificationChannelType,
+        recipients: identical(recipients, sdkOmittedValue)
+            ? this.recipients
+            : recipients as List<String>,
+        subjectPrefix: identical(subjectPrefix, sdkOmittedValue)
+            ? this.subjectPrefix
+            : subjectPrefix as String?,
+        clear: clear,
+      );
 
   factory SpendAlertNotificationChannel.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SpendAlertNotificationChannel(
-    type: sdkRequired<SpendAlertNotificationChannelType>(
-      json['type'] != null ? SpendAlertNotificationChannelType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    recipients: sdkRequired<List<String>>(
-      (json['recipients'] as List?)?.map((e) => e as String).toList(),
-      'recipients',
-    ),
-    subjectPrefix: json['subject_prefix'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          SpendAlertNotificationChannel(
+            type: sdkRequired<SpendAlertNotificationChannelType>(
+              json['type'] != null
+                  ? SpendAlertNotificationChannelType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            recipients: sdkRequired<List<String>>(
+              (json['recipients'] as List?)?.map((e) => e as String).toList(),
+              'recipients',
+            ),
+            subjectPrefix: json['subject_prefix'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'subject_prefix'}),
-    'type': type.toJson(),
-    'recipients': recipients,
-    if (subjectPrefix case final value?) 'subject_prefix': value,
-  };
+        ...sdkClearedFields(clear, const {'subject_prefix'}),
+        'type': type.toJson(),
+        'recipients': recipients,
+        if (subjectPrefix case final value?) 'subject_prefix': value,
+      };
 }

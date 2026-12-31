@@ -8,35 +8,50 @@ part of 'items.dart';
 class TaskGroupTask implements SdkJsonModel {
   /// Subtype for the grouped task.
   final TaskType type;
+
   /// Required `string` value serialized in the `heading` wire field.
   final String? heading;
+
   /// Required `string` value serialized in the `summary` wire field.
   final String? summary;
 
-  const TaskGroupTask({required this.type, required this.heading, required this.summary});
+  const TaskGroupTask(
+      {required this.type, required this.heading, required this.summary});
 
-  TaskGroupTask Function({TaskType type, String? heading, String? summary}) get copyWith => _copyWith;
+  TaskGroupTask Function({TaskType type, String? heading, String? summary})
+      get copyWith => _copyWith;
 
   TaskGroupTask _copyWith({
     Object? type = sdkOmittedValue,
     Object? heading = sdkOmittedValue,
     Object? summary = sdkOmittedValue,
-  }) => TaskGroupTask(
-    type: identical(type, sdkOmittedValue) ? this.type : type as TaskType,
-    heading: identical(heading, sdkOmittedValue) ? this.heading : heading as String?,
-    summary: identical(summary, sdkOmittedValue) ? this.summary : summary as String?,
-  );
+  }) =>
+      TaskGroupTask(
+        type: identical(type, sdkOmittedValue) ? this.type : type as TaskType,
+        heading: identical(heading, sdkOmittedValue)
+            ? this.heading
+            : heading as String?,
+        summary: identical(summary, sdkOmittedValue)
+            ? this.summary
+            : summary as String?,
+      );
 
-  factory TaskGroupTask.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TaskGroupTask(
-    type: sdkRequired<TaskType>(json['type'] != null ? TaskType.fromJson(json['type'] as String) : null, 'type'),
-    heading: json['heading'] as String?,
-    summary: json['summary'] as String?,
-  ), json);
+  factory TaskGroupTask.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      TaskGroupTask(
+        type: sdkRequired<TaskType>(
+            json['type'] != null
+                ? TaskType.fromJson(json['type'] as String)
+                : null,
+            'type'),
+        heading: json['heading'] as String?,
+        summary: json['summary'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'heading': heading,
-    'summary': summary,
-  };
+        'type': type.toJson(),
+        'heading': heading,
+        'summary': summary,
+      };
 }

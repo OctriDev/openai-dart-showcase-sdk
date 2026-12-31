@@ -7,7 +7,9 @@ part of 'fine_tuning_fine.dart';
 sealed class FineTuningJobFinishedAt extends SdkUnion {
   const FineTuningJobFinishedAt();
   factory FineTuningJobFinishedAt.fromJson(Object? json) {
-    if (json is num) { return FineTuningJobFinishedAtInt(json.toInt()); }
+    if (json is num) {
+      return FineTuningJobFinishedAtInt(json.toInt());
+    }
     throw FormatException("No variant matched for FineTuningJobFinishedAt");
   }
 }
@@ -15,7 +17,8 @@ sealed class FineTuningJobFinishedAt extends SdkUnion {
 final class FineTuningJobFinishedAtInt extends FineTuningJobFinishedAt {
   final int value;
   const FineTuningJobFinishedAtInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// The hyperparameters used for the fine-tuning job. This value will only be returned when running `supervised` jobs.
@@ -23,14 +26,18 @@ class FineTuningJobHyperparameters implements SdkJsonModel {
   /// Number of examples in each batch. A larger batch size means that model parameters
   /// are updated less frequently, but with lower variance.
   final FineTuningJobHyperparametersBatchSize? batchSize;
+
   /// Scaling factor for the learning rate. A smaller learning rate may be useful to avoid
   /// overfitting.
-  final FineTuningJobHyperparametersLearningRateMultiplier? learningRateMultiplier;
+  final FineTuningJobHyperparametersLearningRateMultiplier?
+      learningRateMultiplier;
+
   /// The number of epochs to train the model for. An epoch refers to one full cycle
   /// through the training dataset.
   final FineTuningJobHyperparametersNEpochs? nEpochs;
 
-  const FineTuningJobHyperparameters({this.batchSize, this.learningRateMultiplier, this.nEpochs});
+  const FineTuningJobHyperparameters(
+      {this.batchSize, this.learningRateMultiplier, this.nEpochs});
 
   FineTuningJobHyperparameters Function({
     FineTuningJobHyperparametersBatchSize? batchSize,
@@ -42,90 +49,130 @@ class FineTuningJobHyperparameters implements SdkJsonModel {
     Object? batchSize = sdkOmittedValue,
     Object? learningRateMultiplier = sdkOmittedValue,
     Object? nEpochs = sdkOmittedValue,
-  }) => FineTuningJobHyperparameters(
-    batchSize: identical(
-      batchSize,
-      sdkOmittedValue,
-    ) ? this.batchSize : batchSize as FineTuningJobHyperparametersBatchSize?,
-    learningRateMultiplier: identical(
-      learningRateMultiplier,
-      sdkOmittedValue,
-    ) ? this.learningRateMultiplier : learningRateMultiplier as FineTuningJobHyperparametersLearningRateMultiplier?,
-    nEpochs: identical(nEpochs, sdkOmittedValue) ? this.nEpochs : nEpochs as FineTuningJobHyperparametersNEpochs?,
-  );
+  }) =>
+      FineTuningJobHyperparameters(
+        batchSize: identical(
+          batchSize,
+          sdkOmittedValue,
+        )
+            ? this.batchSize
+            : batchSize as FineTuningJobHyperparametersBatchSize?,
+        learningRateMultiplier: identical(
+          learningRateMultiplier,
+          sdkOmittedValue,
+        )
+            ? this.learningRateMultiplier
+            : learningRateMultiplier
+                as FineTuningJobHyperparametersLearningRateMultiplier?,
+        nEpochs: identical(nEpochs, sdkOmittedValue)
+            ? this.nEpochs
+            : nEpochs as FineTuningJobHyperparametersNEpochs?,
+      );
 
   factory FineTuningJobHyperparameters.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(FineTuningJobHyperparameters(
-    batchSize: json['batch_size'] != null ? FineTuningJobHyperparametersBatchSize.fromJson(json['batch_size']) : null,
-    learningRateMultiplier: json['learning_rate_multiplier'] != null
-      ? FineTuningJobHyperparametersLearningRateMultiplier.fromJson(json['learning_rate_multiplier'])
-      : null,
-    nEpochs: json['n_epochs'] != null ? FineTuningJobHyperparametersNEpochs.fromJson(json['n_epochs']) : null,
-  ), json);
+      sdkKeepRawJson(
+          FineTuningJobHyperparameters(
+            batchSize: json['batch_size'] != null
+                ? FineTuningJobHyperparametersBatchSize.fromJson(
+                    json['batch_size'])
+                : null,
+            learningRateMultiplier: json['learning_rate_multiplier'] != null
+                ? FineTuningJobHyperparametersLearningRateMultiplier.fromJson(
+                    json['learning_rate_multiplier'])
+                : null,
+            nEpochs: json['n_epochs'] != null
+                ? FineTuningJobHyperparametersNEpochs.fromJson(json['n_epochs'])
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (batchSize case final value?) 'batch_size': value.toJson(),
-    if (learningRateMultiplier case final value?) 'learning_rate_multiplier': value.toJson(),
-    if (nEpochs case final value?) 'n_epochs': value.toJson(),
-  };
+        if (batchSize case final value?) 'batch_size': value.toJson(),
+        if (learningRateMultiplier case final value?)
+          'learning_rate_multiplier': value.toJson(),
+        if (nEpochs case final value?) 'n_epochs': value.toJson(),
+      };
 }
 
 sealed class FineTuningJobEstimatedFinish extends SdkUnion {
   const FineTuningJobEstimatedFinish();
   factory FineTuningJobEstimatedFinish.fromJson(Object? json) {
-    if (json is num) { return FineTuningJobEstimatedFinishInt(json.toInt()); }
-    throw FormatException("No variant matched for FineTuningJobEstimatedFinish");
+    if (json is num) {
+      return FineTuningJobEstimatedFinishInt(json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for FineTuningJobEstimatedFinish");
   }
 }
 
-final class FineTuningJobEstimatedFinishInt extends FineTuningJobEstimatedFinish {
+final class FineTuningJobEstimatedFinishInt
+    extends FineTuningJobEstimatedFinish {
   final int value;
   const FineTuningJobEstimatedFinishInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// The `fine_tuning.job` object represents a fine-tuning job that has been created through the API.
 class FineTuningJob implements SdkJsonModel {
   /// The object identifier, which can be referenced in the API endpoints.
   final String id;
+
   /// The Unix timestamp (in seconds) for when the fine-tuning job was created.
   final int createdAt;
+
   /// Required API value serialized in the `error` wire field.
   final FineTuningJobError? error;
+
   /// Required `string` value serialized in the `fine_tuned_model` wire field.
   final String? fineTunedModel;
+
   /// Required API value serialized in the `finished_at` wire field.
   final int? finishedAt;
+
   /// The hyperparameters used for the fine-tuning job. This value will only be returned when running `supervised` jobs.
   final FineTuningJobHyperparameters? hyperparameters;
+
   /// The base model that is being fine-tuned.
   final String model;
+
   /// The object type, which is always "fine_tuning.job".
   final FineTuningJobObject object;
+
   /// The organization that owns the fine-tuning job.
   final String organizationId;
+
   /// The compiled results file ID(s) for the fine-tuning job. You can retrieve the results with the [Files
   /// API](https://developers.openai.com/api/reference/resources/files/methods/content).
   final List<String> resultFiles;
+
   /// The current status of the fine-tuning job, which can be `validating_files`, `queued`, `running`, `pausing`,
   /// `paused`, `succeeded`, `failed`, or `cancelled`.
   final FineTuningJobStatus status;
+
   /// Required `integer` value serialized in the `trained_tokens` wire field.
   final int? trainedTokens;
+
   /// The file ID used for training. You can retrieve the training data with the [Files
   /// API](https://developers.openai.com/api/reference/resources/files/methods/content).
   final String trainingFile;
+
   /// Required `string` value serialized in the `validation_file` wire field.
   final String? validationFile;
+
   /// A list of integrations to enable for this fine-tuning job.
   final List<FineTuningIntegration>? integrations;
+
   /// The seed used for the fine-tuning job.
   final int? seed;
+
   /// Optional API value serialized in the `estimated_finish` wire field.
   final int? estimatedFinish;
+
   /// Optional API value serialized in the `method` wire field.
   final FineTuneMethod? method;
+
   /// Set of 16 key-value pairs that can be attached to an object. This can be
   /// useful for storing additional information about the object in a structured
   /// format, and querying for objects via API or the dashboard.
@@ -197,89 +244,141 @@ class FineTuningJob implements SdkJsonModel {
     Object? estimatedFinish = sdkOmittedValue,
     Object? method = sdkOmittedValue,
     Object? metadata = sdkOmittedValue,
-  }) => FineTuningJob(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int,
-    error: identical(error, sdkOmittedValue) ? this.error : error as FineTuningJobError?,
-    fineTunedModel: identical(fineTunedModel, sdkOmittedValue) ? this.fineTunedModel : fineTunedModel as String?,
-    finishedAt: identical(finishedAt, sdkOmittedValue) ? this.finishedAt : finishedAt as int?,
-    hyperparameters: identical(
-      hyperparameters,
-      sdkOmittedValue,
-    ) ? this.hyperparameters : hyperparameters as FineTuningJobHyperparameters?,
-    model: identical(model, sdkOmittedValue) ? this.model : model as String,
-    object: identical(object, sdkOmittedValue) ? this.object : object as FineTuningJobObject,
-    organizationId: identical(organizationId, sdkOmittedValue) ? this.organizationId : organizationId as String,
-    resultFiles: identical(resultFiles, sdkOmittedValue) ? this.resultFiles : resultFiles as List<String>,
-    status: identical(status, sdkOmittedValue) ? this.status : status as FineTuningJobStatus,
-    trainedTokens: identical(trainedTokens, sdkOmittedValue) ? this.trainedTokens : trainedTokens as int?,
-    trainingFile: identical(trainingFile, sdkOmittedValue) ? this.trainingFile : trainingFile as String,
-    validationFile: identical(validationFile, sdkOmittedValue) ? this.validationFile : validationFile as String?,
-    integrations: identical(
-      integrations,
-      sdkOmittedValue,
-    ) ? this.integrations : integrations as List<FineTuningIntegration>?,
-    seed: identical(seed, sdkOmittedValue) ? this.seed : seed as int?,
-    estimatedFinish: identical(estimatedFinish, sdkOmittedValue) ? this.estimatedFinish : estimatedFinish as int?,
-    method: identical(method, sdkOmittedValue) ? this.method : method as FineTuneMethod?,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as Map<String, dynamic>?,
-  );
+  }) =>
+      FineTuningJob(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int,
+        error: identical(error, sdkOmittedValue)
+            ? this.error
+            : error as FineTuningJobError?,
+        fineTunedModel: identical(fineTunedModel, sdkOmittedValue)
+            ? this.fineTunedModel
+            : fineTunedModel as String?,
+        finishedAt: identical(finishedAt, sdkOmittedValue)
+            ? this.finishedAt
+            : finishedAt as int?,
+        hyperparameters: identical(
+          hyperparameters,
+          sdkOmittedValue,
+        )
+            ? this.hyperparameters
+            : hyperparameters as FineTuningJobHyperparameters?,
+        model: identical(model, sdkOmittedValue) ? this.model : model as String,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as FineTuningJobObject,
+        organizationId: identical(organizationId, sdkOmittedValue)
+            ? this.organizationId
+            : organizationId as String,
+        resultFiles: identical(resultFiles, sdkOmittedValue)
+            ? this.resultFiles
+            : resultFiles as List<String>,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as FineTuningJobStatus,
+        trainedTokens: identical(trainedTokens, sdkOmittedValue)
+            ? this.trainedTokens
+            : trainedTokens as int?,
+        trainingFile: identical(trainingFile, sdkOmittedValue)
+            ? this.trainingFile
+            : trainingFile as String,
+        validationFile: identical(validationFile, sdkOmittedValue)
+            ? this.validationFile
+            : validationFile as String?,
+        integrations: identical(
+          integrations,
+          sdkOmittedValue,
+        )
+            ? this.integrations
+            : integrations as List<FineTuningIntegration>?,
+        seed: identical(seed, sdkOmittedValue) ? this.seed : seed as int?,
+        estimatedFinish: identical(estimatedFinish, sdkOmittedValue)
+            ? this.estimatedFinish
+            : estimatedFinish as int?,
+        method: identical(method, sdkOmittedValue)
+            ? this.method
+            : method as FineTuneMethod?,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as Map<String, dynamic>?,
+      );
 
-  factory FineTuningJob.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(FineTuningJob(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    createdAt: sdkRequired<int>((json['created_at'] as num?)?.toInt(), 'created_at'),
-    error: json['error'] != null ? FineTuningJobError.fromJson(json['error']) : null,
-    fineTunedModel: json['fine_tuned_model'] as String?,
-    finishedAt: (json['finished_at'] as num?)?.toInt(),
-    hyperparameters: json['hyperparameters'] != null ? FineTuningJobHyperparameters.fromJson(
-      json['hyperparameters'] as Map<String, dynamic>
-    ) : null,
-    model: sdkRequired<String>(json['model'] as String?, 'model'),
-    object: sdkRequired<FineTuningJobObject>(
-      json['object'] != null ? FineTuningJobObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    organizationId: sdkRequired<String>(json['organization_id'] as String?, 'organization_id'),
-    resultFiles: sdkRequired<List<String>>(
-      (json['result_files'] as List?)?.map((e) => e as String).toList(),
-      'result_files',
-    ),
-    status: sdkRequired<FineTuningJobStatus>(
-      json['status'] != null ? FineTuningJobStatus.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    trainedTokens: (json['trained_tokens'] as num?)?.toInt(),
-    trainingFile: sdkRequired<String>(json['training_file'] as String?, 'training_file'),
-    validationFile: json['validation_file'] as String?,
-    integrations: (json['integrations'] as List?)?.map(
-      (e) => FineTuningIntegration.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    seed: (json['seed'] as num?)?.toInt(),
-    estimatedFinish: (json['estimated_finish'] as num?)?.toInt(),
-    method: json['method'] != null ? FineTuneMethod.fromJson(json['method'] as Map<String, dynamic>) : null,
-    metadata: json['metadata'] == null ? null : json['metadata'] as Map<String, dynamic>,
-  ), json);
+  factory FineTuningJob.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      FineTuningJob(
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        createdAt: sdkRequired<int>(
+            (json['created_at'] as num?)?.toInt(), 'created_at'),
+        error: json['error'] != null
+            ? FineTuningJobError.fromJson(json['error'])
+            : null,
+        fineTunedModel: json['fine_tuned_model'] as String?,
+        finishedAt: (json['finished_at'] as num?)?.toInt(),
+        hyperparameters: json['hyperparameters'] != null
+            ? FineTuningJobHyperparameters.fromJson(
+                json['hyperparameters'] as Map<String, dynamic>)
+            : null,
+        model: sdkRequired<String>(json['model'] as String?, 'model'),
+        object: sdkRequired<FineTuningJobObject>(
+          json['object'] != null
+              ? FineTuningJobObject.fromJson(json['object'] as String)
+              : null,
+          'object',
+        ),
+        organizationId: sdkRequired<String>(
+            json['organization_id'] as String?, 'organization_id'),
+        resultFiles: sdkRequired<List<String>>(
+          (json['result_files'] as List?)?.map((e) => e as String).toList(),
+          'result_files',
+        ),
+        status: sdkRequired<FineTuningJobStatus>(
+          json['status'] != null
+              ? FineTuningJobStatus.fromJson(json['status'] as String)
+              : null,
+          'status',
+        ),
+        trainedTokens: (json['trained_tokens'] as num?)?.toInt(),
+        trainingFile: sdkRequired<String>(
+            json['training_file'] as String?, 'training_file'),
+        validationFile: json['validation_file'] as String?,
+        integrations: (json['integrations'] as List?)
+            ?.map((e) =>
+                FineTuningIntegration.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        seed: (json['seed'] as num?)?.toInt(),
+        estimatedFinish: (json['estimated_finish'] as num?)?.toInt(),
+        method: json['method'] != null
+            ? FineTuneMethod.fromJson(json['method'] as Map<String, dynamic>)
+            : null,
+        metadata: json['metadata'] == null
+            ? null
+            : json['metadata'] as Map<String, dynamic>,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'created_at': createdAt,
-    'error': error?.toJson(),
-    'fine_tuned_model': fineTunedModel,
-    'finished_at': finishedAt,
-    if (hyperparameters case final value?) 'hyperparameters': value.toJson(),
-    'model': model,
-    'object': object.toJson(),
-    'organization_id': organizationId,
-    'result_files': resultFiles,
-    'status': status.toJson(),
-    'trained_tokens': trainedTokens,
-    'training_file': trainingFile,
-    'validation_file': validationFile,
-    if (integrations case final value?) 'integrations': value.map((item) => item.toJson()).toList(),
-    'seed': seed,
-    if (estimatedFinish case final value?) 'estimated_finish': value,
-    if (method case final value?) 'method': value.toJson(),
-    if (metadata case final value?) 'metadata': value,
-  };
+        'id': id,
+        'created_at': createdAt,
+        'error': error?.toJson(),
+        'fine_tuned_model': fineTunedModel,
+        'finished_at': finishedAt,
+        if (hyperparameters case final value?)
+          'hyperparameters': value.toJson(),
+        'model': model,
+        'object': object.toJson(),
+        'organization_id': organizationId,
+        'result_files': resultFiles,
+        'status': status.toJson(),
+        'trained_tokens': trainedTokens,
+        'training_file': trainingFile,
+        'validation_file': validationFile,
+        if (integrations case final value?)
+          'integrations': value.map((item) => item.toJson()).toList(),
+        'seed': seed,
+        if (estimatedFinish case final value?) 'estimated_finish': value,
+        if (method case final value?) 'method': value.toJson(),
+        if (metadata case final value?) 'metadata': value,
+      };
 }

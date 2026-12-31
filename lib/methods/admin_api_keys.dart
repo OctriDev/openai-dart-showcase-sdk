@@ -21,44 +21,46 @@ Future<ApiKeyList> listAdminApiKeys(ClientConfig config,
           config: config,
           query: {'after': after, 'order': order, 'limit': limit},
           operationId: 'listAdminApiKeys',
-          fromJsonRaw: (value) => ApiKeyList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiKeyList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Lists organization API keys, including keys associated with projects. Use `after` to continue from a key ID and
 /// `order` to control creation-time sorting. The response includes pagination metadata to help you determine whether
 /// more keys are available.
 ///
 /// List organization API keys
-Stream<AdminApiKey> listAdminApiKeysPaginated(
-  ClientConfig config,
-  {String? after, ListAdminApiKeysOrder? order, int? limit, RequestOptions? requestOptions}
-) async* {
-  await for (
-    final sdkPage in listAdminApiKeysPages(
-      config,
-      after: after,
-      order: order,
-      limit: limit,
-      requestOptions: requestOptions,
-    )
-  ) {
+Stream<AdminApiKey> listAdminApiKeysPaginated(ClientConfig config,
+    {String? after,
+    ListAdminApiKeysOrder? order,
+    int? limit,
+    RequestOptions? requestOptions}) async* {
+  await for (final sdkPage in listAdminApiKeysPages(
+    config,
+    after: after,
+    order: order,
+    limit: limit,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listAdminApiKeysPaginated], each with the answer it came in.
 Stream<SdkPage<ApiKeyList, AdminApiKey>> listAdminApiKeysPages(
-  ClientConfig config,
-  {String? after, ListAdminApiKeysOrder? order, int? limit, RequestOptions? requestOptions}
-) async* {
+    ClientConfig config,
+    {String? after,
+    ListAdminApiKeysOrder? order,
+    int? limit,
+    RequestOptions? requestOptions}) async* {
   var sdkCursor = after;
   while (true) {
     final sdkPage = await listAdminApiKeys(
@@ -78,7 +80,6 @@ Stream<SdkPage<ApiKeyList, AdminApiKey>> listAdminApiKeysPages(
   }
 }
 
-
 /// Creates an organization admin API key. Provide a `name` and, optionally, `expires_in_seconds` to set the key's
 /// lifetime. The response includes the key value, which is returned only once when the key is created.
 ///
@@ -91,7 +92,8 @@ Future<AdminApiKeyCreateResponse> createAdminApiKeys(ClientConfig config,
     int? expiresInSeconds,
     RequestOptions? requestOptions}) async {
   if (expiresInSeconds != null) {
-    validateRange('expires_in_seconds', expiresInSeconds, min: 1, max: 31536000);
+    validateRange('expires_in_seconds', expiresInSeconds,
+        min: 1, max: 31536000);
   }
 
   return (await sdkRequest<AdminApiKeyCreateResponse>(
@@ -102,16 +104,19 @@ Future<AdminApiKeyCreateResponse> createAdminApiKeys(ClientConfig config,
             'expires_in_seconds': SdkUtils.optional(expiresInSeconds)
           },
           operationId: 'createAdminApiKeys',
-          fromJsonRaw: (value) => AdminApiKeyCreateResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AdminApiKeyCreateResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Retrieves details for an organization API key. Use `key_id` to identify the key whose metadata you need. The
 /// response includes the redacted key value, creation and expiration timestamps, last-use time, and owner details.
@@ -119,20 +124,22 @@ Future<AdminApiKeyCreateResponse> createAdminApiKeys(ClientConfig config,
 /// Retrieve a single organization API key
 Future<AdminApiKey> retrieveAdminApiKeys(ClientConfig config,
     {required String keyId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<AdminApiKey>('GET',
+  return (await sdkRequest<AdminApiKey>(
+          'GET',
           '/organization/admin_api_keys'
-'/${SdkUtils.pathSegment('key_id', keyId)}',
+              '/${SdkUtils.pathSegment('key_id', keyId)}',
           config: config,
           operationId: 'retrieveAdminApiKeys',
-          fromJsonRaw: (value) => AdminApiKey.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AdminApiKey.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) =>
+            PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Deletes an organization admin API key. Use `key_id` to identify the key to remove. The response confirms deletion
 /// with the key identifier and a `deleted` flag.
@@ -140,16 +147,19 @@ Future<AdminApiKey> retrieveAdminApiKeys(ClientConfig config,
 /// Delete an organization admin API key
 Future<DeleteAdminApiKeysResponse> deleteAdminApiKeys(ClientConfig config,
     {required String keyId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<DeleteAdminApiKeysResponse>('DELETE',
+  return (await sdkRequest<DeleteAdminApiKeysResponse>(
+          'DELETE',
           '/organization/admin_api_keys'
-'/${SdkUtils.pathSegment('key_id', keyId)}',
+              '/${SdkUtils.pathSegment('key_id', keyId)}',
           config: config,
           operationId: 'deleteAdminApiKeys',
-          fromJsonRaw: (value) => DeleteAdminApiKeysResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => DeleteAdminApiKeysResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) =>
+            PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

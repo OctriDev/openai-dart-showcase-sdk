@@ -5,17 +5,23 @@ part of 'beta_responses.dart';
 
 // beta_responses domain models
 /// Emitted when the code interpreter call is completed.
-class BetaResponsesServerEventBetaResponseCodeInterpreterCallWsCompleted implements SdkJsonModel {
+class BetaResponsesServerEventBetaResponseCodeInterpreterCallWsCompleted
+    implements SdkJsonModel {
   /// The agent that owns this multi-agent streaming event.
   final BetaAgentTag? agent;
+
   /// The type of the event. Always `response.code_interpreter_call.completed`.
   final BetaResponseCodeInterpreterCallCompletedEventType type;
+
   /// The index of the output item in the response for which the code interpreter call is completed.
   final int outputIndex;
+
   /// The unique identifier of the code interpreter tool call item.
   final String itemId;
+
   /// The sequence number of this event, used to order streaming events.
   final int sequenceNumber;
+
   /// The WebSocket lane that emitted this event. This field is present
   /// when the originating `response.create` event supplied a
   /// `stream_id`.
@@ -46,51 +52,80 @@ class BetaResponsesServerEventBetaResponseCodeInterpreterCallWsCompleted impleme
     Object? itemId = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
     Object? streamId = sdkOmittedValue,
-  }) => BetaResponsesServerEventBetaResponseCodeInterpreterCallWsCompleted(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as BetaAgentTag?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaResponseCodeInterpreterCallCompletedEventType,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-    streamId: identical(streamId, sdkOmittedValue) ? this.streamId : streamId as String?,
-  );
+  }) =>
+      BetaResponsesServerEventBetaResponseCodeInterpreterCallWsCompleted(
+        agent: identical(agent, sdkOmittedValue)
+            ? this.agent
+            : agent as BetaAgentTag?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaResponseCodeInterpreterCallCompletedEventType,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+        streamId: identical(streamId, sdkOmittedValue)
+            ? this.streamId
+            : streamId as String?,
+      );
 
-  factory BetaResponsesServerEventBetaResponseCodeInterpreterCallWsCompleted.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaResponsesServerEventBetaResponseCodeInterpreterCallWsCompleted(
-    agent: json['agent'] != null ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>) : null,
-    type: sdkRequired<BetaResponseCodeInterpreterCallCompletedEventType>(
-      json['type'] != null ? BetaResponseCodeInterpreterCallCompletedEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-    streamId: json['stream_id'] as String?,
-  ), json);
+  factory BetaResponsesServerEventBetaResponseCodeInterpreterCallWsCompleted.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponsesServerEventBetaResponseCodeInterpreterCallWsCompleted(
+            agent: json['agent'] != null
+                ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>)
+                : null,
+            type:
+                sdkRequired<BetaResponseCodeInterpreterCallCompletedEventType>(
+              json['type'] != null
+                  ? BetaResponseCodeInterpreterCallCompletedEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+            streamId: json['stream_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (agent case final value?) 'agent': value.toJson(),
-    'type': type.toJson(),
-    'output_index': outputIndex,
-    'item_id': itemId,
-    'sequence_number': sequenceNumber,
-    if (streamId case final value?) 'stream_id': value,
-  };
+        if (agent case final value?) 'agent': value.toJson(),
+        'type': type.toJson(),
+        'output_index': outputIndex,
+        'item_id': itemId,
+        'sequence_number': sequenceNumber,
+        if (streamId case final value?) 'stream_id': value,
+      };
 }
 
 /// Emitted when a code interpreter call is in progress.
-class BetaResponsesServerEventBetaResponseCodeInterpreterCallInWsProgress implements SdkJsonModel {
+class BetaResponsesServerEventBetaResponseCodeInterpreterCallInWsProgress
+    implements SdkJsonModel {
   /// The agent that owns this multi-agent streaming event.
   final BetaAgentTag? agent;
+
   /// The type of the event. Always `response.code_interpreter_call.in_progress`.
   final BetaResponseCodeInterpreterCallInProgressEventType type;
+
   /// The index of the output item in the response for which the code interpreter call is in progress.
   final int outputIndex;
+
   /// The unique identifier of the code interpreter tool call item.
   final String itemId;
+
   /// The sequence number of this event, used to order streaming events.
   final int sequenceNumber;
+
   /// The WebSocket lane that emitted this event. This field is present
   /// when the originating `response.create` event supplied a
   /// `stream_id`.
@@ -114,58 +149,89 @@ class BetaResponsesServerEventBetaResponseCodeInterpreterCallInWsProgress implem
     String? streamId,
   }) get copyWith => _copyWith;
 
-  BetaResponsesServerEventBetaResponseCodeInterpreterCallInWsProgress _copyWith({
+  BetaResponsesServerEventBetaResponseCodeInterpreterCallInWsProgress
+      _copyWith({
     Object? agent = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? outputIndex = sdkOmittedValue,
     Object? itemId = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
     Object? streamId = sdkOmittedValue,
-  }) => BetaResponsesServerEventBetaResponseCodeInterpreterCallInWsProgress(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as BetaAgentTag?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaResponseCodeInterpreterCallInProgressEventType,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-    streamId: identical(streamId, sdkOmittedValue) ? this.streamId : streamId as String?,
-  );
+  }) =>
+          BetaResponsesServerEventBetaResponseCodeInterpreterCallInWsProgress(
+            agent: identical(agent, sdkOmittedValue)
+                ? this.agent
+                : agent as BetaAgentTag?,
+            type: identical(type, sdkOmittedValue)
+                ? this.type
+                : type as BetaResponseCodeInterpreterCallInProgressEventType,
+            outputIndex: identical(outputIndex, sdkOmittedValue)
+                ? this.outputIndex
+                : outputIndex as int,
+            itemId: identical(itemId, sdkOmittedValue)
+                ? this.itemId
+                : itemId as String,
+            sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+                ? this.sequenceNumber
+                : sequenceNumber as int,
+            streamId: identical(streamId, sdkOmittedValue)
+                ? this.streamId
+                : streamId as String?,
+          );
 
-  factory BetaResponsesServerEventBetaResponseCodeInterpreterCallInWsProgress.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaResponsesServerEventBetaResponseCodeInterpreterCallInWsProgress(
-    agent: json['agent'] != null ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>) : null,
-    type: sdkRequired<BetaResponseCodeInterpreterCallInProgressEventType>(
-      json['type'] != null ? BetaResponseCodeInterpreterCallInProgressEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-    streamId: json['stream_id'] as String?,
-  ), json);
+  factory BetaResponsesServerEventBetaResponseCodeInterpreterCallInWsProgress.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponsesServerEventBetaResponseCodeInterpreterCallInWsProgress(
+            agent: json['agent'] != null
+                ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>)
+                : null,
+            type:
+                sdkRequired<BetaResponseCodeInterpreterCallInProgressEventType>(
+              json['type'] != null
+                  ? BetaResponseCodeInterpreterCallInProgressEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+            streamId: json['stream_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (agent case final value?) 'agent': value.toJson(),
-    'type': type.toJson(),
-    'output_index': outputIndex,
-    'item_id': itemId,
-    'sequence_number': sequenceNumber,
-    if (streamId case final value?) 'stream_id': value,
-  };
+        if (agent case final value?) 'agent': value.toJson(),
+        'type': type.toJson(),
+        'output_index': outputIndex,
+        'item_id': itemId,
+        'sequence_number': sequenceNumber,
+        if (streamId case final value?) 'stream_id': value,
+      };
 }
 
 /// Emitted when the code interpreter is actively interpreting the code snippet.
-class BetaResponsesServerEventBetaResponseCodeInterpreterCallWsInterpreting implements SdkJsonModel {
+class BetaResponsesServerEventBetaResponseCodeInterpreterCallWsInterpreting
+    implements SdkJsonModel {
   /// The agent that owns this multi-agent streaming event.
   final BetaAgentTag? agent;
+
   /// The type of the event. Always `response.code_interpreter_call.interpreting`.
   final BetaResponseCodeInterpreterCallInterpretingEventType type;
+
   /// The index of the output item in the response for which the code interpreter is interpreting code.
   final int outputIndex;
+
   /// The unique identifier of the code interpreter tool call item.
   final String itemId;
+
   /// The sequence number of this event, used to order streaming events.
   final int sequenceNumber;
+
   /// The WebSocket lane that emitted this event. This field is present
   /// when the originating `response.create` event supplied a
   /// `stream_id`.
@@ -180,7 +246,8 @@ class BetaResponsesServerEventBetaResponseCodeInterpreterCallWsInterpreting impl
     this.streamId,
   });
 
-  BetaResponsesServerEventBetaResponseCodeInterpreterCallWsInterpreting Function({
+  BetaResponsesServerEventBetaResponseCodeInterpreterCallWsInterpreting
+      Function({
     BetaAgentTag? agent,
     BetaResponseCodeInterpreterCallInterpretingEventType type,
     int outputIndex,
@@ -189,60 +256,89 @@ class BetaResponsesServerEventBetaResponseCodeInterpreterCallWsInterpreting impl
     String? streamId,
   }) get copyWith => _copyWith;
 
-  BetaResponsesServerEventBetaResponseCodeInterpreterCallWsInterpreting _copyWith({
+  BetaResponsesServerEventBetaResponseCodeInterpreterCallWsInterpreting
+      _copyWith({
     Object? agent = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? outputIndex = sdkOmittedValue,
     Object? itemId = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
     Object? streamId = sdkOmittedValue,
-  }) => BetaResponsesServerEventBetaResponseCodeInterpreterCallWsInterpreting(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as BetaAgentTag?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaResponseCodeInterpreterCallInterpretingEventType,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-    streamId: identical(streamId, sdkOmittedValue) ? this.streamId : streamId as String?,
-  );
+  }) =>
+          BetaResponsesServerEventBetaResponseCodeInterpreterCallWsInterpreting(
+            agent: identical(agent, sdkOmittedValue)
+                ? this.agent
+                : agent as BetaAgentTag?,
+            type: identical(type, sdkOmittedValue)
+                ? this.type
+                : type as BetaResponseCodeInterpreterCallInterpretingEventType,
+            outputIndex: identical(outputIndex, sdkOmittedValue)
+                ? this.outputIndex
+                : outputIndex as int,
+            itemId: identical(itemId, sdkOmittedValue)
+                ? this.itemId
+                : itemId as String,
+            sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+                ? this.sequenceNumber
+                : sequenceNumber as int,
+            streamId: identical(streamId, sdkOmittedValue)
+                ? this.streamId
+                : streamId as String?,
+          );
 
-  factory BetaResponsesServerEventBetaResponseCodeInterpreterCallWsInterpreting.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaResponsesServerEventBetaResponseCodeInterpreterCallWsInterpreting(
-    agent: json['agent'] != null ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>) : null,
-    type: sdkRequired<BetaResponseCodeInterpreterCallInterpretingEventType>(
-      json['type'] != null
-        ? BetaResponseCodeInterpreterCallInterpretingEventType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-    streamId: json['stream_id'] as String?,
-  ), json);
+  factory BetaResponsesServerEventBetaResponseCodeInterpreterCallWsInterpreting.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponsesServerEventBetaResponseCodeInterpreterCallWsInterpreting(
+            agent: json['agent'] != null
+                ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>)
+                : null,
+            type: sdkRequired<
+                BetaResponseCodeInterpreterCallInterpretingEventType>(
+              json['type'] != null
+                  ? BetaResponseCodeInterpreterCallInterpretingEventType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+            streamId: json['stream_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (agent case final value?) 'agent': value.toJson(),
-    'type': type.toJson(),
-    'output_index': outputIndex,
-    'item_id': itemId,
-    'sequence_number': sequenceNumber,
-    if (streamId case final value?) 'stream_id': value,
-  };
+        if (agent case final value?) 'agent': value.toJson(),
+        'type': type.toJson(),
+        'output_index': outputIndex,
+        'item_id': itemId,
+        'sequence_number': sequenceNumber,
+        if (streamId case final value?) 'stream_id': value,
+      };
 }
 
 /// Emitted when new summary content is sampled for a compaction trigger. Contains no summary content.
-class BetaResponsesServerEventBetaResponseCompactionWsCompacting implements SdkJsonModel {
+class BetaResponsesServerEventBetaResponseCompactionWsCompacting
+    implements SdkJsonModel {
   /// The type of the event, always `response.compaction.compacting`.
   final BetaResponseCompactionCompactingStreamingEventType type;
+
   /// The sequence number of the event that was emitted.
   final int sequenceNumber;
+
   /// The agent that owns this multi-agent streaming event.
   final BetaAgentTag? agent;
+
   /// The index of the compaction output item.
   final int outputIndex;
+
   /// The ID of the compaction output item.
   final String itemId;
+
   /// The WebSocket lane that emitted this event. This field is present
   /// when the originating `response.create` event supplied a
   /// `stream_id`.
@@ -273,49 +369,76 @@ class BetaResponsesServerEventBetaResponseCompactionWsCompacting implements SdkJ
     Object? outputIndex = sdkOmittedValue,
     Object? itemId = sdkOmittedValue,
     Object? streamId = sdkOmittedValue,
-  }) => BetaResponsesServerEventBetaResponseCompactionWsCompacting(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaResponseCompactionCompactingStreamingEventType,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as BetaAgentTag?,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    streamId: identical(streamId, sdkOmittedValue) ? this.streamId : streamId as String?,
-  );
+  }) =>
+      BetaResponsesServerEventBetaResponseCompactionWsCompacting(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaResponseCompactionCompactingStreamingEventType,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+        agent: identical(agent, sdkOmittedValue)
+            ? this.agent
+            : agent as BetaAgentTag?,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        streamId: identical(streamId, sdkOmittedValue)
+            ? this.streamId
+            : streamId as String?,
+      );
 
-  factory BetaResponsesServerEventBetaResponseCompactionWsCompacting.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaResponsesServerEventBetaResponseCompactionWsCompacting(
-    type: sdkRequired<BetaResponseCompactionCompactingStreamingEventType>(
-      json['type'] != null ? BetaResponseCompactionCompactingStreamingEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-    agent: json['agent'] != null ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>) : null,
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    streamId: json['stream_id'] as String?,
-  ), json);
+  factory BetaResponsesServerEventBetaResponseCompactionWsCompacting.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponsesServerEventBetaResponseCompactionWsCompacting(
+            type:
+                sdkRequired<BetaResponseCompactionCompactingStreamingEventType>(
+              json['type'] != null
+                  ? BetaResponseCompactionCompactingStreamingEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+            agent: json['agent'] != null
+                ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>)
+                : null,
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            streamId: json['stream_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'sequence_number': sequenceNumber,
-    if (agent case final value?) 'agent': value.toJson(),
-    'output_index': outputIndex,
-    'item_id': itemId,
-    if (streamId case final value?) 'stream_id': value,
-  };
+        'type': type.toJson(),
+        'sequence_number': sequenceNumber,
+        if (agent case final value?) 'agent': value.toJson(),
+        'output_index': outputIndex,
+        'item_id': itemId,
+        if (streamId case final value?) 'stream_id': value,
+      };
 }
 
 /// Emitted when the model response is complete.
 class BetaResponsesServerEventBetaResponseWsCompleted implements SdkJsonModel {
   /// The agent that owns this multi-agent streaming event.
   final BetaAgentTag? agent;
+
   /// The type of the event. Always `response.completed`.
   final BetaResponseCompletedEventType type;
+
   /// Properties of the completed response.
   final BetaResponse response;
+
   /// The sequence number for this event.
   final int sequenceNumber;
+
   /// The WebSocket lane that emitted this event. This field is present
   /// when the originating `response.create` event supplied a
   /// `stream_id`.
@@ -343,35 +466,58 @@ class BetaResponsesServerEventBetaResponseWsCompleted implements SdkJsonModel {
     Object? response = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
     Object? streamId = sdkOmittedValue,
-  }) => BetaResponsesServerEventBetaResponseWsCompleted(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as BetaAgentTag?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaResponseCompletedEventType,
-    response: identical(response, sdkOmittedValue) ? this.response : response as BetaResponse,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-    streamId: identical(streamId, sdkOmittedValue) ? this.streamId : streamId as String?,
-  );
+  }) =>
+      BetaResponsesServerEventBetaResponseWsCompleted(
+        agent: identical(agent, sdkOmittedValue)
+            ? this.agent
+            : agent as BetaAgentTag?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaResponseCompletedEventType,
+        response: identical(response, sdkOmittedValue)
+            ? this.response
+            : response as BetaResponse,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+        streamId: identical(streamId, sdkOmittedValue)
+            ? this.streamId
+            : streamId as String?,
+      );
 
-  factory BetaResponsesServerEventBetaResponseWsCompleted.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaResponsesServerEventBetaResponseWsCompleted(
-    agent: json['agent'] != null ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>) : null,
-    type: sdkRequired<BetaResponseCompletedEventType>(
-      json['type'] != null ? BetaResponseCompletedEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    response: sdkRequired<BetaResponse>(
-      json['response'] != null ? BetaResponse.fromJson(json['response'] as Map<String, dynamic>) : null,
-      'response',
-    ),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-    streamId: json['stream_id'] as String?,
-  ), json);
+  factory BetaResponsesServerEventBetaResponseWsCompleted.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponsesServerEventBetaResponseWsCompleted(
+            agent: json['agent'] != null
+                ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>)
+                : null,
+            type: sdkRequired<BetaResponseCompletedEventType>(
+              json['type'] != null
+                  ? BetaResponseCompletedEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            response: sdkRequired<BetaResponse>(
+              json['response'] != null
+                  ? BetaResponse.fromJson(
+                      json['response'] as Map<String, dynamic>)
+                  : null,
+              'response',
+            ),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+            streamId: json['stream_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (agent case final value?) 'agent': value.toJson(),
-    'type': type.toJson(),
-    'response': response.toJson(),
-    'sequence_number': sequenceNumber,
-    if (streamId case final value?) 'stream_id': value,
-  };
+        if (agent case final value?) 'agent': value.toJson(),
+        'type': type.toJson(),
+        'response': response.toJson(),
+        'sequence_number': sequenceNumber,
+        if (streamId case final value?) 'stream_id': value,
+      };
 }

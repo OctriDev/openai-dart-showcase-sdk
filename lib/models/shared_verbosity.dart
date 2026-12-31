@@ -7,7 +7,9 @@ part of 'shared.dart';
 sealed class Verbosity extends SdkUnion {
   const Verbosity();
   factory Verbosity.fromJson(Object? json) {
-    try { return VerbosityPresetModel(VerbosityPreset.fromJson(json as String)); } catch (_) {}
+    try {
+      return VerbosityPresetModel(VerbosityPreset.fromJson(json as String));
+    } catch (_) {}
     throw FormatException("No variant matched for Verbosity");
   }
 }
@@ -15,5 +17,6 @@ sealed class Verbosity extends SdkUnion {
 final class VerbosityPresetModel extends Verbosity {
   final VerbosityPreset value;
   const VerbosityPresetModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

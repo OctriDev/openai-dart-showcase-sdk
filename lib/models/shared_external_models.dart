@@ -8,16 +8,22 @@ part of 'shared_external.dart';
 class ExternalStorageResponse implements SdkJsonModel {
   /// Required enumerated value serialized in the `object` wire field.
   final ExternalStorageResponseObject object;
+
   /// Required `string` value serialized in the `id` wire field.
   final String id;
+
   /// Required `string` value serialized in the `project_id` wire field.
   final String projectId;
+
   /// Required API value serialized in the `provider` wire field.
   final ExternalStorageResponseProvider provider;
+
   /// Required `string` value serialized in the `geography` wire field.
   final String geography;
+
   /// Required enumerated value serialized in the `status` wire field.
   final ExternalStorageStatus status;
+
   /// Required `unixtime`-formatted value serialized in the `created_at` wire field.
   final int createdAt;
 
@@ -49,45 +55,71 @@ class ExternalStorageResponse implements SdkJsonModel {
     Object? geography = sdkOmittedValue,
     Object? status = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
-  }) => ExternalStorageResponse(
-    object: identical(object, sdkOmittedValue) ? this.object : object as ExternalStorageResponseObject,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    projectId: identical(projectId, sdkOmittedValue) ? this.projectId : projectId as String,
-    provider: identical(provider, sdkOmittedValue) ? this.provider : provider as ExternalStorageResponseProvider,
-    geography: identical(geography, sdkOmittedValue) ? this.geography : geography as String,
-    status: identical(status, sdkOmittedValue) ? this.status : status as ExternalStorageStatus,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int,
-  );
+  }) =>
+      ExternalStorageResponse(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as ExternalStorageResponseObject,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        projectId: identical(projectId, sdkOmittedValue)
+            ? this.projectId
+            : projectId as String,
+        provider: identical(provider, sdkOmittedValue)
+            ? this.provider
+            : provider as ExternalStorageResponseProvider,
+        geography: identical(geography, sdkOmittedValue)
+            ? this.geography
+            : geography as String,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as ExternalStorageStatus,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int,
+      );
 
-  factory ExternalStorageResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ExternalStorageResponse(
-    object: sdkRequired<ExternalStorageResponseObject>(
-      json['object'] != null ? ExternalStorageResponseObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    projectId: sdkRequired<String>(json['project_id'] as String?, 'project_id'),
-    provider: sdkRequired<ExternalStorageResponseProvider>(
-      json['provider'] != null ? ExternalStorageResponseProvider.fromJson(json['provider']) : null,
-      'provider',
-    ),
-    geography: sdkRequired<String>(json['geography'] as String?, 'geography'),
-    status: sdkRequired<ExternalStorageStatus>(
-      json['status'] != null ? ExternalStorageStatus.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    createdAt: sdkRequired<int>((json['created_at'] as num?)?.toInt(), 'created_at'),
-  ), json);
+  factory ExternalStorageResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ExternalStorageResponse(
+            object: sdkRequired<ExternalStorageResponseObject>(
+              json['object'] != null
+                  ? ExternalStorageResponseObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            projectId: sdkRequired<String>(
+                json['project_id'] as String?, 'project_id'),
+            provider: sdkRequired<ExternalStorageResponseProvider>(
+              json['provider'] != null
+                  ? ExternalStorageResponseProvider.fromJson(json['provider'])
+                  : null,
+              'provider',
+            ),
+            geography:
+                sdkRequired<String>(json['geography'] as String?, 'geography'),
+            status: sdkRequired<ExternalStorageStatus>(
+              json['status'] != null
+                  ? ExternalStorageStatus.fromJson(json['status'] as String)
+                  : null,
+              'status',
+            ),
+            createdAt: sdkRequired<int>(
+                (json['created_at'] as num?)?.toInt(), 'created_at'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'id': id,
-    'project_id': projectId,
-    'provider': provider.toJson(),
-    'geography': geography,
-    'status': status.toJson(),
-    'created_at': createdAt,
-  };
+        'object': object.toJson(),
+        'id': id,
+        'project_id': projectId,
+        'provider': provider.toJson(),
+        'geography': geography,
+        'status': status.toJson(),
+        'created_at': createdAt,
+      };
 }
 
 sealed class ExternalStorageResponseProvider extends SdkUnion {
@@ -96,95 +128,115 @@ sealed class ExternalStorageResponseProvider extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = AwsExternalStorageProviderResponse.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ExternalStorageResponseProviderAws(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ExternalStorageResponseProviderAws(value);
+        }
       } catch (_) {}
       try {
         final value = AzureExternalStorageProviderResponse.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ExternalStorageResponseProviderAzure(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ExternalStorageResponseProviderAzure(value);
+        }
       } catch (_) {}
       try {
         final value = GcpExternalStorageProviderResponse.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ExternalStorageResponseProviderGcp(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ExternalStorageResponseProviderGcp(value);
+        }
       } catch (_) {}
       try {
         final value = OciExternalStorageProviderResponse.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ExternalStorageResponseProviderOci(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ExternalStorageResponseProviderOci(value);
+        }
       } catch (_) {}
     }
     try {
       return ExternalStorageResponseProviderAws(
-        AwsExternalStorageProviderResponse.fromJson(json as Map<String, dynamic>)
-      );
+          AwsExternalStorageProviderResponse.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ExternalStorageResponseProviderAzure(
-        AzureExternalStorageProviderResponse.fromJson(json as Map<String, dynamic>)
-      );
+          AzureExternalStorageProviderResponse.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ExternalStorageResponseProviderGcp(
-        GcpExternalStorageProviderResponse.fromJson(json as Map<String, dynamic>)
-      );
+          GcpExternalStorageProviderResponse.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ExternalStorageResponseProviderOci(
-        OciExternalStorageProviderResponse.fromJson(json as Map<String, dynamic>)
-      );
+          OciExternalStorageProviderResponse.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "aws",
-        "azure",
-        "gcp",
-        "oci",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "aws",
+          "azure",
+          "gcp",
+          "oci",
+        }.contains(json["type"])) {
       return UnknownExternalStorageResponseProvider(json);
     }
-    throw FormatException("No variant matched for ExternalStorageResponseProvider");
+    throw FormatException(
+        "No variant matched for ExternalStorageResponseProvider");
   }
 }
 
-final class ExternalStorageResponseProviderAws extends ExternalStorageResponseProvider {
+final class ExternalStorageResponseProviderAws
+    extends ExternalStorageResponseProvider {
   final AwsExternalStorageProviderResponse value;
   const ExternalStorageResponseProviderAws(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ExternalStorageResponseProviderAzure extends ExternalStorageResponseProvider {
+final class ExternalStorageResponseProviderAzure
+    extends ExternalStorageResponseProvider {
   final AzureExternalStorageProviderResponse value;
   const ExternalStorageResponseProviderAzure(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ExternalStorageResponseProviderGcp extends ExternalStorageResponseProvider {
+final class ExternalStorageResponseProviderGcp
+    extends ExternalStorageResponseProvider {
   final GcpExternalStorageProviderResponse value;
   const ExternalStorageResponseProviderGcp(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ExternalStorageResponseProviderOci extends ExternalStorageResponseProvider {
+final class ExternalStorageResponseProviderOci
+    extends ExternalStorageResponseProvider {
   final OciExternalStorageProviderResponse value;
   const ExternalStorageResponseProviderOci(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [ExternalStorageResponseProvider] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownExternalStorageResponseProvider extends ExternalStorageResponseProvider {
+final class UnknownExternalStorageResponseProvider
+    extends ExternalStorageResponseProvider {
   final Map<String, dynamic> raw;
   const UnknownExternalStorageResponseProvider(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 /// Typed representation of the `ExternalStorageStatus` API schema.
 final class ExternalStorageStatus {
-
   final String value;
 
   const ExternalStorageStatus._(this.value);
 
-  factory ExternalStorageStatus.fromJson(String value) => ExternalStorageStatus._(value);
+  factory ExternalStorageStatus.fromJson(String value) =>
+      ExternalStorageStatus._(value);
 
   static const pending = ExternalStorageStatus._('pending');
   static const validated = ExternalStorageStatus._('validated');
@@ -193,10 +245,13 @@ final class ExternalStorageStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ExternalStorageStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ExternalStorageStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

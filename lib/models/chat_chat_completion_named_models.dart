@@ -11,33 +11,39 @@ class ChatCompletionNamedToolChoiceFunction implements SdkJsonModel {
 
   const ChatCompletionNamedToolChoiceFunction({required this.name});
 
-  ChatCompletionNamedToolChoiceFunction Function({String name}) get copyWith => _copyWith;
+  ChatCompletionNamedToolChoiceFunction Function({String name}) get copyWith =>
+      _copyWith;
 
   ChatCompletionNamedToolChoiceFunction _copyWith(
-    {Object? name = sdkOmittedValue}
-  ) => ChatCompletionNamedToolChoiceFunction(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-  );
+          {Object? name = sdkOmittedValue}) =>
+      ChatCompletionNamedToolChoiceFunction(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+      );
 
-  factory ChatCompletionNamedToolChoiceFunction.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ChatCompletionNamedToolChoiceFunction(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-  ), json);
+  factory ChatCompletionNamedToolChoiceFunction.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ChatCompletionNamedToolChoiceFunction(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-  };
+        'name': name,
+      };
 }
 
 /// Specifies a tool the model should use. Use to force the model to call a specific function.
 class ChatCompletionNamedToolChoice implements SdkJsonModel {
   /// For function calling, the type is always `function`.
   final ChatCompletionNamedToolChoiceType type;
+
   /// Required object value serialized in the `function` wire field.
   final ChatCompletionNamedToolChoiceFunction function;
 
-  const ChatCompletionNamedToolChoice({required this.type, required this.function});
+  const ChatCompletionNamedToolChoice(
+      {required this.type, required this.function});
 
   ChatCompletionNamedToolChoice Function({
     ChatCompletionNamedToolChoiceType type,
@@ -47,30 +53,41 @@ class ChatCompletionNamedToolChoice implements SdkJsonModel {
   ChatCompletionNamedToolChoice _copyWith({
     Object? type = sdkOmittedValue,
     Object? function = sdkOmittedValue,
-  }) => ChatCompletionNamedToolChoice(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ChatCompletionNamedToolChoiceType,
-    function: identical(function, sdkOmittedValue) ? this.function : function as ChatCompletionNamedToolChoiceFunction,
-  );
+  }) =>
+      ChatCompletionNamedToolChoice(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ChatCompletionNamedToolChoiceType,
+        function: identical(function, sdkOmittedValue)
+            ? this.function
+            : function as ChatCompletionNamedToolChoiceFunction,
+      );
 
   factory ChatCompletionNamedToolChoice.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ChatCompletionNamedToolChoice(
-    type: sdkRequired<ChatCompletionNamedToolChoiceType>(
-      json['type'] != null ? ChatCompletionNamedToolChoiceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    function: sdkRequired<ChatCompletionNamedToolChoiceFunction>(
-      json['function'] != null ? ChatCompletionNamedToolChoiceFunction.fromJson(
-        json['function'] as Map<String, dynamic>
-      ) : null,
-      'function',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          ChatCompletionNamedToolChoice(
+            type: sdkRequired<ChatCompletionNamedToolChoiceType>(
+              json['type'] != null
+                  ? ChatCompletionNamedToolChoiceType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            function: sdkRequired<ChatCompletionNamedToolChoiceFunction>(
+              json['function'] != null
+                  ? ChatCompletionNamedToolChoiceFunction.fromJson(
+                      json['function'] as Map<String, dynamic>)
+                  : null,
+              'function',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'function': function.toJson(),
-  };
+        'type': type.toJson(),
+        'function': function.toJson(),
+      };
 }
 
 /// Required object value serialized in the `custom` wire field.
@@ -80,33 +97,39 @@ class ChatCompletionNamedToolChoiceCustomCustom implements SdkJsonModel {
 
   const ChatCompletionNamedToolChoiceCustomCustom({required this.name});
 
-  ChatCompletionNamedToolChoiceCustomCustom Function({String name}) get copyWith => _copyWith;
+  ChatCompletionNamedToolChoiceCustomCustom Function({String name})
+      get copyWith => _copyWith;
 
   ChatCompletionNamedToolChoiceCustomCustom _copyWith(
-    {Object? name = sdkOmittedValue}
-  ) => ChatCompletionNamedToolChoiceCustomCustom(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-  );
+          {Object? name = sdkOmittedValue}) =>
+      ChatCompletionNamedToolChoiceCustomCustom(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+      );
 
-  factory ChatCompletionNamedToolChoiceCustomCustom.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ChatCompletionNamedToolChoiceCustomCustom(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-  ), json);
+  factory ChatCompletionNamedToolChoiceCustomCustom.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ChatCompletionNamedToolChoiceCustomCustom(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-  };
+        'name': name,
+      };
 }
 
 /// Specifies a tool the model should use. Use to force the model to call a specific custom tool.
 class ChatCompletionNamedToolChoiceCustom implements SdkJsonModel {
   /// For custom tool calling, the type is always `custom`.
   final ChatCompletionNamedToolChoiceCustomType type;
+
   /// Required object value serialized in the `custom` wire field.
   final ChatCompletionNamedToolChoiceCustomCustom custom;
 
-  const ChatCompletionNamedToolChoiceCustom({required this.type, required this.custom});
+  const ChatCompletionNamedToolChoiceCustom(
+      {required this.type, required this.custom});
 
   ChatCompletionNamedToolChoiceCustom Function({
     ChatCompletionNamedToolChoiceCustomType type,
@@ -116,28 +139,40 @@ class ChatCompletionNamedToolChoiceCustom implements SdkJsonModel {
   ChatCompletionNamedToolChoiceCustom _copyWith({
     Object? type = sdkOmittedValue,
     Object? custom = sdkOmittedValue,
-  }) => ChatCompletionNamedToolChoiceCustom(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ChatCompletionNamedToolChoiceCustomType,
-    custom: identical(custom, sdkOmittedValue) ? this.custom : custom as ChatCompletionNamedToolChoiceCustomCustom,
-  );
+  }) =>
+      ChatCompletionNamedToolChoiceCustom(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ChatCompletionNamedToolChoiceCustomType,
+        custom: identical(custom, sdkOmittedValue)
+            ? this.custom
+            : custom as ChatCompletionNamedToolChoiceCustomCustom,
+      );
 
-  factory ChatCompletionNamedToolChoiceCustom.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ChatCompletionNamedToolChoiceCustom(
-    type: sdkRequired<ChatCompletionNamedToolChoiceCustomType>(
-      json['type'] != null ? ChatCompletionNamedToolChoiceCustomType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    custom: sdkRequired<ChatCompletionNamedToolChoiceCustomCustom>(
-      json['custom'] != null
-        ? ChatCompletionNamedToolChoiceCustomCustom.fromJson(json['custom'] as Map<String, dynamic>)
-        : null,
-      'custom',
-    ),
-  ), json);
+  factory ChatCompletionNamedToolChoiceCustom.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ChatCompletionNamedToolChoiceCustom(
+            type: sdkRequired<ChatCompletionNamedToolChoiceCustomType>(
+              json['type'] != null
+                  ? ChatCompletionNamedToolChoiceCustomType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            custom: sdkRequired<ChatCompletionNamedToolChoiceCustomCustom>(
+              json['custom'] != null
+                  ? ChatCompletionNamedToolChoiceCustomCustom.fromJson(
+                      json['custom'] as Map<String, dynamic>)
+                  : null,
+              'custom',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'custom': custom.toJson(),
-  };
+        'type': type.toJson(),
+        'custom': custom.toJson(),
+      };
 }

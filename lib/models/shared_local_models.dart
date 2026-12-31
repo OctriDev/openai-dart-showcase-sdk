@@ -8,6 +8,7 @@ part of 'shared_local.dart';
 class LocalEnvironmentParam implements SdkJsonModel {
   /// Use a local computer environment.
   final LocalEnvironmentParamType type;
+
   /// An optional list of skills.
   final List<LocalSkillParam>? skills;
 
@@ -21,24 +22,38 @@ class LocalEnvironmentParam implements SdkJsonModel {
   LocalEnvironmentParam _copyWith({
     Object? type = sdkOmittedValue,
     Object? skills = sdkOmittedValue,
-  }) => LocalEnvironmentParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as LocalEnvironmentParamType,
-    skills: identical(skills, sdkOmittedValue) ? this.skills : skills as List<LocalSkillParam>?,
-  );
+  }) =>
+      LocalEnvironmentParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LocalEnvironmentParamType,
+        skills: identical(skills, sdkOmittedValue)
+            ? this.skills
+            : skills as List<LocalSkillParam>?,
+      );
 
-  factory LocalEnvironmentParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LocalEnvironmentParam(
-    type: sdkRequired<LocalEnvironmentParamType>(
-      json['type'] != null ? LocalEnvironmentParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    skills: (json['skills'] as List?)?.map((e) => LocalSkillParam.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory LocalEnvironmentParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LocalEnvironmentParam(
+            type: sdkRequired<LocalEnvironmentParamType>(
+              json['type'] != null
+                  ? LocalEnvironmentParamType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            skills: (json['skills'] as List?)
+                ?.map(
+                    (e) => LocalSkillParam.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (skills case final value?) 'skills': value.map((item) => item.toJson()).toList(),
-  };
+        'type': type.toJson(),
+        if (skills case final value?)
+          'skills': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// Represents the use of a local environment to perform shell actions.
@@ -48,39 +63,55 @@ class LocalEnvironmentResource implements SdkJsonModel {
 
   const LocalEnvironmentResource({required this.type});
 
-  LocalEnvironmentResource Function({LocalEnvironmentResourceType type}) get copyWith => _copyWith;
+  LocalEnvironmentResource Function({LocalEnvironmentResourceType type})
+      get copyWith => _copyWith;
 
-  LocalEnvironmentResource _copyWith({Object? type = sdkOmittedValue}) => LocalEnvironmentResource(
-    type: identical(type, sdkOmittedValue) ? this.type : type as LocalEnvironmentResourceType,
-  );
+  LocalEnvironmentResource _copyWith({Object? type = sdkOmittedValue}) =>
+      LocalEnvironmentResource(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LocalEnvironmentResourceType,
+      );
 
-  factory LocalEnvironmentResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LocalEnvironmentResource(
-    type: sdkRequired<LocalEnvironmentResourceType>(
-      json['type'] != null ? LocalEnvironmentResourceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory LocalEnvironmentResource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LocalEnvironmentResource(
+            type: sdkRequired<LocalEnvironmentResourceType>(
+              json['type'] != null
+                  ? LocalEnvironmentResourceType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }
 
 /// Execute a shell command on the server.
 class LocalShellExecAction implements SdkJsonModel {
   /// The type of the local shell action. Always `exec`.
   final LocalShellExecActionType type;
+
   /// The command to run.
   final List<String> command;
+
   /// Optional `integer` value serialized in the `timeout_ms` wire field.
   final int? timeoutMs;
+
   /// Optional `string` value serialized in the `working_directory` wire field.
   final String? workingDirectory;
+
   /// Environment variables to set for the command.
   final Map<String, String> env;
+
   /// Optional `string` value serialized in the `user` wire field.
   final String? user;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -110,58 +141,82 @@ class LocalShellExecAction implements SdkJsonModel {
     Object? workingDirectory = sdkOmittedValue,
     Object? env = sdkOmittedValue,
     Object? user = sdkOmittedValue,
-  }) => LocalShellExecAction(
-    type: identical(type, sdkOmittedValue) ? this.type : type as LocalShellExecActionType,
-    command: identical(command, sdkOmittedValue) ? this.command : command as List<String>,
-    timeoutMs: identical(timeoutMs, sdkOmittedValue) ? this.timeoutMs : timeoutMs as int?,
-    workingDirectory: identical(
-      workingDirectory,
-      sdkOmittedValue,
-    ) ? this.workingDirectory : workingDirectory as String?,
-    env: identical(env, sdkOmittedValue) ? this.env : env as Map<String, String>,
-    user: identical(user, sdkOmittedValue) ? this.user : user as String?,
-    clear: clear,
-  );
+  }) =>
+      LocalShellExecAction(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LocalShellExecActionType,
+        command: identical(command, sdkOmittedValue)
+            ? this.command
+            : command as List<String>,
+        timeoutMs: identical(timeoutMs, sdkOmittedValue)
+            ? this.timeoutMs
+            : timeoutMs as int?,
+        workingDirectory: identical(
+          workingDirectory,
+          sdkOmittedValue,
+        )
+            ? this.workingDirectory
+            : workingDirectory as String?,
+        env: identical(env, sdkOmittedValue)
+            ? this.env
+            : env as Map<String, String>,
+        user: identical(user, sdkOmittedValue) ? this.user : user as String?,
+        clear: clear,
+      );
 
-  factory LocalShellExecAction.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LocalShellExecAction(
-    type: sdkRequired<LocalShellExecActionType>(
-      json['type'] != null ? LocalShellExecActionType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    command: sdkRequired<List<String>>((json['command'] as List?)?.map((e) => e as String).toList(), 'command'),
-    timeoutMs: (json['timeout_ms'] as num?)?.toInt(),
-    workingDirectory: json['working_directory'] as String?,
-    env: sdkRequired<Map<String, String>>(
-      json['env'] == null ? null : Map<String, dynamic>.from(json['env'] as Map).map(
-        (key, value) => MapEntry(key, value as String)
-      ),
-      'env',
-    ),
-    user: json['user'] as String?,
-  ), json);
+  factory LocalShellExecAction.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LocalShellExecAction(
+            type: sdkRequired<LocalShellExecActionType>(
+              json['type'] != null
+                  ? LocalShellExecActionType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            command: sdkRequired<List<String>>(
+                (json['command'] as List?)?.map((e) => e as String).toList(),
+                'command'),
+            timeoutMs: (json['timeout_ms'] as num?)?.toInt(),
+            workingDirectory: json['working_directory'] as String?,
+            env: sdkRequired<Map<String, String>>(
+              json['env'] == null
+                  ? null
+                  : Map<String, dynamic>.from(json['env'] as Map)
+                      .map((key, value) => MapEntry(key, value as String)),
+              'env',
+            ),
+            user: json['user'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'timeout_ms', 'working_directory', 'user'}),
-    'type': type.toJson(),
-    'command': command,
-    if (timeoutMs case final value?) 'timeout_ms': value,
-    if (workingDirectory case final value?) 'working_directory': value,
-    'env': env,
-    if (user case final value?) 'user': value,
-  };
+        ...sdkClearedFields(
+            clear, const {'timeout_ms', 'working_directory', 'user'}),
+        'type': type.toJson(),
+        'command': command,
+        if (timeoutMs case final value?) 'timeout_ms': value,
+        if (workingDirectory case final value?) 'working_directory': value,
+        'env': env,
+        if (user case final value?) 'user': value,
+      };
 }
 
 /// A tool call to run a command on the local shell.
 class LocalShellToolCall implements SdkJsonModel {
   /// The type of the local shell call. Always `local_shell_call`.
   final LocalShellToolCallType type;
+
   /// The unique ID of the local shell call.
   final String id;
+
   /// The unique ID of the local shell tool call generated by the model.
   final String callId;
+
   /// Execute a shell command on the server.
   final LocalShellExecAction action;
+
   /// The status of the local shell call.
   final LocalShellToolCallStatus status;
 
@@ -187,67 +242,93 @@ class LocalShellToolCall implements SdkJsonModel {
     Object? callId = sdkOmittedValue,
     Object? action = sdkOmittedValue,
     Object? status = sdkOmittedValue,
-  }) => LocalShellToolCall(
-    type: identical(type, sdkOmittedValue) ? this.type : type as LocalShellToolCallType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    callId: identical(callId, sdkOmittedValue) ? this.callId : callId as String,
-    action: identical(action, sdkOmittedValue) ? this.action : action as LocalShellExecAction,
-    status: identical(status, sdkOmittedValue) ? this.status : status as LocalShellToolCallStatus,
-  );
+  }) =>
+      LocalShellToolCall(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LocalShellToolCallType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        callId:
+            identical(callId, sdkOmittedValue) ? this.callId : callId as String,
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as LocalShellExecAction,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as LocalShellToolCallStatus,
+      );
 
-  factory LocalShellToolCall.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LocalShellToolCall(
-    type: sdkRequired<LocalShellToolCallType>(
-      json['type'] != null ? LocalShellToolCallType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    callId: sdkRequired<String>(json['call_id'] as String?, 'call_id'),
-    action: sdkRequired<LocalShellExecAction>(
-      json['action'] != null ? LocalShellExecAction.fromJson(json['action'] as Map<String, dynamic>) : null,
-      'action',
-    ),
-    status: sdkRequired<LocalShellToolCallStatus>(
-      json['status'] != null ? LocalShellToolCallStatus.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-  ), json);
+  factory LocalShellToolCall.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LocalShellToolCall(
+            type: sdkRequired<LocalShellToolCallType>(
+              json['type'] != null
+                  ? LocalShellToolCallType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            callId: sdkRequired<String>(json['call_id'] as String?, 'call_id'),
+            action: sdkRequired<LocalShellExecAction>(
+              json['action'] != null
+                  ? LocalShellExecAction.fromJson(
+                      json['action'] as Map<String, dynamic>)
+                  : null,
+              'action',
+            ),
+            status: sdkRequired<LocalShellToolCallStatus>(
+              json['status'] != null
+                  ? LocalShellToolCallStatus.fromJson(json['status'] as String)
+                  : null,
+              'status',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'call_id': callId,
-    'action': action.toJson(),
-    'status': status.toJson(),
-  };
+        'type': type.toJson(),
+        'id': id,
+        'call_id': callId,
+        'action': action.toJson(),
+        'status': status.toJson(),
+      };
 }
 
 sealed class LocalShellToolCallOutputStatus extends SdkUnion {
   const LocalShellToolCallOutputStatus();
   factory LocalShellToolCallOutputStatus.fromJson(Object? json) {
     try {
-      return LocalShellToolCallOutputStatusPresetModel(LocalShellToolCallOutputStatusPreset.fromJson(json as String));
+      return LocalShellToolCallOutputStatusPresetModel(
+          LocalShellToolCallOutputStatusPreset.fromJson(json as String));
     } catch (_) {}
-    throw FormatException("No variant matched for LocalShellToolCallOutputStatus");
+    throw FormatException(
+        "No variant matched for LocalShellToolCallOutputStatus");
   }
 }
 
-final class LocalShellToolCallOutputStatusPresetModel extends LocalShellToolCallOutputStatus {
+final class LocalShellToolCallOutputStatusPresetModel
+    extends LocalShellToolCallOutputStatus {
   final LocalShellToolCallOutputStatusPreset value;
   const LocalShellToolCallOutputStatusPresetModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// The output of a local shell tool call.
 class LocalShellToolCallOutput implements SdkJsonModel {
   /// The type of the local shell tool call output. Always `local_shell_call_output`.
   final LocalShellToolCallOutputType type;
+
   /// The unique ID of the local shell tool call generated by the model.
   final String id;
+
   /// A JSON string of the output of the local shell tool call.
   final String output;
+
   /// Optional API value serialized in the `status` wire field.
   final LocalShellToolCallOutputStatusPreset? status;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -271,32 +352,47 @@ class LocalShellToolCallOutput implements SdkJsonModel {
     Object? id = sdkOmittedValue,
     Object? output = sdkOmittedValue,
     Object? status = sdkOmittedValue,
-  }) => LocalShellToolCallOutput(
-    type: identical(type, sdkOmittedValue) ? this.type : type as LocalShellToolCallOutputType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    output: identical(output, sdkOmittedValue) ? this.output : output as String,
-    status: identical(status, sdkOmittedValue) ? this.status : status as LocalShellToolCallOutputStatusPreset?,
-    clear: clear,
-  );
+  }) =>
+      LocalShellToolCallOutput(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LocalShellToolCallOutputType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        output:
+            identical(output, sdkOmittedValue) ? this.output : output as String,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as LocalShellToolCallOutputStatusPreset?,
+        clear: clear,
+      );
 
-  factory LocalShellToolCallOutput.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LocalShellToolCallOutput(
-    type: sdkRequired<LocalShellToolCallOutputType>(
-      json['type'] != null ? LocalShellToolCallOutputType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    output: sdkRequired<String>(json['output'] as String?, 'output'),
-    status: json['status'] != null ? LocalShellToolCallOutputStatusPreset.fromJson(json['status'] as String) : null,
-  ), json);
+  factory LocalShellToolCallOutput.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LocalShellToolCallOutput(
+            type: sdkRequired<LocalShellToolCallOutputType>(
+              json['type'] != null
+                  ? LocalShellToolCallOutputType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            output: sdkRequired<String>(json['output'] as String?, 'output'),
+            status: json['status'] != null
+                ? LocalShellToolCallOutputStatusPreset.fromJson(
+                    json['status'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'status'}),
-    'type': type.toJson(),
-    'id': id,
-    'output': output,
-    if (status case final value?) 'status': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'status'}),
+        'type': type.toJson(),
+        'id': id,
+        'output': output,
+        if (status case final value?) 'status': value.toJson(),
+      };
 }
 
 /// A tool that allows the model to execute shell commands in a local environment.
@@ -306,58 +402,77 @@ class LocalShellToolParam implements SdkJsonModel {
 
   const LocalShellToolParam({required this.type});
 
-  LocalShellToolParam Function({LocalShellToolParamType type}) get copyWith => _copyWith;
+  LocalShellToolParam Function({LocalShellToolParamType type}) get copyWith =>
+      _copyWith;
 
-  LocalShellToolParam _copyWith({Object? type = sdkOmittedValue}) => LocalShellToolParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as LocalShellToolParamType,
-  );
+  LocalShellToolParam _copyWith({Object? type = sdkOmittedValue}) =>
+      LocalShellToolParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LocalShellToolParamType,
+      );
 
-  factory LocalShellToolParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LocalShellToolParam(
-    type: sdkRequired<LocalShellToolParamType>(
-      json['type'] != null ? LocalShellToolParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory LocalShellToolParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LocalShellToolParam(
+            type: sdkRequired<LocalShellToolParamType>(
+              json['type'] != null
+                  ? LocalShellToolParamType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }
 
 /// Typed representation of the `LocalSkillParam` API schema.
 class LocalSkillParam implements SdkJsonModel {
   /// The name of the skill.
   final String name;
+
   /// The description of the skill.
   final String description;
+
   /// The path to the directory containing the skill.
   final String path;
 
-  const LocalSkillParam({required this.name, required this.description, required this.path});
+  const LocalSkillParam(
+      {required this.name, required this.description, required this.path});
 
-  LocalSkillParam Function({String name, String description, String path}) get copyWith => _copyWith;
+  LocalSkillParam Function({String name, String description, String path})
+      get copyWith => _copyWith;
 
   LocalSkillParam _copyWith({
     Object? name = sdkOmittedValue,
     Object? description = sdkOmittedValue,
     Object? path = sdkOmittedValue,
-  }) => LocalSkillParam(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String,
-    path: identical(path, sdkOmittedValue) ? this.path : path as String,
-  );
+  }) =>
+      LocalSkillParam(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String,
+        path: identical(path, sdkOmittedValue) ? this.path : path as String,
+      );
 
-  factory LocalSkillParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LocalSkillParam(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    description: sdkRequired<String>(json['description'] as String?, 'description'),
-    path: sdkRequired<String>(json['path'] as String?, 'path'),
-  ), json);
+  factory LocalSkillParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      LocalSkillParam(
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        description:
+            sdkRequired<String>(json['description'] as String?, 'description'),
+        path: sdkRequired<String>(json['path'] as String?, 'path'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'description': description,
-    'path': path,
-  };
+        'name': name,
+        'description': description,
+        'path': path,
+      };
 }

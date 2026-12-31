@@ -9,8 +9,10 @@ part of 'realtime_realtime_server_event.dart';
 class RealtimeServerEventTranscriptionSessionUpdated implements SdkJsonModel {
   /// The unique ID of the server event.
   final String eventId;
+
   /// The event type, must be `transcription_session.updated`.
   final RealtimeServerEventTranscriptionSessionUpdatedType type;
+
   /// A new Realtime transcription session configuration.
   /// When a session is created on the server via REST API, the session object
   /// also contains an ephemeral key. Default TTL for keys is 10 minutes. This
@@ -33,31 +35,47 @@ class RealtimeServerEventTranscriptionSessionUpdated implements SdkJsonModel {
     Object? eventId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? session = sdkOmittedValue,
-  }) => RealtimeServerEventTranscriptionSessionUpdated(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RealtimeServerEventTranscriptionSessionUpdatedType,
-    session: identical(session, sdkOmittedValue) ? this.session : session as RealtimeTranscriptionSessionCreateResponse,
-  );
+  }) =>
+      RealtimeServerEventTranscriptionSessionUpdated(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RealtimeServerEventTranscriptionSessionUpdatedType,
+        session: identical(session, sdkOmittedValue)
+            ? this.session
+            : session as RealtimeTranscriptionSessionCreateResponse,
+      );
 
-  factory RealtimeServerEventTranscriptionSessionUpdated.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeServerEventTranscriptionSessionUpdated(
-    eventId: sdkRequired<String>(json['event_id'] as String?, 'event_id'),
-    type: sdkRequired<RealtimeServerEventTranscriptionSessionUpdatedType>(
-      json['type'] != null ? RealtimeServerEventTranscriptionSessionUpdatedType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    session: sdkRequired<RealtimeTranscriptionSessionCreateResponse>(
-      json['session'] != null
-        ? RealtimeTranscriptionSessionCreateResponse.fromJson(json['session'] as Map<String, dynamic>)
-        : null,
-      'session',
-    ),
-  ), json);
+  factory RealtimeServerEventTranscriptionSessionUpdated.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeServerEventTranscriptionSessionUpdated(
+            eventId:
+                sdkRequired<String>(json['event_id'] as String?, 'event_id'),
+            type:
+                sdkRequired<RealtimeServerEventTranscriptionSessionUpdatedType>(
+              json['type'] != null
+                  ? RealtimeServerEventTranscriptionSessionUpdatedType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            session: sdkRequired<RealtimeTranscriptionSessionCreateResponse>(
+              json['session'] != null
+                  ? RealtimeTranscriptionSessionCreateResponse.fromJson(
+                      json['session'] as Map<String, dynamic>)
+                  : null,
+              'session',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event_id': eventId,
-    'type': type.toJson(),
-    'session': session.toJson(),
-  };
+        'event_id': eventId,
+        'type': type.toJson(),
+        'session': session.toJson(),
+      };
 }

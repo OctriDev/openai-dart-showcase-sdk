@@ -8,14 +8,19 @@ part of 'responses_response_reasoning.dart';
 class ResponseReasoningSummaryTextDeltaEvent implements SdkJsonModel {
   /// The type of the event. Always `response.reasoning_summary_text.delta`.
   final ResponseReasoningSummaryTextDeltaEventType type;
+
   /// The ID of the item this summary text delta is associated with.
   final String itemId;
+
   /// The index of the output item this summary text delta is associated with.
   final int outputIndex;
+
   /// The index of the summary part within the reasoning summary.
   final int summaryIndex;
+
   /// The text delta that was added to the summary.
   final String delta;
+
   /// The sequence number of this event.
   final int sequenceNumber;
 
@@ -44,35 +49,54 @@ class ResponseReasoningSummaryTextDeltaEvent implements SdkJsonModel {
     Object? summaryIndex = sdkOmittedValue,
     Object? delta = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
-  }) => ResponseReasoningSummaryTextDeltaEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseReasoningSummaryTextDeltaEventType,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    summaryIndex: identical(summaryIndex, sdkOmittedValue) ? this.summaryIndex : summaryIndex as int,
-    delta: identical(delta, sdkOmittedValue) ? this.delta : delta as String,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-  );
+  }) =>
+      ResponseReasoningSummaryTextDeltaEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseReasoningSummaryTextDeltaEventType,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        summaryIndex: identical(summaryIndex, sdkOmittedValue)
+            ? this.summaryIndex
+            : summaryIndex as int,
+        delta: identical(delta, sdkOmittedValue) ? this.delta : delta as String,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+      );
 
-  factory ResponseReasoningSummaryTextDeltaEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponseReasoningSummaryTextDeltaEvent(
-    type: sdkRequired<ResponseReasoningSummaryTextDeltaEventType>(
-      json['type'] != null ? ResponseReasoningSummaryTextDeltaEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    summaryIndex: sdkRequired<int>((json['summary_index'] as num?)?.toInt(), 'summary_index'),
-    delta: sdkRequired<String>(json['delta'] as String?, 'delta'),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-  ), json);
+  factory ResponseReasoningSummaryTextDeltaEvent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseReasoningSummaryTextDeltaEvent(
+            type: sdkRequired<ResponseReasoningSummaryTextDeltaEventType>(
+              json['type'] != null
+                  ? ResponseReasoningSummaryTextDeltaEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            summaryIndex: sdkRequired<int>(
+                (json['summary_index'] as num?)?.toInt(), 'summary_index'),
+            delta: sdkRequired<String>(json['delta'] as String?, 'delta'),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'item_id': itemId,
-    'output_index': outputIndex,
-    'summary_index': summaryIndex,
-    'delta': delta,
-    'sequence_number': sequenceNumber,
-  };
+        'type': type.toJson(),
+        'item_id': itemId,
+        'output_index': outputIndex,
+        'summary_index': summaryIndex,
+        'delta': delta,
+        'sequence_number': sequenceNumber,
+      };
 }

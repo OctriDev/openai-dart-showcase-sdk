@@ -11,23 +11,33 @@ class LiveSpecificApplyPatchParam implements SdkJsonModel {
 
   const LiveSpecificApplyPatchParam({required this.type});
 
-  LiveSpecificApplyPatchParam Function({LiveSpecificApplyPatchParamType type}) get copyWith => _copyWith;
+  LiveSpecificApplyPatchParam Function({LiveSpecificApplyPatchParamType type})
+      get copyWith => _copyWith;
 
-  LiveSpecificApplyPatchParam _copyWith({Object? type = sdkOmittedValue}) => LiveSpecificApplyPatchParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveSpecificApplyPatchParamType,
-  );
+  LiveSpecificApplyPatchParam _copyWith({Object? type = sdkOmittedValue}) =>
+      LiveSpecificApplyPatchParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveSpecificApplyPatchParamType,
+      );
 
-  factory LiveSpecificApplyPatchParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveSpecificApplyPatchParam(
-    type: sdkRequired<LiveSpecificApplyPatchParamType>(
-      json['type'] != null ? LiveSpecificApplyPatchParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory LiveSpecificApplyPatchParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveSpecificApplyPatchParam(
+            type: sdkRequired<LiveSpecificApplyPatchParamType>(
+              json['type'] != null
+                  ? LiveSpecificApplyPatchParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }
 
 /// Typed representation of the `LiveSpecificCodeInterpreterParam` API schema.
@@ -37,24 +47,35 @@ class LiveSpecificCodeInterpreterParam implements SdkJsonModel {
 
   const LiveSpecificCodeInterpreterParam({required this.type});
 
-  LiveSpecificCodeInterpreterParam Function({LiveSpecificCodeInterpreterParamType type}) get copyWith => _copyWith;
+  LiveSpecificCodeInterpreterParam Function(
+      {LiveSpecificCodeInterpreterParamType type}) get copyWith => _copyWith;
 
-  LiveSpecificCodeInterpreterParam _copyWith({Object? type = sdkOmittedValue}) => LiveSpecificCodeInterpreterParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveSpecificCodeInterpreterParamType,
-  );
+  LiveSpecificCodeInterpreterParam _copyWith(
+          {Object? type = sdkOmittedValue}) =>
+      LiveSpecificCodeInterpreterParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveSpecificCodeInterpreterParamType,
+      );
 
-  factory LiveSpecificCodeInterpreterParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(LiveSpecificCodeInterpreterParam(
-    type: sdkRequired<LiveSpecificCodeInterpreterParamType>(
-      json['type'] != null ? LiveSpecificCodeInterpreterParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory LiveSpecificCodeInterpreterParam.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveSpecificCodeInterpreterParam(
+            type: sdkRequired<LiveSpecificCodeInterpreterParamType>(
+              json['type'] != null
+                  ? LiveSpecificCodeInterpreterParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }
 
 /// Typed representation of the `LiveSpecificComputerParam` API schema.
@@ -64,57 +85,79 @@ class LiveSpecificComputerParam implements SdkJsonModel {
 
   const LiveSpecificComputerParam({required this.type});
 
-  LiveSpecificComputerParam Function({LiveSpecificComputerParamType type}) get copyWith => _copyWith;
+  LiveSpecificComputerParam Function({LiveSpecificComputerParamType type})
+      get copyWith => _copyWith;
 
-  LiveSpecificComputerParam _copyWith({Object? type = sdkOmittedValue}) => LiveSpecificComputerParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveSpecificComputerParamType,
-  );
+  LiveSpecificComputerParam _copyWith({Object? type = sdkOmittedValue}) =>
+      LiveSpecificComputerParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveSpecificComputerParamType,
+      );
 
-  factory LiveSpecificComputerParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveSpecificComputerParam(
-    type: sdkRequired<LiveSpecificComputerParamType>(
-      json['type'] != null ? LiveSpecificComputerParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory LiveSpecificComputerParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveSpecificComputerParam(
+            type: sdkRequired<LiveSpecificComputerParamType>(
+              json['type'] != null
+                  ? LiveSpecificComputerParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }
 
 /// Typed representation of the `LiveSpecificCustomToolParam` API schema.
 class LiveSpecificCustomToolParam implements SdkJsonModel {
   /// The tool to call. Always `custom`.
   final LiveSpecificCustomToolParamType type;
+
   /// The name of the custom tool to call.
   final String name;
 
   const LiveSpecificCustomToolParam({required this.type, required this.name});
 
-  LiveSpecificCustomToolParam Function({LiveSpecificCustomToolParamType type, String name}) get copyWith => _copyWith;
+  LiveSpecificCustomToolParam Function(
+      {LiveSpecificCustomToolParamType type,
+      String name}) get copyWith => _copyWith;
 
   LiveSpecificCustomToolParam _copyWith({
     Object? type = sdkOmittedValue,
     Object? name = sdkOmittedValue,
-  }) => LiveSpecificCustomToolParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveSpecificCustomToolParamType,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-  );
+  }) =>
+      LiveSpecificCustomToolParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveSpecificCustomToolParamType,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+      );
 
-  factory LiveSpecificCustomToolParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveSpecificCustomToolParam(
-    type: sdkRequired<LiveSpecificCustomToolParamType>(
-      json['type'] != null ? LiveSpecificCustomToolParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-  ), json);
+  factory LiveSpecificCustomToolParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveSpecificCustomToolParam(
+            type: sdkRequired<LiveSpecificCustomToolParamType>(
+              json['type'] != null
+                  ? LiveSpecificCustomToolParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'name': name,
-  };
+        'type': type.toJson(),
+        'name': name,
+      };
 }
 
 /// Typed representation of the `LiveSpecificFileSearchParam` API schema.
@@ -124,23 +167,33 @@ class LiveSpecificFileSearchParam implements SdkJsonModel {
 
   const LiveSpecificFileSearchParam({required this.type});
 
-  LiveSpecificFileSearchParam Function({LiveSpecificFileSearchParamType type}) get copyWith => _copyWith;
+  LiveSpecificFileSearchParam Function({LiveSpecificFileSearchParamType type})
+      get copyWith => _copyWith;
 
-  LiveSpecificFileSearchParam _copyWith({Object? type = sdkOmittedValue}) => LiveSpecificFileSearchParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveSpecificFileSearchParamType,
-  );
+  LiveSpecificFileSearchParam _copyWith({Object? type = sdkOmittedValue}) =>
+      LiveSpecificFileSearchParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveSpecificFileSearchParamType,
+      );
 
-  factory LiveSpecificFileSearchParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveSpecificFileSearchParam(
-    type: sdkRequired<LiveSpecificFileSearchParamType>(
-      json['type'] != null ? LiveSpecificFileSearchParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory LiveSpecificFileSearchParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveSpecificFileSearchParam(
+            type: sdkRequired<LiveSpecificFileSearchParamType>(
+              json['type'] != null
+                  ? LiveSpecificFileSearchParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }
 
 /// Forces the model to call the shell tool when a tool call is required.
@@ -150,24 +203,33 @@ class LiveSpecificFunctionShellParam implements SdkJsonModel {
 
   const LiveSpecificFunctionShellParam({required this.type});
 
-  LiveSpecificFunctionShellParam Function({LiveSpecificFunctionShellParamType type}) get copyWith => _copyWith;
+  LiveSpecificFunctionShellParam Function(
+      {LiveSpecificFunctionShellParamType type}) get copyWith => _copyWith;
 
-  LiveSpecificFunctionShellParam _copyWith({Object? type = sdkOmittedValue}) => LiveSpecificFunctionShellParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveSpecificFunctionShellParamType,
-  );
+  LiveSpecificFunctionShellParam _copyWith({Object? type = sdkOmittedValue}) =>
+      LiveSpecificFunctionShellParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveSpecificFunctionShellParamType,
+      );
 
   factory LiveSpecificFunctionShellParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(LiveSpecificFunctionShellParam(
-    type: sdkRequired<LiveSpecificFunctionShellParamType>(
-      json['type'] != null ? LiveSpecificFunctionShellParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          LiveSpecificFunctionShellParam(
+            type: sdkRequired<LiveSpecificFunctionShellParamType>(
+              json['type'] != null
+                  ? LiveSpecificFunctionShellParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }
 
 /// Typed representation of the `LiveSpecificImageGenParam` API schema.
@@ -177,23 +239,33 @@ class LiveSpecificImageGenParam implements SdkJsonModel {
 
   const LiveSpecificImageGenParam({required this.type});
 
-  LiveSpecificImageGenParam Function({LiveSpecificImageGenParamType type}) get copyWith => _copyWith;
+  LiveSpecificImageGenParam Function({LiveSpecificImageGenParamType type})
+      get copyWith => _copyWith;
 
-  LiveSpecificImageGenParam _copyWith({Object? type = sdkOmittedValue}) => LiveSpecificImageGenParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveSpecificImageGenParamType,
-  );
+  LiveSpecificImageGenParam _copyWith({Object? type = sdkOmittedValue}) =>
+      LiveSpecificImageGenParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveSpecificImageGenParamType,
+      );
 
-  factory LiveSpecificImageGenParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveSpecificImageGenParam(
-    type: sdkRequired<LiveSpecificImageGenParamType>(
-      json['type'] != null ? LiveSpecificImageGenParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory LiveSpecificImageGenParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveSpecificImageGenParam(
+            type: sdkRequired<LiveSpecificImageGenParamType>(
+              json['type'] != null
+                  ? LiveSpecificImageGenParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }
 
 /// Typed representation of the `LiveSpecificProgrammaticToolCallingParam` API schema.
@@ -203,28 +275,36 @@ class LiveSpecificProgrammaticToolCallingParam implements SdkJsonModel {
 
   const LiveSpecificProgrammaticToolCallingParam({required this.type});
 
-  LiveSpecificProgrammaticToolCallingParam Function({
-    LiveSpecificProgrammaticToolCallingParamType type
-  }) get copyWith => _copyWith;
+  LiveSpecificProgrammaticToolCallingParam Function(
+          {LiveSpecificProgrammaticToolCallingParamType type})
+      get copyWith => _copyWith;
 
   LiveSpecificProgrammaticToolCallingParam _copyWith(
-    {Object? type = sdkOmittedValue}
-  ) => LiveSpecificProgrammaticToolCallingParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveSpecificProgrammaticToolCallingParamType,
-  );
+          {Object? type = sdkOmittedValue}) =>
+      LiveSpecificProgrammaticToolCallingParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveSpecificProgrammaticToolCallingParamType,
+      );
 
-  factory LiveSpecificProgrammaticToolCallingParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(LiveSpecificProgrammaticToolCallingParam(
-    type: sdkRequired<LiveSpecificProgrammaticToolCallingParamType>(
-      json['type'] != null ? LiveSpecificProgrammaticToolCallingParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory LiveSpecificProgrammaticToolCallingParam.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveSpecificProgrammaticToolCallingParam(
+            type: sdkRequired<LiveSpecificProgrammaticToolCallingParamType>(
+              json['type'] != null
+                  ? LiveSpecificProgrammaticToolCallingParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }
 
 /// Typed representation of the `LiveSpecificWebSearchParam` API schema.
@@ -234,23 +314,33 @@ class LiveSpecificWebSearchParam implements SdkJsonModel {
 
   const LiveSpecificWebSearchParam({required this.type});
 
-  LiveSpecificWebSearchParam Function({LiveSpecificWebSearchParamType type}) get copyWith => _copyWith;
+  LiveSpecificWebSearchParam Function({LiveSpecificWebSearchParamType type})
+      get copyWith => _copyWith;
 
-  LiveSpecificWebSearchParam _copyWith({Object? type = sdkOmittedValue}) => LiveSpecificWebSearchParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveSpecificWebSearchParamType,
-  );
+  LiveSpecificWebSearchParam _copyWith({Object? type = sdkOmittedValue}) =>
+      LiveSpecificWebSearchParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveSpecificWebSearchParamType,
+      );
 
-  factory LiveSpecificWebSearchParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveSpecificWebSearchParam(
-    type: sdkRequired<LiveSpecificWebSearchParamType>(
-      json['type'] != null ? LiveSpecificWebSearchParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory LiveSpecificWebSearchParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveSpecificWebSearchParam(
+            type: sdkRequired<LiveSpecificWebSearchParamType>(
+              json['type'] != null
+                  ? LiveSpecificWebSearchParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }
 
 /// Typed representation of the `LiveSpecificWebSearchPreviewParam` API schema.
@@ -260,22 +350,33 @@ class LiveSpecificWebSearchPreviewParam implements SdkJsonModel {
 
   const LiveSpecificWebSearchPreviewParam({required this.type});
 
-  LiveSpecificWebSearchPreviewParam Function({LiveSpecificWebSearchPreviewParamType type}) get copyWith => _copyWith;
+  LiveSpecificWebSearchPreviewParam Function(
+      {LiveSpecificWebSearchPreviewParamType type}) get copyWith => _copyWith;
 
-  LiveSpecificWebSearchPreviewParam _copyWith({Object? type = sdkOmittedValue}) => LiveSpecificWebSearchPreviewParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveSpecificWebSearchPreviewParamType,
-  );
+  LiveSpecificWebSearchPreviewParam _copyWith(
+          {Object? type = sdkOmittedValue}) =>
+      LiveSpecificWebSearchPreviewParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveSpecificWebSearchPreviewParamType,
+      );
 
-  factory LiveSpecificWebSearchPreviewParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(LiveSpecificWebSearchPreviewParam(
-    type: sdkRequired<LiveSpecificWebSearchPreviewParamType>(
-      json['type'] != null ? LiveSpecificWebSearchPreviewParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory LiveSpecificWebSearchPreviewParam.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveSpecificWebSearchPreviewParam(
+            type: sdkRequired<LiveSpecificWebSearchPreviewParamType>(
+              json['type'] != null
+                  ? LiveSpecificWebSearchPreviewParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

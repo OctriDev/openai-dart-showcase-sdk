@@ -10,6 +10,7 @@ class LiveForkRequest implements SdkJsonModel {
   /// Optional configuration overrides for the new Live session. Omit this object or send an empty object to inherit the
   /// stored session's settings.
   final LiveMediaSessionForkParams? session;
+
   /// WebRTC transport with an SDP offer for the new connection to the forked session.
   final LiveWebRTCTransport transport;
 
@@ -23,24 +24,35 @@ class LiveForkRequest implements SdkJsonModel {
   LiveForkRequest _copyWith({
     Object? session = sdkOmittedValue,
     Object? transport = sdkOmittedValue,
-  }) => LiveForkRequest(
-    session: identical(session, sdkOmittedValue) ? this.session : session as LiveMediaSessionForkParams?,
-    transport: identical(transport, sdkOmittedValue) ? this.transport : transport as LiveWebRTCTransport,
-  );
+  }) =>
+      LiveForkRequest(
+        session: identical(session, sdkOmittedValue)
+            ? this.session
+            : session as LiveMediaSessionForkParams?,
+        transport: identical(transport, sdkOmittedValue)
+            ? this.transport
+            : transport as LiveWebRTCTransport,
+      );
 
-  factory LiveForkRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveForkRequest(
-    session: json['session'] != null
-      ? LiveMediaSessionForkParams.fromJson(json['session'] as Map<String, dynamic>)
-      : null,
-    transport: sdkRequired<LiveWebRTCTransport>(
-      json['transport'] != null ? LiveWebRTCTransport.fromJson(json['transport'] as Map<String, dynamic>) : null,
-      'transport',
-    ),
-  ), json);
+  factory LiveForkRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      LiveForkRequest(
+        session: json['session'] != null
+            ? LiveMediaSessionForkParams.fromJson(
+                json['session'] as Map<String, dynamic>)
+            : null,
+        transport: sdkRequired<LiveWebRTCTransport>(
+          json['transport'] != null
+              ? LiveWebRTCTransport.fromJson(
+                  json['transport'] as Map<String, dynamic>)
+              : null,
+          'transport',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (session case final value?) 'session': value.toJson(),
-    'transport': transport.toJson(),
-  };
+        if (session case final value?) 'session': value.toJson(),
+        'transport': transport.toJson(),
+      };
 }

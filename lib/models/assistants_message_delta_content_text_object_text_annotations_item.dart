@@ -6,62 +6,73 @@ part of 'assistants_message.dart';
 // assistants_message domain models
 sealed class MessageDeltaContentTextObjectTextAnnotationsItem extends SdkUnion {
   const MessageDeltaContentTextObjectTextAnnotationsItem();
-  factory MessageDeltaContentTextObjectTextAnnotationsItem.fromJson(Object? json) {
+  factory MessageDeltaContentTextObjectTextAnnotationsItem.fromJson(
+      Object? json) {
     if (json is Map<String, dynamic>) {
       try {
-        final value = MessageDeltaContentTextAnnotationsFileCitationObject.fromJson(json);
+        final value =
+            MessageDeltaContentTextAnnotationsFileCitationObject.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return MessageDeltaContentTextObjectTextAnnotationsItemFileCitation(value);
+          return MessageDeltaContentTextObjectTextAnnotationsItemFileCitation(
+              value);
         }
       } catch (_) {}
       try {
-        final value = MessageDeltaContentTextAnnotationsFilePathObject.fromJson(json);
+        final value =
+            MessageDeltaContentTextAnnotationsFilePathObject.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return MessageDeltaContentTextObjectTextAnnotationsItemFilePath(value);
+          return MessageDeltaContentTextObjectTextAnnotationsItemFilePath(
+              value);
         }
       } catch (_) {}
     }
     try {
       return MessageDeltaContentTextObjectTextAnnotationsItemFileCitation(
-        MessageDeltaContentTextAnnotationsFileCitationObject.fromJson(json as Map<String, dynamic>)
-      );
+          MessageDeltaContentTextAnnotationsFileCitationObject.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return MessageDeltaContentTextObjectTextAnnotationsItemFilePath(
-        MessageDeltaContentTextAnnotationsFilePathObject.fromJson(json as Map<String, dynamic>)
-      );
+          MessageDeltaContentTextAnnotationsFilePathObject.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "file_citation",
-        "file_path",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "file_citation",
+          "file_path",
+        }.contains(json["type"])) {
       return UnknownMessageDeltaContentTextObjectTextAnnotationsItem(json);
     }
-    throw FormatException("No variant matched for MessageDeltaContentTextObjectTextAnnotationsItem");
+    throw FormatException(
+        "No variant matched for MessageDeltaContentTextObjectTextAnnotationsItem");
   }
 }
 
 final class MessageDeltaContentTextObjectTextAnnotationsItemFileCitation
-  extends MessageDeltaContentTextObjectTextAnnotationsItem {
+    extends MessageDeltaContentTextObjectTextAnnotationsItem {
   final MessageDeltaContentTextAnnotationsFileCitationObject value;
-  const MessageDeltaContentTextObjectTextAnnotationsItemFileCitation(this.value);
-  @override Object? toJson() => value.toJson();
+  const MessageDeltaContentTextObjectTextAnnotationsItemFileCitation(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class MessageDeltaContentTextObjectTextAnnotationsItemFilePath
-  extends MessageDeltaContentTextObjectTextAnnotationsItem {
+    extends MessageDeltaContentTextObjectTextAnnotationsItem {
   final MessageDeltaContentTextAnnotationsFilePathObject value;
   const MessageDeltaContentTextObjectTextAnnotationsItemFilePath(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [MessageDeltaContentTextObjectTextAnnotationsItem] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownMessageDeltaContentTextObjectTextAnnotationsItem
-  extends MessageDeltaContentTextObjectTextAnnotationsItem {
+    extends MessageDeltaContentTextObjectTextAnnotationsItem {
   final Map<String, dynamic> raw;
   const UnknownMessageDeltaContentTextObjectTextAnnotationsItem(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

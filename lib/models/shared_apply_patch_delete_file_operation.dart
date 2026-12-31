@@ -8,6 +8,7 @@ part of 'shared_apply.dart';
 class ApplyPatchDeleteFileOperation implements SdkJsonModel {
   /// Delete the specified file.
   final ApplyPatchDeleteFileOperationType type;
+
   /// Path of the file to delete.
   final String path;
 
@@ -21,23 +22,31 @@ class ApplyPatchDeleteFileOperation implements SdkJsonModel {
   ApplyPatchDeleteFileOperation _copyWith({
     Object? type = sdkOmittedValue,
     Object? path = sdkOmittedValue,
-  }) => ApplyPatchDeleteFileOperation(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ApplyPatchDeleteFileOperationType,
-    path: identical(path, sdkOmittedValue) ? this.path : path as String,
-  );
+  }) =>
+      ApplyPatchDeleteFileOperation(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ApplyPatchDeleteFileOperationType,
+        path: identical(path, sdkOmittedValue) ? this.path : path as String,
+      );
 
   factory ApplyPatchDeleteFileOperation.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApplyPatchDeleteFileOperation(
-    type: sdkRequired<ApplyPatchDeleteFileOperationType>(
-      json['type'] != null ? ApplyPatchDeleteFileOperationType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    path: sdkRequired<String>(json['path'] as String?, 'path'),
-  ), json);
+      sdkKeepRawJson(
+          ApplyPatchDeleteFileOperation(
+            type: sdkRequired<ApplyPatchDeleteFileOperationType>(
+              json['type'] != null
+                  ? ApplyPatchDeleteFileOperationType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            path: sdkRequired<String>(json['path'] as String?, 'path'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'path': path,
-  };
+        'type': type.toJson(),
+        'path': path,
+      };
 }

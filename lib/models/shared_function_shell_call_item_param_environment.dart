@@ -10,7 +10,9 @@ sealed class FunctionShellCallItemParamEnvironment extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = LocalEnvironmentParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return FunctionShellCallItemParamEnvironmentLocal(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return FunctionShellCallItemParamEnvironmentLocal(value);
+        }
       } catch (_) {}
       try {
         final value = ContainerReferenceParam.fromJson(json);
@@ -20,41 +22,49 @@ sealed class FunctionShellCallItemParamEnvironment extends SdkUnion {
       } catch (_) {}
     }
     try {
-      return FunctionShellCallItemParamEnvironmentLocal(LocalEnvironmentParam.fromJson(json as Map<String, dynamic>));
+      return FunctionShellCallItemParamEnvironmentLocal(
+          LocalEnvironmentParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return FunctionShellCallItemParamEnvironmentContainerReference(
-        ContainerReferenceParam.fromJson(json as Map<String, dynamic>)
-      );
+          ContainerReferenceParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "local",
-        "container_reference",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "local",
+          "container_reference",
+        }.contains(json["type"])) {
       return UnknownFunctionShellCallItemParamEnvironment(json);
     }
-    throw FormatException("No variant matched for FunctionShellCallItemParamEnvironment");
+    throw FormatException(
+        "No variant matched for FunctionShellCallItemParamEnvironment");
   }
 }
 
-final class FunctionShellCallItemParamEnvironmentLocal extends FunctionShellCallItemParamEnvironment {
+final class FunctionShellCallItemParamEnvironmentLocal
+    extends FunctionShellCallItemParamEnvironment {
   final LocalEnvironmentParam value;
   const FunctionShellCallItemParamEnvironmentLocal(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class FunctionShellCallItemParamEnvironmentContainerReference extends FunctionShellCallItemParamEnvironment {
+final class FunctionShellCallItemParamEnvironmentContainerReference
+    extends FunctionShellCallItemParamEnvironment {
   final ContainerReferenceParam value;
   const FunctionShellCallItemParamEnvironmentContainerReference(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [FunctionShellCallItemParamEnvironment] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownFunctionShellCallItemParamEnvironment extends FunctionShellCallItemParamEnvironment {
+final class UnknownFunctionShellCallItemParamEnvironment
+    extends FunctionShellCallItemParamEnvironment {
   final Map<String, dynamic> raw;
   const UnknownFunctionShellCallItemParamEnvironment(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

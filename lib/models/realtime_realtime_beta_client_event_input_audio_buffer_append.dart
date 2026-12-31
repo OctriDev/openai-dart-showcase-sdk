@@ -16,13 +16,16 @@ part of 'realtime_realtime_beta_client.dart';
 class RealtimeBetaClientEventInputAudioBufferAppend implements SdkJsonModel {
   /// Optional client-generated ID used to identify this event.
   final String? eventId;
+
   /// The event type, must be `input_audio_buffer.append`.
   final RealtimeBetaClientEventInputAudioBufferAppendType type;
+
   /// Base64-encoded audio bytes. This must be in the format specified by the
   /// `input_audio_format` field in the session configuration.
   final String audio;
 
-  const RealtimeBetaClientEventInputAudioBufferAppend({this.eventId, required this.type, required this.audio});
+  const RealtimeBetaClientEventInputAudioBufferAppend(
+      {this.eventId, required this.type, required this.audio});
 
   RealtimeBetaClientEventInputAudioBufferAppend Function({
     String? eventId,
@@ -34,26 +37,38 @@ class RealtimeBetaClientEventInputAudioBufferAppend implements SdkJsonModel {
     Object? eventId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? audio = sdkOmittedValue,
-  }) => RealtimeBetaClientEventInputAudioBufferAppend(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RealtimeBetaClientEventInputAudioBufferAppendType,
-    audio: identical(audio, sdkOmittedValue) ? this.audio : audio as String,
-  );
+  }) =>
+      RealtimeBetaClientEventInputAudioBufferAppend(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RealtimeBetaClientEventInputAudioBufferAppendType,
+        audio: identical(audio, sdkOmittedValue) ? this.audio : audio as String,
+      );
 
-  factory RealtimeBetaClientEventInputAudioBufferAppend.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeBetaClientEventInputAudioBufferAppend(
-    eventId: json['event_id'] as String?,
-    type: sdkRequired<RealtimeBetaClientEventInputAudioBufferAppendType>(
-      json['type'] != null ? RealtimeBetaClientEventInputAudioBufferAppendType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    audio: sdkRequired<String>(json['audio'] as String?, 'audio'),
-  ), json);
+  factory RealtimeBetaClientEventInputAudioBufferAppend.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeBetaClientEventInputAudioBufferAppend(
+            eventId: json['event_id'] as String?,
+            type:
+                sdkRequired<RealtimeBetaClientEventInputAudioBufferAppendType>(
+              json['type'] != null
+                  ? RealtimeBetaClientEventInputAudioBufferAppendType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            audio: sdkRequired<String>(json['audio'] as String?, 'audio'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (eventId case final value?) 'event_id': value,
-    'type': type.toJson(),
-    'audio': audio,
-  };
+        if (eventId case final value?) 'event_id': value,
+        'type': type.toJson(),
+        'audio': audio,
+      };
 }

@@ -8,14 +8,19 @@ part of 'responses_beta_container.dart';
 class BetaContainerAutoParam implements SdkJsonModel {
   /// Automatically creates a container for this request
   final BetaContainerAutoParamType type;
+
   /// An optional list of uploaded files to make available to your code.
   final List<String>? fileIds;
+
   /// Optional API value serialized in the `memory_limit` wire field.
   final BetaContainerMemoryLimit? memoryLimit;
+
   /// Network access policy for the container.
   final BetaContainerAutoParamNetworkPolicy? networkPolicy;
+
   /// An optional list of skills referenced by id or inline data.
   final List<BetaContainerAutoParamSkillsItem>? skills;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -42,40 +47,62 @@ class BetaContainerAutoParam implements SdkJsonModel {
     Object? memoryLimit = sdkOmittedValue,
     Object? networkPolicy = sdkOmittedValue,
     Object? skills = sdkOmittedValue,
-  }) => BetaContainerAutoParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaContainerAutoParamType,
-    fileIds: identical(fileIds, sdkOmittedValue) ? this.fileIds : fileIds as List<String>?,
-    memoryLimit: identical(memoryLimit, sdkOmittedValue) ? this.memoryLimit : memoryLimit as BetaContainerMemoryLimit?,
-    networkPolicy: identical(
-      networkPolicy,
-      sdkOmittedValue,
-    ) ? this.networkPolicy : networkPolicy as BetaContainerAutoParamNetworkPolicy?,
-    skills: identical(skills, sdkOmittedValue) ? this.skills : skills as List<BetaContainerAutoParamSkillsItem>?,
-    clear: clear,
-  );
+  }) =>
+      BetaContainerAutoParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaContainerAutoParamType,
+        fileIds: identical(fileIds, sdkOmittedValue)
+            ? this.fileIds
+            : fileIds as List<String>?,
+        memoryLimit: identical(memoryLimit, sdkOmittedValue)
+            ? this.memoryLimit
+            : memoryLimit as BetaContainerMemoryLimit?,
+        networkPolicy: identical(
+          networkPolicy,
+          sdkOmittedValue,
+        )
+            ? this.networkPolicy
+            : networkPolicy as BetaContainerAutoParamNetworkPolicy?,
+        skills: identical(skills, sdkOmittedValue)
+            ? this.skills
+            : skills as List<BetaContainerAutoParamSkillsItem>?,
+        clear: clear,
+      );
 
-  factory BetaContainerAutoParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaContainerAutoParam(
-    type: sdkRequired<BetaContainerAutoParamType>(
-      json['type'] != null ? BetaContainerAutoParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    fileIds: (json['file_ids'] as List?)?.map((e) => e as String).toList(),
-    memoryLimit: json['memory_limit'] != null
-      ? BetaContainerMemoryLimit.fromJson(json['memory_limit'] as String)
-      : null,
-    networkPolicy: json['network_policy'] != null
-      ? BetaContainerAutoParamNetworkPolicy.fromJson(json['network_policy'])
-      : null,
-    skills: (json['skills'] as List?)?.map((e) => BetaContainerAutoParamSkillsItem.fromJson(e)).toList(),
-  ), json);
+  factory BetaContainerAutoParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaContainerAutoParam(
+            type: sdkRequired<BetaContainerAutoParamType>(
+              json['type'] != null
+                  ? BetaContainerAutoParamType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            fileIds:
+                (json['file_ids'] as List?)?.map((e) => e as String).toList(),
+            memoryLimit: json['memory_limit'] != null
+                ? BetaContainerMemoryLimit.fromJson(
+                    json['memory_limit'] as String)
+                : null,
+            networkPolicy: json['network_policy'] != null
+                ? BetaContainerAutoParamNetworkPolicy.fromJson(
+                    json['network_policy'])
+                : null,
+            skills: (json['skills'] as List?)
+                ?.map((e) => BetaContainerAutoParamSkillsItem.fromJson(e))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'memory_limit'}),
-    'type': type.toJson(),
-    if (fileIds case final value?) 'file_ids': value,
-    if (memoryLimit case final value?) 'memory_limit': value.toJson(),
-    if (networkPolicy case final value?) 'network_policy': value.toJson(),
-    if (skills case final value?) 'skills': value.map((item) => item.toJson()).toList(),
-  };
+        ...sdkClearedFields(clear, const {'memory_limit'}),
+        'type': type.toJson(),
+        if (fileIds case final value?) 'file_ids': value,
+        if (memoryLimit case final value?) 'memory_limit': value.toJson(),
+        if (networkPolicy case final value?) 'network_policy': value.toJson(),
+        if (skills case final value?)
+          'skills': value.map((item) => item.toJson()).toList(),
+      };
 }

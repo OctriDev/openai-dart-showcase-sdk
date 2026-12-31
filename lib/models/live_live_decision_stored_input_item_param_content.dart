@@ -7,24 +7,32 @@ part of 'live_live_decision.dart';
 sealed class LiveDecisionStoredInputItemParamContent extends SdkUnion {
   const LiveDecisionStoredInputItemParamContent();
   factory LiveDecisionStoredInputItemParamContent.fromJson(Object? json) {
-    if (json is String) { return LiveDecisionStoredInputItemParamContentString(json); }
-    if (json is List) {
-      return LiveDecisionStoredInputItemParamContentList(
-        json.map((item) => LiveDecisionStoredInputItemParamContentItem.fromJson(item)).toList()
-      );
+    if (json is String) {
+      return LiveDecisionStoredInputItemParamContentString(json);
     }
-    throw FormatException("No variant matched for LiveDecisionStoredInputItemParamContent");
+    if (json is List) {
+      return LiveDecisionStoredInputItemParamContentList(json
+          .map((item) =>
+              LiveDecisionStoredInputItemParamContentItem.fromJson(item))
+          .toList());
+    }
+    throw FormatException(
+        "No variant matched for LiveDecisionStoredInputItemParamContent");
   }
 }
 
-final class LiveDecisionStoredInputItemParamContentString extends LiveDecisionStoredInputItemParamContent {
+final class LiveDecisionStoredInputItemParamContentString
+    extends LiveDecisionStoredInputItemParamContent {
   final String value;
   const LiveDecisionStoredInputItemParamContentString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class LiveDecisionStoredInputItemParamContentList extends LiveDecisionStoredInputItemParamContent {
+final class LiveDecisionStoredInputItemParamContentList
+    extends LiveDecisionStoredInputItemParamContent {
   final List<LiveDecisionStoredInputItemParamContentItem> value;
   const LiveDecisionStoredInputItemParamContentList(this.value);
-  @override Object? toJson() => value.map((item) => item.toJson()).toList();
+  @override
+  Object? toJson() => value.map((item) => item.toJson()).toList();
 }

@@ -6,7 +6,6 @@ part of 'shared_click.dart';
 // shared_click domain models
 /// Typed representation of the `ClickButtonType` API schema.
 final class ClickButtonType {
-
   final String value;
 
   const ClickButtonType._(this.value);
@@ -21,26 +20,34 @@ final class ClickButtonType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ClickButtonType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ClickButtonType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// A click action.
 class ClickParam implements SdkJsonModel {
   /// Specifies the event type. For a click action, this property is always `click`.
   final ClickParamType type;
+
   /// Indicates which mouse button was pressed during the click. One of `left`, `right`, `wheel`, `back`, or `forward`.
   final ClickButtonType button;
+
   /// The x-coordinate where the click occurred.
   final int x;
+
   /// The y-coordinate where the click occurred.
   final int y;
+
   /// The keys being held while clicking.
   final List<String>? keys;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -67,36 +74,49 @@ class ClickParam implements SdkJsonModel {
     Object? x = sdkOmittedValue,
     Object? y = sdkOmittedValue,
     Object? keys = sdkOmittedValue,
-  }) => ClickParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ClickParamType,
-    button: identical(button, sdkOmittedValue) ? this.button : button as ClickButtonType,
-    x: identical(x, sdkOmittedValue) ? this.x : x as int,
-    y: identical(y, sdkOmittedValue) ? this.y : y as int,
-    keys: identical(keys, sdkOmittedValue) ? this.keys : keys as List<String>?,
-    clear: clear,
-  );
+  }) =>
+      ClickParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ClickParamType,
+        button: identical(button, sdkOmittedValue)
+            ? this.button
+            : button as ClickButtonType,
+        x: identical(x, sdkOmittedValue) ? this.x : x as int,
+        y: identical(y, sdkOmittedValue) ? this.y : y as int,
+        keys: identical(keys, sdkOmittedValue)
+            ? this.keys
+            : keys as List<String>?,
+        clear: clear,
+      );
 
-  factory ClickParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ClickParam(
-    type: sdkRequired<ClickParamType>(
-      json['type'] != null ? ClickParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    button: sdkRequired<ClickButtonType>(
-      json['button'] != null ? ClickButtonType.fromJson(json['button'] as String) : null,
-      'button',
-    ),
-    x: sdkRequired<int>((json['x'] as num?)?.toInt(), 'x'),
-    y: sdkRequired<int>((json['y'] as num?)?.toInt(), 'y'),
-    keys: (json['keys'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory ClickParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ClickParam(
+        type: sdkRequired<ClickParamType>(
+          json['type'] != null
+              ? ClickParamType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+        button: sdkRequired<ClickButtonType>(
+          json['button'] != null
+              ? ClickButtonType.fromJson(json['button'] as String)
+              : null,
+          'button',
+        ),
+        x: sdkRequired<int>((json['x'] as num?)?.toInt(), 'x'),
+        y: sdkRequired<int>((json['y'] as num?)?.toInt(), 'y'),
+        keys: (json['keys'] as List?)?.map((e) => e as String).toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'keys'}),
-    'type': type.toJson(),
-    'button': button.toJson(),
-    'x': x,
-    'y': y,
-    if (keys case final value?) 'keys': value,
-  };
+        ...sdkClearedFields(clear, const {'keys'}),
+        'type': type.toJson(),
+        'button': button.toJson(),
+        'x': x,
+        'y': y,
+        if (keys case final value?) 'keys': value,
+      };
 }

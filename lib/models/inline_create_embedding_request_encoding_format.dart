@@ -6,45 +6,51 @@ part of 'inline.dart';
 // Inline operation models
 /// The format to return the embeddings in. Can be either `float` or [`base64`](https://pypi.org/project/pybase64/).
 final class CreateEmbeddingRequestEncodingFormat {
-
   final String value;
 
   const CreateEmbeddingRequestEncodingFormat._(this.value);
 
-  factory CreateEmbeddingRequestEncodingFormat.fromJson(String value) => CreateEmbeddingRequestEncodingFormat._(value);
+  factory CreateEmbeddingRequestEncodingFormat.fromJson(String value) =>
+      CreateEmbeddingRequestEncodingFormat._(value);
 
   static const float = CreateEmbeddingRequestEncodingFormat._('float');
   static const base64 = CreateEmbeddingRequestEncodingFormat._('base64');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CreateEmbeddingRequestEncodingFormat && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CreateEmbeddingRequestEncodingFormat && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The object type, which is always "list".
 final class CreateEmbeddingResponseObject {
-
   final String value;
 
   const CreateEmbeddingResponseObject._(this.value);
 
-  factory CreateEmbeddingResponseObject.fromJson(String value) => CreateEmbeddingResponseObject._(value);
+  factory CreateEmbeddingResponseObject.fromJson(String value) =>
+      CreateEmbeddingResponseObject._(value);
 
   static const list = CreateEmbeddingResponseObject._('list');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CreateEmbeddingResponseObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CreateEmbeddingResponseObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the object. Always `openai_hosted`.
@@ -53,14 +59,18 @@ enum CreateEnvironmentParamOpenaiHostedType {
 
   static CreateEnvironmentParamOpenaiHostedType fromJson(String value) {
     switch (value) {
-      case 'openai_hosted': return CreateEnvironmentParamOpenaiHostedType.openaiHosted;
-      default: throw ArgumentError('Unknown CreateEnvironmentParamOpenaiHostedType: $value');
+      case 'openai_hosted':
+        return CreateEnvironmentParamOpenaiHostedType.openaiHosted;
+      default:
+        throw ArgumentError(
+            'Unknown CreateEnvironmentParamOpenaiHostedType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case CreateEnvironmentParamOpenaiHostedType.openaiHosted: return 'openai_hosted';
+      case CreateEnvironmentParamOpenaiHostedType.openaiHosted:
+        return 'openai_hosted';
     }
   }
 
@@ -74,14 +84,18 @@ enum CreateEvalCompletionsRunDataSourceType {
 
   static CreateEvalCompletionsRunDataSourceType fromJson(String value) {
     switch (value) {
-      case 'completions': return CreateEvalCompletionsRunDataSourceType.completions;
-      default: throw ArgumentError('Unknown CreateEvalCompletionsRunDataSourceType: $value');
+      case 'completions':
+        return CreateEvalCompletionsRunDataSourceType.completions;
+      default:
+        throw ArgumentError(
+            'Unknown CreateEvalCompletionsRunDataSourceType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case CreateEvalCompletionsRunDataSourceType.completions: return 'completions';
+      case CreateEvalCompletionsRunDataSourceType.completions:
+        return 'completions';
     }
   }
 
@@ -93,18 +107,23 @@ enum CreateEvalCompletionsRunDataSourceType {
 enum CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesType {
   template;
 
-  static CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesType fromJson(String value) {
+  static CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesType
+      fromJson(String value) {
     switch (value) {
-      case 'template': return CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesType.template;
-      default: throw ArgumentError(
-        'Unknown CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesType: $value'
-      );
+      case 'template':
+        return CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesType
+            .template;
+      default:
+        throw ArgumentError(
+            'Unknown CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesType.template: return 'template';
+      case CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesType
+            .template:
+        return 'template';
     }
   }
 
@@ -116,18 +135,23 @@ enum CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesType {
 enum CreateEvalCompletionsRunDataSourceInputMessagesItemReferenceInputMessagesType {
   itemReference;
 
-  static CreateEvalCompletionsRunDataSourceInputMessagesItemReferenceInputMessagesType fromJson(String value) {
+  static CreateEvalCompletionsRunDataSourceInputMessagesItemReferenceInputMessagesType
+      fromJson(String value) {
     switch (value) {
-      case 'item_reference': return CreateEvalCompletionsRunDataSourceInputMessagesItemReferenceInputMessagesType.itemReference;
-      default: throw ArgumentError(
-        'Unknown CreateEvalCompletionsRunDataSourceInputMessagesItemReferenceInputMessagesType: $value'
-      );
+      case 'item_reference':
+        return CreateEvalCompletionsRunDataSourceInputMessagesItemReferenceInputMessagesType
+            .itemReference;
+      default:
+        throw ArgumentError(
+            'Unknown CreateEvalCompletionsRunDataSourceInputMessagesItemReferenceInputMessagesType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case CreateEvalCompletionsRunDataSourceInputMessagesItemReferenceInputMessagesType.itemReference: return 'item_reference';
+      case CreateEvalCompletionsRunDataSourceInputMessagesItemReferenceInputMessagesType
+            .itemReference:
+        return 'item_reference';
     }
   }
 
@@ -141,14 +165,18 @@ enum CreateEvalCustomDataSourceConfigType {
 
   static CreateEvalCustomDataSourceConfigType fromJson(String value) {
     switch (value) {
-      case 'custom': return CreateEvalCustomDataSourceConfigType.custom;
-      default: throw ArgumentError('Unknown CreateEvalCustomDataSourceConfigType: $value');
+      case 'custom':
+        return CreateEvalCustomDataSourceConfigType.custom;
+      default:
+        throw ArgumentError(
+            'Unknown CreateEvalCustomDataSourceConfigType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case CreateEvalCustomDataSourceConfigType.custom: return 'custom';
+      case CreateEvalCustomDataSourceConfigType.custom:
+        return 'custom';
     }
   }
 
@@ -162,14 +190,17 @@ enum CreateEvalJsonlRunDataSourceType {
 
   static CreateEvalJsonlRunDataSourceType fromJson(String value) {
     switch (value) {
-      case 'jsonl': return CreateEvalJsonlRunDataSourceType.jsonl;
-      default: throw ArgumentError('Unknown CreateEvalJsonlRunDataSourceType: $value');
+      case 'jsonl':
+        return CreateEvalJsonlRunDataSourceType.jsonl;
+      default:
+        throw ArgumentError('Unknown CreateEvalJsonlRunDataSourceType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case CreateEvalJsonlRunDataSourceType.jsonl: return 'jsonl';
+      case CreateEvalJsonlRunDataSourceType.jsonl:
+        return 'jsonl';
     }
   }
 
@@ -183,14 +214,17 @@ enum CreateEvalLabelModelGraderType {
 
   static CreateEvalLabelModelGraderType fromJson(String value) {
     switch (value) {
-      case 'label_model': return CreateEvalLabelModelGraderType.labelModel;
-      default: throw ArgumentError('Unknown CreateEvalLabelModelGraderType: $value');
+      case 'label_model':
+        return CreateEvalLabelModelGraderType.labelModel;
+      default:
+        throw ArgumentError('Unknown CreateEvalLabelModelGraderType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case CreateEvalLabelModelGraderType.labelModel: return 'label_model';
+      case CreateEvalLabelModelGraderType.labelModel:
+        return 'label_model';
     }
   }
 
@@ -204,14 +238,18 @@ enum CreateEvalLogsDataSourceConfigType {
 
   static CreateEvalLogsDataSourceConfigType fromJson(String value) {
     switch (value) {
-      case 'logs': return CreateEvalLogsDataSourceConfigType.logs;
-      default: throw ArgumentError('Unknown CreateEvalLogsDataSourceConfigType: $value');
+      case 'logs':
+        return CreateEvalLogsDataSourceConfigType.logs;
+      default:
+        throw ArgumentError(
+            'Unknown CreateEvalLogsDataSourceConfigType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case CreateEvalLogsDataSourceConfigType.logs: return 'logs';
+      case CreateEvalLogsDataSourceConfigType.logs:
+        return 'logs';
     }
   }
 
@@ -225,14 +263,18 @@ enum CreateEvalResponsesRunDataSourceType {
 
   static CreateEvalResponsesRunDataSourceType fromJson(String value) {
     switch (value) {
-      case 'responses': return CreateEvalResponsesRunDataSourceType.responses;
-      default: throw ArgumentError('Unknown CreateEvalResponsesRunDataSourceType: $value');
+      case 'responses':
+        return CreateEvalResponsesRunDataSourceType.responses;
+      default:
+        throw ArgumentError(
+            'Unknown CreateEvalResponsesRunDataSourceType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case CreateEvalResponsesRunDataSourceType.responses: return 'responses';
+      case CreateEvalResponsesRunDataSourceType.responses:
+        return 'responses';
     }
   }
 
@@ -244,18 +286,23 @@ enum CreateEvalResponsesRunDataSourceType {
 enum CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateType {
   template;
 
-  static CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateType fromJson(String value) {
+  static CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateType
+      fromJson(String value) {
     switch (value) {
-      case 'template': return CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateType.template;
-      default: throw ArgumentError(
-        'Unknown CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateType: $value'
-      );
+      case 'template':
+        return CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateType
+            .template;
+      default:
+        throw ArgumentError(
+            'Unknown CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateType.template: return 'template';
+      case CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateType
+            .template:
+        return 'template';
     }
   }
 
@@ -267,18 +314,23 @@ enum CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateType {
 enum CreateEvalResponsesRunDataSourceInputMessagesInputMessagesItemReferenceType {
   itemReference;
 
-  static CreateEvalResponsesRunDataSourceInputMessagesInputMessagesItemReferenceType fromJson(String value) {
+  static CreateEvalResponsesRunDataSourceInputMessagesInputMessagesItemReferenceType
+      fromJson(String value) {
     switch (value) {
-      case 'item_reference': return CreateEvalResponsesRunDataSourceInputMessagesInputMessagesItemReferenceType.itemReference;
-      default: throw ArgumentError(
-        'Unknown CreateEvalResponsesRunDataSourceInputMessagesInputMessagesItemReferenceType: $value'
-      );
+      case 'item_reference':
+        return CreateEvalResponsesRunDataSourceInputMessagesInputMessagesItemReferenceType
+            .itemReference;
+      default:
+        throw ArgumentError(
+            'Unknown CreateEvalResponsesRunDataSourceInputMessagesInputMessagesItemReferenceType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case CreateEvalResponsesRunDataSourceInputMessagesInputMessagesItemReferenceType.itemReference: return 'item_reference';
+      case CreateEvalResponsesRunDataSourceInputMessagesInputMessagesItemReferenceType
+            .itemReference:
+        return 'item_reference';
     }
   }
 

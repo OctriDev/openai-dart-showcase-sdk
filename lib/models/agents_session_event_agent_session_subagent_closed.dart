@@ -8,12 +8,15 @@ part of 'agents_session_event.dart';
 class SessionEventAgentSessionSubagentClosed implements SdkJsonModel {
   /// The type of the object. Always `agent.session.subagent.closed`.
   final SessionEventAgentSessionSubagentClosedType type;
+
   /// The unique ID of the event.
   final String eventId;
+
   /// The subagent that was closed.
   final SubagentResource subagent;
 
-  const SessionEventAgentSessionSubagentClosed({required this.type, required this.eventId, required this.subagent});
+  const SessionEventAgentSessionSubagentClosed(
+      {required this.type, required this.eventId, required this.subagent});
 
   SessionEventAgentSessionSubagentClosed Function({
     SessionEventAgentSessionSubagentClosedType type,
@@ -25,29 +28,46 @@ class SessionEventAgentSessionSubagentClosed implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? eventId = sdkOmittedValue,
     Object? subagent = sdkOmittedValue,
-  }) => SessionEventAgentSessionSubagentClosed(
-    type: identical(type, sdkOmittedValue) ? this.type : type as SessionEventAgentSessionSubagentClosedType,
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String,
-    subagent: identical(subagent, sdkOmittedValue) ? this.subagent : subagent as SubagentResource,
-  );
+  }) =>
+      SessionEventAgentSessionSubagentClosed(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as SessionEventAgentSessionSubagentClosedType,
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String,
+        subagent: identical(subagent, sdkOmittedValue)
+            ? this.subagent
+            : subagent as SubagentResource,
+      );
 
-  factory SessionEventAgentSessionSubagentClosed.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SessionEventAgentSessionSubagentClosed(
-    type: sdkRequired<SessionEventAgentSessionSubagentClosedType>(
-      json['type'] != null ? SessionEventAgentSessionSubagentClosedType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    eventId: sdkRequired<String>(json['event_id'] as String?, 'event_id'),
-    subagent: sdkRequired<SubagentResource>(
-      json['subagent'] != null ? SubagentResource.fromJson(json['subagent'] as Map<String, dynamic>) : null,
-      'subagent',
-    ),
-  ), json);
+  factory SessionEventAgentSessionSubagentClosed.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SessionEventAgentSessionSubagentClosed(
+            type: sdkRequired<SessionEventAgentSessionSubagentClosedType>(
+              json['type'] != null
+                  ? SessionEventAgentSessionSubagentClosedType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            eventId:
+                sdkRequired<String>(json['event_id'] as String?, 'event_id'),
+            subagent: sdkRequired<SubagentResource>(
+              json['subagent'] != null
+                  ? SubagentResource.fromJson(
+                      json['subagent'] as Map<String, dynamic>)
+                  : null,
+              'subagent',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'event_id': eventId,
-    'subagent': subagent.toJson(),
-  };
+        'type': type.toJson(),
+        'event_id': eventId,
+        'subagent': subagent.toJson(),
+      };
 }

@@ -3,7 +3,8 @@
 
 import 'package:octridev_openai/octridev_openai.dart';
 import 'package:octridev_openai/methods/responses.dart' as responses_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -14,19 +15,24 @@ void main() {
       final actual = await responses_methods.betaCancelResponse(
         config,
         responseId: 'resp_677efb5139a88190b512bc3fef8e535d',
-        openaiBeta: [BetaCancelResponseOpenaiBeta.fromJson('responses_multi_agent=v1')],
+        openaiBeta: [
+          BetaCancelResponseOpenaiBeta.fromJson('responses_multi_agent=v1')
+        ],
       );
       example.expectAnswer(actual);
     });
 
-    test('betaCancelResponse answers 404 with its declared error body', () async {
+    test('betaCancelResponse answers 404 with its declared error body',
+        () async {
       final example = MethodExample('beta_cancelResponse', '404');
       await example.expectError(
         404,
         () => responses_methods.betaCancelResponse(
           config,
           responseId: 'resp_677efb5139a88190b512bc3fef8e535d',
-          openaiBeta: [BetaCancelResponseOpenaiBeta.fromJson('responses_multi_agent=v1')],
+          openaiBeta: [
+            BetaCancelResponseOpenaiBeta.fromJson('responses_multi_agent=v1')
+          ],
         ),
       );
     });
@@ -35,30 +41,41 @@ void main() {
       final example = MethodExample('beta_createResponse');
       final actual = await responses_methods.betaCreateResponse(
         config,
-        body: BetaCreateResponse.fromJson((example.argument('body') as Map).cast<String, dynamic>()),
-        openaiBeta: [BetaCreateResponseOpenaiBeta.fromJson('responses_multi_agent=v1')],
+        body: BetaCreateResponse.fromJson(
+            (example.argument('body') as Map).cast<String, dynamic>()),
+        openaiBeta: [
+          BetaCreateResponseOpenaiBeta.fromJson('responses_multi_agent=v1')
+        ],
       );
       example.expectAnswer(actual);
     });
 
-    test('betaCreateResponse answers 400 with its declared error body', () async {
+    test('betaCreateResponse answers 400 with its declared error body',
+        () async {
       final example = MethodExample('beta_createResponse', '400');
       await example.expectError(
         400,
         () => responses_methods.betaCreateResponse(
           config,
-          body: BetaCreateResponse.fromJson((example.argument('body') as Map).cast<String, dynamic>()),
-          openaiBeta: [BetaCreateResponseOpenaiBeta.fromJson('responses_multi_agent=v1')],
+          body: BetaCreateResponse.fromJson(
+              (example.argument('body') as Map).cast<String, dynamic>()),
+          openaiBeta: [
+            BetaCreateResponseOpenaiBeta.fromJson('responses_multi_agent=v1')
+          ],
         ),
       );
     });
 
     test('betaCreateResponseStream', () async {
-      final example = MethodExample('beta_createResponse', 'betaCreateResponseStream');
+      final example =
+          MethodExample('beta_createResponse', 'betaCreateResponseStream');
       final actual = await responses_methods.betaCreateResponseStream(
         config,
-        body: BetaCreateResponse.fromJson((example.argument('body') as Map).cast<String, dynamic>()),
-        openaiBeta: [BetaCreateResponseOpenaiBeta.fromJson('responses_multi_agent=v1')],
+        body: BetaCreateResponse.fromJson(
+            (example.argument('body') as Map).cast<String, dynamic>()),
+        openaiBeta: [
+          BetaCreateResponseOpenaiBeta.fromJson('responses_multi_agent=v1')
+        ],
       ).first;
       example.expectAnswer(actual);
     });
@@ -68,19 +85,24 @@ void main() {
       final actual = await responses_methods.betaDeleteResponse(
         config,
         responseId: 'resp_677efb5139a88190b512bc3fef8e535d',
-        openaiBeta: [BetaDeleteResponseOpenaiBeta.fromJson('responses_multi_agent=v1')],
+        openaiBeta: [
+          BetaDeleteResponseOpenaiBeta.fromJson('responses_multi_agent=v1')
+        ],
       );
       example.expectAnswer(actual);
     });
 
-    test('betaDeleteResponse answers 404 with its declared error body', () async {
+    test('betaDeleteResponse answers 404 with its declared error body',
+        () async {
       final example = MethodExample('beta_deleteResponse', '404');
       await example.expectError(
         404,
         () => responses_methods.betaDeleteResponse(
           config,
           responseId: 'resp_677efb5139a88190b512bc3fef8e535d',
-          openaiBeta: [BetaDeleteResponseOpenaiBeta.fromJson('responses_multi_agent=v1')],
+          openaiBeta: [
+            BetaDeleteResponseOpenaiBeta.fromJson('responses_multi_agent=v1')
+          ],
         ),
       );
     });
@@ -94,7 +116,9 @@ void main() {
         stream: false,
         startingAfter: 1,
         includeObfuscation: false,
-        openaiBeta: [BetaGetResponseOpenaiBeta.fromJson('responses_multi_agent=v1')],
+        openaiBeta: [
+          BetaGetResponseOpenaiBeta.fromJson('responses_multi_agent=v1')
+        ],
       );
       example.expectAnswer(actual);
     });
@@ -110,22 +134,29 @@ void main() {
           stream: false,
           startingAfter: 1,
           includeObfuscation: false,
-          openaiBeta: [BetaGetResponseOpenaiBeta.fromJson('responses_multi_agent=v1')],
+          openaiBeta: [
+            BetaGetResponseOpenaiBeta.fromJson('responses_multi_agent=v1')
+          ],
         ),
       );
     });
 
     test('betaGetResponseStream', () async {
-      final example = MethodExample('beta_getResponse', 'betaGetResponseStream');
-      final actual = await responses_methods.betaGetResponseStream(
-        config,
-        responseId: 'resp_677efb5139a88190b512bc3fef8e535d',
-        include: [BetaIncludeEnum.fromJson('file_search_call.results')],
-        stream: false,
-        startingAfter: 1,
-        includeObfuscation: false,
-        openaiBeta: [BetaGetResponseOpenaiBeta.fromJson('responses_multi_agent=v1')],
-      ).first;
+      final example =
+          MethodExample('beta_getResponse', 'betaGetResponseStream');
+      final actual = await responses_methods
+          .betaGetResponseStream(
+            config,
+            responseId: 'resp_677efb5139a88190b512bc3fef8e535d',
+            include: [BetaIncludeEnum.fromJson('file_search_call.results')],
+            stream: false,
+            startingAfter: 1,
+            includeObfuscation: false,
+            openaiBeta: [
+              BetaGetResponseOpenaiBeta.fromJson('responses_multi_agent=v1')
+            ],
+          )
+          .first;
       example.expectAnswer(actual);
     });
 
@@ -138,12 +169,15 @@ void main() {
         order: BetaListInputItemsOrder.fromJson('asc'),
         after: 'after',
         include: [BetaIncludeEnum.fromJson('file_search_call.results')],
-        openaiBeta: [BetaListInputItemsOpenaiBeta.fromJson('responses_multi_agent=v1')],
+        openaiBeta: [
+          BetaListInputItemsOpenaiBeta.fromJson('responses_multi_agent=v1')
+        ],
       );
       example.expectAnswer(actual);
     });
 
-    test('betaListInputItems answers 404 with its declared error body', () async {
+    test('betaListInputItems answers 404 with its declared error body',
+        () async {
       final example = MethodExample('beta_listInputItems', '404');
       await example.expectError(
         404,
@@ -154,7 +188,9 @@ void main() {
           order: BetaListInputItemsOrder.fromJson('asc'),
           after: 'after',
           include: [BetaIncludeEnum.fromJson('file_search_call.results')],
-          openaiBeta: [BetaListInputItemsOpenaiBeta.fromJson('responses_multi_agent=v1')],
+          openaiBeta: [
+            BetaListInputItemsOpenaiBeta.fromJson('responses_multi_agent=v1')
+          ],
         ),
       );
     });
@@ -164,32 +200,41 @@ void main() {
       final actual = await responses_methods.betaResponsesCompact(
         config,
         model: 'o1-pro',
-        openaiBeta: [BetaResponsesCompactOpenaiBeta.fromJson('responses_multi_agent=v1')],
+        openaiBeta: [
+          BetaResponsesCompactOpenaiBeta.fromJson('responses_multi_agent=v1')
+        ],
         input: BetaCompactResponseMethodPublicBodyInput.fromJson('input'),
         previousResponseId: 'previous_response-1',
         instructions: 'instructions',
         promptCacheKey: 'prompt_cache_key',
-        promptCacheRetention: BetaPromptCacheRetentionEnum.fromJson('in_memory'),
-        promptCacheOptions: BetaPromptCacheOptionsParam.fromJson({'ttl': '30m', 'mode': 'implicit'}),
+        promptCacheRetention:
+            BetaPromptCacheRetentionEnum.fromJson('in_memory'),
+        promptCacheOptions: BetaPromptCacheOptionsParam.fromJson(
+            {'ttl': '30m', 'mode': 'implicit'}),
         serviceTier: BetaServiceTierEnum.fromJson('auto'),
       );
       example.expectAnswer(actual);
     });
 
-    test('betaResponsesCompact answers 400 with its declared error body', () async {
+    test('betaResponsesCompact answers 400 with its declared error body',
+        () async {
       final example = MethodExample('betaResponsesCompact', '400');
       await example.expectError(
         400,
         () => responses_methods.betaResponsesCompact(
           config,
           model: 'o1-pro',
-          openaiBeta: [BetaResponsesCompactOpenaiBeta.fromJson('responses_multi_agent=v1')],
+          openaiBeta: [
+            BetaResponsesCompactOpenaiBeta.fromJson('responses_multi_agent=v1')
+          ],
           input: BetaCompactResponseMethodPublicBodyInput.fromJson('input'),
           previousResponseId: 'previous_response-1',
           instructions: 'instructions',
           promptCacheKey: 'prompt_cache_key',
-          promptCacheRetention: BetaPromptCacheRetentionEnum.fromJson('in_memory'),
-          promptCacheOptions: BetaPromptCacheOptionsParam.fromJson({'ttl': '30m', 'mode': 'implicit'}),
+          promptCacheRetention:
+              BetaPromptCacheRetentionEnum.fromJson('in_memory'),
+          promptCacheOptions: BetaPromptCacheOptionsParam.fromJson(
+              {'ttl': '30m', 'mode': 'implicit'}),
           serviceTier: BetaServiceTierEnum.fromJson('auto'),
         ),
       );
@@ -199,15 +244,23 @@ void main() {
       final example = MethodExample('betaResponsesCountInputTokens');
       final actual = await responses_methods.betaResponsesCountInputTokens(
         config,
-        openaiBeta: [BetaResponsesCountInputTokensOpenaiBeta.fromJson('responses_multi_agent=v1')],
+        openaiBeta: [
+          BetaResponsesCountInputTokensOpenaiBeta.fromJson(
+              'responses_multi_agent=v1')
+        ],
         model: 'model',
         input: BetaTokenCountsBodyInput.fromJson('input'),
         previousResponseId: 'previous_response-1',
-        tools: (example.argument('tools') as List).map(
-          (element) => BetaTool.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
-        text: BetaResponseTextParam.fromJson({'format': {'type': 'text'}, 'verbosity': 'medium'}),
-        reasoning: BetaReasoning.fromJson((example.argument('reasoning') as Map).cast<String, dynamic>()),
+        tools: (example.argument('tools') as List)
+            .map((element) =>
+                BetaTool.fromJson((element as Map).cast<String, dynamic>()))
+            .toList(),
+        text: BetaResponseTextParam.fromJson({
+          'format': {'type': 'text'},
+          'verbosity': 'medium'
+        }),
+        reasoning: BetaReasoning.fromJson(
+            (example.argument('reasoning') as Map).cast<String, dynamic>()),
         truncation: BetaTruncationEnum.fromJson('auto'),
         instructions: 'instructions',
         personality: 'personality',
@@ -218,21 +271,31 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('betaResponsesCountInputTokens answers 400 with its declared error body', () async {
+    test(
+        'betaResponsesCountInputTokens answers 400 with its declared error body',
+        () async {
       final example = MethodExample('betaResponsesCountInputTokens', '400');
       await example.expectError(
         400,
         () => responses_methods.betaResponsesCountInputTokens(
           config,
-          openaiBeta: [BetaResponsesCountInputTokensOpenaiBeta.fromJson('responses_multi_agent=v1')],
+          openaiBeta: [
+            BetaResponsesCountInputTokensOpenaiBeta.fromJson(
+                'responses_multi_agent=v1')
+          ],
           model: 'model',
           input: BetaTokenCountsBodyInput.fromJson('input'),
           previousResponseId: 'previous_response-1',
-          tools: (example.argument('tools') as List).map(
-            (element) => BetaTool.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
-          text: BetaResponseTextParam.fromJson({'format': {'type': 'text'}, 'verbosity': 'medium'}),
-          reasoning: BetaReasoning.fromJson((example.argument('reasoning') as Map).cast<String, dynamic>()),
+          tools: (example.argument('tools') as List)
+              .map((element) =>
+                  BetaTool.fromJson((element as Map).cast<String, dynamic>()))
+              .toList(),
+          text: BetaResponseTextParam.fromJson({
+            'format': {'type': 'text'},
+            'verbosity': 'medium'
+          }),
+          reasoning: BetaReasoning.fromJson(
+              (example.argument('reasoning') as Map).cast<String, dynamic>()),
           truncation: BetaTruncationEnum.fromJson('auto'),
           instructions: 'instructions',
           personality: 'personality',
@@ -256,7 +319,8 @@ void main() {
       final example = MethodExample('cancelResponse', '404');
       await example.expectError(
         404,
-        () => responses_methods.cancelResponse(config, responseId: 'resp_677efb5139a88190b512bc3fef8e535d'),
+        () => responses_methods.cancelResponse(config,
+            responseId: 'resp_677efb5139a88190b512bc3fef8e535d'),
       );
     });
 
@@ -270,7 +334,8 @@ void main() {
         instructions: 'instructions',
         promptCacheKey: 'prompt_cache_key',
         promptCacheRetention: PromptCacheRetentionEnum.fromJson('in_memory'),
-        promptCacheOptions: PromptCacheOptionsParam.fromJson({'ttl': '30m', 'mode': 'implicit'}),
+        promptCacheOptions: PromptCacheOptionsParam.fromJson(
+            {'ttl': '30m', 'mode': 'implicit'}),
         serviceTier: ServiceTierEnum.fromJson('auto'),
       );
       example.expectAnswer(actual);
@@ -288,7 +353,8 @@ void main() {
           instructions: 'instructions',
           promptCacheKey: 'prompt_cache_key',
           promptCacheRetention: PromptCacheRetentionEnum.fromJson('in_memory'),
-          promptCacheOptions: PromptCacheOptionsParam.fromJson({'ttl': '30m', 'mode': 'implicit'}),
+          promptCacheOptions: PromptCacheOptionsParam.fromJson(
+              {'ttl': '30m', 'mode': 'implicit'}),
           serviceTier: ServiceTierEnum.fromJson('auto'),
         ),
       );
@@ -301,11 +367,16 @@ void main() {
         model: 'model',
         input: TokenCountsBodyInput.fromJson('input'),
         previousResponseId: 'previous_response-1',
-        tools: (example.argument('tools') as List).map(
-          (element) => Tool.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
-        text: ResponseTextParam.fromJson({'format': {'type': 'text'}, 'verbosity': 'medium'}),
-        reasoning: Reasoning.fromJson((example.argument('reasoning') as Map).cast<String, dynamic>()),
+        tools: (example.argument('tools') as List)
+            .map((element) =>
+                Tool.fromJson((element as Map).cast<String, dynamic>()))
+            .toList(),
+        text: ResponseTextParam.fromJson({
+          'format': {'type': 'text'},
+          'verbosity': 'medium'
+        }),
+        reasoning: Reasoning.fromJson(
+            (example.argument('reasoning') as Map).cast<String, dynamic>()),
         truncation: TruncationEnum.fromJson('auto'),
         instructions: 'instructions',
         personality: 'personality',
@@ -316,7 +387,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('countResponsesInputTokens answers 400 with its declared error body', () async {
+    test('countResponsesInputTokens answers 400 with its declared error body',
+        () async {
       final example = MethodExample('countResponsesInputTokens', '400');
       await example.expectError(
         400,
@@ -325,11 +397,16 @@ void main() {
           model: 'model',
           input: TokenCountsBodyInput.fromJson('input'),
           previousResponseId: 'previous_response-1',
-          tools: (example.argument('tools') as List).map(
-            (element) => Tool.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
-          text: ResponseTextParam.fromJson({'format': {'type': 'text'}, 'verbosity': 'medium'}),
-          reasoning: Reasoning.fromJson((example.argument('reasoning') as Map).cast<String, dynamic>()),
+          tools: (example.argument('tools') as List)
+              .map((element) =>
+                  Tool.fromJson((element as Map).cast<String, dynamic>()))
+              .toList(),
+          text: ResponseTextParam.fromJson({
+            'format': {'type': 'text'},
+            'verbosity': 'medium'
+          }),
+          reasoning: Reasoning.fromJson(
+              (example.argument('reasoning') as Map).cast<String, dynamic>()),
           truncation: TruncationEnum.fromJson('auto'),
           instructions: 'instructions',
           personality: 'personality',
@@ -344,7 +421,8 @@ void main() {
       final example = MethodExample('createResponse');
       final actual = await responses_methods.createResponse(
         config,
-        body: CreateResponse.fromJson((example.argument('body') as Map).cast<String, dynamic>()),
+        body: CreateResponse.fromJson(
+            (example.argument('body') as Map).cast<String, dynamic>()),
       );
       example.expectAnswer(actual);
     });
@@ -355,17 +433,21 @@ void main() {
         400,
         () => responses_methods.createResponse(
           config,
-          body: CreateResponse.fromJson((example.argument('body') as Map).cast<String, dynamic>()),
+          body: CreateResponse.fromJson(
+              (example.argument('body') as Map).cast<String, dynamic>()),
         ),
       );
     });
 
     test('createResponseStream', () async {
       final example = MethodExample('createResponse', 'createResponseStream');
-      final actual = await responses_methods.createResponseStream(
-        config,
-        body: CreateResponse.fromJson((example.argument('body') as Map).cast<String, dynamic>()),
-      ).first;
+      final actual = await responses_methods
+          .createResponseStream(
+            config,
+            body: CreateResponse.fromJson(
+                (example.argument('body') as Map).cast<String, dynamic>()),
+          )
+          .first;
       example.expectAnswer(actual);
     });
 
@@ -382,7 +464,8 @@ void main() {
       final example = MethodExample('deleteResponse', '404');
       await example.expectError(
         404,
-        () => responses_methods.deleteResponse(config, responseId: 'resp_677efb5139a88190b512bc3fef8e535d'),
+        () => responses_methods.deleteResponse(config,
+            responseId: 'resp_677efb5139a88190b512bc3fef8e535d'),
       );
     });
 
@@ -416,14 +499,16 @@ void main() {
 
     test('getResponseStream', () async {
       final example = MethodExample('getResponse', 'getResponseStream');
-      final actual = await responses_methods.getResponseStream(
-        config,
-        responseId: 'resp_677efb5139a88190b512bc3fef8e535d',
-        include: [IncludeEnum.fromJson('file_search_call.results')],
-        stream: false,
-        startingAfter: 1,
-        includeObfuscation: false,
-      ).first;
+      final actual = await responses_methods
+          .getResponseStream(
+            config,
+            responseId: 'resp_677efb5139a88190b512bc3fef8e535d',
+            include: [IncludeEnum.fromJson('file_search_call.results')],
+            stream: false,
+            startingAfter: 1,
+            includeObfuscation: false,
+          )
+          .first;
       example.expectAnswer(actual);
     });
 

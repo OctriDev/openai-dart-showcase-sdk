@@ -8,10 +8,12 @@ part of 'live_live_decisions.dart';
 class LiveDecisionsDelegationParam implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final LiveDecisionsDelegationParamType type;
+
   /// Required object value serialized in the `decisions` wire field.
   final LiveDecisionsSettingsInputParam decisions;
 
-  const LiveDecisionsDelegationParam({required this.type, required this.decisions});
+  const LiveDecisionsDelegationParam(
+      {required this.type, required this.decisions});
 
   LiveDecisionsDelegationParam Function({
     LiveDecisionsDelegationParamType type,
@@ -21,40 +23,53 @@ class LiveDecisionsDelegationParam implements SdkJsonModel {
   LiveDecisionsDelegationParam _copyWith({
     Object? type = sdkOmittedValue,
     Object? decisions = sdkOmittedValue,
-  }) => LiveDecisionsDelegationParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveDecisionsDelegationParamType,
-    decisions: identical(decisions, sdkOmittedValue) ? this.decisions : decisions as LiveDecisionsSettingsInputParam,
-  );
+  }) =>
+      LiveDecisionsDelegationParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveDecisionsDelegationParamType,
+        decisions: identical(decisions, sdkOmittedValue)
+            ? this.decisions
+            : decisions as LiveDecisionsSettingsInputParam,
+      );
 
   factory LiveDecisionsDelegationParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(LiveDecisionsDelegationParam(
-    type: sdkRequired<LiveDecisionsDelegationParamType>(
-      json['type'] != null ? LiveDecisionsDelegationParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    decisions: sdkRequired<LiveDecisionsSettingsInputParam>(
-      json['decisions'] != null ? LiveDecisionsSettingsInputParam.fromJson(
-        json['decisions'] as Map<String, dynamic>
-      ) : null,
-      'decisions',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          LiveDecisionsDelegationParam(
+            type: sdkRequired<LiveDecisionsDelegationParamType>(
+              json['type'] != null
+                  ? LiveDecisionsDelegationParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            decisions: sdkRequired<LiveDecisionsSettingsInputParam>(
+              json['decisions'] != null
+                  ? LiveDecisionsSettingsInputParam.fromJson(
+                      json['decisions'] as Map<String, dynamic>)
+                  : null,
+              'decisions',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'decisions': decisions.toJson(),
-  };
+        'type': type.toJson(),
+        'decisions': decisions.toJson(),
+      };
 }
 
 /// Typed representation of the `LiveDecisionsDelegationParam2` API schema.
 class LiveDecisionsDelegationParam2 implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final LiveDecisionsDelegationParam2Type type;
+
   /// Required object value serialized in the `decisions` wire field.
   final LiveDecisionsSettingsInputParam2 decisions;
 
-  const LiveDecisionsDelegationParam2({required this.type, required this.decisions});
+  const LiveDecisionsDelegationParam2(
+      {required this.type, required this.decisions});
 
   LiveDecisionsDelegationParam2 Function({
     LiveDecisionsDelegationParam2Type type,
@@ -64,40 +79,53 @@ class LiveDecisionsDelegationParam2 implements SdkJsonModel {
   LiveDecisionsDelegationParam2 _copyWith({
     Object? type = sdkOmittedValue,
     Object? decisions = sdkOmittedValue,
-  }) => LiveDecisionsDelegationParam2(
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveDecisionsDelegationParam2Type,
-    decisions: identical(decisions, sdkOmittedValue) ? this.decisions : decisions as LiveDecisionsSettingsInputParam2,
-  );
+  }) =>
+      LiveDecisionsDelegationParam2(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveDecisionsDelegationParam2Type,
+        decisions: identical(decisions, sdkOmittedValue)
+            ? this.decisions
+            : decisions as LiveDecisionsSettingsInputParam2,
+      );
 
   factory LiveDecisionsDelegationParam2.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(LiveDecisionsDelegationParam2(
-    type: sdkRequired<LiveDecisionsDelegationParam2Type>(
-      json['type'] != null ? LiveDecisionsDelegationParam2Type.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    decisions: sdkRequired<LiveDecisionsSettingsInputParam2>(
-      json['decisions'] != null ? LiveDecisionsSettingsInputParam2.fromJson(
-        json['decisions'] as Map<String, dynamic>
-      ) : null,
-      'decisions',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          LiveDecisionsDelegationParam2(
+            type: sdkRequired<LiveDecisionsDelegationParam2Type>(
+              json['type'] != null
+                  ? LiveDecisionsDelegationParam2Type.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            decisions: sdkRequired<LiveDecisionsSettingsInputParam2>(
+              json['decisions'] != null
+                  ? LiveDecisionsSettingsInputParam2.fromJson(
+                      json['decisions'] as Map<String, dynamic>)
+                  : null,
+              'decisions',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'decisions': decisions.toJson(),
-  };
+        'type': type.toJson(),
+        'decisions': decisions.toJson(),
+      };
 }
 
 /// Typed representation of the `LiveDecisionsDelegationUpdateParam` API schema.
 class LiveDecisionsDelegationUpdateParam implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final LiveDecisionsDelegationUpdateParamType type;
+
   /// Optional object value serialized in the `decisions` wire field.
   final LiveDecisionsSettingsUpdateParam? decisions;
 
-  const LiveDecisionsDelegationUpdateParam({required this.type, this.decisions});
+  const LiveDecisionsDelegationUpdateParam(
+      {required this.type, this.decisions});
 
   LiveDecisionsDelegationUpdateParam Function({
     LiveDecisionsDelegationUpdateParamType type,
@@ -107,37 +135,51 @@ class LiveDecisionsDelegationUpdateParam implements SdkJsonModel {
   LiveDecisionsDelegationUpdateParam _copyWith({
     Object? type = sdkOmittedValue,
     Object? decisions = sdkOmittedValue,
-  }) => LiveDecisionsDelegationUpdateParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveDecisionsDelegationUpdateParamType,
-    decisions: identical(decisions, sdkOmittedValue) ? this.decisions : decisions as LiveDecisionsSettingsUpdateParam?,
-  );
+  }) =>
+      LiveDecisionsDelegationUpdateParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveDecisionsDelegationUpdateParamType,
+        decisions: identical(decisions, sdkOmittedValue)
+            ? this.decisions
+            : decisions as LiveDecisionsSettingsUpdateParam?,
+      );
 
-  factory LiveDecisionsDelegationUpdateParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(LiveDecisionsDelegationUpdateParam(
-    type: sdkRequired<LiveDecisionsDelegationUpdateParamType>(
-      json['type'] != null ? LiveDecisionsDelegationUpdateParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    decisions: json['decisions'] != null ? LiveDecisionsSettingsUpdateParam.fromJson(
-      json['decisions'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory LiveDecisionsDelegationUpdateParam.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveDecisionsDelegationUpdateParam(
+            type: sdkRequired<LiveDecisionsDelegationUpdateParamType>(
+              json['type'] != null
+                  ? LiveDecisionsDelegationUpdateParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            decisions: json['decisions'] != null
+                ? LiveDecisionsSettingsUpdateParam.fromJson(
+                    json['decisions'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (decisions case final value?) 'decisions': value.toJson(),
-  };
+        'type': type.toJson(),
+        if (decisions case final value?) 'decisions': value.toJson(),
+      };
 }
 
 /// Typed representation of the `LiveDecisionsSettingsInputParam` API schema.
 class LiveDecisionsSettingsInputParam implements SdkJsonModel {
   /// Native Decision API questions evaluated together, in order.
   final List<LiveDecisionQuestion> questions;
+
   /// Required `string` value serialized in the `model` wire field.
   final String model;
 
-  const LiveDecisionsSettingsInputParam({required this.questions, required this.model});
+  const LiveDecisionsSettingsInputParam(
+      {required this.questions, required this.model});
 
   LiveDecisionsSettingsInputParam Function({
     List<LiveDecisionQuestion> questions,
@@ -147,90 +189,121 @@ class LiveDecisionsSettingsInputParam implements SdkJsonModel {
   LiveDecisionsSettingsInputParam _copyWith({
     Object? questions = sdkOmittedValue,
     Object? model = sdkOmittedValue,
-  }) => LiveDecisionsSettingsInputParam(
-    questions: identical(questions, sdkOmittedValue) ? this.questions : questions as List<LiveDecisionQuestion>,
-    model: identical(model, sdkOmittedValue) ? this.model : model as String,
-  );
+  }) =>
+      LiveDecisionsSettingsInputParam(
+        questions: identical(questions, sdkOmittedValue)
+            ? this.questions
+            : questions as List<LiveDecisionQuestion>,
+        model: identical(model, sdkOmittedValue) ? this.model : model as String,
+      );
 
   factory LiveDecisionsSettingsInputParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(LiveDecisionsSettingsInputParam(
-    questions: sdkRequired<List<LiveDecisionQuestion>>(
-      (json['questions'] as List?)?.map((e) => LiveDecisionQuestion.fromJson(e)).toList(),
-      'questions',
-    ),
-    model: sdkRequired<String>(json['model'] as String?, 'model'),
-  ), json);
+      sdkKeepRawJson(
+          LiveDecisionsSettingsInputParam(
+            questions: sdkRequired<List<LiveDecisionQuestion>>(
+              (json['questions'] as List?)
+                  ?.map((e) => LiveDecisionQuestion.fromJson(e))
+                  .toList(),
+              'questions',
+            ),
+            model: sdkRequired<String>(json['model'] as String?, 'model'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'questions': questions.map((item) => item.toJson()).toList(),
-    'model': model,
-  };
+        'questions': questions.map((item) => item.toJson()).toList(),
+        'model': model,
+      };
 }
 
 /// Typed representation of the `LiveDecisionsSettingsInputParam2` API schema.
 class LiveDecisionsSettingsInputParam2 implements SdkJsonModel {
   /// Native Decision API questions evaluated together, in order.
   final List<QuestionParam> questions;
+
   /// Required `string` value serialized in the `model` wire field.
   final String model;
 
-  const LiveDecisionsSettingsInputParam2({required this.questions, required this.model});
+  const LiveDecisionsSettingsInputParam2(
+      {required this.questions, required this.model});
 
-  LiveDecisionsSettingsInputParam2 Function({List<QuestionParam> questions, String model}) get copyWith => _copyWith;
+  LiveDecisionsSettingsInputParam2 Function(
+      {List<QuestionParam> questions, String model}) get copyWith => _copyWith;
 
   LiveDecisionsSettingsInputParam2 _copyWith({
     Object? questions = sdkOmittedValue,
     Object? model = sdkOmittedValue,
-  }) => LiveDecisionsSettingsInputParam2(
-    questions: identical(questions, sdkOmittedValue) ? this.questions : questions as List<QuestionParam>,
-    model: identical(model, sdkOmittedValue) ? this.model : model as String,
-  );
+  }) =>
+      LiveDecisionsSettingsInputParam2(
+        questions: identical(questions, sdkOmittedValue)
+            ? this.questions
+            : questions as List<QuestionParam>,
+        model: identical(model, sdkOmittedValue) ? this.model : model as String,
+      );
 
-  factory LiveDecisionsSettingsInputParam2.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(LiveDecisionsSettingsInputParam2(
-    questions: sdkRequired<List<QuestionParam>>(
-      (json['questions'] as List?)?.map((e) => QuestionParam.fromJson(e)).toList(),
-      'questions',
-    ),
-    model: sdkRequired<String>(json['model'] as String?, 'model'),
-  ), json);
+  factory LiveDecisionsSettingsInputParam2.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveDecisionsSettingsInputParam2(
+            questions: sdkRequired<List<QuestionParam>>(
+              (json['questions'] as List?)
+                  ?.map((e) => QuestionParam.fromJson(e))
+                  .toList(),
+              'questions',
+            ),
+            model: sdkRequired<String>(json['model'] as String?, 'model'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'questions': questions.map((item) => item.toJson()).toList(),
-    'model': model,
-  };
+        'questions': questions.map((item) => item.toJson()).toList(),
+        'model': model,
+      };
 }
 
 /// Typed representation of the `LiveDecisionsSettingsUpdateParam` API schema.
 class LiveDecisionsSettingsUpdateParam implements SdkJsonModel {
   /// Optional `string` value serialized in the `model` wire field.
   final String? model;
+
   /// Native Decision API questions evaluated together, in order.
   final List<QuestionParam>? questions;
 
   const LiveDecisionsSettingsUpdateParam({this.model, this.questions});
 
-  LiveDecisionsSettingsUpdateParam Function({String? model, List<QuestionParam>? questions}) get copyWith => _copyWith;
+  LiveDecisionsSettingsUpdateParam Function(
+      {String? model,
+      List<QuestionParam>? questions}) get copyWith => _copyWith;
 
   LiveDecisionsSettingsUpdateParam _copyWith({
     Object? model = sdkOmittedValue,
     Object? questions = sdkOmittedValue,
-  }) => LiveDecisionsSettingsUpdateParam(
-    model: identical(model, sdkOmittedValue) ? this.model : model as String?,
-    questions: identical(questions, sdkOmittedValue) ? this.questions : questions as List<QuestionParam>?,
-  );
+  }) =>
+      LiveDecisionsSettingsUpdateParam(
+        model:
+            identical(model, sdkOmittedValue) ? this.model : model as String?,
+        questions: identical(questions, sdkOmittedValue)
+            ? this.questions
+            : questions as List<QuestionParam>?,
+      );
 
-  factory LiveDecisionsSettingsUpdateParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(LiveDecisionsSettingsUpdateParam(
-    model: json['model'] as String?,
-    questions: (json['questions'] as List?)?.map((e) => QuestionParam.fromJson(e)).toList(),
-  ), json);
+  factory LiveDecisionsSettingsUpdateParam.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveDecisionsSettingsUpdateParam(
+            model: json['model'] as String?,
+            questions: (json['questions'] as List?)
+                ?.map((e) => QuestionParam.fromJson(e))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (model case final value?) 'model': value,
-    if (questions case final value?) 'questions': value.map((item) => item.toJson()).toList(),
-  };
+        if (model case final value?) 'model': value,
+        if (questions case final value?)
+          'questions': value.map((item) => item.toJson()).toList(),
+      };
 }

@@ -8,16 +8,22 @@ part of 'shared.dart';
 class AzureExternalStorageProviderResponse implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final AzureExternalStorageProviderResponseType type;
+
   /// Required `string` value serialized in the `tenant_id` wire field.
   final String tenantId;
+
   /// Required `string` value serialized in the `subscription_id` wire field.
   final String subscriptionId;
+
   /// Required `string` value serialized in the `resource_group` wire field.
   final String resourceGroup;
+
   /// Required `string` value serialized in the `account_name` wire field.
   final String accountName;
+
   /// Required `string` value serialized in the `container` wire field.
   final String container;
+
   /// Required `string` value serialized in the `region` wire field.
   final String region;
 
@@ -49,38 +55,63 @@ class AzureExternalStorageProviderResponse implements SdkJsonModel {
     Object? accountName = sdkOmittedValue,
     Object? container = sdkOmittedValue,
     Object? region = sdkOmittedValue,
-  }) => AzureExternalStorageProviderResponse(
-    type: identical(type, sdkOmittedValue) ? this.type : type as AzureExternalStorageProviderResponseType,
-    tenantId: identical(tenantId, sdkOmittedValue) ? this.tenantId : tenantId as String,
-    subscriptionId: identical(subscriptionId, sdkOmittedValue) ? this.subscriptionId : subscriptionId as String,
-    resourceGroup: identical(resourceGroup, sdkOmittedValue) ? this.resourceGroup : resourceGroup as String,
-    accountName: identical(accountName, sdkOmittedValue) ? this.accountName : accountName as String,
-    container: identical(container, sdkOmittedValue) ? this.container : container as String,
-    region: identical(region, sdkOmittedValue) ? this.region : region as String,
-  );
+  }) =>
+      AzureExternalStorageProviderResponse(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as AzureExternalStorageProviderResponseType,
+        tenantId: identical(tenantId, sdkOmittedValue)
+            ? this.tenantId
+            : tenantId as String,
+        subscriptionId: identical(subscriptionId, sdkOmittedValue)
+            ? this.subscriptionId
+            : subscriptionId as String,
+        resourceGroup: identical(resourceGroup, sdkOmittedValue)
+            ? this.resourceGroup
+            : resourceGroup as String,
+        accountName: identical(accountName, sdkOmittedValue)
+            ? this.accountName
+            : accountName as String,
+        container: identical(container, sdkOmittedValue)
+            ? this.container
+            : container as String,
+        region:
+            identical(region, sdkOmittedValue) ? this.region : region as String,
+      );
 
-  factory AzureExternalStorageProviderResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AzureExternalStorageProviderResponse(
-    type: sdkRequired<AzureExternalStorageProviderResponseType>(
-      json['type'] != null ? AzureExternalStorageProviderResponseType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    tenantId: sdkRequired<String>(json['tenant_id'] as String?, 'tenant_id'),
-    subscriptionId: sdkRequired<String>(json['subscription_id'] as String?, 'subscription_id'),
-    resourceGroup: sdkRequired<String>(json['resource_group'] as String?, 'resource_group'),
-    accountName: sdkRequired<String>(json['account_name'] as String?, 'account_name'),
-    container: sdkRequired<String>(json['container'] as String?, 'container'),
-    region: sdkRequired<String>(json['region'] as String?, 'region'),
-  ), json);
+  factory AzureExternalStorageProviderResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AzureExternalStorageProviderResponse(
+            type: sdkRequired<AzureExternalStorageProviderResponseType>(
+              json['type'] != null
+                  ? AzureExternalStorageProviderResponseType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            tenantId:
+                sdkRequired<String>(json['tenant_id'] as String?, 'tenant_id'),
+            subscriptionId: sdkRequired<String>(
+                json['subscription_id'] as String?, 'subscription_id'),
+            resourceGroup: sdkRequired<String>(
+                json['resource_group'] as String?, 'resource_group'),
+            accountName: sdkRequired<String>(
+                json['account_name'] as String?, 'account_name'),
+            container:
+                sdkRequired<String>(json['container'] as String?, 'container'),
+            region: sdkRequired<String>(json['region'] as String?, 'region'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'tenant_id': tenantId,
-    'subscription_id': subscriptionId,
-    'resource_group': resourceGroup,
-    'account_name': accountName,
-    'container': container,
-    'region': region,
-  };
+        'type': type.toJson(),
+        'tenant_id': tenantId,
+        'subscription_id': subscriptionId,
+        'resource_group': resourceGroup,
+        'account_name': accountName,
+        'container': container,
+        'region': region,
+      };
 }

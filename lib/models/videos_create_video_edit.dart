@@ -8,44 +8,59 @@ part of 'videos.dart';
 class CreateVideoEditJsonBody implements SdkJsonModel {
   /// Reference to the completed video to edit.
   final VideoReferenceInputParam video;
+
   /// Text prompt that describes how to edit the source video.
   final String prompt;
 
   const CreateVideoEditJsonBody({required this.video, required this.prompt});
 
-  CreateVideoEditJsonBody Function({VideoReferenceInputParam video, String prompt}) get copyWith => _copyWith;
+  CreateVideoEditJsonBody Function(
+      {VideoReferenceInputParam video,
+      String prompt}) get copyWith => _copyWith;
 
   CreateVideoEditJsonBody _copyWith({
     Object? video = sdkOmittedValue,
     Object? prompt = sdkOmittedValue,
-  }) => CreateVideoEditJsonBody(
-    video: identical(video, sdkOmittedValue) ? this.video : video as VideoReferenceInputParam,
-    prompt: identical(prompt, sdkOmittedValue) ? this.prompt : prompt as String,
-  );
+  }) =>
+      CreateVideoEditJsonBody(
+        video: identical(video, sdkOmittedValue)
+            ? this.video
+            : video as VideoReferenceInputParam,
+        prompt:
+            identical(prompt, sdkOmittedValue) ? this.prompt : prompt as String,
+      );
 
-  factory CreateVideoEditJsonBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateVideoEditJsonBody(
-    video: sdkRequired<VideoReferenceInputParam>(
-      json['video'] != null ? VideoReferenceInputParam.fromJson(json['video'] as Map<String, dynamic>) : null,
-      'video',
-    ),
-    prompt: sdkRequired<String>(json['prompt'] as String?, 'prompt'),
-  ), json);
+  factory CreateVideoEditJsonBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateVideoEditJsonBody(
+            video: sdkRequired<VideoReferenceInputParam>(
+              json['video'] != null
+                  ? VideoReferenceInputParam.fromJson(
+                      json['video'] as Map<String, dynamic>)
+                  : null,
+              'video',
+            ),
+            prompt: sdkRequired<String>(json['prompt'] as String?, 'prompt'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'video': video.toJson(),
-    'prompt': prompt,
-  };
+        'video': video.toJson(),
+        'prompt': prompt,
+      };
 }
 
 /// Parameters for editing an existing generated video.
 class CreateVideoEditMultipartBody implements SdkJsonModel {
   /// Required API value serialized in the `video` wire field.
   final CreateVideoEditMultipartBodyVideo video;
+
   /// Text prompt that describes how to edit the source video.
   final String prompt;
 
-  const CreateVideoEditMultipartBody({required this.video, required this.prompt});
+  const CreateVideoEditMultipartBody(
+      {required this.video, required this.prompt});
 
   CreateVideoEditMultipartBody Function({
     CreateVideoEditMultipartBodyVideo video,
@@ -55,48 +70,63 @@ class CreateVideoEditMultipartBody implements SdkJsonModel {
   CreateVideoEditMultipartBody _copyWith({
     Object? video = sdkOmittedValue,
     Object? prompt = sdkOmittedValue,
-  }) => CreateVideoEditMultipartBody(
-    video: identical(video, sdkOmittedValue) ? this.video : video as CreateVideoEditMultipartBodyVideo,
-    prompt: identical(prompt, sdkOmittedValue) ? this.prompt : prompt as String,
-  );
+  }) =>
+      CreateVideoEditMultipartBody(
+        video: identical(video, sdkOmittedValue)
+            ? this.video
+            : video as CreateVideoEditMultipartBodyVideo,
+        prompt:
+            identical(prompt, sdkOmittedValue) ? this.prompt : prompt as String,
+      );
 
   factory CreateVideoEditMultipartBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateVideoEditMultipartBody(
-    video: sdkRequired<CreateVideoEditMultipartBodyVideo>(
-      json['video'] != null ? CreateVideoEditMultipartBodyVideo.fromJson(json['video']) : null,
-      'video',
-    ),
-    prompt: sdkRequired<String>(json['prompt'] as String?, 'prompt'),
-  ), json);
+      sdkKeepRawJson(
+          CreateVideoEditMultipartBody(
+            video: sdkRequired<CreateVideoEditMultipartBodyVideo>(
+              json['video'] != null
+                  ? CreateVideoEditMultipartBodyVideo.fromJson(json['video'])
+                  : null,
+              'video',
+            ),
+            prompt: sdkRequired<String>(json['prompt'] as String?, 'prompt'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'video': video.toJson(),
-    'prompt': prompt,
-  };
+        'video': video.toJson(),
+        'prompt': prompt,
+      };
 }
 
 sealed class CreateVideoEditMultipartBodyVideo extends SdkUnion {
   const CreateVideoEditMultipartBodyVideo();
   factory CreateVideoEditMultipartBodyVideo.fromJson(Object? json) {
-    if (json is String) { return CreateVideoEditMultipartBodyVideoBytes(base64Decode(json)); }
+    if (json is String) {
+      return CreateVideoEditMultipartBodyVideoBytes(base64Decode(json));
+    }
     try {
       return CreateVideoEditMultipartBodyVideoReferenceInputParam(
-        VideoReferenceInputParam.fromJson(json as Map<String, dynamic>)
-      );
+          VideoReferenceInputParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    throw FormatException("No variant matched for CreateVideoEditMultipartBodyVideo");
+    throw FormatException(
+        "No variant matched for CreateVideoEditMultipartBodyVideo");
   }
 }
 
-final class CreateVideoEditMultipartBodyVideoBytes extends CreateVideoEditMultipartBodyVideo implements SdkBytes {
-  @override final List<int> value;
+final class CreateVideoEditMultipartBodyVideoBytes
+    extends CreateVideoEditMultipartBodyVideo implements SdkBytes {
+  @override
+  final List<int> value;
   const CreateVideoEditMultipartBodyVideoBytes(this.value);
-  @override Object? toJson() => base64Encode(value);
+  @override
+  Object? toJson() => base64Encode(value);
 }
 
-final class CreateVideoEditMultipartBodyVideoReferenceInputParam extends CreateVideoEditMultipartBodyVideo {
+final class CreateVideoEditMultipartBodyVideoReferenceInputParam
+    extends CreateVideoEditMultipartBodyVideo {
   final VideoReferenceInputParam value;
   const CreateVideoEditMultipartBodyVideoReferenceInputParam(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

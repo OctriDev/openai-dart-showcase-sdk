@@ -8,10 +8,12 @@ part of 'assistants_run.dart';
 class RunStepDetailsToolCallsCodeOutputLogsObject implements SdkJsonModel {
   /// Always `logs`.
   final RunStepDetailsToolCallsCodeOutputLogsObjectType type;
+
   /// The text output from the Code Interpreter tool call.
   final String logs;
 
-  const RunStepDetailsToolCallsCodeOutputLogsObject({required this.type, required this.logs});
+  const RunStepDetailsToolCallsCodeOutputLogsObject(
+      {required this.type, required this.logs});
 
   RunStepDetailsToolCallsCodeOutputLogsObject Function({
     RunStepDetailsToolCallsCodeOutputLogsObjectType type,
@@ -21,23 +23,32 @@ class RunStepDetailsToolCallsCodeOutputLogsObject implements SdkJsonModel {
   RunStepDetailsToolCallsCodeOutputLogsObject _copyWith({
     Object? type = sdkOmittedValue,
     Object? logs = sdkOmittedValue,
-  }) => RunStepDetailsToolCallsCodeOutputLogsObject(
-    type: identical(type, sdkOmittedValue) ? this.type : type as RunStepDetailsToolCallsCodeOutputLogsObjectType,
-    logs: identical(logs, sdkOmittedValue) ? this.logs : logs as String,
-  );
+  }) =>
+      RunStepDetailsToolCallsCodeOutputLogsObject(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RunStepDetailsToolCallsCodeOutputLogsObjectType,
+        logs: identical(logs, sdkOmittedValue) ? this.logs : logs as String,
+      );
 
-  factory RunStepDetailsToolCallsCodeOutputLogsObject.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RunStepDetailsToolCallsCodeOutputLogsObject(
-    type: sdkRequired<RunStepDetailsToolCallsCodeOutputLogsObjectType>(
-      json['type'] != null ? RunStepDetailsToolCallsCodeOutputLogsObjectType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    logs: sdkRequired<String>(json['logs'] as String?, 'logs'),
-  ), json);
+  factory RunStepDetailsToolCallsCodeOutputLogsObject.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RunStepDetailsToolCallsCodeOutputLogsObject(
+            type: sdkRequired<RunStepDetailsToolCallsCodeOutputLogsObjectType>(
+              json['type'] != null
+                  ? RunStepDetailsToolCallsCodeOutputLogsObjectType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            logs: sdkRequired<String>(json['logs'] as String?, 'logs'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'logs': logs,
-  };
+        'type': type.toJson(),
+        'logs': logs,
+      };
 }

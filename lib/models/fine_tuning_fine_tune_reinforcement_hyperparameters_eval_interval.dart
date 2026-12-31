@@ -6,27 +6,33 @@ part of 'fine_tuning_fine.dart';
 // fine_tuning_fine domain models
 sealed class FineTuneReinforcementHyperparametersEvalInterval extends SdkUnion {
   const FineTuneReinforcementHyperparametersEvalInterval();
-  factory FineTuneReinforcementHyperparametersEvalInterval.fromJson(Object? json) {
-    if (json is num) { return FineTuneReinforcementHyperparametersEvalIntervalInt(json.toInt()); }
+  factory FineTuneReinforcementHyperparametersEvalInterval.fromJson(
+      Object? json) {
+    if (json is num) {
+      return FineTuneReinforcementHyperparametersEvalIntervalInt(json.toInt());
+    }
     try {
       return FineTuneReinforcementHyperparametersEvalIntervalAutoModel(
-        FineTuneReinforcementHyperparametersEvalIntervalAuto.fromJson(json as String)
-      );
+          FineTuneReinforcementHyperparametersEvalIntervalAuto.fromJson(
+              json as String));
     } catch (_) {}
-    throw FormatException("No variant matched for FineTuneReinforcementHyperparametersEvalInterval");
+    throw FormatException(
+        "No variant matched for FineTuneReinforcementHyperparametersEvalInterval");
   }
 }
 
 final class FineTuneReinforcementHyperparametersEvalIntervalAutoModel
-  extends FineTuneReinforcementHyperparametersEvalInterval {
+    extends FineTuneReinforcementHyperparametersEvalInterval {
   final FineTuneReinforcementHyperparametersEvalIntervalAuto value;
   const FineTuneReinforcementHyperparametersEvalIntervalAutoModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class FineTuneReinforcementHyperparametersEvalIntervalInt
-  extends FineTuneReinforcementHyperparametersEvalInterval {
+    extends FineTuneReinforcementHyperparametersEvalInterval {
   final int value;
   const FineTuneReinforcementHyperparametersEvalIntervalInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

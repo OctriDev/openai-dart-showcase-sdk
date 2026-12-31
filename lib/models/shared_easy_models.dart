@@ -13,17 +13,26 @@ class EasyInputMessage implements SdkJsonModel {
   /// The role of the message input. One of `user`, `assistant`, `system`, or
   /// `developer`.
   final EasyInputMessageRole role;
+
   /// Text, image, or audio input to the model, used to generate a response.
   /// Can also contain previous assistant responses.
   final EasyInputMessageContent content;
+
   /// Optional API value serialized in the `phase` wire field.
   final MessagePhase? phase;
+
   /// The type of the message input. Always `message`.
   final EasyInputMessageType? type;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const EasyInputMessage({required this.role, required this.content, this.phase, this.type, this.clear = const {}});
+  const EasyInputMessage(
+      {required this.role,
+      required this.content,
+      this.phase,
+      this.type,
+      this.clear = const {}});
 
   EasyInputMessage Function({
     EasyInputMessageRole role,
@@ -37,42 +46,67 @@ class EasyInputMessage implements SdkJsonModel {
     Object? content = sdkOmittedValue,
     Object? phase = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => EasyInputMessage(
-    role: identical(role, sdkOmittedValue) ? this.role : role as EasyInputMessageRole,
-    content: identical(content, sdkOmittedValue) ? this.content : content as EasyInputMessageContent,
-    phase: identical(phase, sdkOmittedValue) ? this.phase : phase as MessagePhase?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as EasyInputMessageType?,
-    clear: clear,
-  );
+  }) =>
+      EasyInputMessage(
+        role: identical(role, sdkOmittedValue)
+            ? this.role
+            : role as EasyInputMessageRole,
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as EasyInputMessageContent,
+        phase: identical(phase, sdkOmittedValue)
+            ? this.phase
+            : phase as MessagePhase?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as EasyInputMessageType?,
+        clear: clear,
+      );
 
-  factory EasyInputMessage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(EasyInputMessage(
-    role: sdkRequired<EasyInputMessageRole>(
-      json['role'] != null ? EasyInputMessageRole.fromJson(json['role'] as String) : null,
-      'role',
-    ),
-    content: sdkRequired<EasyInputMessageContent>(
-      json['content'] != null ? EasyInputMessageContent.fromJson(json['content']) : null,
-      'content',
-    ),
-    phase: json['phase'] != null ? MessagePhase.fromJson(json['phase'] as String) : null,
-    type: json['type'] != null ? EasyInputMessageType.fromJson(json['type'] as String) : null,
-  ), json);
+  factory EasyInputMessage.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          EasyInputMessage(
+            role: sdkRequired<EasyInputMessageRole>(
+              json['role'] != null
+                  ? EasyInputMessageRole.fromJson(json['role'] as String)
+                  : null,
+              'role',
+            ),
+            content: sdkRequired<EasyInputMessageContent>(
+              json['content'] != null
+                  ? EasyInputMessageContent.fromJson(json['content'])
+                  : null,
+              'content',
+            ),
+            phase: json['phase'] != null
+                ? MessagePhase.fromJson(json['phase'] as String)
+                : null,
+            type: json['type'] != null
+                ? EasyInputMessageType.fromJson(json['type'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'phase'}),
-    'role': role.toJson(),
-    'content': content.toJson(),
-    if (phase case final value?) 'phase': value.toJson(),
-    if (type case final value?) 'type': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'phase'}),
+        'role': role.toJson(),
+        'content': content.toJson(),
+        if (phase case final value?) 'phase': value.toJson(),
+        if (type case final value?) 'type': value.toJson(),
+      };
 }
 
 sealed class EasyInputMessageContent extends SdkUnion {
   const EasyInputMessageContent();
   factory EasyInputMessageContent.fromJson(Object? json) {
-    if (json is String) { return EasyInputMessageContentString(json); }
-    if (json is List) { return EasyInputMessageContentList(json.map((item) => InputContent.fromJson(item)).toList()); }
+    if (json is String) {
+      return EasyInputMessageContentString(json);
+    }
+    if (json is List) {
+      return EasyInputMessageContentList(
+          json.map((item) => InputContent.fromJson(item)).toList());
+    }
     throw FormatException("No variant matched for EasyInputMessageContent");
   }
 }
@@ -80,11 +114,13 @@ sealed class EasyInputMessageContent extends SdkUnion {
 final class EasyInputMessageContentString extends EasyInputMessageContent {
   final String value;
   const EasyInputMessageContentString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class EasyInputMessageContentList extends EasyInputMessageContent {
   final List<InputContent> value;
   const EasyInputMessageContentList(this.value);
-  @override Object? toJson() => value.map((item) => item.toJson()).toList();
+  @override
+  Object? toJson() => value.map((item) => item.toJson()).toList();
 }

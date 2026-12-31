@@ -5,17 +5,22 @@ part of 'realtime_realtime_beta_server.dart';
 
 // realtime_realtime_beta_server domain models
 /// The content part that was added.
-class RealtimeBetaServerEventResponseContentPartAddedPart implements SdkJsonModel {
+class RealtimeBetaServerEventResponseContentPartAddedPart
+    implements SdkJsonModel {
   /// The content type ("text", "audio").
   final RealtimeBetaServerEventResponseContentPartAddedPartType? type;
+
   /// The text content (if type is "text").
   final String? text;
+
   /// Base64-encoded audio data (if type is "audio").
   final String? audio;
+
   /// The transcript of the audio (if type is "audio").
   final String? transcript;
 
-  const RealtimeBetaServerEventResponseContentPartAddedPart({this.type, this.text, this.audio, this.transcript});
+  const RealtimeBetaServerEventResponseContentPartAddedPart(
+      {this.type, this.text, this.audio, this.transcript});
 
   RealtimeBetaServerEventResponseContentPartAddedPart Function({
     RealtimeBetaServerEventResponseContentPartAddedPartType? type,
@@ -29,33 +34,43 @@ class RealtimeBetaServerEventResponseContentPartAddedPart implements SdkJsonMode
     Object? text = sdkOmittedValue,
     Object? audio = sdkOmittedValue,
     Object? transcript = sdkOmittedValue,
-  }) => RealtimeBetaServerEventResponseContentPartAddedPart(
-    type: identical(
-      type,
-      sdkOmittedValue,
-    ) ? this.type : type as RealtimeBetaServerEventResponseContentPartAddedPartType?,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String?,
-    audio: identical(audio, sdkOmittedValue) ? this.audio : audio as String?,
-    transcript: identical(transcript, sdkOmittedValue) ? this.transcript : transcript as String?,
-  );
+  }) =>
+      RealtimeBetaServerEventResponseContentPartAddedPart(
+        type: identical(
+          type,
+          sdkOmittedValue,
+        )
+            ? this.type
+            : type as RealtimeBetaServerEventResponseContentPartAddedPartType?,
+        text: identical(text, sdkOmittedValue) ? this.text : text as String?,
+        audio:
+            identical(audio, sdkOmittedValue) ? this.audio : audio as String?,
+        transcript: identical(transcript, sdkOmittedValue)
+            ? this.transcript
+            : transcript as String?,
+      );
 
-  factory RealtimeBetaServerEventResponseContentPartAddedPart.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeBetaServerEventResponseContentPartAddedPart(
-    type: json['type'] != null
-      ? RealtimeBetaServerEventResponseContentPartAddedPartType.fromJson(json['type'] as String)
-      : null,
-    text: json['text'] as String?,
-    audio: json['audio'] as String?,
-    transcript: json['transcript'] as String?,
-  ), json);
+  factory RealtimeBetaServerEventResponseContentPartAddedPart.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeBetaServerEventResponseContentPartAddedPart(
+            type: json['type'] != null
+                ? RealtimeBetaServerEventResponseContentPartAddedPartType
+                    .fromJson(json['type'] as String)
+                : null,
+            text: json['text'] as String?,
+            audio: json['audio'] as String?,
+            transcript: json['transcript'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (text case final value?) 'text': value,
-    if (audio case final value?) 'audio': value,
-    if (transcript case final value?) 'transcript': value,
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (text case final value?) 'text': value,
+        if (audio case final value?) 'audio': value,
+        if (transcript case final value?) 'transcript': value,
+      };
 }
 
 /// Returned when a new content part is added to an assistant message item during
@@ -63,16 +78,22 @@ class RealtimeBetaServerEventResponseContentPartAddedPart implements SdkJsonMode
 class RealtimeBetaServerEventResponseContentPartAdded implements SdkJsonModel {
   /// The unique ID of the server event.
   final String eventId;
+
   /// The event type, must be `response.content_part.added`.
   final RealtimeBetaServerEventResponseContentPartAddedType type;
+
   /// The ID of the response.
   final String responseId;
+
   /// The ID of the item to which the content part was added.
   final String itemId;
+
   /// The index of the output item in the response.
   final int outputIndex;
+
   /// The index of the content part in the item's content array.
   final int contentIndex;
+
   /// The content part that was added.
   final RealtimeBetaServerEventResponseContentPartAddedPart part;
 
@@ -104,40 +125,69 @@ class RealtimeBetaServerEventResponseContentPartAdded implements SdkJsonModel {
     Object? outputIndex = sdkOmittedValue,
     Object? contentIndex = sdkOmittedValue,
     Object? part = sdkOmittedValue,
-  }) => RealtimeBetaServerEventResponseContentPartAdded(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RealtimeBetaServerEventResponseContentPartAddedType,
-    responseId: identical(responseId, sdkOmittedValue) ? this.responseId : responseId as String,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    contentIndex: identical(contentIndex, sdkOmittedValue) ? this.contentIndex : contentIndex as int,
-    part: identical(part, sdkOmittedValue) ? this.part : part as RealtimeBetaServerEventResponseContentPartAddedPart,
-  );
+  }) =>
+      RealtimeBetaServerEventResponseContentPartAdded(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RealtimeBetaServerEventResponseContentPartAddedType,
+        responseId: identical(responseId, sdkOmittedValue)
+            ? this.responseId
+            : responseId as String,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        contentIndex: identical(contentIndex, sdkOmittedValue)
+            ? this.contentIndex
+            : contentIndex as int,
+        part: identical(part, sdkOmittedValue)
+            ? this.part
+            : part as RealtimeBetaServerEventResponseContentPartAddedPart,
+      );
 
-  factory RealtimeBetaServerEventResponseContentPartAdded.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeBetaServerEventResponseContentPartAdded(
-    eventId: sdkRequired<String>(json['event_id'] as String?, 'event_id'),
-    type: sdkRequired<RealtimeBetaServerEventResponseContentPartAddedType>(
-      json['type'] != null
-        ? RealtimeBetaServerEventResponseContentPartAddedType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    responseId: sdkRequired<String>(json['response_id'] as String?, 'response_id'),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    contentIndex: sdkRequired<int>((json['content_index'] as num?)?.toInt(), 'content_index'),
-    part: sdkRequired<RealtimeBetaServerEventResponseContentPartAddedPart>(json['part'] != null ? RealtimeBetaServerEventResponseContentPartAddedPart.fromJson(json['part'] as Map<String, dynamic>) : null, 'part'),
-  ), json);
+  factory RealtimeBetaServerEventResponseContentPartAdded.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeBetaServerEventResponseContentPartAdded(
+            eventId:
+                sdkRequired<String>(json['event_id'] as String?, 'event_id'),
+            type: sdkRequired<
+                RealtimeBetaServerEventResponseContentPartAddedType>(
+              json['type'] != null
+                  ? RealtimeBetaServerEventResponseContentPartAddedType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            responseId: sdkRequired<String>(
+                json['response_id'] as String?, 'response_id'),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            contentIndex: sdkRequired<int>(
+                (json['content_index'] as num?)?.toInt(), 'content_index'),
+            part: sdkRequired<
+                    RealtimeBetaServerEventResponseContentPartAddedPart>(
+                json['part'] != null
+                    ? RealtimeBetaServerEventResponseContentPartAddedPart
+                        .fromJson(json['part'] as Map<String, dynamic>)
+                    : null,
+                'part'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event_id': eventId,
-    'type': type.toJson(),
-    'response_id': responseId,
-    'item_id': itemId,
-    'output_index': outputIndex,
-    'content_index': contentIndex,
-    'part': part.toJson(),
-  };
+        'event_id': eventId,
+        'type': type.toJson(),
+        'response_id': responseId,
+        'item_id': itemId,
+        'output_index': outputIndex,
+        'content_index': contentIndex,
+        'part': part.toJson(),
+      };
 }

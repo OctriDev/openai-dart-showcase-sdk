@@ -8,12 +8,16 @@ part of 'containers.dart';
 class ContainerListResource implements SdkJsonModel {
   /// The type of object returned, must be 'list'.
   final ContainerListResourceObject object;
+
   /// A list of containers.
   final List<ContainerResource> data;
+
   /// The ID of the first container in the list.
   final String firstId;
+
   /// The ID of the last container in the list.
   final String lastId;
+
   /// Whether there are more containers available.
   final bool hasMore;
 
@@ -39,55 +43,78 @@ class ContainerListResource implements SdkJsonModel {
     Object? firstId = sdkOmittedValue,
     Object? lastId = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
-  }) => ContainerListResource(
-    object: identical(object, sdkOmittedValue) ? this.object : object as ContainerListResourceObject,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<ContainerResource>,
-    firstId: identical(firstId, sdkOmittedValue) ? this.firstId : firstId as String,
-    lastId: identical(lastId, sdkOmittedValue) ? this.lastId : lastId as String,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool,
-  );
+  }) =>
+      ContainerListResource(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as ContainerListResourceObject,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<ContainerResource>,
+        firstId: identical(firstId, sdkOmittedValue)
+            ? this.firstId
+            : firstId as String,
+        lastId:
+            identical(lastId, sdkOmittedValue) ? this.lastId : lastId as String,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool,
+      );
 
-  factory ContainerListResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ContainerListResource(
-    object: sdkRequired<ContainerListResourceObject>(
-      json['object'] != null ? ContainerListResourceObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    data: sdkRequired<List<ContainerResource>>(
-      (json['data'] as List?)?.map((e) => ContainerResource.fromJson(e as Map<String, dynamic>)).toList(),
-      'data',
-    ),
-    firstId: sdkRequired<String>(json['first_id'] as String?, 'first_id'),
-    lastId: sdkRequired<String>(json['last_id'] as String?, 'last_id'),
-    hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
-  ), json);
+  factory ContainerListResource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ContainerListResource(
+            object: sdkRequired<ContainerListResourceObject>(
+              json['object'] != null
+                  ? ContainerListResourceObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            data: sdkRequired<List<ContainerResource>>(
+              (json['data'] as List?)
+                  ?.map((e) =>
+                      ContainerResource.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'data',
+            ),
+            firstId:
+                sdkRequired<String>(json['first_id'] as String?, 'first_id'),
+            lastId: sdkRequired<String>(json['last_id'] as String?, 'last_id'),
+            hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'data': data.map((item) => item.toJson()).toList(),
-    'first_id': firstId,
-    'last_id': lastId,
-    'has_more': hasMore,
-  };
+        'object': object.toJson(),
+        'data': data.map((item) => item.toJson()).toList(),
+        'first_id': firstId,
+        'last_id': lastId,
+        'has_more': hasMore,
+      };
 }
 
 final class ListContainersOrder {
-
   final String value;
 
   const ListContainersOrder._(this.value);
 
-  factory ListContainersOrder.fromJson(String value) => ListContainersOrder._(value);
+  factory ListContainersOrder.fromJson(String value) =>
+      ListContainersOrder._(value);
 
   static const asc = ListContainersOrder._('asc');
   static const desc = ListContainersOrder._('desc');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ListContainersOrder && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ListContainersOrder && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

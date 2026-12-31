@@ -9,12 +9,15 @@ part of 'realtime_realtime_beta_response.dart';
 class RealtimeBetaResponseStatusDetailsError implements SdkJsonModel {
   /// The type of error.
   final String? type;
+
   /// Error code, if any.
   final String? code;
+
   /// A human-readable error message.
   final String? message;
 
-  const RealtimeBetaResponseStatusDetailsError({this.type, this.code, this.message});
+  const RealtimeBetaResponseStatusDetailsError(
+      {this.type, this.code, this.message});
 
   RealtimeBetaResponseStatusDetailsError Function({
     String? type,
@@ -26,25 +29,31 @@ class RealtimeBetaResponseStatusDetailsError implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? code = sdkOmittedValue,
     Object? message = sdkOmittedValue,
-  }) => RealtimeBetaResponseStatusDetailsError(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    code: identical(code, sdkOmittedValue) ? this.code : code as String?,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String?,
-  );
+  }) =>
+      RealtimeBetaResponseStatusDetailsError(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        code: identical(code, sdkOmittedValue) ? this.code : code as String?,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String?,
+      );
 
-  factory RealtimeBetaResponseStatusDetailsError.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeBetaResponseStatusDetailsError(
-    type: json['type'] as String?,
-    code: json['code'] as String?,
-    message: json['message'] as String?,
-  ), json);
+  factory RealtimeBetaResponseStatusDetailsError.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeBetaResponseStatusDetailsError(
+            type: json['type'] as String?,
+            code: json['code'] as String?,
+            message: json['message'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value,
-    if (code case final value?) 'code': value,
-    if (message case final value?) 'message': value,
-  };
+        if (type case final value?) 'type': value,
+        if (code case final value?) 'code': value,
+        if (message case final value?) 'message': value,
+      };
 }
 
 /// Additional details about the status.
@@ -53,12 +62,14 @@ class RealtimeBetaResponseStatusDetails implements SdkJsonModel {
   /// with the `status` field (`completed`, `cancelled`, `incomplete`,
   /// `failed`).
   final RealtimeBetaResponseStatusDetailsType? type;
+
   /// The reason the Response did not complete. For a `cancelled` Response,
   /// one of `turn_detected` (the server VAD detected a new start of speech)
   /// or `client_cancelled` (the client sent a cancel event). For an
   /// `incomplete` Response, one of `max_output_tokens` or `content_filter`
   /// (the server-side safety filter activated and cut off the response).
   final RealtimeBetaResponseStatusDetailsReason? reason;
+
   /// A description of the error that caused the response to fail,
   /// populated when the `status` is `failed`.
   final RealtimeBetaResponseStatusDetailsError? error;
@@ -75,35 +86,55 @@ class RealtimeBetaResponseStatusDetails implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? reason = sdkOmittedValue,
     Object? error = sdkOmittedValue,
-  }) => RealtimeBetaResponseStatusDetails(
-    type: identical(type, sdkOmittedValue) ? this.type : type as RealtimeBetaResponseStatusDetailsType?,
-    reason: identical(reason, sdkOmittedValue) ? this.reason : reason as RealtimeBetaResponseStatusDetailsReason?,
-    error: identical(error, sdkOmittedValue) ? this.error : error as RealtimeBetaResponseStatusDetailsError?,
-  );
+  }) =>
+      RealtimeBetaResponseStatusDetails(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RealtimeBetaResponseStatusDetailsType?,
+        reason: identical(reason, sdkOmittedValue)
+            ? this.reason
+            : reason as RealtimeBetaResponseStatusDetailsReason?,
+        error: identical(error, sdkOmittedValue)
+            ? this.error
+            : error as RealtimeBetaResponseStatusDetailsError?,
+      );
 
-  factory RealtimeBetaResponseStatusDetails.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeBetaResponseStatusDetails(
-    type: json['type'] != null ? RealtimeBetaResponseStatusDetailsType.fromJson(json['type'] as String) : null,
-    reason: json['reason'] != null ? RealtimeBetaResponseStatusDetailsReason.fromJson(json['reason'] as String) : null,
-    error: json['error'] != null
-      ? RealtimeBetaResponseStatusDetailsError.fromJson(json['error'] as Map<String, dynamic>)
-      : null,
-  ), json);
+  factory RealtimeBetaResponseStatusDetails.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeBetaResponseStatusDetails(
+            type: json['type'] != null
+                ? RealtimeBetaResponseStatusDetailsType.fromJson(
+                    json['type'] as String)
+                : null,
+            reason: json['reason'] != null
+                ? RealtimeBetaResponseStatusDetailsReason.fromJson(
+                    json['reason'] as String)
+                : null,
+            error: json['error'] != null
+                ? RealtimeBetaResponseStatusDetailsError.fromJson(
+                    json['error'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (reason case final value?) 'reason': value.toJson(),
-    if (error case final value?) 'error': value.toJson(),
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (reason case final value?) 'reason': value.toJson(),
+        if (error case final value?) 'error': value.toJson(),
+      };
 }
 
 /// Details about the cached tokens used as input for the Response.
-class RealtimeBetaResponseUsageInputTokenDetailsCachedTokensDetails implements SdkJsonModel {
+class RealtimeBetaResponseUsageInputTokenDetailsCachedTokensDetails
+    implements SdkJsonModel {
   /// The number of cached text tokens used as input for the Response.
   final int? textTokens;
+
   /// The number of cached image tokens used as input for the Response.
   final int? imageTokens;
+
   /// The number of cached audio tokens used as input for the Response.
   final int? audioTokens;
 
@@ -123,39 +154,54 @@ class RealtimeBetaResponseUsageInputTokenDetailsCachedTokensDetails implements S
     Object? textTokens = sdkOmittedValue,
     Object? imageTokens = sdkOmittedValue,
     Object? audioTokens = sdkOmittedValue,
-  }) => RealtimeBetaResponseUsageInputTokenDetailsCachedTokensDetails(
-    textTokens: identical(textTokens, sdkOmittedValue) ? this.textTokens : textTokens as int?,
-    imageTokens: identical(imageTokens, sdkOmittedValue) ? this.imageTokens : imageTokens as int?,
-    audioTokens: identical(audioTokens, sdkOmittedValue) ? this.audioTokens : audioTokens as int?,
-  );
+  }) =>
+      RealtimeBetaResponseUsageInputTokenDetailsCachedTokensDetails(
+        textTokens: identical(textTokens, sdkOmittedValue)
+            ? this.textTokens
+            : textTokens as int?,
+        imageTokens: identical(imageTokens, sdkOmittedValue)
+            ? this.imageTokens
+            : imageTokens as int?,
+        audioTokens: identical(audioTokens, sdkOmittedValue)
+            ? this.audioTokens
+            : audioTokens as int?,
+      );
 
-  factory RealtimeBetaResponseUsageInputTokenDetailsCachedTokensDetails.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeBetaResponseUsageInputTokenDetailsCachedTokensDetails(
-    textTokens: (json['text_tokens'] as num?)?.toInt(),
-    imageTokens: (json['image_tokens'] as num?)?.toInt(),
-    audioTokens: (json['audio_tokens'] as num?)?.toInt(),
-  ), json);
+  factory RealtimeBetaResponseUsageInputTokenDetailsCachedTokensDetails.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeBetaResponseUsageInputTokenDetailsCachedTokensDetails(
+            textTokens: (json['text_tokens'] as num?)?.toInt(),
+            imageTokens: (json['image_tokens'] as num?)?.toInt(),
+            audioTokens: (json['audio_tokens'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (textTokens case final value?) 'text_tokens': value,
-    if (imageTokens case final value?) 'image_tokens': value,
-    if (audioTokens case final value?) 'audio_tokens': value,
-  };
+        if (textTokens case final value?) 'text_tokens': value,
+        if (imageTokens case final value?) 'image_tokens': value,
+        if (audioTokens case final value?) 'audio_tokens': value,
+      };
 }
 
 /// Details about the input tokens used in the Response.
 class RealtimeBetaResponseUsageInputTokenDetails implements SdkJsonModel {
   /// The number of cached tokens used as input for the Response.
   final int? cachedTokens;
+
   /// The number of text tokens used as input for the Response.
   final int? textTokens;
+
   /// The number of image tokens used as input for the Response.
   final int? imageTokens;
+
   /// The number of audio tokens used as input for the Response.
   final int? audioTokens;
+
   /// Details about the cached tokens used as input for the Response.
-  final RealtimeBetaResponseUsageInputTokenDetailsCachedTokensDetails? cachedTokensDetails;
+  final RealtimeBetaResponseUsageInputTokenDetailsCachedTokensDetails?
+      cachedTokensDetails;
 
   const RealtimeBetaResponseUsageInputTokenDetails({
     this.cachedTokens,
@@ -170,7 +216,8 @@ class RealtimeBetaResponseUsageInputTokenDetails implements SdkJsonModel {
     int? textTokens,
     int? imageTokens,
     int? audioTokens,
-    RealtimeBetaResponseUsageInputTokenDetailsCachedTokensDetails? cachedTokensDetails,
+    RealtimeBetaResponseUsageInputTokenDetailsCachedTokensDetails?
+        cachedTokensDetails,
   }) get copyWith => _copyWith;
 
   RealtimeBetaResponseUsageInputTokenDetails _copyWith({
@@ -179,71 +226,97 @@ class RealtimeBetaResponseUsageInputTokenDetails implements SdkJsonModel {
     Object? imageTokens = sdkOmittedValue,
     Object? audioTokens = sdkOmittedValue,
     Object? cachedTokensDetails = sdkOmittedValue,
-  }) => RealtimeBetaResponseUsageInputTokenDetails(
-    cachedTokens: identical(cachedTokens, sdkOmittedValue) ? this.cachedTokens : cachedTokens as int?,
-    textTokens: identical(textTokens, sdkOmittedValue) ? this.textTokens : textTokens as int?,
-    imageTokens: identical(imageTokens, sdkOmittedValue) ? this.imageTokens : imageTokens as int?,
-    audioTokens: identical(audioTokens, sdkOmittedValue) ? this.audioTokens : audioTokens as int?,
-    cachedTokensDetails: identical(
-      cachedTokensDetails,
-      sdkOmittedValue,
-    )
-      ? this.cachedTokensDetails
-      : cachedTokensDetails as RealtimeBetaResponseUsageInputTokenDetailsCachedTokensDetails?,
-  );
+  }) =>
+      RealtimeBetaResponseUsageInputTokenDetails(
+        cachedTokens: identical(cachedTokens, sdkOmittedValue)
+            ? this.cachedTokens
+            : cachedTokens as int?,
+        textTokens: identical(textTokens, sdkOmittedValue)
+            ? this.textTokens
+            : textTokens as int?,
+        imageTokens: identical(imageTokens, sdkOmittedValue)
+            ? this.imageTokens
+            : imageTokens as int?,
+        audioTokens: identical(audioTokens, sdkOmittedValue)
+            ? this.audioTokens
+            : audioTokens as int?,
+        cachedTokensDetails: identical(
+          cachedTokensDetails,
+          sdkOmittedValue,
+        )
+            ? this.cachedTokensDetails
+            : cachedTokensDetails
+                as RealtimeBetaResponseUsageInputTokenDetailsCachedTokensDetails?,
+      );
 
-  factory RealtimeBetaResponseUsageInputTokenDetails.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeBetaResponseUsageInputTokenDetails(
-    cachedTokens: (json['cached_tokens'] as num?)?.toInt(),
-    textTokens: (json['text_tokens'] as num?)?.toInt(),
-    imageTokens: (json['image_tokens'] as num?)?.toInt(),
-    audioTokens: (json['audio_tokens'] as num?)?.toInt(),
-    cachedTokensDetails: json['cached_tokens_details'] != null
-      ? RealtimeBetaResponseUsageInputTokenDetailsCachedTokensDetails.fromJson(
-      json['cached_tokens_details'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory RealtimeBetaResponseUsageInputTokenDetails.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeBetaResponseUsageInputTokenDetails(
+            cachedTokens: (json['cached_tokens'] as num?)?.toInt(),
+            textTokens: (json['text_tokens'] as num?)?.toInt(),
+            imageTokens: (json['image_tokens'] as num?)?.toInt(),
+            audioTokens: (json['audio_tokens'] as num?)?.toInt(),
+            cachedTokensDetails: json['cached_tokens_details'] != null
+                ? RealtimeBetaResponseUsageInputTokenDetailsCachedTokensDetails
+                    .fromJson(
+                        json['cached_tokens_details'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (cachedTokens case final value?) 'cached_tokens': value,
-    if (textTokens case final value?) 'text_tokens': value,
-    if (imageTokens case final value?) 'image_tokens': value,
-    if (audioTokens case final value?) 'audio_tokens': value,
-    if (cachedTokensDetails case final value?) 'cached_tokens_details': value.toJson(),
-  };
+        if (cachedTokens case final value?) 'cached_tokens': value,
+        if (textTokens case final value?) 'text_tokens': value,
+        if (imageTokens case final value?) 'image_tokens': value,
+        if (audioTokens case final value?) 'audio_tokens': value,
+        if (cachedTokensDetails case final value?)
+          'cached_tokens_details': value.toJson(),
+      };
 }
 
 /// Details about the output tokens used in the Response.
 class RealtimeBetaResponseUsageOutputTokenDetails implements SdkJsonModel {
   /// The number of text tokens used in the Response.
   final int? textTokens;
+
   /// The number of audio tokens used in the Response.
   final int? audioTokens;
 
-  const RealtimeBetaResponseUsageOutputTokenDetails({this.textTokens, this.audioTokens});
+  const RealtimeBetaResponseUsageOutputTokenDetails(
+      {this.textTokens, this.audioTokens});
 
-  RealtimeBetaResponseUsageOutputTokenDetails Function({int? textTokens, int? audioTokens}) get copyWith => _copyWith;
+  RealtimeBetaResponseUsageOutputTokenDetails Function(
+      {int? textTokens, int? audioTokens}) get copyWith => _copyWith;
 
   RealtimeBetaResponseUsageOutputTokenDetails _copyWith({
     Object? textTokens = sdkOmittedValue,
     Object? audioTokens = sdkOmittedValue,
-  }) => RealtimeBetaResponseUsageOutputTokenDetails(
-    textTokens: identical(textTokens, sdkOmittedValue) ? this.textTokens : textTokens as int?,
-    audioTokens: identical(audioTokens, sdkOmittedValue) ? this.audioTokens : audioTokens as int?,
-  );
+  }) =>
+      RealtimeBetaResponseUsageOutputTokenDetails(
+        textTokens: identical(textTokens, sdkOmittedValue)
+            ? this.textTokens
+            : textTokens as int?,
+        audioTokens: identical(audioTokens, sdkOmittedValue)
+            ? this.audioTokens
+            : audioTokens as int?,
+      );
 
-  factory RealtimeBetaResponseUsageOutputTokenDetails.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeBetaResponseUsageOutputTokenDetails(
-    textTokens: (json['text_tokens'] as num?)?.toInt(),
-    audioTokens: (json['audio_tokens'] as num?)?.toInt(),
-  ), json);
+  factory RealtimeBetaResponseUsageOutputTokenDetails.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeBetaResponseUsageOutputTokenDetails(
+            textTokens: (json['text_tokens'] as num?)?.toInt(),
+            audioTokens: (json['audio_tokens'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (textTokens case final value?) 'text_tokens': value,
-    if (audioTokens case final value?) 'audio_tokens': value,
-  };
+        if (textTokens case final value?) 'text_tokens': value,
+        if (audioTokens case final value?) 'audio_tokens': value,
+      };
 }
 
 /// Usage statistics for the Response, this will correspond to billing. A
@@ -254,14 +327,18 @@ class RealtimeBetaResponseUsage implements SdkJsonModel {
   /// The total number of tokens in the Response including input and output
   /// text and audio tokens.
   final int? totalTokens;
+
   /// The number of input tokens used in the Response, including text and
   /// audio tokens.
   final int? inputTokens;
+
   /// The number of output tokens sent in the Response, including text and
   /// audio tokens.
   final int? outputTokens;
+
   /// Details about the input tokens used in the Response.
   final RealtimeBetaResponseUsageInputTokenDetails? inputTokenDetails;
+
   /// Details about the output tokens used in the Response.
   final RealtimeBetaResponseUsageOutputTokenDetails? outputTokenDetails;
 
@@ -287,38 +364,57 @@ class RealtimeBetaResponseUsage implements SdkJsonModel {
     Object? outputTokens = sdkOmittedValue,
     Object? inputTokenDetails = sdkOmittedValue,
     Object? outputTokenDetails = sdkOmittedValue,
-  }) => RealtimeBetaResponseUsage(
-    totalTokens: identical(totalTokens, sdkOmittedValue) ? this.totalTokens : totalTokens as int?,
-    inputTokens: identical(inputTokens, sdkOmittedValue) ? this.inputTokens : inputTokens as int?,
-    outputTokens: identical(outputTokens, sdkOmittedValue) ? this.outputTokens : outputTokens as int?,
-    inputTokenDetails: identical(
-      inputTokenDetails,
-      sdkOmittedValue,
-    ) ? this.inputTokenDetails : inputTokenDetails as RealtimeBetaResponseUsageInputTokenDetails?,
-    outputTokenDetails: identical(
-      outputTokenDetails,
-      sdkOmittedValue,
-    ) ? this.outputTokenDetails : outputTokenDetails as RealtimeBetaResponseUsageOutputTokenDetails?,
-  );
+  }) =>
+      RealtimeBetaResponseUsage(
+        totalTokens: identical(totalTokens, sdkOmittedValue)
+            ? this.totalTokens
+            : totalTokens as int?,
+        inputTokens: identical(inputTokens, sdkOmittedValue)
+            ? this.inputTokens
+            : inputTokens as int?,
+        outputTokens: identical(outputTokens, sdkOmittedValue)
+            ? this.outputTokens
+            : outputTokens as int?,
+        inputTokenDetails: identical(
+          inputTokenDetails,
+          sdkOmittedValue,
+        )
+            ? this.inputTokenDetails
+            : inputTokenDetails as RealtimeBetaResponseUsageInputTokenDetails?,
+        outputTokenDetails: identical(
+          outputTokenDetails,
+          sdkOmittedValue,
+        )
+            ? this.outputTokenDetails
+            : outputTokenDetails
+                as RealtimeBetaResponseUsageOutputTokenDetails?,
+      );
 
-  factory RealtimeBetaResponseUsage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RealtimeBetaResponseUsage(
-    totalTokens: (json['total_tokens'] as num?)?.toInt(),
-    inputTokens: (json['input_tokens'] as num?)?.toInt(),
-    outputTokens: (json['output_tokens'] as num?)?.toInt(),
-    inputTokenDetails: json['input_token_details'] != null ? RealtimeBetaResponseUsageInputTokenDetails.fromJson(
-      json['input_token_details'] as Map<String, dynamic>
-    ) : null,
-    outputTokenDetails: json['output_token_details'] != null ? RealtimeBetaResponseUsageOutputTokenDetails.fromJson(
-      json['output_token_details'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory RealtimeBetaResponseUsage.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeBetaResponseUsage(
+            totalTokens: (json['total_tokens'] as num?)?.toInt(),
+            inputTokens: (json['input_tokens'] as num?)?.toInt(),
+            outputTokens: (json['output_tokens'] as num?)?.toInt(),
+            inputTokenDetails: json['input_token_details'] != null
+                ? RealtimeBetaResponseUsageInputTokenDetails.fromJson(
+                    json['input_token_details'] as Map<String, dynamic>)
+                : null,
+            outputTokenDetails: json['output_token_details'] != null
+                ? RealtimeBetaResponseUsageOutputTokenDetails.fromJson(
+                    json['output_token_details'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (totalTokens case final value?) 'total_tokens': value,
-    if (inputTokens case final value?) 'input_tokens': value,
-    if (outputTokens case final value?) 'output_tokens': value,
-    if (inputTokenDetails case final value?) 'input_token_details': value.toJson(),
-    if (outputTokenDetails case final value?) 'output_token_details': value.toJson(),
-  };
+        if (totalTokens case final value?) 'total_tokens': value,
+        if (inputTokens case final value?) 'input_tokens': value,
+        if (outputTokens case final value?) 'output_tokens': value,
+        if (inputTokenDetails case final value?)
+          'input_token_details': value.toJson(),
+        if (outputTokenDetails case final value?)
+          'output_token_details': value.toJson(),
+      };
 }

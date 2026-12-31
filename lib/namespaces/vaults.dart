@@ -6,6 +6,7 @@ part of '../open_ai.dart';
 class VaultsNamespace {
   final ClientConfig _config;
   VaultsNamespace(ClientConfig config) : _config = config;
+
   /// Lists vaults using ID-based pagination. See
   /// [vaults](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults).
   Future<VaultListResource> list(
@@ -53,13 +54,15 @@ class VaultsNamespace {
       {String? name,
       Map<String, String>? metadata,
       RequestOptions? requestOptions}) async {
-    return vaults_methods.createVault(_config, name: name, metadata: metadata, requestOptions: requestOptions);
+    return vaults_methods.createVault(_config,
+        name: name, metadata: metadata, requestOptions: requestOptions);
   }
 
   /// Retrieves a vault by its ID. See [vaults](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults).
   Future<VaultResource> retrieve(
       {required String vaultId, RequestOptions? requestOptions}) async {
-    return vaults_methods.retrieveVault(_config, vaultId: vaultId, requestOptions: requestOptions);
+    return vaults_methods.retrieveVault(_config,
+        vaultId: vaultId, requestOptions: requestOptions);
   }
 
   /// Updates the name or metadata of an active vault. Omitted fields remain unchanged. See
@@ -82,7 +85,8 @@ class VaultsNamespace {
   /// [vaults](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults).
   Future<DeletedVaultResource> delete(
       {required String vaultId, RequestOptions? requestOptions}) async {
-    return vaults_methods.deleteVault(_config, vaultId: vaultId, requestOptions: requestOptions);
+    return vaults_methods.deleteVault(_config,
+        vaultId: vaultId, requestOptions: requestOptions);
   }
 
   /// Lists a vault's credentials using ID-based pagination without returning secret values. See
@@ -192,5 +196,4 @@ class VaultsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

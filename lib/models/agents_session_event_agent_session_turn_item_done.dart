@@ -8,14 +8,19 @@ part of 'agents_session_event.dart';
 class SessionEventAgentSessionTurnItemDone implements SdkJsonModel {
   /// The type of the object. Always `agent.session.turn.item.done`.
   final SessionEventAgentSessionTurnItemDoneType type;
+
   /// The unique ID of the event.
   final String eventId;
+
   /// The ID of the session associated with the event.
   final String sessionId;
+
   /// The ID of the turn associated with the event, when applicable.
   final String? turnId;
+
   /// The index of the output item in the turn output.
   final int outputIndex;
+
   /// The completed output item.
   final AgentOutputItemResource item;
 
@@ -44,38 +49,62 @@ class SessionEventAgentSessionTurnItemDone implements SdkJsonModel {
     Object? turnId = sdkOmittedValue,
     Object? outputIndex = sdkOmittedValue,
     Object? item = sdkOmittedValue,
-  }) => SessionEventAgentSessionTurnItemDone(
-    type: identical(type, sdkOmittedValue) ? this.type : type as SessionEventAgentSessionTurnItemDoneType,
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String,
-    sessionId: identical(sessionId, sdkOmittedValue) ? this.sessionId : sessionId as String,
-    turnId: identical(turnId, sdkOmittedValue) ? this.turnId : turnId as String?,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    item: identical(item, sdkOmittedValue) ? this.item : item as AgentOutputItemResource,
-  );
+  }) =>
+      SessionEventAgentSessionTurnItemDone(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as SessionEventAgentSessionTurnItemDoneType,
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String,
+        sessionId: identical(sessionId, sdkOmittedValue)
+            ? this.sessionId
+            : sessionId as String,
+        turnId: identical(turnId, sdkOmittedValue)
+            ? this.turnId
+            : turnId as String?,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        item: identical(item, sdkOmittedValue)
+            ? this.item
+            : item as AgentOutputItemResource,
+      );
 
-  factory SessionEventAgentSessionTurnItemDone.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SessionEventAgentSessionTurnItemDone(
-    type: sdkRequired<SessionEventAgentSessionTurnItemDoneType>(
-      json['type'] != null ? SessionEventAgentSessionTurnItemDoneType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    eventId: sdkRequired<String>(json['event_id'] as String?, 'event_id'),
-    sessionId: sdkRequired<String>(json['session_id'] as String?, 'session_id'),
-    turnId: json['turn_id'] as String?,
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    item: sdkRequired<AgentOutputItemResource>(
-      json['item'] != null ? AgentOutputItemResource.fromJson(json['item']) : null,
-      'item',
-    ),
-  ), json);
+  factory SessionEventAgentSessionTurnItemDone.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SessionEventAgentSessionTurnItemDone(
+            type: sdkRequired<SessionEventAgentSessionTurnItemDoneType>(
+              json['type'] != null
+                  ? SessionEventAgentSessionTurnItemDoneType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            eventId:
+                sdkRequired<String>(json['event_id'] as String?, 'event_id'),
+            sessionId: sdkRequired<String>(
+                json['session_id'] as String?, 'session_id'),
+            turnId: json['turn_id'] as String?,
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            item: sdkRequired<AgentOutputItemResource>(
+              json['item'] != null
+                  ? AgentOutputItemResource.fromJson(json['item'])
+                  : null,
+              'item',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'event_id': eventId,
-    'session_id': sessionId,
-    'turn_id': turnId,
-    'output_index': outputIndex,
-    'item': item.toJson(),
-  };
+        'type': type.toJson(),
+        'event_id': eventId,
+        'session_id': sessionId,
+        'turn_id': turnId,
+        'output_index': outputIndex,
+        'item': item.toJson(),
+      };
 }

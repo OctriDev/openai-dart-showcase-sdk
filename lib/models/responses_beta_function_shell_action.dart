@@ -8,12 +8,17 @@ part of 'responses_beta_function.dart';
 class BetaFunctionShellAction implements SdkJsonModel {
   /// Required array value serialized in the `commands` wire field.
   final List<String> commands;
+
   /// Required `integer` value serialized in the `timeout_ms` wire field.
   final int? timeoutMs;
+
   /// Required `integer` value serialized in the `max_output_length` wire field.
   final int? maxOutputLength;
 
-  const BetaFunctionShellAction({required this.commands, required this.timeoutMs, required this.maxOutputLength});
+  const BetaFunctionShellAction(
+      {required this.commands,
+      required this.timeoutMs,
+      required this.maxOutputLength});
 
   BetaFunctionShellAction Function({
     List<String> commands,
@@ -25,22 +30,34 @@ class BetaFunctionShellAction implements SdkJsonModel {
     Object? commands = sdkOmittedValue,
     Object? timeoutMs = sdkOmittedValue,
     Object? maxOutputLength = sdkOmittedValue,
-  }) => BetaFunctionShellAction(
-    commands: identical(commands, sdkOmittedValue) ? this.commands : commands as List<String>,
-    timeoutMs: identical(timeoutMs, sdkOmittedValue) ? this.timeoutMs : timeoutMs as int?,
-    maxOutputLength: identical(maxOutputLength, sdkOmittedValue) ? this.maxOutputLength : maxOutputLength as int?,
-  );
+  }) =>
+      BetaFunctionShellAction(
+        commands: identical(commands, sdkOmittedValue)
+            ? this.commands
+            : commands as List<String>,
+        timeoutMs: identical(timeoutMs, sdkOmittedValue)
+            ? this.timeoutMs
+            : timeoutMs as int?,
+        maxOutputLength: identical(maxOutputLength, sdkOmittedValue)
+            ? this.maxOutputLength
+            : maxOutputLength as int?,
+      );
 
-  factory BetaFunctionShellAction.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaFunctionShellAction(
-    commands: sdkRequired<List<String>>((json['commands'] as List?)?.map((e) => e as String).toList(), 'commands'),
-    timeoutMs: (json['timeout_ms'] as num?)?.toInt(),
-    maxOutputLength: (json['max_output_length'] as num?)?.toInt(),
-  ), json);
+  factory BetaFunctionShellAction.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaFunctionShellAction(
+            commands: sdkRequired<List<String>>(
+                (json['commands'] as List?)?.map((e) => e as String).toList(),
+                'commands'),
+            timeoutMs: (json['timeout_ms'] as num?)?.toInt(),
+            maxOutputLength: (json['max_output_length'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'commands': commands,
-    'timeout_ms': timeoutMs,
-    'max_output_length': maxOutputLength,
-  };
+        'commands': commands,
+        'timeout_ms': timeoutMs,
+        'max_output_length': maxOutputLength,
+      };
 }

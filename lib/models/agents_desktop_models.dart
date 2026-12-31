@@ -14,17 +14,21 @@ class DesktopParam implements SdkJsonModel {
   DesktopParam Function({bool enabled}) get copyWith => _copyWith;
 
   DesktopParam _copyWith({Object? enabled = sdkOmittedValue}) => DesktopParam(
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool,
-  );
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool,
+      );
 
-  factory DesktopParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DesktopParam(
-    enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
-  ), json);
+  factory DesktopParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      DesktopParam(
+        enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'enabled': enabled,
-  };
+        'enabled': enabled,
+      };
 }
 
 /// The effective desktop configuration for an OpenAI-hosted environment.
@@ -36,16 +40,21 @@ class DesktopResource implements SdkJsonModel {
 
   DesktopResource Function({bool enabled}) get copyWith => _copyWith;
 
-  DesktopResource _copyWith({Object? enabled = sdkOmittedValue}) => DesktopResource(
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool,
-  );
+  DesktopResource _copyWith({Object? enabled = sdkOmittedValue}) =>
+      DesktopResource(
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool,
+      );
 
-  factory DesktopResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DesktopResource(
-    enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
-  ), json);
+  factory DesktopResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      DesktopResource(
+        enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'enabled': enabled,
-  };
+        'enabled': enabled,
+      };
 }

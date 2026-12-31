@@ -11,30 +11,42 @@ class MessageObjectIncompleteDetails implements SdkJsonModel {
 
   const MessageObjectIncompleteDetails({required this.reason});
 
-  MessageObjectIncompleteDetails Function({MessageObjectIncompleteDetailsReason reason}) get copyWith => _copyWith;
+  MessageObjectIncompleteDetails Function(
+      {MessageObjectIncompleteDetailsReason reason}) get copyWith => _copyWith;
 
-  MessageObjectIncompleteDetails _copyWith({Object? reason = sdkOmittedValue}) => MessageObjectIncompleteDetails(
-    reason: identical(reason, sdkOmittedValue) ? this.reason : reason as MessageObjectIncompleteDetailsReason,
-  );
+  MessageObjectIncompleteDetails _copyWith(
+          {Object? reason = sdkOmittedValue}) =>
+      MessageObjectIncompleteDetails(
+        reason: identical(reason, sdkOmittedValue)
+            ? this.reason
+            : reason as MessageObjectIncompleteDetailsReason,
+      );
 
   factory MessageObjectIncompleteDetails.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(MessageObjectIncompleteDetails(
-    reason: sdkRequired<MessageObjectIncompleteDetailsReason>(
-      json['reason'] != null ? MessageObjectIncompleteDetailsReason.fromJson(json['reason'] as String) : null,
-      'reason',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          MessageObjectIncompleteDetails(
+            reason: sdkRequired<MessageObjectIncompleteDetailsReason>(
+              json['reason'] != null
+                  ? MessageObjectIncompleteDetailsReason.fromJson(
+                      json['reason'] as String)
+                  : null,
+              'reason',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'reason': reason.toJson(),
-  };
+        'reason': reason.toJson(),
+      };
 }
 
 sealed class MessageObjectCompletedAt extends SdkUnion {
   const MessageObjectCompletedAt();
   factory MessageObjectCompletedAt.fromJson(Object? json) {
-    if (json is num) { return MessageObjectCompletedAtInt(json.toInt()); }
+    if (json is num) {
+      return MessageObjectCompletedAtInt(json.toInt());
+    }
     throw FormatException("No variant matched for MessageObjectCompletedAt");
   }
 }
@@ -42,13 +54,16 @@ sealed class MessageObjectCompletedAt extends SdkUnion {
 final class MessageObjectCompletedAtInt extends MessageObjectCompletedAt {
   final int value;
   const MessageObjectCompletedAtInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class MessageObjectIncompleteAt extends SdkUnion {
   const MessageObjectIncompleteAt();
   factory MessageObjectIncompleteAt.fromJson(Object? json) {
-    if (json is num) { return MessageObjectIncompleteAtInt(json.toInt()); }
+    if (json is num) {
+      return MessageObjectIncompleteAtInt(json.toInt());
+    }
     throw FormatException("No variant matched for MessageObjectIncompleteAt");
   }
 }
@@ -56,13 +71,15 @@ sealed class MessageObjectIncompleteAt extends SdkUnion {
 final class MessageObjectIncompleteAtInt extends MessageObjectIncompleteAt {
   final int value;
   const MessageObjectIncompleteAtInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Required object value serialized in the `attachments[]` wire field.
 class MessageObjectAttachmentsItem implements SdkJsonModel {
   /// The ID of the file to attach to the message.
   final String? fileId;
+
   /// The tools to add this file to.
   final List<MessageObjectAttachmentsItemToolsItem>? tools;
 
@@ -76,52 +93,75 @@ class MessageObjectAttachmentsItem implements SdkJsonModel {
   MessageObjectAttachmentsItem _copyWith({
     Object? fileId = sdkOmittedValue,
     Object? tools = sdkOmittedValue,
-  }) => MessageObjectAttachmentsItem(
-    fileId: identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String?,
-    tools: identical(tools, sdkOmittedValue) ? this.tools : tools as List<MessageObjectAttachmentsItemToolsItem>?,
-  );
+  }) =>
+      MessageObjectAttachmentsItem(
+        fileId: identical(fileId, sdkOmittedValue)
+            ? this.fileId
+            : fileId as String?,
+        tools: identical(tools, sdkOmittedValue)
+            ? this.tools
+            : tools as List<MessageObjectAttachmentsItemToolsItem>?,
+      );
 
   factory MessageObjectAttachmentsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(MessageObjectAttachmentsItem(
-    fileId: json['file_id'] as String?,
-    tools: (json['tools'] as List?)?.map((e) => MessageObjectAttachmentsItemToolsItem.fromJson(e)).toList(),
-  ), json);
+      sdkKeepRawJson(
+          MessageObjectAttachmentsItem(
+            fileId: json['file_id'] as String?,
+            tools: (json['tools'] as List?)
+                ?.map((e) => MessageObjectAttachmentsItemToolsItem.fromJson(e))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (fileId case final value?) 'file_id': value,
-    if (tools case final value?) 'tools': value.map((item) => item.toJson()).toList(),
-  };
+        if (fileId case final value?) 'file_id': value,
+        if (tools case final value?)
+          'tools': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// Represents a message within a [thread](https://developers.openai.com/api/docs/assistants/migration).
 class MessageObject implements SdkJsonModel {
   /// The identifier, which can be referenced in API endpoints.
   final String id;
+
   /// The object type, which is always `thread.message`.
   final MessageObjectObject object;
+
   /// The Unix timestamp (in seconds) for when the message was created.
   final int createdAt;
+
   /// The [thread](https://developers.openai.com/api/docs/assistants/migration) ID that this message belongs to.
   final String threadId;
+
   /// The status of the message, which can be either `in_progress`, `incomplete`, or `completed`.
   final MessageObjectStatus status;
+
   /// On an incomplete message, details about why the message is incomplete.
   final MessageObjectIncompleteDetails? incompleteDetails;
+
   /// Required API value serialized in the `completed_at` wire field.
   final int? completedAt;
+
   /// Required API value serialized in the `incomplete_at` wire field.
   final int? incompleteAt;
+
   /// The entity that produced the message. One of `user` or `assistant`.
   final MessageObjectRole role;
+
   /// The content of the message in array of text and/or images.
   final List<MessageObjectContentItem> content;
+
   /// Required `string` value serialized in the `assistant_id` wire field.
   final String? assistantId;
+
   /// Required `string` value serialized in the `run_id` wire field.
   final String? runId;
+
   /// A list of files attached to the message, and the tools they were added to.
   final List<MessageObjectAttachmentsItem>? attachments;
+
   /// Set of 16 key-value pairs that can be attached to an object. This can be
   /// useful for storing additional information about the object in a structured
   /// format, and querying for objects via API or the dashboard.
@@ -178,77 +218,119 @@ class MessageObject implements SdkJsonModel {
     Object? runId = sdkOmittedValue,
     Object? attachments = sdkOmittedValue,
     Object? metadata = sdkOmittedValue,
-  }) => MessageObject(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    object: identical(object, sdkOmittedValue) ? this.object : object as MessageObjectObject,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int,
-    threadId: identical(threadId, sdkOmittedValue) ? this.threadId : threadId as String,
-    status: identical(status, sdkOmittedValue) ? this.status : status as MessageObjectStatus,
-    incompleteDetails: identical(
-      incompleteDetails,
-      sdkOmittedValue,
-    ) ? this.incompleteDetails : incompleteDetails as MessageObjectIncompleteDetails?,
-    completedAt: identical(completedAt, sdkOmittedValue) ? this.completedAt : completedAt as int?,
-    incompleteAt: identical(incompleteAt, sdkOmittedValue) ? this.incompleteAt : incompleteAt as int?,
-    role: identical(role, sdkOmittedValue) ? this.role : role as MessageObjectRole,
-    content: identical(content, sdkOmittedValue) ? this.content : content as List<MessageObjectContentItem>,
-    assistantId: identical(assistantId, sdkOmittedValue) ? this.assistantId : assistantId as String?,
-    runId: identical(runId, sdkOmittedValue) ? this.runId : runId as String?,
-    attachments: identical(
-      attachments,
-      sdkOmittedValue,
-    ) ? this.attachments : attachments as List<MessageObjectAttachmentsItem>?,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as Map<String, dynamic>?,
-  );
+  }) =>
+      MessageObject(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as MessageObjectObject,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int,
+        threadId: identical(threadId, sdkOmittedValue)
+            ? this.threadId
+            : threadId as String,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as MessageObjectStatus,
+        incompleteDetails: identical(
+          incompleteDetails,
+          sdkOmittedValue,
+        )
+            ? this.incompleteDetails
+            : incompleteDetails as MessageObjectIncompleteDetails?,
+        completedAt: identical(completedAt, sdkOmittedValue)
+            ? this.completedAt
+            : completedAt as int?,
+        incompleteAt: identical(incompleteAt, sdkOmittedValue)
+            ? this.incompleteAt
+            : incompleteAt as int?,
+        role: identical(role, sdkOmittedValue)
+            ? this.role
+            : role as MessageObjectRole,
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as List<MessageObjectContentItem>,
+        assistantId: identical(assistantId, sdkOmittedValue)
+            ? this.assistantId
+            : assistantId as String?,
+        runId:
+            identical(runId, sdkOmittedValue) ? this.runId : runId as String?,
+        attachments: identical(
+          attachments,
+          sdkOmittedValue,
+        )
+            ? this.attachments
+            : attachments as List<MessageObjectAttachmentsItem>?,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as Map<String, dynamic>?,
+      );
 
-  factory MessageObject.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(MessageObject(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    object: sdkRequired<MessageObjectObject>(
-      json['object'] != null ? MessageObjectObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    createdAt: sdkRequired<int>((json['created_at'] as num?)?.toInt(), 'created_at'),
-    threadId: sdkRequired<String>(json['thread_id'] as String?, 'thread_id'),
-    status: sdkRequired<MessageObjectStatus>(
-      json['status'] != null ? MessageObjectStatus.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    incompleteDetails: json['incomplete_details'] != null ? MessageObjectIncompleteDetails.fromJson(
-      json['incomplete_details'] as Map<String, dynamic>
-    ) : null,
-    completedAt: (json['completed_at'] as num?)?.toInt(),
-    incompleteAt: (json['incomplete_at'] as num?)?.toInt(),
-    role: sdkRequired<MessageObjectRole>(
-      json['role'] != null ? MessageObjectRole.fromJson(json['role'] as String) : null,
-      'role',
-    ),
-    content: sdkRequired<List<MessageObjectContentItem>>(
-      (json['content'] as List?)?.map((e) => MessageObjectContentItem.fromJson(e)).toList(),
-      'content',
-    ),
-    assistantId: json['assistant_id'] as String?,
-    runId: json['run_id'] as String?,
-    attachments: (json['attachments'] as List?)?.map(
-      (e) => MessageObjectAttachmentsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    metadata: json['metadata'] == null ? null : json['metadata'] as Map<String, dynamic>,
-  ), json);
+  factory MessageObject.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      MessageObject(
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        object: sdkRequired<MessageObjectObject>(
+          json['object'] != null
+              ? MessageObjectObject.fromJson(json['object'] as String)
+              : null,
+          'object',
+        ),
+        createdAt: sdkRequired<int>(
+            (json['created_at'] as num?)?.toInt(), 'created_at'),
+        threadId:
+            sdkRequired<String>(json['thread_id'] as String?, 'thread_id'),
+        status: sdkRequired<MessageObjectStatus>(
+          json['status'] != null
+              ? MessageObjectStatus.fromJson(json['status'] as String)
+              : null,
+          'status',
+        ),
+        incompleteDetails: json['incomplete_details'] != null
+            ? MessageObjectIncompleteDetails.fromJson(
+                json['incomplete_details'] as Map<String, dynamic>)
+            : null,
+        completedAt: (json['completed_at'] as num?)?.toInt(),
+        incompleteAt: (json['incomplete_at'] as num?)?.toInt(),
+        role: sdkRequired<MessageObjectRole>(
+          json['role'] != null
+              ? MessageObjectRole.fromJson(json['role'] as String)
+              : null,
+          'role',
+        ),
+        content: sdkRequired<List<MessageObjectContentItem>>(
+          (json['content'] as List?)
+              ?.map((e) => MessageObjectContentItem.fromJson(e))
+              .toList(),
+          'content',
+        ),
+        assistantId: json['assistant_id'] as String?,
+        runId: json['run_id'] as String?,
+        attachments: (json['attachments'] as List?)
+            ?.map((e) => MessageObjectAttachmentsItem.fromJson(
+                e as Map<String, dynamic>))
+            .toList(),
+        metadata: json['metadata'] == null
+            ? null
+            : json['metadata'] as Map<String, dynamic>,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'object': object.toJson(),
-    'created_at': createdAt,
-    'thread_id': threadId,
-    'status': status.toJson(),
-    'incomplete_details': incompleteDetails?.toJson(),
-    'completed_at': completedAt,
-    'incomplete_at': incompleteAt,
-    'role': role.toJson(),
-    'content': content.map((item) => item.toJson()).toList(),
-    'assistant_id': assistantId,
-    'run_id': runId,
-    'attachments': attachments?.map((item) => item.toJson()).toList(),
-    'metadata': metadata,
-  };
+        'id': id,
+        'object': object.toJson(),
+        'created_at': createdAt,
+        'thread_id': threadId,
+        'status': status.toJson(),
+        'incomplete_details': incompleteDetails?.toJson(),
+        'completed_at': completedAt,
+        'incomplete_at': incompleteAt,
+        'role': role.toJson(),
+        'content': content.map((item) => item.toJson()).toList(),
+        'assistant_id': assistantId,
+        'run_id': runId,
+        'attachments': attachments?.map((item) => item.toJson()).toList(),
+        'metadata': metadata,
+      };
 }

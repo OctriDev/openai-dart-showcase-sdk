@@ -6,6 +6,7 @@ part of '../open_ai.dart';
 class FilesNamespace {
   final ClientConfig _config;
   FilesNamespace(ClientConfig config) : _config = config;
+
   /// Lists uploaded files, with optional filtering, sorting, and cursor-based pagination. Use `purpose` to filter the
   /// results, and use `after` with the last file ID from a page to retrieve the next page.
   ///
@@ -86,7 +87,8 @@ class FilesNamespace {
   /// Delete a file and remove it from all vector stores.
   Future<DeleteFileResponse> delete(
       {required String fileId, RequestOptions? requestOptions}) async {
-    return files_methods.deleteFile(_config, fileId: fileId, requestOptions: requestOptions);
+    return files_methods.deleteFile(_config,
+        fileId: fileId, requestOptions: requestOptions);
   }
 
   /// Retrieves metadata for a specific uploaded file. Use `file_id` to identify the file whose purpose, size, status,
@@ -95,7 +97,8 @@ class FilesNamespace {
   /// Returns information about a specific file.
   Future<OpenAIFile> retrieve(
       {required String fileId, RequestOptions? requestOptions}) async {
-    return files_methods.retrieveFile(_config, fileId: fileId, requestOptions: requestOptions);
+    return files_methods.retrieveFile(_config,
+        fileId: fileId, requestOptions: requestOptions);
   }
 
   /// Retrieves the contents of a specific uploaded file. Use `file_id` to identify the file, and note that some file
@@ -104,7 +107,7 @@ class FilesNamespace {
   /// Returns a response containing the contents of the specified file.
   Future<List<int>> download(
       {required String fileId, RequestOptions? requestOptions}) async {
-    return files_methods.downloadFile(_config, fileId: fileId, requestOptions: requestOptions);
+    return files_methods.downloadFile(_config,
+        fileId: fileId, requestOptions: requestOptions);
   }
-
 }

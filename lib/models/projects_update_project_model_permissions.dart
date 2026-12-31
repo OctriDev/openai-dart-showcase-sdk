@@ -8,10 +8,12 @@ part of 'projects.dart';
 class ProjectModelPermissionsUpdateRequest implements SdkJsonModel {
   /// The model permissions mode to apply.
   final ProjectModelPermissionsUpdateRequestMode mode;
+
   /// The model IDs included in this permissions policy.
   final List<String> modelIds;
 
-  const ProjectModelPermissionsUpdateRequest({required this.mode, required this.modelIds});
+  const ProjectModelPermissionsUpdateRequest(
+      {required this.mode, required this.modelIds});
 
   ProjectModelPermissionsUpdateRequest Function({
     ProjectModelPermissionsUpdateRequestMode mode,
@@ -21,23 +23,36 @@ class ProjectModelPermissionsUpdateRequest implements SdkJsonModel {
   ProjectModelPermissionsUpdateRequest _copyWith({
     Object? mode = sdkOmittedValue,
     Object? modelIds = sdkOmittedValue,
-  }) => ProjectModelPermissionsUpdateRequest(
-    mode: identical(mode, sdkOmittedValue) ? this.mode : mode as ProjectModelPermissionsUpdateRequestMode,
-    modelIds: identical(modelIds, sdkOmittedValue) ? this.modelIds : modelIds as List<String>,
-  );
+  }) =>
+      ProjectModelPermissionsUpdateRequest(
+        mode: identical(mode, sdkOmittedValue)
+            ? this.mode
+            : mode as ProjectModelPermissionsUpdateRequestMode,
+        modelIds: identical(modelIds, sdkOmittedValue)
+            ? this.modelIds
+            : modelIds as List<String>,
+      );
 
-  factory ProjectModelPermissionsUpdateRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ProjectModelPermissionsUpdateRequest(
-    mode: sdkRequired<ProjectModelPermissionsUpdateRequestMode>(
-      json['mode'] != null ? ProjectModelPermissionsUpdateRequestMode.fromJson(json['mode'] as String) : null,
-      'mode',
-    ),
-    modelIds: sdkRequired<List<String>>((json['model_ids'] as List?)?.map((e) => e as String).toList(), 'model_ids'),
-  ), json);
+  factory ProjectModelPermissionsUpdateRequest.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ProjectModelPermissionsUpdateRequest(
+            mode: sdkRequired<ProjectModelPermissionsUpdateRequestMode>(
+              json['mode'] != null
+                  ? ProjectModelPermissionsUpdateRequestMode.fromJson(
+                      json['mode'] as String)
+                  : null,
+              'mode',
+            ),
+            modelIds: sdkRequired<List<String>>(
+                (json['model_ids'] as List?)?.map((e) => e as String).toList(),
+                'model_ids'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'mode': mode.toJson(),
-    'model_ids': modelIds,
-  };
+        'mode': mode.toJson(),
+        'model_ids': modelIds,
+      };
 }

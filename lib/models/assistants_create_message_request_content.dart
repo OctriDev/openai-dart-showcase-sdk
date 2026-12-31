@@ -7,24 +7,30 @@ part of 'assistants_create.dart';
 sealed class CreateMessageRequestContent extends SdkUnion {
   const CreateMessageRequestContent();
   factory CreateMessageRequestContent.fromJson(Object? json) {
-    if (json is String) { return CreateMessageRequestContentString(json); }
+    if (json is String) {
+      return CreateMessageRequestContentString(json);
+    }
     if (json is List) {
-      return CreateMessageRequestContentList(
-        json.map((item) => CreateMessageRequestContentItem.fromJson(item)).toList()
-      );
+      return CreateMessageRequestContentList(json
+          .map((item) => CreateMessageRequestContentItem.fromJson(item))
+          .toList());
     }
     throw FormatException("No variant matched for CreateMessageRequestContent");
   }
 }
 
-final class CreateMessageRequestContentString extends CreateMessageRequestContent {
+final class CreateMessageRequestContentString
+    extends CreateMessageRequestContent {
   final String value;
   const CreateMessageRequestContentString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class CreateMessageRequestContentList extends CreateMessageRequestContent {
+final class CreateMessageRequestContentList
+    extends CreateMessageRequestContent {
   final List<CreateMessageRequestContentItem> value;
   const CreateMessageRequestContentList(this.value);
-  @override Object? toJson() => value.map((item) => item.toJson()).toList();
+  @override
+  Object? toJson() => value.map((item) => item.toJson()).toList();
 }

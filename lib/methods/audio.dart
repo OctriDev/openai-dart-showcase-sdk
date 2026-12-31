@@ -64,15 +64,19 @@ Future<List<int>> createSpeech(ClientConfig config,
           operationId: 'createSpeech',
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Generates audio from text using a selected text-to-speech model and voice. Provide `model`, `input`, and `voice`,
 /// then choose an output format or streaming mode as needed. The response contains audio data or streamed audio events.
@@ -100,31 +104,29 @@ Future<List<int>> createSpeech(ClientConfig config,
 /// [streamFormat] The format to stream the audio in. Supported formats are
 ///   `sse` and `audio`. `sse` is not supported for `tts-1` or `tts-1-hd`.
 Stream<CreateSpeechResponseStreamEvent> createSpeechStream(
-  ClientConfig config,
-  {
-    required String model,
-    required String input,
-    required CreateSpeechRequestVoice voice,
-    String? instructions,
-    CreateSpeechRequestResponseFormat? responseFormat,
-    double? speed,
-    CreateSpeechRequestStreamFormat? streamFormat,
-    RequestOptions? requestOptions,
-  }
-) async* {
+  ClientConfig config, {
+  required String model,
+  required String input,
+  required CreateSpeechRequestVoice voice,
+  String? instructions,
+  CreateSpeechRequestResponseFormat? responseFormat,
+  double? speed,
+  CreateSpeechRequestStreamFormat? streamFormat,
+  RequestOptions? requestOptions,
+}) async* {
   await for (final event in sdkStream(
     'POST',
     '/audio/speech',
     config: config,
     body: {
-    'model': model,
-    'input': input,
-    'voice': voice,
-    'instructions': SdkUtils.optional(instructions),
-    'response_format': SdkUtils.optional(responseFormat),
-    'speed': SdkUtils.optional(speed),
-    'stream_format': SdkUtils.optional(streamFormat),
-  },
+      'model': model,
+      'input': input,
+      'voice': voice,
+      'instructions': SdkUtils.optional(instructions),
+      'response_format': SdkUtils.optional(responseFormat),
+      'speed': SdkUtils.optional(speed),
+      'stream_format': SdkUtils.optional(streamFormat),
+    },
     operationId: 'createSpeechStream',
     streamFormat: 'sse',
     streamMediaType: 'text/event-stream',
@@ -139,9 +141,13 @@ Stream<CreateSpeechResponseStreamEvent> createSpeechStream(
     },
   )) {
     if (event.data == '[DONE]') return;
-    yield sdkEventValue(event, () => sdkDecode(() => CreateSpeechResponseStreamEvent.fromJson(event.data)));
+    yield sdkEventValue(
+        event,
+        () => sdkDecode(
+            () => CreateSpeechResponseStreamEvent.fromJson(event.data)));
   }
 }
+
 /// Transcribes an audio file and returns the transcript in a selected format or as a stream of transcript events.
 /// Provide the audio `file` and `model`, then use options such as `language`, `prompt`, or `timestamp_granularities` to
 /// guide or shape the output. Use multipart form data and include enough file metadata for the audio format to be
@@ -222,7 +228,8 @@ Future<CreateTranscriptionResponse> createTranscription(ClientConfig config,
     AudioResponseFormat? responseFormat,
     double? temperature,
     List<TranscriptionInclude>? include,
-    List<CreateTranscriptionRequestTimestampGranularitiesItem>? timestampGranularities,
+    List<CreateTranscriptionRequestTimestampGranularitiesItem>?
+        timestampGranularities,
     bool? stream,
     CreateTranscriptionRequestChunkingStrategy? chunkingStrategy,
     List<String>? knownSpeakerNames,
@@ -251,28 +258,38 @@ Future<CreateTranscriptionResponse> createTranscription(ClientConfig config,
             'response_format': SdkUtils.optional(responseFormat),
             'temperature': SdkUtils.optional(temperature),
             'include': SdkUtils.optional(include),
-            'timestamp_granularities': SdkUtils.optional(timestampGranularities),
+            'timestamp_granularities':
+                SdkUtils.optional(timestampGranularities),
             'stream': SdkUtils.optional(stream),
-            'chunking_strategy': SdkMultipartPart(SdkUtils.optional(chunkingStrategy), contentType: 'application/json'),
+            'chunking_strategy': SdkMultipartPart(
+                SdkUtils.optional(chunkingStrategy),
+                contentType: 'application/json'),
             'known_speaker_names': SdkUtils.optional(knownSpeakerNames),
-            'known_speaker_references': SdkUtils.optional(knownSpeakerReferences)
+            'known_speaker_references':
+                SdkUtils.optional(knownSpeakerReferences)
           },
           contentType: 'multipart/form-data',
           operationId: 'createTranscription',
           fromJsonRaw: (value) => CreateTranscriptionResponse.fromJson(value),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '502': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '413': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '502': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Transcribes an audio file and returns the transcript in a selected format or as a stream of transcript events.
 /// Provide the audio `file` and `model`, then use options such as `language`, `prompt`, or `timestamp_granularities` to
@@ -344,43 +361,43 @@ Future<CreateTranscriptionResponse> createTranscription(ClientConfig config,
 ///   `known_speaker_names[]`. Each sample must be between 2 and 10 seconds, and
 ///   can use any of the same input audio formats supported by `file`.
 Stream<CreateTranscriptionResponseStreamEvent> createTranscriptionStream(
-  ClientConfig config,
-  {
-    required SdkUploadFile file,
-    required String model,
-    String? language,
-    List<String>? languages,
-    List<String>? keywords,
-    String? prompt,
-    AudioResponseFormat? responseFormat,
-    double? temperature,
-    List<TranscriptionInclude>? include,
-    List<CreateTranscriptionRequestTimestampGranularitiesItem>? timestampGranularities,
-    CreateTranscriptionRequestChunkingStrategy? chunkingStrategy,
-    List<String>? knownSpeakerNames,
-    List<String>? knownSpeakerReferences,
-    RequestOptions? requestOptions,
-  }
-) async* {
+  ClientConfig config, {
+  required SdkUploadFile file,
+  required String model,
+  String? language,
+  List<String>? languages,
+  List<String>? keywords,
+  String? prompt,
+  AudioResponseFormat? responseFormat,
+  double? temperature,
+  List<TranscriptionInclude>? include,
+  List<CreateTranscriptionRequestTimestampGranularitiesItem>?
+      timestampGranularities,
+  CreateTranscriptionRequestChunkingStrategy? chunkingStrategy,
+  List<String>? knownSpeakerNames,
+  List<String>? knownSpeakerReferences,
+  RequestOptions? requestOptions,
+}) async* {
   await for (final event in sdkStream(
     'POST',
     '/audio/transcriptions',
     config: config,
     body: {
-    'file': file,
-    'model': model,
-    'language': SdkUtils.optional(language),
-    'languages': SdkUtils.optional(languages),
-    'keywords': SdkUtils.optional(keywords),
-    'prompt': SdkUtils.optional(prompt),
-    'response_format': SdkUtils.optional(responseFormat),
-    'temperature': SdkUtils.optional(temperature),
-    'include': SdkUtils.optional(include),
-    'timestamp_granularities': SdkUtils.optional(timestampGranularities),
-    'chunking_strategy': SdkMultipartPart(SdkUtils.optional(chunkingStrategy), contentType: 'application/json'),
-    'known_speaker_names': SdkUtils.optional(knownSpeakerNames),
-    'known_speaker_references': SdkUtils.optional(knownSpeakerReferences),
-  },
+      'file': file,
+      'model': model,
+      'language': SdkUtils.optional(language),
+      'languages': SdkUtils.optional(languages),
+      'keywords': SdkUtils.optional(keywords),
+      'prompt': SdkUtils.optional(prompt),
+      'response_format': SdkUtils.optional(responseFormat),
+      'temperature': SdkUtils.optional(temperature),
+      'include': SdkUtils.optional(include),
+      'timestamp_granularities': SdkUtils.optional(timestampGranularities),
+      'chunking_strategy': SdkMultipartPart(SdkUtils.optional(chunkingStrategy),
+          contentType: 'application/json'),
+      'known_speaker_names': SdkUtils.optional(knownSpeakerNames),
+      'known_speaker_references': SdkUtils.optional(knownSpeakerReferences),
+    },
     contentType: 'multipart/form-data',
     operationId: 'createTranscriptionStream',
     streamFormat: 'sse',
@@ -398,9 +415,13 @@ Stream<CreateTranscriptionResponseStreamEvent> createTranscriptionStream(
     },
   )) {
     if (event.data == '[DONE]') return;
-    yield sdkEventValue(event, () => sdkDecode(() => CreateTranscriptionResponseStreamEvent.fromJson(event.data)));
+    yield sdkEventValue(
+        event,
+        () => sdkDecode(
+            () => CreateTranscriptionResponseStreamEvent.fromJson(event.data)));
   }
 }
+
 /// Translates an audio file into English and returns the result in a selected format. Provide the `file` and `model`,
 /// then optionally use `prompt` to guide the translation style. Send the file as multipart form data with metadata that
 /// lets the service identify its audio format.
@@ -446,17 +467,23 @@ Future<CreateTranslationResponse> createTranslation(ClientConfig config,
           fromJsonRaw: (value) => CreateTranslationResponse.fromJson(value),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '502': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '413': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '502': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Creates a voice consent recording by uploading its audio file with a label and language tag. Provide `name`,
 /// `recording`, and `language`, and send the recording as multipart form data in a supported audio format. The response
@@ -481,15 +508,17 @@ Future<VoiceConsentResource> createVoiceConsent(ClientConfig config,
           body: {'name': name, 'recording': recording, 'language': language},
           contentType: 'multipart/form-data',
           operationId: 'createVoiceConsent',
-          fromJsonRaw: (value) => VoiceConsentResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              VoiceConsentResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Lists voice consent recordings used to authorize creation of custom voices. Use the `after` cursor to continue from
 /// a previous page and `limit` to control the number of records returned. The response includes pagination cursors and
@@ -510,16 +539,17 @@ Future<VoiceConsentListResource> listVoiceConsents(ClientConfig config,
           config: config,
           query: {'after': after, 'limit': limit},
           operationId: 'listVoiceConsents',
-          fromJsonRaw: (value) => VoiceConsentListResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              VoiceConsentListResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Lists voice consent recordings used to authorize creation of custom voices. Use the `after` cursor to continue from
 /// a previous page and `limit` to control the number of records returned. The response includes pagination cursors and
@@ -533,25 +563,22 @@ Future<VoiceConsentListResource> listVoiceConsents(ClientConfig config,
 ///   after=obj_foo in order to fetch the next page of the list.
 /// [limit] A limit on the number of objects to be returned. Limit can range
 ///   between 1 and 100, and the default is 20.
-Stream<VoiceConsentResource> listVoiceConsentsPaginated(
-  ClientConfig config,
-  {String? after, int? limit, RequestOptions? requestOptions}
-) async* {
-  await for (
-    final sdkPage in listVoiceConsentsPages(config, after: after, limit: limit, requestOptions: requestOptions)
-  ) {
+Stream<VoiceConsentResource> listVoiceConsentsPaginated(ClientConfig config,
+    {String? after, int? limit, RequestOptions? requestOptions}) async* {
+  await for (final sdkPage in listVoiceConsentsPages(config,
+      after: after, limit: limit, requestOptions: requestOptions)) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listVoiceConsentsPaginated], each with the answer it came in.
-Stream<SdkPage<VoiceConsentListResource, VoiceConsentResource>> listVoiceConsentsPages(
-  ClientConfig config,
-  {String? after, int? limit, RequestOptions? requestOptions}
-) async* {
+Stream<SdkPage<VoiceConsentListResource, VoiceConsentResource>>
+    listVoiceConsentsPages(ClientConfig config,
+        {String? after, int? limit, RequestOptions? requestOptions}) async* {
   var sdkCursor = after;
   while (true) {
-    final sdkPage = await listVoiceConsents(config, after: sdkCursor, limit: limit, requestOptions: requestOptions);
+    final sdkPage = await listVoiceConsents(config,
+        after: sdkCursor, limit: limit, requestOptions: requestOptions);
     final sdkItems = sdkPage.data;
     if (sdkItems.isEmpty) return;
     final sdkNext = sdkPage.lastId;
@@ -562,7 +589,6 @@ Stream<SdkPage<VoiceConsentListResource, VoiceConsentResource>> listVoiceConsent
   }
 }
 
-
 /// Retrieves a voice consent recording by its identifier. Use `consent_id` to select the recording whose metadata you
 /// need.
 ///
@@ -571,20 +597,21 @@ Stream<SdkPage<VoiceConsentListResource, VoiceConsentResource>> listVoiceConsent
 /// [consentId] The ID of the consent recording to retrieve.
 Future<VoiceConsentResource> getVoiceConsent(ClientConfig config,
     {required String consentId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<VoiceConsentResource>('GET',
+  return (await sdkRequest<VoiceConsentResource>(
+          'GET',
           '/audio/voice_consents'
-'/${SdkUtils.pathSegment('consent_id', consentId)}',
+              '/${SdkUtils.pathSegment('consent_id', consentId)}',
           config: config,
           operationId: 'getVoiceConsent',
-          fromJsonRaw: (value) => VoiceConsentResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              VoiceConsentResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Updates the metadata for a voice consent recording. Supply the required `name` field to change its label; this
 /// operation does not update the recording itself.
@@ -597,21 +624,24 @@ Future<VoiceConsentResource> updateVoiceConsent(ClientConfig config,
     {required String consentId,
     required String name,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<VoiceConsentResource>('POST',
+  return (await sdkRequest<VoiceConsentResource>(
+          'POST',
           '/audio/voice_consents'
-'/${SdkUtils.pathSegment('consent_id', consentId)}',
+              '/${SdkUtils.pathSegment('consent_id', consentId)}',
           config: config,
           body: {'name': name},
           operationId: 'updateVoiceConsent',
-          fromJsonRaw: (value) => VoiceConsentResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              VoiceConsentResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Deletes a voice consent recording. Use `consent_id` to identify the recording to remove.
 ///
@@ -620,20 +650,21 @@ Future<VoiceConsentResource> updateVoiceConsent(ClientConfig config,
 /// [consentId] The ID of the consent recording to delete.
 Future<VoiceConsentDeletedResource> deleteVoiceConsent(ClientConfig config,
     {required String consentId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<VoiceConsentDeletedResource>('DELETE',
+  return (await sdkRequest<VoiceConsentDeletedResource>(
+          'DELETE',
           '/audio/voice_consents'
-'/${SdkUtils.pathSegment('consent_id', consentId)}',
+              '/${SdkUtils.pathSegment('consent_id', consentId)}',
           config: config,
           operationId: 'deleteVoiceConsent',
-          fromJsonRaw: (value) => VoiceConsentDeletedResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => VoiceConsentDeletedResource.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Creates a custom voice for audio output from an audio sample and a previously uploaded consent recording. Send
 /// `name`, `audio_sample`, and `consent` as multipart form data; `type` defaults to `audio_sample` when omitted. Custom
@@ -651,12 +682,13 @@ Future<VoiceResource> createVoice(ClientConfig config,
           body: body,
           contentType: 'multipart/form-data',
           operationId: 'createVoice',
-          fromJsonRaw: (value) => VoiceResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              VoiceResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

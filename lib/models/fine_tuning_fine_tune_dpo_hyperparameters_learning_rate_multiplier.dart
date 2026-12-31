@@ -6,27 +6,34 @@ part of 'fine_tuning_fine.dart';
 // fine_tuning_fine domain models
 sealed class FineTuneDPOHyperparametersLearningRateMultiplier extends SdkUnion {
   const FineTuneDPOHyperparametersLearningRateMultiplier();
-  factory FineTuneDPOHyperparametersLearningRateMultiplier.fromJson(Object? json) {
-    if (json is num) { return FineTuneDPOHyperparametersLearningRateMultiplierDouble(json.toDouble()); }
+  factory FineTuneDPOHyperparametersLearningRateMultiplier.fromJson(
+      Object? json) {
+    if (json is num) {
+      return FineTuneDPOHyperparametersLearningRateMultiplierDouble(
+          json.toDouble());
+    }
     try {
       return FineTuneDPOHyperparametersLearningRateMultiplierAutoModel(
-        FineTuneDPOHyperparametersLearningRateMultiplierAuto.fromJson(json as String)
-      );
+          FineTuneDPOHyperparametersLearningRateMultiplierAuto.fromJson(
+              json as String));
     } catch (_) {}
-    throw FormatException("No variant matched for FineTuneDPOHyperparametersLearningRateMultiplier");
+    throw FormatException(
+        "No variant matched for FineTuneDPOHyperparametersLearningRateMultiplier");
   }
 }
 
 final class FineTuneDPOHyperparametersLearningRateMultiplierAutoModel
-  extends FineTuneDPOHyperparametersLearningRateMultiplier {
+    extends FineTuneDPOHyperparametersLearningRateMultiplier {
   final FineTuneDPOHyperparametersLearningRateMultiplierAuto value;
   const FineTuneDPOHyperparametersLearningRateMultiplierAutoModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class FineTuneDPOHyperparametersLearningRateMultiplierDouble
-  extends FineTuneDPOHyperparametersLearningRateMultiplier {
+    extends FineTuneDPOHyperparametersLearningRateMultiplier {
   final double value;
   const FineTuneDPOHyperparametersLearningRateMultiplierDouble(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

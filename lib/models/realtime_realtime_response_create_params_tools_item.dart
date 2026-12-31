@@ -10,33 +10,42 @@ sealed class RealtimeResponseCreateParamsToolsItem extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = RealtimeFunctionTool.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RealtimeResponseCreateParamsToolsItemFunctionTool(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RealtimeResponseCreateParamsToolsItemFunctionTool(value);
+        }
       } catch (_) {}
       try {
         final value = MCPTool.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RealtimeResponseCreateParamsToolsItemMCPTool(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RealtimeResponseCreateParamsToolsItemMCPTool(value);
+        }
       } catch (_) {}
     }
     try {
       return RealtimeResponseCreateParamsToolsItemFunctionTool(
-        RealtimeFunctionTool.fromJson(json as Map<String, dynamic>)
-      );
+          RealtimeFunctionTool.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return RealtimeResponseCreateParamsToolsItemMCPTool(MCPTool.fromJson(json as Map<String, dynamic>));
+      return RealtimeResponseCreateParamsToolsItemMCPTool(
+          MCPTool.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    throw FormatException("No variant matched for RealtimeResponseCreateParamsToolsItem");
+    throw FormatException(
+        "No variant matched for RealtimeResponseCreateParamsToolsItem");
   }
 }
 
-final class RealtimeResponseCreateParamsToolsItemFunctionTool extends RealtimeResponseCreateParamsToolsItem {
+final class RealtimeResponseCreateParamsToolsItemFunctionTool
+    extends RealtimeResponseCreateParamsToolsItem {
   final RealtimeFunctionTool value;
   const RealtimeResponseCreateParamsToolsItemFunctionTool(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RealtimeResponseCreateParamsToolsItemMCPTool extends RealtimeResponseCreateParamsToolsItem {
+final class RealtimeResponseCreateParamsToolsItemMCPTool
+    extends RealtimeResponseCreateParamsToolsItem {
   final MCPTool value;
   const RealtimeResponseCreateParamsToolsItemMCPTool(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

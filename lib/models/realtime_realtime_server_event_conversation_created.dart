@@ -5,47 +5,60 @@ part of 'realtime_realtime_server_event.dart';
 
 // realtime_realtime_server_event domain models
 /// The conversation resource.
-class RealtimeServerEventConversationCreatedConversation implements SdkJsonModel {
+class RealtimeServerEventConversationCreatedConversation
+    implements SdkJsonModel {
   /// The unique ID of the conversation.
   final String? id;
+
   /// The object type, must be `realtime.conversation`.
   final String? object;
 
-  const RealtimeServerEventConversationCreatedConversation({this.id, this.object});
+  const RealtimeServerEventConversationCreatedConversation(
+      {this.id, this.object});
 
-  RealtimeServerEventConversationCreatedConversation Function({String? id, String? object}) get copyWith => _copyWith;
+  RealtimeServerEventConversationCreatedConversation Function(
+      {String? id, String? object}) get copyWith => _copyWith;
 
   RealtimeServerEventConversationCreatedConversation _copyWith({
     Object? id = sdkOmittedValue,
     Object? object = sdkOmittedValue,
-  }) => RealtimeServerEventConversationCreatedConversation(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-  );
+  }) =>
+      RealtimeServerEventConversationCreatedConversation(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+      );
 
-  factory RealtimeServerEventConversationCreatedConversation.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeServerEventConversationCreatedConversation(
-    id: json['id'] as String?,
-    object: json['object'] as String?,
-  ), json);
+  factory RealtimeServerEventConversationCreatedConversation.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeServerEventConversationCreatedConversation(
+            id: json['id'] as String?,
+            object: json['object'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (object case final value?) 'object': value,
-  };
+        if (id case final value?) 'id': value,
+        if (object case final value?) 'object': value,
+      };
 }
 
 /// Returned when a conversation is created. Emitted right after session creation.
 class RealtimeServerEventConversationCreated implements SdkJsonModel {
   /// The unique ID of the server event.
   final String eventId;
+
   /// The event type, must be `conversation.created`.
   final RealtimeServerEventConversationCreatedType type;
+
   /// The conversation resource.
   final RealtimeServerEventConversationCreatedConversation conversation;
 
-  const RealtimeServerEventConversationCreated({required this.eventId, required this.type, required this.conversation});
+  const RealtimeServerEventConversationCreated(
+      {required this.eventId, required this.type, required this.conversation});
 
   RealtimeServerEventConversationCreated Function({
     String eventId,
@@ -57,34 +70,51 @@ class RealtimeServerEventConversationCreated implements SdkJsonModel {
     Object? eventId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? conversation = sdkOmittedValue,
-  }) => RealtimeServerEventConversationCreated(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RealtimeServerEventConversationCreatedType,
-    conversation: identical(
-      conversation,
-      sdkOmittedValue,
-    ) ? this.conversation : conversation as RealtimeServerEventConversationCreatedConversation,
-  );
+  }) =>
+      RealtimeServerEventConversationCreated(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RealtimeServerEventConversationCreatedType,
+        conversation: identical(
+          conversation,
+          sdkOmittedValue,
+        )
+            ? this.conversation
+            : conversation
+                as RealtimeServerEventConversationCreatedConversation,
+      );
 
-  factory RealtimeServerEventConversationCreated.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeServerEventConversationCreated(
-    eventId: sdkRequired<String>(json['event_id'] as String?, 'event_id'),
-    type: sdkRequired<RealtimeServerEventConversationCreatedType>(
-      json['type'] != null ? RealtimeServerEventConversationCreatedType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    conversation: sdkRequired<RealtimeServerEventConversationCreatedConversation>(
-      json['conversation'] != null ? RealtimeServerEventConversationCreatedConversation.fromJson(
-        json['conversation'] as Map<String, dynamic>
-      ) : null,
-      'conversation',
-    ),
-  ), json);
+  factory RealtimeServerEventConversationCreated.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeServerEventConversationCreated(
+            eventId:
+                sdkRequired<String>(json['event_id'] as String?, 'event_id'),
+            type: sdkRequired<RealtimeServerEventConversationCreatedType>(
+              json['type'] != null
+                  ? RealtimeServerEventConversationCreatedType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            conversation:
+                sdkRequired<RealtimeServerEventConversationCreatedConversation>(
+              json['conversation'] != null
+                  ? RealtimeServerEventConversationCreatedConversation.fromJson(
+                      json['conversation'] as Map<String, dynamic>)
+                  : null,
+              'conversation',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event_id': eventId,
-    'type': type.toJson(),
-    'conversation': conversation.toJson(),
-  };
+        'event_id': eventId,
+        'type': type.toJson(),
+        'conversation': conversation.toJson(),
+      };
 }

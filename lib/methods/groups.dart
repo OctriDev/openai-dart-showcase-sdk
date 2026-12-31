@@ -32,18 +32,21 @@ Future<GroupListResource> listGroups(ClientConfig config,
           config: config,
           query: {'limit': limit, 'after': after, 'order': order},
           operationId: 'listGroups',
-          fromJsonRaw: (value) => GroupListResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GroupListResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Lists groups in the organization, with controls for page size, cursor position, and sort order. Use `after` with a
 /// group ID from the previous page to continue through the results.
@@ -57,22 +60,27 @@ Future<GroupListResource> listGroups(ClientConfig config,
 ///   100 objects, ending with group_abc, your subsequent call can include
 ///   `after=group_abc` in order to fetch the next page of the list.
 /// [order] Specifies the sort order of the returned groups.
-Stream<GroupResponse> listGroupsPaginated(
-  ClientConfig config,
-  {int? limit, String? after, ListGroupsOrder? order, RequestOptions? requestOptions}
-) async* {
-  await for (
-    final sdkPage in listGroupsPages(config, limit: limit, after: after, order: order, requestOptions: requestOptions)
-  ) {
+Stream<GroupResponse> listGroupsPaginated(ClientConfig config,
+    {int? limit,
+    String? after,
+    ListGroupsOrder? order,
+    RequestOptions? requestOptions}) async* {
+  await for (final sdkPage in listGroupsPages(config,
+      limit: limit,
+      after: after,
+      order: order,
+      requestOptions: requestOptions)) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listGroupsPaginated], each with the answer it came in.
 Stream<SdkPage<GroupListResource, GroupResponse>> listGroupsPages(
-  ClientConfig config,
-  {int? limit, String? after, ListGroupsOrder? order, RequestOptions? requestOptions}
-) async* {
+    ClientConfig config,
+    {int? limit,
+    String? after,
+    ListGroupsOrder? order,
+    RequestOptions? requestOptions}) async* {
   var sdkCursor = after;
   while (true) {
     final sdkPage = await listGroups(
@@ -92,7 +100,6 @@ Stream<SdkPage<GroupListResource, GroupResponse>> listGroupsPages(
   }
 }
 
-
 /// Creates a new group in the organization. Provide a human-readable `name` between 1 and 255 characters; the response
 /// includes the group's generated ID and management details.
 ///
@@ -107,19 +114,25 @@ Future<GroupResponse> createGroup(ClientConfig config,
           config: config,
           body: {'name': name},
           operationId: 'createGroup',
-          fromJsonRaw: (value) => GroupResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GroupResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Retrieves a group from the organization by its ID. Use `group_id` to identify the group whose name, creation time,
 /// management status, and type you need.
@@ -133,18 +146,19 @@ Future<GroupResponse> retrieveGroup(ClientConfig config,
           '/organization/groups/${SdkUtils.pathSegment('group_id', groupId)}',
           config: config,
           operationId: 'retrieveGroup',
-          fromJsonRaw: (value) => GroupResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GroupResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '403': (value) =>
+            PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Updates a group's display name in the organization. Supply `name` as a string between 1 and 255 characters. The
 /// response includes the group's identifier, updated name, creation timestamp, and SCIM management status.
@@ -164,18 +178,23 @@ Future<GroupResourceWithSuccess> updateGroup(ClientConfig config,
           config: config,
           body: {'name': name},
           operationId: 'updateGroup',
-          fromJsonRaw: (value) => GroupResourceWithSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GroupResourceWithSuccess.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Deletes a group from the organization. Use the group's identifier to select which group to remove. The response
 /// confirms the deleted group by its identifier and deletion status.
@@ -189,13 +208,15 @@ Future<GroupDeletedResource> deleteGroup(ClientConfig config,
           '/organization/groups/${SdkUtils.pathSegment('group_id', groupId)}',
           config: config,
           operationId: 'deleteGroup',
-          fromJsonRaw: (value) => GroupDeletedResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GroupDeletedResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '403': (value) =>
+            PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

@@ -7,25 +7,31 @@ part of 'fine_tuning_fine.dart';
 sealed class FineTuneReinforcementHyperparametersBatchSize extends SdkUnion {
   const FineTuneReinforcementHyperparametersBatchSize();
   factory FineTuneReinforcementHyperparametersBatchSize.fromJson(Object? json) {
-    if (json is num) { return FineTuneReinforcementHyperparametersBatchSizeInt(json.toInt()); }
+    if (json is num) {
+      return FineTuneReinforcementHyperparametersBatchSizeInt(json.toInt());
+    }
     try {
       return FineTuneReinforcementHyperparametersBatchSizeAutoModel(
-        FineTuneReinforcementHyperparametersBatchSizeAuto.fromJson(json as String)
-      );
+          FineTuneReinforcementHyperparametersBatchSizeAuto.fromJson(
+              json as String));
     } catch (_) {}
-    throw FormatException("No variant matched for FineTuneReinforcementHyperparametersBatchSize");
+    throw FormatException(
+        "No variant matched for FineTuneReinforcementHyperparametersBatchSize");
   }
 }
 
 final class FineTuneReinforcementHyperparametersBatchSizeAutoModel
-  extends FineTuneReinforcementHyperparametersBatchSize {
+    extends FineTuneReinforcementHyperparametersBatchSize {
   final FineTuneReinforcementHyperparametersBatchSizeAuto value;
   const FineTuneReinforcementHyperparametersBatchSizeAutoModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class FineTuneReinforcementHyperparametersBatchSizeInt extends FineTuneReinforcementHyperparametersBatchSize {
+final class FineTuneReinforcementHyperparametersBatchSizeInt
+    extends FineTuneReinforcementHyperparametersBatchSize {
   final int value;
   const FineTuneReinforcementHyperparametersBatchSizeInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

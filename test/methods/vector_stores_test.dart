@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_openai/octridev_openai.dart';
-import 'package:octridev_openai/methods/vector_stores.dart' as vector_stores_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_openai/methods/vector_stores.dart'
+    as vector_stores_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -19,7 +21,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('cancelVectorStoreFileBatch answers 400 with its declared error body', () async {
+    test('cancelVectorStoreFileBatch answers 400 with its declared error body',
+        () async {
       final example = MethodExample('cancelVectorStoreFileBatch', '400');
       await example.expectError(
         400,
@@ -38,14 +41,17 @@ void main() {
         fileIds: ['file_ids'],
         name: 'Example Name',
         description: 'example text',
-        expiresAfter: VectorStoreExpirationAfter.fromJson({'anchor': 'last_active_at', 'days': 1}),
-        chunkingStrategy: CreateVectorStoreRequestChunkingStrategy.fromJson({'type': 'auto'}),
+        expiresAfter: VectorStoreExpirationAfter.fromJson(
+            {'anchor': 'last_active_at', 'days': 1}),
+        chunkingStrategy:
+            CreateVectorStoreRequestChunkingStrategy.fromJson({'type': 'auto'}),
         metadata: {'key': 'key'},
       );
       example.expectAnswer(actual);
     });
 
-    test('createVectorStore answers 400 with its declared error body', () async {
+    test('createVectorStore answers 400 with its declared error body',
+        () async {
       final example = MethodExample('createVectorStore', '400');
       await example.expectError(
         400,
@@ -54,8 +60,10 @@ void main() {
           fileIds: ['file_ids'],
           name: 'Example Name',
           description: 'example text',
-          expiresAfter: VectorStoreExpirationAfter.fromJson({'anchor': 'last_active_at', 'days': 1}),
-          chunkingStrategy: CreateVectorStoreRequestChunkingStrategy.fromJson({'type': 'auto'}),
+          expiresAfter: VectorStoreExpirationAfter.fromJson(
+              {'anchor': 'last_active_at', 'days': 1}),
+          chunkingStrategy: CreateVectorStoreRequestChunkingStrategy.fromJson(
+              {'type': 'auto'}),
           metadata: {'key': 'key'},
         ),
       );
@@ -67,13 +75,15 @@ void main() {
         config,
         vectorStoreId: 'vs_abc123',
         fileId: 'file-1',
-        chunkingStrategy: ChunkingStrategyRequestParam.fromJson({'type': 'auto'}),
+        chunkingStrategy:
+            ChunkingStrategyRequestParam.fromJson({'type': 'auto'}),
         attributes: {'key': 'key'},
       );
       example.expectAnswer(actual);
     });
 
-    test('createVectorStoreFile answers 400 with its declared error body', () async {
+    test('createVectorStoreFile answers 400 with its declared error body',
+        () async {
       final example = MethodExample('createVectorStoreFile', '400');
       await example.expectError(
         400,
@@ -81,7 +91,8 @@ void main() {
           config,
           vectorStoreId: 'vs_abc123',
           fileId: 'file-1',
-          chunkingStrategy: ChunkingStrategyRequestParam.fromJson({'type': 'auto'}),
+          chunkingStrategy:
+              ChunkingStrategyRequestParam.fromJson({'type': 'auto'}),
           attributes: {'key': 'key'},
         ),
       );
@@ -93,16 +104,19 @@ void main() {
         config,
         vectorStoreId: 'vs_abc123',
         fileIds: ['file_ids'],
-        files: (example.argument('files') as List).map(
-          (element) => CreateVectorStoreFileRequest.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
-        chunkingStrategy: ChunkingStrategyRequestParam.fromJson({'type': 'auto'}),
+        files: (example.argument('files') as List)
+            .map((element) => CreateVectorStoreFileRequest.fromJson(
+                (element as Map).cast<String, dynamic>()))
+            .toList(),
+        chunkingStrategy:
+            ChunkingStrategyRequestParam.fromJson({'type': 'auto'}),
         attributes: {'key': 'key'},
       );
       example.expectAnswer(actual);
     });
 
-    test('createVectorStoreFileBatch answers 400 with its declared error body', () async {
+    test('createVectorStoreFileBatch answers 400 with its declared error body',
+        () async {
       final example = MethodExample('createVectorStoreFileBatch', '400');
       await example.expectError(
         400,
@@ -110,10 +124,12 @@ void main() {
           config,
           vectorStoreId: 'vs_abc123',
           fileIds: ['file_ids'],
-          files: (example.argument('files') as List).map(
-            (element) => CreateVectorStoreFileRequest.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
-          chunkingStrategy: ChunkingStrategyRequestParam.fromJson({'type': 'auto'}),
+          files: (example.argument('files') as List)
+              .map((element) => CreateVectorStoreFileRequest.fromJson(
+                  (element as Map).cast<String, dynamic>()))
+              .toList(),
+          chunkingStrategy:
+              ChunkingStrategyRequestParam.fromJson({'type': 'auto'}),
           attributes: {'key': 'key'},
         ),
       );
@@ -121,15 +137,18 @@ void main() {
 
     test('deleteVectorStore', () async {
       final example = MethodExample('deleteVectorStore');
-      final actual = await vector_stores_methods.deleteVectorStore(config, vectorStoreId: 'vector_store-1');
+      final actual = await vector_stores_methods.deleteVectorStore(config,
+          vectorStoreId: 'vector_store-1');
       example.expectAnswer(actual);
     });
 
-    test('deleteVectorStore answers 404 with its declared error body', () async {
+    test('deleteVectorStore answers 404 with its declared error body',
+        () async {
       final example = MethodExample('deleteVectorStore', '404');
       await example.expectError(
         404,
-        () => vector_stores_methods.deleteVectorStore(config, vectorStoreId: 'vector_store-1'),
+        () => vector_stores_methods.deleteVectorStore(config,
+            vectorStoreId: 'vector_store-1'),
       );
     });
 
@@ -143,17 +162,20 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('deleteVectorStoreFile answers 400 with its declared error body', () async {
+    test('deleteVectorStoreFile answers 400 with its declared error body',
+        () async {
       final example = MethodExample('deleteVectorStoreFile', '400');
       await example.expectError(
         400,
-        () => vector_stores_methods.deleteVectorStoreFile(config, vectorStoreId: 'vector_store-1', fileId: 'file-1'),
+        () => vector_stores_methods.deleteVectorStoreFile(config,
+            vectorStoreId: 'vector_store-1', fileId: 'file-1'),
       );
     });
 
     test('getVectorStore', () async {
       final example = MethodExample('getVectorStore');
-      final actual = await vector_stores_methods.getVectorStore(config, vectorStoreId: 'vector_store-1');
+      final actual = await vector_stores_methods.getVectorStore(config,
+          vectorStoreId: 'vector_store-1');
       example.expectAnswer(actual);
     });
 
@@ -161,7 +183,8 @@ void main() {
       final example = MethodExample('getVectorStore', '404');
       await example.expectError(
         404,
-        () => vector_stores_methods.getVectorStore(config, vectorStoreId: 'vector_store-1'),
+        () => vector_stores_methods.getVectorStore(config,
+            vectorStoreId: 'vector_store-1'),
       );
     });
 
@@ -175,11 +198,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('getVectorStoreFile answers 404 with its declared error body', () async {
+    test('getVectorStoreFile answers 404 with its declared error body',
+        () async {
       final example = MethodExample('getVectorStoreFile', '404');
       await example.expectError(
         404,
-        () => vector_stores_methods.getVectorStoreFile(config, vectorStoreId: 'vs_abc123', fileId: 'file-abc123'),
+        () => vector_stores_methods.getVectorStoreFile(config,
+            vectorStoreId: 'vs_abc123', fileId: 'file-abc123'),
       );
     });
 
@@ -193,11 +218,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('getVectorStoreFileBatch answers 400 with its declared error body', () async {
+    test('getVectorStoreFileBatch answers 400 with its declared error body',
+        () async {
       final example = MethodExample('getVectorStoreFileBatch', '400');
       await example.expectError(
         400,
-        () => vector_stores_methods.getVectorStoreFileBatch(config, vectorStoreId: 'vs_abc123', batchId: 'vsfb_abc123'),
+        () => vector_stores_methods.getVectorStoreFileBatch(config,
+            vectorStoreId: 'vs_abc123', batchId: 'vsfb_abc123'),
       );
     });
 
@@ -216,7 +243,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listFilesInVectorStoreBatch answers 400 with its declared error body', () async {
+    test('listFilesInVectorStoreBatch answers 400 with its declared error body',
+        () async {
       final example = MethodExample('listFilesInVectorStoreBatch', '400');
       await example.expectError(
         400,
@@ -247,7 +275,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listVectorStoreFiles answers 400 with its declared error body', () async {
+    test('listVectorStoreFiles answers 400 with its declared error body',
+        () async {
       final example = MethodExample('listVectorStoreFiles', '400');
       await example.expectError(
         400,
@@ -281,13 +310,15 @@ void main() {
         config,
         vectorStoreId: 'vector_store-1',
         name: 'Example Name',
-        expiresAfter: VectorStoreExpirationAfter.fromJson({'anchor': 'last_active_at', 'days': 1}),
+        expiresAfter: VectorStoreExpirationAfter.fromJson(
+            {'anchor': 'last_active_at', 'days': 1}),
         metadata: {'key': 'key'},
       );
       example.expectAnswer(actual);
     });
 
-    test('modifyVectorStore answers 400 with its declared error body', () async {
+    test('modifyVectorStore answers 400 with its declared error body',
+        () async {
       final example = MethodExample('modifyVectorStore', '400');
       await example.expectError(
         400,
@@ -295,7 +326,8 @@ void main() {
           config,
           vectorStoreId: 'vector_store-1',
           name: 'Example Name',
-          expiresAfter: VectorStoreExpirationAfter.fromJson({'anchor': 'last_active_at', 'days': 1}),
+          expiresAfter: VectorStoreExpirationAfter.fromJson(
+              {'anchor': 'last_active_at', 'days': 1}),
           metadata: {'key': 'key'},
         ),
       );
@@ -311,7 +343,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('retrieveVectorStoreFileContent answers 400 with its declared error body', () async {
+    test(
+        'retrieveVectorStoreFileContent answers 400 with its declared error body',
+        () async {
       final example = MethodExample('retrieveVectorStoreFileContent', '400');
       await example.expectError(
         400,
@@ -331,13 +365,16 @@ void main() {
         query: ['query'],
         rewriteQuery: false,
         maxNumResults: 10,
-        filters: VectorStoreSearchRequestFilters.fromJson({'type': 'eq', 'key': 'key', 'value': 'value'}),
-        rankingOptions: VectorStoreSearchRequestRankingOptions.fromJson({'ranker': 'auto', 'score_threshold': 0}),
+        filters: VectorStoreSearchRequestFilters.fromJson(
+            {'type': 'eq', 'key': 'key', 'value': 'value'}),
+        rankingOptions: VectorStoreSearchRequestRankingOptions.fromJson(
+            {'ranker': 'auto', 'score_threshold': 0}),
       );
       example.expectAnswer(actual);
     });
 
-    test('searchVectorStore answers 400 with its declared error body', () async {
+    test('searchVectorStore answers 400 with its declared error body',
+        () async {
       final example = MethodExample('searchVectorStore', '400');
       await example.expectError(
         400,
@@ -347,15 +384,18 @@ void main() {
           query: ['query'],
           rewriteQuery: false,
           maxNumResults: 10,
-          filters: VectorStoreSearchRequestFilters.fromJson({'type': 'eq', 'key': 'key', 'value': 'value'}),
-          rankingOptions: VectorStoreSearchRequestRankingOptions.fromJson({'ranker': 'auto', 'score_threshold': 0}),
+          filters: VectorStoreSearchRequestFilters.fromJson(
+              {'type': 'eq', 'key': 'key', 'value': 'value'}),
+          rankingOptions: VectorStoreSearchRequestRankingOptions.fromJson(
+              {'ranker': 'auto', 'score_threshold': 0}),
         ),
       );
     });
 
     test('updateVectorStoreFileAttributes', () async {
       final example = MethodExample('updateVectorStoreFileAttributes');
-      final actual = await vector_stores_methods.updateVectorStoreFileAttributes(
+      final actual =
+          await vector_stores_methods.updateVectorStoreFileAttributes(
         config,
         vectorStoreId: 'vs_abc123',
         fileId: 'file-abc123',
@@ -364,7 +404,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('updateVectorStoreFileAttributes answers 400 with its declared error body', () async {
+    test(
+        'updateVectorStoreFileAttributes answers 400 with its declared error body',
+        () async {
       final example = MethodExample('updateVectorStoreFileAttributes', '400');
       await example.expectError(
         400,

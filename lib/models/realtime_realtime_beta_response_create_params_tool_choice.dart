@@ -16,49 +16,64 @@ sealed class RealtimeBetaResponseCreateParamsToolChoice extends SdkUnion {
       } catch (_) {}
       try {
         final value = ToolChoiceMCP.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RealtimeBetaResponseCreateParamsToolChoiceMCP(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RealtimeBetaResponseCreateParamsToolChoiceMCP(value);
+        }
       } catch (_) {}
     }
     try {
-      return RealtimeBetaResponseCreateParamsToolChoiceOptions(ToolChoiceOptions.fromJson(json as String));
+      return RealtimeBetaResponseCreateParamsToolChoiceOptions(
+          ToolChoiceOptions.fromJson(json as String));
     } catch (_) {}
     try {
       return RealtimeBetaResponseCreateParamsToolChoiceFunction(
-        ToolChoiceFunction.fromJson(json as Map<String, dynamic>)
-      );
+          ToolChoiceFunction.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return RealtimeBetaResponseCreateParamsToolChoiceMCP(ToolChoiceMCP.fromJson(json as Map<String, dynamic>));
+      return RealtimeBetaResponseCreateParamsToolChoiceMCP(
+          ToolChoiceMCP.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"function", "mcp"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"function", "mcp"}.contains(json["type"])) {
       return UnknownRealtimeBetaResponseCreateParamsToolChoice(json);
     }
-    throw FormatException("No variant matched for RealtimeBetaResponseCreateParamsToolChoice");
+    throw FormatException(
+        "No variant matched for RealtimeBetaResponseCreateParamsToolChoice");
   }
 }
 
-final class RealtimeBetaResponseCreateParamsToolChoiceOptions extends RealtimeBetaResponseCreateParamsToolChoice {
+final class RealtimeBetaResponseCreateParamsToolChoiceOptions
+    extends RealtimeBetaResponseCreateParamsToolChoice {
   final ToolChoiceOptions value;
   const RealtimeBetaResponseCreateParamsToolChoiceOptions(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RealtimeBetaResponseCreateParamsToolChoiceFunction extends RealtimeBetaResponseCreateParamsToolChoice {
+final class RealtimeBetaResponseCreateParamsToolChoiceFunction
+    extends RealtimeBetaResponseCreateParamsToolChoice {
   final ToolChoiceFunction value;
   const RealtimeBetaResponseCreateParamsToolChoiceFunction(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RealtimeBetaResponseCreateParamsToolChoiceMCP extends RealtimeBetaResponseCreateParamsToolChoice {
+final class RealtimeBetaResponseCreateParamsToolChoiceMCP
+    extends RealtimeBetaResponseCreateParamsToolChoice {
   final ToolChoiceMCP value;
   const RealtimeBetaResponseCreateParamsToolChoiceMCP(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [RealtimeBetaResponseCreateParamsToolChoice] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownRealtimeBetaResponseCreateParamsToolChoice extends RealtimeBetaResponseCreateParamsToolChoice {
+final class UnknownRealtimeBetaResponseCreateParamsToolChoice
+    extends RealtimeBetaResponseCreateParamsToolChoice {
   final Map<String, dynamic> raw;
   const UnknownRealtimeBetaResponseCreateParamsToolChoice(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

@@ -8,12 +8,16 @@ part of 'agents_web.dart';
 class WebSearchCallItemResource implements SdkJsonModel {
   /// The item type. Always `web_search_call`.
   final WebSearchCallItemResourceType type;
+
   /// The ID of the web search call.
   final String id;
+
   /// The ID of the turn that contains this item.
   final String turnId;
+
   /// The status of the web search call.
   final OutputItemStatusResource status;
+
   /// The action performed by the web search tool.
   final WebSearchActionResource? action;
 
@@ -39,34 +43,52 @@ class WebSearchCallItemResource implements SdkJsonModel {
     Object? turnId = sdkOmittedValue,
     Object? status = sdkOmittedValue,
     Object? action = sdkOmittedValue,
-  }) => WebSearchCallItemResource(
-    type: identical(type, sdkOmittedValue) ? this.type : type as WebSearchCallItemResourceType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    turnId: identical(turnId, sdkOmittedValue) ? this.turnId : turnId as String,
-    status: identical(status, sdkOmittedValue) ? this.status : status as OutputItemStatusResource,
-    action: identical(action, sdkOmittedValue) ? this.action : action as WebSearchActionResource?,
-  );
+  }) =>
+      WebSearchCallItemResource(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as WebSearchCallItemResourceType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        turnId:
+            identical(turnId, sdkOmittedValue) ? this.turnId : turnId as String,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as OutputItemStatusResource,
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as WebSearchActionResource?,
+      );
 
-  factory WebSearchCallItemResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebSearchCallItemResource(
-    type: sdkRequired<WebSearchCallItemResourceType>(
-      json['type'] != null ? WebSearchCallItemResourceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    turnId: sdkRequired<String>(json['turn_id'] as String?, 'turn_id'),
-    status: sdkRequired<OutputItemStatusResource>(
-      json['status'] != null ? OutputItemStatusResource.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    action: json['action'] != null ? WebSearchActionResource.fromJson(json['action']) : null,
-  ), json);
+  factory WebSearchCallItemResource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebSearchCallItemResource(
+            type: sdkRequired<WebSearchCallItemResourceType>(
+              json['type'] != null
+                  ? WebSearchCallItemResourceType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            turnId: sdkRequired<String>(json['turn_id'] as String?, 'turn_id'),
+            status: sdkRequired<OutputItemStatusResource>(
+              json['status'] != null
+                  ? OutputItemStatusResource.fromJson(json['status'] as String)
+                  : null,
+              'status',
+            ),
+            action: json['action'] != null
+                ? WebSearchActionResource.fromJson(json['action'])
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'turn_id': turnId,
-    'status': status.toJson(),
-    'action': action?.toJson(),
-  };
+        'type': type.toJson(),
+        'id': id,
+        'turn_id': turnId,
+        'status': status.toJson(),
+        'action': action?.toJson(),
+      };
 }

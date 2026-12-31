@@ -7,7 +7,9 @@ part of 'admin_api_keys.dart';
 sealed class AdminApiKeyExpiresAt extends SdkUnion {
   const AdminApiKeyExpiresAt();
   factory AdminApiKeyExpiresAt.fromJson(Object? json) {
-    if (json is num) { return AdminApiKeyExpiresAtInt(json.toInt()); }
+    if (json is num) {
+      return AdminApiKeyExpiresAtInt(json.toInt());
+    }
     throw FormatException("No variant matched for AdminApiKeyExpiresAt");
   }
 }
@@ -15,13 +17,16 @@ sealed class AdminApiKeyExpiresAt extends SdkUnion {
 final class AdminApiKeyExpiresAtInt extends AdminApiKeyExpiresAt {
   final int value;
   const AdminApiKeyExpiresAtInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class AdminApiKeyLastUsedAt extends SdkUnion {
   const AdminApiKeyLastUsedAt();
   factory AdminApiKeyLastUsedAt.fromJson(Object? json) {
-    if (json is num) { return AdminApiKeyLastUsedAtInt(json.toInt()); }
+    if (json is num) {
+      return AdminApiKeyLastUsedAtInt(json.toInt());
+    }
     throw FormatException("No variant matched for AdminApiKeyLastUsedAt");
   }
 }
@@ -29,25 +34,32 @@ sealed class AdminApiKeyLastUsedAt extends SdkUnion {
 final class AdminApiKeyLastUsedAtInt extends AdminApiKeyLastUsedAt {
   final int value;
   const AdminApiKeyLastUsedAtInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Required object value serialized in the `owner` wire field.
 class AdminApiKeyOwner implements SdkJsonModel {
   /// Always `user`
   final String? type;
+
   /// The object type, which is always organization.user
   final String? object;
+
   /// The identifier, which can be referenced in API endpoints
   final String? id;
+
   /// The name of the user
   final String? name;
+
   /// The Unix timestamp (in seconds) of when the user was created
   final int? createdAt;
+
   /// Always `owner`
   final String? role;
 
-  const AdminApiKeyOwner({this.type, this.object, this.id, this.name, this.createdAt, this.role});
+  const AdminApiKeyOwner(
+      {this.type, this.object, this.id, this.name, this.createdAt, this.role});
 
   AdminApiKeyOwner Function({
     String? type,
@@ -65,51 +77,66 @@ class AdminApiKeyOwner implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? role = sdkOmittedValue,
-  }) => AdminApiKeyOwner(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int?,
-    role: identical(role, sdkOmittedValue) ? this.role : role as String?,
-  );
+  }) =>
+      AdminApiKeyOwner(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int?,
+        role: identical(role, sdkOmittedValue) ? this.role : role as String?,
+      );
 
-  factory AdminApiKeyOwner.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AdminApiKeyOwner(
-    type: json['type'] as String?,
-    object: json['object'] as String?,
-    id: json['id'] as String?,
-    name: json['name'] as String?,
-    createdAt: (json['created_at'] as num?)?.toInt(),
-    role: json['role'] as String?,
-  ), json);
+  factory AdminApiKeyOwner.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AdminApiKeyOwner(
+            type: json['type'] as String?,
+            object: json['object'] as String?,
+            id: json['id'] as String?,
+            name: json['name'] as String?,
+            createdAt: (json['created_at'] as num?)?.toInt(),
+            role: json['role'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value,
-    if (object case final value?) 'object': value,
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (role case final value?) 'role': value,
-  };
+        if (type case final value?) 'type': value,
+        if (object case final value?) 'object': value,
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (role case final value?) 'role': value,
+      };
 }
 
 /// Represents an individual Admin API key in an org.
 class AdminApiKey implements SdkJsonModel {
   /// The object type, which is always `organization.admin_api_key`
   final AdminApiKeyObject object;
+
   /// The identifier, which can be referenced in API endpoints
   final String id;
+
   /// The name of the API key
   final String? name;
+
   /// The redacted value of the API key
   final String redactedValue;
+
   /// The Unix timestamp (in seconds) of when the API key was created
   final int createdAt;
+
   /// Required API value serialized in the `expires_at` wire field.
   final int? expiresAt;
+
   /// Optional API value serialized in the `last_used_at` wire field.
   final int? lastUsedAt;
+
   /// Required object value serialized in the `owner` wire field.
   final AdminApiKeyOwner owner;
 
@@ -144,65 +171,94 @@ class AdminApiKey implements SdkJsonModel {
     Object? expiresAt = sdkOmittedValue,
     Object? lastUsedAt = sdkOmittedValue,
     Object? owner = sdkOmittedValue,
-  }) => AdminApiKey(
-    object: identical(object, sdkOmittedValue) ? this.object : object as AdminApiKeyObject,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    redactedValue: identical(redactedValue, sdkOmittedValue) ? this.redactedValue : redactedValue as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int,
-    expiresAt: identical(expiresAt, sdkOmittedValue) ? this.expiresAt : expiresAt as int?,
-    lastUsedAt: identical(lastUsedAt, sdkOmittedValue) ? this.lastUsedAt : lastUsedAt as int?,
-    owner: identical(owner, sdkOmittedValue) ? this.owner : owner as AdminApiKeyOwner,
-  );
+  }) =>
+      AdminApiKey(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as AdminApiKeyObject,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        redactedValue: identical(redactedValue, sdkOmittedValue)
+            ? this.redactedValue
+            : redactedValue as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int,
+        expiresAt: identical(expiresAt, sdkOmittedValue)
+            ? this.expiresAt
+            : expiresAt as int?,
+        lastUsedAt: identical(lastUsedAt, sdkOmittedValue)
+            ? this.lastUsedAt
+            : lastUsedAt as int?,
+        owner: identical(owner, sdkOmittedValue)
+            ? this.owner
+            : owner as AdminApiKeyOwner,
+      );
 
-  factory AdminApiKey.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AdminApiKey(
-    object: sdkRequired<AdminApiKeyObject>(
-      json['object'] != null ? AdminApiKeyObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    name: json['name'] as String?,
-    redactedValue: sdkRequired<String>(json['redacted_value'] as String?, 'redacted_value'),
-    createdAt: sdkRequired<int>((json['created_at'] as num?)?.toInt(), 'created_at'),
-    expiresAt: (json['expires_at'] as num?)?.toInt(),
-    lastUsedAt: (json['last_used_at'] as num?)?.toInt(),
-    owner: sdkRequired<AdminApiKeyOwner>(
-      json['owner'] != null ? AdminApiKeyOwner.fromJson(json['owner'] as Map<String, dynamic>) : null,
-      'owner',
-    ),
-  ), json);
+  factory AdminApiKey.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AdminApiKey(
+        object: sdkRequired<AdminApiKeyObject>(
+          json['object'] != null
+              ? AdminApiKeyObject.fromJson(json['object'] as String)
+              : null,
+          'object',
+        ),
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        name: json['name'] as String?,
+        redactedValue: sdkRequired<String>(
+            json['redacted_value'] as String?, 'redacted_value'),
+        createdAt: sdkRequired<int>(
+            (json['created_at'] as num?)?.toInt(), 'created_at'),
+        expiresAt: (json['expires_at'] as num?)?.toInt(),
+        lastUsedAt: (json['last_used_at'] as num?)?.toInt(),
+        owner: sdkRequired<AdminApiKeyOwner>(
+          json['owner'] != null
+              ? AdminApiKeyOwner.fromJson(json['owner'] as Map<String, dynamic>)
+              : null,
+          'owner',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'id': id,
-    if (name case final value?) 'name': value,
-    'redacted_value': redactedValue,
-    'created_at': createdAt,
-    'expires_at': expiresAt,
-    if (lastUsedAt case final value?) 'last_used_at': value,
-    'owner': owner.toJson(),
-  };
+        'object': object.toJson(),
+        'id': id,
+        if (name case final value?) 'name': value,
+        'redacted_value': redactedValue,
+        'created_at': createdAt,
+        'expires_at': expiresAt,
+        if (lastUsedAt case final value?) 'last_used_at': value,
+        'owner': owner.toJson(),
+      };
 }
 
 /// Typed representation of the `AdminApiKeyCreateResponse` API schema.
 class AdminApiKeyCreateResponse implements SdkJsonModel {
   /// The object type, which is always `organization.admin_api_key`
   final AdminApiKeyObject object;
+
   /// The identifier, which can be referenced in API endpoints
   final String id;
+
   /// The name of the API key
   final String? name;
+
   /// The redacted value of the API key
   final String redactedValue;
+
   /// The Unix timestamp (in seconds) of when the API key was created
   final int createdAt;
+
   /// Required API value serialized in the `expires_at` wire field.
   final int? expiresAt;
+
   /// Optional API value serialized in the `last_used_at` wire field.
   final int? lastUsedAt;
+
   /// Required object value serialized in the `owner` wire field.
   final AdminApiKeyOwner owner;
+
   /// The value of the API key. Only shown on create.
   final String value;
 
@@ -240,64 +296,96 @@ class AdminApiKeyCreateResponse implements SdkJsonModel {
     Object? lastUsedAt = sdkOmittedValue,
     Object? owner = sdkOmittedValue,
     Object? value = sdkOmittedValue,
-  }) => AdminApiKeyCreateResponse(
-    object: identical(object, sdkOmittedValue) ? this.object : object as AdminApiKeyObject,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    redactedValue: identical(redactedValue, sdkOmittedValue) ? this.redactedValue : redactedValue as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int,
-    expiresAt: identical(expiresAt, sdkOmittedValue) ? this.expiresAt : expiresAt as int?,
-    lastUsedAt: identical(lastUsedAt, sdkOmittedValue) ? this.lastUsedAt : lastUsedAt as int?,
-    owner: identical(owner, sdkOmittedValue) ? this.owner : owner as AdminApiKeyOwner,
-    value: identical(value, sdkOmittedValue) ? this.value : value as String,
-  );
+  }) =>
+      AdminApiKeyCreateResponse(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as AdminApiKeyObject,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        redactedValue: identical(redactedValue, sdkOmittedValue)
+            ? this.redactedValue
+            : redactedValue as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int,
+        expiresAt: identical(expiresAt, sdkOmittedValue)
+            ? this.expiresAt
+            : expiresAt as int?,
+        lastUsedAt: identical(lastUsedAt, sdkOmittedValue)
+            ? this.lastUsedAt
+            : lastUsedAt as int?,
+        owner: identical(owner, sdkOmittedValue)
+            ? this.owner
+            : owner as AdminApiKeyOwner,
+        value: identical(value, sdkOmittedValue) ? this.value : value as String,
+      );
 
-  factory AdminApiKeyCreateResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AdminApiKeyCreateResponse(
-    object: sdkRequired<AdminApiKeyObject>(
-      json['object'] != null ? AdminApiKeyObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    name: json['name'] as String?,
-    redactedValue: sdkRequired<String>(json['redacted_value'] as String?, 'redacted_value'),
-    createdAt: sdkRequired<int>((json['created_at'] as num?)?.toInt(), 'created_at'),
-    expiresAt: (json['expires_at'] as num?)?.toInt(),
-    lastUsedAt: (json['last_used_at'] as num?)?.toInt(),
-    owner: sdkRequired<AdminApiKeyOwner>(
-      json['owner'] != null ? AdminApiKeyOwner.fromJson(json['owner'] as Map<String, dynamic>) : null,
-      'owner',
-    ),
-    value: sdkRequired<String>(json['value'] as String?, 'value'),
-  ), json);
+  factory AdminApiKeyCreateResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AdminApiKeyCreateResponse(
+            object: sdkRequired<AdminApiKeyObject>(
+              json['object'] != null
+                  ? AdminApiKeyObject.fromJson(json['object'] as String)
+                  : null,
+              'object',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            name: json['name'] as String?,
+            redactedValue: sdkRequired<String>(
+                json['redacted_value'] as String?, 'redacted_value'),
+            createdAt: sdkRequired<int>(
+                (json['created_at'] as num?)?.toInt(), 'created_at'),
+            expiresAt: (json['expires_at'] as num?)?.toInt(),
+            lastUsedAt: (json['last_used_at'] as num?)?.toInt(),
+            owner: sdkRequired<AdminApiKeyOwner>(
+              json['owner'] != null
+                  ? AdminApiKeyOwner.fromJson(
+                      json['owner'] as Map<String, dynamic>)
+                  : null,
+              'owner',
+            ),
+            value: sdkRequired<String>(json['value'] as String?, 'value'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'id': id,
-    if (name case final value?) 'name': value,
-    'redacted_value': redactedValue,
-    'created_at': createdAt,
-    'expires_at': expiresAt,
-    if (lastUsedAt case final value?) 'last_used_at': value,
-    'owner': owner.toJson(),
-    'value': value,
-  };
+        'object': object.toJson(),
+        'id': id,
+        if (name case final value?) 'name': value,
+        'redacted_value': redactedValue,
+        'created_at': createdAt,
+        'expires_at': expiresAt,
+        if (lastUsedAt case final value?) 'last_used_at': value,
+        'owner': owner.toJson(),
+        'value': value,
+      };
 }
 
 /// Typed representation of the `ApiKeyList` API schema.
 class ApiKeyList implements SdkJsonModel {
   /// Required enumerated value serialized in the `object` wire field.
   final ApiKeyListObject object;
+
   /// Required array value serialized in the `data` wire field.
   final List<AdminApiKey> data;
+
   /// Required `boolean` value serialized in the `has_more` wire field.
   final bool hasMore;
+
   /// Optional `string` value serialized in the `first_id` wire field.
   final String? firstId;
+
   /// Optional `string` value serialized in the `last_id` wire field.
   final String? lastId;
 
-  const ApiKeyList({required this.object, required this.data, required this.hasMore, this.firstId, this.lastId});
+  const ApiKeyList(
+      {required this.object,
+      required this.data,
+      required this.hasMore,
+      this.firstId,
+      this.lastId});
 
   ApiKeyList Function({
     ApiKeyListObject object,
@@ -313,56 +401,76 @@ class ApiKeyList implements SdkJsonModel {
     Object? hasMore = sdkOmittedValue,
     Object? firstId = sdkOmittedValue,
     Object? lastId = sdkOmittedValue,
-  }) => ApiKeyList(
-    object: identical(object, sdkOmittedValue) ? this.object : object as ApiKeyListObject,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<AdminApiKey>,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool,
-    firstId: identical(firstId, sdkOmittedValue) ? this.firstId : firstId as String?,
-    lastId: identical(lastId, sdkOmittedValue) ? this.lastId : lastId as String?,
-  );
+  }) =>
+      ApiKeyList(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as ApiKeyListObject,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<AdminApiKey>,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool,
+        firstId: identical(firstId, sdkOmittedValue)
+            ? this.firstId
+            : firstId as String?,
+        lastId: identical(lastId, sdkOmittedValue)
+            ? this.lastId
+            : lastId as String?,
+      );
 
-  factory ApiKeyList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiKeyList(
-    object: sdkRequired<ApiKeyListObject>(
-      json['object'] != null ? ApiKeyListObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    data: sdkRequired<List<AdminApiKey>>(
-      (json['data'] as List?)?.map((e) => AdminApiKey.fromJson(e as Map<String, dynamic>)).toList(),
-      'data',
-    ),
-    hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
-    firstId: json['first_id'] as String?,
-    lastId: json['last_id'] as String?,
-  ), json);
+  factory ApiKeyList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ApiKeyList(
+        object: sdkRequired<ApiKeyListObject>(
+          json['object'] != null
+              ? ApiKeyListObject.fromJson(json['object'] as String)
+              : null,
+          'object',
+        ),
+        data: sdkRequired<List<AdminApiKey>>(
+          (json['data'] as List?)
+              ?.map((e) => AdminApiKey.fromJson(e as Map<String, dynamic>))
+              .toList(),
+          'data',
+        ),
+        hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
+        firstId: json['first_id'] as String?,
+        lastId: json['last_id'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'data': data.map((item) => item.toJson()).toList(),
-    'has_more': hasMore,
-    if (firstId case final value?) 'first_id': value,
-    if (lastId case final value?) 'last_id': value,
-  };
+        'object': object.toJson(),
+        'data': data.map((item) => item.toJson()).toList(),
+        'has_more': hasMore,
+        if (firstId case final value?) 'first_id': value,
+        if (lastId case final value?) 'last_id': value,
+      };
 }
 
 /// Order results by creation time, ascending or descending.
 final class ListAdminApiKeysOrder {
-
   final String value;
 
   const ListAdminApiKeysOrder._(this.value);
 
-  factory ListAdminApiKeysOrder.fromJson(String value) => ListAdminApiKeysOrder._(value);
+  factory ListAdminApiKeysOrder.fromJson(String value) =>
+      ListAdminApiKeysOrder._(value);
 
   static const asc = ListAdminApiKeysOrder._('asc');
   static const desc = ListAdminApiKeysOrder._('desc');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ListAdminApiKeysOrder && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ListAdminApiKeysOrder && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

@@ -8,12 +8,15 @@ part of 'agents_web.dart';
 class WebSearchActionResourceFindInPage implements SdkJsonModel {
   /// The type of the object. Always `find_in_page`.
   final WebSearchActionResourceFindInPageType type;
+
   /// The URL of the page that was searched.
   final String? url;
+
   /// The text pattern that was searched for.
   final String? pattern;
 
-  const WebSearchActionResourceFindInPage({required this.type, required this.url, required this.pattern});
+  const WebSearchActionResourceFindInPage(
+      {required this.type, required this.url, required this.pattern});
 
   WebSearchActionResourceFindInPage Function({
     WebSearchActionResourceFindInPageType type,
@@ -25,26 +28,37 @@ class WebSearchActionResourceFindInPage implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? url = sdkOmittedValue,
     Object? pattern = sdkOmittedValue,
-  }) => WebSearchActionResourceFindInPage(
-    type: identical(type, sdkOmittedValue) ? this.type : type as WebSearchActionResourceFindInPageType,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    pattern: identical(pattern, sdkOmittedValue) ? this.pattern : pattern as String?,
-  );
+  }) =>
+      WebSearchActionResourceFindInPage(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as WebSearchActionResourceFindInPageType,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        pattern: identical(pattern, sdkOmittedValue)
+            ? this.pattern
+            : pattern as String?,
+      );
 
-  factory WebSearchActionResourceFindInPage.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebSearchActionResourceFindInPage(
-    type: sdkRequired<WebSearchActionResourceFindInPageType>(
-      json['type'] != null ? WebSearchActionResourceFindInPageType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    url: json['url'] as String?,
-    pattern: json['pattern'] as String?,
-  ), json);
+  factory WebSearchActionResourceFindInPage.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebSearchActionResourceFindInPage(
+            type: sdkRequired<WebSearchActionResourceFindInPageType>(
+              json['type'] != null
+                  ? WebSearchActionResourceFindInPageType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            url: json['url'] as String?,
+            pattern: json['pattern'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'url': url,
-    'pattern': pattern,
-  };
+        'type': type.toJson(),
+        'url': url,
+        'pattern': pattern,
+      };
 }

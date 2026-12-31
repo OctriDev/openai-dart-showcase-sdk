@@ -7,29 +7,39 @@ part of 'projects.dart';
 sealed class ProjectServiceAccountApiKeyExpiresAt extends SdkUnion {
   const ProjectServiceAccountApiKeyExpiresAt();
   factory ProjectServiceAccountApiKeyExpiresAt.fromJson(Object? json) {
-    if (json is num) { return ProjectServiceAccountApiKeyExpiresAtInt(json.toInt()); }
-    throw FormatException("No variant matched for ProjectServiceAccountApiKeyExpiresAt");
+    if (json is num) {
+      return ProjectServiceAccountApiKeyExpiresAtInt(json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for ProjectServiceAccountApiKeyExpiresAt");
   }
 }
 
-final class ProjectServiceAccountApiKeyExpiresAtInt extends ProjectServiceAccountApiKeyExpiresAt {
+final class ProjectServiceAccountApiKeyExpiresAtInt
+    extends ProjectServiceAccountApiKeyExpiresAt {
   final int value;
   const ProjectServiceAccountApiKeyExpiresAtInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Typed representation of the `ProjectServiceAccountApiKey` API schema.
 class ProjectServiceAccountApiKey implements SdkJsonModel {
   /// The object type, which is always `organization.project.service_account.api_key`
   final ProjectServiceAccountApiKeyObject object;
+
   /// Required `string` value serialized in the `value` wire field.
   final String value;
+
   /// Required `string` value serialized in the `name` wire field.
   final String name;
+
   /// Required `unixtime`-formatted value serialized in the `created_at` wire field.
   final int createdAt;
+
   /// The Unix timestamp (in seconds) when the API key expires, or null if it does not expire.
   final int? expiresAt;
+
   /// Required `string` value serialized in the `id` wire field.
   final String id;
 
@@ -58,64 +68,88 @@ class ProjectServiceAccountApiKey implements SdkJsonModel {
     Object? createdAt = sdkOmittedValue,
     Object? expiresAt = sdkOmittedValue,
     Object? id = sdkOmittedValue,
-  }) => ProjectServiceAccountApiKey(
-    object: identical(object, sdkOmittedValue) ? this.object : object as ProjectServiceAccountApiKeyObject,
-    value: identical(value, sdkOmittedValue) ? this.value : value as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int,
-    expiresAt: identical(expiresAt, sdkOmittedValue) ? this.expiresAt : expiresAt as int?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-  );
+  }) =>
+      ProjectServiceAccountApiKey(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as ProjectServiceAccountApiKeyObject,
+        value: identical(value, sdkOmittedValue) ? this.value : value as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int,
+        expiresAt: identical(expiresAt, sdkOmittedValue)
+            ? this.expiresAt
+            : expiresAt as int?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+      );
 
-  factory ProjectServiceAccountApiKey.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ProjectServiceAccountApiKey(
-    object: sdkRequired<ProjectServiceAccountApiKeyObject>(
-      json['object'] != null ? ProjectServiceAccountApiKeyObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    value: sdkRequired<String>(json['value'] as String?, 'value'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    createdAt: sdkRequired<int>((json['created_at'] as num?)?.toInt(), 'created_at'),
-    expiresAt: (json['expires_at'] as num?)?.toInt(),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-  ), json);
+  factory ProjectServiceAccountApiKey.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ProjectServiceAccountApiKey(
+            object: sdkRequired<ProjectServiceAccountApiKeyObject>(
+              json['object'] != null
+                  ? ProjectServiceAccountApiKeyObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            value: sdkRequired<String>(json['value'] as String?, 'value'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            createdAt: sdkRequired<int>(
+                (json['created_at'] as num?)?.toInt(), 'created_at'),
+            expiresAt: (json['expires_at'] as num?)?.toInt(),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'value': value,
-    'name': name,
-    'created_at': createdAt,
-    if (expiresAt case final value?) 'expires_at': value,
-    'id': id,
-  };
+        'object': object.toJson(),
+        'value': value,
+        'name': name,
+        'created_at': createdAt,
+        if (expiresAt case final value?) 'expires_at': value,
+        'id': id,
+      };
 }
 
-sealed class ProjectServiceAccountCreateRequestExpiresInSeconds extends SdkUnion {
+sealed class ProjectServiceAccountCreateRequestExpiresInSeconds
+    extends SdkUnion {
   const ProjectServiceAccountCreateRequestExpiresInSeconds();
-  factory ProjectServiceAccountCreateRequestExpiresInSeconds.fromJson(Object? json) {
-    if (json is num) { return ProjectServiceAccountCreateRequestExpiresInSecondsInt(json.toInt()); }
-    throw FormatException("No variant matched for ProjectServiceAccountCreateRequestExpiresInSeconds");
+  factory ProjectServiceAccountCreateRequestExpiresInSeconds.fromJson(
+      Object? json) {
+    if (json is num) {
+      return ProjectServiceAccountCreateRequestExpiresInSecondsInt(
+          json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for ProjectServiceAccountCreateRequestExpiresInSeconds");
   }
 }
 
 final class ProjectServiceAccountCreateRequestExpiresInSecondsInt
-  extends ProjectServiceAccountCreateRequestExpiresInSeconds {
+    extends ProjectServiceAccountCreateRequestExpiresInSeconds {
   final int value;
   const ProjectServiceAccountCreateRequestExpiresInSecondsInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Typed representation of the `ProjectServiceAccountCreateRequest` API schema.
 class ProjectServiceAccountCreateRequest implements SdkJsonModel {
   /// The name of the service account being created.
   final String name;
+
   /// Optional `boolean` value serialized in the `create_service_account_only` wire field.
   final bool? createServiceAccountOnly;
+
   /// Number of seconds until the initial API key expires. If omitted or null, the key does not expire unless the
   /// effective organization or project policy requires an expiration. When a policy sets a maximum lifetime, this value
   /// must be provided and must not exceed that limit. A non-null value cannot be used when
   /// `create_service_account_only` is true.
   final int? expiresInSeconds;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -136,45 +170,61 @@ class ProjectServiceAccountCreateRequest implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? createServiceAccountOnly = sdkOmittedValue,
     Object? expiresInSeconds = sdkOmittedValue,
-  }) => ProjectServiceAccountCreateRequest(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    createServiceAccountOnly: identical(
-      createServiceAccountOnly,
-      sdkOmittedValue,
-    ) ? this.createServiceAccountOnly : createServiceAccountOnly as bool?,
-    expiresInSeconds: identical(expiresInSeconds, sdkOmittedValue) ? this.expiresInSeconds : expiresInSeconds as int?,
-    clear: clear,
-  );
+  }) =>
+      ProjectServiceAccountCreateRequest(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        createServiceAccountOnly: identical(
+          createServiceAccountOnly,
+          sdkOmittedValue,
+        )
+            ? this.createServiceAccountOnly
+            : createServiceAccountOnly as bool?,
+        expiresInSeconds: identical(expiresInSeconds, sdkOmittedValue)
+            ? this.expiresInSeconds
+            : expiresInSeconds as int?,
+        clear: clear,
+      );
 
-  factory ProjectServiceAccountCreateRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ProjectServiceAccountCreateRequest(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    createServiceAccountOnly: json['create_service_account_only'] as bool?,
-    expiresInSeconds: (json['expires_in_seconds'] as num?)?.toInt(),
-  ), json);
+  factory ProjectServiceAccountCreateRequest.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ProjectServiceAccountCreateRequest(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            createServiceAccountOnly:
+                json['create_service_account_only'] as bool?,
+            expiresInSeconds: (json['expires_in_seconds'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'create_service_account_only', 'expires_in_seconds'}),
-    'name': name,
-    if (createServiceAccountOnly case final value?) 'create_service_account_only': value,
-    if (expiresInSeconds case final value?) 'expires_in_seconds': value,
-  };
+        ...sdkClearedFields(
+            clear, const {'create_service_account_only', 'expires_in_seconds'}),
+        'name': name,
+        if (createServiceAccountOnly case final value?)
+          'create_service_account_only': value,
+        if (expiresInSeconds case final value?) 'expires_in_seconds': value,
+      };
 }
 
 /// Typed representation of the `ProjectServiceAccountCreateResponse` API schema.
 class ProjectServiceAccountCreateResponse implements SdkJsonModel {
   /// Required enumerated value serialized in the `object` wire field.
   final ProjectServiceAccountCreateResponseObject object;
+
   /// Required `string` value serialized in the `id` wire field.
   final String id;
+
   /// Required `string` value serialized in the `name` wire field.
   final String name;
+
   /// Service accounts created with default project membership have role `member`. Accounts created with
   /// `create_service_account_only` have role `none`.
   final ProjectServiceAccountCreateResponseRole role;
+
   /// Required `unixtime`-formatted value serialized in the `created_at` wire field.
   final int createdAt;
+
   /// Required API value serialized in the `api_key` wire field.
   final ProjectServiceAccountApiKey? apiKey;
 
@@ -203,40 +253,60 @@ class ProjectServiceAccountCreateResponse implements SdkJsonModel {
     Object? role = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? apiKey = sdkOmittedValue,
-  }) => ProjectServiceAccountCreateResponse(
-    object: identical(object, sdkOmittedValue) ? this.object : object as ProjectServiceAccountCreateResponseObject,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    role: identical(role, sdkOmittedValue) ? this.role : role as ProjectServiceAccountCreateResponseRole,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int,
-    apiKey: identical(apiKey, sdkOmittedValue) ? this.apiKey : apiKey as ProjectServiceAccountApiKey?,
-  );
+  }) =>
+      ProjectServiceAccountCreateResponse(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as ProjectServiceAccountCreateResponseObject,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        role: identical(role, sdkOmittedValue)
+            ? this.role
+            : role as ProjectServiceAccountCreateResponseRole,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int,
+        apiKey: identical(apiKey, sdkOmittedValue)
+            ? this.apiKey
+            : apiKey as ProjectServiceAccountApiKey?,
+      );
 
-  factory ProjectServiceAccountCreateResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ProjectServiceAccountCreateResponse(
-    object: sdkRequired<ProjectServiceAccountCreateResponseObject>(
-      json['object'] != null ? ProjectServiceAccountCreateResponseObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    role: sdkRequired<ProjectServiceAccountCreateResponseRole>(
-      json['role'] != null ? ProjectServiceAccountCreateResponseRole.fromJson(json['role'] as String) : null,
-      'role',
-    ),
-    createdAt: sdkRequired<int>((json['created_at'] as num?)?.toInt(), 'created_at'),
-    apiKey: json['api_key'] != null
-      ? ProjectServiceAccountApiKey.fromJson(json['api_key'] as Map<String, dynamic>)
-      : null,
-  ), json);
+  factory ProjectServiceAccountCreateResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ProjectServiceAccountCreateResponse(
+            object: sdkRequired<ProjectServiceAccountCreateResponseObject>(
+              json['object'] != null
+                  ? ProjectServiceAccountCreateResponseObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            role: sdkRequired<ProjectServiceAccountCreateResponseRole>(
+              json['role'] != null
+                  ? ProjectServiceAccountCreateResponseRole.fromJson(
+                      json['role'] as String)
+                  : null,
+              'role',
+            ),
+            createdAt: sdkRequired<int>(
+                (json['created_at'] as num?)?.toInt(), 'created_at'),
+            apiKey: json['api_key'] != null
+                ? ProjectServiceAccountApiKey.fromJson(
+                    json['api_key'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'id': id,
-    'name': name,
-    'role': role.toJson(),
-    'created_at': createdAt,
-    'api_key': apiKey?.toJson(),
-  };
+        'object': object.toJson(),
+        'id': id,
+        'name': name,
+        'role': role.toJson(),
+        'created_at': createdAt,
+        'api_key': apiKey?.toJson(),
+      };
 }

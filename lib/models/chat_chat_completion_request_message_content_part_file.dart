@@ -9,13 +9,16 @@ class ChatCompletionRequestMessageContentPartFileFile implements SdkJsonModel {
   /// The name of the file, used when passing the file to the model as a
   /// string.
   final String? filename;
+
   /// The base64 encoded file data, used when passing the file to the model
   /// as a string.
   final String? fileData;
+
   /// The ID of an uploaded file to use as input.
   final String? fileId;
 
-  const ChatCompletionRequestMessageContentPartFileFile({this.filename, this.fileData, this.fileId});
+  const ChatCompletionRequestMessageContentPartFileFile(
+      {this.filename, this.fileData, this.fileId});
 
   ChatCompletionRequestMessageContentPartFileFile Function({
     String? filename,
@@ -27,33 +30,45 @@ class ChatCompletionRequestMessageContentPartFileFile implements SdkJsonModel {
     Object? filename = sdkOmittedValue,
     Object? fileData = sdkOmittedValue,
     Object? fileId = sdkOmittedValue,
-  }) => ChatCompletionRequestMessageContentPartFileFile(
-    filename: identical(filename, sdkOmittedValue) ? this.filename : filename as String?,
-    fileData: identical(fileData, sdkOmittedValue) ? this.fileData : fileData as String?,
-    fileId: identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String?,
-  );
+  }) =>
+      ChatCompletionRequestMessageContentPartFileFile(
+        filename: identical(filename, sdkOmittedValue)
+            ? this.filename
+            : filename as String?,
+        fileData: identical(fileData, sdkOmittedValue)
+            ? this.fileData
+            : fileData as String?,
+        fileId: identical(fileId, sdkOmittedValue)
+            ? this.fileId
+            : fileId as String?,
+      );
 
-  factory ChatCompletionRequestMessageContentPartFileFile.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ChatCompletionRequestMessageContentPartFileFile(
-    filename: json['filename'] as String?,
-    fileData: json['file_data'] as String?,
-    fileId: json['file_id'] as String?,
-  ), json);
+  factory ChatCompletionRequestMessageContentPartFileFile.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ChatCompletionRequestMessageContentPartFileFile(
+            filename: json['filename'] as String?,
+            fileData: json['file_data'] as String?,
+            fileId: json['file_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (filename case final value?) 'filename': value,
-    if (fileData case final value?) 'file_data': value,
-    if (fileId case final value?) 'file_id': value,
-  };
+        if (filename case final value?) 'filename': value,
+        if (fileData case final value?) 'file_data': value,
+        if (fileId case final value?) 'file_id': value,
+      };
 }
 
 /// Learn about [file inputs](https://developers.openai.com/api/docs/guides/text) for text generation.
 class ChatCompletionRequestMessageContentPartFile implements SdkJsonModel {
   /// The type of the content part. Always `file`.
   final ChatCompletionRequestMessageContentPartFileType type;
+
   /// Required object value serialized in the `file` wire field.
   final ChatCompletionRequestMessageContentPartFileFile file;
+
   /// Marks the exact end of a reusable prompt prefix. The breakpoint inherits its TTL from the request's
   /// `prompt_cache_options.ttl`; the boundary is not rounded to a token block.
   final PromptCacheBreakpointParam? promptCacheBreakpoint;
@@ -74,36 +89,52 @@ class ChatCompletionRequestMessageContentPartFile implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? file = sdkOmittedValue,
     Object? promptCacheBreakpoint = sdkOmittedValue,
-  }) => ChatCompletionRequestMessageContentPartFile(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ChatCompletionRequestMessageContentPartFileType,
-    file: identical(file, sdkOmittedValue) ? this.file : file as ChatCompletionRequestMessageContentPartFileFile,
-    promptCacheBreakpoint: identical(
-      promptCacheBreakpoint,
-      sdkOmittedValue,
-    ) ? this.promptCacheBreakpoint : promptCacheBreakpoint as PromptCacheBreakpointParam?,
-  );
+  }) =>
+      ChatCompletionRequestMessageContentPartFile(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ChatCompletionRequestMessageContentPartFileType,
+        file: identical(file, sdkOmittedValue)
+            ? this.file
+            : file as ChatCompletionRequestMessageContentPartFileFile,
+        promptCacheBreakpoint: identical(
+          promptCacheBreakpoint,
+          sdkOmittedValue,
+        )
+            ? this.promptCacheBreakpoint
+            : promptCacheBreakpoint as PromptCacheBreakpointParam?,
+      );
 
-  factory ChatCompletionRequestMessageContentPartFile.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ChatCompletionRequestMessageContentPartFile(
-    type: sdkRequired<ChatCompletionRequestMessageContentPartFileType>(
-      json['type'] != null ? ChatCompletionRequestMessageContentPartFileType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    file: sdkRequired<ChatCompletionRequestMessageContentPartFileFile>(
-      json['file'] != null
-        ? ChatCompletionRequestMessageContentPartFileFile.fromJson(json['file'] as Map<String, dynamic>)
-        : null,
-      'file',
-    ),
-    promptCacheBreakpoint: json['prompt_cache_breakpoint'] != null ? PromptCacheBreakpointParam.fromJson(
-      json['prompt_cache_breakpoint'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ChatCompletionRequestMessageContentPartFile.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ChatCompletionRequestMessageContentPartFile(
+            type: sdkRequired<ChatCompletionRequestMessageContentPartFileType>(
+              json['type'] != null
+                  ? ChatCompletionRequestMessageContentPartFileType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            file: sdkRequired<ChatCompletionRequestMessageContentPartFileFile>(
+              json['file'] != null
+                  ? ChatCompletionRequestMessageContentPartFileFile.fromJson(
+                      json['file'] as Map<String, dynamic>)
+                  : null,
+              'file',
+            ),
+            promptCacheBreakpoint: json['prompt_cache_breakpoint'] != null
+                ? PromptCacheBreakpointParam.fromJson(
+                    json['prompt_cache_breakpoint'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'file': file.toJson(),
-    if (promptCacheBreakpoint case final value?) 'prompt_cache_breakpoint': value.toJson(),
-  };
+        'type': type.toJson(),
+        'file': file.toJson(),
+        if (promptCacheBreakpoint case final value?)
+          'prompt_cache_breakpoint': value.toJson(),
+      };
 }

@@ -10,7 +10,9 @@ sealed class RunStepDetailsToolCallsObjectToolCallsItem extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = RunStepDetailsToolCallsCodeObject.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RunStepDetailsToolCallsObjectToolCallsItemCode(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RunStepDetailsToolCallsObjectToolCallsItemCode(value);
+        }
       } catch (_) {}
       try {
         final value = RunStepDetailsToolCallsFileSearchObject.fromJson(json);
@@ -27,54 +29,64 @@ sealed class RunStepDetailsToolCallsObjectToolCallsItem extends SdkUnion {
     }
     try {
       return RunStepDetailsToolCallsObjectToolCallsItemCode(
-        RunStepDetailsToolCallsCodeObject.fromJson(json as Map<String, dynamic>)
-      );
+          RunStepDetailsToolCallsCodeObject.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return RunStepDetailsToolCallsObjectToolCallsItemFileSearch(
-        RunStepDetailsToolCallsFileSearchObject.fromJson(json as Map<String, dynamic>)
-      );
+          RunStepDetailsToolCallsFileSearchObject.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return RunStepDetailsToolCallsObjectToolCallsItemFunction(
-        RunStepDetailsToolCallsFunctionObject.fromJson(json as Map<String, dynamic>)
-      );
+          RunStepDetailsToolCallsFunctionObject.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "code_interpreter",
-        "file_search",
-        "function",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "code_interpreter",
+          "file_search",
+          "function",
+        }.contains(json["type"])) {
       return UnknownRunStepDetailsToolCallsObjectToolCallsItem(json);
     }
-    throw FormatException("No variant matched for RunStepDetailsToolCallsObjectToolCallsItem");
+    throw FormatException(
+        "No variant matched for RunStepDetailsToolCallsObjectToolCallsItem");
   }
 }
 
-final class RunStepDetailsToolCallsObjectToolCallsItemCode extends RunStepDetailsToolCallsObjectToolCallsItem {
+final class RunStepDetailsToolCallsObjectToolCallsItemCode
+    extends RunStepDetailsToolCallsObjectToolCallsItem {
   final RunStepDetailsToolCallsCodeObject value;
   const RunStepDetailsToolCallsObjectToolCallsItemCode(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RunStepDetailsToolCallsObjectToolCallsItemFileSearch extends RunStepDetailsToolCallsObjectToolCallsItem {
+final class RunStepDetailsToolCallsObjectToolCallsItemFileSearch
+    extends RunStepDetailsToolCallsObjectToolCallsItem {
   final RunStepDetailsToolCallsFileSearchObject value;
   const RunStepDetailsToolCallsObjectToolCallsItemFileSearch(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RunStepDetailsToolCallsObjectToolCallsItemFunction extends RunStepDetailsToolCallsObjectToolCallsItem {
+final class RunStepDetailsToolCallsObjectToolCallsItemFunction
+    extends RunStepDetailsToolCallsObjectToolCallsItem {
   final RunStepDetailsToolCallsFunctionObject value;
   const RunStepDetailsToolCallsObjectToolCallsItemFunction(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [RunStepDetailsToolCallsObjectToolCallsItem] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownRunStepDetailsToolCallsObjectToolCallsItem extends RunStepDetailsToolCallsObjectToolCallsItem {
+final class UnknownRunStepDetailsToolCallsObjectToolCallsItem
+    extends RunStepDetailsToolCallsObjectToolCallsItem {
   final Map<String, dynamic> raw;
   const UnknownRunStepDetailsToolCallsObjectToolCallsItem(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

@@ -8,12 +8,16 @@ part of 'realtime_realtime_mcpapproval.dart';
 class RealtimeMCPApprovalRequest implements SdkJsonModel {
   /// The type of the item. Always `mcp_approval_request`.
   final RealtimeMCPApprovalRequestType type;
+
   /// The unique ID of the approval request.
   final String id;
+
   /// The label of the MCP server making the request.
   final String serverLabel;
+
   /// The name of the tool to run.
   final String name;
+
   /// A JSON string of arguments for the tool.
   final String arguments;
 
@@ -39,45 +43,64 @@ class RealtimeMCPApprovalRequest implements SdkJsonModel {
     Object? serverLabel = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? arguments = sdkOmittedValue,
-  }) => RealtimeMCPApprovalRequest(
-    type: identical(type, sdkOmittedValue) ? this.type : type as RealtimeMCPApprovalRequestType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    serverLabel: identical(serverLabel, sdkOmittedValue) ? this.serverLabel : serverLabel as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    arguments: identical(arguments, sdkOmittedValue) ? this.arguments : arguments as String,
-  );
+  }) =>
+      RealtimeMCPApprovalRequest(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RealtimeMCPApprovalRequestType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        serverLabel: identical(serverLabel, sdkOmittedValue)
+            ? this.serverLabel
+            : serverLabel as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        arguments: identical(arguments, sdkOmittedValue)
+            ? this.arguments
+            : arguments as String,
+      );
 
-  factory RealtimeMCPApprovalRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RealtimeMCPApprovalRequest(
-    type: sdkRequired<RealtimeMCPApprovalRequestType>(
-      json['type'] != null ? RealtimeMCPApprovalRequestType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    serverLabel: sdkRequired<String>(json['server_label'] as String?, 'server_label'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    arguments: sdkRequired<String>(json['arguments'] as String?, 'arguments'),
-  ), json);
+  factory RealtimeMCPApprovalRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeMCPApprovalRequest(
+            type: sdkRequired<RealtimeMCPApprovalRequestType>(
+              json['type'] != null
+                  ? RealtimeMCPApprovalRequestType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            serverLabel: sdkRequired<String>(
+                json['server_label'] as String?, 'server_label'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            arguments:
+                sdkRequired<String>(json['arguments'] as String?, 'arguments'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'server_label': serverLabel,
-    'name': name,
-    'arguments': arguments,
-  };
+        'type': type.toJson(),
+        'id': id,
+        'server_label': serverLabel,
+        'name': name,
+        'arguments': arguments,
+      };
 }
 
 /// A Realtime item responding to an MCP approval request.
 class RealtimeMCPApprovalResponse implements SdkJsonModel {
   /// The type of the item. Always `mcp_approval_response`.
   final RealtimeMCPApprovalResponseType type;
+
   /// The unique ID of the approval response.
   final String id;
+
   /// The ID of the approval request being answered.
   final String approvalRequestId;
+
   /// Whether the request was approved.
   final bool approve;
+
   /// Optional `string` value serialized in the `reason` wire field.
   final String? reason;
 
@@ -103,34 +126,50 @@ class RealtimeMCPApprovalResponse implements SdkJsonModel {
     Object? approvalRequestId = sdkOmittedValue,
     Object? approve = sdkOmittedValue,
     Object? reason = sdkOmittedValue,
-  }) => RealtimeMCPApprovalResponse(
-    type: identical(type, sdkOmittedValue) ? this.type : type as RealtimeMCPApprovalResponseType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    approvalRequestId: identical(
-      approvalRequestId,
-      sdkOmittedValue,
-    ) ? this.approvalRequestId : approvalRequestId as String,
-    approve: identical(approve, sdkOmittedValue) ? this.approve : approve as bool,
-    reason: identical(reason, sdkOmittedValue) ? this.reason : reason as String?,
-  );
+  }) =>
+      RealtimeMCPApprovalResponse(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RealtimeMCPApprovalResponseType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        approvalRequestId: identical(
+          approvalRequestId,
+          sdkOmittedValue,
+        )
+            ? this.approvalRequestId
+            : approvalRequestId as String,
+        approve: identical(approve, sdkOmittedValue)
+            ? this.approve
+            : approve as bool,
+        reason: identical(reason, sdkOmittedValue)
+            ? this.reason
+            : reason as String?,
+      );
 
-  factory RealtimeMCPApprovalResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RealtimeMCPApprovalResponse(
-    type: sdkRequired<RealtimeMCPApprovalResponseType>(
-      json['type'] != null ? RealtimeMCPApprovalResponseType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    approvalRequestId: sdkRequired<String>(json['approval_request_id'] as String?, 'approval_request_id'),
-    approve: sdkRequired<bool>(json['approve'] as bool?, 'approve'),
-    reason: json['reason'] as String?,
-  ), json);
+  factory RealtimeMCPApprovalResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeMCPApprovalResponse(
+            type: sdkRequired<RealtimeMCPApprovalResponseType>(
+              json['type'] != null
+                  ? RealtimeMCPApprovalResponseType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            approvalRequestId: sdkRequired<String>(
+                json['approval_request_id'] as String?, 'approval_request_id'),
+            approve: sdkRequired<bool>(json['approve'] as bool?, 'approve'),
+            reason: json['reason'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'approval_request_id': approvalRequestId,
-    'approve': approve,
-    if (reason case final value?) 'reason': value,
-  };
+        'type': type.toJson(),
+        'id': id,
+        'approval_request_id': approvalRequestId,
+        'approve': approve,
+        if (reason case final value?) 'reason': value,
+      };
 }

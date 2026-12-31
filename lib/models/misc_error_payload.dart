@@ -8,14 +8,19 @@ part of 'misc.dart';
 class ErrorPayload implements SdkJsonModel {
   /// The error type that was emitted.
   final String type;
+
   /// Required `string` value serialized in the `code` wire field.
   final String? code;
+
   /// The human-readable error message that was emitted.
   final String message;
+
   /// Required `string` value serialized in the `param` wire field.
   final String? param;
+
   /// The response headers that were emitted with the error, if any.
   final Map<String, String>? headers;
+
   /// Optional object value serialized in the `misalignment` wire field.
   final MisalignmentErrorDetailsResource? misalignment;
 
@@ -44,38 +49,50 @@ class ErrorPayload implements SdkJsonModel {
     Object? param = sdkOmittedValue,
     Object? headers = sdkOmittedValue,
     Object? misalignment = sdkOmittedValue,
-  }) => ErrorPayload(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String,
-    code: identical(code, sdkOmittedValue) ? this.code : code as String?,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    param: identical(param, sdkOmittedValue) ? this.param : param as String?,
-    headers: identical(headers, sdkOmittedValue) ? this.headers : headers as Map<String, String>?,
-    misalignment: identical(
-      misalignment,
-      sdkOmittedValue,
-    ) ? this.misalignment : misalignment as MisalignmentErrorDetailsResource?,
-  );
+  }) =>
+      ErrorPayload(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String,
+        code: identical(code, sdkOmittedValue) ? this.code : code as String?,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        param:
+            identical(param, sdkOmittedValue) ? this.param : param as String?,
+        headers: identical(headers, sdkOmittedValue)
+            ? this.headers
+            : headers as Map<String, String>?,
+        misalignment: identical(
+          misalignment,
+          sdkOmittedValue,
+        )
+            ? this.misalignment
+            : misalignment as MisalignmentErrorDetailsResource?,
+      );
 
-  factory ErrorPayload.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ErrorPayload(
-    type: sdkRequired<String>(json['type'] as String?, 'type'),
-    code: json['code'] as String?,
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    param: json['param'] as String?,
-    headers: json['headers'] == null ? null : Map<String, dynamic>.from(json['headers'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-    misalignment: json['misalignment'] != null ? MisalignmentErrorDetailsResource.fromJson(
-      json['misalignment'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ErrorPayload.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ErrorPayload(
+        type: sdkRequired<String>(json['type'] as String?, 'type'),
+        code: json['code'] as String?,
+        message: sdkRequired<String>(json['message'] as String?, 'message'),
+        param: json['param'] as String?,
+        headers: json['headers'] == null
+            ? null
+            : Map<String, dynamic>.from(json['headers'] as Map)
+                .map((key, value) => MapEntry(key, value as String)),
+        misalignment: json['misalignment'] != null
+            ? MisalignmentErrorDetailsResource.fromJson(
+                json['misalignment'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type,
-    'code': code,
-    'message': message,
-    'param': param,
-    if (headers case final value?) 'headers': value,
-    if (misalignment case final value?) 'misalignment': value.toJson(),
-  };
+        'type': type,
+        'code': code,
+        'message': message,
+        'param': param,
+        if (headers case final value?) 'headers': value,
+        if (misalignment case final value?) 'misalignment': value.toJson(),
+      };
 }

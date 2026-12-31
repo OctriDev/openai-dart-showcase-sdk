@@ -7,9 +7,13 @@ part of 'beta_response.dart';
 sealed class BetaResponseSteerInput extends SdkUnion {
   const BetaResponseSteerInput();
   factory BetaResponseSteerInput.fromJson(Object? json) {
-    if (json is String) { return BetaResponseSteerInputString(json); }
+    if (json is String) {
+      return BetaResponseSteerInputString(json);
+    }
     if (json is List) {
-      return BetaResponseSteerInputList(json.map((item) => BetaResponseSteerInputItem.fromJson(item)).toList());
+      return BetaResponseSteerInputList(json
+          .map((item) => BetaResponseSteerInputItem.fromJson(item))
+          .toList());
     }
     throw FormatException("No variant matched for BetaResponseSteerInput");
   }
@@ -18,11 +22,13 @@ sealed class BetaResponseSteerInput extends SdkUnion {
 final class BetaResponseSteerInputString extends BetaResponseSteerInput {
   final String value;
   const BetaResponseSteerInputString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class BetaResponseSteerInputList extends BetaResponseSteerInput {
   final List<BetaResponseSteerInputItem> value;
   const BetaResponseSteerInputList(this.value);
-  @override Object? toJson() => value.map((item) => item.toJson()).toList();
+  @override
+  Object? toJson() => value.map((item) => item.toJson()).toList();
 }

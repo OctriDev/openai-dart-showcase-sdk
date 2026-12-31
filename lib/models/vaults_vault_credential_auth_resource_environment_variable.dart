@@ -10,8 +10,10 @@ part of 'vaults_vault.dart';
 class VaultCredentialAuthResourceEnvironmentVariable implements SdkJsonModel {
   /// The type of the object. Always `environment_variable`.
   final VaultCredentialAuthResourceEnvironmentVariableType type;
+
   /// The environment variable name that receives the placeholder in the sandbox.
   final String secretName;
+
   /// The destinations where the proxy can substitute the secret, subject to the environment network policy.
   final VaultCredentialNetworkingResource networking;
 
@@ -31,32 +33,50 @@ class VaultCredentialAuthResourceEnvironmentVariable implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? secretName = sdkOmittedValue,
     Object? networking = sdkOmittedValue,
-  }) => VaultCredentialAuthResourceEnvironmentVariable(
-    type: identical(type, sdkOmittedValue) ? this.type : type as VaultCredentialAuthResourceEnvironmentVariableType,
-    secretName: identical(secretName, sdkOmittedValue) ? this.secretName : secretName as String,
-    networking: identical(
-      networking,
-      sdkOmittedValue,
-    ) ? this.networking : networking as VaultCredentialNetworkingResource,
-  );
+  }) =>
+      VaultCredentialAuthResourceEnvironmentVariable(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as VaultCredentialAuthResourceEnvironmentVariableType,
+        secretName: identical(secretName, sdkOmittedValue)
+            ? this.secretName
+            : secretName as String,
+        networking: identical(
+          networking,
+          sdkOmittedValue,
+        )
+            ? this.networking
+            : networking as VaultCredentialNetworkingResource,
+      );
 
-  factory VaultCredentialAuthResourceEnvironmentVariable.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(VaultCredentialAuthResourceEnvironmentVariable(
-    type: sdkRequired<VaultCredentialAuthResourceEnvironmentVariableType>(
-      json['type'] != null ? VaultCredentialAuthResourceEnvironmentVariableType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    secretName: sdkRequired<String>(json['secret_name'] as String?, 'secret_name'),
-    networking: sdkRequired<VaultCredentialNetworkingResource>(
-      json['networking'] != null ? VaultCredentialNetworkingResource.fromJson(json['networking']) : null,
-      'networking',
-    ),
-  ), json);
+  factory VaultCredentialAuthResourceEnvironmentVariable.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          VaultCredentialAuthResourceEnvironmentVariable(
+            type:
+                sdkRequired<VaultCredentialAuthResourceEnvironmentVariableType>(
+              json['type'] != null
+                  ? VaultCredentialAuthResourceEnvironmentVariableType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            secretName: sdkRequired<String>(
+                json['secret_name'] as String?, 'secret_name'),
+            networking: sdkRequired<VaultCredentialNetworkingResource>(
+              json['networking'] != null
+                  ? VaultCredentialNetworkingResource.fromJson(
+                      json['networking'])
+                  : null,
+              'networking',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'secret_name': secretName,
-    'networking': networking.toJson(),
-  };
+        'type': type.toJson(),
+        'secret_name': secretName,
+        'networking': networking.toJson(),
+      };
 }

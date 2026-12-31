@@ -14,13 +14,14 @@ class BetaVectorStoreFileAttributes {
 
   const BetaVectorStoreFileAttributes({this.value = const <String, dynamic>{}});
 
-  factory BetaVectorStoreFileAttributes.fromJson(Map<String, dynamic> json) => BetaVectorStoreFileAttributes(
-    value: json.map((key, value) => MapEntry(key, value)),
-  );
+  factory BetaVectorStoreFileAttributes.fromJson(Map<String, dynamic> json) =>
+      BetaVectorStoreFileAttributes(
+        value: json.map((key, value) => MapEntry(key, value)),
+      );
 
   Map<String, dynamic> toJson() => value.map(
-    (key, value) => MapEntry(key, value),
-  );
+        (key, value) => MapEntry(key, value),
+      );
 
   dynamic operator [](String key) => value[key];
   Iterable<String> get keys => value.keys;
@@ -29,27 +30,40 @@ class BetaVectorStoreFileAttributes {
 sealed class BetaVectorStoreFileAttributesValue extends SdkUnion {
   const BetaVectorStoreFileAttributesValue();
   factory BetaVectorStoreFileAttributesValue.fromJson(Object? json) {
-    if (json is String) { return BetaVectorStoreFileAttributesValueString(json); }
-    if (json is num) { return BetaVectorStoreFileAttributesValueDouble(json.toDouble()); }
-    if (json is bool) { return BetaVectorStoreFileAttributesValueBool(json); }
-    throw FormatException("No variant matched for BetaVectorStoreFileAttributesValue");
+    if (json is String) {
+      return BetaVectorStoreFileAttributesValueString(json);
+    }
+    if (json is num) {
+      return BetaVectorStoreFileAttributesValueDouble(json.toDouble());
+    }
+    if (json is bool) {
+      return BetaVectorStoreFileAttributesValueBool(json);
+    }
+    throw FormatException(
+        "No variant matched for BetaVectorStoreFileAttributesValue");
   }
 }
 
-final class BetaVectorStoreFileAttributesValueString extends BetaVectorStoreFileAttributesValue {
+final class BetaVectorStoreFileAttributesValueString
+    extends BetaVectorStoreFileAttributesValue {
   final String value;
   const BetaVectorStoreFileAttributesValueString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class BetaVectorStoreFileAttributesValueDouble extends BetaVectorStoreFileAttributesValue {
+final class BetaVectorStoreFileAttributesValueDouble
+    extends BetaVectorStoreFileAttributesValue {
   final double value;
   const BetaVectorStoreFileAttributesValueDouble(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class BetaVectorStoreFileAttributesValueBool extends BetaVectorStoreFileAttributesValue {
+final class BetaVectorStoreFileAttributesValueBool
+    extends BetaVectorStoreFileAttributesValue {
   final bool value;
   const BetaVectorStoreFileAttributesValueBool(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

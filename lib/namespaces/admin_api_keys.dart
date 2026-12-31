@@ -6,6 +6,7 @@ part of '../open_ai.dart';
 class AdminApiKeysNamespace {
   final ClientConfig _config;
   AdminApiKeysNamespace(ClientConfig config) : _config = config;
+
   /// Lists organization API keys, including keys associated with projects. Use `after` to continue from a key ID and
   /// `order` to control creation-time sorting. The response includes pagination metadata to help you determine whether
   /// more keys are available.
@@ -67,7 +68,8 @@ class AdminApiKeysNamespace {
   /// Retrieve a single organization API key
   Future<AdminApiKey> retrieve(
       {required String keyId, RequestOptions? requestOptions}) async {
-    return admin_api_keys_methods.retrieveAdminApiKeys(_config, keyId: keyId, requestOptions: requestOptions);
+    return admin_api_keys_methods.retrieveAdminApiKeys(_config,
+        keyId: keyId, requestOptions: requestOptions);
   }
 
   /// Deletes an organization admin API key. Use `key_id` to identify the key to remove. The response confirms deletion
@@ -76,7 +78,7 @@ class AdminApiKeysNamespace {
   /// Delete an organization admin API key
   Future<DeleteAdminApiKeysResponse> delete(
       {required String keyId, RequestOptions? requestOptions}) async {
-    return admin_api_keys_methods.deleteAdminApiKeys(_config, keyId: keyId, requestOptions: requestOptions);
+    return admin_api_keys_methods.deleteAdminApiKeys(_config,
+        keyId: keyId, requestOptions: requestOptions);
   }
-
 }

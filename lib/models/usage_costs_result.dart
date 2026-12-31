@@ -7,7 +7,10 @@ part of 'usage.dart';
 sealed class CostsResultApiSource extends SdkUnion {
   const CostsResultApiSource();
   factory CostsResultApiSource.fromJson(Object? json) {
-    try { return CostsResultApiSourcePresetModel(CostsResultApiSourcePreset.fromJson(json as String)); } catch (_) {}
+    try {
+      return CostsResultApiSourcePresetModel(
+          CostsResultApiSourcePreset.fromJson(json as String));
+    } catch (_) {}
     throw FormatException("No variant matched for CostsResultApiSource");
   }
 }
@@ -15,38 +18,48 @@ sealed class CostsResultApiSource extends SdkUnion {
 final class CostsResultApiSourcePresetModel extends CostsResultApiSource {
   final CostsResultApiSourcePreset value;
   const CostsResultApiSourcePresetModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// The monetary value in its associated currency.
 class CostsResultAmount implements SdkJsonModel {
   /// The numeric value of the cost.
   final double? value;
+
   /// Lowercase ISO-4217 currency e.g. "usd"
   final String? currency;
 
   const CostsResultAmount({this.value, this.currency});
 
-  CostsResultAmount Function({double? value, String? currency}) get copyWith => _copyWith;
+  CostsResultAmount Function({double? value, String? currency}) get copyWith =>
+      _copyWith;
 
   CostsResultAmount _copyWith({
     Object? value = sdkOmittedValue,
     Object? currency = sdkOmittedValue,
-  }) => CostsResultAmount(
-    value: identical(value, sdkOmittedValue) ? this.value : value as double?,
-    currency: identical(currency, sdkOmittedValue) ? this.currency : currency as String?,
-  );
+  }) =>
+      CostsResultAmount(
+        value:
+            identical(value, sdkOmittedValue) ? this.value : value as double?,
+        currency: identical(currency, sdkOmittedValue)
+            ? this.currency
+            : currency as String?,
+      );
 
-  factory CostsResultAmount.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CostsResultAmount(
-    value: (json['value'] as num?)?.toDouble(),
-    currency: json['currency'] as String?,
-  ), json);
+  factory CostsResultAmount.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CostsResultAmount(
+            value: (json['value'] as num?)?.toDouble(),
+            currency: json['currency'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (value case final value?) 'value': value,
-    if (currency case final value?) 'currency': value,
-  };
+        if (value case final value?) 'value': value,
+        if (currency case final value?) 'currency': value,
+      };
 }
 
 /// The aggregated costs details of the specific time bucket.
@@ -55,20 +68,28 @@ class CostsResult implements SdkJsonModel {
   /// records without published source attribution, including historical and unknown origins. Unlabeled does not imply
   /// direct API usage. Without source grouping, this field is null.
   final CostsResultApiSourcePreset? apiSource;
+
   /// Required enumerated value serialized in the `object` wire field.
   final CostsResultObject object;
+
   /// The monetary value in its associated currency.
   final CostsResultAmount? amount;
+
   /// Optional `string` value serialized in the `line_item` wire field.
   final String? lineItem;
+
   /// Optional `string` value serialized in the `project_id` wire field.
   final String? projectId;
+
   /// Optional `string` value serialized in the `user_id` wire field.
   final String? userId;
+
   /// Optional `string` value serialized in the `api_key_id` wire field.
   final String? apiKeyId;
+
   /// Optional `number` value serialized in the `quantity` wire field.
   final double? quantity;
+
   /// The unit of the `quantity` value. If no single supported unit applies to the result, this field is `null`.
   final String? quantityUnit;
 
@@ -106,43 +127,70 @@ class CostsResult implements SdkJsonModel {
     Object? apiKeyId = sdkOmittedValue,
     Object? quantity = sdkOmittedValue,
     Object? quantityUnit = sdkOmittedValue,
-  }) => CostsResult(
-    apiSource: identical(apiSource, sdkOmittedValue) ? this.apiSource : apiSource as CostsResultApiSourcePreset?,
-    object: identical(object, sdkOmittedValue) ? this.object : object as CostsResultObject,
-    amount: identical(amount, sdkOmittedValue) ? this.amount : amount as CostsResultAmount?,
-    lineItem: identical(lineItem, sdkOmittedValue) ? this.lineItem : lineItem as String?,
-    projectId: identical(projectId, sdkOmittedValue) ? this.projectId : projectId as String?,
-    userId: identical(userId, sdkOmittedValue) ? this.userId : userId as String?,
-    apiKeyId: identical(apiKeyId, sdkOmittedValue) ? this.apiKeyId : apiKeyId as String?,
-    quantity: identical(quantity, sdkOmittedValue) ? this.quantity : quantity as double?,
-    quantityUnit: identical(quantityUnit, sdkOmittedValue) ? this.quantityUnit : quantityUnit as String?,
-  );
+  }) =>
+      CostsResult(
+        apiSource: identical(apiSource, sdkOmittedValue)
+            ? this.apiSource
+            : apiSource as CostsResultApiSourcePreset?,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as CostsResultObject,
+        amount: identical(amount, sdkOmittedValue)
+            ? this.amount
+            : amount as CostsResultAmount?,
+        lineItem: identical(lineItem, sdkOmittedValue)
+            ? this.lineItem
+            : lineItem as String?,
+        projectId: identical(projectId, sdkOmittedValue)
+            ? this.projectId
+            : projectId as String?,
+        userId: identical(userId, sdkOmittedValue)
+            ? this.userId
+            : userId as String?,
+        apiKeyId: identical(apiKeyId, sdkOmittedValue)
+            ? this.apiKeyId
+            : apiKeyId as String?,
+        quantity: identical(quantity, sdkOmittedValue)
+            ? this.quantity
+            : quantity as double?,
+        quantityUnit: identical(quantityUnit, sdkOmittedValue)
+            ? this.quantityUnit
+            : quantityUnit as String?,
+      );
 
-  factory CostsResult.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CostsResult(
-    apiSource: json['api_source'] != null ? CostsResultApiSourcePreset.fromJson(json['api_source'] as String) : null,
-    object: sdkRequired<CostsResultObject>(
-      json['object'] != null ? CostsResultObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    amount: json['amount'] != null ? CostsResultAmount.fromJson(json['amount'] as Map<String, dynamic>) : null,
-    lineItem: json['line_item'] as String?,
-    projectId: json['project_id'] as String?,
-    userId: json['user_id'] as String?,
-    apiKeyId: json['api_key_id'] as String?,
-    quantity: (json['quantity'] as num?)?.toDouble(),
-    quantityUnit: json['quantity_unit'] as String?,
-  ), json);
+  factory CostsResult.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      CostsResult(
+        apiSource: json['api_source'] != null
+            ? CostsResultApiSourcePreset.fromJson(json['api_source'] as String)
+            : null,
+        object: sdkRequired<CostsResultObject>(
+          json['object'] != null
+              ? CostsResultObject.fromJson(json['object'] as String)
+              : null,
+          'object',
+        ),
+        amount: json['amount'] != null
+            ? CostsResultAmount.fromJson(json['amount'] as Map<String, dynamic>)
+            : null,
+        lineItem: json['line_item'] as String?,
+        projectId: json['project_id'] as String?,
+        userId: json['user_id'] as String?,
+        apiKeyId: json['api_key_id'] as String?,
+        quantity: (json['quantity'] as num?)?.toDouble(),
+        quantityUnit: json['quantity_unit'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (apiSource case final value?) 'api_source': value.toJson(),
-    'object': object.toJson(),
-    if (amount case final value?) 'amount': value.toJson(),
-    if (lineItem case final value?) 'line_item': value,
-    if (projectId case final value?) 'project_id': value,
-    if (userId case final value?) 'user_id': value,
-    if (apiKeyId case final value?) 'api_key_id': value,
-    if (quantity case final value?) 'quantity': value,
-    if (quantityUnit case final value?) 'quantity_unit': value,
-  };
+        if (apiSource case final value?) 'api_source': value.toJson(),
+        'object': object.toJson(),
+        if (amount case final value?) 'amount': value.toJson(),
+        if (lineItem case final value?) 'line_item': value,
+        if (projectId case final value?) 'project_id': value,
+        if (userId case final value?) 'user_id': value,
+        if (apiKeyId case final value?) 'api_key_id': value,
+        if (quantity case final value?) 'quantity': value,
+        if (quantityUnit case final value?) 'quantity_unit': value,
+      };
 }

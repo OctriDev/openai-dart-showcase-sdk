@@ -12,22 +12,33 @@ class AutoChunkingStrategyRequestParam implements SdkJsonModel {
 
   const AutoChunkingStrategyRequestParam({required this.type});
 
-  AutoChunkingStrategyRequestParam Function({AutoChunkingStrategyRequestParamType type}) get copyWith => _copyWith;
+  AutoChunkingStrategyRequestParam Function(
+      {AutoChunkingStrategyRequestParamType type}) get copyWith => _copyWith;
 
-  AutoChunkingStrategyRequestParam _copyWith({Object? type = sdkOmittedValue}) => AutoChunkingStrategyRequestParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as AutoChunkingStrategyRequestParamType,
-  );
+  AutoChunkingStrategyRequestParam _copyWith(
+          {Object? type = sdkOmittedValue}) =>
+      AutoChunkingStrategyRequestParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as AutoChunkingStrategyRequestParamType,
+      );
 
-  factory AutoChunkingStrategyRequestParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AutoChunkingStrategyRequestParam(
-    type: sdkRequired<AutoChunkingStrategyRequestParamType>(
-      json['type'] != null ? AutoChunkingStrategyRequestParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory AutoChunkingStrategyRequestParam.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AutoChunkingStrategyRequestParam(
+            type: sdkRequired<AutoChunkingStrategyRequestParamType>(
+              json['type'] != null
+                  ? AutoChunkingStrategyRequestParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

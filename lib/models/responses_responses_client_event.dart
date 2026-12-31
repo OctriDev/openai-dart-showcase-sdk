@@ -10,49 +10,59 @@ sealed class ResponsesClientEvent extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = ResponsesClientEventResponseCreate.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ResponsesClientEventResponseCreateModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ResponsesClientEventResponseCreateModel(value);
+        }
       } catch (_) {}
       try {
         final value = ResponseSteerEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ResponsesClientEventResponseSteer(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ResponsesClientEventResponseSteer(value);
+        }
       } catch (_) {}
     }
     try {
       return ResponsesClientEventResponseCreateModel(
-        ResponsesClientEventResponseCreate.fromJson(json as Map<String, dynamic>)
-      );
+          ResponsesClientEventResponseCreate.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return ResponsesClientEventResponseSteer(ResponseSteerEvent.fromJson(json as Map<String, dynamic>));
+      return ResponsesClientEventResponseSteer(
+          ResponseSteerEvent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "response.create",
-        "response.steer",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "response.create",
+          "response.steer",
+        }.contains(json["type"])) {
       return UnknownResponsesClientEvent(json);
     }
     throw FormatException("No variant matched for ResponsesClientEvent");
   }
 }
 
-final class ResponsesClientEventResponseCreateModel extends ResponsesClientEvent {
+final class ResponsesClientEventResponseCreateModel
+    extends ResponsesClientEvent {
   final ResponsesClientEventResponseCreate value;
   const ResponsesClientEventResponseCreateModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ResponsesClientEventResponseSteer extends ResponsesClientEvent {
   final ResponseSteerEvent value;
   const ResponsesClientEventResponseSteer(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [ResponsesClientEvent] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownResponsesClientEvent extends ResponsesClientEvent {
   final Map<String, dynamic> raw;
   const UnknownResponsesClientEvent(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

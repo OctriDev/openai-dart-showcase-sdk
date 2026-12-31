@@ -8,12 +8,15 @@ part of 'audio.dart';
 class TranscriptTextDeltaEventLogprobsItem implements SdkJsonModel {
   /// The token that was used to generate the log probability.
   final String? token;
+
   /// The log probability of the token.
   final double? logprob;
+
   /// The bytes that were used to generate the log probability.
   final List<int>? bytes;
 
-  const TranscriptTextDeltaEventLogprobsItem({this.token, this.logprob, this.bytes});
+  const TranscriptTextDeltaEventLogprobsItem(
+      {this.token, this.logprob, this.bytes});
 
   TranscriptTextDeltaEventLogprobsItem Function({
     String? token,
@@ -25,25 +28,36 @@ class TranscriptTextDeltaEventLogprobsItem implements SdkJsonModel {
     Object? token = sdkOmittedValue,
     Object? logprob = sdkOmittedValue,
     Object? bytes = sdkOmittedValue,
-  }) => TranscriptTextDeltaEventLogprobsItem(
-    token: identical(token, sdkOmittedValue) ? this.token : token as String?,
-    logprob: identical(logprob, sdkOmittedValue) ? this.logprob : logprob as double?,
-    bytes: identical(bytes, sdkOmittedValue) ? this.bytes : bytes as List<int>?,
-  );
+  }) =>
+      TranscriptTextDeltaEventLogprobsItem(
+        token:
+            identical(token, sdkOmittedValue) ? this.token : token as String?,
+        logprob: identical(logprob, sdkOmittedValue)
+            ? this.logprob
+            : logprob as double?,
+        bytes: identical(bytes, sdkOmittedValue)
+            ? this.bytes
+            : bytes as List<int>?,
+      );
 
-  factory TranscriptTextDeltaEventLogprobsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(TranscriptTextDeltaEventLogprobsItem(
-    token: json['token'] as String?,
-    logprob: (json['logprob'] as num?)?.toDouble(),
-    bytes: (json['bytes'] as List?)?.map((e) => (e as num).toInt()).toList(),
-  ), json);
+  factory TranscriptTextDeltaEventLogprobsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          TranscriptTextDeltaEventLogprobsItem(
+            token: json['token'] as String?,
+            logprob: (json['logprob'] as num?)?.toDouble(),
+            bytes: (json['bytes'] as List?)
+                ?.map((e) => (e as num).toInt())
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (token case final value?) 'token': value,
-    if (logprob case final value?) 'logprob': value,
-    if (bytes case final value?) 'bytes': value,
-  };
+        if (token case final value?) 'token': value,
+        if (logprob case final value?) 'logprob': value,
+        if (bytes case final value?) 'bytes': value,
+      };
 }
 
 /// Emitted when there is an additional text delta. This is also the first event emitted when the transcription starts.
@@ -53,17 +67,21 @@ class TranscriptTextDeltaEventLogprobsItem implements SdkJsonModel {
 class TranscriptTextDeltaEvent implements SdkJsonModel {
   /// The type of the event. Always `transcript.text.delta`.
   final TranscriptTextDeltaEventType type;
+
   /// The text delta that was additionally transcribed.
   final String delta;
+
   /// The log probabilities of the delta. Only included if you [create a
   /// transcription](https://developers.openai.com/api/reference/resources/audio/subresources/transcriptions/methods/create)
   /// with the `include[]` parameter set to `logprobs`.
   final List<TranscriptTextDeltaEventLogprobsItem>? logprobs;
+
   /// Identifier of the diarized segment that this delta belongs to. Only present when using
   /// `gpt-4o-transcribe-diarize`.
   final String? segmentId;
 
-  const TranscriptTextDeltaEvent({required this.type, required this.delta, this.logprobs, this.segmentId});
+  const TranscriptTextDeltaEvent(
+      {required this.type, required this.delta, this.logprobs, this.segmentId});
 
   TranscriptTextDeltaEvent Function({
     TranscriptTextDeltaEventType type,
@@ -77,33 +95,48 @@ class TranscriptTextDeltaEvent implements SdkJsonModel {
     Object? delta = sdkOmittedValue,
     Object? logprobs = sdkOmittedValue,
     Object? segmentId = sdkOmittedValue,
-  }) => TranscriptTextDeltaEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as TranscriptTextDeltaEventType,
-    delta: identical(delta, sdkOmittedValue) ? this.delta : delta as String,
-    logprobs: identical(
-      logprobs,
-      sdkOmittedValue,
-    ) ? this.logprobs : logprobs as List<TranscriptTextDeltaEventLogprobsItem>?,
-    segmentId: identical(segmentId, sdkOmittedValue) ? this.segmentId : segmentId as String?,
-  );
+  }) =>
+      TranscriptTextDeltaEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as TranscriptTextDeltaEventType,
+        delta: identical(delta, sdkOmittedValue) ? this.delta : delta as String,
+        logprobs: identical(
+          logprobs,
+          sdkOmittedValue,
+        )
+            ? this.logprobs
+            : logprobs as List<TranscriptTextDeltaEventLogprobsItem>?,
+        segmentId: identical(segmentId, sdkOmittedValue)
+            ? this.segmentId
+            : segmentId as String?,
+      );
 
-  factory TranscriptTextDeltaEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TranscriptTextDeltaEvent(
-    type: sdkRequired<TranscriptTextDeltaEventType>(
-      json['type'] != null ? TranscriptTextDeltaEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    delta: sdkRequired<String>(json['delta'] as String?, 'delta'),
-    logprobs: (json['logprobs'] as List?)?.map(
-      (e) => TranscriptTextDeltaEventLogprobsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    segmentId: json['segment_id'] as String?,
-  ), json);
+  factory TranscriptTextDeltaEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          TranscriptTextDeltaEvent(
+            type: sdkRequired<TranscriptTextDeltaEventType>(
+              json['type'] != null
+                  ? TranscriptTextDeltaEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            delta: sdkRequired<String>(json['delta'] as String?, 'delta'),
+            logprobs: (json['logprobs'] as List?)
+                ?.map((e) => TranscriptTextDeltaEventLogprobsItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            segmentId: json['segment_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'delta': delta,
-    if (logprobs case final value?) 'logprobs': value.map((item) => item.toJson()).toList(),
-    if (segmentId case final value?) 'segment_id': value,
-  };
+        'type': type.toJson(),
+        'delta': delta,
+        if (logprobs case final value?)
+          'logprobs': value.map((item) => item.toJson()).toList(),
+        if (segmentId case final value?) 'segment_id': value,
+      };
 }

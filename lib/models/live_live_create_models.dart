@@ -10,6 +10,7 @@ part of 'live_live_create.dart';
 class LiveCreateRequest implements SdkJsonModel {
   /// Startup configuration for the Live session.
   final LiveMediaSessionCreateParams session;
+
   /// WebRTC transport with the browser's SDP offer.
   final LiveWebRTCTransport transport;
 
@@ -23,27 +24,41 @@ class LiveCreateRequest implements SdkJsonModel {
   LiveCreateRequest _copyWith({
     Object? session = sdkOmittedValue,
     Object? transport = sdkOmittedValue,
-  }) => LiveCreateRequest(
-    session: identical(session, sdkOmittedValue) ? this.session : session as LiveMediaSessionCreateParams,
-    transport: identical(transport, sdkOmittedValue) ? this.transport : transport as LiveWebRTCTransport,
-  );
+  }) =>
+      LiveCreateRequest(
+        session: identical(session, sdkOmittedValue)
+            ? this.session
+            : session as LiveMediaSessionCreateParams,
+        transport: identical(transport, sdkOmittedValue)
+            ? this.transport
+            : transport as LiveWebRTCTransport,
+      );
 
-  factory LiveCreateRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveCreateRequest(
-    session: sdkRequired<LiveMediaSessionCreateParams>(
-      json['session'] != null ? LiveMediaSessionCreateParams.fromJson(json['session'] as Map<String, dynamic>) : null,
-      'session',
-    ),
-    transport: sdkRequired<LiveWebRTCTransport>(
-      json['transport'] != null ? LiveWebRTCTransport.fromJson(json['transport'] as Map<String, dynamic>) : null,
-      'transport',
-    ),
-  ), json);
+  factory LiveCreateRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveCreateRequest(
+            session: sdkRequired<LiveMediaSessionCreateParams>(
+              json['session'] != null
+                  ? LiveMediaSessionCreateParams.fromJson(
+                      json['session'] as Map<String, dynamic>)
+                  : null,
+              'session',
+            ),
+            transport: sdkRequired<LiveWebRTCTransport>(
+              json['transport'] != null
+                  ? LiveWebRTCTransport.fromJson(
+                      json['transport'] as Map<String, dynamic>)
+                  : null,
+              'transport',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'session': session.toJson(),
-    'transport': transport.toJson(),
-  };
+        'session': session.toJson(),
+        'transport': transport.toJson(),
+      };
 }
 
 /// The newly created Live session. Use its ID for session controls and sideband connections.
@@ -55,18 +70,22 @@ class LiveCreateResponseSession implements SdkJsonModel {
 
   LiveCreateResponseSession Function({String id}) get copyWith => _copyWith;
 
-  LiveCreateResponseSession _copyWith({Object? id = sdkOmittedValue}) => LiveCreateResponseSession(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-  );
+  LiveCreateResponseSession _copyWith({Object? id = sdkOmittedValue}) =>
+      LiveCreateResponseSession(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+      );
 
-  factory LiveCreateResponseSession.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveCreateResponseSession(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-  ), json);
+  factory LiveCreateResponseSession.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveCreateResponseSession(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-  };
+        'id': id,
+      };
 }
 
 /// The created Live session identifier and WebRTC answer. Apply transport.sdp as the peer's remote answer and wait for
@@ -74,6 +93,7 @@ class LiveCreateResponseSession implements SdkJsonModel {
 class LiveCreateResponse implements SdkJsonModel {
   /// The newly created Live session. Use its ID for session controls and sideband connections.
   final LiveCreateResponseSession session;
+
   /// WebRTC transport with the SDP answer.
   final LiveWebRTCTransport transport;
 
@@ -87,25 +107,39 @@ class LiveCreateResponse implements SdkJsonModel {
   LiveCreateResponse _copyWith({
     Object? session = sdkOmittedValue,
     Object? transport = sdkOmittedValue,
-  }) => LiveCreateResponse(
-    session: identical(session, sdkOmittedValue) ? this.session : session as LiveCreateResponseSession,
-    transport: identical(transport, sdkOmittedValue) ? this.transport : transport as LiveWebRTCTransport,
-  );
+  }) =>
+      LiveCreateResponse(
+        session: identical(session, sdkOmittedValue)
+            ? this.session
+            : session as LiveCreateResponseSession,
+        transport: identical(transport, sdkOmittedValue)
+            ? this.transport
+            : transport as LiveWebRTCTransport,
+      );
 
-  factory LiveCreateResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveCreateResponse(
-    session: sdkRequired<LiveCreateResponseSession>(
-      json['session'] != null ? LiveCreateResponseSession.fromJson(json['session'] as Map<String, dynamic>) : null,
-      'session',
-    ),
-    transport: sdkRequired<LiveWebRTCTransport>(
-      json['transport'] != null ? LiveWebRTCTransport.fromJson(json['transport'] as Map<String, dynamic>) : null,
-      'transport',
-    ),
-  ), json);
+  factory LiveCreateResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveCreateResponse(
+            session: sdkRequired<LiveCreateResponseSession>(
+              json['session'] != null
+                  ? LiveCreateResponseSession.fromJson(
+                      json['session'] as Map<String, dynamic>)
+                  : null,
+              'session',
+            ),
+            transport: sdkRequired<LiveWebRTCTransport>(
+              json['transport'] != null
+                  ? LiveWebRTCTransport.fromJson(
+                      json['transport'] as Map<String, dynamic>)
+                  : null,
+              'transport',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'session': session.toJson(),
-    'transport': transport.toJson(),
-  };
+        'session': session.toJson(),
+        'transport': transport.toJson(),
+      };
 }

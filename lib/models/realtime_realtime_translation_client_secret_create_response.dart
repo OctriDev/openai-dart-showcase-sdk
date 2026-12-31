@@ -8,8 +8,10 @@ part of 'realtime_realtime_translation.dart';
 class RealtimeTranslationClientSecretCreateResponse implements SdkJsonModel {
   /// The generated client secret value.
   final String value;
+
   /// Expiration timestamp for the client secret, in seconds since epoch.
   final int expiresAt;
+
   /// A Realtime translation session. Translation sessions continuously translate input
   /// audio into the configured output language.
   final RealtimeTranslationSession session;
@@ -30,26 +32,38 @@ class RealtimeTranslationClientSecretCreateResponse implements SdkJsonModel {
     Object? value = sdkOmittedValue,
     Object? expiresAt = sdkOmittedValue,
     Object? session = sdkOmittedValue,
-  }) => RealtimeTranslationClientSecretCreateResponse(
-    value: identical(value, sdkOmittedValue) ? this.value : value as String,
-    expiresAt: identical(expiresAt, sdkOmittedValue) ? this.expiresAt : expiresAt as int,
-    session: identical(session, sdkOmittedValue) ? this.session : session as RealtimeTranslationSession,
-  );
+  }) =>
+      RealtimeTranslationClientSecretCreateResponse(
+        value: identical(value, sdkOmittedValue) ? this.value : value as String,
+        expiresAt: identical(expiresAt, sdkOmittedValue)
+            ? this.expiresAt
+            : expiresAt as int,
+        session: identical(session, sdkOmittedValue)
+            ? this.session
+            : session as RealtimeTranslationSession,
+      );
 
-  factory RealtimeTranslationClientSecretCreateResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeTranslationClientSecretCreateResponse(
-    value: sdkRequired<String>(json['value'] as String?, 'value'),
-    expiresAt: sdkRequired<int>((json['expires_at'] as num?)?.toInt(), 'expires_at'),
-    session: sdkRequired<RealtimeTranslationSession>(
-      json['session'] != null ? RealtimeTranslationSession.fromJson(json['session'] as Map<String, dynamic>) : null,
-      'session',
-    ),
-  ), json);
+  factory RealtimeTranslationClientSecretCreateResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeTranslationClientSecretCreateResponse(
+            value: sdkRequired<String>(json['value'] as String?, 'value'),
+            expiresAt: sdkRequired<int>(
+                (json['expires_at'] as num?)?.toInt(), 'expires_at'),
+            session: sdkRequired<RealtimeTranslationSession>(
+              json['session'] != null
+                  ? RealtimeTranslationSession.fromJson(
+                      json['session'] as Map<String, dynamic>)
+                  : null,
+              'session',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'value': value,
-    'expires_at': expiresAt,
-    'session': session.toJson(),
-  };
+        'value': value,
+        'expires_at': expiresAt,
+        'session': session.toJson(),
+      };
 }

@@ -5,36 +5,43 @@ part of 'certificates.dart';
 
 // certificates domain models
 final class ListCertificatesForOrganizationOrder {
-
   final String value;
 
   const ListCertificatesForOrganizationOrder._(this.value);
 
-  factory ListCertificatesForOrganizationOrder.fromJson(String value) => ListCertificatesForOrganizationOrder._(value);
+  factory ListCertificatesForOrganizationOrder.fromJson(String value) =>
+      ListCertificatesForOrganizationOrder._(value);
 
   static const asc = ListCertificatesForOrganizationOrder._('asc');
   static const desc = ListCertificatesForOrganizationOrder._('desc');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ListCertificatesForOrganizationOrder && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ListCertificatesForOrganizationOrder && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Typed representation of the `ListCertificatesResponse` API schema.
 class ListCertificatesResponse implements SdkJsonModel {
   /// Required array value serialized in the `data` wire field.
   final List<OrganizationCertificate> data;
+
   /// Required `string` value serialized in the `first_id` wire field.
   final String? firstId;
+
   /// Required `string` value serialized in the `last_id` wire field.
   final String? lastId;
+
   /// Required `boolean` value serialized in the `has_more` wire field.
   final bool hasMore;
+
   /// Required enumerated value serialized in the `object` wire field.
   final ListCertificatesResponseObject object;
 
@@ -60,34 +67,54 @@ class ListCertificatesResponse implements SdkJsonModel {
     Object? lastId = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
     Object? object = sdkOmittedValue,
-  }) => ListCertificatesResponse(
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<OrganizationCertificate>,
-    firstId: identical(firstId, sdkOmittedValue) ? this.firstId : firstId as String?,
-    lastId: identical(lastId, sdkOmittedValue) ? this.lastId : lastId as String?,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool,
-    object: identical(object, sdkOmittedValue) ? this.object : object as ListCertificatesResponseObject,
-  );
+  }) =>
+      ListCertificatesResponse(
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<OrganizationCertificate>,
+        firstId: identical(firstId, sdkOmittedValue)
+            ? this.firstId
+            : firstId as String?,
+        lastId: identical(lastId, sdkOmittedValue)
+            ? this.lastId
+            : lastId as String?,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as ListCertificatesResponseObject,
+      );
 
-  factory ListCertificatesResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ListCertificatesResponse(
-    data: sdkRequired<List<OrganizationCertificate>>(
-      (json['data'] as List?)?.map((e) => OrganizationCertificate.fromJson(e as Map<String, dynamic>)).toList(),
-      'data',
-    ),
-    firstId: json['first_id'] as String?,
-    lastId: json['last_id'] as String?,
-    hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
-    object: sdkRequired<ListCertificatesResponseObject>(
-      json['object'] != null ? ListCertificatesResponseObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-  ), json);
+  factory ListCertificatesResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListCertificatesResponse(
+            data: sdkRequired<List<OrganizationCertificate>>(
+              (json['data'] as List?)
+                  ?.map((e) => OrganizationCertificate.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'data',
+            ),
+            firstId: json['first_id'] as String?,
+            lastId: json['last_id'] as String?,
+            hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
+            object: sdkRequired<ListCertificatesResponseObject>(
+              json['object'] != null
+                  ? ListCertificatesResponseObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'data': data.map((item) => item.toJson()).toList(),
-    'first_id': firstId,
-    'last_id': lastId,
-    'has_more': hasMore,
-    'object': object.toJson(),
-  };
+        'data': data.map((item) => item.toJson()).toList(),
+        'first_id': firstId,
+        'last_id': lastId,
+        'has_more': hasMore,
+        'object': object.toJson(),
+      };
 }

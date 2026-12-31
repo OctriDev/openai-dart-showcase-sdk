@@ -8,16 +8,22 @@ part of 'skills.dart';
 class SkillResource implements SdkJsonModel {
   /// Unique identifier for the skill.
   final String id;
+
   /// The object type, which is `skill`.
   final SkillResourceObject object;
+
   /// Name of the skill.
   final String name;
+
   /// Description of the skill.
   final String description;
+
   /// Unix timestamp (seconds) for when the skill was created.
   final int createdAt;
+
   /// Default version for the skill.
   final String defaultVersion;
+
   /// Latest version for the skill.
   final String latestVersion;
 
@@ -49,55 +55,80 @@ class SkillResource implements SdkJsonModel {
     Object? createdAt = sdkOmittedValue,
     Object? defaultVersion = sdkOmittedValue,
     Object? latestVersion = sdkOmittedValue,
-  }) => SkillResource(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    object: identical(object, sdkOmittedValue) ? this.object : object as SkillResourceObject,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int,
-    defaultVersion: identical(defaultVersion, sdkOmittedValue) ? this.defaultVersion : defaultVersion as String,
-    latestVersion: identical(latestVersion, sdkOmittedValue) ? this.latestVersion : latestVersion as String,
-  );
+  }) =>
+      SkillResource(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as SkillResourceObject,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int,
+        defaultVersion: identical(defaultVersion, sdkOmittedValue)
+            ? this.defaultVersion
+            : defaultVersion as String,
+        latestVersion: identical(latestVersion, sdkOmittedValue)
+            ? this.latestVersion
+            : latestVersion as String,
+      );
 
-  factory SkillResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SkillResource(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    object: sdkRequired<SkillResourceObject>(
-      json['object'] != null ? SkillResourceObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    description: sdkRequired<String>(json['description'] as String?, 'description'),
-    createdAt: sdkRequired<int>((json['created_at'] as num?)?.toInt(), 'created_at'),
-    defaultVersion: sdkRequired<String>(json['default_version'] as String?, 'default_version'),
-    latestVersion: sdkRequired<String>(json['latest_version'] as String?, 'latest_version'),
-  ), json);
+  factory SkillResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      SkillResource(
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        object: sdkRequired<SkillResourceObject>(
+          json['object'] != null
+              ? SkillResourceObject.fromJson(json['object'] as String)
+              : null,
+          'object',
+        ),
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        description:
+            sdkRequired<String>(json['description'] as String?, 'description'),
+        createdAt: sdkRequired<int>(
+            (json['created_at'] as num?)?.toInt(), 'created_at'),
+        defaultVersion: sdkRequired<String>(
+            json['default_version'] as String?, 'default_version'),
+        latestVersion: sdkRequired<String>(
+            json['latest_version'] as String?, 'latest_version'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'object': object.toJson(),
-    'name': name,
-    'description': description,
-    'created_at': createdAt,
-    'default_version': defaultVersion,
-    'latest_version': latestVersion,
-  };
+        'id': id,
+        'object': object.toJson(),
+        'name': name,
+        'description': description,
+        'created_at': createdAt,
+        'default_version': defaultVersion,
+        'latest_version': latestVersion,
+      };
 }
 
 /// Typed representation of the `SkillVersionResource` API schema.
 class SkillVersionResource implements SdkJsonModel {
   /// The object type, which is `skill.version`.
   final SkillVersionResourceObject object;
+
   /// Unique identifier for the skill version.
   final String id;
+
   /// Identifier of the skill for this version.
   final String skillId;
+
   /// Version number for this skill.
   final String version;
+
   /// Unix timestamp (seconds) for when the version was created.
   final int createdAt;
+
   /// Name of the skill version.
   final String name;
+
   /// Description of the skill version.
   final String description;
 
@@ -129,37 +160,57 @@ class SkillVersionResource implements SdkJsonModel {
     Object? createdAt = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? description = sdkOmittedValue,
-  }) => SkillVersionResource(
-    object: identical(object, sdkOmittedValue) ? this.object : object as SkillVersionResourceObject,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    skillId: identical(skillId, sdkOmittedValue) ? this.skillId : skillId as String,
-    version: identical(version, sdkOmittedValue) ? this.version : version as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String,
-  );
+  }) =>
+      SkillVersionResource(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as SkillVersionResourceObject,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        skillId: identical(skillId, sdkOmittedValue)
+            ? this.skillId
+            : skillId as String,
+        version: identical(version, sdkOmittedValue)
+            ? this.version
+            : version as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String,
+      );
 
-  factory SkillVersionResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SkillVersionResource(
-    object: sdkRequired<SkillVersionResourceObject>(
-      json['object'] != null ? SkillVersionResourceObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    skillId: sdkRequired<String>(json['skill_id'] as String?, 'skill_id'),
-    version: sdkRequired<String>(json['version'] as String?, 'version'),
-    createdAt: sdkRequired<int>((json['created_at'] as num?)?.toInt(), 'created_at'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    description: sdkRequired<String>(json['description'] as String?, 'description'),
-  ), json);
+  factory SkillVersionResource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SkillVersionResource(
+            object: sdkRequired<SkillVersionResourceObject>(
+              json['object'] != null
+                  ? SkillVersionResourceObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            skillId:
+                sdkRequired<String>(json['skill_id'] as String?, 'skill_id'),
+            version: sdkRequired<String>(json['version'] as String?, 'version'),
+            createdAt: sdkRequired<int>(
+                (json['created_at'] as num?)?.toInt(), 'created_at'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            description: sdkRequired<String>(
+                json['description'] as String?, 'description'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'id': id,
-    'skill_id': skillId,
-    'version': version,
-    'created_at': createdAt,
-    'name': name,
-    'description': description,
-  };
+        'object': object.toJson(),
+        'id': id,
+        'skill_id': skillId,
+        'version': version,
+        'created_at': createdAt,
+        'name': name,
+        'description': description,
+      };
 }

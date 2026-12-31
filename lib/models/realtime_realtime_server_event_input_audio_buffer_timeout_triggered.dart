@@ -15,16 +15,21 @@ part of 'realtime_realtime_server_event.dart';
 /// `input_audio_buffer.committed` event) and a model response will be generated. There may be speech
 /// that didn't trigger VAD but is still detected by the model, so the model may respond with
 /// something relevant to the conversation or a prompt to continue speaking.
-class RealtimeServerEventInputAudioBufferTimeoutTriggered implements SdkJsonModel {
+class RealtimeServerEventInputAudioBufferTimeoutTriggered
+    implements SdkJsonModel {
   /// The unique ID of the server event.
   final String eventId;
+
   /// The event type, must be `input_audio_buffer.timeout_triggered`.
   final RealtimeServerEventInputAudioBufferTimeoutTriggeredType type;
+
   /// Millisecond offset of audio written to the input audio buffer that was after the playback time of the last model
   /// response.
   final int audioStartMs;
+
   /// Millisecond offset of audio written to the input audio buffer at the time the timeout was triggered.
   final int audioEndMs;
+
   /// The ID of the item associated with this segment.
   final String itemId;
 
@@ -50,37 +55,55 @@ class RealtimeServerEventInputAudioBufferTimeoutTriggered implements SdkJsonMode
     Object? audioStartMs = sdkOmittedValue,
     Object? audioEndMs = sdkOmittedValue,
     Object? itemId = sdkOmittedValue,
-  }) => RealtimeServerEventInputAudioBufferTimeoutTriggered(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String,
-    type: identical(
-      type,
-      sdkOmittedValue,
-    ) ? this.type : type as RealtimeServerEventInputAudioBufferTimeoutTriggeredType,
-    audioStartMs: identical(audioStartMs, sdkOmittedValue) ? this.audioStartMs : audioStartMs as int,
-    audioEndMs: identical(audioEndMs, sdkOmittedValue) ? this.audioEndMs : audioEndMs as int,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-  );
+  }) =>
+      RealtimeServerEventInputAudioBufferTimeoutTriggered(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String,
+        type: identical(
+          type,
+          sdkOmittedValue,
+        )
+            ? this.type
+            : type as RealtimeServerEventInputAudioBufferTimeoutTriggeredType,
+        audioStartMs: identical(audioStartMs, sdkOmittedValue)
+            ? this.audioStartMs
+            : audioStartMs as int,
+        audioEndMs: identical(audioEndMs, sdkOmittedValue)
+            ? this.audioEndMs
+            : audioEndMs as int,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+      );
 
-  factory RealtimeServerEventInputAudioBufferTimeoutTriggered.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeServerEventInputAudioBufferTimeoutTriggered(
-    eventId: sdkRequired<String>(json['event_id'] as String?, 'event_id'),
-    type: sdkRequired<RealtimeServerEventInputAudioBufferTimeoutTriggeredType>(
-      json['type'] != null
-        ? RealtimeServerEventInputAudioBufferTimeoutTriggeredType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    audioStartMs: sdkRequired<int>((json['audio_start_ms'] as num?)?.toInt(), 'audio_start_ms'),
-    audioEndMs: sdkRequired<int>((json['audio_end_ms'] as num?)?.toInt(), 'audio_end_ms'),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-  ), json);
+  factory RealtimeServerEventInputAudioBufferTimeoutTriggered.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeServerEventInputAudioBufferTimeoutTriggered(
+            eventId:
+                sdkRequired<String>(json['event_id'] as String?, 'event_id'),
+            type: sdkRequired<
+                RealtimeServerEventInputAudioBufferTimeoutTriggeredType>(
+              json['type'] != null
+                  ? RealtimeServerEventInputAudioBufferTimeoutTriggeredType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            audioStartMs: sdkRequired<int>(
+                (json['audio_start_ms'] as num?)?.toInt(), 'audio_start_ms'),
+            audioEndMs: sdkRequired<int>(
+                (json['audio_end_ms'] as num?)?.toInt(), 'audio_end_ms'),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event_id': eventId,
-    'type': type.toJson(),
-    'audio_start_ms': audioStartMs,
-    'audio_end_ms': audioEndMs,
-    'item_id': itemId,
-  };
+        'event_id': eventId,
+        'type': type.toJson(),
+        'audio_start_ms': audioStartMs,
+        'audio_end_ms': audioEndMs,
+        'item_id': itemId,
+      };
 }

@@ -8,10 +8,13 @@ part of 'agents_hosted.dart';
 class HostedSkillParamSkillReference implements SdkJsonModel {
   /// The type of the object. Always `skill_reference`.
   final HostedSkillParamSkillReferenceType type;
+
   /// The ID of the skill created through `/v1/skills`.
   final String skillId;
+
   /// The skill version, a positive integer or `latest`; omission selects the default.
   final String? version;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -32,28 +35,41 @@ class HostedSkillParamSkillReference implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? skillId = sdkOmittedValue,
     Object? version = sdkOmittedValue,
-  }) => HostedSkillParamSkillReference(
-    type: identical(type, sdkOmittedValue) ? this.type : type as HostedSkillParamSkillReferenceType,
-    skillId: identical(skillId, sdkOmittedValue) ? this.skillId : skillId as String,
-    version: identical(version, sdkOmittedValue) ? this.version : version as String?,
-    clear: clear,
-  );
+  }) =>
+      HostedSkillParamSkillReference(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as HostedSkillParamSkillReferenceType,
+        skillId: identical(skillId, sdkOmittedValue)
+            ? this.skillId
+            : skillId as String,
+        version: identical(version, sdkOmittedValue)
+            ? this.version
+            : version as String?,
+        clear: clear,
+      );
 
   factory HostedSkillParamSkillReference.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(HostedSkillParamSkillReference(
-    type: sdkRequired<HostedSkillParamSkillReferenceType>(
-      json['type'] != null ? HostedSkillParamSkillReferenceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    skillId: sdkRequired<String>(json['skill_id'] as String?, 'skill_id'),
-    version: json['version'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          HostedSkillParamSkillReference(
+            type: sdkRequired<HostedSkillParamSkillReferenceType>(
+              json['type'] != null
+                  ? HostedSkillParamSkillReferenceType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            skillId:
+                sdkRequired<String>(json['skill_id'] as String?, 'skill_id'),
+            version: json['version'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'version'}),
-    'type': type.toJson(),
-    'skill_id': skillId,
-    if (version case final value?) 'version': value,
-  };
+        ...sdkClearedFields(clear, const {'version'}),
+        'type': type.toJson(),
+        'skill_id': skillId,
+        if (version case final value?) 'version': value,
+      };
 }

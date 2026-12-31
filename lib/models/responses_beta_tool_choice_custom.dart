@@ -8,32 +8,42 @@ part of 'responses_beta_tool.dart';
 class BetaToolChoiceCustom implements SdkJsonModel {
   /// For custom tool calling, the type is always `custom`.
   final BetaToolChoiceCustomType type;
+
   /// The name of the custom tool to call.
   final String name;
 
   const BetaToolChoiceCustom({required this.type, required this.name});
 
-  BetaToolChoiceCustom Function({BetaToolChoiceCustomType type, String name}) get copyWith => _copyWith;
+  BetaToolChoiceCustom Function({BetaToolChoiceCustomType type, String name})
+      get copyWith => _copyWith;
 
   BetaToolChoiceCustom _copyWith({
     Object? type = sdkOmittedValue,
     Object? name = sdkOmittedValue,
-  }) => BetaToolChoiceCustom(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaToolChoiceCustomType,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-  );
+  }) =>
+      BetaToolChoiceCustom(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaToolChoiceCustomType,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+      );
 
-  factory BetaToolChoiceCustom.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaToolChoiceCustom(
-    type: sdkRequired<BetaToolChoiceCustomType>(
-      json['type'] != null ? BetaToolChoiceCustomType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-  ), json);
+  factory BetaToolChoiceCustom.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaToolChoiceCustom(
+            type: sdkRequired<BetaToolChoiceCustomType>(
+              json['type'] != null
+                  ? BetaToolChoiceCustomType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'name': name,
-  };
+        'type': type.toJson(),
+        'name': name,
+      };
 }

@@ -6,6 +6,7 @@ part of '../open_ai.dart';
 class ProjectGroupRoleAssignmentsNamespace {
   final ClientConfig _config;
   ProjectGroupRoleAssignmentsNamespace(ClientConfig config) : _config = config;
+
   /// Lists the project roles assigned to a group within a project.
   Future<RoleListResource> list(
       {required String projectId,
@@ -14,7 +15,8 @@ class ProjectGroupRoleAssignmentsNamespace {
       String? after,
       ListProjectGroupRoleAssignmentsOrder? order,
       RequestOptions? requestOptions}) async {
-    return project_group_role_assignments_methods.listProjectGroupRoleAssignments(
+    return project_group_role_assignments_methods
+        .listProjectGroupRoleAssignments(
       _config,
       projectId: projectId,
       groupId: groupId,
@@ -34,7 +36,8 @@ class ProjectGroupRoleAssignmentsNamespace {
     ListProjectGroupRoleAssignmentsOrder? order,
     RequestOptions? requestOptions,
   }) async* {
-    yield* project_group_role_assignments_methods.listProjectGroupRoleAssignmentsPaginated(
+    yield* project_group_role_assignments_methods
+        .listProjectGroupRoleAssignmentsPaginated(
       _config,
       projectId: projectId,
       groupId: groupId,
@@ -92,5 +95,4 @@ class ProjectGroupRoleAssignmentsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

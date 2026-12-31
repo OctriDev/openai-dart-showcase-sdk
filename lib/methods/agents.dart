@@ -32,21 +32,27 @@ Future<AgentEnvironmentListResource> listAgentEnvironments(ClientConfig config,
           config: config,
           query: {'limit': limit, 'order': order, 'after': after, 'type': type},
           operationId: 'listAgentEnvironments',
-          fromJsonRaw: (value) => AgentEnvironmentListResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => AgentEnvironmentListResource.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Lists OpenAI-hosted environments owned by the authenticated principal. Requires access to the prewarming beta.
 ///
@@ -56,28 +62,32 @@ Future<AgentEnvironmentListResource> listAgentEnvironments(ClientConfig config,
 /// [after] Return resources after this resource ID in the selected order.
 /// [type] The hosting type to list. Defaults to `openai_hosted`.
 Stream<PublicEnvironmentResource> listAgentEnvironmentsPaginated(
-  ClientConfig config,
-  {int? limit, ListOrderParam? order, String? after, EnvironmentTypeParam? type, RequestOptions? requestOptions}
-) async* {
-  await for (
-    final sdkPage in listAgentEnvironmentsPages(
-      config,
-      limit: limit,
-      order: order,
-      after: after,
-      type: type,
-      requestOptions: requestOptions,
-    )
-  ) {
+    ClientConfig config,
+    {int? limit,
+    ListOrderParam? order,
+    String? after,
+    EnvironmentTypeParam? type,
+    RequestOptions? requestOptions}) async* {
+  await for (final sdkPage in listAgentEnvironmentsPages(
+    config,
+    limit: limit,
+    order: order,
+    after: after,
+    type: type,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listAgentEnvironmentsPaginated], each with the answer it came in.
-Stream<SdkPage<AgentEnvironmentListResource, PublicEnvironmentResource>> listAgentEnvironmentsPages(
-  ClientConfig config,
-  {int? limit, ListOrderParam? order, String? after, EnvironmentTypeParam? type, RequestOptions? requestOptions}
-) async* {
+Stream<SdkPage<AgentEnvironmentListResource, PublicEnvironmentResource>>
+    listAgentEnvironmentsPages(ClientConfig config,
+        {int? limit,
+        ListOrderParam? order,
+        String? after,
+        EnvironmentTypeParam? type,
+        RequestOptions? requestOptions}) async* {
   var sdkCursor = after;
   while (true) {
     final sdkPage = await listAgentEnvironments(
@@ -97,7 +107,6 @@ Stream<SdkPage<AgentEnvironmentListResource, PublicEnvironmentResource>> listAge
     sdkCursor = sdkNext;
   }
 }
-
 
 /// Creates an OpenAI-hosted environment before creating a session. Requires access to the prewarming beta.
 ///
@@ -130,23 +139,32 @@ Future<PublicEnvironmentResource> createAgentEnvironment(ClientConfig config,
             'environment': environment,
             'vault_ids': SdkUtils.optional(vaultIds)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Idempotency-Key': idempotencyKey}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Idempotency-Key': idempotencyKey}),
           operationId: 'createAgentEnvironment',
-          fromJsonRaw: (value) => PublicEnvironmentResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PublicEnvironmentResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Retrieves an execution environment's connection status and safe installed metadata. See [environment
 /// lifecycle](https://developers.openai.com/api/docs/guides/agents-api/environments/lifecycle).
@@ -156,25 +174,33 @@ Future<PublicEnvironmentResource> retrieveAgentEnvironment(ClientConfig config,
     {required String environmentId, RequestOptions? requestOptions}) async {
   validateLength('environment_id', environmentId, min: 0, max: 1048576);
 
-  return (await sdkRequest<PublicEnvironmentResource>('GET',
+  return (await sdkRequest<PublicEnvironmentResource>(
+          'GET',
           '/agents/environments'
-'/${SdkUtils.pathSegment('environment_id', environmentId)}',
+              '/${SdkUtils.pathSegment('environment_id', environmentId)}',
           config: config,
           operationId: 'retrieveAgentEnvironment',
-          fromJsonRaw: (value) => PublicEnvironmentResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PublicEnvironmentResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '401': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '403': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '404': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '409': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '500': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '503': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Lists live files on a connected execution environment with optional directory filtering and opaque cursor
 /// pagination. See [environment files](https://developers.openai.com/api/docs/guides/agents-api/environments/files).
@@ -185,14 +211,14 @@ Future<PublicEnvironmentResource> retrieveAgentEnvironment(ClientConfig config,
 /// [order] Sort by case-sensitive path components. Defaults to descending.
 /// [page] The opaque token from the previous page. Keep the same path, order,
 ///   and limit.
-Future<EnvironmentFileListResource>
-    listAgentEnvironmentFiles(ClientConfig config,
-        {required String environmentId,
-        String? path,
-        int? limit,
-        ListOrderParam? order,
-        String? page,
-        RequestOptions? requestOptions}) async {
+Future<EnvironmentFileListResource> listAgentEnvironmentFiles(
+    ClientConfig config,
+    {required String environmentId,
+    String? path,
+    int? limit,
+    ListOrderParam? order,
+    String? page,
+    RequestOptions? requestOptions}) async {
   validateLength('environment_id', environmentId, min: 0, max: 1048576);
   if (path != null) {
     validateLength('path', path, min: 0, max: 1048576);
@@ -204,26 +230,34 @@ Future<EnvironmentFileListResource>
     validateLength('page', page, min: 0, max: 1048576);
   }
 
-  return (await sdkRequest<EnvironmentFileListResource>('GET',
+  return (await sdkRequest<EnvironmentFileListResource>(
+          'GET',
           '/agents/environments'
-'/${SdkUtils.pathSegment('environment_id', environmentId)}/files',
+              '/${SdkUtils.pathSegment('environment_id', environmentId)}/files',
           config: config,
           query: {'path': path, 'limit': limit, 'order': order, 'page': page},
           operationId: 'listAgentEnvironmentFiles',
-          fromJsonRaw: (value) => EnvironmentFileListResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => EnvironmentFileListResource.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Writes a file to a connected agent execution environment, using either inline base64 data or a file uploaded through
 /// the Files API. Choose the `inline` or `file_id` body variant and provide the absolute destination `path`; writing to
@@ -241,27 +275,36 @@ Future<EnvironmentFileResource> createAgentEnvironmentFile(ClientConfig config,
     RequestOptions? requestOptions}) async {
   validateLength('environment_id', environmentId, min: 0, max: 1048576);
 
-  return (await sdkRequest<EnvironmentFileResource>('POST',
+  return (await sdkRequest<EnvironmentFileResource>(
+          'POST',
           '/agents/environments'
-'/${SdkUtils.pathSegment('environment_id', environmentId)}/files',
+              '/${SdkUtils.pathSegment('environment_id', environmentId)}/files',
           config: config,
           body: SdkUtils.optional(body),
           operationId: 'createAgentEnvironmentFile',
-          fromJsonRaw: (value) => EnvironmentFileResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              EnvironmentFileResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '401': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '403': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '404': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '409': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '429': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '500': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '503': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Lists subagents in a session, including nested and closed subagents. See [subagent
 /// workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
@@ -271,13 +314,13 @@ Future<EnvironmentFileResource> createAgentEnvironmentFile(ClientConfig config,
 ///   Defaults to 20.
 /// [order] The order in which resources are returned. Defaults to `desc`.
 /// [after] Return resources after this resource ID in the selected order.
-Future<ListAgentSessionSubagentsResponse>
-    listAgentSessionSubagents(ClientConfig config,
-        {required String sessionId,
-        int? limit,
-        ListOrderParam? order,
-        String? after,
-        RequestOptions? requestOptions}) async {
+Future<ListAgentSessionSubagentsResponse> listAgentSessionSubagents(
+    ClientConfig config,
+    {required String sessionId,
+    int? limit,
+    ListOrderParam? order,
+    String? after,
+    RequestOptions? requestOptions}) async {
   validateLength('session_id', sessionId, min: 0, max: 1048576);
   if (limit != null) {
     validateRange('limit', limit, min: 1, max: 100);
@@ -286,27 +329,34 @@ Future<ListAgentSessionSubagentsResponse>
     validateLength('after', after, min: 0, max: 1048576);
   }
 
-  return (await sdkRequest<ListAgentSessionSubagentsResponse>('GET',
+  return (await sdkRequest<ListAgentSessionSubagentsResponse>(
+          'GET',
           '/agents/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/subagents',
+              '/subagents',
           config: config,
           query: {'limit': limit, 'order': order, 'after': after},
           operationId: 'listAgentSessionSubagents',
-          fromJsonRaw: (value) => ListAgentSessionSubagentsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListAgentSessionSubagentsResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Lists subagents in a session, including nested and closed subagents. See [subagent
 /// workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
@@ -316,29 +366,32 @@ Future<ListAgentSessionSubagentsResponse>
 ///   Defaults to 20.
 /// [order] The order in which resources are returned. Defaults to `desc`.
 /// [after] Return resources after this resource ID in the selected order.
-Stream<SubagentResource> listAgentSessionSubagentsPaginated(
-  ClientConfig config,
-  {required String sessionId, int? limit, ListOrderParam? order, String? after, RequestOptions? requestOptions}
-) async* {
-  await for (
-    final sdkPage in listAgentSessionSubagentsPages(
-      config,
-      sessionId: sessionId,
-      limit: limit,
-      order: order,
-      after: after,
-      requestOptions: requestOptions,
-    )
-  ) {
+Stream<SubagentResource> listAgentSessionSubagentsPaginated(ClientConfig config,
+    {required String sessionId,
+    int? limit,
+    ListOrderParam? order,
+    String? after,
+    RequestOptions? requestOptions}) async* {
+  await for (final sdkPage in listAgentSessionSubagentsPages(
+    config,
+    sessionId: sessionId,
+    limit: limit,
+    order: order,
+    after: after,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listAgentSessionSubagentsPaginated], each with the answer it came in.
-Stream<SdkPage<ListAgentSessionSubagentsResponse, SubagentResource>> listAgentSessionSubagentsPages(
-  ClientConfig config,
-  {required String sessionId, int? limit, ListOrderParam? order, String? after, RequestOptions? requestOptions}
-) async* {
+Stream<SdkPage<ListAgentSessionSubagentsResponse, SubagentResource>>
+    listAgentSessionSubagentsPages(ClientConfig config,
+        {required String sessionId,
+        int? limit,
+        ListOrderParam? order,
+        String? after,
+        RequestOptions? requestOptions}) async* {
   var sdkCursor = after;
   while (true) {
     final sdkPage = await listAgentSessionSubagents(
@@ -359,7 +412,6 @@ Stream<SdkPage<ListAgentSessionSubagentsResponse, SubagentResource>> listAgentSe
   }
 }
 
-
 /// Retrieves a subagent belonging to this session. See [subagent
 /// workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
 ///
@@ -372,25 +424,33 @@ Future<SubagentResource> retrieveAgentSessionSubagent(ClientConfig config,
   validateLength('session_id', sessionId, min: 0, max: 1048576);
   validateLength('subagent_id', subagentId, min: 0, max: 1048576);
 
-  return (await sdkRequest<SubagentResource>('GET',
+  return (await sdkRequest<SubagentResource>(
+          'GET',
           '/agents/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/subagents/${SdkUtils.pathSegment('subagent_id', subagentId)}',
+              '/subagents/${SdkUtils.pathSegment('subagent_id', subagentId)}',
           config: config,
           operationId: 'retrieveAgentSessionSubagent',
-          fromJsonRaw: (value) => SubagentResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SubagentResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '401': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '403': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '404': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '409': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '500': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '503': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Lists this subagent's own items across all of its turns. See [subagent
 /// workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
@@ -401,14 +461,14 @@ Future<SubagentResource> retrieveAgentSessionSubagent(ClientConfig config,
 ///   Defaults to 20.
 /// [order] The order in which resources are returned. Defaults to `desc`.
 /// [after] Return resources after this resource ID in the selected order.
-Future<SessionItemListResource>
-    listAgentSessionSubagentItems(ClientConfig config,
-        {required String sessionId,
-        required String subagentId,
-        int? limit,
-        ListOrderParam? order,
-        String? after,
-        RequestOptions? requestOptions}) async {
+Future<SessionItemListResource> listAgentSessionSubagentItems(
+    ClientConfig config,
+    {required String sessionId,
+    required String subagentId,
+    int? limit,
+    ListOrderParam? order,
+    String? after,
+    RequestOptions? requestOptions}) async {
   validateLength('session_id', sessionId, min: 0, max: 1048576);
   validateLength('subagent_id', subagentId, min: 0, max: 1048576);
   if (limit != null) {
@@ -418,27 +478,34 @@ Future<SessionItemListResource>
     validateLength('after', after, min: 0, max: 1048576);
   }
 
-  return (await sdkRequest<SessionItemListResource>('GET',
+  return (await sdkRequest<SessionItemListResource>(
+          'GET',
           '/agents/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/subagents/${SdkUtils.pathSegment('subagent_id', subagentId)}/items',
+              '/subagents/${SdkUtils.pathSegment('subagent_id', subagentId)}/items',
           config: config,
           query: {'limit': limit, 'order': order, 'after': after},
           operationId: 'listAgentSessionSubagentItems',
-          fromJsonRaw: (value) => SessionItemListResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SessionItemListResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Lists this subagent's own items across all of its turns. See [subagent
 /// workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
@@ -450,43 +517,38 @@ Future<SessionItemListResource>
 /// [order] The order in which resources are returned. Defaults to `desc`.
 /// [after] Return resources after this resource ID in the selected order.
 Stream<SessionTurnItemResource> listAgentSessionSubagentItemsPaginated(
-  ClientConfig config,
-  {
-    required String sessionId,
-    required String subagentId,
-    int? limit,
-    ListOrderParam? order,
-    String? after,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in listAgentSessionSubagentItemsPages(
-      config,
-      sessionId: sessionId,
-      subagentId: subagentId,
-      limit: limit,
-      order: order,
-      after: after,
-      requestOptions: requestOptions,
-    )
-  ) {
+  ClientConfig config, {
+  required String sessionId,
+  required String subagentId,
+  int? limit,
+  ListOrderParam? order,
+  String? after,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in listAgentSessionSubagentItemsPages(
+    config,
+    sessionId: sessionId,
+    subagentId: subagentId,
+    limit: limit,
+    order: order,
+    after: after,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listAgentSessionSubagentItemsPaginated], each with the answer it came in.
-Stream<SdkPage<SessionItemListResource, SessionTurnItemResource>> listAgentSessionSubagentItemsPages(
-  ClientConfig config,
-  {
-    required String sessionId,
-    required String subagentId,
-    int? limit,
-    ListOrderParam? order,
-    String? after,
-    RequestOptions? requestOptions,
-  }
-) async* {
+Stream<SdkPage<SessionItemListResource, SessionTurnItemResource>>
+    listAgentSessionSubagentItemsPages(
+  ClientConfig config, {
+  required String sessionId,
+  required String subagentId,
+  int? limit,
+  ListOrderParam? order,
+  String? after,
+  RequestOptions? requestOptions,
+}) async* {
   var sdkCursor = after;
   while (true) {
     final sdkPage = await listAgentSessionSubagentItems(
@@ -508,7 +570,6 @@ Stream<SdkPage<SessionItemListResource, SessionTurnItemResource>> listAgentSessi
   }
 }
 
-
 /// Lists all turns of this subagent, including turns after a resume. See [subagent
 /// workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
 ///
@@ -518,14 +579,14 @@ Stream<SdkPage<SessionItemListResource, SessionTurnItemResource>> listAgentSessi
 ///   Defaults to 20.
 /// [order] The order in which resources are returned. Defaults to `desc`.
 /// [after] Return resources after this resource ID in the selected order.
-Future<SessionTurnListResource>
-    listAgentSessionSubagentTurns(ClientConfig config,
-        {required String sessionId,
-        required String subagentId,
-        int? limit,
-        ListOrderParam? order,
-        String? after,
-        RequestOptions? requestOptions}) async {
+Future<SessionTurnListResource> listAgentSessionSubagentTurns(
+    ClientConfig config,
+    {required String sessionId,
+    required String subagentId,
+    int? limit,
+    ListOrderParam? order,
+    String? after,
+    RequestOptions? requestOptions}) async {
   validateLength('session_id', sessionId, min: 0, max: 1048576);
   validateLength('subagent_id', subagentId, min: 0, max: 1048576);
   if (limit != null) {
@@ -535,27 +596,34 @@ Future<SessionTurnListResource>
     validateLength('after', after, min: 0, max: 1048576);
   }
 
-  return (await sdkRequest<SessionTurnListResource>('GET',
+  return (await sdkRequest<SessionTurnListResource>(
+          'GET',
           '/agents/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/subagents/${SdkUtils.pathSegment('subagent_id', subagentId)}/turns',
+              '/subagents/${SdkUtils.pathSegment('subagent_id', subagentId)}/turns',
           config: config,
           query: {'limit': limit, 'order': order, 'after': after},
           operationId: 'listAgentSessionSubagentTurns',
-          fromJsonRaw: (value) => SessionTurnListResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SessionTurnListResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Lists all turns of this subagent, including turns after a resume. See [subagent
 /// workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
@@ -567,43 +635,38 @@ Future<SessionTurnListResource>
 /// [order] The order in which resources are returned. Defaults to `desc`.
 /// [after] Return resources after this resource ID in the selected order.
 Stream<TurnResource> listAgentSessionSubagentTurnsPaginated(
-  ClientConfig config,
-  {
-    required String sessionId,
-    required String subagentId,
-    int? limit,
-    ListOrderParam? order,
-    String? after,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in listAgentSessionSubagentTurnsPages(
-      config,
-      sessionId: sessionId,
-      subagentId: subagentId,
-      limit: limit,
-      order: order,
-      after: after,
-      requestOptions: requestOptions,
-    )
-  ) {
+  ClientConfig config, {
+  required String sessionId,
+  required String subagentId,
+  int? limit,
+  ListOrderParam? order,
+  String? after,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in listAgentSessionSubagentTurnsPages(
+    config,
+    sessionId: sessionId,
+    subagentId: subagentId,
+    limit: limit,
+    order: order,
+    after: after,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listAgentSessionSubagentTurnsPaginated], each with the answer it came in.
-Stream<SdkPage<SessionTurnListResource, TurnResource>> listAgentSessionSubagentTurnsPages(
-  ClientConfig config,
-  {
-    required String sessionId,
-    required String subagentId,
-    int? limit,
-    ListOrderParam? order,
-    String? after,
-    RequestOptions? requestOptions,
-  }
-) async* {
+Stream<SdkPage<SessionTurnListResource, TurnResource>>
+    listAgentSessionSubagentTurnsPages(
+  ClientConfig config, {
+  required String sessionId,
+  required String subagentId,
+  int? limit,
+  ListOrderParam? order,
+  String? after,
+  RequestOptions? requestOptions,
+}) async* {
   var sdkCursor = after;
   while (true) {
     final sdkPage = await listAgentSessionSubagentTurns(
@@ -625,7 +688,6 @@ Stream<SdkPage<SessionTurnListResource, TurnResource>> listAgentSessionSubagentT
   }
 }
 
-
 /// Retrieves a turn belonging to this subagent. See [subagent
 /// workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
 ///
@@ -641,26 +703,34 @@ Future<TurnResource> retrieveAgentSessionSubagentTurn(ClientConfig config,
   validateLength('subagent_id', subagentId, min: 0, max: 1048576);
   validateLength('turn_id', turnId, min: 0, max: 1048576);
 
-  return (await sdkRequest<TurnResource>('GET',
+  return (await sdkRequest<TurnResource>(
+          'GET',
           '/agents/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/subagents/${SdkUtils.pathSegment('subagent_id', subagentId)}/turns'
-'/${SdkUtils.pathSegment('turn_id', turnId)}',
+              '/subagents/${SdkUtils.pathSegment('subagent_id', subagentId)}/turns'
+              '/${SdkUtils.pathSegment('turn_id', turnId)}',
           config: config,
           operationId: 'retrieveAgentSessionSubagentTurn',
-          fromJsonRaw: (value) => TurnResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              TurnResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '401': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '403': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '404': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '409': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '500': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '503': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Lists items belonging to one turn of this subagent. See [subagent
 /// workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
@@ -672,15 +742,15 @@ Future<TurnResource> retrieveAgentSessionSubagentTurn(ClientConfig config,
 ///   Defaults to 20.
 /// [order] The order in which resources are returned. Defaults to `desc`.
 /// [after] Return resources after this resource ID in the selected order.
-Future<SessionItemListResource>
-    listAgentSessionSubagentTurnItems(ClientConfig config,
-        {required String sessionId,
-        required String subagentId,
-        required String turnId,
-        int? limit,
-        ListOrderParam? order,
-        String? after,
-        RequestOptions? requestOptions}) async {
+Future<SessionItemListResource> listAgentSessionSubagentTurnItems(
+    ClientConfig config,
+    {required String sessionId,
+    required String subagentId,
+    required String turnId,
+    int? limit,
+    ListOrderParam? order,
+    String? after,
+    RequestOptions? requestOptions}) async {
   validateLength('session_id', sessionId, min: 0, max: 1048576);
   validateLength('subagent_id', subagentId, min: 0, max: 1048576);
   validateLength('turn_id', turnId, min: 0, max: 1048576);
@@ -691,28 +761,35 @@ Future<SessionItemListResource>
     validateLength('after', after, min: 0, max: 1048576);
   }
 
-  return (await sdkRequest<SessionItemListResource>('GET',
+  return (await sdkRequest<SessionItemListResource>(
+          'GET',
           '/agents/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/subagents/${SdkUtils.pathSegment('subagent_id', subagentId)}/turns'
-'/${SdkUtils.pathSegment('turn_id', turnId)}/items',
+              '/subagents/${SdkUtils.pathSegment('subagent_id', subagentId)}/turns'
+              '/${SdkUtils.pathSegment('turn_id', turnId)}/items',
           config: config,
           query: {'limit': limit, 'order': order, 'after': after},
           operationId: 'listAgentSessionSubagentTurnItems',
-          fromJsonRaw: (value) => SessionItemListResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SessionItemListResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Lists items belonging to one turn of this subagent. See [subagent
 /// workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
@@ -725,46 +802,41 @@ Future<SessionItemListResource>
 /// [order] The order in which resources are returned. Defaults to `desc`.
 /// [after] Return resources after this resource ID in the selected order.
 Stream<SessionTurnItemResource> listAgentSessionSubagentTurnItemsPaginated(
-  ClientConfig config,
-  {
-    required String sessionId,
-    required String subagentId,
-    required String turnId,
-    int? limit,
-    ListOrderParam? order,
-    String? after,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in listAgentSessionSubagentTurnItemsPages(
-      config,
-      sessionId: sessionId,
-      subagentId: subagentId,
-      turnId: turnId,
-      limit: limit,
-      order: order,
-      after: after,
-      requestOptions: requestOptions,
-    )
-  ) {
+  ClientConfig config, {
+  required String sessionId,
+  required String subagentId,
+  required String turnId,
+  int? limit,
+  ListOrderParam? order,
+  String? after,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in listAgentSessionSubagentTurnItemsPages(
+    config,
+    sessionId: sessionId,
+    subagentId: subagentId,
+    turnId: turnId,
+    limit: limit,
+    order: order,
+    after: after,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listAgentSessionSubagentTurnItemsPaginated], each with the answer it came in.
-Stream<SdkPage<SessionItemListResource, SessionTurnItemResource>> listAgentSessionSubagentTurnItemsPages(
-  ClientConfig config,
-  {
-    required String sessionId,
-    required String subagentId,
-    required String turnId,
-    int? limit,
-    ListOrderParam? order,
-    String? after,
-    RequestOptions? requestOptions,
-  }
-) async* {
+Stream<SdkPage<SessionItemListResource, SessionTurnItemResource>>
+    listAgentSessionSubagentTurnItemsPages(
+  ClientConfig config, {
+  required String sessionId,
+  required String subagentId,
+  required String turnId,
+  int? limit,
+  ListOrderParam? order,
+  String? after,
+  RequestOptions? requestOptions,
+}) async* {
   var sdkCursor = after;
   while (true) {
     final sdkPage = await listAgentSessionSubagentTurnItems(
@@ -786,7 +858,6 @@ Stream<SdkPage<SessionItemListResource, SessionTurnItemResource>> listAgentSessi
     sdkCursor = sdkNext;
   }
 }
-
 
 /// Lists reusable agents in the current project. See [agent
 /// configuration](https://developers.openai.com/api/docs/guides/agents-api/configuration).
@@ -811,21 +882,27 @@ Future<AgentListResource> listAgents(ClientConfig config,
           config: config,
           query: {'limit': limit, 'order': order, 'after': after},
           operationId: 'listAgents',
-          fromJsonRaw: (value) => AgentListResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AgentListResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Lists reusable agents in the current project. See [agent
 /// configuration](https://developers.openai.com/api/docs/guides/agents-api/configuration).
@@ -834,22 +911,27 @@ Future<AgentListResource> listAgents(ClientConfig config,
 ///   Defaults to 20.
 /// [order] The order in which resources are returned. Defaults to `desc`.
 /// [after] Return resources after this resource ID in the selected order.
-Stream<AgentResource> listAgentsPaginated(
-  ClientConfig config,
-  {int? limit, ListOrderParam? order, String? after, RequestOptions? requestOptions}
-) async* {
-  await for (
-    final sdkPage in listAgentsPages(config, limit: limit, order: order, after: after, requestOptions: requestOptions)
-  ) {
+Stream<AgentResource> listAgentsPaginated(ClientConfig config,
+    {int? limit,
+    ListOrderParam? order,
+    String? after,
+    RequestOptions? requestOptions}) async* {
+  await for (final sdkPage in listAgentsPages(config,
+      limit: limit,
+      order: order,
+      after: after,
+      requestOptions: requestOptions)) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listAgentsPaginated], each with the answer it came in.
 Stream<SdkPage<AgentListResource, AgentResource>> listAgentsPages(
-  ClientConfig config,
-  {int? limit, ListOrderParam? order, String? after, RequestOptions? requestOptions}
-) async* {
+    ClientConfig config,
+    {int? limit,
+    ListOrderParam? order,
+    String? after,
+    RequestOptions? requestOptions}) async* {
   var sdkCursor = after;
   while (true) {
     final sdkPage = await listAgents(
@@ -868,7 +950,6 @@ Stream<SdkPage<AgentListResource, AgentResource>> listAgentsPages(
     sdkCursor = sdkNext;
   }
 }
-
 
 /// Creates a reusable agent without storing credentials. See [agent
 /// configuration](https://developers.openai.com/api/docs/guides/agents-api/configuration).
@@ -926,20 +1007,27 @@ Future<AgentResource> createAgent(ClientConfig config,
             'multi_agent': SdkUtils.optional(multiAgent)
           },
           operationId: 'createAgent',
-          fromJsonRaw: (value) => AgentResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AgentResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Retrieves a reusable agent by ID. See [agent
 /// configuration](https://developers.openai.com/api/docs/guides/agents-api/configuration).
@@ -953,20 +1041,27 @@ Future<AgentResource> retrieveAgent(ClientConfig config,
           'GET', '/agents/${SdkUtils.pathSegment('agent_id', agentId)}',
           config: config,
           operationId: 'retrieveAgent',
-          fromJsonRaw: (value) => AgentResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AgentResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '401': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '403': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '404': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '409': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '500': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '503': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Updates a reusable agent. See [agent
 /// configuration](https://developers.openai.com/api/docs/guides/agents-api/configuration).
@@ -1030,20 +1125,27 @@ Future<AgentResource> updateAgent(ClientConfig config,
             'tools': SdkUtils.optional(tools)
           },
           operationId: 'updateAgent',
-          fromJsonRaw: (value) => AgentResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AgentResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Deletes a reusable agent. See [agent
 /// configuration](https://developers.openai.com/api/docs/guides/agents-api/configuration).
@@ -1057,20 +1159,27 @@ Future<DeletedAgentResource> deleteAgent(ClientConfig config,
           'DELETE', '/agents/${SdkUtils.pathSegment('agent_id', agentId)}',
           config: config,
           operationId: 'deleteAgent',
-          fromJsonRaw: (value) => DeletedAgentResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DeletedAgentResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '401': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '403': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '404': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '409': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '500': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '503': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Lists reusable environment templates without returning confidential values. See [reusing a hosted
 /// setup](https://developers.openai.com/api/docs/guides/agents-api/tools#reuse-a-hosted-plugin-setup).
@@ -1079,12 +1188,12 @@ Future<DeletedAgentResource> deleteAgent(ClientConfig config,
 ///   Defaults to 20.
 /// [order] The order in which resources are returned. Defaults to `desc`.
 /// [after] Return resources after this resource ID in the selected order.
-Future<EnvironmentTemplateListResource>
-    listAgentEnvironmentTemplates(ClientConfig config,
-        {int? limit,
-        ListOrderParam? order,
-        String? after,
-        RequestOptions? requestOptions}) async {
+Future<EnvironmentTemplateListResource> listAgentEnvironmentTemplates(
+    ClientConfig config,
+    {int? limit,
+    ListOrderParam? order,
+    String? after,
+    RequestOptions? requestOptions}) async {
   if (limit != null) {
     validateRange('limit', limit, min: 1, max: 100);
   }
@@ -1097,20 +1206,25 @@ Future<EnvironmentTemplateListResource>
           config: config,
           query: {'limit': limit, 'order': order, 'after': after},
           operationId: 'listAgentEnvironmentTemplates',
-          fromJsonRaw: (value) => EnvironmentTemplateListResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => EnvironmentTemplateListResource.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Lists reusable environment templates without returning confidential values. See [reusing a hosted
 /// setup](https://developers.openai.com/api/docs/guides/agents-api/tools#reuse-a-hosted-plugin-setup).
@@ -1120,27 +1234,29 @@ Future<EnvironmentTemplateListResource>
 /// [order] The order in which resources are returned. Defaults to `desc`.
 /// [after] Return resources after this resource ID in the selected order.
 Stream<EnvironmentTemplateResource> listAgentEnvironmentTemplatesPaginated(
-  ClientConfig config,
-  {int? limit, ListOrderParam? order, String? after, RequestOptions? requestOptions}
-) async* {
-  await for (
-    final sdkPage in listAgentEnvironmentTemplatesPages(
-      config,
-      limit: limit,
-      order: order,
-      after: after,
-      requestOptions: requestOptions,
-    )
-  ) {
+    ClientConfig config,
+    {int? limit,
+    ListOrderParam? order,
+    String? after,
+    RequestOptions? requestOptions}) async* {
+  await for (final sdkPage in listAgentEnvironmentTemplatesPages(
+    config,
+    limit: limit,
+    order: order,
+    after: after,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listAgentEnvironmentTemplatesPaginated], each with the answer it came in.
-Stream<SdkPage<EnvironmentTemplateListResource, EnvironmentTemplateResource>> listAgentEnvironmentTemplatesPages(
-  ClientConfig config,
-  {int? limit, ListOrderParam? order, String? after, RequestOptions? requestOptions}
-) async* {
+Stream<SdkPage<EnvironmentTemplateListResource, EnvironmentTemplateResource>>
+    listAgentEnvironmentTemplatesPages(ClientConfig config,
+        {int? limit,
+        ListOrderParam? order,
+        String? after,
+        RequestOptions? requestOptions}) async* {
   var sdkCursor = after;
   while (true) {
     final sdkPage = await listAgentEnvironmentTemplates(
@@ -1159,7 +1275,6 @@ Stream<SdkPage<EnvironmentTemplateListResource, EnvironmentTemplateResource>> li
     sdkCursor = sdkNext;
   }
 }
-
 
 /// Creates reusable environment configuration without returning confidential setup commands or environment values. See
 /// [reusing a hosted
@@ -1182,24 +1297,25 @@ Stream<SdkPage<EnvironmentTemplateListResource, EnvironmentTemplateResource>> li
 ///   list.
 /// [files] Files available before the agent starts. Defaults to an empty list.
 /// [name] An optional human-readable display name for the template.
-Future<EnvironmentTemplateResource>
-    createAgentEnvironmentTemplate(ClientConfig config,
-        {EnvironmentPackagesParam? packages,
-        List<SetupCommandParam>? setupCommands,
-        NetworkPolicyParam? network,
-        DesktopParam? desktop,
-        Map<String, String>? env,
-        List<String>? capabilityDirectories,
-        List<HostedSkillParam>? skills,
-        List<HostedPluginParam>? plugins,
-        List<HostedEnvironmentFileParam>? files,
-        String? name,
-        RequestOptions? requestOptions}) async {
+Future<EnvironmentTemplateResource> createAgentEnvironmentTemplate(
+    ClientConfig config,
+    {EnvironmentPackagesParam? packages,
+    List<SetupCommandParam>? setupCommands,
+    NetworkPolicyParam? network,
+    DesktopParam? desktop,
+    Map<String, String>? env,
+    List<String>? capabilityDirectories,
+    List<HostedSkillParam>? skills,
+    List<HostedPluginParam>? plugins,
+    List<HostedEnvironmentFileParam>? files,
+    String? name,
+    RequestOptions? requestOptions}) async {
   if (setupCommands != null) {
     validateItems('setup_commands', setupCommands, min: 0, max: 16);
   }
   if (capabilityDirectories != null) {
-    validateItems('capability_directories', capabilityDirectories, min: 0, max: 16384);
+    validateItems('capability_directories', capabilityDirectories,
+        min: 0, max: 16384);
   }
   if (skills != null) {
     validateItems('skills', skills, min: 0, max: 200);
@@ -1230,48 +1346,62 @@ Future<EnvironmentTemplateResource>
             'name': SdkUtils.optional(name)
           },
           operationId: 'createAgentEnvironmentTemplate',
-          fromJsonRaw: (value) => EnvironmentTemplateResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => EnvironmentTemplateResource.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Retrieves reusable environment configuration without returning confidential values. See [reusing a hosted
 /// setup](https://developers.openai.com/api/docs/guides/agents-api/tools#reuse-a-hosted-plugin-setup).
 ///
 /// [environmentTemplateId] The ID of the reusable environment template.
-Future<EnvironmentTemplateResource>
-    retrieveAgentEnvironmentTemplate(ClientConfig config,
-        {required String environmentTemplateId,
-        RequestOptions? requestOptions}) async {
-  validateLength('environment_template_id', environmentTemplateId, min: 0, max: 1048576);
+Future<EnvironmentTemplateResource> retrieveAgentEnvironmentTemplate(
+    ClientConfig config,
+    {required String environmentTemplateId,
+    RequestOptions? requestOptions}) async {
+  validateLength('environment_template_id', environmentTemplateId,
+      min: 0, max: 1048576);
 
-  return (await sdkRequest<EnvironmentTemplateResource>('GET',
+  return (await sdkRequest<EnvironmentTemplateResource>(
+          'GET',
           '/agents/environments/templates'
-'/${SdkUtils.pathSegment('environment_template_id', environmentTemplateId)}',
+              '/${SdkUtils.pathSegment('environment_template_id', environmentTemplateId)}',
           config: config,
           operationId: 'retrieveAgentEnvironmentTemplate',
-          fromJsonRaw: (value) => EnvironmentTemplateResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => EnvironmentTemplateResource.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '401': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '403': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '404': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '500': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '503': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Updates reusable environment configuration without returning confidential values. See [reusing a hosted
 /// setup](https://developers.openai.com/api/docs/guides/agents-api/tools#reuse-a-hosted-plugin-setup).
@@ -1290,21 +1420,22 @@ Future<EnvironmentTemplateResource>
 /// [skills] Replacement skill configuration installed for each new session.
 /// [plugins] Replacement plugin configuration installed for each new session.
 /// [files] Replacement file configuration materialized for each new session.
-Future<EnvironmentTemplateResource>
-    updateAgentEnvironmentTemplate(ClientConfig config,
-        {required String environmentTemplateId,
-        String? name,
-        EnvironmentPackagesParam? packages,
-        List<SetupCommandParam>? setupCommands,
-        NetworkPolicyParam? network,
-        DesktopParam? desktop,
-        Map<String, String>? env,
-        List<String>? capabilityDirectories,
-        List<HostedSkillParam>? skills,
-        List<HostedPluginParam>? plugins,
-        List<HostedEnvironmentFileParam>? files,
-        RequestOptions? requestOptions}) async {
-  validateLength('environment_template_id', environmentTemplateId, min: 0, max: 1048576);
+Future<EnvironmentTemplateResource> updateAgentEnvironmentTemplate(
+    ClientConfig config,
+    {required String environmentTemplateId,
+    String? name,
+    EnvironmentPackagesParam? packages,
+    List<SetupCommandParam>? setupCommands,
+    NetworkPolicyParam? network,
+    DesktopParam? desktop,
+    Map<String, String>? env,
+    List<String>? capabilityDirectories,
+    List<HostedSkillParam>? skills,
+    List<HostedPluginParam>? plugins,
+    List<HostedEnvironmentFileParam>? files,
+    RequestOptions? requestOptions}) async {
+  validateLength('environment_template_id', environmentTemplateId,
+      min: 0, max: 1048576);
   if (name != null) {
     validateLength('name', name, min: 1, max: 256);
   }
@@ -1312,7 +1443,8 @@ Future<EnvironmentTemplateResource>
     validateItems('setup_commands', setupCommands, min: 0, max: 16);
   }
   if (capabilityDirectories != null) {
-    validateItems('capability_directories', capabilityDirectories, min: 0, max: 16384);
+    validateItems('capability_directories', capabilityDirectories,
+        min: 0, max: 16384);
   }
   if (skills != null) {
     validateItems('skills', skills, min: 0, max: 200);
@@ -1324,9 +1456,10 @@ Future<EnvironmentTemplateResource>
     validateItems('files', files, min: 0, max: 50);
   }
 
-  return (await sdkRequest<EnvironmentTemplateResource>('POST',
+  return (await sdkRequest<EnvironmentTemplateResource>(
+          'POST',
           '/agents/environments/templates'
-'/${SdkUtils.pathSegment('environment_template_id', environmentTemplateId)}',
+              '/${SdkUtils.pathSegment('environment_template_id', environmentTemplateId)}',
           config: config,
           body: {
             'name': SdkUtils.optional(name),
@@ -1341,50 +1474,66 @@ Future<EnvironmentTemplateResource>
             'files': SdkUtils.optional(files)
           },
           operationId: 'updateAgentEnvironmentTemplate',
-          fromJsonRaw: (value) => EnvironmentTemplateResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => EnvironmentTemplateResource.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Deletes reusable environment configuration and all confidential template inputs. See [reusing a hosted
 /// setup](https://developers.openai.com/api/docs/guides/agents-api/tools#reuse-a-hosted-plugin-setup).
 ///
 /// [environmentTemplateId] The ID of the reusable environment template.
-Future<DeletedEnvironmentTemplateResource>
-    deleteAgentEnvironmentTemplate(ClientConfig config,
-        {required String environmentTemplateId,
-        RequestOptions? requestOptions}) async {
-  validateLength('environment_template_id', environmentTemplateId, min: 0, max: 1048576);
+Future<DeletedEnvironmentTemplateResource> deleteAgentEnvironmentTemplate(
+    ClientConfig config,
+    {required String environmentTemplateId,
+    RequestOptions? requestOptions}) async {
+  validateLength('environment_template_id', environmentTemplateId,
+      min: 0, max: 1048576);
 
-  return (await sdkRequest<DeletedEnvironmentTemplateResource>('DELETE',
+  return (await sdkRequest<DeletedEnvironmentTemplateResource>(
+          'DELETE',
           '/agents/environments/templates'
-'/${SdkUtils.pathSegment('environment_template_id', environmentTemplateId)}',
+              '/${SdkUtils.pathSegment('environment_template_id', environmentTemplateId)}',
           config: config,
           operationId: 'deleteAgentEnvironmentTemplate',
-          fromJsonRaw: (value) => DeletedEnvironmentTemplateResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => DeletedEnvironmentTemplateResource.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '401': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '403': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '404': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '409': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '500': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '503': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Lists managed agent sessions using ID-based pagination and the requested sort order. See [managing
 /// sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage).
@@ -1420,21 +1569,27 @@ Future<SessionListResource> listAgentSessions(ClientConfig config,
             'agent_id': agentId
           },
           operationId: 'listAgentSessions',
-          fromJsonRaw: (value) => SessionListResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SessionListResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Lists managed agent sessions using ID-based pagination and the requested sort order. See [managing
 /// sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage).
@@ -1445,29 +1600,32 @@ Future<SessionListResource> listAgentSessions(ClientConfig config,
 /// [after] Return resources after this resource ID in the selected order.
 /// [agentId] Only return sessions whose root agent has this ID. Omit to return
 ///   sessions for all agents.
-Stream<SessionResource> listAgentSessionsPaginated(
-  ClientConfig config,
-  {int? limit, ListOrderParam? order, String? after, String? agentId, RequestOptions? requestOptions}
-) async* {
-  await for (
-    final sdkPage in listAgentSessionsPages(
-      config,
-      limit: limit,
-      order: order,
-      after: after,
-      agentId: agentId,
-      requestOptions: requestOptions,
-    )
-  ) {
+Stream<SessionResource> listAgentSessionsPaginated(ClientConfig config,
+    {int? limit,
+    ListOrderParam? order,
+    String? after,
+    String? agentId,
+    RequestOptions? requestOptions}) async* {
+  await for (final sdkPage in listAgentSessionsPages(
+    config,
+    limit: limit,
+    order: order,
+    after: after,
+    agentId: agentId,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listAgentSessionsPaginated], each with the answer it came in.
 Stream<SdkPage<SessionListResource, SessionResource>> listAgentSessionsPages(
-  ClientConfig config,
-  {int? limit, ListOrderParam? order, String? after, String? agentId, RequestOptions? requestOptions}
-) async* {
+    ClientConfig config,
+    {int? limit,
+    ListOrderParam? order,
+    String? after,
+    String? agentId,
+    RequestOptions? requestOptions}) async* {
   var sdkCursor = after;
   while (true) {
     final sdkPage = await listAgentSessions(
@@ -1487,7 +1645,6 @@ Stream<SdkPage<SessionListResource, SessionResource>> listAgentSessionsPages(
     sdkCursor = sdkNext;
   }
 }
-
 
 /// Creates a managed agent session, optionally submits initial input, and returns the session or streams its events
 /// when stream is true. See [running sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions).
@@ -1540,21 +1697,29 @@ Future<SessionResource> createAgentSession(ClientConfig config,
             'stream': SdkUtils.optional(stream)
           },
           operationId: 'createAgentSession',
-          fromJsonRaw: (value) => SessionResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SessionResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Creates a managed agent session, optionally submits initial input, and returns the session or streams its events
 /// when stream is true. See [running sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions).
@@ -1576,31 +1741,29 @@ Future<SessionResource> createAgentSession(ClientConfig config,
 ///   `self_hosted`; optional for self-hosted and non-streaming execution
 ///   environments.
 Stream<SessionEvent> createAgentSessionStream(
-  ClientConfig config,
-  {
-    required EnvironmentParam environment,
-    SessionSpendControlParam? spendControl,
-    Map<String, String>? metadata,
-    SessionAgentConfigParam? agent,
-    String? agentId,
-    List<String>? vaultIds,
-    CreateSessionInputParam? input,
-    RequestOptions? requestOptions,
-  }
-) async* {
+  ClientConfig config, {
+  required EnvironmentParam environment,
+  SessionSpendControlParam? spendControl,
+  Map<String, String>? metadata,
+  SessionAgentConfigParam? agent,
+  String? agentId,
+  List<String>? vaultIds,
+  CreateSessionInputParam? input,
+  RequestOptions? requestOptions,
+}) async* {
   await for (final event in sdkStream(
     'POST',
     '/agents/sessions',
     config: config,
     body: {
-    'environment': environment,
-    'spend_control': SdkUtils.optional(spendControl),
-    'metadata': SdkUtils.optional(metadata),
-    'agent': SdkUtils.optional(agent),
-    'agent_id': SdkUtils.optional(agentId),
-    'vault_ids': SdkUtils.optional(vaultIds),
-    'input': SdkUtils.optional(input),
-  },
+      'environment': environment,
+      'spend_control': SdkUtils.optional(spendControl),
+      'metadata': SdkUtils.optional(metadata),
+      'agent': SdkUtils.optional(agent),
+      'agent_id': SdkUtils.optional(agentId),
+      'vault_ids': SdkUtils.optional(vaultIds),
+      'input': SdkUtils.optional(input),
+    },
     operationId: 'createAgentSessionStream',
     streamFormat: 'sse',
     streamMediaType: 'text/event-stream',
@@ -1618,9 +1781,11 @@ Stream<SessionEvent> createAgentSessionStream(
     },
   )) {
     if (event.data == '[DONE]') return;
-    yield sdkEventValue(event, () => sdkDecode(() => SessionEvent.fromJson(event.data)));
+    yield sdkEventValue(
+        event, () => sdkDecode(() => SessionEvent.fromJson(event.data)));
   }
 }
+
 /// Retrieves the current state of a managed agent session. See [managing
 /// sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage).
 ///
@@ -1633,20 +1798,27 @@ Future<SessionResource> retrieveAgentSession(ClientConfig config,
           '/agents/sessions/${SdkUtils.pathSegment('session_id', sessionId)}',
           config: config,
           operationId: 'retrieveAgentSession',
-          fromJsonRaw: (value) => SessionResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SessionResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '401': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '403': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '404': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '409': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '500': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '503': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Updates session metadata, model, reasoning effort, or service tier. Model settings apply to subsequent turns.
 /// Omitted fields are unchanged. See [managing
@@ -1676,20 +1848,27 @@ Future<SessionResource> updateAgentSession(ClientConfig config,
             'metadata': SdkUtils.optional(metadata)
           },
           operationId: 'updateAgentSession',
-          fromJsonRaw: (value) => SessionResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SessionResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Removes a managed agent session from the public API and returns a deletion confirmation. If backend execution has
 /// ended, deletion can cancel a still-open public turn and abandon unpublished outputs. Running execution must be
@@ -1705,20 +1884,27 @@ Future<DeletedSessionResource> deleteAgentSession(ClientConfig config,
           '/agents/sessions/${SdkUtils.pathSegment('session_id', sessionId)}',
           config: config,
           operationId: 'deleteAgentSession',
-          fromJsonRaw: (value) => DeletedSessionResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DeletedSessionResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '401': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '403': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '404': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '409': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '500': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '503': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Lists immutable artifacts published by completed hosted session turns. See [session
 /// artifacts](https://developers.openai.com/api/docs/guides/agents-api/environments/files#openai-hosted-artifacts).
@@ -1730,14 +1916,14 @@ Future<DeletedSessionResource> deleteAgentSession(ClientConfig config,
 /// [after] Return resources after this resource ID in the selected order.
 /// [environmentId] Restrict the listing to artifacts produced by this
 ///   environment.
-Future<SessionArtifactListResource>
-    listAgentSessionArtifacts(ClientConfig config,
-        {required String sessionId,
-        int? limit,
-        ListOrderParam? order,
-        String? after,
-        String? environmentId,
-        RequestOptions? requestOptions}) async {
+Future<SessionArtifactListResource> listAgentSessionArtifacts(
+    ClientConfig config,
+    {required String sessionId,
+    int? limit,
+    ListOrderParam? order,
+    String? after,
+    String? environmentId,
+    RequestOptions? requestOptions}) async {
   validateLength('session_id', sessionId, min: 0, max: 1048576);
   if (limit != null) {
     validateRange('limit', limit, min: 1, max: 100);
@@ -1749,9 +1935,10 @@ Future<SessionArtifactListResource>
     validateLength('environment_id', environmentId, min: 0, max: 1048576);
   }
 
-  return (await sdkRequest<SessionArtifactListResource>('GET',
+  return (await sdkRequest<SessionArtifactListResource>(
+          'GET',
           '/agents/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/artifacts',
+              '/artifacts',
           config: config,
           query: {
             'limit': limit,
@@ -1760,21 +1947,27 @@ Future<SessionArtifactListResource>
             'environment_id': environmentId
           },
           operationId: 'listAgentSessionArtifacts',
-          fromJsonRaw: (value) => SessionArtifactListResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => SessionArtifactListResource.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Lists immutable artifacts published by completed hosted session turns. See [session
 /// artifacts](https://developers.openai.com/api/docs/guides/agents-api/environments/files#openai-hosted-artifacts).
@@ -1787,43 +1980,38 @@ Future<SessionArtifactListResource>
 /// [environmentId] Restrict the listing to artifacts produced by this
 ///   environment.
 Stream<SessionArtifactResource> listAgentSessionArtifactsPaginated(
-  ClientConfig config,
-  {
-    required String sessionId,
-    int? limit,
-    ListOrderParam? order,
-    String? after,
-    String? environmentId,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in listAgentSessionArtifactsPages(
-      config,
-      sessionId: sessionId,
-      limit: limit,
-      order: order,
-      after: after,
-      environmentId: environmentId,
-      requestOptions: requestOptions,
-    )
-  ) {
+  ClientConfig config, {
+  required String sessionId,
+  int? limit,
+  ListOrderParam? order,
+  String? after,
+  String? environmentId,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in listAgentSessionArtifactsPages(
+    config,
+    sessionId: sessionId,
+    limit: limit,
+    order: order,
+    after: after,
+    environmentId: environmentId,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listAgentSessionArtifactsPaginated], each with the answer it came in.
-Stream<SdkPage<SessionArtifactListResource, SessionArtifactResource>> listAgentSessionArtifactsPages(
-  ClientConfig config,
-  {
-    required String sessionId,
-    int? limit,
-    ListOrderParam? order,
-    String? after,
-    String? environmentId,
-    RequestOptions? requestOptions,
-  }
-) async* {
+Stream<SdkPage<SessionArtifactListResource, SessionArtifactResource>>
+    listAgentSessionArtifactsPages(
+  ClientConfig config, {
+  required String sessionId,
+  int? limit,
+  ListOrderParam? order,
+  String? after,
+  String? environmentId,
+  RequestOptions? requestOptions,
+}) async* {
   var sdkCursor = after;
   while (true) {
     final sdkPage = await listAgentSessionArtifacts(
@@ -1845,39 +2033,46 @@ Stream<SdkPage<SessionArtifactListResource, SessionArtifactResource>> listAgentS
   }
 }
 
-
 /// Retrieves immutable metadata for one durable session artifact. See [session
 /// artifacts](https://developers.openai.com/api/docs/guides/agents-api/environments/files#openai-hosted-artifacts).
 ///
 /// [sessionId] The ID of the session that owns the artifact.
 /// [artifactId] The immutable session artifact ID.
-Future<SessionArtifactResource>
-    retrieveAgentSessionArtifact(ClientConfig config,
-        {required String sessionId,
-        required String artifactId,
-        RequestOptions? requestOptions}) async {
+Future<SessionArtifactResource> retrieveAgentSessionArtifact(
+    ClientConfig config,
+    {required String sessionId,
+    required String artifactId,
+    RequestOptions? requestOptions}) async {
   validateLength('session_id', sessionId, min: 0, max: 1048576);
   validateLength('artifact_id', artifactId, min: 0, max: 1048576);
 
-  return (await sdkRequest<SessionArtifactResource>('GET',
+  return (await sdkRequest<SessionArtifactResource>(
+          'GET',
           '/agents/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/artifacts/${SdkUtils.pathSegment('artifact_id', artifactId)}',
+              '/artifacts/${SdkUtils.pathSegment('artifact_id', artifactId)}',
           config: config,
           operationId: 'retrieveAgentSessionArtifact',
-          fromJsonRaw: (value) => SessionArtifactResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SessionArtifactResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '401': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '403': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '404': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '409': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '500': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '503': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Deletes an immutable session artifact without deleting its live environment file or original Files API object. See
 /// [session
@@ -1885,33 +2080,41 @@ Future<SessionArtifactResource>
 ///
 /// [sessionId] The ID of the session that owns the artifact.
 /// [artifactId] The immutable session artifact ID.
-Future<DeletedSessionArtifactResource>
-    deleteAgentSessionArtifact(ClientConfig config,
-        {required String sessionId,
-        required String artifactId,
-        RequestOptions? requestOptions}) async {
+Future<DeletedSessionArtifactResource> deleteAgentSessionArtifact(
+    ClientConfig config,
+    {required String sessionId,
+    required String artifactId,
+    RequestOptions? requestOptions}) async {
   validateLength('session_id', sessionId, min: 0, max: 1048576);
   validateLength('artifact_id', artifactId, min: 0, max: 1048576);
 
-  return (await sdkRequest<DeletedSessionArtifactResource>('DELETE',
+  return (await sdkRequest<DeletedSessionArtifactResource>(
+          'DELETE',
           '/agents/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/artifacts/${SdkUtils.pathSegment('artifact_id', artifactId)}',
+              '/artifacts/${SdkUtils.pathSegment('artifact_id', artifactId)}',
           config: config,
           operationId: 'deleteAgentSessionArtifact',
-          fromJsonRaw: (value) => DeletedSessionArtifactResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => DeletedSessionArtifactResource.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '401': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '403': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '404': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '409': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '500': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '503': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Downloads immutable session artifact bytes after the execution environment expires. See [session
 /// artifacts](https://developers.openai.com/api/docs/guides/agents-api/environments/files#openai-hosted-artifacts).
@@ -1925,39 +2128,44 @@ Future<List<int>> retrieveAgentSessionArtifactContent(ClientConfig config,
   validateLength('session_id', sessionId, min: 0, max: 1048576);
   validateLength('artifact_id', artifactId, min: 0, max: 1048576);
 
-  return (await sdkRequest<List<int>>('GET',
+  return (await sdkRequest<List<int>>(
+          'GET',
           '/agents/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/artifacts/${SdkUtils.pathSegment('artifact_id', artifactId)}'
-'/content',
+              '/artifacts/${SdkUtils.pathSegment('artifact_id', artifactId)}'
+              '/content',
           config: config,
           decoder: SdkResponseDecoder.bytes,
           operationId: 'retrieveAgentSessionArtifactContent',
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '401': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '403': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '404': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '409': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '500': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '503': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Streams live events for an agent session. See [session
 /// events](https://developers.openai.com/api/docs/guides/agents-api/sessions/events).
 ///
 /// [sessionId] The ID of the session.
-Stream<SessionEvent> listAgentSessionEvents(
-  ClientConfig config,
-  {required String sessionId, RequestOptions? requestOptions}
-) async* {
+Stream<SessionEvent> listAgentSessionEvents(ClientConfig config,
+    {required String sessionId, RequestOptions? requestOptions}) async* {
   await for (final event in sdkStream(
     'GET',
     '/agents/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/events',
+        '/events',
     config: config,
     operationId: 'listAgentSessionEvents',
     streamFormat: 'sse',
@@ -1975,9 +2183,11 @@ Stream<SessionEvent> listAgentSessionEvents(
     },
   )) {
     if (event.data == '[DONE]') return;
-    yield sdkEventValue(event, () => sdkDecode(() => SessionEvent.fromJson(event.data)));
+    yield sdkEventValue(
+        event, () => sdkDecode(() => SessionEvent.fromJson(event.data)));
   }
 }
+
 /// Submits message, cancellation, tool-result, or computer-use approval-response events to a managed agent session.
 /// Cancellation can recover a still-open turn whose backend execution has ended by marking it cancelled and abandoning
 /// unpublished outputs. Saved results, published files, and existing terminal outcomes are preserved. HTTP 202 confirms
@@ -1999,27 +2209,35 @@ Future<void> createAgentSessionEvents(ClientConfig config,
     validateLength('Idempotency-Key', idempotencyKey, min: 1, max: 256);
   }
 
-  return (await sdkRequest<void>('POST',
+  return (await sdkRequest<void>(
+          'POST',
           '/agents/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/events',
+              '/events',
           config: config,
           body: {'events': events},
           decoder: SdkResponseDecoder.empty,
-          extraHeaders: SdkUtils.serializeHeaders({'Idempotency-Key': idempotencyKey}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Idempotency-Key': idempotencyKey}),
           operationId: 'createAgentSessionEvents',
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Lists items produced by the session's root agent, including its interactions with subagents. Each subagent has its
 /// own item history. See [inspecting agent
@@ -2044,27 +2262,34 @@ Future<SessionItemListResource> listAgentSessionItems(ClientConfig config,
     validateLength('after', after, min: 0, max: 1048576);
   }
 
-  return (await sdkRequest<SessionItemListResource>('GET',
+  return (await sdkRequest<SessionItemListResource>(
+          'GET',
           '/agents/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/items',
+              '/items',
           config: config,
           query: {'limit': limit, 'order': order, 'after': after},
           operationId: 'listAgentSessionItems',
-          fromJsonRaw: (value) => SessionItemListResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SessionItemListResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Lists items produced by the session's root agent, including its interactions with subagents. Each subagent has its
 /// own item history. See [inspecting agent
@@ -2076,28 +2301,32 @@ Future<SessionItemListResource> listAgentSessionItems(ClientConfig config,
 /// [order] The order in which resources are returned. Defaults to `desc`.
 /// [after] Return resources after this resource ID in the selected order.
 Stream<SessionTurnItemResource> listAgentSessionItemsPaginated(
-  ClientConfig config,
-  {required String sessionId, int? limit, ListOrderParam? order, String? after, RequestOptions? requestOptions}
-) async* {
-  await for (
-    final sdkPage in listAgentSessionItemsPages(
-      config,
-      sessionId: sessionId,
-      limit: limit,
-      order: order,
-      after: after,
-      requestOptions: requestOptions,
-    )
-  ) {
+    ClientConfig config,
+    {required String sessionId,
+    int? limit,
+    ListOrderParam? order,
+    String? after,
+    RequestOptions? requestOptions}) async* {
+  await for (final sdkPage in listAgentSessionItemsPages(
+    config,
+    sessionId: sessionId,
+    limit: limit,
+    order: order,
+    after: after,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listAgentSessionItemsPaginated], each with the answer it came in.
-Stream<SdkPage<SessionItemListResource, SessionTurnItemResource>> listAgentSessionItemsPages(
-  ClientConfig config,
-  {required String sessionId, int? limit, ListOrderParam? order, String? after, RequestOptions? requestOptions}
-) async* {
+Stream<SdkPage<SessionItemListResource, SessionTurnItemResource>>
+    listAgentSessionItemsPages(ClientConfig config,
+        {required String sessionId,
+        int? limit,
+        ListOrderParam? order,
+        String? after,
+        RequestOptions? requestOptions}) async* {
   var sdkCursor = after;
   while (true) {
     final sdkPage = await listAgentSessionItems(
@@ -2117,7 +2346,6 @@ Stream<SdkPage<SessionItemListResource, SessionTurnItemResource>> listAgentSessi
     sdkCursor = sdkNext;
   }
 }
-
 
 /// Lists published root-turn traces as OTLP JSON, ordered by turn creation time and ID. Unpublished traces are skipped.
 /// Each page returns data available when read; it does not wait for late traces. Trace reads and the JSON response are
@@ -2142,27 +2370,34 @@ Future<SessionTraceListResource> listAgentSessionTraces(ClientConfig config,
     validateLength('after', after, min: 0, max: 1048576);
   }
 
-  return (await sdkRequest<SessionTraceListResource>('GET',
+  return (await sdkRequest<SessionTraceListResource>(
+          'GET',
           '/agents/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/traces',
+              '/traces',
           config: config,
           query: {'limit': limit, 'order': order, 'after': after},
           operationId: 'listAgentSessionTraces',
-          fromJsonRaw: (value) => SessionTraceListResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SessionTraceListResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Lists published root-turn traces as OTLP JSON, ordered by turn creation time and ID. Unpublished traces are skipped.
 /// Each page returns data available when read; it does not wait for late traces. Trace reads and the JSON response are
@@ -2174,28 +2409,32 @@ Future<SessionTraceListResource> listAgentSessionTraces(ClientConfig config,
 /// [order] The order in which resources are returned. Defaults to `desc`.
 /// [after] Return resources after this resource ID in the selected order.
 Stream<SessionTurnTraceResource> listAgentSessionTracesPaginated(
-  ClientConfig config,
-  {required String sessionId, int? limit, ListOrderParam? order, String? after, RequestOptions? requestOptions}
-) async* {
-  await for (
-    final sdkPage in listAgentSessionTracesPages(
-      config,
-      sessionId: sessionId,
-      limit: limit,
-      order: order,
-      after: after,
-      requestOptions: requestOptions,
-    )
-  ) {
+    ClientConfig config,
+    {required String sessionId,
+    int? limit,
+    ListOrderParam? order,
+    String? after,
+    RequestOptions? requestOptions}) async* {
+  await for (final sdkPage in listAgentSessionTracesPages(
+    config,
+    sessionId: sessionId,
+    limit: limit,
+    order: order,
+    after: after,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listAgentSessionTracesPaginated], each with the answer it came in.
-Stream<SdkPage<SessionTraceListResource, SessionTurnTraceResource>> listAgentSessionTracesPages(
-  ClientConfig config,
-  {required String sessionId, int? limit, ListOrderParam? order, String? after, RequestOptions? requestOptions}
-) async* {
+Stream<SdkPage<SessionTraceListResource, SessionTurnTraceResource>>
+    listAgentSessionTracesPages(ClientConfig config,
+        {required String sessionId,
+        int? limit,
+        ListOrderParam? order,
+        String? after,
+        RequestOptions? requestOptions}) async* {
   var sdkCursor = after;
   while (true) {
     final sdkPage = await listAgentSessionTraces(
@@ -2215,7 +2454,6 @@ Stream<SdkPage<SessionTraceListResource, SessionTurnTraceResource>> listAgentSes
     sdkCursor = sdkNext;
   }
 }
-
 
 /// Lists turns by creation time and turn ID. The after cursor is exclusive in the selected order. See [session
 /// turns](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage#inspect-session-turns).
@@ -2239,27 +2477,34 @@ Future<SessionTurnListResource> listAgentSessionTurns(ClientConfig config,
     validateLength('after', after, min: 0, max: 1048576);
   }
 
-  return (await sdkRequest<SessionTurnListResource>('GET',
+  return (await sdkRequest<SessionTurnListResource>(
+          'GET',
           '/agents/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/turns',
+              '/turns',
           config: config,
           query: {'limit': limit, 'order': order, 'after': after},
           operationId: 'listAgentSessionTurns',
-          fromJsonRaw: (value) => SessionTurnListResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SessionTurnListResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Lists turns by creation time and turn ID. The after cursor is exclusive in the selected order. See [session
 /// turns](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage#inspect-session-turns).
@@ -2269,29 +2514,32 @@ Future<SessionTurnListResource> listAgentSessionTurns(ClientConfig config,
 ///   Defaults to 20.
 /// [order] The order in which resources are returned. Defaults to `desc`.
 /// [after] Return resources after this resource ID in the selected order.
-Stream<TurnResource> listAgentSessionTurnsPaginated(
-  ClientConfig config,
-  {required String sessionId, int? limit, ListOrderParam? order, String? after, RequestOptions? requestOptions}
-) async* {
-  await for (
-    final sdkPage in listAgentSessionTurnsPages(
-      config,
-      sessionId: sessionId,
-      limit: limit,
-      order: order,
-      after: after,
-      requestOptions: requestOptions,
-    )
-  ) {
+Stream<TurnResource> listAgentSessionTurnsPaginated(ClientConfig config,
+    {required String sessionId,
+    int? limit,
+    ListOrderParam? order,
+    String? after,
+    RequestOptions? requestOptions}) async* {
+  await for (final sdkPage in listAgentSessionTurnsPages(
+    config,
+    sessionId: sessionId,
+    limit: limit,
+    order: order,
+    after: after,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listAgentSessionTurnsPaginated], each with the answer it came in.
-Stream<SdkPage<SessionTurnListResource, TurnResource>> listAgentSessionTurnsPages(
-  ClientConfig config,
-  {required String sessionId, int? limit, ListOrderParam? order, String? after, RequestOptions? requestOptions}
-) async* {
+Stream<SdkPage<SessionTurnListResource, TurnResource>>
+    listAgentSessionTurnsPages(ClientConfig config,
+        {required String sessionId,
+        int? limit,
+        ListOrderParam? order,
+        String? after,
+        RequestOptions? requestOptions}) async* {
   var sdkCursor = after;
   while (true) {
     final sdkPage = await listAgentSessionTurns(
@@ -2312,7 +2560,6 @@ Stream<SdkPage<SessionTurnListResource, TurnResource>> listAgentSessionTurnsPage
   }
 }
 
-
 /// Retrieves a turn's current status, timestamps, usage, and error. Returns 404 if the turn does not belong to the
 /// session. See [session
 /// turns](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage#inspect-session-turns).
@@ -2326,25 +2573,33 @@ Future<TurnResource> retrieveAgentSessionTurn(ClientConfig config,
   validateLength('session_id', sessionId, min: 0, max: 1048576);
   validateLength('turn_id', turnId, min: 0, max: 1048576);
 
-  return (await sdkRequest<TurnResource>('GET',
+  return (await sdkRequest<TurnResource>(
+          'GET',
           '/agents/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/turns/${SdkUtils.pathSegment('turn_id', turnId)}',
+              '/turns/${SdkUtils.pathSegment('turn_id', turnId)}',
           config: config,
           operationId: 'retrieveAgentSessionTurn',
-          fromJsonRaw: (value) => TurnResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              TurnResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '401': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '403': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '404': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '409': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '500': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+        '503': (value) =>
+            ErrorResponse2.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Lists items belonging to one root-agent turn, including its interactions with subagents. See [inspecting agent
 /// output](https://developers.openai.com/api/docs/guides/agents-api/observability).
@@ -2371,27 +2626,34 @@ Future<SessionItemListResource> listAgentSessionTurnItems(ClientConfig config,
     validateLength('after', after, min: 0, max: 1048576);
   }
 
-  return (await sdkRequest<SessionItemListResource>('GET',
+  return (await sdkRequest<SessionItemListResource>(
+          'GET',
           '/agents/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/turns/${SdkUtils.pathSegment('turn_id', turnId)}/items',
+              '/turns/${SdkUtils.pathSegment('turn_id', turnId)}/items',
           config: config,
           query: {'limit': limit, 'order': order, 'after': after},
           operationId: 'listAgentSessionTurnItems',
-          fromJsonRaw: (value) => SessionItemListResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SessionItemListResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ErrorResponse2.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Lists items belonging to one root-agent turn, including its interactions with subagents. See [inspecting agent
 /// output](https://developers.openai.com/api/docs/guides/agents-api/observability).
@@ -2403,43 +2665,38 @@ Future<SessionItemListResource> listAgentSessionTurnItems(ClientConfig config,
 /// [order] The order in which resources are returned. Defaults to `desc`.
 /// [after] Return resources after this resource ID in the selected order.
 Stream<SessionTurnItemResource> listAgentSessionTurnItemsPaginated(
-  ClientConfig config,
-  {
-    required String sessionId,
-    required String turnId,
-    int? limit,
-    ListOrderParam? order,
-    String? after,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in listAgentSessionTurnItemsPages(
-      config,
-      sessionId: sessionId,
-      turnId: turnId,
-      limit: limit,
-      order: order,
-      after: after,
-      requestOptions: requestOptions,
-    )
-  ) {
+  ClientConfig config, {
+  required String sessionId,
+  required String turnId,
+  int? limit,
+  ListOrderParam? order,
+  String? after,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in listAgentSessionTurnItemsPages(
+    config,
+    sessionId: sessionId,
+    turnId: turnId,
+    limit: limit,
+    order: order,
+    after: after,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listAgentSessionTurnItemsPaginated], each with the answer it came in.
-Stream<SdkPage<SessionItemListResource, SessionTurnItemResource>> listAgentSessionTurnItemsPages(
-  ClientConfig config,
-  {
-    required String sessionId,
-    required String turnId,
-    int? limit,
-    ListOrderParam? order,
-    String? after,
-    RequestOptions? requestOptions,
-  }
-) async* {
+Stream<SdkPage<SessionItemListResource, SessionTurnItemResource>>
+    listAgentSessionTurnItemsPages(
+  ClientConfig config, {
+  required String sessionId,
+  required String turnId,
+  int? limit,
+  ListOrderParam? order,
+  String? after,
+  RequestOptions? requestOptions,
+}) async* {
   var sdkCursor = after;
   while (true) {
     final sdkPage = await listAgentSessionTurnItems(

@@ -10,31 +10,39 @@ sealed class BetaFilters extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = BetaComparisonFilter.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaFiltersComparisonFilter(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaFiltersComparisonFilter(value);
+        }
       } catch (_) {}
       try {
         final value = BetaCompoundFilter.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaFiltersCompoundFilter(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaFiltersCompoundFilter(value);
+        }
       } catch (_) {}
     }
     try {
-      return BetaFiltersComparisonFilter(BetaComparisonFilter.fromJson(json as Map<String, dynamic>));
+      return BetaFiltersComparisonFilter(
+          BetaComparisonFilter.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    try { return BetaFiltersCompoundFilter(BetaCompoundFilter.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "eq",
-        "ne",
-        "gt",
-        "gte",
-        "lt",
-        "lte",
-        "in",
-        "nin",
-        "and",
-        "or",
-      }.contains(json["type"])
-    ) {
+    try {
+      return BetaFiltersCompoundFilter(
+          BetaCompoundFilter.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "eq",
+          "ne",
+          "gt",
+          "gte",
+          "lt",
+          "lte",
+          "in",
+          "nin",
+          "and",
+          "or",
+        }.contains(json["type"])) {
       return UnknownBetaFilters(json);
     }
     throw FormatException("No variant matched for BetaFilters");
@@ -44,19 +52,23 @@ sealed class BetaFilters extends SdkUnion {
 final class BetaFiltersComparisonFilter extends BetaFilters {
   final BetaComparisonFilter value;
   const BetaFiltersComparisonFilter(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaFiltersCompoundFilter extends BetaFilters {
   final BetaCompoundFilter value;
   const BetaFiltersCompoundFilter(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaFilters] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownBetaFilters extends BetaFilters {
   final Map<String, dynamic> raw;
   const UnknownBetaFilters(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

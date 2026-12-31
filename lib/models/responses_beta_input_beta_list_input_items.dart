@@ -8,16 +8,21 @@ part of 'responses_beta_input.dart';
 class BetaInputMessageResource implements SdkJsonModel {
   /// The agent that produced this item.
   final BetaAgentTag? agent;
+
   /// The type of the message input. Always set to `message`.
   final BetaInputMessageType type;
+
   /// The role of the message input. One of `user`, `system`, or `developer`.
   final BetaInputMessageRole role;
+
   /// The status of item. One of `in_progress`, `completed`, or
   /// `incomplete`. Populated when items are returned via API.
   final BetaInputMessageStatus? status;
+
   /// A list of one or many input items to the model, containing different content
   /// types.
   final List<BetaInputContent> content;
+
   /// The unique ID of the message input.
   final String id;
 
@@ -46,40 +51,64 @@ class BetaInputMessageResource implements SdkJsonModel {
     Object? status = sdkOmittedValue,
     Object? content = sdkOmittedValue,
     Object? id = sdkOmittedValue,
-  }) => BetaInputMessageResource(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as BetaAgentTag?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaInputMessageType,
-    role: identical(role, sdkOmittedValue) ? this.role : role as BetaInputMessageRole,
-    status: identical(status, sdkOmittedValue) ? this.status : status as BetaInputMessageStatus?,
-    content: identical(content, sdkOmittedValue) ? this.content : content as List<BetaInputContent>,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-  );
+  }) =>
+      BetaInputMessageResource(
+        agent: identical(agent, sdkOmittedValue)
+            ? this.agent
+            : agent as BetaAgentTag?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaInputMessageType,
+        role: identical(role, sdkOmittedValue)
+            ? this.role
+            : role as BetaInputMessageRole,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as BetaInputMessageStatus?,
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as List<BetaInputContent>,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+      );
 
-  factory BetaInputMessageResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaInputMessageResource(
-    agent: json['agent'] != null ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>) : null,
-    type: sdkRequired<BetaInputMessageType>(
-      json['type'] != null ? BetaInputMessageType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    role: sdkRequired<BetaInputMessageRole>(
-      json['role'] != null ? BetaInputMessageRole.fromJson(json['role'] as String) : null,
-      'role',
-    ),
-    status: json['status'] != null ? BetaInputMessageStatus.fromJson(json['status'] as String) : null,
-    content: sdkRequired<List<BetaInputContent>>(
-      (json['content'] as List?)?.map((e) => BetaInputContent.fromJson(e)).toList(),
-      'content',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-  ), json);
+  factory BetaInputMessageResource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaInputMessageResource(
+            agent: json['agent'] != null
+                ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>)
+                : null,
+            type: sdkRequired<BetaInputMessageType>(
+              json['type'] != null
+                  ? BetaInputMessageType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            role: sdkRequired<BetaInputMessageRole>(
+              json['role'] != null
+                  ? BetaInputMessageRole.fromJson(json['role'] as String)
+                  : null,
+              'role',
+            ),
+            status: json['status'] != null
+                ? BetaInputMessageStatus.fromJson(json['status'] as String)
+                : null,
+            content: sdkRequired<List<BetaInputContent>>(
+              (json['content'] as List?)
+                  ?.map((e) => BetaInputContent.fromJson(e))
+                  .toList(),
+              'content',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (agent case final value?) 'agent': value.toJson(),
-    'type': type.toJson(),
-    'role': role.toJson(),
-    if (status case final value?) 'status': value.toJson(),
-    'content': content.map((item) => item.toJson()).toList(),
-    'id': id,
-  };
+        if (agent case final value?) 'agent': value.toJson(),
+        'type': type.toJson(),
+        'role': role.toJson(),
+        if (status case final value?) 'status': value.toJson(),
+        'content': content.map((item) => item.toJson()).toList(),
+        'id': id,
+      };
 }

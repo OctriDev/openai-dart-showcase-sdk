@@ -5,23 +5,32 @@ part of 'agents_session_event.dart';
 
 // agents_session_event domain models
 /// Emitted when a reasoning summary part is complete.
-class SessionEventAgentSessionTurnReasoningSummaryPartDone implements SdkJsonModel {
+class SessionEventAgentSessionTurnReasoningSummaryPartDone
+    implements SdkJsonModel {
   /// The type of the object. Always `agent.session.turn.reasoning_summary_part.done`.
   final SessionEventAgentSessionTurnReasoningSummaryPartDoneType type;
+
   /// The unique ID of the event.
   final String eventId;
+
   /// The ID of the session associated with the event.
   final String sessionId;
+
   /// The ID of the turn associated with the event, when applicable.
   final String? turnId;
+
   /// The ID of the reasoning item.
   final String itemId;
+
   /// The index of the item in the turn output.
   final int outputIndex;
+
   /// The index of the summary part.
   final int summaryIndex;
+
   /// The completed summary part.
   final SummaryTextResource part;
+
   /// Present as `incomplete` when summary generation was interrupted.
   final SessionEventAgentSessionTurnReasoningSummaryPartDoneStatus? status;
 
@@ -59,54 +68,88 @@ class SessionEventAgentSessionTurnReasoningSummaryPartDone implements SdkJsonMod
     Object? summaryIndex = sdkOmittedValue,
     Object? part = sdkOmittedValue,
     Object? status = sdkOmittedValue,
-  }) => SessionEventAgentSessionTurnReasoningSummaryPartDone(
-    type: identical(
-      type,
-      sdkOmittedValue,
-    ) ? this.type : type as SessionEventAgentSessionTurnReasoningSummaryPartDoneType,
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String,
-    sessionId: identical(sessionId, sdkOmittedValue) ? this.sessionId : sessionId as String,
-    turnId: identical(turnId, sdkOmittedValue) ? this.turnId : turnId as String?,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    summaryIndex: identical(summaryIndex, sdkOmittedValue) ? this.summaryIndex : summaryIndex as int,
-    part: identical(part, sdkOmittedValue) ? this.part : part as SummaryTextResource,
-    status: identical(
-      status,
-      sdkOmittedValue,
-    ) ? this.status : status as SessionEventAgentSessionTurnReasoningSummaryPartDoneStatus?,
-  );
+  }) =>
+      SessionEventAgentSessionTurnReasoningSummaryPartDone(
+        type: identical(
+          type,
+          sdkOmittedValue,
+        )
+            ? this.type
+            : type as SessionEventAgentSessionTurnReasoningSummaryPartDoneType,
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String,
+        sessionId: identical(sessionId, sdkOmittedValue)
+            ? this.sessionId
+            : sessionId as String,
+        turnId: identical(turnId, sdkOmittedValue)
+            ? this.turnId
+            : turnId as String?,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        summaryIndex: identical(summaryIndex, sdkOmittedValue)
+            ? this.summaryIndex
+            : summaryIndex as int,
+        part: identical(part, sdkOmittedValue)
+            ? this.part
+            : part as SummaryTextResource,
+        status: identical(
+          status,
+          sdkOmittedValue,
+        )
+            ? this.status
+            : status
+                as SessionEventAgentSessionTurnReasoningSummaryPartDoneStatus?,
+      );
 
-  factory SessionEventAgentSessionTurnReasoningSummaryPartDone.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SessionEventAgentSessionTurnReasoningSummaryPartDone(
-    type: sdkRequired<SessionEventAgentSessionTurnReasoningSummaryPartDoneType>(
-      json['type'] != null
-        ? SessionEventAgentSessionTurnReasoningSummaryPartDoneType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    eventId: sdkRequired<String>(json['event_id'] as String?, 'event_id'),
-    sessionId: sdkRequired<String>(json['session_id'] as String?, 'session_id'),
-    turnId: json['turn_id'] as String?,
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    summaryIndex: sdkRequired<int>((json['summary_index'] as num?)?.toInt(), 'summary_index'),
-    part: sdkRequired<SummaryTextResource>(json['part'] != null ? SummaryTextResource.fromJson(json['part'] as Map<String, dynamic>) : null, 'part'),
-    status: json['status'] != null
-      ? SessionEventAgentSessionTurnReasoningSummaryPartDoneStatus.fromJson(json['status'] as String)
-      : null,
-  ), json);
+  factory SessionEventAgentSessionTurnReasoningSummaryPartDone.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SessionEventAgentSessionTurnReasoningSummaryPartDone(
+            type: sdkRequired<
+                SessionEventAgentSessionTurnReasoningSummaryPartDoneType>(
+              json['type'] != null
+                  ? SessionEventAgentSessionTurnReasoningSummaryPartDoneType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            eventId:
+                sdkRequired<String>(json['event_id'] as String?, 'event_id'),
+            sessionId: sdkRequired<String>(
+                json['session_id'] as String?, 'session_id'),
+            turnId: json['turn_id'] as String?,
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            summaryIndex: sdkRequired<int>(
+                (json['summary_index'] as num?)?.toInt(), 'summary_index'),
+            part: sdkRequired<SummaryTextResource>(
+                json['part'] != null
+                    ? SummaryTextResource.fromJson(
+                        json['part'] as Map<String, dynamic>)
+                    : null,
+                'part'),
+            status: json['status'] != null
+                ? SessionEventAgentSessionTurnReasoningSummaryPartDoneStatus
+                    .fromJson(json['status'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'event_id': eventId,
-    'session_id': sessionId,
-    'turn_id': turnId,
-    'item_id': itemId,
-    'output_index': outputIndex,
-    'summary_index': summaryIndex,
-    'part': part.toJson(),
-    'status': status?.toJson(),
-  };
+        'type': type.toJson(),
+        'event_id': eventId,
+        'session_id': sessionId,
+        'turn_id': turnId,
+        'item_id': itemId,
+        'output_index': outputIndex,
+        'summary_index': summaryIndex,
+        'part': part.toJson(),
+        'status': status?.toJson(),
+      };
 }

@@ -10,219 +10,339 @@ sealed class ItemResource extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = InputMessageResource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ItemResourceInputMessage(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ItemResourceInputMessage(value);
+        }
       } catch (_) {}
       try {
         final value = OutputMessage.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ItemResourceOutputMessage(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ItemResourceOutputMessage(value);
+        }
       } catch (_) {}
       try {
         final value = FileSearchToolCall.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ItemResourceFileSearchToolCall(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ItemResourceFileSearchToolCall(value);
+        }
       } catch (_) {}
       try {
         final value = ComputerToolCall.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ItemResourceComputerToolCall(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ItemResourceComputerToolCall(value);
+        }
       } catch (_) {}
       try {
         final value = ComputerToolCallOutputResource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ItemResourceComputerToolCallOutput(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ItemResourceComputerToolCallOutput(value);
+        }
       } catch (_) {}
       try {
         final value = WebSearchToolCall.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ItemResourceWebSearchToolCall(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ItemResourceWebSearchToolCall(value);
+        }
       } catch (_) {}
       try {
         final value = FunctionToolCallResource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ItemResourceFunctionToolCall(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ItemResourceFunctionToolCall(value);
+        }
       } catch (_) {}
       try {
         final value = FunctionToolCallOutputResource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ItemResourceFunctionToolCallOutput(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ItemResourceFunctionToolCallOutput(value);
+        }
       } catch (_) {}
       try {
         final value = ToolSearchCall.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ItemResourceToolSearchCall(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ItemResourceToolSearchCall(value);
+        }
       } catch (_) {}
       try {
         final value = ToolSearchOutput.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ItemResourceToolSearchOutput(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ItemResourceToolSearchOutput(value);
+        }
       } catch (_) {}
       try {
         final value = AdditionalTools.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ItemResourceAdditionalTools(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ItemResourceAdditionalTools(value);
+        }
       } catch (_) {}
       try {
         final value = ResponseConfigurationUpdate.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ItemResourceResponseConfigurationUpdate(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ItemResourceResponseConfigurationUpdate(value);
+        }
       } catch (_) {}
       try {
         final value = ReasoningItem.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ItemResourceReasoning(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ItemResourceReasoning(value);
+        }
       } catch (_) {}
       try {
         final value = Program.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ItemResourceProgram(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ItemResourceProgram(value);
+        }
       } catch (_) {}
       try {
         final value = ProgramOutput.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ItemResourceProgramOutput(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ItemResourceProgramOutput(value);
+        }
       } catch (_) {}
       try {
         final value = CompactionBody.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ItemResourceCompactionBody(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ItemResourceCompactionBody(value);
+        }
       } catch (_) {}
       try {
         final value = ImageGenToolCall.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ItemResourceImageGenToolCall(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ItemResourceImageGenToolCall(value);
+        }
       } catch (_) {}
       try {
         final value = CodeInterpreterToolCall.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ItemResourceCodeInterpreterToolCall(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ItemResourceCodeInterpreterToolCall(value);
+        }
       } catch (_) {}
       try {
         final value = LocalShellToolCall.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ItemResourceLocalShellToolCall(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ItemResourceLocalShellToolCall(value);
+        }
       } catch (_) {}
       try {
         final value = LocalShellToolCallOutput.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ItemResourceLocalShellToolCallOutput(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ItemResourceLocalShellToolCallOutput(value);
+        }
       } catch (_) {}
       try {
         final value = FunctionShellCall.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ItemResourceFunctionShellCall(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ItemResourceFunctionShellCall(value);
+        }
       } catch (_) {}
       try {
         final value = FunctionShellCallOutput.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ItemResourceFunctionShellCallOutput(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ItemResourceFunctionShellCallOutput(value);
+        }
       } catch (_) {}
       try {
         final value = ApplyPatchToolCall.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ItemResourceApplyPatchToolCall(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ItemResourceApplyPatchToolCall(value);
+        }
       } catch (_) {}
       try {
         final value = ApplyPatchToolCallOutput.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ItemResourceApplyPatchToolCallOutput(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ItemResourceApplyPatchToolCallOutput(value);
+        }
       } catch (_) {}
       try {
         final value = MCPListTools.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ItemResourceMCPListTools(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ItemResourceMCPListTools(value);
+        }
       } catch (_) {}
       try {
         final value = MCPApprovalRequest.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ItemResourceMCPApprovalRequest(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ItemResourceMCPApprovalRequest(value);
+        }
       } catch (_) {}
       try {
         final value = MCPApprovalResponseResource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ItemResourceMCPApprovalResponse(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ItemResourceMCPApprovalResponse(value);
+        }
       } catch (_) {}
       try {
         final value = MCPToolCall.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ItemResourceMCPToolCall(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ItemResourceMCPToolCall(value);
+        }
       } catch (_) {}
       try {
         final value = CustomToolCallResource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ItemResourceCustomToolCall(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ItemResourceCustomToolCall(value);
+        }
       } catch (_) {}
       try {
         final value = CustomToolCallOutputResource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ItemResourceCustomToolCallOutput(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ItemResourceCustomToolCallOutput(value);
+        }
       } catch (_) {}
     }
-    try { return ItemResourceInputMessage(InputMessageResource.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return ItemResourceOutputMessage(OutputMessage.fromJson(json as Map<String, dynamic>)); } catch (_) {}
     try {
-      return ItemResourceFileSearchToolCall(FileSearchToolCall.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try { return ItemResourceComputerToolCall(ComputerToolCall.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try {
-      return ItemResourceComputerToolCallOutput(ComputerToolCallOutputResource.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try { return ItemResourceWebSearchToolCall(WebSearchToolCall.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try {
-      return ItemResourceFunctionToolCall(FunctionToolCallResource.fromJson(json as Map<String, dynamic>));
+      return ItemResourceInputMessage(
+          InputMessageResource.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return ItemResourceFunctionToolCallOutput(FunctionToolCallOutputResource.fromJson(json as Map<String, dynamic>));
+      return ItemResourceOutputMessage(
+          OutputMessage.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    try { return ItemResourceToolSearchCall(ToolSearchCall.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return ItemResourceToolSearchOutput(ToolSearchOutput.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return ItemResourceAdditionalTools(AdditionalTools.fromJson(json as Map<String, dynamic>)); } catch (_) {}
+    try {
+      return ItemResourceFileSearchToolCall(
+          FileSearchToolCall.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return ItemResourceComputerToolCall(
+          ComputerToolCall.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return ItemResourceComputerToolCallOutput(
+          ComputerToolCallOutputResource.fromJson(
+              json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return ItemResourceWebSearchToolCall(
+          WebSearchToolCall.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return ItemResourceFunctionToolCall(
+          FunctionToolCallResource.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return ItemResourceFunctionToolCallOutput(
+          FunctionToolCallOutputResource.fromJson(
+              json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return ItemResourceToolSearchCall(
+          ToolSearchCall.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return ItemResourceToolSearchOutput(
+          ToolSearchOutput.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return ItemResourceAdditionalTools(
+          AdditionalTools.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
     try {
       return ItemResourceResponseConfigurationUpdate(
-        ResponseConfigurationUpdate.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try { return ItemResourceReasoning(ReasoningItem.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return ItemResourceProgram(Program.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return ItemResourceProgramOutput(ProgramOutput.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return ItemResourceCompactionBody(CompactionBody.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return ItemResourceImageGenToolCall(ImageGenToolCall.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try {
-      return ItemResourceCodeInterpreterToolCall(CodeInterpreterToolCall.fromJson(json as Map<String, dynamic>));
+          ResponseConfigurationUpdate.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return ItemResourceLocalShellToolCall(LocalShellToolCall.fromJson(json as Map<String, dynamic>));
+      return ItemResourceReasoning(
+          ReasoningItem.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return ItemResourceLocalShellToolCallOutput(LocalShellToolCallOutput.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try { return ItemResourceFunctionShellCall(FunctionShellCall.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try {
-      return ItemResourceFunctionShellCallOutput(FunctionShellCallOutput.fromJson(json as Map<String, dynamic>));
+      return ItemResourceProgram(
+          Program.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return ItemResourceApplyPatchToolCall(ApplyPatchToolCall.fromJson(json as Map<String, dynamic>));
+      return ItemResourceProgramOutput(
+          ProgramOutput.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return ItemResourceApplyPatchToolCallOutput(ApplyPatchToolCallOutput.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try { return ItemResourceMCPListTools(MCPListTools.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try {
-      return ItemResourceMCPApprovalRequest(MCPApprovalRequest.fromJson(json as Map<String, dynamic>));
+      return ItemResourceCompactionBody(
+          CompactionBody.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return ItemResourceMCPApprovalResponse(MCPApprovalResponseResource.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try { return ItemResourceMCPToolCall(MCPToolCall.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try {
-      return ItemResourceCustomToolCall(CustomToolCallResource.fromJson(json as Map<String, dynamic>));
+      return ItemResourceImageGenToolCall(
+          ImageGenToolCall.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return ItemResourceCustomToolCallOutput(CustomToolCallOutputResource.fromJson(json as Map<String, dynamic>));
+      return ItemResourceCodeInterpreterToolCall(
+          CodeInterpreterToolCall.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "file_search_call",
-        "computer_call",
-        "computer_call_output",
-        "web_search_call",
-        "function_call",
-        "function_call_output",
-        "tool_search_call",
-        "tool_search_output",
-        "additional_tools",
-        "configuration_update",
-        "reasoning",
-        "program",
-        "program_output",
-        "compaction",
-        "image_generation_call",
-        "code_interpreter_call",
-        "local_shell_call",
-        "local_shell_call_output",
-        "shell_call",
-        "shell_call_output",
-        "apply_patch_call",
-        "apply_patch_call_output",
-        "mcp_list_tools",
-        "mcp_approval_request",
-        "mcp_approval_response",
-        "mcp_call",
-        "custom_tool_call",
-        "custom_tool_call_output",
-      }.contains(json["type"])
-    ) {
+    try {
+      return ItemResourceLocalShellToolCall(
+          LocalShellToolCall.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return ItemResourceLocalShellToolCallOutput(
+          LocalShellToolCallOutput.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return ItemResourceFunctionShellCall(
+          FunctionShellCall.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return ItemResourceFunctionShellCallOutput(
+          FunctionShellCallOutput.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return ItemResourceApplyPatchToolCall(
+          ApplyPatchToolCall.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return ItemResourceApplyPatchToolCallOutput(
+          ApplyPatchToolCallOutput.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return ItemResourceMCPListTools(
+          MCPListTools.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return ItemResourceMCPApprovalRequest(
+          MCPApprovalRequest.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return ItemResourceMCPApprovalResponse(
+          MCPApprovalResponseResource.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return ItemResourceMCPToolCall(
+          MCPToolCall.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return ItemResourceCustomToolCall(
+          CustomToolCallResource.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return ItemResourceCustomToolCallOutput(
+          CustomToolCallOutputResource.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "file_search_call",
+          "computer_call",
+          "computer_call_output",
+          "web_search_call",
+          "function_call",
+          "function_call_output",
+          "tool_search_call",
+          "tool_search_output",
+          "additional_tools",
+          "configuration_update",
+          "reasoning",
+          "program",
+          "program_output",
+          "compaction",
+          "image_generation_call",
+          "code_interpreter_call",
+          "local_shell_call",
+          "local_shell_call_output",
+          "shell_call",
+          "shell_call_output",
+          "apply_patch_call",
+          "apply_patch_call_output",
+          "mcp_list_tools",
+          "mcp_approval_request",
+          "mcp_approval_response",
+          "mcp_call",
+          "custom_tool_call",
+          "custom_tool_call_output",
+        }.contains(json["type"])) {
       return UnknownItemResource(json);
     }
     throw FormatException("No variant matched for ItemResource");
@@ -232,187 +352,219 @@ sealed class ItemResource extends SdkUnion {
 final class ItemResourceInputMessage extends ItemResource {
   final InputMessageResource value;
   const ItemResourceInputMessage(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ItemResourceOutputMessage extends ItemResource {
   final OutputMessage value;
   const ItemResourceOutputMessage(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ItemResourceFileSearchToolCall extends ItemResource {
   final FileSearchToolCall value;
   const ItemResourceFileSearchToolCall(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ItemResourceComputerToolCall extends ItemResource {
   final ComputerToolCall value;
   const ItemResourceComputerToolCall(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ItemResourceComputerToolCallOutput extends ItemResource {
   final ComputerToolCallOutputResource value;
   const ItemResourceComputerToolCallOutput(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ItemResourceWebSearchToolCall extends ItemResource {
   final WebSearchToolCall value;
   const ItemResourceWebSearchToolCall(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ItemResourceFunctionToolCall extends ItemResource {
   final FunctionToolCallResource value;
   const ItemResourceFunctionToolCall(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ItemResourceFunctionToolCallOutput extends ItemResource {
   final FunctionToolCallOutputResource value;
   const ItemResourceFunctionToolCallOutput(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ItemResourceToolSearchCall extends ItemResource {
   final ToolSearchCall value;
   const ItemResourceToolSearchCall(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ItemResourceToolSearchOutput extends ItemResource {
   final ToolSearchOutput value;
   const ItemResourceToolSearchOutput(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ItemResourceAdditionalTools extends ItemResource {
   final AdditionalTools value;
   const ItemResourceAdditionalTools(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ItemResourceResponseConfigurationUpdate extends ItemResource {
   final ResponseConfigurationUpdate value;
   const ItemResourceResponseConfigurationUpdate(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ItemResourceReasoning extends ItemResource {
   final ReasoningItem value;
   const ItemResourceReasoning(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ItemResourceProgram extends ItemResource {
   final Program value;
   const ItemResourceProgram(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ItemResourceProgramOutput extends ItemResource {
   final ProgramOutput value;
   const ItemResourceProgramOutput(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ItemResourceCompactionBody extends ItemResource {
   final CompactionBody value;
   const ItemResourceCompactionBody(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ItemResourceImageGenToolCall extends ItemResource {
   final ImageGenToolCall value;
   const ItemResourceImageGenToolCall(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ItemResourceCodeInterpreterToolCall extends ItemResource {
   final CodeInterpreterToolCall value;
   const ItemResourceCodeInterpreterToolCall(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ItemResourceLocalShellToolCall extends ItemResource {
   final LocalShellToolCall value;
   const ItemResourceLocalShellToolCall(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ItemResourceLocalShellToolCallOutput extends ItemResource {
   final LocalShellToolCallOutput value;
   const ItemResourceLocalShellToolCallOutput(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ItemResourceFunctionShellCall extends ItemResource {
   final FunctionShellCall value;
   const ItemResourceFunctionShellCall(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ItemResourceFunctionShellCallOutput extends ItemResource {
   final FunctionShellCallOutput value;
   const ItemResourceFunctionShellCallOutput(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ItemResourceApplyPatchToolCall extends ItemResource {
   final ApplyPatchToolCall value;
   const ItemResourceApplyPatchToolCall(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ItemResourceApplyPatchToolCallOutput extends ItemResource {
   final ApplyPatchToolCallOutput value;
   const ItemResourceApplyPatchToolCallOutput(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ItemResourceMCPListTools extends ItemResource {
   final MCPListTools value;
   const ItemResourceMCPListTools(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ItemResourceMCPApprovalRequest extends ItemResource {
   final MCPApprovalRequest value;
   const ItemResourceMCPApprovalRequest(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ItemResourceMCPApprovalResponse extends ItemResource {
   final MCPApprovalResponseResource value;
   const ItemResourceMCPApprovalResponse(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ItemResourceMCPToolCall extends ItemResource {
   final MCPToolCall value;
   const ItemResourceMCPToolCall(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ItemResourceCustomToolCall extends ItemResource {
   final CustomToolCallResource value;
   const ItemResourceCustomToolCall(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ItemResourceCustomToolCallOutput extends ItemResource {
   final CustomToolCallOutputResource value;
   const ItemResourceCustomToolCallOutput(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [ItemResource] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownItemResource extends ItemResource {
   final Map<String, dynamic> raw;
   const UnknownItemResource(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

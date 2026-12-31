@@ -8,12 +8,17 @@ part of 'responses_response.dart';
 class ResponseCreatedEvent implements SdkJsonModel {
   /// The type of the event. Always `response.created`.
   final ResponseCreatedEventType type;
+
   /// The response that was created.
   final Response response;
+
   /// The sequence number for this event.
   final int sequenceNumber;
 
-  const ResponseCreatedEvent({required this.type, required this.response, required this.sequenceNumber});
+  const ResponseCreatedEvent(
+      {required this.type,
+      required this.response,
+      required this.sequenceNumber});
 
   ResponseCreatedEvent Function({
     ResponseCreatedEventType type,
@@ -25,28 +30,43 @@ class ResponseCreatedEvent implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? response = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
-  }) => ResponseCreatedEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseCreatedEventType,
-    response: identical(response, sdkOmittedValue) ? this.response : response as Response,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-  );
+  }) =>
+      ResponseCreatedEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseCreatedEventType,
+        response: identical(response, sdkOmittedValue)
+            ? this.response
+            : response as Response,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+      );
 
-  factory ResponseCreatedEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ResponseCreatedEvent(
-    type: sdkRequired<ResponseCreatedEventType>(
-      json['type'] != null ? ResponseCreatedEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    response: sdkRequired<Response>(
-      json['response'] != null ? Response.fromJson(json['response'] as Map<String, dynamic>) : null,
-      'response',
-    ),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-  ), json);
+  factory ResponseCreatedEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseCreatedEvent(
+            type: sdkRequired<ResponseCreatedEventType>(
+              json['type'] != null
+                  ? ResponseCreatedEventType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            response: sdkRequired<Response>(
+              json['response'] != null
+                  ? Response.fromJson(json['response'] as Map<String, dynamic>)
+                  : null,
+              'response',
+            ),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'response': response.toJson(),
-    'sequence_number': sequenceNumber,
-  };
+        'type': type.toJson(),
+        'response': response.toJson(),
+        'sequence_number': sequenceNumber,
+      };
 }

@@ -10,14 +10,17 @@ enum RealtimeMCPToolCallType {
 
   static RealtimeMCPToolCallType fromJson(String value) {
     switch (value) {
-      case 'mcp_call': return RealtimeMCPToolCallType.mcpCall;
-      default: throw ArgumentError('Unknown RealtimeMCPToolCallType: $value');
+      case 'mcp_call':
+        return RealtimeMCPToolCallType.mcpCall;
+      default:
+        throw ArgumentError('Unknown RealtimeMCPToolCallType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeMCPToolCallType.mcpCall: return 'mcp_call';
+      case RealtimeMCPToolCallType.mcpCall:
+        return 'mcp_call';
     }
   }
 
@@ -31,14 +34,18 @@ enum RealtimeMCPToolExecutionErrorType {
 
   static RealtimeMCPToolExecutionErrorType fromJson(String value) {
     switch (value) {
-      case 'tool_execution_error': return RealtimeMCPToolExecutionErrorType.toolExecutionError;
-      default: throw ArgumentError('Unknown RealtimeMCPToolExecutionErrorType: $value');
+      case 'tool_execution_error':
+        return RealtimeMCPToolExecutionErrorType.toolExecutionError;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeMCPToolExecutionErrorType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeMCPToolExecutionErrorType.toolExecutionError: return 'tool_execution_error';
+      case RealtimeMCPToolExecutionErrorType.toolExecutionError:
+        return 'tool_execution_error';
     }
   }
 
@@ -48,56 +55,62 @@ enum RealtimeMCPToolExecutionErrorType {
 
 /// The object type, must be `realtime.response`.
 final class RealtimeResponseObject {
-
   final String value;
 
   const RealtimeResponseObject._(this.value);
 
-  factory RealtimeResponseObject.fromJson(String value) => RealtimeResponseObject._(value);
+  factory RealtimeResponseObject.fromJson(String value) =>
+      RealtimeResponseObject._(value);
 
   static const realtimeResponse = RealtimeResponseObject._('realtime.response');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is RealtimeResponseObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is RealtimeResponseObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `output_modalities[]` wire field.
 final class RealtimeResponseOutputModalitiesItem {
-
   final String value;
 
   const RealtimeResponseOutputModalitiesItem._(this.value);
 
-  factory RealtimeResponseOutputModalitiesItem.fromJson(String value) => RealtimeResponseOutputModalitiesItem._(value);
+  factory RealtimeResponseOutputModalitiesItem.fromJson(String value) =>
+      RealtimeResponseOutputModalitiesItem._(value);
 
   static const text = RealtimeResponseOutputModalitiesItem._('text');
   static const audio = RealtimeResponseOutputModalitiesItem._('audio');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is RealtimeResponseOutputModalitiesItem && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is RealtimeResponseOutputModalitiesItem && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The final status of the response (`completed`, `cancelled`, `failed`, or
 /// `incomplete`, `in_progress`).
 final class RealtimeResponseStatus {
-
   final String value;
 
   const RealtimeResponseStatus._(this.value);
 
-  factory RealtimeResponseStatus.fromJson(String value) => RealtimeResponseStatus._(value);
+  factory RealtimeResponseStatus.fromJson(String value) =>
+      RealtimeResponseStatus._(value);
 
   static const completed = RealtimeResponseStatus._('completed');
   static const cancelled = RealtimeResponseStatus._('cancelled');
@@ -107,12 +120,15 @@ final class RealtimeResponseStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is RealtimeResponseStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is RealtimeResponseStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The reason the Response did not complete. For a `cancelled` Response, one of `turn_detected` (the server VAD
@@ -120,38 +136,45 @@ final class RealtimeResponseStatus {
 /// Response, one of `max_output_tokens` or `content_filter` (the server-side safety filter activated and cut off the
 /// response).
 final class RealtimeResponseStatusDetailsReason {
-
   final String value;
 
   const RealtimeResponseStatusDetailsReason._(this.value);
 
-  factory RealtimeResponseStatusDetailsReason.fromJson(String value) => RealtimeResponseStatusDetailsReason._(value);
+  factory RealtimeResponseStatusDetailsReason.fromJson(String value) =>
+      RealtimeResponseStatusDetailsReason._(value);
 
-  static const turnDetected = RealtimeResponseStatusDetailsReason._('turn_detected');
-  static const clientCancelled = RealtimeResponseStatusDetailsReason._('client_cancelled');
-  static const maxOutputTokens = RealtimeResponseStatusDetailsReason._('max_output_tokens');
-  static const contentFilter = RealtimeResponseStatusDetailsReason._('content_filter');
+  static const turnDetected =
+      RealtimeResponseStatusDetailsReason._('turn_detected');
+  static const clientCancelled =
+      RealtimeResponseStatusDetailsReason._('client_cancelled');
+  static const maxOutputTokens =
+      RealtimeResponseStatusDetailsReason._('max_output_tokens');
+  static const contentFilter =
+      RealtimeResponseStatusDetailsReason._('content_filter');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is RealtimeResponseStatusDetailsReason && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is RealtimeResponseStatusDetailsReason && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of error that caused the response to fail, corresponding
 /// with the `status` field (`completed`, `cancelled`, `incomplete`,
 /// `failed`).
 final class RealtimeResponseStatusDetailsType {
-
   final String value;
 
   const RealtimeResponseStatusDetailsType._(this.value);
 
-  factory RealtimeResponseStatusDetailsType.fromJson(String value) => RealtimeResponseStatusDetailsType._(value);
+  factory RealtimeResponseStatusDetailsType.fromJson(String value) =>
+      RealtimeResponseStatusDetailsType._(value);
 
   static const completed = RealtimeResponseStatusDetailsType._('completed');
   static const cancelled = RealtimeResponseStatusDetailsType._('cancelled');
@@ -160,12 +183,15 @@ final class RealtimeResponseStatusDetailsType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is RealtimeResponseStatusDetailsType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is RealtimeResponseStatusDetailsType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Controls which conversation the response is added to. Currently supports
@@ -174,93 +200,106 @@ final class RealtimeResponseStatusDetailsType {
 /// conversation. Set this to `none` to create an out-of-band response which
 /// will not add items to default conversation.
 final class RealtimeResponseCreateParamsConversation {
-
   final String value;
 
   const RealtimeResponseCreateParamsConversation._(this.value);
 
   factory RealtimeResponseCreateParamsConversation.fromJson(String value) =>
-    RealtimeResponseCreateParamsConversation._(value);
+      RealtimeResponseCreateParamsConversation._(value);
 
   static const auto = RealtimeResponseCreateParamsConversation._('auto');
   static const none = RealtimeResponseCreateParamsConversation._('none');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is RealtimeResponseCreateParamsConversation && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is RealtimeResponseCreateParamsConversation && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `output_modalities[]` wire field.
 final class RealtimeResponseCreateParamsOutputModalitiesItem {
-
   final String value;
 
   const RealtimeResponseCreateParamsOutputModalitiesItem._(this.value);
 
-  factory RealtimeResponseCreateParamsOutputModalitiesItem.fromJson(String value) =>
-    RealtimeResponseCreateParamsOutputModalitiesItem._(value);
+  factory RealtimeResponseCreateParamsOutputModalitiesItem.fromJson(
+          String value) =>
+      RealtimeResponseCreateParamsOutputModalitiesItem._(value);
 
-  static const text = RealtimeResponseCreateParamsOutputModalitiesItem._('text');
-  static const audio = RealtimeResponseCreateParamsOutputModalitiesItem._('audio');
+  static const text =
+      RealtimeResponseCreateParamsOutputModalitiesItem._('text');
+  static const audio =
+      RealtimeResponseCreateParamsOutputModalitiesItem._('audio');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is RealtimeResponseCreateParamsOutputModalitiesItem && other.value == value;
+  bool operator ==(Object other) =>
+      other is RealtimeResponseCreateParamsOutputModalitiesItem &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `max_output_tokens` wire field.
 final class RealtimeResponseCreateParamsMaxOutputTokensInf {
-
   final String value;
 
   const RealtimeResponseCreateParamsMaxOutputTokensInf._(this.value);
 
-  factory RealtimeResponseCreateParamsMaxOutputTokensInf.fromJson(String value) =>
-    RealtimeResponseCreateParamsMaxOutputTokensInf._(value);
+  factory RealtimeResponseCreateParamsMaxOutputTokensInf.fromJson(
+          String value) =>
+      RealtimeResponseCreateParamsMaxOutputTokensInf._(value);
 
   static const inf = RealtimeResponseCreateParamsMaxOutputTokensInf._('inf');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is RealtimeResponseCreateParamsMaxOutputTokensInf && other.value == value;
+  bool operator ==(Object other) =>
+      other is RealtimeResponseCreateParamsMaxOutputTokensInf &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `max_output_tokens` wire field.
 final class RealtimeResponseMaxOutputTokensInf {
-
   final String value;
 
   const RealtimeResponseMaxOutputTokensInf._(this.value);
 
-  factory RealtimeResponseMaxOutputTokensInf.fromJson(String value) => RealtimeResponseMaxOutputTokensInf._(value);
+  factory RealtimeResponseMaxOutputTokensInf.fromJson(String value) =>
+      RealtimeResponseMaxOutputTokensInf._(value);
 
   static const inf = RealtimeResponseMaxOutputTokensInf._('inf');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is RealtimeResponseMaxOutputTokensInf && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is RealtimeResponseMaxOutputTokensInf && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The event type, must be `conversation.created`.
@@ -269,14 +308,18 @@ enum RealtimeServerEventConversationCreatedType {
 
   static RealtimeServerEventConversationCreatedType fromJson(String value) {
     switch (value) {
-      case 'conversation.created': return RealtimeServerEventConversationCreatedType.conversationCreated;
-      default: throw ArgumentError('Unknown RealtimeServerEventConversationCreatedType: $value');
+      case 'conversation.created':
+        return RealtimeServerEventConversationCreatedType.conversationCreated;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeServerEventConversationCreatedType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeServerEventConversationCreatedType.conversationCreated: return 'conversation.created';
+      case RealtimeServerEventConversationCreatedType.conversationCreated:
+        return 'conversation.created';
     }
   }
 

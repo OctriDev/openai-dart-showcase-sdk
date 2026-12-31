@@ -8,18 +8,25 @@ part of 'items.dart';
 class TaskItem implements SdkJsonModel {
   /// Identifier of the thread item.
   final String id;
+
   /// Type discriminator that is always `chatkit.thread_item`.
   final TaskItemObject object;
+
   /// Unix timestamp (in seconds) for when the item was created.
   final int createdAt;
+
   /// Identifier of the parent thread.
   final String threadId;
+
   /// Type discriminator that is always `chatkit.task`.
   final TaskItemType type;
+
   /// Subtype for the task.
   final TaskType taskType;
+
   /// Required `string` value serialized in the `heading` wire field.
   final String? heading;
+
   /// Required `string` value serialized in the `summary` wire field.
   final String? summary;
 
@@ -54,46 +61,70 @@ class TaskItem implements SdkJsonModel {
     Object? taskType = sdkOmittedValue,
     Object? heading = sdkOmittedValue,
     Object? summary = sdkOmittedValue,
-  }) => TaskItem(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    object: identical(object, sdkOmittedValue) ? this.object : object as TaskItemObject,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int,
-    threadId: identical(threadId, sdkOmittedValue) ? this.threadId : threadId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as TaskItemType,
-    taskType: identical(taskType, sdkOmittedValue) ? this.taskType : taskType as TaskType,
-    heading: identical(heading, sdkOmittedValue) ? this.heading : heading as String?,
-    summary: identical(summary, sdkOmittedValue) ? this.summary : summary as String?,
-  );
+  }) =>
+      TaskItem(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as TaskItemObject,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int,
+        threadId: identical(threadId, sdkOmittedValue)
+            ? this.threadId
+            : threadId as String,
+        type:
+            identical(type, sdkOmittedValue) ? this.type : type as TaskItemType,
+        taskType: identical(taskType, sdkOmittedValue)
+            ? this.taskType
+            : taskType as TaskType,
+        heading: identical(heading, sdkOmittedValue)
+            ? this.heading
+            : heading as String?,
+        summary: identical(summary, sdkOmittedValue)
+            ? this.summary
+            : summary as String?,
+      );
 
-  factory TaskItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TaskItem(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    object: sdkRequired<TaskItemObject>(
-      json['object'] != null ? TaskItemObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    createdAt: sdkRequired<int>((json['created_at'] as num?)?.toInt(), 'created_at'),
-    threadId: sdkRequired<String>(json['thread_id'] as String?, 'thread_id'),
-    type: sdkRequired<TaskItemType>(
-      json['type'] != null ? TaskItemType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    taskType: sdkRequired<TaskType>(
-      json['task_type'] != null ? TaskType.fromJson(json['task_type'] as String) : null,
-      'task_type',
-    ),
-    heading: json['heading'] as String?,
-    summary: json['summary'] as String?,
-  ), json);
+  factory TaskItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      TaskItem(
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        object: sdkRequired<TaskItemObject>(
+          json['object'] != null
+              ? TaskItemObject.fromJson(json['object'] as String)
+              : null,
+          'object',
+        ),
+        createdAt: sdkRequired<int>(
+            (json['created_at'] as num?)?.toInt(), 'created_at'),
+        threadId:
+            sdkRequired<String>(json['thread_id'] as String?, 'thread_id'),
+        type: sdkRequired<TaskItemType>(
+          json['type'] != null
+              ? TaskItemType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+        taskType: sdkRequired<TaskType>(
+          json['task_type'] != null
+              ? TaskType.fromJson(json['task_type'] as String)
+              : null,
+          'task_type',
+        ),
+        heading: json['heading'] as String?,
+        summary: json['summary'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'object': object.toJson(),
-    'created_at': createdAt,
-    'thread_id': threadId,
-    'type': type.toJson(),
-    'task_type': taskType.toJson(),
-    'heading': heading,
-    'summary': summary,
-  };
+        'id': id,
+        'object': object.toJson(),
+        'created_at': createdAt,
+        'thread_id': threadId,
+        'type': type.toJson(),
+        'task_type': taskType.toJson(),
+        'heading': heading,
+        'summary': summary,
+      };
 }

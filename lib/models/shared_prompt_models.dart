@@ -9,43 +9,57 @@ part of 'shared_prompt.dart';
 class Prompt implements SdkJsonModel {
   /// The unique identifier of the prompt template to use.
   final String id;
+
   /// Optional `string` value serialized in the `version` wire field.
   final String? version;
+
   /// Optional map of values to substitute in for variables in your
   /// prompt. The substitution values can either be strings, or other
   /// Response input types like images or files.
   final Map<String, dynamic>? variables;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const Prompt({required this.id, this.version, this.variables, this.clear = const {}});
+  const Prompt(
+      {required this.id, this.version, this.variables, this.clear = const {}});
 
-  Prompt Function({String id, String? version, Map<String, dynamic>? variables}) get copyWith => _copyWith;
+  Prompt Function({String id, String? version, Map<String, dynamic>? variables})
+      get copyWith => _copyWith;
 
   Prompt _copyWith({
     Object? id = sdkOmittedValue,
     Object? version = sdkOmittedValue,
     Object? variables = sdkOmittedValue,
-  }) => Prompt(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    version: identical(version, sdkOmittedValue) ? this.version : version as String?,
-    variables: identical(variables, sdkOmittedValue) ? this.variables : variables as Map<String, dynamic>?,
-    clear: clear,
-  );
+  }) =>
+      Prompt(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        version: identical(version, sdkOmittedValue)
+            ? this.version
+            : version as String?,
+        variables: identical(variables, sdkOmittedValue)
+            ? this.variables
+            : variables as Map<String, dynamic>?,
+        clear: clear,
+      );
 
-  factory Prompt.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Prompt(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    version: json['version'] as String?,
-    variables: json['variables'] == null ? null : json['variables'] as Map<String, dynamic>,
-  ), json);
+  factory Prompt.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Prompt(
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        version: json['version'] as String?,
+        variables: json['variables'] == null
+            ? null
+            : json['variables'] as Map<String, dynamic>,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'version', 'variables'}),
-    'id': id,
-    if (version case final value?) 'version': value,
-    if (variables case final value?) 'variables': value,
-  };
+        ...sdkClearedFields(clear, const {'version', 'variables'}),
+        'id': id,
+        if (version case final value?) 'version': value,
+        if (variables case final value?) 'variables': value,
+      };
 }
 
 /// Marks the exact end of a reusable prompt prefix. The breakpoint inherits its TTL from the request's
@@ -56,23 +70,33 @@ class PromptCacheBreakpointConfig implements SdkJsonModel {
 
   const PromptCacheBreakpointConfig({required this.mode});
 
-  PromptCacheBreakpointConfig Function({PromptCacheBreakpointConfigMode mode}) get copyWith => _copyWith;
+  PromptCacheBreakpointConfig Function({PromptCacheBreakpointConfigMode mode})
+      get copyWith => _copyWith;
 
-  PromptCacheBreakpointConfig _copyWith({Object? mode = sdkOmittedValue}) => PromptCacheBreakpointConfig(
-    mode: identical(mode, sdkOmittedValue) ? this.mode : mode as PromptCacheBreakpointConfigMode,
-  );
+  PromptCacheBreakpointConfig _copyWith({Object? mode = sdkOmittedValue}) =>
+      PromptCacheBreakpointConfig(
+        mode: identical(mode, sdkOmittedValue)
+            ? this.mode
+            : mode as PromptCacheBreakpointConfigMode,
+      );
 
-  factory PromptCacheBreakpointConfig.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PromptCacheBreakpointConfig(
-    mode: sdkRequired<PromptCacheBreakpointConfigMode>(
-      json['mode'] != null ? PromptCacheBreakpointConfigMode.fromJson(json['mode'] as String) : null,
-      'mode',
-    ),
-  ), json);
+  factory PromptCacheBreakpointConfig.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PromptCacheBreakpointConfig(
+            mode: sdkRequired<PromptCacheBreakpointConfigMode>(
+              json['mode'] != null
+                  ? PromptCacheBreakpointConfigMode.fromJson(
+                      json['mode'] as String)
+                  : null,
+              'mode',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'mode': mode.toJson(),
-  };
+        'mode': mode.toJson(),
+      };
 }
 
 /// Marks the exact end of a reusable prompt prefix. The breakpoint inherits its TTL from the request's
@@ -83,45 +107,58 @@ class PromptCacheBreakpointParam implements SdkJsonModel {
 
   const PromptCacheBreakpointParam({required this.mode});
 
-  PromptCacheBreakpointParam Function({PromptCacheBreakpointParamMode mode}) get copyWith => _copyWith;
+  PromptCacheBreakpointParam Function({PromptCacheBreakpointParamMode mode})
+      get copyWith => _copyWith;
 
-  PromptCacheBreakpointParam _copyWith({Object? mode = sdkOmittedValue}) => PromptCacheBreakpointParam(
-    mode: identical(mode, sdkOmittedValue) ? this.mode : mode as PromptCacheBreakpointParamMode,
-  );
+  PromptCacheBreakpointParam _copyWith({Object? mode = sdkOmittedValue}) =>
+      PromptCacheBreakpointParam(
+        mode: identical(mode, sdkOmittedValue)
+            ? this.mode
+            : mode as PromptCacheBreakpointParamMode,
+      );
 
-  factory PromptCacheBreakpointParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PromptCacheBreakpointParam(
-    mode: sdkRequired<PromptCacheBreakpointParamMode>(
-      json['mode'] != null ? PromptCacheBreakpointParamMode.fromJson(json['mode'] as String) : null,
-      'mode',
-    ),
-  ), json);
+  factory PromptCacheBreakpointParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PromptCacheBreakpointParam(
+            mode: sdkRequired<PromptCacheBreakpointParamMode>(
+              json['mode'] != null
+                  ? PromptCacheBreakpointParamMode.fromJson(
+                      json['mode'] as String)
+                  : null,
+              'mode',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'mode': mode.toJson(),
-  };
+        'mode': mode.toJson(),
+      };
 }
 
 /// Typed representation of the `PromptCacheModeEnum` API schema.
 final class PromptCacheModeEnum {
-
   final String value;
 
   const PromptCacheModeEnum._(this.value);
 
-  factory PromptCacheModeEnum.fromJson(String value) => PromptCacheModeEnum._(value);
+  factory PromptCacheModeEnum.fromJson(String value) =>
+      PromptCacheModeEnum._(value);
 
   static const implicit = PromptCacheModeEnum._('implicit');
   static const explicit = PromptCacheModeEnum._('explicit');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PromptCacheModeEnum && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PromptCacheModeEnum && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Options for prompt caching. Supported for `gpt-5.6` and later models. By default, OpenAI automatically chooses one
@@ -134,6 +171,7 @@ class PromptCacheOptionsParam implements SdkJsonModel {
   /// The minimum lifetime applied to every implicit and explicit cache breakpoint written by the request. Defaults to
   /// `30m`, which is currently the only supported value. The backend may retain cache entries for longer.
   final PromptCacheTTLEnum? ttl;
+
   /// Controls whether OpenAI automatically creates an implicit cache breakpoint. Defaults to `implicit`. With
   /// `implicit`, OpenAI creates one implicit breakpoint and writes up to the latest three explicit breakpoints in the
   /// request. With `explicit`, OpenAI does not create an implicit breakpoint and writes up to the latest four explicit
@@ -142,45 +180,62 @@ class PromptCacheOptionsParam implements SdkJsonModel {
 
   const PromptCacheOptionsParam({this.ttl, this.mode});
 
-  PromptCacheOptionsParam Function({PromptCacheTTLEnum? ttl, PromptCacheModeEnum? mode}) get copyWith => _copyWith;
+  PromptCacheOptionsParam Function(
+      {PromptCacheTTLEnum? ttl,
+      PromptCacheModeEnum? mode}) get copyWith => _copyWith;
 
   PromptCacheOptionsParam _copyWith({
     Object? ttl = sdkOmittedValue,
     Object? mode = sdkOmittedValue,
-  }) => PromptCacheOptionsParam(
-    ttl: identical(ttl, sdkOmittedValue) ? this.ttl : ttl as PromptCacheTTLEnum?,
-    mode: identical(mode, sdkOmittedValue) ? this.mode : mode as PromptCacheModeEnum?,
-  );
+  }) =>
+      PromptCacheOptionsParam(
+        ttl: identical(ttl, sdkOmittedValue)
+            ? this.ttl
+            : ttl as PromptCacheTTLEnum?,
+        mode: identical(mode, sdkOmittedValue)
+            ? this.mode
+            : mode as PromptCacheModeEnum?,
+      );
 
-  factory PromptCacheOptionsParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PromptCacheOptionsParam(
-    ttl: json['ttl'] != null ? PromptCacheTTLEnum.fromJson(json['ttl'] as String) : null,
-    mode: json['mode'] != null ? PromptCacheModeEnum.fromJson(json['mode'] as String) : null,
-  ), json);
+  factory PromptCacheOptionsParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PromptCacheOptionsParam(
+            ttl: json['ttl'] != null
+                ? PromptCacheTTLEnum.fromJson(json['ttl'] as String)
+                : null,
+            mode: json['mode'] != null
+                ? PromptCacheModeEnum.fromJson(json['mode'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (ttl case final value?) 'ttl': value.toJson(),
-    if (mode case final value?) 'mode': value.toJson(),
-  };
+        if (ttl case final value?) 'ttl': value.toJson(),
+        if (mode case final value?) 'mode': value.toJson(),
+      };
 }
 
 /// Typed representation of the `PromptCacheTTLEnum` API schema.
 final class PromptCacheTTLEnum {
-
   final String value;
 
   const PromptCacheTTLEnum._(this.value);
 
-  factory PromptCacheTTLEnum.fromJson(String value) => PromptCacheTTLEnum._(value);
+  factory PromptCacheTTLEnum.fromJson(String value) =>
+      PromptCacheTTLEnum._(value);
 
   static const v30m = PromptCacheTTLEnum._('30m');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PromptCacheTTLEnum && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PromptCacheTTLEnum && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

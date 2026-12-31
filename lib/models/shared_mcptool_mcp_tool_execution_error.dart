@@ -8,32 +8,45 @@ part of 'shared_mcptool.dart';
 class MCPToolExecutionError implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final MCPToolExecutionErrorType type;
+
   /// Required API value serialized in the `content` wire field.
   final dynamic content;
 
   const MCPToolExecutionError({required this.type, required this.content});
 
-  MCPToolExecutionError Function({MCPToolExecutionErrorType type, dynamic content}) get copyWith => _copyWith;
+  MCPToolExecutionError Function(
+      {MCPToolExecutionErrorType type,
+      dynamic content}) get copyWith => _copyWith;
 
   MCPToolExecutionError _copyWith({
     Object? type = sdkOmittedValue,
     Object? content = sdkOmittedValue,
-  }) => MCPToolExecutionError(
-    type: identical(type, sdkOmittedValue) ? this.type : type as MCPToolExecutionErrorType,
-    content: identical(content, sdkOmittedValue) ? this.content : content as dynamic,
-  );
+  }) =>
+      MCPToolExecutionError(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as MCPToolExecutionErrorType,
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as dynamic,
+      );
 
-  factory MCPToolExecutionError.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(MCPToolExecutionError(
-    type: sdkRequired<MCPToolExecutionErrorType>(
-      json['type'] != null ? MCPToolExecutionErrorType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    content: json['content'],
-  ), json);
+  factory MCPToolExecutionError.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MCPToolExecutionError(
+            type: sdkRequired<MCPToolExecutionErrorType>(
+              json['type'] != null
+                  ? MCPToolExecutionErrorType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            content: json['content'],
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'content': content,
-  };
+        'type': type.toJson(),
+        'content': content,
+      };
 }

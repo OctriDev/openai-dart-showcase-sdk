@@ -10,8 +10,10 @@ part of 'realtime_realtime_translation.dart';
 class RealtimeTranslationServerEventSessionCreated implements SdkJsonModel {
   /// The unique ID of the server event.
   final String eventId;
+
   /// The event type, must be `session.created`.
   final RealtimeTranslationServerEventSessionCreatedType type;
+
   /// The translation session configuration.
   final RealtimeTranslationSession session;
 
@@ -31,29 +33,46 @@ class RealtimeTranslationServerEventSessionCreated implements SdkJsonModel {
     Object? eventId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? session = sdkOmittedValue,
-  }) => RealtimeTranslationServerEventSessionCreated(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RealtimeTranslationServerEventSessionCreatedType,
-    session: identical(session, sdkOmittedValue) ? this.session : session as RealtimeTranslationSession,
-  );
+  }) =>
+      RealtimeTranslationServerEventSessionCreated(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RealtimeTranslationServerEventSessionCreatedType,
+        session: identical(session, sdkOmittedValue)
+            ? this.session
+            : session as RealtimeTranslationSession,
+      );
 
-  factory RealtimeTranslationServerEventSessionCreated.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeTranslationServerEventSessionCreated(
-    eventId: sdkRequired<String>(json['event_id'] as String?, 'event_id'),
-    type: sdkRequired<RealtimeTranslationServerEventSessionCreatedType>(
-      json['type'] != null ? RealtimeTranslationServerEventSessionCreatedType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    session: sdkRequired<RealtimeTranslationSession>(
-      json['session'] != null ? RealtimeTranslationSession.fromJson(json['session'] as Map<String, dynamic>) : null,
-      'session',
-    ),
-  ), json);
+  factory RealtimeTranslationServerEventSessionCreated.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeTranslationServerEventSessionCreated(
+            eventId:
+                sdkRequired<String>(json['event_id'] as String?, 'event_id'),
+            type: sdkRequired<RealtimeTranslationServerEventSessionCreatedType>(
+              json['type'] != null
+                  ? RealtimeTranslationServerEventSessionCreatedType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            session: sdkRequired<RealtimeTranslationSession>(
+              json['session'] != null
+                  ? RealtimeTranslationSession.fromJson(
+                      json['session'] as Map<String, dynamic>)
+                  : null,
+              'session',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event_id': eventId,
-    'type': type.toJson(),
-    'session': session.toJson(),
-  };
+        'event_id': eventId,
+        'type': type.toJson(),
+        'session': session.toJson(),
+      };
 }

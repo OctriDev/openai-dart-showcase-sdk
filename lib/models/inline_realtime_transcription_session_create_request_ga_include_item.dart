@@ -6,44 +6,51 @@ part of 'inline.dart';
 // Inline operation models
 /// Required enumerated value serialized in the `include[]` wire field.
 final class RealtimeTranscriptionSessionCreateRequestGAIncludeItem {
-
   final String value;
 
   const RealtimeTranscriptionSessionCreateRequestGAIncludeItem._(this.value);
 
-  factory RealtimeTranscriptionSessionCreateRequestGAIncludeItem.fromJson(String value) =>
-    RealtimeTranscriptionSessionCreateRequestGAIncludeItem._(value);
+  factory RealtimeTranscriptionSessionCreateRequestGAIncludeItem.fromJson(
+          String value) =>
+      RealtimeTranscriptionSessionCreateRequestGAIncludeItem._(value);
 
-  static const itemInputAudioTranscriptionLogprobs = RealtimeTranscriptionSessionCreateRequestGAIncludeItem._(
-    'item.input_audio_transcription.logprobs'
-  );
+  static const itemInputAudioTranscriptionLogprobs =
+      RealtimeTranscriptionSessionCreateRequestGAIncludeItem._(
+          'item.input_audio_transcription.logprobs');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is RealtimeTranscriptionSessionCreateRequestGAIncludeItem && other.value == value;
+      other is RealtimeTranscriptionSessionCreateRequestGAIncludeItem &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of session to create. Always `transcription` for transcription sessions.
 enum RealtimeTranscriptionSessionCreateRequestGAType {
   transcription;
 
-  static RealtimeTranscriptionSessionCreateRequestGAType fromJson(String value) {
+  static RealtimeTranscriptionSessionCreateRequestGAType fromJson(
+      String value) {
     switch (value) {
-      case 'transcription': return RealtimeTranscriptionSessionCreateRequestGAType.transcription;
-      default: throw ArgumentError('Unknown RealtimeTranscriptionSessionCreateRequestGAType: $value');
+      case 'transcription':
+        return RealtimeTranscriptionSessionCreateRequestGAType.transcription;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeTranscriptionSessionCreateRequestGAType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeTranscriptionSessionCreateRequestGAType.transcription: return 'transcription';
+      case RealtimeTranscriptionSessionCreateRequestGAType.transcription:
+        return 'transcription';
     }
   }
 
@@ -53,69 +60,80 @@ enum RealtimeTranscriptionSessionCreateRequestGAType {
 
 /// Required enumerated value serialized in the `modalities[]` wire field.
 final class RealtimeTranscriptionSessionCreateResponseModalitiesItem {
-
   final String value;
 
   const RealtimeTranscriptionSessionCreateResponseModalitiesItem._(this.value);
 
-  factory RealtimeTranscriptionSessionCreateResponseModalitiesItem.fromJson(String value) =>
-    RealtimeTranscriptionSessionCreateResponseModalitiesItem._(value);
+  factory RealtimeTranscriptionSessionCreateResponseModalitiesItem.fromJson(
+          String value) =>
+      RealtimeTranscriptionSessionCreateResponseModalitiesItem._(value);
 
-  static const text = RealtimeTranscriptionSessionCreateResponseModalitiesItem._('text');
-  static const audio = RealtimeTranscriptionSessionCreateResponseModalitiesItem._('audio');
+  static const text =
+      RealtimeTranscriptionSessionCreateResponseModalitiesItem._('text');
+  static const audio =
+      RealtimeTranscriptionSessionCreateResponseModalitiesItem._('audio');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is RealtimeTranscriptionSessionCreateResponseModalitiesItem && other.value == value;
+      other is RealtimeTranscriptionSessionCreateResponseModalitiesItem &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `include[]` wire field.
 final class RealtimeTranscriptionSessionCreateResponseGAIncludeItem {
-
   final String value;
 
   const RealtimeTranscriptionSessionCreateResponseGAIncludeItem._(this.value);
 
-  factory RealtimeTranscriptionSessionCreateResponseGAIncludeItem.fromJson(String value) =>
-    RealtimeTranscriptionSessionCreateResponseGAIncludeItem._(value);
+  factory RealtimeTranscriptionSessionCreateResponseGAIncludeItem.fromJson(
+          String value) =>
+      RealtimeTranscriptionSessionCreateResponseGAIncludeItem._(value);
 
-  static const itemInputAudioTranscriptionLogprobs = RealtimeTranscriptionSessionCreateResponseGAIncludeItem._(
-    'item.input_audio_transcription.logprobs'
-  );
+  static const itemInputAudioTranscriptionLogprobs =
+      RealtimeTranscriptionSessionCreateResponseGAIncludeItem._(
+          'item.input_audio_transcription.logprobs');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is RealtimeTranscriptionSessionCreateResponseGAIncludeItem && other.value == value;
+      other is RealtimeTranscriptionSessionCreateResponseGAIncludeItem &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of session. Always `transcription` for transcription sessions.
 enum RealtimeTranscriptionSessionCreateResponseGAType {
   transcription;
 
-  static RealtimeTranscriptionSessionCreateResponseGAType fromJson(String value) {
+  static RealtimeTranscriptionSessionCreateResponseGAType fromJson(
+      String value) {
     switch (value) {
-      case 'transcription': return RealtimeTranscriptionSessionCreateResponseGAType.transcription;
-      default: throw ArgumentError('Unknown RealtimeTranscriptionSessionCreateResponseGAType: $value');
+      case 'transcription':
+        return RealtimeTranscriptionSessionCreateResponseGAType.transcription;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeTranscriptionSessionCreateResponseGAType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeTranscriptionSessionCreateResponseGAType.transcription: return 'transcription';
+      case RealtimeTranscriptionSessionCreateResponseGAType.transcription:
+        return 'transcription';
     }
   }
 
@@ -127,16 +145,23 @@ enum RealtimeTranscriptionSessionCreateResponseGAType {
 enum RealtimeTranslationClientEventInputAudioBufferAppendType {
   sessionInputAudioBufferAppend;
 
-  static RealtimeTranslationClientEventInputAudioBufferAppendType fromJson(String value) {
+  static RealtimeTranslationClientEventInputAudioBufferAppendType fromJson(
+      String value) {
     switch (value) {
-      case 'session.input_audio_buffer.append': return RealtimeTranslationClientEventInputAudioBufferAppendType.sessionInputAudioBufferAppend;
-      default: throw ArgumentError('Unknown RealtimeTranslationClientEventInputAudioBufferAppendType: $value');
+      case 'session.input_audio_buffer.append':
+        return RealtimeTranslationClientEventInputAudioBufferAppendType
+            .sessionInputAudioBufferAppend;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeTranslationClientEventInputAudioBufferAppendType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeTranslationClientEventInputAudioBufferAppendType.sessionInputAudioBufferAppend: return 'session.input_audio_buffer.append';
+      case RealtimeTranslationClientEventInputAudioBufferAppendType
+            .sessionInputAudioBufferAppend:
+        return 'session.input_audio_buffer.append';
     }
   }
 
@@ -150,14 +175,18 @@ enum RealtimeTranslationClientEventSessionCloseType {
 
   static RealtimeTranslationClientEventSessionCloseType fromJson(String value) {
     switch (value) {
-      case 'session.close': return RealtimeTranslationClientEventSessionCloseType.sessionClose;
-      default: throw ArgumentError('Unknown RealtimeTranslationClientEventSessionCloseType: $value');
+      case 'session.close':
+        return RealtimeTranslationClientEventSessionCloseType.sessionClose;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeTranslationClientEventSessionCloseType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeTranslationClientEventSessionCloseType.sessionClose: return 'session.close';
+      case RealtimeTranslationClientEventSessionCloseType.sessionClose:
+        return 'session.close';
     }
   }
 
@@ -169,16 +198,21 @@ enum RealtimeTranslationClientEventSessionCloseType {
 enum RealtimeTranslationClientEventSessionUpdateType {
   sessionUpdate;
 
-  static RealtimeTranslationClientEventSessionUpdateType fromJson(String value) {
+  static RealtimeTranslationClientEventSessionUpdateType fromJson(
+      String value) {
     switch (value) {
-      case 'session.update': return RealtimeTranslationClientEventSessionUpdateType.sessionUpdate;
-      default: throw ArgumentError('Unknown RealtimeTranslationClientEventSessionUpdateType: $value');
+      case 'session.update':
+        return RealtimeTranslationClientEventSessionUpdateType.sessionUpdate;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeTranslationClientEventSessionUpdateType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeTranslationClientEventSessionUpdateType.sessionUpdate: return 'session.update';
+      case RealtimeTranslationClientEventSessionUpdateType.sessionUpdate:
+        return 'session.update';
     }
   }
 
@@ -189,42 +223,52 @@ enum RealtimeTranslationClientEventSessionUpdateType {
 /// The anchor point for the client secret expiration, meaning that `seconds` will be added to the `created_at` time of
 /// the client secret to produce an expiration timestamp. Only `created_at` is currently supported.
 final class RealtimeTranslationClientSecretCreateRequestExpiresAfterAnchor {
-
   final String value;
 
-  const RealtimeTranslationClientSecretCreateRequestExpiresAfterAnchor._(this.value);
+  const RealtimeTranslationClientSecretCreateRequestExpiresAfterAnchor._(
+      this.value);
 
-  factory RealtimeTranslationClientSecretCreateRequestExpiresAfterAnchor.fromJson(String value) =>
-    RealtimeTranslationClientSecretCreateRequestExpiresAfterAnchor._(value);
+  factory RealtimeTranslationClientSecretCreateRequestExpiresAfterAnchor.fromJson(
+          String value) =>
+      RealtimeTranslationClientSecretCreateRequestExpiresAfterAnchor._(value);
 
-  static const createdAt = RealtimeTranslationClientSecretCreateRequestExpiresAfterAnchor._('created_at');
+  static const createdAt =
+      RealtimeTranslationClientSecretCreateRequestExpiresAfterAnchor._(
+          'created_at');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is RealtimeTranslationClientSecretCreateRequestExpiresAfterAnchor && other.value == value;
+      other is RealtimeTranslationClientSecretCreateRequestExpiresAfterAnchor &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The event type, must be `session.closed`.
 enum RealtimeTranslationServerEventSessionClosedType {
   sessionClosed;
 
-  static RealtimeTranslationServerEventSessionClosedType fromJson(String value) {
+  static RealtimeTranslationServerEventSessionClosedType fromJson(
+      String value) {
     switch (value) {
-      case 'session.closed': return RealtimeTranslationServerEventSessionClosedType.sessionClosed;
-      default: throw ArgumentError('Unknown RealtimeTranslationServerEventSessionClosedType: $value');
+      case 'session.closed':
+        return RealtimeTranslationServerEventSessionClosedType.sessionClosed;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeTranslationServerEventSessionClosedType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeTranslationServerEventSessionClosedType.sessionClosed: return 'session.closed';
+      case RealtimeTranslationServerEventSessionClosedType.sessionClosed:
+        return 'session.closed';
     }
   }
 
@@ -236,16 +280,21 @@ enum RealtimeTranslationServerEventSessionClosedType {
 enum RealtimeTranslationServerEventSessionCreatedType {
   sessionCreated;
 
-  static RealtimeTranslationServerEventSessionCreatedType fromJson(String value) {
+  static RealtimeTranslationServerEventSessionCreatedType fromJson(
+      String value) {
     switch (value) {
-      case 'session.created': return RealtimeTranslationServerEventSessionCreatedType.sessionCreated;
-      default: throw ArgumentError('Unknown RealtimeTranslationServerEventSessionCreatedType: $value');
+      case 'session.created':
+        return RealtimeTranslationServerEventSessionCreatedType.sessionCreated;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeTranslationServerEventSessionCreatedType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeTranslationServerEventSessionCreatedType.sessionCreated: return 'session.created';
+      case RealtimeTranslationServerEventSessionCreatedType.sessionCreated:
+        return 'session.created';
     }
   }
 
@@ -257,16 +306,23 @@ enum RealtimeTranslationServerEventSessionCreatedType {
 enum RealtimeTranslationServerEventSessionInputTranscriptDeltaType {
   sessionInputTranscriptDelta;
 
-  static RealtimeTranslationServerEventSessionInputTranscriptDeltaType fromJson(String value) {
+  static RealtimeTranslationServerEventSessionInputTranscriptDeltaType fromJson(
+      String value) {
     switch (value) {
-      case 'session.input_transcript.delta': return RealtimeTranslationServerEventSessionInputTranscriptDeltaType.sessionInputTranscriptDelta;
-      default: throw ArgumentError('Unknown RealtimeTranslationServerEventSessionInputTranscriptDeltaType: $value');
+      case 'session.input_transcript.delta':
+        return RealtimeTranslationServerEventSessionInputTranscriptDeltaType
+            .sessionInputTranscriptDelta;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeTranslationServerEventSessionInputTranscriptDeltaType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeTranslationServerEventSessionInputTranscriptDeltaType.sessionInputTranscriptDelta: return 'session.input_transcript.delta';
+      case RealtimeTranslationServerEventSessionInputTranscriptDeltaType
+            .sessionInputTranscriptDelta:
+        return 'session.input_transcript.delta';
     }
   }
 
@@ -276,24 +332,28 @@ enum RealtimeTranslationServerEventSessionInputTranscriptDeltaType {
 
 /// Audio encoding for `delta`.
 final class RealtimeTranslationServerEventSessionOutputAudioDeltaFormat {
-
   final String value;
 
-  const RealtimeTranslationServerEventSessionOutputAudioDeltaFormat._(this.value);
+  const RealtimeTranslationServerEventSessionOutputAudioDeltaFormat._(
+      this.value);
 
-  factory RealtimeTranslationServerEventSessionOutputAudioDeltaFormat.fromJson(String value) =>
-    RealtimeTranslationServerEventSessionOutputAudioDeltaFormat._(value);
+  factory RealtimeTranslationServerEventSessionOutputAudioDeltaFormat.fromJson(
+          String value) =>
+      RealtimeTranslationServerEventSessionOutputAudioDeltaFormat._(value);
 
-  static const pcm16 = RealtimeTranslationServerEventSessionOutputAudioDeltaFormat._('pcm16');
+  static const pcm16 =
+      RealtimeTranslationServerEventSessionOutputAudioDeltaFormat._('pcm16');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is RealtimeTranslationServerEventSessionOutputAudioDeltaFormat && other.value == value;
+      other is RealtimeTranslationServerEventSessionOutputAudioDeltaFormat &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

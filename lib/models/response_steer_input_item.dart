@@ -10,49 +10,59 @@ sealed class ResponseSteerInputItem extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = UserMessageItemParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ResponseSteerInputItemUserMessageParam(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ResponseSteerInputItemUserMessageParam(value);
+        }
       } catch (_) {}
       try {
         final value = FunctionCallOutputItemParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ResponseSteerInputItemFunctionCallOutputParam(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ResponseSteerInputItemFunctionCallOutputParam(value);
+        }
       } catch (_) {}
     }
     try {
-      return ResponseSteerInputItemUserMessageParam(UserMessageItemParam.fromJson(json as Map<String, dynamic>));
+      return ResponseSteerInputItemUserMessageParam(
+          UserMessageItemParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponseSteerInputItemFunctionCallOutputParam(
-        FunctionCallOutputItemParam.fromJson(json as Map<String, dynamic>)
-      );
+          FunctionCallOutputItemParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "message",
-        "function_call_output",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "message",
+          "function_call_output",
+        }.contains(json["type"])) {
       return UnknownResponseSteerInputItem(json);
     }
     throw FormatException("No variant matched for ResponseSteerInputItem");
   }
 }
 
-final class ResponseSteerInputItemUserMessageParam extends ResponseSteerInputItem {
+final class ResponseSteerInputItemUserMessageParam
+    extends ResponseSteerInputItem {
   final UserMessageItemParam value;
   const ResponseSteerInputItemUserMessageParam(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ResponseSteerInputItemFunctionCallOutputParam extends ResponseSteerInputItem {
+final class ResponseSteerInputItemFunctionCallOutputParam
+    extends ResponseSteerInputItem {
   final FunctionCallOutputItemParam value;
   const ResponseSteerInputItemFunctionCallOutputParam(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [ResponseSteerInputItem] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownResponseSteerInputItem extends ResponseSteerInputItem {
   final Map<String, dynamic> raw;
   const UnknownResponseSteerInputItem(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

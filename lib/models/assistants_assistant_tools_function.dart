@@ -8,35 +8,51 @@ part of 'assistants_assistant.dart';
 class AssistantToolsFunction implements SdkJsonModel {
   /// The type of tool being defined: `function`
   final AssistantToolsFunctionType type;
+
   /// Required object value serialized in the `function` wire field.
   final FunctionObject function;
 
   const AssistantToolsFunction({required this.type, required this.function});
 
-  AssistantToolsFunction Function({AssistantToolsFunctionType type, FunctionObject function}) get copyWith => _copyWith;
+  AssistantToolsFunction Function(
+      {AssistantToolsFunctionType type,
+      FunctionObject function}) get copyWith => _copyWith;
 
   AssistantToolsFunction _copyWith({
     Object? type = sdkOmittedValue,
     Object? function = sdkOmittedValue,
-  }) => AssistantToolsFunction(
-    type: identical(type, sdkOmittedValue) ? this.type : type as AssistantToolsFunctionType,
-    function: identical(function, sdkOmittedValue) ? this.function : function as FunctionObject,
-  );
+  }) =>
+      AssistantToolsFunction(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as AssistantToolsFunctionType,
+        function: identical(function, sdkOmittedValue)
+            ? this.function
+            : function as FunctionObject,
+      );
 
-  factory AssistantToolsFunction.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AssistantToolsFunction(
-    type: sdkRequired<AssistantToolsFunctionType>(
-      json['type'] != null ? AssistantToolsFunctionType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    function: sdkRequired<FunctionObject>(
-      json['function'] != null ? FunctionObject.fromJson(json['function'] as Map<String, dynamic>) : null,
-      'function',
-    ),
-  ), json);
+  factory AssistantToolsFunction.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AssistantToolsFunction(
+            type: sdkRequired<AssistantToolsFunctionType>(
+              json['type'] != null
+                  ? AssistantToolsFunctionType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            function: sdkRequired<FunctionObject>(
+              json['function'] != null
+                  ? FunctionObject.fromJson(
+                      json['function'] as Map<String, dynamic>)
+                  : null,
+              'function',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'function': function.toJson(),
-  };
+        'type': type.toJson(),
+        'function': function.toJson(),
+      };
 }

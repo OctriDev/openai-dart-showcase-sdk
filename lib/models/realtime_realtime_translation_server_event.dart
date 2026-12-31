@@ -10,135 +10,176 @@ sealed class RealtimeTranslationServerEvent extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = RealtimeServerEventError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RealtimeTranslationServerEventError(value); }
-      } catch (_) {}
-      try {
-        final value = RealtimeTranslationServerEventSessionCreated.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RealtimeTranslationServerEventSessionCreatedModel(value); }
-      } catch (_) {}
-      try {
-        final value = RealtimeTranslationServerEventSessionUpdated.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RealtimeTranslationServerEventSessionUpdatedModel(value); }
-      } catch (_) {}
-      try {
-        final value = RealtimeTranslationServerEventSessionClosed.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RealtimeTranslationServerEventSessionClosedModel(value); }
-      } catch (_) {}
-      try {
-        final value = RealtimeTranslationServerEventSessionInputTranscriptDelta.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return RealtimeTranslationServerEventSessionInputTranscriptDeltaModel(value);
+          return RealtimeTranslationServerEventError(value);
         }
       } catch (_) {}
       try {
-        final value = RealtimeTranslationServerEventSessionOutputTranscriptDelta.fromJson(json);
+        final value =
+            RealtimeTranslationServerEventSessionCreated.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return RealtimeTranslationServerEventSessionOutputTranscriptDeltaModel(value);
+          return RealtimeTranslationServerEventSessionCreatedModel(value);
         }
       } catch (_) {}
       try {
-        final value = RealtimeTranslationServerEventSessionOutputAudioDelta.fromJson(json);
+        final value =
+            RealtimeTranslationServerEventSessionUpdated.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return RealtimeTranslationServerEventSessionOutputAudioDeltaModel(value);
+          return RealtimeTranslationServerEventSessionUpdatedModel(value);
+        }
+      } catch (_) {}
+      try {
+        final value =
+            RealtimeTranslationServerEventSessionClosed.fromJson(json);
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RealtimeTranslationServerEventSessionClosedModel(value);
+        }
+      } catch (_) {}
+      try {
+        final value =
+            RealtimeTranslationServerEventSessionInputTranscriptDelta.fromJson(
+                json);
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RealtimeTranslationServerEventSessionInputTranscriptDeltaModel(
+              value);
+        }
+      } catch (_) {}
+      try {
+        final value =
+            RealtimeTranslationServerEventSessionOutputTranscriptDelta.fromJson(
+                json);
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RealtimeTranslationServerEventSessionOutputTranscriptDeltaModel(
+              value);
+        }
+      } catch (_) {}
+      try {
+        final value =
+            RealtimeTranslationServerEventSessionOutputAudioDelta.fromJson(
+                json);
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RealtimeTranslationServerEventSessionOutputAudioDeltaModel(
+              value);
         }
       } catch (_) {}
     }
     try {
-      return RealtimeTranslationServerEventError(RealtimeServerEventError.fromJson(json as Map<String, dynamic>));
+      return RealtimeTranslationServerEventError(
+          RealtimeServerEventError.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return RealtimeTranslationServerEventSessionCreatedModel(
-        RealtimeTranslationServerEventSessionCreated.fromJson(json as Map<String, dynamic>)
-      );
+          RealtimeTranslationServerEventSessionCreated.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return RealtimeTranslationServerEventSessionUpdatedModel(
-        RealtimeTranslationServerEventSessionUpdated.fromJson(json as Map<String, dynamic>)
-      );
+          RealtimeTranslationServerEventSessionUpdated.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return RealtimeTranslationServerEventSessionClosedModel(
-        RealtimeTranslationServerEventSessionClosed.fromJson(json as Map<String, dynamic>)
-      );
+          RealtimeTranslationServerEventSessionClosed.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return RealtimeTranslationServerEventSessionInputTranscriptDeltaModel(
-        RealtimeTranslationServerEventSessionInputTranscriptDelta.fromJson(json as Map<String, dynamic>)
-      );
+          RealtimeTranslationServerEventSessionInputTranscriptDelta.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return RealtimeTranslationServerEventSessionOutputTranscriptDeltaModel(
-        RealtimeTranslationServerEventSessionOutputTranscriptDelta.fromJson(json as Map<String, dynamic>)
-      );
+          RealtimeTranslationServerEventSessionOutputTranscriptDelta.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return RealtimeTranslationServerEventSessionOutputAudioDeltaModel(
-        RealtimeTranslationServerEventSessionOutputAudioDelta.fromJson(json as Map<String, dynamic>)
-      );
+          RealtimeTranslationServerEventSessionOutputAudioDelta.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "error",
-        "session.created",
-        "session.updated",
-        "session.closed",
-        "session.input_transcript.delta",
-        "session.output_transcript.delta",
-        "session.output_audio.delta",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "error",
+          "session.created",
+          "session.updated",
+          "session.closed",
+          "session.input_transcript.delta",
+          "session.output_transcript.delta",
+          "session.output_audio.delta",
+        }.contains(json["type"])) {
       return UnknownRealtimeTranslationServerEvent(json);
     }
-    throw FormatException("No variant matched for RealtimeTranslationServerEvent");
+    throw FormatException(
+        "No variant matched for RealtimeTranslationServerEvent");
   }
 }
 
-final class RealtimeTranslationServerEventError extends RealtimeTranslationServerEvent {
+final class RealtimeTranslationServerEventError
+    extends RealtimeTranslationServerEvent {
   final RealtimeServerEventError value;
   const RealtimeTranslationServerEventError(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RealtimeTranslationServerEventSessionCreatedModel extends RealtimeTranslationServerEvent {
+final class RealtimeTranslationServerEventSessionCreatedModel
+    extends RealtimeTranslationServerEvent {
   final RealtimeTranslationServerEventSessionCreated value;
   const RealtimeTranslationServerEventSessionCreatedModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RealtimeTranslationServerEventSessionUpdatedModel extends RealtimeTranslationServerEvent {
+final class RealtimeTranslationServerEventSessionUpdatedModel
+    extends RealtimeTranslationServerEvent {
   final RealtimeTranslationServerEventSessionUpdated value;
   const RealtimeTranslationServerEventSessionUpdatedModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RealtimeTranslationServerEventSessionClosedModel extends RealtimeTranslationServerEvent {
+final class RealtimeTranslationServerEventSessionClosedModel
+    extends RealtimeTranslationServerEvent {
   final RealtimeTranslationServerEventSessionClosed value;
   const RealtimeTranslationServerEventSessionClosedModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RealtimeTranslationServerEventSessionInputTranscriptDeltaModel extends RealtimeTranslationServerEvent {
+final class RealtimeTranslationServerEventSessionInputTranscriptDeltaModel
+    extends RealtimeTranslationServerEvent {
   final RealtimeTranslationServerEventSessionInputTranscriptDelta value;
-  const RealtimeTranslationServerEventSessionInputTranscriptDeltaModel(this.value);
-  @override Object? toJson() => value.toJson();
+  const RealtimeTranslationServerEventSessionInputTranscriptDeltaModel(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RealtimeTranslationServerEventSessionOutputTranscriptDeltaModel extends RealtimeTranslationServerEvent {
+final class RealtimeTranslationServerEventSessionOutputTranscriptDeltaModel
+    extends RealtimeTranslationServerEvent {
   final RealtimeTranslationServerEventSessionOutputTranscriptDelta value;
-  const RealtimeTranslationServerEventSessionOutputTranscriptDeltaModel(this.value);
-  @override Object? toJson() => value.toJson();
+  const RealtimeTranslationServerEventSessionOutputTranscriptDeltaModel(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RealtimeTranslationServerEventSessionOutputAudioDeltaModel extends RealtimeTranslationServerEvent {
+final class RealtimeTranslationServerEventSessionOutputAudioDeltaModel
+    extends RealtimeTranslationServerEvent {
   final RealtimeTranslationServerEventSessionOutputAudioDelta value;
   const RealtimeTranslationServerEventSessionOutputAudioDeltaModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [RealtimeTranslationServerEvent] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownRealtimeTranslationServerEvent extends RealtimeTranslationServerEvent {
+final class UnknownRealtimeTranslationServerEvent
+    extends RealtimeTranslationServerEvent {
   final Map<String, dynamic> raw;
   const UnknownRealtimeTranslationServerEvent(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

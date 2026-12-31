@@ -13,16 +13,20 @@ class ModifyCertificateRequest implements SdkJsonModel {
 
   ModifyCertificateRequest Function({String? name}) get copyWith => _copyWith;
 
-  ModifyCertificateRequest _copyWith({Object? name = sdkOmittedValue}) => ModifyCertificateRequest(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-  );
+  ModifyCertificateRequest _copyWith({Object? name = sdkOmittedValue}) =>
+      ModifyCertificateRequest(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+      );
 
-  factory ModifyCertificateRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ModifyCertificateRequest(
-    name: json['name'] as String?,
-  ), json);
+  factory ModifyCertificateRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ModifyCertificateRequest(
+            name: json['name'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-  };
+        if (name case final value?) 'name': value,
+      };
 }

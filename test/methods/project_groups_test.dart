@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_openai/octridev_openai.dart';
-import 'package:octridev_openai/methods/project_groups.dart' as project_groups_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_openai/methods/project_groups.dart'
+    as project_groups_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -24,7 +26,8 @@ void main() {
       final example = MethodExample('addProjectGroup', '400');
       await example.expectError(
         400,
-        () => project_groups_methods.addProjectGroup(config, projectId: 'project-1', groupId: 'group-1', role: 'role'),
+        () => project_groups_methods.addProjectGroup(config,
+            projectId: 'project-1', groupId: 'group-1', role: 'role'),
       );
     });
 
@@ -40,7 +43,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listProjectGroups answers 400 with its declared error body', () async {
+    test('listProjectGroups answers 400 with its declared error body',
+        () async {
       final example = MethodExample('listProjectGroups', '400');
       await example.expectError(
         400,
@@ -64,11 +68,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('removeProjectGroup answers 400 with its declared error body', () async {
+    test('removeProjectGroup answers 400 with its declared error body',
+        () async {
       final example = MethodExample('removeProjectGroup', '400');
       await example.expectError(
         400,
-        () => project_groups_methods.removeProjectGroup(config, projectId: 'project-1', groupId: 'group-1'),
+        () => project_groups_methods.removeProjectGroup(config,
+            projectId: 'project-1', groupId: 'group-1'),
       );
     });
 
@@ -83,7 +89,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('retrieveProjectGroup answers 400 with its declared error body', () async {
+    test('retrieveProjectGroup answers 400 with its declared error body',
+        () async {
       final example = MethodExample('retrieveProjectGroup', '400');
       await example.expectError(
         400,

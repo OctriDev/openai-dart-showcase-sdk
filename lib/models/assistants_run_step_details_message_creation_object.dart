@@ -5,39 +5,50 @@ part of 'assistants_run.dart';
 
 // assistants_run domain models
 /// Required object value serialized in the `message_creation` wire field.
-class RunStepDetailsMessageCreationObjectMessageCreation implements SdkJsonModel {
+class RunStepDetailsMessageCreationObjectMessageCreation
+    implements SdkJsonModel {
   /// The ID of the message that was created by this run step.
   final String messageId;
 
-  const RunStepDetailsMessageCreationObjectMessageCreation({required this.messageId});
+  const RunStepDetailsMessageCreationObjectMessageCreation(
+      {required this.messageId});
 
-  RunStepDetailsMessageCreationObjectMessageCreation Function({String messageId}) get copyWith => _copyWith;
+  RunStepDetailsMessageCreationObjectMessageCreation Function(
+      {String messageId}) get copyWith => _copyWith;
 
   RunStepDetailsMessageCreationObjectMessageCreation _copyWith(
-    {Object? messageId = sdkOmittedValue}
-  ) => RunStepDetailsMessageCreationObjectMessageCreation(
-    messageId: identical(messageId, sdkOmittedValue) ? this.messageId : messageId as String,
-  );
+          {Object? messageId = sdkOmittedValue}) =>
+      RunStepDetailsMessageCreationObjectMessageCreation(
+        messageId: identical(messageId, sdkOmittedValue)
+            ? this.messageId
+            : messageId as String,
+      );
 
-  factory RunStepDetailsMessageCreationObjectMessageCreation.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RunStepDetailsMessageCreationObjectMessageCreation(
-    messageId: sdkRequired<String>(json['message_id'] as String?, 'message_id'),
-  ), json);
+  factory RunStepDetailsMessageCreationObjectMessageCreation.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RunStepDetailsMessageCreationObjectMessageCreation(
+            messageId: sdkRequired<String>(
+                json['message_id'] as String?, 'message_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'message_id': messageId,
-  };
+        'message_id': messageId,
+      };
 }
 
 /// Details of the message creation by the run step.
 class RunStepDetailsMessageCreationObject implements SdkJsonModel {
   /// Always `message_creation`.
   final RunStepDetailsMessageCreationObjectType type;
+
   /// Required object value serialized in the `message_creation` wire field.
   final RunStepDetailsMessageCreationObjectMessageCreation messageCreation;
 
-  const RunStepDetailsMessageCreationObject({required this.type, required this.messageCreation});
+  const RunStepDetailsMessageCreationObject(
+      {required this.type, required this.messageCreation});
 
   RunStepDetailsMessageCreationObject Function({
     RunStepDetailsMessageCreationObjectType type,
@@ -47,31 +58,45 @@ class RunStepDetailsMessageCreationObject implements SdkJsonModel {
   RunStepDetailsMessageCreationObject _copyWith({
     Object? type = sdkOmittedValue,
     Object? messageCreation = sdkOmittedValue,
-  }) => RunStepDetailsMessageCreationObject(
-    type: identical(type, sdkOmittedValue) ? this.type : type as RunStepDetailsMessageCreationObjectType,
-    messageCreation: identical(
-      messageCreation,
-      sdkOmittedValue,
-    ) ? this.messageCreation : messageCreation as RunStepDetailsMessageCreationObjectMessageCreation,
-  );
+  }) =>
+      RunStepDetailsMessageCreationObject(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RunStepDetailsMessageCreationObjectType,
+        messageCreation: identical(
+          messageCreation,
+          sdkOmittedValue,
+        )
+            ? this.messageCreation
+            : messageCreation
+                as RunStepDetailsMessageCreationObjectMessageCreation,
+      );
 
-  factory RunStepDetailsMessageCreationObject.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RunStepDetailsMessageCreationObject(
-    type: sdkRequired<RunStepDetailsMessageCreationObjectType>(
-      json['type'] != null ? RunStepDetailsMessageCreationObjectType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    messageCreation: sdkRequired<RunStepDetailsMessageCreationObjectMessageCreation>(
-      json['message_creation'] != null ? RunStepDetailsMessageCreationObjectMessageCreation.fromJson(
-        json['message_creation'] as Map<String, dynamic>
-      ) : null,
-      'message_creation',
-    ),
-  ), json);
+  factory RunStepDetailsMessageCreationObject.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RunStepDetailsMessageCreationObject(
+            type: sdkRequired<RunStepDetailsMessageCreationObjectType>(
+              json['type'] != null
+                  ? RunStepDetailsMessageCreationObjectType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            messageCreation:
+                sdkRequired<RunStepDetailsMessageCreationObjectMessageCreation>(
+              json['message_creation'] != null
+                  ? RunStepDetailsMessageCreationObjectMessageCreation.fromJson(
+                      json['message_creation'] as Map<String, dynamic>)
+                  : null,
+              'message_creation',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'message_creation': messageCreation.toJson(),
-  };
+        'type': type.toJson(),
+        'message_creation': messageCreation.toJson(),
+      };
 }

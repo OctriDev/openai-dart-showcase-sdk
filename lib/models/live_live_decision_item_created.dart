@@ -8,14 +8,21 @@ part of 'live_live_decision.dart';
 class LiveDecisionItemCreated implements SdkJsonModel {
   /// The unique ID of the Live server event.
   final String eventId;
+
   /// The event_id of the client command associated with this server event, when supplied.
   final String? clientEventId;
+
   /// Required enumerated value serialized in the `type` wire field.
   final LiveDecisionItemCreatedType type;
+
   /// Required object value serialized in the `item` wire field.
   final LiveDecisionStoredInputItemParam item;
 
-  const LiveDecisionItemCreated({required this.eventId, this.clientEventId, required this.type, required this.item});
+  const LiveDecisionItemCreated(
+      {required this.eventId,
+      this.clientEventId,
+      required this.type,
+      required this.item});
 
   LiveDecisionItemCreated Function({
     String eventId,
@@ -29,31 +36,49 @@ class LiveDecisionItemCreated implements SdkJsonModel {
     Object? clientEventId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? item = sdkOmittedValue,
-  }) => LiveDecisionItemCreated(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String,
-    clientEventId: identical(clientEventId, sdkOmittedValue) ? this.clientEventId : clientEventId as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveDecisionItemCreatedType,
-    item: identical(item, sdkOmittedValue) ? this.item : item as LiveDecisionStoredInputItemParam,
-  );
+  }) =>
+      LiveDecisionItemCreated(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String,
+        clientEventId: identical(clientEventId, sdkOmittedValue)
+            ? this.clientEventId
+            : clientEventId as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveDecisionItemCreatedType,
+        item: identical(item, sdkOmittedValue)
+            ? this.item
+            : item as LiveDecisionStoredInputItemParam,
+      );
 
-  factory LiveDecisionItemCreated.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveDecisionItemCreated(
-    eventId: sdkRequired<String>(json['event_id'] as String?, 'event_id'),
-    clientEventId: json['client_event_id'] as String?,
-    type: sdkRequired<LiveDecisionItemCreatedType>(
-      json['type'] != null ? LiveDecisionItemCreatedType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    item: sdkRequired<LiveDecisionStoredInputItemParam>(
-      json['item'] != null ? LiveDecisionStoredInputItemParam.fromJson(json['item'] as Map<String, dynamic>) : null,
-      'item',
-    ),
-  ), json);
+  factory LiveDecisionItemCreated.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveDecisionItemCreated(
+            eventId:
+                sdkRequired<String>(json['event_id'] as String?, 'event_id'),
+            clientEventId: json['client_event_id'] as String?,
+            type: sdkRequired<LiveDecisionItemCreatedType>(
+              json['type'] != null
+                  ? LiveDecisionItemCreatedType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            item: sdkRequired<LiveDecisionStoredInputItemParam>(
+              json['item'] != null
+                  ? LiveDecisionStoredInputItemParam.fromJson(
+                      json['item'] as Map<String, dynamic>)
+                  : null,
+              'item',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event_id': eventId,
-    if (clientEventId case final value?) 'client_event_id': value,
-    'type': type.toJson(),
-    'item': item.toJson(),
-  };
+        'event_id': eventId,
+        if (clientEventId case final value?) 'client_event_id': value,
+        'type': type.toJson(),
+        'item': item.toJson(),
+      };
 }

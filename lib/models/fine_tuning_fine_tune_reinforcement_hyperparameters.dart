@@ -9,16 +9,24 @@ class FineTuneReinforcementHyperparameters implements SdkJsonModel {
   /// Number of examples in each batch. A larger batch size means that model parameters are updated less frequently, but
   /// with lower variance.
   final FineTuneReinforcementHyperparametersBatchSize? batchSize;
+
   /// Scaling factor for the learning rate. A smaller learning rate may be useful to avoid overfitting.
-  final FineTuneReinforcementHyperparametersLearningRateMultiplier? learningRateMultiplier;
+  final FineTuneReinforcementHyperparametersLearningRateMultiplier?
+      learningRateMultiplier;
+
   /// The number of epochs to train the model for. An epoch refers to one full cycle through the training dataset.
   final FineTuneReinforcementHyperparametersNEpochs? nEpochs;
+
   /// Level of reasoning effort.
   final FineTuneReinforcementHyperparametersReasoningEffort? reasoningEffort;
+
   /// Multiplier on amount of compute used for exploring search space during training.
-  final FineTuneReinforcementHyperparametersComputeMultiplier? computeMultiplier;
+  final FineTuneReinforcementHyperparametersComputeMultiplier?
+      computeMultiplier;
+
   /// The number of training steps between evaluation runs.
   final FineTuneReinforcementHyperparametersEvalInterval? evalInterval;
+
   /// Number of evaluation samples to generate per training step.
   final FineTuneReinforcementHyperparametersEvalSamples? evalSamples;
 
@@ -34,7 +42,8 @@ class FineTuneReinforcementHyperparameters implements SdkJsonModel {
 
   FineTuneReinforcementHyperparameters Function({
     FineTuneReinforcementHyperparametersBatchSize? batchSize,
-    FineTuneReinforcementHyperparametersLearningRateMultiplier? learningRateMultiplier,
+    FineTuneReinforcementHyperparametersLearningRateMultiplier?
+        learningRateMultiplier,
     FineTuneReinforcementHyperparametersNEpochs? nEpochs,
     FineTuneReinforcementHyperparametersReasoningEffort? reasoningEffort,
     FineTuneReinforcementHyperparametersComputeMultiplier? computeMultiplier,
@@ -50,70 +59,101 @@ class FineTuneReinforcementHyperparameters implements SdkJsonModel {
     Object? computeMultiplier = sdkOmittedValue,
     Object? evalInterval = sdkOmittedValue,
     Object? evalSamples = sdkOmittedValue,
-  }) => FineTuneReinforcementHyperparameters(
-    batchSize: identical(
-      batchSize,
-      sdkOmittedValue,
-    ) ? this.batchSize : batchSize as FineTuneReinforcementHyperparametersBatchSize?,
-    learningRateMultiplier: identical(
-      learningRateMultiplier,
-      sdkOmittedValue,
-    )
-      ? this.learningRateMultiplier
-      : learningRateMultiplier as FineTuneReinforcementHyperparametersLearningRateMultiplier?,
-    nEpochs: identical(
-      nEpochs,
-      sdkOmittedValue,
-    ) ? this.nEpochs : nEpochs as FineTuneReinforcementHyperparametersNEpochs?,
-    reasoningEffort: identical(
-      reasoningEffort,
-      sdkOmittedValue,
-    ) ? this.reasoningEffort : reasoningEffort as FineTuneReinforcementHyperparametersReasoningEffort?,
-    computeMultiplier: identical(
-      computeMultiplier,
-      sdkOmittedValue,
-    ) ? this.computeMultiplier : computeMultiplier as FineTuneReinforcementHyperparametersComputeMultiplier?,
-    evalInterval: identical(
-      evalInterval,
-      sdkOmittedValue,
-    ) ? this.evalInterval : evalInterval as FineTuneReinforcementHyperparametersEvalInterval?,
-    evalSamples: identical(
-      evalSamples,
-      sdkOmittedValue,
-    ) ? this.evalSamples : evalSamples as FineTuneReinforcementHyperparametersEvalSamples?,
-  );
+  }) =>
+      FineTuneReinforcementHyperparameters(
+        batchSize: identical(
+          batchSize,
+          sdkOmittedValue,
+        )
+            ? this.batchSize
+            : batchSize as FineTuneReinforcementHyperparametersBatchSize?,
+        learningRateMultiplier: identical(
+          learningRateMultiplier,
+          sdkOmittedValue,
+        )
+            ? this.learningRateMultiplier
+            : learningRateMultiplier
+                as FineTuneReinforcementHyperparametersLearningRateMultiplier?,
+        nEpochs: identical(
+          nEpochs,
+          sdkOmittedValue,
+        )
+            ? this.nEpochs
+            : nEpochs as FineTuneReinforcementHyperparametersNEpochs?,
+        reasoningEffort: identical(
+          reasoningEffort,
+          sdkOmittedValue,
+        )
+            ? this.reasoningEffort
+            : reasoningEffort
+                as FineTuneReinforcementHyperparametersReasoningEffort?,
+        computeMultiplier: identical(
+          computeMultiplier,
+          sdkOmittedValue,
+        )
+            ? this.computeMultiplier
+            : computeMultiplier
+                as FineTuneReinforcementHyperparametersComputeMultiplier?,
+        evalInterval: identical(
+          evalInterval,
+          sdkOmittedValue,
+        )
+            ? this.evalInterval
+            : evalInterval as FineTuneReinforcementHyperparametersEvalInterval?,
+        evalSamples: identical(
+          evalSamples,
+          sdkOmittedValue,
+        )
+            ? this.evalSamples
+            : evalSamples as FineTuneReinforcementHyperparametersEvalSamples?,
+      );
 
-  factory FineTuneReinforcementHyperparameters.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(FineTuneReinforcementHyperparameters(
-    batchSize: json['batch_size'] != null
-      ? FineTuneReinforcementHyperparametersBatchSize.fromJson(json['batch_size'])
-      : null,
-    learningRateMultiplier: json['learning_rate_multiplier'] != null
-      ? FineTuneReinforcementHyperparametersLearningRateMultiplier.fromJson(json['learning_rate_multiplier'])
-      : null,
-    nEpochs: json['n_epochs'] != null ? FineTuneReinforcementHyperparametersNEpochs.fromJson(json['n_epochs']) : null,
-    reasoningEffort: json['reasoning_effort'] != null
-      ? FineTuneReinforcementHyperparametersReasoningEffort.fromJson(json['reasoning_effort'] as String)
-      : null,
-    computeMultiplier: json['compute_multiplier'] != null
-      ? FineTuneReinforcementHyperparametersComputeMultiplier.fromJson(json['compute_multiplier'])
-      : null,
-    evalInterval: json['eval_interval'] != null
-      ? FineTuneReinforcementHyperparametersEvalInterval.fromJson(json['eval_interval'])
-      : null,
-    evalSamples: json['eval_samples'] != null
-      ? FineTuneReinforcementHyperparametersEvalSamples.fromJson(json['eval_samples'])
-      : null,
-  ), json);
+  factory FineTuneReinforcementHyperparameters.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          FineTuneReinforcementHyperparameters(
+            batchSize: json['batch_size'] != null
+                ? FineTuneReinforcementHyperparametersBatchSize.fromJson(
+                    json['batch_size'])
+                : null,
+            learningRateMultiplier: json['learning_rate_multiplier'] != null
+                ? FineTuneReinforcementHyperparametersLearningRateMultiplier
+                    .fromJson(json['learning_rate_multiplier'])
+                : null,
+            nEpochs: json['n_epochs'] != null
+                ? FineTuneReinforcementHyperparametersNEpochs.fromJson(
+                    json['n_epochs'])
+                : null,
+            reasoningEffort: json['reasoning_effort'] != null
+                ? FineTuneReinforcementHyperparametersReasoningEffort.fromJson(
+                    json['reasoning_effort'] as String)
+                : null,
+            computeMultiplier: json['compute_multiplier'] != null
+                ? FineTuneReinforcementHyperparametersComputeMultiplier
+                    .fromJson(json['compute_multiplier'])
+                : null,
+            evalInterval: json['eval_interval'] != null
+                ? FineTuneReinforcementHyperparametersEvalInterval.fromJson(
+                    json['eval_interval'])
+                : null,
+            evalSamples: json['eval_samples'] != null
+                ? FineTuneReinforcementHyperparametersEvalSamples.fromJson(
+                    json['eval_samples'])
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (batchSize case final value?) 'batch_size': value.toJson(),
-    if (learningRateMultiplier case final value?) 'learning_rate_multiplier': value.toJson(),
-    if (nEpochs case final value?) 'n_epochs': value.toJson(),
-    if (reasoningEffort case final value?) 'reasoning_effort': value.toJson(),
-    if (computeMultiplier case final value?) 'compute_multiplier': value.toJson(),
-    if (evalInterval case final value?) 'eval_interval': value.toJson(),
-    if (evalSamples case final value?) 'eval_samples': value.toJson(),
-  };
+        if (batchSize case final value?) 'batch_size': value.toJson(),
+        if (learningRateMultiplier case final value?)
+          'learning_rate_multiplier': value.toJson(),
+        if (nEpochs case final value?) 'n_epochs': value.toJson(),
+        if (reasoningEffort case final value?)
+          'reasoning_effort': value.toJson(),
+        if (computeMultiplier case final value?)
+          'compute_multiplier': value.toJson(),
+        if (evalInterval case final value?) 'eval_interval': value.toJson(),
+        if (evalSamples case final value?) 'eval_samples': value.toJson(),
+      };
 }

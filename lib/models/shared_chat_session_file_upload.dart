@@ -8,35 +8,53 @@ part of 'shared_chat.dart';
 class ChatSessionFileUpload implements SdkJsonModel {
   /// Indicates if uploads are enabled for the session.
   final bool enabled;
+
   /// Required `integer` value serialized in the `max_file_size` wire field.
   final int? maxFileSize;
+
   /// Required `integer` value serialized in the `max_files` wire field.
   final int? maxFiles;
 
-  const ChatSessionFileUpload({required this.enabled, required this.maxFileSize, required this.maxFiles});
+  const ChatSessionFileUpload(
+      {required this.enabled,
+      required this.maxFileSize,
+      required this.maxFiles});
 
-  ChatSessionFileUpload Function({bool enabled, int? maxFileSize, int? maxFiles}) get copyWith => _copyWith;
+  ChatSessionFileUpload Function(
+      {bool enabled,
+      int? maxFileSize,
+      int? maxFiles}) get copyWith => _copyWith;
 
   ChatSessionFileUpload _copyWith({
     Object? enabled = sdkOmittedValue,
     Object? maxFileSize = sdkOmittedValue,
     Object? maxFiles = sdkOmittedValue,
-  }) => ChatSessionFileUpload(
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool,
-    maxFileSize: identical(maxFileSize, sdkOmittedValue) ? this.maxFileSize : maxFileSize as int?,
-    maxFiles: identical(maxFiles, sdkOmittedValue) ? this.maxFiles : maxFiles as int?,
-  );
+  }) =>
+      ChatSessionFileUpload(
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool,
+        maxFileSize: identical(maxFileSize, sdkOmittedValue)
+            ? this.maxFileSize
+            : maxFileSize as int?,
+        maxFiles: identical(maxFiles, sdkOmittedValue)
+            ? this.maxFiles
+            : maxFiles as int?,
+      );
 
-  factory ChatSessionFileUpload.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ChatSessionFileUpload(
-    enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
-    maxFileSize: (json['max_file_size'] as num?)?.toInt(),
-    maxFiles: (json['max_files'] as num?)?.toInt(),
-  ), json);
+  factory ChatSessionFileUpload.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ChatSessionFileUpload(
+            enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
+            maxFileSize: (json['max_file_size'] as num?)?.toInt(),
+            maxFiles: (json['max_files'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'enabled': enabled,
-    'max_file_size': maxFileSize,
-    'max_files': maxFiles,
-  };
+        'enabled': enabled,
+        'max_file_size': maxFileSize,
+        'max_files': maxFiles,
+      };
 }

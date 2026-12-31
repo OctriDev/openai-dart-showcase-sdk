@@ -8,18 +8,25 @@ part of 'agents_persisted.dart';
 class PersistedAgentToolResourceMcp implements SdkJsonModel {
   /// The type of the object. Always `mcp`.
   final PersistedAgentToolResourceMcpType type;
+
   /// A label used to identify the MCP server in tool calls.
   final String serverLabel;
+
   /// The vault credential selected for this MCP server, if any.
   final String? credentialId;
+
   /// The credential-free transport used to connect to the MCP server.
   final PersistedMcpTransportResource transport;
+
   /// Metadata included with requests to this MCP server.
   final Map<String, dynamic> requestMetadata;
+
   /// The MCP tools the agent may call, or null when all server tools are allowed.
   final List<String>? allowedTools;
+
   /// Whether this MCP server must initialize before the first turn.
   final bool required_;
+
   /// Where outbound MCP HTTP connections originate.
   final McpConnectionOriginResource connectionOrigin;
 
@@ -54,58 +61,88 @@ class PersistedAgentToolResourceMcp implements SdkJsonModel {
     Object? allowedTools = sdkOmittedValue,
     Object? required_ = sdkOmittedValue,
     Object? connectionOrigin = sdkOmittedValue,
-  }) => PersistedAgentToolResourceMcp(
-    type: identical(type, sdkOmittedValue) ? this.type : type as PersistedAgentToolResourceMcpType,
-    serverLabel: identical(serverLabel, sdkOmittedValue) ? this.serverLabel : serverLabel as String,
-    credentialId: identical(credentialId, sdkOmittedValue) ? this.credentialId : credentialId as String?,
-    transport: identical(transport, sdkOmittedValue) ? this.transport : transport as PersistedMcpTransportResource,
-    requestMetadata: identical(
-      requestMetadata,
-      sdkOmittedValue,
-    ) ? this.requestMetadata : requestMetadata as Map<String, dynamic>,
-    allowedTools: identical(allowedTools, sdkOmittedValue) ? this.allowedTools : allowedTools as List<String>?,
-    required_: identical(required_, sdkOmittedValue) ? this.required_ : required_ as bool,
-    connectionOrigin: identical(
-      connectionOrigin,
-      sdkOmittedValue,
-    ) ? this.connectionOrigin : connectionOrigin as McpConnectionOriginResource,
-  );
+  }) =>
+      PersistedAgentToolResourceMcp(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as PersistedAgentToolResourceMcpType,
+        serverLabel: identical(serverLabel, sdkOmittedValue)
+            ? this.serverLabel
+            : serverLabel as String,
+        credentialId: identical(credentialId, sdkOmittedValue)
+            ? this.credentialId
+            : credentialId as String?,
+        transport: identical(transport, sdkOmittedValue)
+            ? this.transport
+            : transport as PersistedMcpTransportResource,
+        requestMetadata: identical(
+          requestMetadata,
+          sdkOmittedValue,
+        )
+            ? this.requestMetadata
+            : requestMetadata as Map<String, dynamic>,
+        allowedTools: identical(allowedTools, sdkOmittedValue)
+            ? this.allowedTools
+            : allowedTools as List<String>?,
+        required_: identical(required_, sdkOmittedValue)
+            ? this.required_
+            : required_ as bool,
+        connectionOrigin: identical(
+          connectionOrigin,
+          sdkOmittedValue,
+        )
+            ? this.connectionOrigin
+            : connectionOrigin as McpConnectionOriginResource,
+      );
 
   factory PersistedAgentToolResourceMcp.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PersistedAgentToolResourceMcp(
-    type: sdkRequired<PersistedAgentToolResourceMcpType>(
-      json['type'] != null ? PersistedAgentToolResourceMcpType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    serverLabel: sdkRequired<String>(json['server_label'] as String?, 'server_label'),
-    credentialId: json['credential_id'] as String?,
-    transport: sdkRequired<PersistedMcpTransportResource>(
-      json['transport'] != null ? PersistedMcpTransportResource.fromJson(json['transport']) : null,
-      'transport',
-    ),
-    requestMetadata: sdkRequired<Map<String, dynamic>>(
-      json['request_metadata'] == null ? null : json['request_metadata'] as Map<String, dynamic>,
-      'request_metadata',
-    ),
-    allowedTools: (json['allowed_tools'] as List?)?.map((e) => e as String).toList(),
-    required_: sdkRequired<bool>(json['required'] as bool?, 'required'),
-    connectionOrigin: sdkRequired<McpConnectionOriginResource>(
-      json['connection_origin'] != null
-        ? McpConnectionOriginResource.fromJson(json['connection_origin'] as String)
-        : null,
-      'connection_origin',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          PersistedAgentToolResourceMcp(
+            type: sdkRequired<PersistedAgentToolResourceMcpType>(
+              json['type'] != null
+                  ? PersistedAgentToolResourceMcpType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            serverLabel: sdkRequired<String>(
+                json['server_label'] as String?, 'server_label'),
+            credentialId: json['credential_id'] as String?,
+            transport: sdkRequired<PersistedMcpTransportResource>(
+              json['transport'] != null
+                  ? PersistedMcpTransportResource.fromJson(json['transport'])
+                  : null,
+              'transport',
+            ),
+            requestMetadata: sdkRequired<Map<String, dynamic>>(
+              json['request_metadata'] == null
+                  ? null
+                  : json['request_metadata'] as Map<String, dynamic>,
+              'request_metadata',
+            ),
+            allowedTools: (json['allowed_tools'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            required_: sdkRequired<bool>(json['required'] as bool?, 'required'),
+            connectionOrigin: sdkRequired<McpConnectionOriginResource>(
+              json['connection_origin'] != null
+                  ? McpConnectionOriginResource.fromJson(
+                      json['connection_origin'] as String)
+                  : null,
+              'connection_origin',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'server_label': serverLabel,
-    'credential_id': credentialId,
-    'transport': transport.toJson(),
-    'request_metadata': requestMetadata,
-    'allowed_tools': allowedTools,
-    'required': required_,
-    'connection_origin': connectionOrigin.toJson(),
-  };
+        'type': type.toJson(),
+        'server_label': serverLabel,
+        'credential_id': credentialId,
+        'transport': transport.toJson(),
+        'request_metadata': requestMetadata,
+        'allowed_tools': allowedTools,
+        'required': required_,
+        'connection_origin': connectionOrigin.toJson(),
+      };
 }

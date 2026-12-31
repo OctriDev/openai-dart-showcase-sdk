@@ -13,10 +13,12 @@ part of 'realtime_realtime_beta_client.dart';
 class RealtimeBetaClientEventOutputAudioBufferClear implements SdkJsonModel {
   /// The unique ID of the client event used for error handling.
   final String? eventId;
+
   /// The event type, must be `output_audio_buffer.clear`.
   final RealtimeBetaClientEventOutputAudioBufferClearType type;
 
-  const RealtimeBetaClientEventOutputAudioBufferClear({this.eventId, required this.type});
+  const RealtimeBetaClientEventOutputAudioBufferClear(
+      {this.eventId, required this.type});
 
   RealtimeBetaClientEventOutputAudioBufferClear Function({
     String? eventId,
@@ -26,23 +28,35 @@ class RealtimeBetaClientEventOutputAudioBufferClear implements SdkJsonModel {
   RealtimeBetaClientEventOutputAudioBufferClear _copyWith({
     Object? eventId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => RealtimeBetaClientEventOutputAudioBufferClear(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RealtimeBetaClientEventOutputAudioBufferClearType,
-  );
+  }) =>
+      RealtimeBetaClientEventOutputAudioBufferClear(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RealtimeBetaClientEventOutputAudioBufferClearType,
+      );
 
-  factory RealtimeBetaClientEventOutputAudioBufferClear.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeBetaClientEventOutputAudioBufferClear(
-    eventId: json['event_id'] as String?,
-    type: sdkRequired<RealtimeBetaClientEventOutputAudioBufferClearType>(
-      json['type'] != null ? RealtimeBetaClientEventOutputAudioBufferClearType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory RealtimeBetaClientEventOutputAudioBufferClear.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeBetaClientEventOutputAudioBufferClear(
+            eventId: json['event_id'] as String?,
+            type:
+                sdkRequired<RealtimeBetaClientEventOutputAudioBufferClearType>(
+              json['type'] != null
+                  ? RealtimeBetaClientEventOutputAudioBufferClearType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (eventId case final value?) 'event_id': value,
-    'type': type.toJson(),
-  };
+        if (eventId case final value?) 'event_id': value,
+        'type': type.toJson(),
+      };
 }

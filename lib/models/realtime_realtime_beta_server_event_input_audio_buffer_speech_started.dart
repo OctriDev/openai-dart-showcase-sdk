@@ -13,16 +13,20 @@ part of 'realtime_realtime_beta_server.dart';
 /// that will be created when speech stops and will also be included in the
 /// `input_audio_buffer.speech_stopped` event (unless the client manually commits
 /// the audio buffer during VAD activation).
-class RealtimeBetaServerEventInputAudioBufferSpeechStarted implements SdkJsonModel {
+class RealtimeBetaServerEventInputAudioBufferSpeechStarted
+    implements SdkJsonModel {
   /// The unique ID of the server event.
   final String eventId;
+
   /// The event type, must be `input_audio_buffer.speech_started`.
   final RealtimeBetaServerEventInputAudioBufferSpeechStartedType type;
+
   /// Milliseconds from the start of all audio written to the buffer during the
   /// session when speech was first detected. This will correspond to the
   /// beginning of audio sent to the model, and thus includes the
   /// `prefix_padding_ms` configured in the Session.
   final int audioStartMs;
+
   /// The ID of the user message item that will be created when speech stops.
   final String itemId;
 
@@ -45,34 +49,49 @@ class RealtimeBetaServerEventInputAudioBufferSpeechStarted implements SdkJsonMod
     Object? type = sdkOmittedValue,
     Object? audioStartMs = sdkOmittedValue,
     Object? itemId = sdkOmittedValue,
-  }) => RealtimeBetaServerEventInputAudioBufferSpeechStarted(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String,
-    type: identical(
-      type,
-      sdkOmittedValue,
-    ) ? this.type : type as RealtimeBetaServerEventInputAudioBufferSpeechStartedType,
-    audioStartMs: identical(audioStartMs, sdkOmittedValue) ? this.audioStartMs : audioStartMs as int,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-  );
+  }) =>
+      RealtimeBetaServerEventInputAudioBufferSpeechStarted(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String,
+        type: identical(
+          type,
+          sdkOmittedValue,
+        )
+            ? this.type
+            : type as RealtimeBetaServerEventInputAudioBufferSpeechStartedType,
+        audioStartMs: identical(audioStartMs, sdkOmittedValue)
+            ? this.audioStartMs
+            : audioStartMs as int,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+      );
 
-  factory RealtimeBetaServerEventInputAudioBufferSpeechStarted.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeBetaServerEventInputAudioBufferSpeechStarted(
-    eventId: sdkRequired<String>(json['event_id'] as String?, 'event_id'),
-    type: sdkRequired<RealtimeBetaServerEventInputAudioBufferSpeechStartedType>(
-      json['type'] != null
-        ? RealtimeBetaServerEventInputAudioBufferSpeechStartedType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    audioStartMs: sdkRequired<int>((json['audio_start_ms'] as num?)?.toInt(), 'audio_start_ms'),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-  ), json);
+  factory RealtimeBetaServerEventInputAudioBufferSpeechStarted.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeBetaServerEventInputAudioBufferSpeechStarted(
+            eventId:
+                sdkRequired<String>(json['event_id'] as String?, 'event_id'),
+            type: sdkRequired<
+                RealtimeBetaServerEventInputAudioBufferSpeechStartedType>(
+              json['type'] != null
+                  ? RealtimeBetaServerEventInputAudioBufferSpeechStartedType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            audioStartMs: sdkRequired<int>(
+                (json['audio_start_ms'] as num?)?.toInt(), 'audio_start_ms'),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event_id': eventId,
-    'type': type.toJson(),
-    'audio_start_ms': audioStartMs,
-    'item_id': itemId,
-  };
+        'event_id': eventId,
+        'type': type.toJson(),
+        'audio_start_ms': audioStartMs,
+        'item_id': itemId,
+      };
 }

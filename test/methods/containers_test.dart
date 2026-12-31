@@ -5,7 +5,8 @@ import 'dart:convert';
 
 import 'package:octridev_openai/octridev_openai.dart';
 import 'package:octridev_openai/methods/containers.dart' as containers_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -17,7 +18,8 @@ void main() {
         config,
         name: 'Example Name',
         fileIds: ['file_ids'],
-        expiresAfter: CreateContainerBodyExpiresAfter.fromJson({'anchor': 'last_active_at', 'minutes': 1}),
+        expiresAfter: CreateContainerBodyExpiresAfter.fromJson(
+            {'anchor': 'last_active_at', 'minutes': 1}),
         skills: [
           CreateContainerBodySkillsItem.fromJson({
             'type': 'skill_reference',
@@ -26,7 +28,8 @@ void main() {
           })
         ],
         memoryLimit: CreateContainerBodyMemoryLimit.fromJson('1g'),
-        networkPolicy: CreateContainerBodyNetworkPolicy.fromJson({'type': 'disabled'}),
+        networkPolicy:
+            CreateContainerBodyNetworkPolicy.fromJson({'type': 'disabled'}),
       );
       example.expectAnswer(actual);
     });
@@ -39,7 +42,8 @@ void main() {
           config,
           name: 'Example Name',
           fileIds: ['file_ids'],
-          expiresAfter: CreateContainerBodyExpiresAfter.fromJson({'anchor': 'last_active_at', 'minutes': 1}),
+          expiresAfter: CreateContainerBodyExpiresAfter.fromJson(
+              {'anchor': 'last_active_at', 'minutes': 1}),
           skills: [
             CreateContainerBodySkillsItem.fromJson({
               'type': 'skill_reference',
@@ -48,7 +52,8 @@ void main() {
             })
           ],
           memoryLimit: CreateContainerBodyMemoryLimit.fromJson('1g'),
-          networkPolicy: CreateContainerBodyNetworkPolicy.fromJson({'type': 'disabled'}),
+          networkPolicy:
+              CreateContainerBodyNetworkPolicy.fromJson({'type': 'disabled'}),
         ),
       );
     });
@@ -64,7 +69,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('createContainerFile answers 400 with its declared error body', () async {
+    test('createContainerFile answers 400 with its declared error body',
+        () async {
       final example = MethodExample('CreateContainerFile', '400');
       await example.expectError(
         400,
@@ -78,7 +84,8 @@ void main() {
     });
 
     test('createContainerFile', () async {
-      final example = MethodExample('CreateContainerFile', 'multipart/form-data');
+      final example =
+          MethodExample('CreateContainerFile', 'multipart/form-data');
       final actual = await containers_methods.createContainerFile(
         config,
         containerId: 'container-1',
@@ -91,26 +98,33 @@ void main() {
 
     test('deleteContainer', () async {
       final example = MethodExample('DeleteContainer');
-      final actual = await containers_methods.deleteContainer(config, containerId: 'container-1');
+      final actual = await containers_methods.deleteContainer(config,
+          containerId: 'container-1');
       example.expectAnswer(actual);
     });
 
     test('deleteContainer answers 404 with its declared error body', () async {
       final example = MethodExample('DeleteContainer', '404');
-      await example.expectError(404, () => containers_methods.deleteContainer(config, containerId: 'container-1'));
+      await example.expectError(
+          404,
+          () => containers_methods.deleteContainer(config,
+              containerId: 'container-1'));
     });
 
     test('deleteContainerFile', () async {
       final example = MethodExample('DeleteContainerFile');
-      final actual = await containers_methods.deleteContainerFile(config, containerId: 'container-1', fileId: 'file-1');
+      final actual = await containers_methods.deleteContainerFile(config,
+          containerId: 'container-1', fileId: 'file-1');
       example.expectAnswer(actual);
     });
 
-    test('deleteContainerFile answers 404 with its declared error body', () async {
+    test('deleteContainerFile answers 404 with its declared error body',
+        () async {
       final example = MethodExample('DeleteContainerFile', '404');
       await example.expectError(
         404,
-        () => containers_methods.deleteContainerFile(config, containerId: 'container-1', fileId: 'file-1'),
+        () => containers_methods.deleteContainerFile(config,
+            containerId: 'container-1', fileId: 'file-1'),
       );
     });
 
@@ -126,7 +140,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listContainerFiles answers 404 with its declared error body', () async {
+    test('listContainerFiles answers 404 with its declared error body',
+        () async {
       final example = MethodExample('ListContainerFiles', '404');
       await example.expectError(
         404,
@@ -168,13 +183,18 @@ void main() {
 
     test('retrieveContainer', () async {
       final example = MethodExample('RetrieveContainer');
-      final actual = await containers_methods.retrieveContainer(config, containerId: 'container-1');
+      final actual = await containers_methods.retrieveContainer(config,
+          containerId: 'container-1');
       example.expectAnswer(actual);
     });
 
-    test('retrieveContainer answers 404 with its declared error body', () async {
+    test('retrieveContainer answers 404 with its declared error body',
+        () async {
       final example = MethodExample('RetrieveContainer', '404');
-      await example.expectError(404, () => containers_methods.retrieveContainer(config, containerId: 'container-1'));
+      await example.expectError(
+          404,
+          () => containers_methods.retrieveContainer(config,
+              containerId: 'container-1'));
     });
 
     test('retrieveContainerFile', () async {
@@ -187,11 +207,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('retrieveContainerFile answers 404 with its declared error body', () async {
+    test('retrieveContainerFile answers 404 with its declared error body',
+        () async {
       final example = MethodExample('RetrieveContainerFile', '404');
       await example.expectError(
         404,
-        () => containers_methods.retrieveContainerFile(config, containerId: 'container-1', fileId: 'file-1'),
+        () => containers_methods.retrieveContainerFile(config,
+            containerId: 'container-1', fileId: 'file-1'),
       );
     });
 
@@ -204,11 +226,14 @@ void main() {
       expect(actual.length, 12);
     });
 
-    test('retrieveContainerFileContent answers 404 with its declared error body', () async {
+    test(
+        'retrieveContainerFileContent answers 404 with its declared error body',
+        () async {
       final example = MethodExample('RetrieveContainerFileContent', '404');
       await example.expectError(
         404,
-        () => containers_methods.retrieveContainerFileContent(config, containerId: 'container-1', fileId: 'file-1'),
+        () => containers_methods.retrieveContainerFileContent(config,
+            containerId: 'container-1', fileId: 'file-1'),
       );
     });
   });

@@ -10,27 +10,38 @@ class BetaWebSearchToolFilters implements SdkJsonModel {
   /// Subdomains of the provided domains are allowed as well.
   /// Example: `["pubmed.ncbi.nlm.nih.gov"]`
   final List<String>? allowedDomains;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
   const BetaWebSearchToolFilters({this.allowedDomains, this.clear = const {}});
 
-  BetaWebSearchToolFilters Function({List<String>? allowedDomains}) get copyWith => _copyWith;
+  BetaWebSearchToolFilters Function({List<String>? allowedDomains})
+      get copyWith => _copyWith;
 
-  BetaWebSearchToolFilters _copyWith({Object? allowedDomains = sdkOmittedValue}) => BetaWebSearchToolFilters(
-    allowedDomains: identical(allowedDomains, sdkOmittedValue) ? this.allowedDomains : allowedDomains as List<String>?,
-    clear: clear,
-  );
+  BetaWebSearchToolFilters _copyWith(
+          {Object? allowedDomains = sdkOmittedValue}) =>
+      BetaWebSearchToolFilters(
+        allowedDomains: identical(allowedDomains, sdkOmittedValue)
+            ? this.allowedDomains
+            : allowedDomains as List<String>?,
+        clear: clear,
+      );
 
-  factory BetaWebSearchToolFilters.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaWebSearchToolFilters(
-    allowedDomains: (json['allowed_domains'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory BetaWebSearchToolFilters.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaWebSearchToolFilters(
+            allowedDomains: (json['allowed_domains'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'allowed_domains'}),
-    if (allowedDomains case final value?) 'allowed_domains': value,
-  };
+        ...sdkClearedFields(clear, const {'allowed_domains'}),
+        if (allowedDomains case final value?) 'allowed_domains': value,
+      };
 }
 
 /// Search the Internet for sources related to the prompt. Learn more about the
@@ -38,18 +49,23 @@ class BetaWebSearchToolFilters implements SdkJsonModel {
 class BetaWebSearchTool implements SdkJsonModel {
   /// The type of the web search tool. One of `web_search` or `web_search_2025_08_26`.
   final BetaWebSearchToolType type;
+
   /// Allow live internet access for web search. Defaults to true when omitted. When false, the web search tool runs in
   /// offline/cache-only mode and will not fetch new external content.
   final bool? externalWebAccess;
+
   /// Filters for the search.
   final BetaWebSearchToolFilters? filters;
+
   /// The approximate location of the user. If omitted or null, defaults to the
   /// United States. To avoid this fallback, pass `{"type": "approximate"}` without
   /// location fields. To localize results, provide the relevant location fields.
   final BetaWebSearchApproximateLocation? userLocation;
+
   /// High level guidance for the amount of context window space to use for the search. One of `low`, `medium`, or
   /// `high`. `medium` is the default.
   final BetaWebSearchToolSearchContextSize? searchContextSize;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -76,48 +92,68 @@ class BetaWebSearchTool implements SdkJsonModel {
     Object? filters = sdkOmittedValue,
     Object? userLocation = sdkOmittedValue,
     Object? searchContextSize = sdkOmittedValue,
-  }) => BetaWebSearchTool(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaWebSearchToolType,
-    externalWebAccess: identical(
-      externalWebAccess,
-      sdkOmittedValue,
-    ) ? this.externalWebAccess : externalWebAccess as bool?,
-    filters: identical(filters, sdkOmittedValue) ? this.filters : filters as BetaWebSearchToolFilters?,
-    userLocation: identical(
-      userLocation,
-      sdkOmittedValue,
-    ) ? this.userLocation : userLocation as BetaWebSearchApproximateLocation?,
-    searchContextSize: identical(
-      searchContextSize,
-      sdkOmittedValue,
-    ) ? this.searchContextSize : searchContextSize as BetaWebSearchToolSearchContextSize?,
-    clear: clear,
-  );
+  }) =>
+      BetaWebSearchTool(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaWebSearchToolType,
+        externalWebAccess: identical(
+          externalWebAccess,
+          sdkOmittedValue,
+        )
+            ? this.externalWebAccess
+            : externalWebAccess as bool?,
+        filters: identical(filters, sdkOmittedValue)
+            ? this.filters
+            : filters as BetaWebSearchToolFilters?,
+        userLocation: identical(
+          userLocation,
+          sdkOmittedValue,
+        )
+            ? this.userLocation
+            : userLocation as BetaWebSearchApproximateLocation?,
+        searchContextSize: identical(
+          searchContextSize,
+          sdkOmittedValue,
+        )
+            ? this.searchContextSize
+            : searchContextSize as BetaWebSearchToolSearchContextSize?,
+        clear: clear,
+      );
 
-  factory BetaWebSearchTool.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaWebSearchTool(
-    type: sdkRequired<BetaWebSearchToolType>(
-      json['type'] != null ? BetaWebSearchToolType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    externalWebAccess: json['external_web_access'] as bool?,
-    filters: json['filters'] != null
-      ? BetaWebSearchToolFilters.fromJson(json['filters'] as Map<String, dynamic>)
-      : null,
-    userLocation: json['user_location'] != null ? BetaWebSearchApproximateLocation.fromJson(
-      json['user_location'] as Map<String, dynamic>
-    ) : null,
-    searchContextSize: json['search_context_size'] != null
-      ? BetaWebSearchToolSearchContextSize.fromJson(json['search_context_size'] as String)
-      : null,
-  ), json);
+  factory BetaWebSearchTool.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaWebSearchTool(
+            type: sdkRequired<BetaWebSearchToolType>(
+              json['type'] != null
+                  ? BetaWebSearchToolType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            externalWebAccess: json['external_web_access'] as bool?,
+            filters: json['filters'] != null
+                ? BetaWebSearchToolFilters.fromJson(
+                    json['filters'] as Map<String, dynamic>)
+                : null,
+            userLocation: json['user_location'] != null
+                ? BetaWebSearchApproximateLocation.fromJson(
+                    json['user_location'] as Map<String, dynamic>)
+                : null,
+            searchContextSize: json['search_context_size'] != null
+                ? BetaWebSearchToolSearchContextSize.fromJson(
+                    json['search_context_size'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'filters', 'user_location'}),
-    'type': type.toJson(),
-    if (externalWebAccess case final value?) 'external_web_access': value,
-    if (filters case final value?) 'filters': value.toJson(),
-    if (userLocation case final value?) 'user_location': value.toJson(),
-    if (searchContextSize case final value?) 'search_context_size': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'filters', 'user_location'}),
+        'type': type.toJson(),
+        if (externalWebAccess case final value?) 'external_web_access': value,
+        if (filters case final value?) 'filters': value.toJson(),
+        if (userLocation case final value?) 'user_location': value.toJson(),
+        if (searchContextSize case final value?)
+          'search_context_size': value.toJson(),
+      };
 }

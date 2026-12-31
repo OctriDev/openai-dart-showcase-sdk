@@ -8,14 +8,21 @@ part of 'responses_beta_response.dart';
 class BetaResponseFailedEvent implements SdkJsonModel {
   /// The agent that owns this multi-agent streaming event.
   final BetaAgentTag? agent;
+
   /// The type of the event. Always `response.failed`.
   final BetaResponseFailedEventType type;
+
   /// The sequence number of this event.
   final int sequenceNumber;
+
   /// The response that failed.
   final BetaResponse response;
 
-  const BetaResponseFailedEvent({this.agent, required this.type, required this.sequenceNumber, required this.response});
+  const BetaResponseFailedEvent(
+      {this.agent,
+      required this.type,
+      required this.sequenceNumber,
+      required this.response});
 
   BetaResponseFailedEvent Function({
     BetaAgentTag? agent,
@@ -29,31 +36,51 @@ class BetaResponseFailedEvent implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
     Object? response = sdkOmittedValue,
-  }) => BetaResponseFailedEvent(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as BetaAgentTag?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaResponseFailedEventType,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-    response: identical(response, sdkOmittedValue) ? this.response : response as BetaResponse,
-  );
+  }) =>
+      BetaResponseFailedEvent(
+        agent: identical(agent, sdkOmittedValue)
+            ? this.agent
+            : agent as BetaAgentTag?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaResponseFailedEventType,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+        response: identical(response, sdkOmittedValue)
+            ? this.response
+            : response as BetaResponse,
+      );
 
-  factory BetaResponseFailedEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaResponseFailedEvent(
-    agent: json['agent'] != null ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>) : null,
-    type: sdkRequired<BetaResponseFailedEventType>(
-      json['type'] != null ? BetaResponseFailedEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-    response: sdkRequired<BetaResponse>(
-      json['response'] != null ? BetaResponse.fromJson(json['response'] as Map<String, dynamic>) : null,
-      'response',
-    ),
-  ), json);
+  factory BetaResponseFailedEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponseFailedEvent(
+            agent: json['agent'] != null
+                ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>)
+                : null,
+            type: sdkRequired<BetaResponseFailedEventType>(
+              json['type'] != null
+                  ? BetaResponseFailedEventType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+            response: sdkRequired<BetaResponse>(
+              json['response'] != null
+                  ? BetaResponse.fromJson(
+                      json['response'] as Map<String, dynamic>)
+                  : null,
+              'response',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (agent case final value?) 'agent': value.toJson(),
-    'type': type.toJson(),
-    'sequence_number': sequenceNumber,
-    'response': response.toJson(),
-  };
+        if (agent case final value?) 'agent': value.toJson(),
+        'type': type.toJson(),
+        'sequence_number': sequenceNumber,
+        'response': response.toJson(),
+      };
 }

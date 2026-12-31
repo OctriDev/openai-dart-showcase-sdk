@@ -7,24 +7,32 @@ part of 'responses_beta_function.dart';
 sealed class BetaFunctionCallOutputItemParamOutput extends SdkUnion {
   const BetaFunctionCallOutputItemParamOutput();
   factory BetaFunctionCallOutputItemParamOutput.fromJson(Object? json) {
-    if (json is String) { return BetaFunctionCallOutputItemParamOutputString(json); }
-    if (json is List) {
-      return BetaFunctionCallOutputItemParamOutputList(
-        json.map((item) => BetaFunctionCallOutputItemParamOutputItem.fromJson(item)).toList()
-      );
+    if (json is String) {
+      return BetaFunctionCallOutputItemParamOutputString(json);
     }
-    throw FormatException("No variant matched for BetaFunctionCallOutputItemParamOutput");
+    if (json is List) {
+      return BetaFunctionCallOutputItemParamOutputList(json
+          .map((item) =>
+              BetaFunctionCallOutputItemParamOutputItem.fromJson(item))
+          .toList());
+    }
+    throw FormatException(
+        "No variant matched for BetaFunctionCallOutputItemParamOutput");
   }
 }
 
-final class BetaFunctionCallOutputItemParamOutputString extends BetaFunctionCallOutputItemParamOutput {
+final class BetaFunctionCallOutputItemParamOutputString
+    extends BetaFunctionCallOutputItemParamOutput {
   final String value;
   const BetaFunctionCallOutputItemParamOutputString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class BetaFunctionCallOutputItemParamOutputList extends BetaFunctionCallOutputItemParamOutput {
+final class BetaFunctionCallOutputItemParamOutputList
+    extends BetaFunctionCallOutputItemParamOutput {
   final List<BetaFunctionCallOutputItemParamOutputItem> value;
   const BetaFunctionCallOutputItemParamOutputList(this.value);
-  @override Object? toJson() => value.map((item) => item.toJson()).toList();
+  @override
+  Object? toJson() => value.map((item) => item.toJson()).toList();
 }

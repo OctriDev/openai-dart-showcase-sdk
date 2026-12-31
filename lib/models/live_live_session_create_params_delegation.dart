@@ -10,67 +10,80 @@ sealed class LiveSessionCreateParamsDelegation extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = LiveClientDelegationParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return LiveSessionCreateParamsDelegationClientParam(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return LiveSessionCreateParamsDelegationClientParam(value);
+        }
       } catch (_) {}
       try {
         final value = LiveResponsesDelegationParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return LiveSessionCreateParamsDelegationResponsesParam(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return LiveSessionCreateParamsDelegationResponsesParam(value);
+        }
       } catch (_) {}
       try {
         final value = LiveDecisionsDelegationParam2.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return LiveSessionCreateParamsDelegationDecisionsParam2(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return LiveSessionCreateParamsDelegationDecisionsParam2(value);
+        }
       } catch (_) {}
     }
     try {
       return LiveSessionCreateParamsDelegationClientParam(
-        LiveClientDelegationParam.fromJson(json as Map<String, dynamic>)
-      );
+          LiveClientDelegationParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return LiveSessionCreateParamsDelegationResponsesParam(
-        LiveResponsesDelegationParam.fromJson(json as Map<String, dynamic>)
-      );
+          LiveResponsesDelegationParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return LiveSessionCreateParamsDelegationDecisionsParam2(
-        LiveDecisionsDelegationParam2.fromJson(json as Map<String, dynamic>)
-      );
+          LiveDecisionsDelegationParam2.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "client",
-        "responses",
-        "decisions",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "client",
+          "responses",
+          "decisions",
+        }.contains(json["type"])) {
       return UnknownLiveSessionCreateParamsDelegation(json);
     }
-    throw FormatException("No variant matched for LiveSessionCreateParamsDelegation");
+    throw FormatException(
+        "No variant matched for LiveSessionCreateParamsDelegation");
   }
 }
 
-final class LiveSessionCreateParamsDelegationClientParam extends LiveSessionCreateParamsDelegation {
+final class LiveSessionCreateParamsDelegationClientParam
+    extends LiveSessionCreateParamsDelegation {
   final LiveClientDelegationParam value;
   const LiveSessionCreateParamsDelegationClientParam(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class LiveSessionCreateParamsDelegationResponsesParam extends LiveSessionCreateParamsDelegation {
+final class LiveSessionCreateParamsDelegationResponsesParam
+    extends LiveSessionCreateParamsDelegation {
   final LiveResponsesDelegationParam value;
   const LiveSessionCreateParamsDelegationResponsesParam(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class LiveSessionCreateParamsDelegationDecisionsParam2 extends LiveSessionCreateParamsDelegation {
+final class LiveSessionCreateParamsDelegationDecisionsParam2
+    extends LiveSessionCreateParamsDelegation {
   final LiveDecisionsDelegationParam2 value;
   const LiveSessionCreateParamsDelegationDecisionsParam2(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [LiveSessionCreateParamsDelegation] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownLiveSessionCreateParamsDelegation extends LiveSessionCreateParamsDelegation {
+final class UnknownLiveSessionCreateParamsDelegation
+    extends LiveSessionCreateParamsDelegation {
   final Map<String, dynamic> raw;
   const UnknownLiveSessionCreateParamsDelegation(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

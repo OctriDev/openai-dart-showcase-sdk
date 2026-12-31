@@ -6,7 +6,6 @@ part of 'inline.dart';
 // Inline operation models
 /// The object type.
 final class EvalObject {
-
   final String value;
 
   const EvalObject._(this.value);
@@ -17,12 +16,14 @@ final class EvalObject {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is EvalObject && other.value == value;
+  @override
+  bool operator ==(Object other) => other is EvalObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of data source. Always `custom`.
@@ -31,14 +32,17 @@ enum EvalCustomDataSourceConfigType {
 
   static EvalCustomDataSourceConfigType fromJson(String value) {
     switch (value) {
-      case 'custom': return EvalCustomDataSourceConfigType.custom;
-      default: throw ArgumentError('Unknown EvalCustomDataSourceConfigType: $value');
+      case 'custom':
+        return EvalCustomDataSourceConfigType.custom;
+      default:
+        throw ArgumentError('Unknown EvalCustomDataSourceConfigType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case EvalCustomDataSourceConfigType.custom: return 'custom';
+      case EvalCustomDataSourceConfigType.custom:
+        return 'custom';
     }
   }
 
@@ -49,7 +53,6 @@ enum EvalCustomDataSourceConfigType {
 /// The role of the message input. One of `user`, `assistant`, `system`, or
 /// `developer`.
 final class EvalItemRole {
-
   final String value;
 
   const EvalItemRole._(this.value);
@@ -63,17 +66,19 @@ final class EvalItemRole {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is EvalItemRole && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is EvalItemRole && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the message input. Always `message`.
 final class EvalItemType {
-
   final String value;
 
   const EvalItemType._(this.value);
@@ -84,12 +89,15 @@ final class EvalItemType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is EvalItemType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is EvalItemType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the output text. Always `output_text`.
@@ -98,14 +106,17 @@ enum EvalItemContentOutputTextType {
 
   static EvalItemContentOutputTextType fromJson(String value) {
     switch (value) {
-      case 'output_text': return EvalItemContentOutputTextType.outputText;
-      default: throw ArgumentError('Unknown EvalItemContentOutputTextType: $value');
+      case 'output_text':
+        return EvalItemContentOutputTextType.outputText;
+      default:
+        throw ArgumentError('Unknown EvalItemContentOutputTextType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case EvalItemContentOutputTextType.outputText: return 'output_text';
+      case EvalItemContentOutputTextType.outputText:
+        return 'output_text';
     }
   }
 
@@ -119,14 +130,17 @@ enum EvalItemInputImageType {
 
   static EvalItemInputImageType fromJson(String value) {
     switch (value) {
-      case 'input_image': return EvalItemInputImageType.inputImage;
-      default: throw ArgumentError('Unknown EvalItemInputImageType: $value');
+      case 'input_image':
+        return EvalItemInputImageType.inputImage;
+      default:
+        throw ArgumentError('Unknown EvalItemInputImageType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case EvalItemInputImageType.inputImage: return 'input_image';
+      case EvalItemInputImageType.inputImage:
+        return 'input_image';
     }
   }
 
@@ -140,14 +154,17 @@ enum EvalJsonlFileContentSourceType {
 
   static EvalJsonlFileContentSourceType fromJson(String value) {
     switch (value) {
-      case 'file_content': return EvalJsonlFileContentSourceType.fileContent;
-      default: throw ArgumentError('Unknown EvalJsonlFileContentSourceType: $value');
+      case 'file_content':
+        return EvalJsonlFileContentSourceType.fileContent;
+      default:
+        throw ArgumentError('Unknown EvalJsonlFileContentSourceType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case EvalJsonlFileContentSourceType.fileContent: return 'file_content';
+      case EvalJsonlFileContentSourceType.fileContent:
+        return 'file_content';
     }
   }
 
@@ -161,14 +178,17 @@ enum EvalJsonlFileIdSourceType {
 
   static EvalJsonlFileIdSourceType fromJson(String value) {
     switch (value) {
-      case 'file_id': return EvalJsonlFileIdSourceType.fileId;
-      default: throw ArgumentError('Unknown EvalJsonlFileIdSourceType: $value');
+      case 'file_id':
+        return EvalJsonlFileIdSourceType.fileId;
+      default:
+        throw ArgumentError('Unknown EvalJsonlFileIdSourceType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case EvalJsonlFileIdSourceType.fileId: return 'file_id';
+      case EvalJsonlFileIdSourceType.fileId:
+        return 'file_id';
     }
   }
 
@@ -178,7 +198,6 @@ enum EvalJsonlFileIdSourceType {
 
 /// The type of this object. It is always set to "list".
 final class EvalListObject {
-
   final String value;
 
   const EvalListObject._(this.value);
@@ -189,12 +208,15 @@ final class EvalListObject {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is EvalListObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is EvalListObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of data source. Always `logs`.
@@ -203,14 +225,17 @@ enum EvalLogsDataSourceConfigType {
 
   static EvalLogsDataSourceConfigType fromJson(String value) {
     switch (value) {
-      case 'logs': return EvalLogsDataSourceConfigType.logs;
-      default: throw ArgumentError('Unknown EvalLogsDataSourceConfigType: $value');
+      case 'logs':
+        return EvalLogsDataSourceConfigType.logs;
+      default:
+        throw ArgumentError('Unknown EvalLogsDataSourceConfigType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case EvalLogsDataSourceConfigType.logs: return 'logs';
+      case EvalLogsDataSourceConfigType.logs:
+        return 'logs';
     }
   }
 
@@ -224,14 +249,17 @@ enum EvalResponsesSourceType {
 
   static EvalResponsesSourceType fromJson(String value) {
     switch (value) {
-      case 'responses': return EvalResponsesSourceType.responses;
-      default: throw ArgumentError('Unknown EvalResponsesSourceType: $value');
+      case 'responses':
+        return EvalResponsesSourceType.responses;
+      default:
+        throw ArgumentError('Unknown EvalResponsesSourceType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case EvalResponsesSourceType.responses: return 'responses';
+      case EvalResponsesSourceType.responses:
+        return 'responses';
     }
   }
 
@@ -241,7 +269,6 @@ enum EvalResponsesSourceType {
 
 /// The type of the object. Always "eval.run".
 final class EvalRunObject {
-
   final String value;
 
   const EvalRunObject._(this.value);
@@ -252,31 +279,37 @@ final class EvalRunObject {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is EvalRunObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is EvalRunObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of this object. It is always set to "list".
 final class EvalRunListObject {
-
   final String value;
 
   const EvalRunListObject._(this.value);
 
-  factory EvalRunListObject.fromJson(String value) => EvalRunListObject._(value);
+  factory EvalRunListObject.fromJson(String value) =>
+      EvalRunListObject._(value);
 
   static const list = EvalRunListObject._('list');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is EvalRunListObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is EvalRunListObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

@@ -8,42 +8,63 @@ part of 'responses_beta_tool.dart';
 class BetaToolChoiceMCP implements SdkJsonModel {
   /// For MCP tools, the type is always `mcp`.
   final BetaToolChoiceMCPType type;
+
   /// The label of the MCP server to use.
   final String serverLabel;
+
   /// Optional `string` value serialized in the `name` wire field.
   final String? name;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const BetaToolChoiceMCP({required this.type, required this.serverLabel, this.name, this.clear = const {}});
+  const BetaToolChoiceMCP(
+      {required this.type,
+      required this.serverLabel,
+      this.name,
+      this.clear = const {}});
 
-  BetaToolChoiceMCP Function({BetaToolChoiceMCPType type, String serverLabel, String? name}) get copyWith => _copyWith;
+  BetaToolChoiceMCP Function(
+      {BetaToolChoiceMCPType type,
+      String serverLabel,
+      String? name}) get copyWith => _copyWith;
 
   BetaToolChoiceMCP _copyWith({
     Object? type = sdkOmittedValue,
     Object? serverLabel = sdkOmittedValue,
     Object? name = sdkOmittedValue,
-  }) => BetaToolChoiceMCP(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaToolChoiceMCPType,
-    serverLabel: identical(serverLabel, sdkOmittedValue) ? this.serverLabel : serverLabel as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    clear: clear,
-  );
+  }) =>
+      BetaToolChoiceMCP(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaToolChoiceMCPType,
+        serverLabel: identical(serverLabel, sdkOmittedValue)
+            ? this.serverLabel
+            : serverLabel as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        clear: clear,
+      );
 
-  factory BetaToolChoiceMCP.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaToolChoiceMCP(
-    type: sdkRequired<BetaToolChoiceMCPType>(
-      json['type'] != null ? BetaToolChoiceMCPType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    serverLabel: sdkRequired<String>(json['server_label'] as String?, 'server_label'),
-    name: json['name'] as String?,
-  ), json);
+  factory BetaToolChoiceMCP.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaToolChoiceMCP(
+            type: sdkRequired<BetaToolChoiceMCPType>(
+              json['type'] != null
+                  ? BetaToolChoiceMCPType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            serverLabel: sdkRequired<String>(
+                json['server_label'] as String?, 'server_label'),
+            name: json['name'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'name'}),
-    'type': type.toJson(),
-    'server_label': serverLabel,
-    if (name case final value?) 'name': value,
-  };
+        ...sdkClearedFields(clear, const {'name'}),
+        'type': type.toJson(),
+        'server_label': serverLabel,
+        if (name case final value?) 'name': value,
+      };
 }

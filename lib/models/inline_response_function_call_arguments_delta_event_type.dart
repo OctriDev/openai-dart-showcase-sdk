@@ -10,14 +10,20 @@ enum ResponseFunctionCallArgumentsDeltaEventType {
 
   static ResponseFunctionCallArgumentsDeltaEventType fromJson(String value) {
     switch (value) {
-      case 'response.function_call_arguments.delta': return ResponseFunctionCallArgumentsDeltaEventType.responseFunctionCallArgumentsDelta;
-      default: throw ArgumentError('Unknown ResponseFunctionCallArgumentsDeltaEventType: $value');
+      case 'response.function_call_arguments.delta':
+        return ResponseFunctionCallArgumentsDeltaEventType
+            .responseFunctionCallArgumentsDelta;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseFunctionCallArgumentsDeltaEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseFunctionCallArgumentsDeltaEventType.responseFunctionCallArgumentsDelta: return 'response.function_call_arguments.delta';
+      case ResponseFunctionCallArgumentsDeltaEventType
+            .responseFunctionCallArgumentsDelta:
+        return 'response.function_call_arguments.delta';
     }
   }
 
@@ -31,14 +37,20 @@ enum ResponseFunctionCallArgumentsDoneEventType {
 
   static ResponseFunctionCallArgumentsDoneEventType fromJson(String value) {
     switch (value) {
-      case 'response.function_call_arguments.done': return ResponseFunctionCallArgumentsDoneEventType.responseFunctionCallArgumentsDone;
-      default: throw ArgumentError('Unknown ResponseFunctionCallArgumentsDoneEventType: $value');
+      case 'response.function_call_arguments.done':
+        return ResponseFunctionCallArgumentsDoneEventType
+            .responseFunctionCallArgumentsDone;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseFunctionCallArgumentsDoneEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseFunctionCallArgumentsDoneEventType.responseFunctionCallArgumentsDone: return 'response.function_call_arguments.done';
+      case ResponseFunctionCallArgumentsDoneEventType
+            .responseFunctionCallArgumentsDone:
+        return 'response.function_call_arguments.done';
     }
   }
 
@@ -52,14 +64,20 @@ enum ResponseImageGenCallCompletedEventType {
 
   static ResponseImageGenCallCompletedEventType fromJson(String value) {
     switch (value) {
-      case 'response.image_generation_call.completed': return ResponseImageGenCallCompletedEventType.responseImageGenerationCallCompleted;
-      default: throw ArgumentError('Unknown ResponseImageGenCallCompletedEventType: $value');
+      case 'response.image_generation_call.completed':
+        return ResponseImageGenCallCompletedEventType
+            .responseImageGenerationCallCompleted;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseImageGenCallCompletedEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseImageGenCallCompletedEventType.responseImageGenerationCallCompleted: return 'response.image_generation_call.completed';
+      case ResponseImageGenCallCompletedEventType
+            .responseImageGenerationCallCompleted:
+        return 'response.image_generation_call.completed';
     }
   }
 
@@ -73,14 +91,20 @@ enum ResponseImageGenCallGeneratingEventType {
 
   static ResponseImageGenCallGeneratingEventType fromJson(String value) {
     switch (value) {
-      case 'response.image_generation_call.generating': return ResponseImageGenCallGeneratingEventType.responseImageGenerationCallGenerating;
-      default: throw ArgumentError('Unknown ResponseImageGenCallGeneratingEventType: $value');
+      case 'response.image_generation_call.generating':
+        return ResponseImageGenCallGeneratingEventType
+            .responseImageGenerationCallGenerating;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseImageGenCallGeneratingEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseImageGenCallGeneratingEventType.responseImageGenerationCallGenerating: return 'response.image_generation_call.generating';
+      case ResponseImageGenCallGeneratingEventType
+            .responseImageGenerationCallGenerating:
+        return 'response.image_generation_call.generating';
     }
   }
 
@@ -94,14 +118,20 @@ enum ResponseImageGenCallInProgressEventType {
 
   static ResponseImageGenCallInProgressEventType fromJson(String value) {
     switch (value) {
-      case 'response.image_generation_call.in_progress': return ResponseImageGenCallInProgressEventType.responseImageGenerationCallInProgress;
-      default: throw ArgumentError('Unknown ResponseImageGenCallInProgressEventType: $value');
+      case 'response.image_generation_call.in_progress':
+        return ResponseImageGenCallInProgressEventType
+            .responseImageGenerationCallInProgress;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseImageGenCallInProgressEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseImageGenCallInProgressEventType.responseImageGenerationCallInProgress: return 'response.image_generation_call.in_progress';
+      case ResponseImageGenCallInProgressEventType
+            .responseImageGenerationCallInProgress:
+        return 'response.image_generation_call.in_progress';
     }
   }
 
@@ -115,14 +145,20 @@ enum ResponseImageGenCallPartialImageEventType {
 
   static ResponseImageGenCallPartialImageEventType fromJson(String value) {
     switch (value) {
-      case 'response.image_generation_call.partial_image': return ResponseImageGenCallPartialImageEventType.responseImageGenerationCallPartialImage;
-      default: throw ArgumentError('Unknown ResponseImageGenCallPartialImageEventType: $value');
+      case 'response.image_generation_call.partial_image':
+        return ResponseImageGenCallPartialImageEventType
+            .responseImageGenerationCallPartialImage;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseImageGenCallPartialImageEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseImageGenCallPartialImageEventType.responseImageGenerationCallPartialImage: return 'response.image_generation_call.partial_image';
+      case ResponseImageGenCallPartialImageEventType
+            .responseImageGenerationCallPartialImage:
+        return 'response.image_generation_call.partial_image';
     }
   }
 
@@ -136,14 +172,17 @@ enum ResponseIncompleteEventType {
 
   static ResponseIncompleteEventType fromJson(String value) {
     switch (value) {
-      case 'response.incomplete': return ResponseIncompleteEventType.responseIncomplete;
-      default: throw ArgumentError('Unknown ResponseIncompleteEventType: $value');
+      case 'response.incomplete':
+        return ResponseIncompleteEventType.responseIncomplete;
+      default:
+        throw ArgumentError('Unknown ResponseIncompleteEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseIncompleteEventType.responseIncomplete: return 'response.incomplete';
+      case ResponseIncompleteEventType.responseIncomplete:
+        return 'response.incomplete';
     }
   }
 
@@ -157,14 +196,17 @@ enum ResponseInProgressEventType {
 
   static ResponseInProgressEventType fromJson(String value) {
     switch (value) {
-      case 'response.in_progress': return ResponseInProgressEventType.responseInProgress;
-      default: throw ArgumentError('Unknown ResponseInProgressEventType: $value');
+      case 'response.in_progress':
+        return ResponseInProgressEventType.responseInProgress;
+      default:
+        throw ArgumentError('Unknown ResponseInProgressEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseInProgressEventType.responseInProgress: return 'response.in_progress';
+      case ResponseInProgressEventType.responseInProgress:
+        return 'response.in_progress';
     }
   }
 
@@ -174,23 +216,26 @@ enum ResponseInProgressEventType {
 
 /// The type of object returned, must be `list`.
 final class ResponseItemListObject {
-
   final String value;
 
   const ResponseItemListObject._(this.value);
 
-  factory ResponseItemListObject.fromJson(String value) => ResponseItemListObject._(value);
+  factory ResponseItemListObject.fromJson(String value) =>
+      ResponseItemListObject._(value);
 
   static const list = ResponseItemListObject._('list');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ResponseItemListObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ResponseItemListObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the event. Always 'response.mcp_call_arguments.delta'.
@@ -199,14 +244,19 @@ enum ResponseMCPCallArgumentsDeltaEventType {
 
   static ResponseMCPCallArgumentsDeltaEventType fromJson(String value) {
     switch (value) {
-      case 'response.mcp_call_arguments.delta': return ResponseMCPCallArgumentsDeltaEventType.responseMcpCallArgumentsDelta;
-      default: throw ArgumentError('Unknown ResponseMCPCallArgumentsDeltaEventType: $value');
+      case 'response.mcp_call_arguments.delta':
+        return ResponseMCPCallArgumentsDeltaEventType
+            .responseMcpCallArgumentsDelta;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseMCPCallArgumentsDeltaEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseMCPCallArgumentsDeltaEventType.responseMcpCallArgumentsDelta: return 'response.mcp_call_arguments.delta';
+      case ResponseMCPCallArgumentsDeltaEventType.responseMcpCallArgumentsDelta:
+        return 'response.mcp_call_arguments.delta';
     }
   }
 
@@ -220,14 +270,19 @@ enum ResponseMCPCallArgumentsDoneEventType {
 
   static ResponseMCPCallArgumentsDoneEventType fromJson(String value) {
     switch (value) {
-      case 'response.mcp_call_arguments.done': return ResponseMCPCallArgumentsDoneEventType.responseMcpCallArgumentsDone;
-      default: throw ArgumentError('Unknown ResponseMCPCallArgumentsDoneEventType: $value');
+      case 'response.mcp_call_arguments.done':
+        return ResponseMCPCallArgumentsDoneEventType
+            .responseMcpCallArgumentsDone;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseMCPCallArgumentsDoneEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseMCPCallArgumentsDoneEventType.responseMcpCallArgumentsDone: return 'response.mcp_call_arguments.done';
+      case ResponseMCPCallArgumentsDoneEventType.responseMcpCallArgumentsDone:
+        return 'response.mcp_call_arguments.done';
     }
   }
 
@@ -241,14 +296,18 @@ enum ResponseMCPCallCompletedEventType {
 
   static ResponseMCPCallCompletedEventType fromJson(String value) {
     switch (value) {
-      case 'response.mcp_call.completed': return ResponseMCPCallCompletedEventType.responseMcpCallCompleted;
-      default: throw ArgumentError('Unknown ResponseMCPCallCompletedEventType: $value');
+      case 'response.mcp_call.completed':
+        return ResponseMCPCallCompletedEventType.responseMcpCallCompleted;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseMCPCallCompletedEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseMCPCallCompletedEventType.responseMcpCallCompleted: return 'response.mcp_call.completed';
+      case ResponseMCPCallCompletedEventType.responseMcpCallCompleted:
+        return 'response.mcp_call.completed';
     }
   }
 
@@ -262,14 +321,17 @@ enum ResponseMCPCallFailedEventType {
 
   static ResponseMCPCallFailedEventType fromJson(String value) {
     switch (value) {
-      case 'response.mcp_call.failed': return ResponseMCPCallFailedEventType.responseMcpCallFailed;
-      default: throw ArgumentError('Unknown ResponseMCPCallFailedEventType: $value');
+      case 'response.mcp_call.failed':
+        return ResponseMCPCallFailedEventType.responseMcpCallFailed;
+      default:
+        throw ArgumentError('Unknown ResponseMCPCallFailedEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseMCPCallFailedEventType.responseMcpCallFailed: return 'response.mcp_call.failed';
+      case ResponseMCPCallFailedEventType.responseMcpCallFailed:
+        return 'response.mcp_call.failed';
     }
   }
 

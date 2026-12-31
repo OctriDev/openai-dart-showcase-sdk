@@ -6,275 +6,323 @@ part of 'inline.dart';
 // Inline operation models
 /// The object type. Always `agent.session.deleted`.
 final class DeletedSessionResourceObject {
-
   final String value;
 
   const DeletedSessionResourceObject._(this.value);
 
-  factory DeletedSessionResourceObject.fromJson(String value) => DeletedSessionResourceObject._(value);
+  factory DeletedSessionResourceObject.fromJson(String value) =>
+      DeletedSessionResourceObject._(value);
 
-  static const agentSessionDeleted = DeletedSessionResourceObject._('agent.session.deleted');
+  static const agentSessionDeleted =
+      DeletedSessionResourceObject._('agent.session.deleted');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is DeletedSessionResourceObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is DeletedSessionResourceObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `object` wire field.
 final class DeletedSkillResourceObject {
-
   final String value;
 
   const DeletedSkillResourceObject._(this.value);
 
-  factory DeletedSkillResourceObject.fromJson(String value) => DeletedSkillResourceObject._(value);
+  factory DeletedSkillResourceObject.fromJson(String value) =>
+      DeletedSkillResourceObject._(value);
 
   static const skillDeleted = DeletedSkillResourceObject._('skill.deleted');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is DeletedSkillResourceObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is DeletedSkillResourceObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `object` wire field.
 final class DeletedSkillVersionResourceObject {
-
   final String value;
 
   const DeletedSkillVersionResourceObject._(this.value);
 
-  factory DeletedSkillVersionResourceObject.fromJson(String value) => DeletedSkillVersionResourceObject._(value);
+  factory DeletedSkillVersionResourceObject.fromJson(String value) =>
+      DeletedSkillVersionResourceObject._(value);
 
-  static const skillVersionDeleted = DeletedSkillVersionResourceObject._('skill.version.deleted');
+  static const skillVersionDeleted =
+      DeletedSkillVersionResourceObject._('skill.version.deleted');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is DeletedSkillVersionResourceObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is DeletedSkillVersionResourceObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Type discriminator that is always `chatkit.thread.deleted`.
 final class DeletedThreadResourceObject {
-
   final String value;
 
   const DeletedThreadResourceObject._(this.value);
 
-  factory DeletedThreadResourceObject.fromJson(String value) => DeletedThreadResourceObject._(value);
+  factory DeletedThreadResourceObject.fromJson(String value) =>
+      DeletedThreadResourceObject._(value);
 
-  static const chatkitThreadDeleted = DeletedThreadResourceObject._('chatkit.thread.deleted');
+  static const chatkitThreadDeleted =
+      DeletedThreadResourceObject._('chatkit.thread.deleted');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is DeletedThreadResourceObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is DeletedThreadResourceObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The object type. Always `vault.credential.deleted`.
 final class DeletedVaultCredentialResourceObject {
-
   final String value;
 
   const DeletedVaultCredentialResourceObject._(this.value);
 
-  factory DeletedVaultCredentialResourceObject.fromJson(String value) => DeletedVaultCredentialResourceObject._(value);
+  factory DeletedVaultCredentialResourceObject.fromJson(String value) =>
+      DeletedVaultCredentialResourceObject._(value);
 
-  static const vaultCredentialDeleted = DeletedVaultCredentialResourceObject._('vault.credential.deleted');
+  static const vaultCredentialDeleted =
+      DeletedVaultCredentialResourceObject._('vault.credential.deleted');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is DeletedVaultCredentialResourceObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is DeletedVaultCredentialResourceObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The object type. Always `vault.deleted`.
 final class DeletedVaultResourceObject {
-
   final String value;
 
   const DeletedVaultResourceObject._(this.value);
 
-  factory DeletedVaultResourceObject.fromJson(String value) => DeletedVaultResourceObject._(value);
+  factory DeletedVaultResourceObject.fromJson(String value) =>
+      DeletedVaultResourceObject._(value);
 
   static const vaultDeleted = DeletedVaultResourceObject._('vault.deleted');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is DeletedVaultResourceObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is DeletedVaultResourceObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The object type that signals the deletion response.
 final class DeletedVideoResourceObject {
-
   final String value;
 
   const DeletedVideoResourceObject._(this.value);
 
-  factory DeletedVideoResourceObject.fromJson(String value) => DeletedVideoResourceObject._(value);
+  factory DeletedVideoResourceObject.fromJson(String value) =>
+      DeletedVideoResourceObject._(value);
 
   static const videoDeleted = DeletedVideoResourceObject._('video.deleted');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is DeletedVideoResourceObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is DeletedVideoResourceObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The object type, which is always webhook_endpoint.deleted.
 final class DeletedWebhookEndpointResourceObject {
-
   final String value;
 
   const DeletedWebhookEndpointResourceObject._(this.value);
 
-  factory DeletedWebhookEndpointResourceObject.fromJson(String value) => DeletedWebhookEndpointResourceObject._(value);
+  factory DeletedWebhookEndpointResourceObject.fromJson(String value) =>
+      DeletedWebhookEndpointResourceObject._(value);
 
-  static const webhookEndpointDeleted = DeletedWebhookEndpointResourceObject._('webhook_endpoint.deleted');
+  static const webhookEndpointDeleted =
+      DeletedWebhookEndpointResourceObject._('webhook_endpoint.deleted');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is DeletedWebhookEndpointResourceObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is DeletedWebhookEndpointResourceObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `object` wire field.
 final class DeleteFileResponseObject {
-
   final String value;
 
   const DeleteFileResponseObject._(this.value);
 
-  factory DeleteFileResponseObject.fromJson(String value) => DeleteFileResponseObject._(value);
+  factory DeleteFileResponseObject.fromJson(String value) =>
+      DeleteFileResponseObject._(value);
 
   static const file = DeleteFileResponseObject._('file');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is DeleteFileResponseObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is DeleteFileResponseObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The object type, which is always "checkpoint.permission".
 final class DeleteFineTuningCheckpointPermissionResponseObject {
-
   final String value;
 
   const DeleteFineTuningCheckpointPermissionResponseObject._(this.value);
 
-  factory DeleteFineTuningCheckpointPermissionResponseObject.fromJson(String value) =>
-    DeleteFineTuningCheckpointPermissionResponseObject._(value);
+  factory DeleteFineTuningCheckpointPermissionResponseObject.fromJson(
+          String value) =>
+      DeleteFineTuningCheckpointPermissionResponseObject._(value);
 
-  static const checkpointPermission = DeleteFineTuningCheckpointPermissionResponseObject._('checkpoint.permission');
+  static const checkpointPermission =
+      DeleteFineTuningCheckpointPermissionResponseObject._(
+          'checkpoint.permission');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is DeleteFineTuningCheckpointPermissionResponseObject && other.value == value;
+  bool operator ==(Object other) =>
+      other is DeleteFineTuningCheckpointPermissionResponseObject &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `object` wire field.
 final class DeleteMessageResponseObject {
-
   final String value;
 
   const DeleteMessageResponseObject._(this.value);
 
-  factory DeleteMessageResponseObject.fromJson(String value) => DeleteMessageResponseObject._(value);
+  factory DeleteMessageResponseObject.fromJson(String value) =>
+      DeleteMessageResponseObject._(value);
 
-  static const threadMessageDeleted = DeleteMessageResponseObject._('thread.message.deleted');
+  static const threadMessageDeleted =
+      DeleteMessageResponseObject._('thread.message.deleted');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is DeleteMessageResponseObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is DeleteMessageResponseObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `object` wire field.
 final class DeleteThreadResponseObject {
-
   final String value;
 
   const DeleteThreadResponseObject._(this.value);
 
-  factory DeleteThreadResponseObject.fromJson(String value) => DeleteThreadResponseObject._(value);
+  factory DeleteThreadResponseObject.fromJson(String value) =>
+      DeleteThreadResponseObject._(value);
 
   static const threadDeleted = DeleteThreadResponseObject._('thread.deleted');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is DeleteThreadResponseObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is DeleteThreadResponseObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `object` wire field.
 final class DeleteVectorStoreFileResponseObject {
-
   final String value;
 
   const DeleteVectorStoreFileResponseObject._(this.value);
 
-  factory DeleteVectorStoreFileResponseObject.fromJson(String value) => DeleteVectorStoreFileResponseObject._(value);
+  factory DeleteVectorStoreFileResponseObject.fromJson(String value) =>
+      DeleteVectorStoreFileResponseObject._(value);
 
-  static const vectorStoreFileDeleted = DeleteVectorStoreFileResponseObject._('vector_store.file.deleted');
+  static const vectorStoreFileDeleted =
+      DeleteVectorStoreFileResponseObject._('vector_store.file.deleted');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is DeleteVectorStoreFileResponseObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is DeleteVectorStoreFileResponseObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

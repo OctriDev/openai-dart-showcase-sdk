@@ -8,35 +8,51 @@ part of 'live_live_decision.dart';
 class LiveDecisionCompleted implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final LiveDecisionCompletedType type;
+
   /// The native Decision API response, including its model, ordered answers, and token usage.
   final DecisionResponse decision;
 
   const LiveDecisionCompleted({required this.type, required this.decision});
 
-  LiveDecisionCompleted Function({LiveDecisionCompletedType type, DecisionResponse decision}) get copyWith => _copyWith;
+  LiveDecisionCompleted Function(
+      {LiveDecisionCompletedType type,
+      DecisionResponse decision}) get copyWith => _copyWith;
 
   LiveDecisionCompleted _copyWith({
     Object? type = sdkOmittedValue,
     Object? decision = sdkOmittedValue,
-  }) => LiveDecisionCompleted(
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveDecisionCompletedType,
-    decision: identical(decision, sdkOmittedValue) ? this.decision : decision as DecisionResponse,
-  );
+  }) =>
+      LiveDecisionCompleted(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveDecisionCompletedType,
+        decision: identical(decision, sdkOmittedValue)
+            ? this.decision
+            : decision as DecisionResponse,
+      );
 
-  factory LiveDecisionCompleted.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveDecisionCompleted(
-    type: sdkRequired<LiveDecisionCompletedType>(
-      json['type'] != null ? LiveDecisionCompletedType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    decision: sdkRequired<DecisionResponse>(
-      json['decision'] != null ? DecisionResponse.fromJson(json['decision'] as Map<String, dynamic>) : null,
-      'decision',
-    ),
-  ), json);
+  factory LiveDecisionCompleted.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveDecisionCompleted(
+            type: sdkRequired<LiveDecisionCompletedType>(
+              json['type'] != null
+                  ? LiveDecisionCompletedType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            decision: sdkRequired<DecisionResponse>(
+              json['decision'] != null
+                  ? DecisionResponse.fromJson(
+                      json['decision'] as Map<String, dynamic>)
+                  : null,
+              'decision',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'decision': decision.toJson(),
-  };
+        'type': type.toJson(),
+        'decision': decision.toJson(),
+      };
 }

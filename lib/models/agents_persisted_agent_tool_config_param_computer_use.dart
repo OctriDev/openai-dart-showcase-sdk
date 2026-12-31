@@ -8,10 +8,12 @@ part of 'agents_persisted.dart';
 class PersistedAgentToolConfigParamComputerUse implements SdkJsonModel {
   /// The type of the object. Always `computer_use`.
   final PersistedAgentToolConfigParamComputerUseType type;
+
   /// Whether computer tool outputs include screenshots. Defaults to `false`.
   final bool? includeScreenshots;
 
-  const PersistedAgentToolConfigParamComputerUse({required this.type, this.includeScreenshots});
+  const PersistedAgentToolConfigParamComputerUse(
+      {required this.type, this.includeScreenshots});
 
   PersistedAgentToolConfigParamComputerUse Function({
     PersistedAgentToolConfigParamComputerUseType type,
@@ -21,26 +23,37 @@ class PersistedAgentToolConfigParamComputerUse implements SdkJsonModel {
   PersistedAgentToolConfigParamComputerUse _copyWith({
     Object? type = sdkOmittedValue,
     Object? includeScreenshots = sdkOmittedValue,
-  }) => PersistedAgentToolConfigParamComputerUse(
-    type: identical(type, sdkOmittedValue) ? this.type : type as PersistedAgentToolConfigParamComputerUseType,
-    includeScreenshots: identical(
-      includeScreenshots,
-      sdkOmittedValue,
-    ) ? this.includeScreenshots : includeScreenshots as bool?,
-  );
+  }) =>
+      PersistedAgentToolConfigParamComputerUse(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as PersistedAgentToolConfigParamComputerUseType,
+        includeScreenshots: identical(
+          includeScreenshots,
+          sdkOmittedValue,
+        )
+            ? this.includeScreenshots
+            : includeScreenshots as bool?,
+      );
 
-  factory PersistedAgentToolConfigParamComputerUse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PersistedAgentToolConfigParamComputerUse(
-    type: sdkRequired<PersistedAgentToolConfigParamComputerUseType>(
-      json['type'] != null ? PersistedAgentToolConfigParamComputerUseType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    includeScreenshots: json['include_screenshots'] as bool?,
-  ), json);
+  factory PersistedAgentToolConfigParamComputerUse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PersistedAgentToolConfigParamComputerUse(
+            type: sdkRequired<PersistedAgentToolConfigParamComputerUseType>(
+              json['type'] != null
+                  ? PersistedAgentToolConfigParamComputerUseType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            includeScreenshots: json['include_screenshots'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (includeScreenshots case final value?) 'include_screenshots': value,
-  };
+        'type': type.toJson(),
+        if (includeScreenshots case final value?) 'include_screenshots': value,
+      };
 }

@@ -10,48 +10,59 @@ sealed class CreateChatCompletionRequestToolsItem extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = ChatCompletionTool.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return CreateChatCompletionRequestToolsItemTool(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return CreateChatCompletionRequestToolsItemTool(value);
+        }
       } catch (_) {}
       try {
         final value = CustomToolChatCompletions.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return CreateChatCompletionRequestToolsItemCustomToolCompletions(value);
+          return CreateChatCompletionRequestToolsItemCustomToolCompletions(
+              value);
         }
       } catch (_) {}
     }
     try {
-      return CreateChatCompletionRequestToolsItemTool(ChatCompletionTool.fromJson(json as Map<String, dynamic>));
+      return CreateChatCompletionRequestToolsItemTool(
+          ChatCompletionTool.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return CreateChatCompletionRequestToolsItemCustomToolCompletions(
-        CustomToolChatCompletions.fromJson(json as Map<String, dynamic>)
-      );
+          CustomToolChatCompletions.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {"function", "custom"}.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"function", "custom"}.contains(json["type"])) {
       return UnknownCreateChatCompletionRequestToolsItem(json);
     }
-    throw FormatException("No variant matched for CreateChatCompletionRequestToolsItem");
+    throw FormatException(
+        "No variant matched for CreateChatCompletionRequestToolsItem");
   }
 }
 
-final class CreateChatCompletionRequestToolsItemTool extends CreateChatCompletionRequestToolsItem {
+final class CreateChatCompletionRequestToolsItemTool
+    extends CreateChatCompletionRequestToolsItem {
   final ChatCompletionTool value;
   const CreateChatCompletionRequestToolsItemTool(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateChatCompletionRequestToolsItemCustomToolCompletions extends CreateChatCompletionRequestToolsItem {
+final class CreateChatCompletionRequestToolsItemCustomToolCompletions
+    extends CreateChatCompletionRequestToolsItem {
   final CustomToolChatCompletions value;
   const CreateChatCompletionRequestToolsItemCustomToolCompletions(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [CreateChatCompletionRequestToolsItem] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownCreateChatCompletionRequestToolsItem extends CreateChatCompletionRequestToolsItem {
+final class UnknownCreateChatCompletionRequestToolsItem
+    extends CreateChatCompletionRequestToolsItem {
   final Map<String, dynamic> raw;
   const UnknownCreateChatCompletionRequestToolsItem(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

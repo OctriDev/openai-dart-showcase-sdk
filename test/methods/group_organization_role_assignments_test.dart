@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_openai/octridev_openai.dart';
-import 'package:octridev_openai/methods/group_organization_role_assignments.dart' as group_organization_role_assignments_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_openai/methods/group_organization_role_assignments.dart'
+    as group_organization_role_assignments_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -11,7 +13,8 @@ void main() {
   groupMethodTests('group_organization_role_assignments', (config) {
     test('assignGroupRole', () async {
       final example = MethodExample('assignGroupRole');
-      final actual = await group_organization_role_assignments_methods.assignGroupRole(
+      final actual =
+          await group_organization_role_assignments_methods.assignGroupRole(
         config,
         groupId: 'group-1',
         roleId: 'role-1',
@@ -23,13 +26,15 @@ void main() {
       final example = MethodExample('assignGroupRole', '400');
       await example.expectError(
         400,
-        () => group_organization_role_assignments_methods.assignGroupRole(config, groupId: 'group-1', roleId: 'role-1'),
+        () => group_organization_role_assignments_methods
+            .assignGroupRole(config, groupId: 'group-1', roleId: 'role-1'),
       );
     });
 
     test('listGroupRoleAssignments', () async {
       final example = MethodExample('listGroupRoleAssignments');
-      final actual = await group_organization_role_assignments_methods.listGroupRoleAssignments(
+      final actual = await group_organization_role_assignments_methods
+          .listGroupRoleAssignments(
         config,
         groupId: 'group-1',
         limit: 0,
@@ -39,11 +44,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listGroupRoleAssignments answers 400 with its declared error body', () async {
+    test('listGroupRoleAssignments answers 400 with its declared error body',
+        () async {
       final example = MethodExample('listGroupRoleAssignments', '400');
       await example.expectError(
         400,
-        () => group_organization_role_assignments_methods.listGroupRoleAssignments(
+        () => group_organization_role_assignments_methods
+            .listGroupRoleAssignments(
           config,
           groupId: 'group-1',
           limit: 0,
@@ -55,7 +62,8 @@ void main() {
 
     test('retrieveGroupRole', () async {
       final example = MethodExample('retrieveGroupRole');
-      final actual = await group_organization_role_assignments_methods.retrieveGroupRole(
+      final actual =
+          await group_organization_role_assignments_methods.retrieveGroupRole(
         config,
         groupId: 'group-1',
         roleId: 'role-1',
@@ -63,7 +71,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('retrieveGroupRole answers 400 with its declared error body', () async {
+    test('retrieveGroupRole answers 400 with its declared error body',
+        () async {
       final example = MethodExample('retrieveGroupRole', '400');
       await example.expectError(
         400,
@@ -77,7 +86,8 @@ void main() {
 
     test('unassignGroupRole', () async {
       final example = MethodExample('unassignGroupRole');
-      final actual = await group_organization_role_assignments_methods.unassignGroupRole(
+      final actual =
+          await group_organization_role_assignments_methods.unassignGroupRole(
         config,
         groupId: 'group-1',
         roleId: 'role-1',
@@ -85,7 +95,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('unassignGroupRole answers 400 with its declared error body', () async {
+    test('unassignGroupRole answers 400 with its declared error body',
+        () async {
       final example = MethodExample('unassignGroupRole', '400');
       await example.expectError(
         400,

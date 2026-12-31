@@ -8,14 +8,19 @@ part of 'evals_create.dart';
 class CreateEvalCompletionsRunDataSourceSamplingParams implements SdkJsonModel {
   /// Optional API value serialized in the `reasoning_effort` wire field.
   final ReasoningEffort? reasoningEffort;
+
   /// A higher temperature increases randomness in the outputs.
   final double? temperature;
+
   /// The maximum number of tokens in the generated output.
   final int? maxCompletionTokens;
+
   /// An alternative to temperature for nucleus sampling; 1.0 includes all tokens.
   final double? topP;
+
   /// A seed value to initialize the randomness, during sampling.
   final int? seed;
+
   /// An object specifying the format that the model must output.
   /// Setting to `{ "type": "json_schema", "json_schema": {...} }` enables
   /// Structured Outputs which ensures the model will match your supplied JSON
@@ -24,10 +29,13 @@ class CreateEvalCompletionsRunDataSourceSamplingParams implements SdkJsonModel {
   /// Setting to `{ "type": "json_object" }` enables the older JSON mode, which
   /// ensures the message the model generates is valid JSON. Using `json_schema`
   /// is preferred for models that support it.
-  final CreateEvalCompletionsRunDataSourceSamplingParamsResponseFormat? responseFormat;
+  final CreateEvalCompletionsRunDataSourceSamplingParamsResponseFormat?
+      responseFormat;
+
   /// A list of tools the model may call. Currently, only functions are supported as a tool. Use this to provide a list
   /// of functions the model may generate JSON inputs for. A max of 128 functions are supported.
   final List<ChatCompletionTool>? tools;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -48,7 +56,8 @@ class CreateEvalCompletionsRunDataSourceSamplingParams implements SdkJsonModel {
     int? maxCompletionTokens,
     double? topP,
     int? seed,
-    CreateEvalCompletionsRunDataSourceSamplingParamsResponseFormat? responseFormat,
+    CreateEvalCompletionsRunDataSourceSamplingParamsResponseFormat?
+        responseFormat,
     List<ChatCompletionTool>? tools,
   }) get copyWith => _copyWith;
 
@@ -60,64 +69,93 @@ class CreateEvalCompletionsRunDataSourceSamplingParams implements SdkJsonModel {
     Object? seed = sdkOmittedValue,
     Object? responseFormat = sdkOmittedValue,
     Object? tools = sdkOmittedValue,
-  }) => CreateEvalCompletionsRunDataSourceSamplingParams(
-    reasoningEffort: identical(
-      reasoningEffort,
-      sdkOmittedValue,
-    ) ? this.reasoningEffort : reasoningEffort as ReasoningEffort?,
-    temperature: identical(temperature, sdkOmittedValue) ? this.temperature : temperature as double?,
-    maxCompletionTokens: identical(
-      maxCompletionTokens,
-      sdkOmittedValue,
-    ) ? this.maxCompletionTokens : maxCompletionTokens as int?,
-    topP: identical(topP, sdkOmittedValue) ? this.topP : topP as double?,
-    seed: identical(seed, sdkOmittedValue) ? this.seed : seed as int?,
-    responseFormat: identical(
-      responseFormat,
-      sdkOmittedValue,
-    ) ? this.responseFormat : responseFormat as CreateEvalCompletionsRunDataSourceSamplingParamsResponseFormat?,
-    tools: identical(tools, sdkOmittedValue) ? this.tools : tools as List<ChatCompletionTool>?,
-    clear: clear,
-  );
+  }) =>
+      CreateEvalCompletionsRunDataSourceSamplingParams(
+        reasoningEffort: identical(
+          reasoningEffort,
+          sdkOmittedValue,
+        )
+            ? this.reasoningEffort
+            : reasoningEffort as ReasoningEffort?,
+        temperature: identical(temperature, sdkOmittedValue)
+            ? this.temperature
+            : temperature as double?,
+        maxCompletionTokens: identical(
+          maxCompletionTokens,
+          sdkOmittedValue,
+        )
+            ? this.maxCompletionTokens
+            : maxCompletionTokens as int?,
+        topP: identical(topP, sdkOmittedValue) ? this.topP : topP as double?,
+        seed: identical(seed, sdkOmittedValue) ? this.seed : seed as int?,
+        responseFormat: identical(
+          responseFormat,
+          sdkOmittedValue,
+        )
+            ? this.responseFormat
+            : responseFormat
+                as CreateEvalCompletionsRunDataSourceSamplingParamsResponseFormat?,
+        tools: identical(tools, sdkOmittedValue)
+            ? this.tools
+            : tools as List<ChatCompletionTool>?,
+        clear: clear,
+      );
 
-  factory CreateEvalCompletionsRunDataSourceSamplingParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateEvalCompletionsRunDataSourceSamplingParams(
-    reasoningEffort: json['reasoning_effort'] != null ? ReasoningEffort.fromJson(json['reasoning_effort']) : null,
-    temperature: (json['temperature'] as num?)?.toDouble(),
-    maxCompletionTokens: (json['max_completion_tokens'] as num?)?.toInt(),
-    topP: (json['top_p'] as num?)?.toDouble(),
-    seed: (json['seed'] as num?)?.toInt(),
-    responseFormat: json['response_format'] != null
-      ? CreateEvalCompletionsRunDataSourceSamplingParamsResponseFormat.fromJson(json['response_format'])
-      : null,
-    tools: (json['tools'] as List?)?.map((e) => ChatCompletionTool.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory CreateEvalCompletionsRunDataSourceSamplingParams.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateEvalCompletionsRunDataSourceSamplingParams(
+            reasoningEffort: json['reasoning_effort'] != null
+                ? ReasoningEffort.fromJson(json['reasoning_effort'])
+                : null,
+            temperature: (json['temperature'] as num?)?.toDouble(),
+            maxCompletionTokens:
+                (json['max_completion_tokens'] as num?)?.toInt(),
+            topP: (json['top_p'] as num?)?.toDouble(),
+            seed: (json['seed'] as num?)?.toInt(),
+            responseFormat: json['response_format'] != null
+                ? CreateEvalCompletionsRunDataSourceSamplingParamsResponseFormat
+                    .fromJson(json['response_format'])
+                : null,
+            tools: (json['tools'] as List?)
+                ?.map((e) =>
+                    ChatCompletionTool.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'reasoning_effort'}),
-    if (reasoningEffort case final value?) 'reasoning_effort': value.toJson(),
-    if (temperature case final value?) 'temperature': value,
-    if (maxCompletionTokens case final value?) 'max_completion_tokens': value,
-    if (topP case final value?) 'top_p': value,
-    if (seed case final value?) 'seed': value,
-    if (responseFormat case final value?) 'response_format': value.toJson(),
-    if (tools case final value?) 'tools': value.map((item) => item.toJson()).toList(),
-  };
+        ...sdkClearedFields(clear, const {'reasoning_effort'}),
+        if (reasoningEffort case final value?)
+          'reasoning_effort': value.toJson(),
+        if (temperature case final value?) 'temperature': value,
+        if (maxCompletionTokens case final value?)
+          'max_completion_tokens': value,
+        if (topP case final value?) 'top_p': value,
+        if (seed case final value?) 'seed': value,
+        if (responseFormat case final value?) 'response_format': value.toJson(),
+        if (tools case final value?)
+          'tools': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// A CompletionsRunDataSource object describing a model sampling configuration.
 class CreateEvalCompletionsRunDataSource implements SdkJsonModel {
   /// The type of run data source. Always `completions`.
   final CreateEvalCompletionsRunDataSourceType type;
+
   /// Used when sampling from a model. Dictates the structure of the messages passed into the model. Can either be a
   /// reference to a prebuilt trajectory (ie, `item.input_trajectory`), or a template with variable references to the
   /// `item` namespace.
   final CreateEvalCompletionsRunDataSourceInputMessages? inputMessages;
+
   /// Optional object value serialized in the `sampling_params` wire field.
   final CreateEvalCompletionsRunDataSourceSamplingParams? samplingParams;
+
   /// The name of the model to use for generating completions (e.g. "o3-mini").
   final String? model;
+
   /// Determines what populates the `item` namespace in this run's data source.
   final CreateEvalCompletionsRunDataSourceSource source;
 
@@ -143,45 +181,67 @@ class CreateEvalCompletionsRunDataSource implements SdkJsonModel {
     Object? samplingParams = sdkOmittedValue,
     Object? model = sdkOmittedValue,
     Object? source = sdkOmittedValue,
-  }) => CreateEvalCompletionsRunDataSource(
-    type: identical(type, sdkOmittedValue) ? this.type : type as CreateEvalCompletionsRunDataSourceType,
-    inputMessages: identical(
-      inputMessages,
-      sdkOmittedValue,
-    ) ? this.inputMessages : inputMessages as CreateEvalCompletionsRunDataSourceInputMessages?,
-    samplingParams: identical(
-      samplingParams,
-      sdkOmittedValue,
-    ) ? this.samplingParams : samplingParams as CreateEvalCompletionsRunDataSourceSamplingParams?,
-    model: identical(model, sdkOmittedValue) ? this.model : model as String?,
-    source: identical(source, sdkOmittedValue) ? this.source : source as CreateEvalCompletionsRunDataSourceSource,
-  );
+  }) =>
+      CreateEvalCompletionsRunDataSource(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as CreateEvalCompletionsRunDataSourceType,
+        inputMessages: identical(
+          inputMessages,
+          sdkOmittedValue,
+        )
+            ? this.inputMessages
+            : inputMessages as CreateEvalCompletionsRunDataSourceInputMessages?,
+        samplingParams: identical(
+          samplingParams,
+          sdkOmittedValue,
+        )
+            ? this.samplingParams
+            : samplingParams
+                as CreateEvalCompletionsRunDataSourceSamplingParams?,
+        model:
+            identical(model, sdkOmittedValue) ? this.model : model as String?,
+        source: identical(source, sdkOmittedValue)
+            ? this.source
+            : source as CreateEvalCompletionsRunDataSourceSource,
+      );
 
-  factory CreateEvalCompletionsRunDataSource.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateEvalCompletionsRunDataSource(
-    type: sdkRequired<CreateEvalCompletionsRunDataSourceType>(
-      json['type'] != null ? CreateEvalCompletionsRunDataSourceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    inputMessages: json['input_messages'] != null
-      ? CreateEvalCompletionsRunDataSourceInputMessages.fromJson(json['input_messages'])
-      : null,
-    samplingParams: json['sampling_params'] != null ? CreateEvalCompletionsRunDataSourceSamplingParams.fromJson(
-      json['sampling_params'] as Map<String, dynamic>
-    ) : null,
-    model: json['model'] as String?,
-    source: sdkRequired<CreateEvalCompletionsRunDataSourceSource>(
-      json['source'] != null ? CreateEvalCompletionsRunDataSourceSource.fromJson(json['source']) : null,
-      'source',
-    ),
-  ), json);
+  factory CreateEvalCompletionsRunDataSource.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateEvalCompletionsRunDataSource(
+            type: sdkRequired<CreateEvalCompletionsRunDataSourceType>(
+              json['type'] != null
+                  ? CreateEvalCompletionsRunDataSourceType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            inputMessages: json['input_messages'] != null
+                ? CreateEvalCompletionsRunDataSourceInputMessages.fromJson(
+                    json['input_messages'])
+                : null,
+            samplingParams: json['sampling_params'] != null
+                ? CreateEvalCompletionsRunDataSourceSamplingParams.fromJson(
+                    json['sampling_params'] as Map<String, dynamic>)
+                : null,
+            model: json['model'] as String?,
+            source: sdkRequired<CreateEvalCompletionsRunDataSourceSource>(
+              json['source'] != null
+                  ? CreateEvalCompletionsRunDataSourceSource.fromJson(
+                      json['source'])
+                  : null,
+              'source',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (inputMessages case final value?) 'input_messages': value.toJson(),
-    if (samplingParams case final value?) 'sampling_params': value.toJson(),
-    if (model case final value?) 'model': value,
-    'source': source.toJson(),
-  };
+        'type': type.toJson(),
+        if (inputMessages case final value?) 'input_messages': value.toJson(),
+        if (samplingParams case final value?) 'sampling_params': value.toJson(),
+        if (model case final value?) 'model': value,
+        'source': source.toJson(),
+      };
 }

@@ -23,12 +23,15 @@ sealed class CreateEvalRequestTestingCriteriaItem extends SdkUnion {
       try {
         final value = EvalGraderTextSimilarity.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return CreateEvalRequestTestingCriteriaItemGraderTextSimilarity(value);
+          return CreateEvalRequestTestingCriteriaItemGraderTextSimilarity(
+              value);
         }
       } catch (_) {}
       try {
         final value = EvalGraderPython.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return CreateEvalRequestTestingCriteriaItemGraderPython(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return CreateEvalRequestTestingCriteriaItemGraderPython(value);
+        }
       } catch (_) {}
       try {
         final value = EvalGraderScoreModel.fromJson(json);
@@ -39,76 +42,87 @@ sealed class CreateEvalRequestTestingCriteriaItem extends SdkUnion {
     }
     try {
       return CreateEvalRequestTestingCriteriaItemLabelModelGrader(
-        CreateEvalLabelModelGrader.fromJson(json as Map<String, dynamic>)
-      );
+          CreateEvalLabelModelGrader.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return CreateEvalRequestTestingCriteriaItemGraderStringCheck(
-        EvalGraderStringCheck.fromJson(json as Map<String, dynamic>)
-      );
+          EvalGraderStringCheck.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return CreateEvalRequestTestingCriteriaItemGraderTextSimilarity(
-        EvalGraderTextSimilarity.fromJson(json as Map<String, dynamic>)
-      );
+          EvalGraderTextSimilarity.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return CreateEvalRequestTestingCriteriaItemGraderPython(EvalGraderPython.fromJson(json as Map<String, dynamic>));
+      return CreateEvalRequestTestingCriteriaItemGraderPython(
+          EvalGraderPython.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return CreateEvalRequestTestingCriteriaItemGraderScoreModel(
-        EvalGraderScoreModel.fromJson(json as Map<String, dynamic>)
-      );
+          EvalGraderScoreModel.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "label_model",
-        "string_check",
-        "text_similarity",
-        "python",
-        "score_model",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "label_model",
+          "string_check",
+          "text_similarity",
+          "python",
+          "score_model",
+        }.contains(json["type"])) {
       return UnknownCreateEvalRequestTestingCriteriaItem(json);
     }
-    throw FormatException("No variant matched for CreateEvalRequestTestingCriteriaItem");
+    throw FormatException(
+        "No variant matched for CreateEvalRequestTestingCriteriaItem");
   }
 }
 
-final class CreateEvalRequestTestingCriteriaItemLabelModelGrader extends CreateEvalRequestTestingCriteriaItem {
+final class CreateEvalRequestTestingCriteriaItemLabelModelGrader
+    extends CreateEvalRequestTestingCriteriaItem {
   final CreateEvalLabelModelGrader value;
   const CreateEvalRequestTestingCriteriaItemLabelModelGrader(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateEvalRequestTestingCriteriaItemGraderStringCheck extends CreateEvalRequestTestingCriteriaItem {
+final class CreateEvalRequestTestingCriteriaItemGraderStringCheck
+    extends CreateEvalRequestTestingCriteriaItem {
   final EvalGraderStringCheck value;
   const CreateEvalRequestTestingCriteriaItemGraderStringCheck(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateEvalRequestTestingCriteriaItemGraderTextSimilarity extends CreateEvalRequestTestingCriteriaItem {
+final class CreateEvalRequestTestingCriteriaItemGraderTextSimilarity
+    extends CreateEvalRequestTestingCriteriaItem {
   final EvalGraderTextSimilarity value;
   const CreateEvalRequestTestingCriteriaItemGraderTextSimilarity(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateEvalRequestTestingCriteriaItemGraderPython extends CreateEvalRequestTestingCriteriaItem {
+final class CreateEvalRequestTestingCriteriaItemGraderPython
+    extends CreateEvalRequestTestingCriteriaItem {
   final EvalGraderPython value;
   const CreateEvalRequestTestingCriteriaItemGraderPython(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateEvalRequestTestingCriteriaItemGraderScoreModel extends CreateEvalRequestTestingCriteriaItem {
+final class CreateEvalRequestTestingCriteriaItemGraderScoreModel
+    extends CreateEvalRequestTestingCriteriaItem {
   final EvalGraderScoreModel value;
   const CreateEvalRequestTestingCriteriaItemGraderScoreModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [CreateEvalRequestTestingCriteriaItem] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownCreateEvalRequestTestingCriteriaItem extends CreateEvalRequestTestingCriteriaItem {
+final class UnknownCreateEvalRequestTestingCriteriaItem
+    extends CreateEvalRequestTestingCriteriaItem {
   final Map<String, dynamic> raw;
   const UnknownCreateEvalRequestTestingCriteriaItem(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

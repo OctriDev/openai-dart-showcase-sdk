@@ -10,14 +10,18 @@ class CreateTranslationRequest implements SdkJsonModel {
   /// wav, or webm. The request must include enough format metadata for the file to be identified. We recommend an
   /// extension-bearing filename and an appropriate content type.
   final List<int> file;
+
   /// ID of the model to use. Only `whisper-1` (which is powered by our open source Whisper V2 model) is currently
   /// available.
   final String model;
+
   /// An optional text to guide the model's style or continue a previous audio segment. The
   /// [prompt](https://developers.openai.com/api/docs/guides/speech-to-text#prompting) should be in English.
   final String? prompt;
+
   /// The format of the output, in one of these options: `json`, `text`, `srt`, `verbose_json`, or `vtt`.
   final CreateTranslationRequestResponseFormat? responseFormat;
+
   /// The sampling temperature, between 0 and 1. Higher values like 0.8 will make the output more random, while lower
   /// values like 0.2 will make it more focused and deterministic. If set to 0, the model will use [log
   /// probability](https://en.wikipedia.org/wiki/Log_probability) to automatically increase the temperature until
@@ -46,35 +50,50 @@ class CreateTranslationRequest implements SdkJsonModel {
     Object? prompt = sdkOmittedValue,
     Object? responseFormat = sdkOmittedValue,
     Object? temperature = sdkOmittedValue,
-  }) => CreateTranslationRequest(
-    file: identical(file, sdkOmittedValue) ? this.file : file as List<int>,
-    model: identical(model, sdkOmittedValue) ? this.model : model as String,
-    prompt: identical(prompt, sdkOmittedValue) ? this.prompt : prompt as String?,
-    responseFormat: identical(
-      responseFormat,
-      sdkOmittedValue,
-    ) ? this.responseFormat : responseFormat as CreateTranslationRequestResponseFormat?,
-    temperature: identical(temperature, sdkOmittedValue) ? this.temperature : temperature as double?,
-  );
+  }) =>
+      CreateTranslationRequest(
+        file: identical(file, sdkOmittedValue) ? this.file : file as List<int>,
+        model: identical(model, sdkOmittedValue) ? this.model : model as String,
+        prompt: identical(prompt, sdkOmittedValue)
+            ? this.prompt
+            : prompt as String?,
+        responseFormat: identical(
+          responseFormat,
+          sdkOmittedValue,
+        )
+            ? this.responseFormat
+            : responseFormat as CreateTranslationRequestResponseFormat?,
+        temperature: identical(temperature, sdkOmittedValue)
+            ? this.temperature
+            : temperature as double?,
+      );
 
-  factory CreateTranslationRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateTranslationRequest(
-    file: sdkRequired<List<int>>(json['file'] != null ? base64Decode(json['file'] as String) : null, 'file'),
-    model: sdkRequired<String>(json['model'] as String?, 'model'),
-    prompt: json['prompt'] as String?,
-    responseFormat: json['response_format'] != null
-      ? CreateTranslationRequestResponseFormat.fromJson(json['response_format'] as String)
-      : null,
-    temperature: (json['temperature'] as num?)?.toDouble(),
-  ), json);
+  factory CreateTranslationRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateTranslationRequest(
+            file: sdkRequired<List<int>>(
+                json['file'] != null
+                    ? base64Decode(json['file'] as String)
+                    : null,
+                'file'),
+            model: sdkRequired<String>(json['model'] as String?, 'model'),
+            prompt: json['prompt'] as String?,
+            responseFormat: json['response_format'] != null
+                ? CreateTranslationRequestResponseFormat.fromJson(
+                    json['response_format'] as String)
+                : null,
+            temperature: (json['temperature'] as num?)?.toDouble(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'file': base64Encode(file),
-    'model': model,
-    if (prompt case final value?) 'prompt': value,
-    if (responseFormat case final value?) 'response_format': value.toJson(),
-    if (temperature case final value?) 'temperature': value,
-  };
+        'file': base64Encode(file),
+        'model': model,
+        if (prompt case final value?) 'prompt': value,
+        if (responseFormat case final value?) 'response_format': value.toJson(),
+        if (temperature case final value?) 'temperature': value,
+      };
 }
 
 sealed class CreateTranslationResponse extends SdkUnion {
@@ -83,35 +102,44 @@ sealed class CreateTranslationResponse extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = CreateTranslationResponseJson.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return CreateTranslationResponseJsonModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return CreateTranslationResponseJsonModel(value);
+        }
       } catch (_) {}
       try {
         final value = CreateTranslationResponseVerboseJson.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return CreateTranslationResponseVerboseJsonModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return CreateTranslationResponseVerboseJsonModel(value);
+        }
       } catch (_) {}
     }
     try {
-      return CreateTranslationResponseJsonModel(CreateTranslationResponseJson.fromJson(json as Map<String, dynamic>));
+      return CreateTranslationResponseJsonModel(
+          CreateTranslationResponseJson.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return CreateTranslationResponseVerboseJsonModel(
-        CreateTranslationResponseVerboseJson.fromJson(json as Map<String, dynamic>)
-      );
+          CreateTranslationResponseVerboseJson.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     throw FormatException("No variant matched for CreateTranslationResponse");
   }
 }
 
-final class CreateTranslationResponseJsonModel extends CreateTranslationResponse {
+final class CreateTranslationResponseJsonModel
+    extends CreateTranslationResponse {
   final CreateTranslationResponseJson value;
   const CreateTranslationResponseJsonModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateTranslationResponseVerboseJsonModel extends CreateTranslationResponse {
+final class CreateTranslationResponseVerboseJsonModel
+    extends CreateTranslationResponse {
   final CreateTranslationResponseVerboseJson value;
   const CreateTranslationResponseVerboseJsonModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// Typed representation of the `CreateTranslationResponseJson` API schema.
@@ -121,31 +149,38 @@ class CreateTranslationResponseJson implements SdkJsonModel {
 
   const CreateTranslationResponseJson({required this.text});
 
-  CreateTranslationResponseJson Function({String text}) get copyWith => _copyWith;
+  CreateTranslationResponseJson Function({String text}) get copyWith =>
+      _copyWith;
 
-  CreateTranslationResponseJson _copyWith({Object? text = sdkOmittedValue}) => CreateTranslationResponseJson(
-    text: identical(text, sdkOmittedValue) ? this.text : text as String,
-  );
+  CreateTranslationResponseJson _copyWith({Object? text = sdkOmittedValue}) =>
+      CreateTranslationResponseJson(
+        text: identical(text, sdkOmittedValue) ? this.text : text as String,
+      );
 
   factory CreateTranslationResponseJson.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateTranslationResponseJson(
-    text: sdkRequired<String>(json['text'] as String?, 'text'),
-  ), json);
+      sdkKeepRawJson(
+          CreateTranslationResponseJson(
+            text: sdkRequired<String>(json['text'] as String?, 'text'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'text': text,
-  };
+        'text': text,
+      };
 }
 
 /// Typed representation of the `CreateTranslationResponseVerboseJson` API schema.
 class CreateTranslationResponseVerboseJson implements SdkJsonModel {
   /// The language of the output translation (always `english`).
   final String language;
+
   /// The duration of the input audio.
   final double duration;
+
   /// The translated text.
   final String text;
+
   /// Segments of the translated text and their corresponding details.
   final List<TranscriptionSegment>? segments;
 
@@ -168,28 +203,42 @@ class CreateTranslationResponseVerboseJson implements SdkJsonModel {
     Object? duration = sdkOmittedValue,
     Object? text = sdkOmittedValue,
     Object? segments = sdkOmittedValue,
-  }) => CreateTranslationResponseVerboseJson(
-    language: identical(language, sdkOmittedValue) ? this.language : language as String,
-    duration: identical(duration, sdkOmittedValue) ? this.duration : duration as double,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String,
-    segments: identical(segments, sdkOmittedValue) ? this.segments : segments as List<TranscriptionSegment>?,
-  );
+  }) =>
+      CreateTranslationResponseVerboseJson(
+        language: identical(language, sdkOmittedValue)
+            ? this.language
+            : language as String,
+        duration: identical(duration, sdkOmittedValue)
+            ? this.duration
+            : duration as double,
+        text: identical(text, sdkOmittedValue) ? this.text : text as String,
+        segments: identical(segments, sdkOmittedValue)
+            ? this.segments
+            : segments as List<TranscriptionSegment>?,
+      );
 
-  factory CreateTranslationResponseVerboseJson.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateTranslationResponseVerboseJson(
-    language: sdkRequired<String>(json['language'] as String?, 'language'),
-    duration: sdkRequired<double>((json['duration'] as num?)?.toDouble(), 'duration'),
-    text: sdkRequired<String>(json['text'] as String?, 'text'),
-    segments: (json['segments'] as List?)?.map(
-      (e) => TranscriptionSegment.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory CreateTranslationResponseVerboseJson.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateTranslationResponseVerboseJson(
+            language:
+                sdkRequired<String>(json['language'] as String?, 'language'),
+            duration: sdkRequired<double>(
+                (json['duration'] as num?)?.toDouble(), 'duration'),
+            text: sdkRequired<String>(json['text'] as String?, 'text'),
+            segments: (json['segments'] as List?)
+                ?.map((e) =>
+                    TranscriptionSegment.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'language': language,
-    'duration': duration,
-    'text': text,
-    if (segments case final value?) 'segments': value.map((item) => item.toJson()).toList(),
-  };
+        'language': language,
+        'duration': duration,
+        'text': text,
+        if (segments case final value?)
+          'segments': value.map((item) => item.toJson()).toList(),
+      };
 }

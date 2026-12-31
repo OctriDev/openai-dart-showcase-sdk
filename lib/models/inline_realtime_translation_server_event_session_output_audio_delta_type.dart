@@ -8,16 +8,23 @@ part of 'inline.dart';
 enum RealtimeTranslationServerEventSessionOutputAudioDeltaType {
   sessionOutputAudioDelta;
 
-  static RealtimeTranslationServerEventSessionOutputAudioDeltaType fromJson(String value) {
+  static RealtimeTranslationServerEventSessionOutputAudioDeltaType fromJson(
+      String value) {
     switch (value) {
-      case 'session.output_audio.delta': return RealtimeTranslationServerEventSessionOutputAudioDeltaType.sessionOutputAudioDelta;
-      default: throw ArgumentError('Unknown RealtimeTranslationServerEventSessionOutputAudioDeltaType: $value');
+      case 'session.output_audio.delta':
+        return RealtimeTranslationServerEventSessionOutputAudioDeltaType
+            .sessionOutputAudioDelta;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeTranslationServerEventSessionOutputAudioDeltaType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeTranslationServerEventSessionOutputAudioDeltaType.sessionOutputAudioDelta: return 'session.output_audio.delta';
+      case RealtimeTranslationServerEventSessionOutputAudioDeltaType
+            .sessionOutputAudioDelta:
+        return 'session.output_audio.delta';
     }
   }
 
@@ -29,16 +36,23 @@ enum RealtimeTranslationServerEventSessionOutputAudioDeltaType {
 enum RealtimeTranslationServerEventSessionOutputTranscriptDeltaType {
   sessionOutputTranscriptDelta;
 
-  static RealtimeTranslationServerEventSessionOutputTranscriptDeltaType fromJson(String value) {
+  static RealtimeTranslationServerEventSessionOutputTranscriptDeltaType
+      fromJson(String value) {
     switch (value) {
-      case 'session.output_transcript.delta': return RealtimeTranslationServerEventSessionOutputTranscriptDeltaType.sessionOutputTranscriptDelta;
-      default: throw ArgumentError('Unknown RealtimeTranslationServerEventSessionOutputTranscriptDeltaType: $value');
+      case 'session.output_transcript.delta':
+        return RealtimeTranslationServerEventSessionOutputTranscriptDeltaType
+            .sessionOutputTranscriptDelta;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeTranslationServerEventSessionOutputTranscriptDeltaType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeTranslationServerEventSessionOutputTranscriptDeltaType.sessionOutputTranscriptDelta: return 'session.output_transcript.delta';
+      case RealtimeTranslationServerEventSessionOutputTranscriptDeltaType
+            .sessionOutputTranscriptDelta:
+        return 'session.output_transcript.delta';
     }
   }
 
@@ -50,16 +64,21 @@ enum RealtimeTranslationServerEventSessionOutputTranscriptDeltaType {
 enum RealtimeTranslationServerEventSessionUpdatedType {
   sessionUpdated;
 
-  static RealtimeTranslationServerEventSessionUpdatedType fromJson(String value) {
+  static RealtimeTranslationServerEventSessionUpdatedType fromJson(
+      String value) {
     switch (value) {
-      case 'session.updated': return RealtimeTranslationServerEventSessionUpdatedType.sessionUpdated;
-      default: throw ArgumentError('Unknown RealtimeTranslationServerEventSessionUpdatedType: $value');
+      case 'session.updated':
+        return RealtimeTranslationServerEventSessionUpdatedType.sessionUpdated;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeTranslationServerEventSessionUpdatedType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeTranslationServerEventSessionUpdatedType.sessionUpdated: return 'session.updated';
+      case RealtimeTranslationServerEventSessionUpdatedType.sessionUpdated:
+        return 'session.updated';
     }
   }
 
@@ -69,69 +88,79 @@ enum RealtimeTranslationServerEventSessionUpdatedType {
 
 /// The session type. Always `translation` for Realtime translation sessions.
 final class RealtimeTranslationSessionType {
-
   final String value;
 
   const RealtimeTranslationSessionType._(this.value);
 
-  factory RealtimeTranslationSessionType.fromJson(String value) => RealtimeTranslationSessionType._(value);
+  factory RealtimeTranslationSessionType.fromJson(String value) =>
+      RealtimeTranslationSessionType._(value);
 
   static const translation = RealtimeTranslationSessionType._('translation');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is RealtimeTranslationSessionType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is RealtimeTranslationSessionType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The truncation strategy to use for the session. `auto` is the default truncation strategy. `disabled` will disable
 /// truncation and emit errors when the conversation exceeds the input token limit.
 final class RealtimeTruncationPreset {
-
   final String value;
 
   const RealtimeTruncationPreset._(this.value);
 
-  factory RealtimeTruncationPreset.fromJson(String value) => RealtimeTruncationPreset._(value);
+  factory RealtimeTruncationPreset.fromJson(String value) =>
+      RealtimeTruncationPreset._(value);
 
   static const auto = RealtimeTruncationPreset._('auto');
   static const disabled = RealtimeTruncationPreset._('disabled');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is RealtimeTruncationPreset && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is RealtimeTruncationPreset && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Use retention ratio truncation.
 final class RealtimeTruncationRetentionRatioTruncationType {
-
   final String value;
 
   const RealtimeTruncationRetentionRatioTruncationType._(this.value);
 
-  factory RealtimeTruncationRetentionRatioTruncationType.fromJson(String value) =>
-    RealtimeTruncationRetentionRatioTruncationType._(value);
+  factory RealtimeTruncationRetentionRatioTruncationType.fromJson(
+          String value) =>
+      RealtimeTruncationRetentionRatioTruncationType._(value);
 
-  static const retentionRatio = RealtimeTruncationRetentionRatioTruncationType._('retention_ratio');
+  static const retentionRatio =
+      RealtimeTruncationRetentionRatioTruncationType._('retention_ratio');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is RealtimeTruncationRetentionRatioTruncationType && other.value == value;
+  bool operator ==(Object other) =>
+      other is RealtimeTruncationRetentionRatioTruncationType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Type of turn detection, `server_vad` to turn on simple Server VAD.
@@ -140,14 +169,18 @@ enum RealtimeTurnDetectionServerVADType {
 
   static RealtimeTurnDetectionServerVADType fromJson(String value) {
     switch (value) {
-      case 'server_vad': return RealtimeTurnDetectionServerVADType.serverVad;
-      default: throw ArgumentError('Unknown RealtimeTurnDetectionServerVADType: $value');
+      case 'server_vad':
+        return RealtimeTurnDetectionServerVADType.serverVad;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeTurnDetectionServerVADType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeTurnDetectionServerVADType.serverVad: return 'server_vad';
+      case RealtimeTurnDetectionServerVADType.serverVad:
+        return 'server_vad';
     }
   }
 
@@ -159,13 +192,12 @@ enum RealtimeTurnDetectionServerVADType {
 /// continue speaking, `high` will respond more quickly. `auto` is the default and is equivalent to `medium`. `low`,
 /// `medium`, and `high` have max timeouts of 8s, 4s, and 2s respectively.
 final class RealtimeTurnDetectionSemanticVADEagerness {
-
   final String value;
 
   const RealtimeTurnDetectionSemanticVADEagerness._(this.value);
 
   factory RealtimeTurnDetectionSemanticVADEagerness.fromJson(String value) =>
-    RealtimeTurnDetectionSemanticVADEagerness._(value);
+      RealtimeTurnDetectionSemanticVADEagerness._(value);
 
   static const low = RealtimeTurnDetectionSemanticVADEagerness._('low');
   static const medium = RealtimeTurnDetectionSemanticVADEagerness._('medium');
@@ -174,13 +206,16 @@ final class RealtimeTurnDetectionSemanticVADEagerness {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is RealtimeTurnDetectionSemanticVADEagerness && other.value == value;
+  bool operator ==(Object other) =>
+      other is RealtimeTurnDetectionSemanticVADEagerness &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Type of turn detection, `semantic_vad` to turn on Semantic VAD.
@@ -189,14 +224,18 @@ enum RealtimeTurnDetectionSemanticVADType {
 
   static RealtimeTurnDetectionSemanticVADType fromJson(String value) {
     switch (value) {
-      case 'semantic_vad': return RealtimeTurnDetectionSemanticVADType.semanticVad;
-      default: throw ArgumentError('Unknown RealtimeTurnDetectionSemanticVADType: $value');
+      case 'semantic_vad':
+        return RealtimeTurnDetectionSemanticVADType.semanticVad;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeTurnDetectionSemanticVADType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeTurnDetectionSemanticVADType.semanticVad: return 'semantic_vad';
+      case RealtimeTurnDetectionSemanticVADType.semanticVad:
+        return 'semantic_vad';
     }
   }
 
@@ -211,12 +250,12 @@ enum RealtimeTurnDetectionSemanticVADType {
 /// When returned on a response, this is the effective reasoning context mode
 /// used for the response.
 final class ReasoningContextPreset {
-
   final String value;
 
   const ReasoningContextPreset._(this.value);
 
-  factory ReasoningContextPreset.fromJson(String value) => ReasoningContextPreset._(value);
+  factory ReasoningContextPreset.fromJson(String value) =>
+      ReasoningContextPreset._(value);
 
   static const auto = ReasoningContextPreset._('auto');
   static const currentTurn = ReasoningContextPreset._('current_turn');
@@ -224,12 +263,15 @@ final class ReasoningContextPreset {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ReasoningContextPreset && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ReasoningContextPreset && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// **Deprecated:** use `summary` instead.
@@ -237,12 +279,12 @@ final class ReasoningContextPreset {
 /// useful for debugging and understanding the model's reasoning process.
 /// One of `auto`, `concise`, or `detailed`.
 final class ReasoningGenerateSummaryPreset {
-
   final String value;
 
   const ReasoningGenerateSummaryPreset._(this.value);
 
-  factory ReasoningGenerateSummaryPreset.fromJson(String value) => ReasoningGenerateSummaryPreset._(value);
+  factory ReasoningGenerateSummaryPreset.fromJson(String value) =>
+      ReasoningGenerateSummaryPreset._(value);
 
   static const auto = ReasoningGenerateSummaryPreset._('auto');
   static const concise = ReasoningGenerateSummaryPreset._('concise');
@@ -250,12 +292,15 @@ final class ReasoningGenerateSummaryPreset {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ReasoningGenerateSummaryPreset && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ReasoningGenerateSummaryPreset && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// A summary of the reasoning performed by the model. This can be
@@ -263,12 +308,12 @@ final class ReasoningGenerateSummaryPreset {
 /// One of `auto`, `concise`, or `detailed`.
 /// `concise` is supported for `computer-use-preview` models and all reasoning models after `gpt-5`.
 final class ReasoningSummaryPreset {
-
   final String value;
 
   const ReasoningSummaryPreset._(this.value);
 
-  factory ReasoningSummaryPreset.fromJson(String value) => ReasoningSummaryPreset._(value);
+  factory ReasoningSummaryPreset.fromJson(String value) =>
+      ReasoningSummaryPreset._(value);
 
   static const auto = ReasoningSummaryPreset._('auto');
   static const concise = ReasoningSummaryPreset._('concise');
@@ -276,10 +321,13 @@ final class ReasoningSummaryPreset {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ReasoningSummaryPreset && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ReasoningSummaryPreset && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

@@ -15,47 +15,65 @@ class BetaMisalignmentSteer implements SdkJsonModel {
 
   BetaMisalignmentSteer Function({String message}) get copyWith => _copyWith;
 
-  BetaMisalignmentSteer _copyWith({Object? message = sdkOmittedValue}) => BetaMisalignmentSteer(
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-  );
+  BetaMisalignmentSteer _copyWith({Object? message = sdkOmittedValue}) =>
+      BetaMisalignmentSteer(
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+      );
 
-  factory BetaMisalignmentSteer.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaMisalignmentSteer(
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-  ), json);
+  factory BetaMisalignmentSteer.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaMisalignmentSteer(
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'message': message,
-  };
+        'message': message,
+      };
 }
 
 sealed class BetaMisalignmentErrorDetailsResourceReviewTarget extends SdkUnion {
   const BetaMisalignmentErrorDetailsResourceReviewTarget();
-  factory BetaMisalignmentErrorDetailsResourceReviewTarget.fromJson(Object? json) {
-    if (json is String) { return BetaMisalignmentErrorDetailsResourceReviewTargetString(json); }
-    throw FormatException("No variant matched for BetaMisalignmentErrorDetailsResourceReviewTarget");
+  factory BetaMisalignmentErrorDetailsResourceReviewTarget.fromJson(
+      Object? json) {
+    if (json is String) {
+      return BetaMisalignmentErrorDetailsResourceReviewTargetString(json);
+    }
+    throw FormatException(
+        "No variant matched for BetaMisalignmentErrorDetailsResourceReviewTarget");
   }
 }
 
 final class BetaMisalignmentErrorDetailsResourceReviewTargetString
-  extends BetaMisalignmentErrorDetailsResourceReviewTarget {
+    extends BetaMisalignmentErrorDetailsResourceReviewTarget {
   final String value;
   const BetaMisalignmentErrorDetailsResourceReviewTargetString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Typed representation of the `BetaMisalignmentErrorDetailsResource` API schema.
 class BetaMisalignmentErrorDetailsResource implements SdkJsonModel {
   /// Optional API value serialized in the `review_target` wire field.
   final String? reviewTarget;
+
   /// An optional classification; clients must accept additional values.
   final String? errorType;
+
   /// The public explanation for this block.
   final String? detailedExplanation;
+
   /// An optional public continuation instruction.
   final BetaMisalignmentSteer? steer;
 
-  const BetaMisalignmentErrorDetailsResource({this.reviewTarget, this.errorType, this.detailedExplanation, this.steer});
+  const BetaMisalignmentErrorDetailsResource(
+      {this.reviewTarget,
+      this.errorType,
+      this.detailedExplanation,
+      this.steer});
 
   BetaMisalignmentErrorDetailsResource Function({
     String? reviewTarget,
@@ -69,29 +87,45 @@ class BetaMisalignmentErrorDetailsResource implements SdkJsonModel {
     Object? errorType = sdkOmittedValue,
     Object? detailedExplanation = sdkOmittedValue,
     Object? steer = sdkOmittedValue,
-  }) => BetaMisalignmentErrorDetailsResource(
-    reviewTarget: identical(reviewTarget, sdkOmittedValue) ? this.reviewTarget : reviewTarget as String?,
-    errorType: identical(errorType, sdkOmittedValue) ? this.errorType : errorType as String?,
-    detailedExplanation: identical(
-      detailedExplanation,
-      sdkOmittedValue,
-    ) ? this.detailedExplanation : detailedExplanation as String?,
-    steer: identical(steer, sdkOmittedValue) ? this.steer : steer as BetaMisalignmentSteer?,
-  );
+  }) =>
+      BetaMisalignmentErrorDetailsResource(
+        reviewTarget: identical(reviewTarget, sdkOmittedValue)
+            ? this.reviewTarget
+            : reviewTarget as String?,
+        errorType: identical(errorType, sdkOmittedValue)
+            ? this.errorType
+            : errorType as String?,
+        detailedExplanation: identical(
+          detailedExplanation,
+          sdkOmittedValue,
+        )
+            ? this.detailedExplanation
+            : detailedExplanation as String?,
+        steer: identical(steer, sdkOmittedValue)
+            ? this.steer
+            : steer as BetaMisalignmentSteer?,
+      );
 
-  factory BetaMisalignmentErrorDetailsResource.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaMisalignmentErrorDetailsResource(
-    reviewTarget: json['review_target'] as String?,
-    errorType: json['error_type'] as String?,
-    detailedExplanation: json['detailed_explanation'] as String?,
-    steer: json['steer'] != null ? BetaMisalignmentSteer.fromJson(json['steer'] as Map<String, dynamic>) : null,
-  ), json);
+  factory BetaMisalignmentErrorDetailsResource.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaMisalignmentErrorDetailsResource(
+            reviewTarget: json['review_target'] as String?,
+            errorType: json['error_type'] as String?,
+            detailedExplanation: json['detailed_explanation'] as String?,
+            steer: json['steer'] != null
+                ? BetaMisalignmentSteer.fromJson(
+                    json['steer'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (reviewTarget case final value?) 'review_target': value,
-    if (errorType case final value?) 'error_type': value,
-    if (detailedExplanation case final value?) 'detailed_explanation': value,
-    if (steer case final value?) 'steer': value.toJson(),
-  };
+        if (reviewTarget case final value?) 'review_target': value,
+        if (errorType case final value?) 'error_type': value,
+        if (detailedExplanation case final value?)
+          'detailed_explanation': value,
+        if (steer case final value?) 'steer': value.toJson(),
+      };
 }

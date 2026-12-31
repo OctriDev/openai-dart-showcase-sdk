@@ -8,29 +8,41 @@ part of 'items.dart';
 class InferenceOptions implements SdkJsonModel {
   /// Required API value serialized in the `tool_choice` wire field.
   final ToolChoice? toolChoice;
+
   /// Required `string` value serialized in the `model` wire field.
   final String? model;
 
   const InferenceOptions({required this.toolChoice, required this.model});
 
-  InferenceOptions Function({ToolChoice? toolChoice, String? model}) get copyWith => _copyWith;
+  InferenceOptions Function({ToolChoice? toolChoice, String? model})
+      get copyWith => _copyWith;
 
   InferenceOptions _copyWith({
     Object? toolChoice = sdkOmittedValue,
     Object? model = sdkOmittedValue,
-  }) => InferenceOptions(
-    toolChoice: identical(toolChoice, sdkOmittedValue) ? this.toolChoice : toolChoice as ToolChoice?,
-    model: identical(model, sdkOmittedValue) ? this.model : model as String?,
-  );
+  }) =>
+      InferenceOptions(
+        toolChoice: identical(toolChoice, sdkOmittedValue)
+            ? this.toolChoice
+            : toolChoice as ToolChoice?,
+        model:
+            identical(model, sdkOmittedValue) ? this.model : model as String?,
+      );
 
-  factory InferenceOptions.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(InferenceOptions(
-    toolChoice: json['tool_choice'] != null ? ToolChoice.fromJson(json['tool_choice'] as Map<String, dynamic>) : null,
-    model: json['model'] as String?,
-  ), json);
+  factory InferenceOptions.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          InferenceOptions(
+            toolChoice: json['tool_choice'] != null
+                ? ToolChoice.fromJson(
+                    json['tool_choice'] as Map<String, dynamic>)
+                : null,
+            model: json['model'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'tool_choice': toolChoice?.toJson(),
-    'model': model,
-  };
+        'tool_choice': toolChoice?.toJson(),
+        'model': model,
+      };
 }

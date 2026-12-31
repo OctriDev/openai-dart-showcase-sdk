@@ -8,10 +8,12 @@ part of 'responses_beta_function.dart';
 class BetaFunctionShellCallOutputExitOutcomeParam implements SdkJsonModel {
   /// The outcome type. Always `exit`.
   final BetaFunctionShellCallOutputExitOutcomeParamType type;
+
   /// The exit code returned by the shell process.
   final int exitCode;
 
-  const BetaFunctionShellCallOutputExitOutcomeParam({required this.type, required this.exitCode});
+  const BetaFunctionShellCallOutputExitOutcomeParam(
+      {required this.type, required this.exitCode});
 
   BetaFunctionShellCallOutputExitOutcomeParam Function({
     BetaFunctionShellCallOutputExitOutcomeParamType type,
@@ -21,23 +23,35 @@ class BetaFunctionShellCallOutputExitOutcomeParam implements SdkJsonModel {
   BetaFunctionShellCallOutputExitOutcomeParam _copyWith({
     Object? type = sdkOmittedValue,
     Object? exitCode = sdkOmittedValue,
-  }) => BetaFunctionShellCallOutputExitOutcomeParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaFunctionShellCallOutputExitOutcomeParamType,
-    exitCode: identical(exitCode, sdkOmittedValue) ? this.exitCode : exitCode as int,
-  );
+  }) =>
+      BetaFunctionShellCallOutputExitOutcomeParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaFunctionShellCallOutputExitOutcomeParamType,
+        exitCode: identical(exitCode, sdkOmittedValue)
+            ? this.exitCode
+            : exitCode as int,
+      );
 
-  factory BetaFunctionShellCallOutputExitOutcomeParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaFunctionShellCallOutputExitOutcomeParam(
-    type: sdkRequired<BetaFunctionShellCallOutputExitOutcomeParamType>(
-      json['type'] != null ? BetaFunctionShellCallOutputExitOutcomeParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    exitCode: sdkRequired<int>((json['exit_code'] as num?)?.toInt(), 'exit_code'),
-  ), json);
+  factory BetaFunctionShellCallOutputExitOutcomeParam.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaFunctionShellCallOutputExitOutcomeParam(
+            type: sdkRequired<BetaFunctionShellCallOutputExitOutcomeParamType>(
+              json['type'] != null
+                  ? BetaFunctionShellCallOutputExitOutcomeParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            exitCode: sdkRequired<int>(
+                (json['exit_code'] as num?)?.toInt(), 'exit_code'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'exit_code': exitCode,
-  };
+        'type': type.toJson(),
+        'exit_code': exitCode,
+      };
 }

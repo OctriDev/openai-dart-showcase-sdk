@@ -5,23 +5,33 @@ part of 'realtime_realtime_beta_server.dart';
 
 // realtime_realtime_beta_server domain models
 /// Returned when an input audio transcription segment is identified for an item.
-class RealtimeBetaServerEventConversationItemInputAudioTranscriptionSegment implements SdkJsonModel {
+class RealtimeBetaServerEventConversationItemInputAudioTranscriptionSegment
+    implements SdkJsonModel {
   /// The unique ID of the server event.
   final String eventId;
+
   /// The event type, must be `conversation.item.input_audio_transcription.segment`.
-  final RealtimeBetaServerEventConversationItemInputAudioTranscriptionSegmentType type;
+  final RealtimeBetaServerEventConversationItemInputAudioTranscriptionSegmentType
+      type;
+
   /// The ID of the item containing the input audio content.
   final String itemId;
+
   /// The index of the input audio content part within the item.
   final int contentIndex;
+
   /// The text for this segment.
   final String text;
+
   /// The segment identifier.
   final String id;
+
   /// The detected speaker label for this segment.
   final String speaker;
+
   /// Start time of the segment in seconds.
   final double start;
+
   /// End time of the segment in seconds.
   final double end;
 
@@ -37,9 +47,11 @@ class RealtimeBetaServerEventConversationItemInputAudioTranscriptionSegment impl
     required this.end,
   });
 
-  RealtimeBetaServerEventConversationItemInputAudioTranscriptionSegment Function({
+  RealtimeBetaServerEventConversationItemInputAudioTranscriptionSegment
+      Function({
     String eventId,
-    RealtimeBetaServerEventConversationItemInputAudioTranscriptionSegmentType type,
+    RealtimeBetaServerEventConversationItemInputAudioTranscriptionSegmentType
+        type,
     String itemId,
     int contentIndex,
     String text,
@@ -49,7 +61,8 @@ class RealtimeBetaServerEventConversationItemInputAudioTranscriptionSegment impl
     double end,
   }) get copyWith => _copyWith;
 
-  RealtimeBetaServerEventConversationItemInputAudioTranscriptionSegment _copyWith({
+  RealtimeBetaServerEventConversationItemInputAudioTranscriptionSegment
+      _copyWith({
     Object? eventId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? itemId = sdkOmittedValue,
@@ -59,49 +72,71 @@ class RealtimeBetaServerEventConversationItemInputAudioTranscriptionSegment impl
     Object? speaker = sdkOmittedValue,
     Object? start = sdkOmittedValue,
     Object? end = sdkOmittedValue,
-  }) => RealtimeBetaServerEventConversationItemInputAudioTranscriptionSegment(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String,
-    type: identical(
-      type,
-      sdkOmittedValue,
-    ) ? this.type : type as RealtimeBetaServerEventConversationItemInputAudioTranscriptionSegmentType,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    contentIndex: identical(contentIndex, sdkOmittedValue) ? this.contentIndex : contentIndex as int,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    speaker: identical(speaker, sdkOmittedValue) ? this.speaker : speaker as String,
-    start: identical(start, sdkOmittedValue) ? this.start : start as double,
-    end: identical(end, sdkOmittedValue) ? this.end : end as double,
-  );
+  }) =>
+          RealtimeBetaServerEventConversationItemInputAudioTranscriptionSegment(
+            eventId: identical(eventId, sdkOmittedValue)
+                ? this.eventId
+                : eventId as String,
+            type: identical(
+              type,
+              sdkOmittedValue,
+            )
+                ? this.type
+                : type
+                    as RealtimeBetaServerEventConversationItemInputAudioTranscriptionSegmentType,
+            itemId: identical(itemId, sdkOmittedValue)
+                ? this.itemId
+                : itemId as String,
+            contentIndex: identical(contentIndex, sdkOmittedValue)
+                ? this.contentIndex
+                : contentIndex as int,
+            text: identical(text, sdkOmittedValue) ? this.text : text as String,
+            id: identical(id, sdkOmittedValue) ? this.id : id as String,
+            speaker: identical(speaker, sdkOmittedValue)
+                ? this.speaker
+                : speaker as String,
+            start: identical(start, sdkOmittedValue)
+                ? this.start
+                : start as double,
+            end: identical(end, sdkOmittedValue) ? this.end : end as double,
+          );
 
-  factory RealtimeBetaServerEventConversationItemInputAudioTranscriptionSegment.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeBetaServerEventConversationItemInputAudioTranscriptionSegment(
-    eventId: sdkRequired<String>(json['event_id'] as String?, 'event_id'),
-    type: sdkRequired<RealtimeBetaServerEventConversationItemInputAudioTranscriptionSegmentType>(
-      json['type'] != null
-        ? RealtimeBetaServerEventConversationItemInputAudioTranscriptionSegmentType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    contentIndex: sdkRequired<int>((json['content_index'] as num?)?.toInt(), 'content_index'),
-    text: sdkRequired<String>(json['text'] as String?, 'text'),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    speaker: sdkRequired<String>(json['speaker'] as String?, 'speaker'),
-    start: sdkRequired<double>((json['start'] as num?)?.toDouble(), 'start'),
-    end: sdkRequired<double>((json['end'] as num?)?.toDouble(), 'end'),
-  ), json);
+  factory RealtimeBetaServerEventConversationItemInputAudioTranscriptionSegment.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeBetaServerEventConversationItemInputAudioTranscriptionSegment(
+            eventId:
+                sdkRequired<String>(json['event_id'] as String?, 'event_id'),
+            type: sdkRequired<
+                RealtimeBetaServerEventConversationItemInputAudioTranscriptionSegmentType>(
+              json['type'] != null
+                  ? RealtimeBetaServerEventConversationItemInputAudioTranscriptionSegmentType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            contentIndex: sdkRequired<int>(
+                (json['content_index'] as num?)?.toInt(), 'content_index'),
+            text: sdkRequired<String>(json['text'] as String?, 'text'),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            speaker: sdkRequired<String>(json['speaker'] as String?, 'speaker'),
+            start: sdkRequired<double>(
+                (json['start'] as num?)?.toDouble(), 'start'),
+            end: sdkRequired<double>((json['end'] as num?)?.toDouble(), 'end'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event_id': eventId,
-    'type': type.toJson(),
-    'item_id': itemId,
-    'content_index': contentIndex,
-    'text': text,
-    'id': id,
-    'speaker': speaker,
-    'start': start,
-    'end': end,
-  };
+        'event_id': eventId,
+        'type': type.toJson(),
+        'item_id': itemId,
+        'content_index': contentIndex,
+        'text': text,
+        'id': id,
+        'speaker': speaker,
+        'start': start,
+        'end': end,
+      };
 }

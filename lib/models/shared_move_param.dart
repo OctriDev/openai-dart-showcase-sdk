@@ -8,48 +8,67 @@ part of 'shared.dart';
 class MoveParam implements SdkJsonModel {
   /// Specifies the event type. For a move action, this property is always set to `move`.
   final MoveParamType type;
+
   /// The x-coordinate to move to.
   final int x;
+
   /// The y-coordinate to move to.
   final int y;
+
   /// The keys being held while moving the mouse.
   final List<String>? keys;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const MoveParam({required this.type, required this.x, required this.y, this.keys, this.clear = const {}});
+  const MoveParam(
+      {required this.type,
+      required this.x,
+      required this.y,
+      this.keys,
+      this.clear = const {}});
 
-  MoveParam Function({MoveParamType type, int x, int y, List<String>? keys}) get copyWith => _copyWith;
+  MoveParam Function({MoveParamType type, int x, int y, List<String>? keys})
+      get copyWith => _copyWith;
 
   MoveParam _copyWith({
     Object? type = sdkOmittedValue,
     Object? x = sdkOmittedValue,
     Object? y = sdkOmittedValue,
     Object? keys = sdkOmittedValue,
-  }) => MoveParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as MoveParamType,
-    x: identical(x, sdkOmittedValue) ? this.x : x as int,
-    y: identical(y, sdkOmittedValue) ? this.y : y as int,
-    keys: identical(keys, sdkOmittedValue) ? this.keys : keys as List<String>?,
-    clear: clear,
-  );
+  }) =>
+      MoveParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as MoveParamType,
+        x: identical(x, sdkOmittedValue) ? this.x : x as int,
+        y: identical(y, sdkOmittedValue) ? this.y : y as int,
+        keys: identical(keys, sdkOmittedValue)
+            ? this.keys
+            : keys as List<String>?,
+        clear: clear,
+      );
 
-  factory MoveParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(MoveParam(
-    type: sdkRequired<MoveParamType>(
-      json['type'] != null ? MoveParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    x: sdkRequired<int>((json['x'] as num?)?.toInt(), 'x'),
-    y: sdkRequired<int>((json['y'] as num?)?.toInt(), 'y'),
-    keys: (json['keys'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory MoveParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      MoveParam(
+        type: sdkRequired<MoveParamType>(
+          json['type'] != null
+              ? MoveParamType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+        x: sdkRequired<int>((json['x'] as num?)?.toInt(), 'x'),
+        y: sdkRequired<int>((json['y'] as num?)?.toInt(), 'y'),
+        keys: (json['keys'] as List?)?.map((e) => e as String).toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'keys'}),
-    'type': type.toJson(),
-    'x': x,
-    'y': y,
-    if (keys case final value?) 'keys': value,
-  };
+        ...sdkClearedFields(clear, const {'keys'}),
+        'type': type.toJson(),
+        'x': x,
+        'y': y,
+        if (keys case final value?) 'keys': value,
+      };
 }

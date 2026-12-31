@@ -8,14 +8,19 @@ part of 'agents_agent.dart';
 class AgentMessageItemResource implements SdkJsonModel {
   /// The ID of the message.
   final String id;
+
   /// The ID of the turn that contains this item.
   final String turnId;
+
   /// The item type. Always `agent_message`.
   final AgentMessageItemResourceType type;
+
   /// The ID or name of the sending agent.
   final String senderAgentId;
+
   /// The ID or name of the receiving agent.
   final String recipientAgentId;
+
   /// The content exchanged between the agents.
   final List<AgentContentResource> content;
 
@@ -44,37 +49,57 @@ class AgentMessageItemResource implements SdkJsonModel {
     Object? senderAgentId = sdkOmittedValue,
     Object? recipientAgentId = sdkOmittedValue,
     Object? content = sdkOmittedValue,
-  }) => AgentMessageItemResource(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    turnId: identical(turnId, sdkOmittedValue) ? this.turnId : turnId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as AgentMessageItemResourceType,
-    senderAgentId: identical(senderAgentId, sdkOmittedValue) ? this.senderAgentId : senderAgentId as String,
-    recipientAgentId: identical(recipientAgentId, sdkOmittedValue) ? this.recipientAgentId : recipientAgentId as String,
-    content: identical(content, sdkOmittedValue) ? this.content : content as List<AgentContentResource>,
-  );
+  }) =>
+      AgentMessageItemResource(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        turnId:
+            identical(turnId, sdkOmittedValue) ? this.turnId : turnId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as AgentMessageItemResourceType,
+        senderAgentId: identical(senderAgentId, sdkOmittedValue)
+            ? this.senderAgentId
+            : senderAgentId as String,
+        recipientAgentId: identical(recipientAgentId, sdkOmittedValue)
+            ? this.recipientAgentId
+            : recipientAgentId as String,
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as List<AgentContentResource>,
+      );
 
-  factory AgentMessageItemResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AgentMessageItemResource(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    turnId: sdkRequired<String>(json['turn_id'] as String?, 'turn_id'),
-    type: sdkRequired<AgentMessageItemResourceType>(
-      json['type'] != null ? AgentMessageItemResourceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    senderAgentId: sdkRequired<String>(json['sender_agent_id'] as String?, 'sender_agent_id'),
-    recipientAgentId: sdkRequired<String>(json['recipient_agent_id'] as String?, 'recipient_agent_id'),
-    content: sdkRequired<List<AgentContentResource>>(
-      (json['content'] as List?)?.map((e) => AgentContentResource.fromJson(e)).toList(),
-      'content',
-    ),
-  ), json);
+  factory AgentMessageItemResource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentMessageItemResource(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            turnId: sdkRequired<String>(json['turn_id'] as String?, 'turn_id'),
+            type: sdkRequired<AgentMessageItemResourceType>(
+              json['type'] != null
+                  ? AgentMessageItemResourceType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            senderAgentId: sdkRequired<String>(
+                json['sender_agent_id'] as String?, 'sender_agent_id'),
+            recipientAgentId: sdkRequired<String>(
+                json['recipient_agent_id'] as String?, 'recipient_agent_id'),
+            content: sdkRequired<List<AgentContentResource>>(
+              (json['content'] as List?)
+                  ?.map((e) => AgentContentResource.fromJson(e))
+                  .toList(),
+              'content',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'turn_id': turnId,
-    'type': type.toJson(),
-    'sender_agent_id': senderAgentId,
-    'recipient_agent_id': recipientAgentId,
-    'content': content.map((item) => item.toJson()).toList(),
-  };
+        'id': id,
+        'turn_id': turnId,
+        'type': type.toJson(),
+        'sender_agent_id': senderAgentId,
+        'recipient_agent_id': recipientAgentId,
+        'content': content.map((item) => item.toJson()).toList(),
+      };
 }

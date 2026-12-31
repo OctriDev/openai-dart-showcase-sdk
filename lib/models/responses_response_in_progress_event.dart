@@ -8,12 +8,17 @@ part of 'responses_response.dart';
 class ResponseInProgressEvent implements SdkJsonModel {
   /// The type of the event. Always `response.in_progress`.
   final ResponseInProgressEventType type;
+
   /// The response that is in progress.
   final Response response;
+
   /// The sequence number of this event.
   final int sequenceNumber;
 
-  const ResponseInProgressEvent({required this.type, required this.response, required this.sequenceNumber});
+  const ResponseInProgressEvent(
+      {required this.type,
+      required this.response,
+      required this.sequenceNumber});
 
   ResponseInProgressEvent Function({
     ResponseInProgressEventType type,
@@ -25,28 +30,43 @@ class ResponseInProgressEvent implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? response = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
-  }) => ResponseInProgressEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseInProgressEventType,
-    response: identical(response, sdkOmittedValue) ? this.response : response as Response,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-  );
+  }) =>
+      ResponseInProgressEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseInProgressEventType,
+        response: identical(response, sdkOmittedValue)
+            ? this.response
+            : response as Response,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+      );
 
-  factory ResponseInProgressEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ResponseInProgressEvent(
-    type: sdkRequired<ResponseInProgressEventType>(
-      json['type'] != null ? ResponseInProgressEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    response: sdkRequired<Response>(
-      json['response'] != null ? Response.fromJson(json['response'] as Map<String, dynamic>) : null,
-      'response',
-    ),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-  ), json);
+  factory ResponseInProgressEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseInProgressEvent(
+            type: sdkRequired<ResponseInProgressEventType>(
+              json['type'] != null
+                  ? ResponseInProgressEventType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            response: sdkRequired<Response>(
+              json['response'] != null
+                  ? Response.fromJson(json['response'] as Map<String, dynamic>)
+                  : null,
+              'response',
+            ),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'response': response.toJson(),
-    'sequence_number': sequenceNumber,
-  };
+        'type': type.toJson(),
+        'response': response.toJson(),
+        'sequence_number': sequenceNumber,
+      };
 }

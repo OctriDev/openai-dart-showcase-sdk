@@ -6,12 +6,12 @@ part of 'inline.dart';
 // Inline operation models
 /// Optional enumerated value serialized in the `output_format` wire field.
 final class CreateImageRequestOutputFormatPreset {
-
   final String value;
 
   const CreateImageRequestOutputFormatPreset._(this.value);
 
-  factory CreateImageRequestOutputFormatPreset.fromJson(String value) => CreateImageRequestOutputFormatPreset._(value);
+  factory CreateImageRequestOutputFormatPreset.fromJson(String value) =>
+      CreateImageRequestOutputFormatPreset._(value);
 
   static const png = CreateImageRequestOutputFormatPreset._('png');
   static const jpeg = CreateImageRequestOutputFormatPreset._('jpeg');
@@ -19,22 +19,25 @@ final class CreateImageRequestOutputFormatPreset {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CreateImageRequestOutputFormatPreset && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CreateImageRequestOutputFormatPreset && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `quality` wire field.
 final class CreateImageRequestQualityPreset {
-
   final String value;
 
   const CreateImageRequestQualityPreset._(this.value);
 
-  factory CreateImageRequestQualityPreset.fromJson(String value) => CreateImageRequestQualityPreset._(value);
+  factory CreateImageRequestQualityPreset.fromJson(String value) =>
+      CreateImageRequestQualityPreset._(value);
 
   static const low = CreateImageRequestQualityPreset._('low');
   static const medium = CreateImageRequestQualityPreset._('medium');
@@ -47,93 +50,105 @@ final class CreateImageRequestQualityPreset {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CreateImageRequestQualityPreset && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CreateImageRequestQualityPreset && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Legacy response format parameter for retired image models. Unsupported for GPT image models, which always return
 /// base64-encoded images.
 final class CreateImageRequestResponseFormat {
-
   final String value;
 
   const CreateImageRequestResponseFormat._(this.value);
 
-  factory CreateImageRequestResponseFormat.fromJson(String value) => CreateImageRequestResponseFormat._(value);
+  factory CreateImageRequestResponseFormat.fromJson(String value) =>
+      CreateImageRequestResponseFormat._(value);
 
   static const url = CreateImageRequestResponseFormat._('url');
   static const b64Json = CreateImageRequestResponseFormat._('b64_json');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CreateImageRequestResponseFormat && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CreateImageRequestResponseFormat && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Legacy style parameter for retired image models. Unsupported for GPT image models; describe the desired style in the
 /// prompt instead.
 final class CreateImageRequestStyle {
-
   final String value;
 
   const CreateImageRequestStyle._(this.value);
 
-  factory CreateImageRequestStyle.fromJson(String value) => CreateImageRequestStyle._(value);
+  factory CreateImageRequestStyle.fromJson(String value) =>
+      CreateImageRequestStyle._(value);
 
   static const vivid = CreateImageRequestStyle._('vivid');
   static const natural = CreateImageRequestStyle._('natural');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CreateImageRequestStyle && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CreateImageRequestStyle && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The format in which the generated images are returned. Must be one of `url` or `b64_json`. URLs are only valid for
 /// 60 minutes after the image has been generated.
 final class CreateImageVariationRequestResponseFormat {
-
   final String value;
 
   const CreateImageVariationRequestResponseFormat._(this.value);
 
   factory CreateImageVariationRequestResponseFormat.fromJson(String value) =>
-    CreateImageVariationRequestResponseFormat._(value);
+      CreateImageVariationRequestResponseFormat._(value);
 
   static const url = CreateImageVariationRequestResponseFormat._('url');
-  static const b64Json = CreateImageVariationRequestResponseFormat._('b64_json');
+  static const b64Json =
+      CreateImageVariationRequestResponseFormat._('b64_json');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is CreateImageVariationRequestResponseFormat && other.value == value;
+  bool operator ==(Object other) =>
+      other is CreateImageVariationRequestResponseFormat &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The size of the generated images. Must be one of `256x256`, `512x512`, or `1024x1024`.
 final class CreateImageVariationRequestSize {
-
   final String value;
 
   const CreateImageVariationRequestSize._(this.value);
 
-  factory CreateImageVariationRequestSize.fromJson(String value) => CreateImageVariationRequestSize._(value);
+  factory CreateImageVariationRequestSize.fromJson(String value) =>
+      CreateImageVariationRequestSize._(value);
 
   static const v256x256 = CreateImageVariationRequestSize._('256x256');
   static const v512x512 = CreateImageVariationRequestSize._('512x512');
@@ -141,28 +156,38 @@ final class CreateImageVariationRequestSize {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CreateImageVariationRequestSize && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CreateImageVariationRequestSize && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the object. Always `client_secret_basic`.
 enum CreateMcpOauthTokenEndpointAuthParamClientSecretBasicType {
   clientSecretBasic;
 
-  static CreateMcpOauthTokenEndpointAuthParamClientSecretBasicType fromJson(String value) {
+  static CreateMcpOauthTokenEndpointAuthParamClientSecretBasicType fromJson(
+      String value) {
     switch (value) {
-      case 'client_secret_basic': return CreateMcpOauthTokenEndpointAuthParamClientSecretBasicType.clientSecretBasic;
-      default: throw ArgumentError('Unknown CreateMcpOauthTokenEndpointAuthParamClientSecretBasicType: $value');
+      case 'client_secret_basic':
+        return CreateMcpOauthTokenEndpointAuthParamClientSecretBasicType
+            .clientSecretBasic;
+      default:
+        throw ArgumentError(
+            'Unknown CreateMcpOauthTokenEndpointAuthParamClientSecretBasicType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case CreateMcpOauthTokenEndpointAuthParamClientSecretBasicType.clientSecretBasic: return 'client_secret_basic';
+      case CreateMcpOauthTokenEndpointAuthParamClientSecretBasicType
+            .clientSecretBasic:
+        return 'client_secret_basic';
     }
   }
 
@@ -174,16 +199,23 @@ enum CreateMcpOauthTokenEndpointAuthParamClientSecretBasicType {
 enum CreateMcpOauthTokenEndpointAuthParamClientSecretPostType {
   clientSecretPost;
 
-  static CreateMcpOauthTokenEndpointAuthParamClientSecretPostType fromJson(String value) {
+  static CreateMcpOauthTokenEndpointAuthParamClientSecretPostType fromJson(
+      String value) {
     switch (value) {
-      case 'client_secret_post': return CreateMcpOauthTokenEndpointAuthParamClientSecretPostType.clientSecretPost;
-      default: throw ArgumentError('Unknown CreateMcpOauthTokenEndpointAuthParamClientSecretPostType: $value');
+      case 'client_secret_post':
+        return CreateMcpOauthTokenEndpointAuthParamClientSecretPostType
+            .clientSecretPost;
+      default:
+        throw ArgumentError(
+            'Unknown CreateMcpOauthTokenEndpointAuthParamClientSecretPostType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case CreateMcpOauthTokenEndpointAuthParamClientSecretPostType.clientSecretPost: return 'client_secret_post';
+      case CreateMcpOauthTokenEndpointAuthParamClientSecretPostType
+            .clientSecretPost:
+        return 'client_secret_post';
     }
   }
 
@@ -197,14 +229,18 @@ enum CreateMcpOauthTokenEndpointAuthParamNoneType {
 
   static CreateMcpOauthTokenEndpointAuthParamNoneType fromJson(String value) {
     switch (value) {
-      case 'none': return CreateMcpOauthTokenEndpointAuthParamNoneType.none;
-      default: throw ArgumentError('Unknown CreateMcpOauthTokenEndpointAuthParamNoneType: $value');
+      case 'none':
+        return CreateMcpOauthTokenEndpointAuthParamNoneType.none;
+      default:
+        throw ArgumentError(
+            'Unknown CreateMcpOauthTokenEndpointAuthParamNoneType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case CreateMcpOauthTokenEndpointAuthParamNoneType.none: return 'none';
+      case CreateMcpOauthTokenEndpointAuthParamNoneType.none:
+        return 'none';
     }
   }
 
@@ -218,24 +254,27 @@ enum CreateMcpOauthTokenEndpointAuthParamNoneType {
 /// - `assistant`: Indicates the message is generated by the assistant. Use this value to insert messages from the
 ///   assistant into the conversation.
 final class CreateMessageRequestRole {
-
   final String value;
 
   const CreateMessageRequestRole._(this.value);
 
-  factory CreateMessageRequestRole.fromJson(String value) => CreateMessageRequestRole._(value);
+  factory CreateMessageRequestRole.fromJson(String value) =>
+      CreateMessageRequestRole._(value);
 
   static const user = CreateMessageRequestRole._('user');
   static const assistant = CreateMessageRequestRole._('assistant');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CreateMessageRequestRole && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CreateMessageRequestRole && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Always `image_url`.
@@ -244,14 +283,18 @@ enum CreateModerationRequestInputItemImageUrlType {
 
   static CreateModerationRequestInputItemImageUrlType fromJson(String value) {
     switch (value) {
-      case 'image_url': return CreateModerationRequestInputItemImageUrlType.imageUrl;
-      default: throw ArgumentError('Unknown CreateModerationRequestInputItemImageUrlType: $value');
+      case 'image_url':
+        return CreateModerationRequestInputItemImageUrlType.imageUrl;
+      default:
+        throw ArgumentError(
+            'Unknown CreateModerationRequestInputItemImageUrlType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case CreateModerationRequestInputItemImageUrlType.imageUrl: return 'image_url';
+      case CreateModerationRequestInputItemImageUrlType.imageUrl:
+        return 'image_url';
     }
   }
 
@@ -265,14 +308,18 @@ enum CreateModerationRequestInputItemTextType {
 
   static CreateModerationRequestInputItemTextType fromJson(String value) {
     switch (value) {
-      case 'text': return CreateModerationRequestInputItemTextType.text;
-      default: throw ArgumentError('Unknown CreateModerationRequestInputItemTextType: $value');
+      case 'text':
+        return CreateModerationRequestInputItemTextType.text;
+      default:
+        throw ArgumentError(
+            'Unknown CreateModerationRequestInputItemTextType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case CreateModerationRequestInputItemTextType.text: return 'text';
+      case CreateModerationRequestInputItemTextType.text:
+        return 'text';
     }
   }
 

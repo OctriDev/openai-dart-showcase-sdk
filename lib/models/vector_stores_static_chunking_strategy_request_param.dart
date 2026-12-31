@@ -8,10 +8,12 @@ part of 'vector_stores.dart';
 class StaticChunkingStrategyRequestParam implements SdkJsonModel {
   /// Always `static`.
   final StaticChunkingStrategyRequestParamType type;
+
   /// Required object value serialized in the `static` wire field.
   final StaticChunkingStrategy static_;
 
-  const StaticChunkingStrategyRequestParam({required this.type, required this.static_});
+  const StaticChunkingStrategyRequestParam(
+      {required this.type, required this.static_});
 
   StaticChunkingStrategyRequestParam Function({
     StaticChunkingStrategyRequestParamType type,
@@ -21,26 +23,40 @@ class StaticChunkingStrategyRequestParam implements SdkJsonModel {
   StaticChunkingStrategyRequestParam _copyWith({
     Object? type = sdkOmittedValue,
     Object? static_ = sdkOmittedValue,
-  }) => StaticChunkingStrategyRequestParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as StaticChunkingStrategyRequestParamType,
-    static_: identical(static_, sdkOmittedValue) ? this.static_ : static_ as StaticChunkingStrategy,
-  );
+  }) =>
+      StaticChunkingStrategyRequestParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as StaticChunkingStrategyRequestParamType,
+        static_: identical(static_, sdkOmittedValue)
+            ? this.static_
+            : static_ as StaticChunkingStrategy,
+      );
 
-  factory StaticChunkingStrategyRequestParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(StaticChunkingStrategyRequestParam(
-    type: sdkRequired<StaticChunkingStrategyRequestParamType>(
-      json['type'] != null ? StaticChunkingStrategyRequestParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    static_: sdkRequired<StaticChunkingStrategy>(
-      json['static'] != null ? StaticChunkingStrategy.fromJson(json['static'] as Map<String, dynamic>) : null,
-      'static',
-    ),
-  ), json);
+  factory StaticChunkingStrategyRequestParam.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          StaticChunkingStrategyRequestParam(
+            type: sdkRequired<StaticChunkingStrategyRequestParamType>(
+              json['type'] != null
+                  ? StaticChunkingStrategyRequestParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            static_: sdkRequired<StaticChunkingStrategy>(
+              json['static'] != null
+                  ? StaticChunkingStrategy.fromJson(
+                      json['static'] as Map<String, dynamic>)
+                  : null,
+              'static',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'static': static_.toJson(),
-  };
+        'type': type.toJson(),
+        'static': static_.toJson(),
+      };
 }

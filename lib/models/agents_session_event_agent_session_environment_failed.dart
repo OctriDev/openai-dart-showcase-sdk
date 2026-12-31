@@ -8,12 +8,16 @@ part of 'agents_session_event.dart';
 class SessionEventAgentSessionEnvironmentFailed implements SdkJsonModel {
   /// The type of the object. Always `agent.session.environment.failed`.
   final SessionEventAgentSessionEnvironmentFailedType type;
+
   /// The unique ID of the event.
   final String eventId;
+
   /// The ID of the session associated with the event.
   final String sessionId;
+
   /// The ID of the turn associated with the event, when applicable.
   final String? turnId;
+
   /// The current environment state.
   final SessionEnvironmentStateResource environment;
 
@@ -39,40 +43,60 @@ class SessionEventAgentSessionEnvironmentFailed implements SdkJsonModel {
     Object? sessionId = sdkOmittedValue,
     Object? turnId = sdkOmittedValue,
     Object? environment = sdkOmittedValue,
-  }) => SessionEventAgentSessionEnvironmentFailed(
-    type: identical(type, sdkOmittedValue) ? this.type : type as SessionEventAgentSessionEnvironmentFailedType,
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String,
-    sessionId: identical(sessionId, sdkOmittedValue) ? this.sessionId : sessionId as String,
-    turnId: identical(turnId, sdkOmittedValue) ? this.turnId : turnId as String?,
-    environment: identical(
-      environment,
-      sdkOmittedValue,
-    ) ? this.environment : environment as SessionEnvironmentStateResource,
-  );
+  }) =>
+      SessionEventAgentSessionEnvironmentFailed(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as SessionEventAgentSessionEnvironmentFailedType,
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String,
+        sessionId: identical(sessionId, sdkOmittedValue)
+            ? this.sessionId
+            : sessionId as String,
+        turnId: identical(turnId, sdkOmittedValue)
+            ? this.turnId
+            : turnId as String?,
+        environment: identical(
+          environment,
+          sdkOmittedValue,
+        )
+            ? this.environment
+            : environment as SessionEnvironmentStateResource,
+      );
 
-  factory SessionEventAgentSessionEnvironmentFailed.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SessionEventAgentSessionEnvironmentFailed(
-    type: sdkRequired<SessionEventAgentSessionEnvironmentFailedType>(
-      json['type'] != null ? SessionEventAgentSessionEnvironmentFailedType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    eventId: sdkRequired<String>(json['event_id'] as String?, 'event_id'),
-    sessionId: sdkRequired<String>(json['session_id'] as String?, 'session_id'),
-    turnId: json['turn_id'] as String?,
-    environment: sdkRequired<SessionEnvironmentStateResource>(
-      json['environment'] != null ? SessionEnvironmentStateResource.fromJson(
-        json['environment'] as Map<String, dynamic>
-      ) : null,
-      'environment',
-    ),
-  ), json);
+  factory SessionEventAgentSessionEnvironmentFailed.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SessionEventAgentSessionEnvironmentFailed(
+            type: sdkRequired<SessionEventAgentSessionEnvironmentFailedType>(
+              json['type'] != null
+                  ? SessionEventAgentSessionEnvironmentFailedType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            eventId:
+                sdkRequired<String>(json['event_id'] as String?, 'event_id'),
+            sessionId: sdkRequired<String>(
+                json['session_id'] as String?, 'session_id'),
+            turnId: json['turn_id'] as String?,
+            environment: sdkRequired<SessionEnvironmentStateResource>(
+              json['environment'] != null
+                  ? SessionEnvironmentStateResource.fromJson(
+                      json['environment'] as Map<String, dynamic>)
+                  : null,
+              'environment',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'event_id': eventId,
-    'session_id': sessionId,
-    'turn_id': turnId,
-    'environment': environment.toJson(),
-  };
+        'type': type.toJson(),
+        'event_id': eventId,
+        'session_id': sessionId,
+        'turn_id': turnId,
+        'environment': environment.toJson(),
+      };
 }

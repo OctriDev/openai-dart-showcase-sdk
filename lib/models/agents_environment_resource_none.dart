@@ -11,21 +11,30 @@ class EnvironmentResourceNone implements SdkJsonModel {
 
   const EnvironmentResourceNone({required this.type});
 
-  EnvironmentResourceNone Function({EnvironmentResourceNoneType type}) get copyWith => _copyWith;
+  EnvironmentResourceNone Function({EnvironmentResourceNoneType type})
+      get copyWith => _copyWith;
 
-  EnvironmentResourceNone _copyWith({Object? type = sdkOmittedValue}) => EnvironmentResourceNone(
-    type: identical(type, sdkOmittedValue) ? this.type : type as EnvironmentResourceNoneType,
-  );
+  EnvironmentResourceNone _copyWith({Object? type = sdkOmittedValue}) =>
+      EnvironmentResourceNone(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as EnvironmentResourceNoneType,
+      );
 
-  factory EnvironmentResourceNone.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(EnvironmentResourceNone(
-    type: sdkRequired<EnvironmentResourceNoneType>(
-      json['type'] != null ? EnvironmentResourceNoneType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory EnvironmentResourceNone.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          EnvironmentResourceNone(
+            type: sdkRequired<EnvironmentResourceNoneType>(
+              json['type'] != null
+                  ? EnvironmentResourceNoneType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

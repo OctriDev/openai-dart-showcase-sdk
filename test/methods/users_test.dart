@@ -2,7 +2,8 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_openai/methods/users.dart' as users_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -16,12 +17,14 @@ void main() {
 
     test('deleteUser answers 400 with its declared error body', () async {
       final example = MethodExample('deleteUser', '400');
-      await example.expectError(400, () => users_methods.deleteUser(config, userId: 'user-1'));
+      await example.expectError(
+          400, () => users_methods.deleteUser(config, userId: 'user-1'));
     });
 
     test('listUsers', () async {
       final example = MethodExample('listUsers');
-      final actual = await users_methods.listUsers(config, limit: 20, after: 'after', emails: ['user@example.com']);
+      final actual = await users_methods.listUsers(config,
+          limit: 20, after: 'after', emails: ['user@example.com']);
       example.expectAnswer(actual);
     });
 
@@ -29,7 +32,8 @@ void main() {
       final example = MethodExample('listUsers', '400');
       await example.expectError(
         400,
-        () => users_methods.listUsers(config, limit: 20, after: 'after', emails: ['user@example.com']),
+        () => users_methods.listUsers(config,
+            limit: 20, after: 'after', emails: ['user@example.com']),
       );
     });
 
@@ -69,7 +73,8 @@ void main() {
 
     test('retrieveUser answers 403 with its declared error body', () async {
       final example = MethodExample('retrieveUser', '403');
-      await example.expectError(403, () => users_methods.retrieveUser(config, userId: 'user-1'));
+      await example.expectError(
+          403, () => users_methods.retrieveUser(config, userId: 'user-1'));
     });
   });
 }

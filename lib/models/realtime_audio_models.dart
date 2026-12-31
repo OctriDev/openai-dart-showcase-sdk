@@ -10,16 +10,20 @@ class AudioTranscription implements SdkJsonModel {
   /// `gpt-4o-mini-transcribe`, `gpt-4o-mini-transcribe-2025-12-15`, `gpt-4o-transcribe`, `gpt-4o-transcribe-diarize`,
   /// and `gpt-realtime-whisper`. Use `gpt-4o-transcribe-diarize` when you need diarization with speaker labels.
   final String? model;
+
   /// The language of the input audio. Supplying the input language in
   /// [ISO-639-1](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) (e.g. `en`) format
   /// will improve accuracy and latency.
   final String? language;
+
   /// Possible languages of the input audio, in [ISO-639-1](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes)
   /// format. Supported by `gpt-transcribe` and `gpt-live-transcribe`.
   final List<String>? languages;
+
   /// Words or phrases to guide transcription of the input audio. Supported by `gpt-transcribe` and
   /// `gpt-live-transcribe`.
   final List<String>? keywords;
+
   /// An optional text to guide the model's style or continue a previous audio
   /// segment.
   /// For `whisper-1`, the [prompt is a list of
@@ -28,12 +32,19 @@ class AudioTranscription implements SdkJsonModel {
   /// example "expect words related to technology".
   /// Prompt is not supported with `gpt-realtime-whisper` in GA Realtime sessions.
   final String? prompt;
+
   /// Controls how long the model waits before emitting transcription text.
   /// Higher values can improve transcription accuracy at the cost of latency.
   /// Only supported with `gpt-realtime-whisper` in GA Realtime sessions.
   final AudioTranscriptionDelay? delay;
 
-  const AudioTranscription({this.model, this.language, this.languages, this.keywords, this.prompt, this.delay});
+  const AudioTranscription(
+      {this.model,
+      this.language,
+      this.languages,
+      this.keywords,
+      this.prompt,
+      this.delay});
 
   AudioTranscription Function({
     String? model,
@@ -51,33 +62,52 @@ class AudioTranscription implements SdkJsonModel {
     Object? keywords = sdkOmittedValue,
     Object? prompt = sdkOmittedValue,
     Object? delay = sdkOmittedValue,
-  }) => AudioTranscription(
-    model: identical(model, sdkOmittedValue) ? this.model : model as String?,
-    language: identical(language, sdkOmittedValue) ? this.language : language as String?,
-    languages: identical(languages, sdkOmittedValue) ? this.languages : languages as List<String>?,
-    keywords: identical(keywords, sdkOmittedValue) ? this.keywords : keywords as List<String>?,
-    prompt: identical(prompt, sdkOmittedValue) ? this.prompt : prompt as String?,
-    delay: identical(delay, sdkOmittedValue) ? this.delay : delay as AudioTranscriptionDelay?,
-  );
+  }) =>
+      AudioTranscription(
+        model:
+            identical(model, sdkOmittedValue) ? this.model : model as String?,
+        language: identical(language, sdkOmittedValue)
+            ? this.language
+            : language as String?,
+        languages: identical(languages, sdkOmittedValue)
+            ? this.languages
+            : languages as List<String>?,
+        keywords: identical(keywords, sdkOmittedValue)
+            ? this.keywords
+            : keywords as List<String>?,
+        prompt: identical(prompt, sdkOmittedValue)
+            ? this.prompt
+            : prompt as String?,
+        delay: identical(delay, sdkOmittedValue)
+            ? this.delay
+            : delay as AudioTranscriptionDelay?,
+      );
 
-  factory AudioTranscription.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AudioTranscription(
-    model: json['model'] as String?,
-    language: json['language'] as String?,
-    languages: (json['languages'] as List?)?.map((e) => e as String).toList(),
-    keywords: (json['keywords'] as List?)?.map((e) => e as String).toList(),
-    prompt: json['prompt'] as String?,
-    delay: json['delay'] != null ? AudioTranscriptionDelay.fromJson(json['delay'] as String) : null,
-  ), json);
+  factory AudioTranscription.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AudioTranscription(
+            model: json['model'] as String?,
+            language: json['language'] as String?,
+            languages:
+                (json['languages'] as List?)?.map((e) => e as String).toList(),
+            keywords:
+                (json['keywords'] as List?)?.map((e) => e as String).toList(),
+            prompt: json['prompt'] as String?,
+            delay: json['delay'] != null
+                ? AudioTranscriptionDelay.fromJson(json['delay'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (model case final value?) 'model': value,
-    if (language case final value?) 'language': value,
-    if (languages case final value?) 'languages': value,
-    if (keywords case final value?) 'keywords': value,
-    if (prompt case final value?) 'prompt': value,
-    if (delay case final value?) 'delay': value.toJson(),
-  };
+        if (model case final value?) 'model': value,
+        if (language case final value?) 'language': value,
+        if (languages case final value?) 'languages': value,
+        if (keywords case final value?) 'keywords': value,
+        if (prompt case final value?) 'prompt': value,
+        if (delay case final value?) 'delay': value.toJson(),
+      };
 }
 
 /// Typed representation of the `AudioTranscriptionResponse` API schema.
@@ -86,15 +116,19 @@ class AudioTranscriptionResponse implements SdkJsonModel {
   /// `gpt-4o-mini-transcribe`, `gpt-4o-mini-transcribe-2025-12-15`, `gpt-4o-transcribe`, `gpt-4o-transcribe-diarize`,
   /// and `gpt-realtime-whisper`.
   final String? model;
+
   /// The language of the input audio.
   final String? language;
+
   /// The possible input audio languages configured for transcription, in
   /// [ISO-639-1](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) format.
   final List<String>? languages;
+
   /// The prompt configured for input audio transcription, when present.
   final String? prompt;
 
-  const AudioTranscriptionResponse({this.model, this.language, this.languages, this.prompt});
+  const AudioTranscriptionResponse(
+      {this.model, this.language, this.languages, this.prompt});
 
   AudioTranscriptionResponse Function({
     String? model,
@@ -108,25 +142,37 @@ class AudioTranscriptionResponse implements SdkJsonModel {
     Object? language = sdkOmittedValue,
     Object? languages = sdkOmittedValue,
     Object? prompt = sdkOmittedValue,
-  }) => AudioTranscriptionResponse(
-    model: identical(model, sdkOmittedValue) ? this.model : model as String?,
-    language: identical(language, sdkOmittedValue) ? this.language : language as String?,
-    languages: identical(languages, sdkOmittedValue) ? this.languages : languages as List<String>?,
-    prompt: identical(prompt, sdkOmittedValue) ? this.prompt : prompt as String?,
-  );
+  }) =>
+      AudioTranscriptionResponse(
+        model:
+            identical(model, sdkOmittedValue) ? this.model : model as String?,
+        language: identical(language, sdkOmittedValue)
+            ? this.language
+            : language as String?,
+        languages: identical(languages, sdkOmittedValue)
+            ? this.languages
+            : languages as List<String>?,
+        prompt: identical(prompt, sdkOmittedValue)
+            ? this.prompt
+            : prompt as String?,
+      );
 
-  factory AudioTranscriptionResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AudioTranscriptionResponse(
-    model: json['model'] as String?,
-    language: json['language'] as String?,
-    languages: (json['languages'] as List?)?.map((e) => e as String).toList(),
-    prompt: json['prompt'] as String?,
-  ), json);
+  factory AudioTranscriptionResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AudioTranscriptionResponse(
+            model: json['model'] as String?,
+            language: json['language'] as String?,
+            languages:
+                (json['languages'] as List?)?.map((e) => e as String).toList(),
+            prompt: json['prompt'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (model case final value?) 'model': value,
-    if (language case final value?) 'language': value,
-    if (languages case final value?) 'languages': value,
-    if (prompt case final value?) 'prompt': value,
-  };
+        if (model case final value?) 'model': value,
+        if (language case final value?) 'language': value,
+        if (languages case final value?) 'languages': value,
+        if (prompt case final value?) 'prompt': value,
+      };
 }

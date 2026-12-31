@@ -9,52 +9,65 @@ sealed class RunStepDeltaObjectDeltaStepDetails extends SdkUnion {
   factory RunStepDeltaObjectDeltaStepDetails.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       try {
-        final value = RunStepDeltaStepDetailsMessageCreationObject.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RunStepDeltaObjectDeltaStepDetailsMessageCreation(value); }
+        final value =
+            RunStepDeltaStepDetailsMessageCreationObject.fromJson(json);
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RunStepDeltaObjectDeltaStepDetailsMessageCreation(value);
+        }
       } catch (_) {}
       try {
         final value = RunStepDeltaStepDetailsToolCallsObject.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RunStepDeltaObjectDeltaStepDetailsToolCalls(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RunStepDeltaObjectDeltaStepDetailsToolCalls(value);
+        }
       } catch (_) {}
     }
     try {
       return RunStepDeltaObjectDeltaStepDetailsMessageCreation(
-        RunStepDeltaStepDetailsMessageCreationObject.fromJson(json as Map<String, dynamic>)
-      );
+          RunStepDeltaStepDetailsMessageCreationObject.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return RunStepDeltaObjectDeltaStepDetailsToolCalls(
-        RunStepDeltaStepDetailsToolCallsObject.fromJson(json as Map<String, dynamic>)
-      );
+          RunStepDeltaStepDetailsToolCallsObject.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "message_creation",
-        "tool_calls",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "message_creation",
+          "tool_calls",
+        }.contains(json["type"])) {
       return UnknownRunStepDeltaObjectDeltaStepDetails(json);
     }
-    throw FormatException("No variant matched for RunStepDeltaObjectDeltaStepDetails");
+    throw FormatException(
+        "No variant matched for RunStepDeltaObjectDeltaStepDetails");
   }
 }
 
-final class RunStepDeltaObjectDeltaStepDetailsMessageCreation extends RunStepDeltaObjectDeltaStepDetails {
+final class RunStepDeltaObjectDeltaStepDetailsMessageCreation
+    extends RunStepDeltaObjectDeltaStepDetails {
   final RunStepDeltaStepDetailsMessageCreationObject value;
   const RunStepDeltaObjectDeltaStepDetailsMessageCreation(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RunStepDeltaObjectDeltaStepDetailsToolCalls extends RunStepDeltaObjectDeltaStepDetails {
+final class RunStepDeltaObjectDeltaStepDetailsToolCalls
+    extends RunStepDeltaObjectDeltaStepDetails {
   final RunStepDeltaStepDetailsToolCallsObject value;
   const RunStepDeltaObjectDeltaStepDetailsToolCalls(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [RunStepDeltaObjectDeltaStepDetails] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownRunStepDeltaObjectDeltaStepDetails extends RunStepDeltaObjectDeltaStepDetails {
+final class UnknownRunStepDeltaObjectDeltaStepDetails
+    extends RunStepDeltaObjectDeltaStepDetails {
   final Map<String, dynamic> raw;
   const UnknownRunStepDeltaObjectDeltaStepDetails(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

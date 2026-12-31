@@ -8,12 +8,15 @@ part of 'live_live_decision.dart';
 class LiveDecisionTriggerInputParam implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final LiveDecisionTriggerInputParamType type;
+
   /// Required enumerated value serialized in the `event_type` wire field.
   final LiveDecisionTriggerInputParamEventType eventType;
+
   /// Questions evaluated using the current transcript and the session's shared Decision items.
   final LiveDecisionQuestionsInputParam decisions;
 
-  const LiveDecisionTriggerInputParam({required this.type, required this.eventType, required this.decisions});
+  const LiveDecisionTriggerInputParam(
+      {required this.type, required this.eventType, required this.decisions});
 
   LiveDecisionTriggerInputParam Function({
     LiveDecisionTriggerInputParamType type,
@@ -25,37 +28,53 @@ class LiveDecisionTriggerInputParam implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? eventType = sdkOmittedValue,
     Object? decisions = sdkOmittedValue,
-  }) => LiveDecisionTriggerInputParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveDecisionTriggerInputParamType,
-    eventType: identical(
-      eventType,
-      sdkOmittedValue,
-    ) ? this.eventType : eventType as LiveDecisionTriggerInputParamEventType,
-    decisions: identical(decisions, sdkOmittedValue) ? this.decisions : decisions as LiveDecisionQuestionsInputParam,
-  );
+  }) =>
+      LiveDecisionTriggerInputParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveDecisionTriggerInputParamType,
+        eventType: identical(
+          eventType,
+          sdkOmittedValue,
+        )
+            ? this.eventType
+            : eventType as LiveDecisionTriggerInputParamEventType,
+        decisions: identical(decisions, sdkOmittedValue)
+            ? this.decisions
+            : decisions as LiveDecisionQuestionsInputParam,
+      );
 
   factory LiveDecisionTriggerInputParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(LiveDecisionTriggerInputParam(
-    type: sdkRequired<LiveDecisionTriggerInputParamType>(
-      json['type'] != null ? LiveDecisionTriggerInputParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    eventType: sdkRequired<LiveDecisionTriggerInputParamEventType>(
-      json['event_type'] != null ? LiveDecisionTriggerInputParamEventType.fromJson(json['event_type'] as String) : null,
-      'event_type',
-    ),
-    decisions: sdkRequired<LiveDecisionQuestionsInputParam>(
-      json['decisions'] != null ? LiveDecisionQuestionsInputParam.fromJson(
-        json['decisions'] as Map<String, dynamic>
-      ) : null,
-      'decisions',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          LiveDecisionTriggerInputParam(
+            type: sdkRequired<LiveDecisionTriggerInputParamType>(
+              json['type'] != null
+                  ? LiveDecisionTriggerInputParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            eventType: sdkRequired<LiveDecisionTriggerInputParamEventType>(
+              json['event_type'] != null
+                  ? LiveDecisionTriggerInputParamEventType.fromJson(
+                      json['event_type'] as String)
+                  : null,
+              'event_type',
+            ),
+            decisions: sdkRequired<LiveDecisionQuestionsInputParam>(
+              json['decisions'] != null
+                  ? LiveDecisionQuestionsInputParam.fromJson(
+                      json['decisions'] as Map<String, dynamic>)
+                  : null,
+              'decisions',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'event_type': eventType.toJson(),
-    'decisions': decisions.toJson(),
-  };
+        'type': type.toJson(),
+        'event_type': eventType.toJson(),
+        'decisions': decisions.toJson(),
+      };
 }

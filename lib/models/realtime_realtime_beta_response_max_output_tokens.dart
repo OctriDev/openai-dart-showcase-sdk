@@ -7,24 +7,30 @@ part of 'realtime_realtime_beta_response.dart';
 sealed class RealtimeBetaResponseMaxOutputTokens extends SdkUnion {
   const RealtimeBetaResponseMaxOutputTokens();
   factory RealtimeBetaResponseMaxOutputTokens.fromJson(Object? json) {
-    if (json is num) { return RealtimeBetaResponseMaxOutputTokensInt(json.toInt()); }
+    if (json is num) {
+      return RealtimeBetaResponseMaxOutputTokensInt(json.toInt());
+    }
     try {
       return RealtimeBetaResponseMaxOutputTokensInfModel(
-        RealtimeBetaResponseMaxOutputTokensInf.fromJson(json as String)
-      );
+          RealtimeBetaResponseMaxOutputTokensInf.fromJson(json as String));
     } catch (_) {}
-    throw FormatException("No variant matched for RealtimeBetaResponseMaxOutputTokens");
+    throw FormatException(
+        "No variant matched for RealtimeBetaResponseMaxOutputTokens");
   }
 }
 
-final class RealtimeBetaResponseMaxOutputTokensInt extends RealtimeBetaResponseMaxOutputTokens {
+final class RealtimeBetaResponseMaxOutputTokensInt
+    extends RealtimeBetaResponseMaxOutputTokens {
   final int value;
   const RealtimeBetaResponseMaxOutputTokensInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class RealtimeBetaResponseMaxOutputTokensInfModel extends RealtimeBetaResponseMaxOutputTokens {
+final class RealtimeBetaResponseMaxOutputTokensInfModel
+    extends RealtimeBetaResponseMaxOutputTokens {
   final RealtimeBetaResponseMaxOutputTokensInf value;
   const RealtimeBetaResponseMaxOutputTokensInfModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

@@ -8,10 +8,12 @@ part of 'assistants_message.dart';
 class MessageRequestContentTextObject implements SdkJsonModel {
   /// Always `text`.
   final MessageRequestContentTextObjectType type;
+
   /// Text content to be sent to the model
   final String text;
 
-  const MessageRequestContentTextObject({required this.type, required this.text});
+  const MessageRequestContentTextObject(
+      {required this.type, required this.text});
 
   MessageRequestContentTextObject Function({
     MessageRequestContentTextObjectType type,
@@ -21,23 +23,31 @@ class MessageRequestContentTextObject implements SdkJsonModel {
   MessageRequestContentTextObject _copyWith({
     Object? type = sdkOmittedValue,
     Object? text = sdkOmittedValue,
-  }) => MessageRequestContentTextObject(
-    type: identical(type, sdkOmittedValue) ? this.type : type as MessageRequestContentTextObjectType,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String,
-  );
+  }) =>
+      MessageRequestContentTextObject(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as MessageRequestContentTextObjectType,
+        text: identical(text, sdkOmittedValue) ? this.text : text as String,
+      );
 
   factory MessageRequestContentTextObject.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(MessageRequestContentTextObject(
-    type: sdkRequired<MessageRequestContentTextObjectType>(
-      json['type'] != null ? MessageRequestContentTextObjectType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    text: sdkRequired<String>(json['text'] as String?, 'text'),
-  ), json);
+      sdkKeepRawJson(
+          MessageRequestContentTextObject(
+            type: sdkRequired<MessageRequestContentTextObjectType>(
+              json['type'] != null
+                  ? MessageRequestContentTextObjectType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            text: sdkRequired<String>(json['text'] as String?, 'text'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'text': text,
-  };
+        'type': type.toJson(),
+        'text': text,
+      };
 }

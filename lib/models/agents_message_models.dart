@@ -10,79 +10,95 @@ sealed class MessageContentResource extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = MessageContentResourceInputText.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return MessageContentResourceInputTextModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return MessageContentResourceInputTextModel(value);
+        }
       } catch (_) {}
       try {
         final value = MessageContentResourceInputImage.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return MessageContentResourceInputImageModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return MessageContentResourceInputImageModel(value);
+        }
       } catch (_) {}
       try {
         final value = MessageContentResourceOutputText.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return MessageContentResourceOutputTextModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return MessageContentResourceOutputTextModel(value);
+        }
       } catch (_) {}
     }
     try {
       return MessageContentResourceInputTextModel(
-        MessageContentResourceInputText.fromJson(json as Map<String, dynamic>)
-      );
+          MessageContentResourceInputText.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return MessageContentResourceInputImageModel(
-        MessageContentResourceInputImage.fromJson(json as Map<String, dynamic>)
-      );
+          MessageContentResourceInputImage.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return MessageContentResourceOutputTextModel(
-        MessageContentResourceOutputText.fromJson(json as Map<String, dynamic>)
-      );
+          MessageContentResourceOutputText.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "input_text",
-        "input_image",
-        "output_text",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "input_text",
+          "input_image",
+          "output_text",
+        }.contains(json["type"])) {
       return UnknownMessageContentResource(json);
     }
     throw FormatException("No variant matched for MessageContentResource");
   }
 }
 
-final class MessageContentResourceInputTextModel extends MessageContentResource {
+final class MessageContentResourceInputTextModel
+    extends MessageContentResource {
   final MessageContentResourceInputText value;
   const MessageContentResourceInputTextModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class MessageContentResourceInputImageModel extends MessageContentResource {
+final class MessageContentResourceInputImageModel
+    extends MessageContentResource {
   final MessageContentResourceInputImage value;
   const MessageContentResourceInputImageModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class MessageContentResourceOutputTextModel extends MessageContentResource {
+final class MessageContentResourceOutputTextModel
+    extends MessageContentResource {
   final MessageContentResourceOutputText value;
   const MessageContentResourceOutputTextModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [MessageContentResource] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownMessageContentResource extends MessageContentResource {
   final Map<String, dynamic> raw;
   const UnknownMessageContentResource(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 /// An image supplied by the user.
 class MessageContentResourceInputImage implements SdkJsonModel {
   /// The type of the object. Always `input_image`.
   final MessageContentResourceInputImageType type;
+
   /// The URL of the image supplied by the user, which may be a base64-encoded data URL.
   final String imageUrl;
 
-  const MessageContentResourceInputImage({required this.type, required this.imageUrl});
+  const MessageContentResourceInputImage(
+      {required this.type, required this.imageUrl});
 
   MessageContentResourceInputImage Function({
     MessageContentResourceInputImageType type,
@@ -92,35 +108,49 @@ class MessageContentResourceInputImage implements SdkJsonModel {
   MessageContentResourceInputImage _copyWith({
     Object? type = sdkOmittedValue,
     Object? imageUrl = sdkOmittedValue,
-  }) => MessageContentResourceInputImage(
-    type: identical(type, sdkOmittedValue) ? this.type : type as MessageContentResourceInputImageType,
-    imageUrl: identical(imageUrl, sdkOmittedValue) ? this.imageUrl : imageUrl as String,
-  );
+  }) =>
+      MessageContentResourceInputImage(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as MessageContentResourceInputImageType,
+        imageUrl: identical(imageUrl, sdkOmittedValue)
+            ? this.imageUrl
+            : imageUrl as String,
+      );
 
-  factory MessageContentResourceInputImage.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(MessageContentResourceInputImage(
-    type: sdkRequired<MessageContentResourceInputImageType>(
-      json['type'] != null ? MessageContentResourceInputImageType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    imageUrl: sdkRequired<String>(json['image_url'] as String?, 'image_url'),
-  ), json);
+  factory MessageContentResourceInputImage.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MessageContentResourceInputImage(
+            type: sdkRequired<MessageContentResourceInputImageType>(
+              json['type'] != null
+                  ? MessageContentResourceInputImageType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            imageUrl:
+                sdkRequired<String>(json['image_url'] as String?, 'image_url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'image_url': imageUrl,
-  };
+        'type': type.toJson(),
+        'image_url': imageUrl,
+      };
 }
 
 /// Text supplied by the user.
 class MessageContentResourceInputText implements SdkJsonModel {
   /// The type of the object. Always `input_text`.
   final MessageContentResourceInputTextType type;
+
   /// The text supplied by the user.
   final String text;
 
-  const MessageContentResourceInputText({required this.type, required this.text});
+  const MessageContentResourceInputText(
+      {required this.type, required this.text});
 
   MessageContentResourceInputText Function({
     MessageContentResourceInputTextType type,
@@ -130,35 +160,45 @@ class MessageContentResourceInputText implements SdkJsonModel {
   MessageContentResourceInputText _copyWith({
     Object? type = sdkOmittedValue,
     Object? text = sdkOmittedValue,
-  }) => MessageContentResourceInputText(
-    type: identical(type, sdkOmittedValue) ? this.type : type as MessageContentResourceInputTextType,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String,
-  );
+  }) =>
+      MessageContentResourceInputText(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as MessageContentResourceInputTextType,
+        text: identical(text, sdkOmittedValue) ? this.text : text as String,
+      );
 
   factory MessageContentResourceInputText.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(MessageContentResourceInputText(
-    type: sdkRequired<MessageContentResourceInputTextType>(
-      json['type'] != null ? MessageContentResourceInputTextType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    text: sdkRequired<String>(json['text'] as String?, 'text'),
-  ), json);
+      sdkKeepRawJson(
+          MessageContentResourceInputText(
+            type: sdkRequired<MessageContentResourceInputTextType>(
+              json['type'] != null
+                  ? MessageContentResourceInputTextType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            text: sdkRequired<String>(json['text'] as String?, 'text'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'text': text,
-  };
+        'type': type.toJson(),
+        'text': text,
+      };
 }
 
 /// Text produced by the assistant.
 class MessageContentResourceOutputText implements SdkJsonModel {
   /// The type of the object. Always `output_text`.
   final MessageContentResourceOutputTextType type;
+
   /// The text produced by the assistant.
   final String text;
 
-  const MessageContentResourceOutputText({required this.type, required this.text});
+  const MessageContentResourceOutputText(
+      {required this.type, required this.text});
 
   MessageContentResourceOutputText Function({
     MessageContentResourceOutputTextType type,
@@ -168,41 +208,56 @@ class MessageContentResourceOutputText implements SdkJsonModel {
   MessageContentResourceOutputText _copyWith({
     Object? type = sdkOmittedValue,
     Object? text = sdkOmittedValue,
-  }) => MessageContentResourceOutputText(
-    type: identical(type, sdkOmittedValue) ? this.type : type as MessageContentResourceOutputTextType,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String,
-  );
+  }) =>
+      MessageContentResourceOutputText(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as MessageContentResourceOutputTextType,
+        text: identical(text, sdkOmittedValue) ? this.text : text as String,
+      );
 
-  factory MessageContentResourceOutputText.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(MessageContentResourceOutputText(
-    type: sdkRequired<MessageContentResourceOutputTextType>(
-      json['type'] != null ? MessageContentResourceOutputTextType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    text: sdkRequired<String>(json['text'] as String?, 'text'),
-  ), json);
+  factory MessageContentResourceOutputText.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MessageContentResourceOutputText(
+            type: sdkRequired<MessageContentResourceOutputTextType>(
+              json['type'] != null
+                  ? MessageContentResourceOutputTextType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            text: sdkRequired<String>(json['text'] as String?, 'text'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'text': text,
-  };
+        'type': type.toJson(),
+        'text': text,
+      };
 }
 
 /// A user or assistant message recorded in a session.
 class MessageItemResource implements SdkJsonModel {
   /// The item type. Always `message`.
   final MessageItemResourceType type;
+
   /// The ID of this item, or null for legacy user messages whose ID was not recorded.
   final String? id;
+
   /// The ID of the turn that contains this item.
   final String turnId;
+
   /// The role of the message author.
   final SessionMessageRoleResource role;
+
   /// The content of the message. User messages contain input text or images; assistant messages contain output text.
   final List<MessageContentResource> content;
+
   /// The status of the message. User messages are always `completed`.
   final OutputItemStatusResource status;
+
   /// The phase of an assistant message. Null for user messages.
   final MessagePhaseResource? phase;
 
@@ -234,68 +289,96 @@ class MessageItemResource implements SdkJsonModel {
     Object? content = sdkOmittedValue,
     Object? status = sdkOmittedValue,
     Object? phase = sdkOmittedValue,
-  }) => MessageItemResource(
-    type: identical(type, sdkOmittedValue) ? this.type : type as MessageItemResourceType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    turnId: identical(turnId, sdkOmittedValue) ? this.turnId : turnId as String,
-    role: identical(role, sdkOmittedValue) ? this.role : role as SessionMessageRoleResource,
-    content: identical(content, sdkOmittedValue) ? this.content : content as List<MessageContentResource>,
-    status: identical(status, sdkOmittedValue) ? this.status : status as OutputItemStatusResource,
-    phase: identical(phase, sdkOmittedValue) ? this.phase : phase as MessagePhaseResource?,
-  );
+  }) =>
+      MessageItemResource(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as MessageItemResourceType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        turnId:
+            identical(turnId, sdkOmittedValue) ? this.turnId : turnId as String,
+        role: identical(role, sdkOmittedValue)
+            ? this.role
+            : role as SessionMessageRoleResource,
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as List<MessageContentResource>,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as OutputItemStatusResource,
+        phase: identical(phase, sdkOmittedValue)
+            ? this.phase
+            : phase as MessagePhaseResource?,
+      );
 
-  factory MessageItemResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(MessageItemResource(
-    type: sdkRequired<MessageItemResourceType>(
-      json['type'] != null ? MessageItemResourceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: json['id'] as String?,
-    turnId: sdkRequired<String>(json['turn_id'] as String?, 'turn_id'),
-    role: sdkRequired<SessionMessageRoleResource>(
-      json['role'] != null ? SessionMessageRoleResource.fromJson(json['role'] as String) : null,
-      'role',
-    ),
-    content: sdkRequired<List<MessageContentResource>>(
-      (json['content'] as List?)?.map((e) => MessageContentResource.fromJson(e)).toList(),
-      'content',
-    ),
-    status: sdkRequired<OutputItemStatusResource>(
-      json['status'] != null ? OutputItemStatusResource.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    phase: json['phase'] != null ? MessagePhaseResource.fromJson(json['phase'] as String) : null,
-  ), json);
+  factory MessageItemResource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MessageItemResource(
+            type: sdkRequired<MessageItemResourceType>(
+              json['type'] != null
+                  ? MessageItemResourceType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: json['id'] as String?,
+            turnId: sdkRequired<String>(json['turn_id'] as String?, 'turn_id'),
+            role: sdkRequired<SessionMessageRoleResource>(
+              json['role'] != null
+                  ? SessionMessageRoleResource.fromJson(json['role'] as String)
+                  : null,
+              'role',
+            ),
+            content: sdkRequired<List<MessageContentResource>>(
+              (json['content'] as List?)
+                  ?.map((e) => MessageContentResource.fromJson(e))
+                  .toList(),
+              'content',
+            ),
+            status: sdkRequired<OutputItemStatusResource>(
+              json['status'] != null
+                  ? OutputItemStatusResource.fromJson(json['status'] as String)
+                  : null,
+              'status',
+            ),
+            phase: json['phase'] != null
+                ? MessagePhaseResource.fromJson(json['phase'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'turn_id': turnId,
-    'role': role.toJson(),
-    'content': content.map((item) => item.toJson()).toList(),
-    'status': status.toJson(),
-    'phase': phase?.toJson(),
-  };
+        'type': type.toJson(),
+        'id': id,
+        'turn_id': turnId,
+        'role': role.toJson(),
+        'content': content.map((item) => item.toJson()).toList(),
+        'status': status.toJson(),
+        'phase': phase?.toJson(),
+      };
 }
 
 /// The phase of an assistant message.
 final class MessagePhaseResource {
-
   final String value;
 
   const MessagePhaseResource._(this.value);
 
-  factory MessagePhaseResource.fromJson(String value) => MessagePhaseResource._(value);
+  factory MessagePhaseResource.fromJson(String value) =>
+      MessagePhaseResource._(value);
 
   static const commentary = MessagePhaseResource._('commentary');
   static const finalAnswer = MessagePhaseResource._('final_answer');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is MessagePhaseResource && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is MessagePhaseResource && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

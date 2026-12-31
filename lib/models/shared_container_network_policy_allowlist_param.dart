@@ -8,12 +8,15 @@ part of 'shared_container.dart';
 class ContainerNetworkPolicyAllowlistParam implements SdkJsonModel {
   /// Allow outbound network access only to specified domains. Always `allowlist`.
   final ContainerNetworkPolicyAllowlistParamType type;
+
   /// A list of allowed domains when type is `allowlist`.
   final List<String> allowedDomains;
+
   /// Optional domain-scoped secrets for allowlisted domains.
   final List<ContainerNetworkPolicyDomainSecretParam>? domainSecrets;
 
-  const ContainerNetworkPolicyAllowlistParam({required this.type, required this.allowedDomains, this.domainSecrets});
+  const ContainerNetworkPolicyAllowlistParam(
+      {required this.type, required this.allowedDomains, this.domainSecrets});
 
   ContainerNetworkPolicyAllowlistParam Function({
     ContainerNetworkPolicyAllowlistParamType type,
@@ -25,34 +28,51 @@ class ContainerNetworkPolicyAllowlistParam implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? allowedDomains = sdkOmittedValue,
     Object? domainSecrets = sdkOmittedValue,
-  }) => ContainerNetworkPolicyAllowlistParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ContainerNetworkPolicyAllowlistParamType,
-    allowedDomains: identical(allowedDomains, sdkOmittedValue) ? this.allowedDomains : allowedDomains as List<String>,
-    domainSecrets: identical(
-      domainSecrets,
-      sdkOmittedValue,
-    ) ? this.domainSecrets : domainSecrets as List<ContainerNetworkPolicyDomainSecretParam>?,
-  );
+  }) =>
+      ContainerNetworkPolicyAllowlistParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ContainerNetworkPolicyAllowlistParamType,
+        allowedDomains: identical(allowedDomains, sdkOmittedValue)
+            ? this.allowedDomains
+            : allowedDomains as List<String>,
+        domainSecrets: identical(
+          domainSecrets,
+          sdkOmittedValue,
+        )
+            ? this.domainSecrets
+            : domainSecrets as List<ContainerNetworkPolicyDomainSecretParam>?,
+      );
 
-  factory ContainerNetworkPolicyAllowlistParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ContainerNetworkPolicyAllowlistParam(
-    type: sdkRequired<ContainerNetworkPolicyAllowlistParamType>(
-      json['type'] != null ? ContainerNetworkPolicyAllowlistParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    allowedDomains: sdkRequired<List<String>>(
-      (json['allowed_domains'] as List?)?.map((e) => e as String).toList(),
-      'allowed_domains',
-    ),
-    domainSecrets: (json['domain_secrets'] as List?)?.map(
-      (e) => ContainerNetworkPolicyDomainSecretParam.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ContainerNetworkPolicyAllowlistParam.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ContainerNetworkPolicyAllowlistParam(
+            type: sdkRequired<ContainerNetworkPolicyAllowlistParamType>(
+              json['type'] != null
+                  ? ContainerNetworkPolicyAllowlistParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            allowedDomains: sdkRequired<List<String>>(
+              (json['allowed_domains'] as List?)
+                  ?.map((e) => e as String)
+                  .toList(),
+              'allowed_domains',
+            ),
+            domainSecrets: (json['domain_secrets'] as List?)
+                ?.map((e) => ContainerNetworkPolicyDomainSecretParam.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'allowed_domains': allowedDomains,
-    if (domainSecrets case final value?) 'domain_secrets': value.map((item) => item.toJson()).toList(),
-  };
+        'type': type.toJson(),
+        'allowed_domains': allowedDomains,
+        if (domainSecrets case final value?)
+          'domain_secrets': value.map((item) => item.toJson()).toList(),
+      };
 }

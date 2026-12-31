@@ -10,25 +10,32 @@ sealed class HostedSkillResource extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = HostedSkillResourceSkillReference.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return HostedSkillResourceReference(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return HostedSkillResourceReference(value);
+        }
       } catch (_) {}
       try {
         final value = HostedSkillResourceInline.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return HostedSkillResourceInlineModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return HostedSkillResourceInlineModel(value);
+        }
       } catch (_) {}
     }
     try {
-      return HostedSkillResourceReference(HostedSkillResourceSkillReference.fromJson(json as Map<String, dynamic>));
+      return HostedSkillResourceReference(
+          HostedSkillResourceSkillReference.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return HostedSkillResourceInlineModel(HostedSkillResourceInline.fromJson(json as Map<String, dynamic>));
+      return HostedSkillResourceInlineModel(
+          HostedSkillResourceInline.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "skill_reference",
-        "inline",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "skill_reference",
+          "inline",
+        }.contains(json["type"])) {
       return UnknownHostedSkillResource(json);
     }
     throw FormatException("No variant matched for HostedSkillResource");
@@ -38,19 +45,23 @@ sealed class HostedSkillResource extends SdkUnion {
 final class HostedSkillResourceReference extends HostedSkillResource {
   final HostedSkillResourceSkillReference value;
   const HostedSkillResourceReference(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class HostedSkillResourceInlineModel extends HostedSkillResource {
   final HostedSkillResourceInline value;
   const HostedSkillResourceInlineModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [HostedSkillResource] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownHostedSkillResource extends HostedSkillResource {
   final Map<String, dynamic> raw;
   const UnknownHostedSkillResource(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

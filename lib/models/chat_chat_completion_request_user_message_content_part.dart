@@ -9,84 +9,108 @@ sealed class ChatCompletionRequestUserMessageContentPart extends SdkUnion {
   factory ChatCompletionRequestUserMessageContentPart.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       try {
-        final value = ChatCompletionRequestMessageContentPartText.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ChatCompletionRequestUserMessageContentPartText(value); }
+        final value =
+            ChatCompletionRequestMessageContentPartText.fromJson(json);
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ChatCompletionRequestUserMessageContentPartText(value);
+        }
       } catch (_) {}
       try {
-        final value = ChatCompletionRequestMessageContentPartImage.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ChatCompletionRequestUserMessageContentPartImage(value); }
+        final value =
+            ChatCompletionRequestMessageContentPartImage.fromJson(json);
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ChatCompletionRequestUserMessageContentPartImage(value);
+        }
       } catch (_) {}
       try {
-        final value = ChatCompletionRequestMessageContentPartAudio.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ChatCompletionRequestUserMessageContentPartAudio(value); }
+        final value =
+            ChatCompletionRequestMessageContentPartAudio.fromJson(json);
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ChatCompletionRequestUserMessageContentPartAudio(value);
+        }
       } catch (_) {}
       try {
-        final value = ChatCompletionRequestMessageContentPartFile.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ChatCompletionRequestUserMessageContentPartFile(value); }
+        final value =
+            ChatCompletionRequestMessageContentPartFile.fromJson(json);
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ChatCompletionRequestUserMessageContentPartFile(value);
+        }
       } catch (_) {}
     }
     try {
       return ChatCompletionRequestUserMessageContentPartText(
-        ChatCompletionRequestMessageContentPartText.fromJson(json as Map<String, dynamic>)
-      );
+          ChatCompletionRequestMessageContentPartText.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ChatCompletionRequestUserMessageContentPartImage(
-        ChatCompletionRequestMessageContentPartImage.fromJson(json as Map<String, dynamic>)
-      );
+          ChatCompletionRequestMessageContentPartImage.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ChatCompletionRequestUserMessageContentPartAudio(
-        ChatCompletionRequestMessageContentPartAudio.fromJson(json as Map<String, dynamic>)
-      );
+          ChatCompletionRequestMessageContentPartAudio.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ChatCompletionRequestUserMessageContentPartFile(
-        ChatCompletionRequestMessageContentPartFile.fromJson(json as Map<String, dynamic>)
-      );
+          ChatCompletionRequestMessageContentPartFile.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "text",
-        "image_url",
-        "input_audio",
-        "file",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "text",
+          "image_url",
+          "input_audio",
+          "file",
+        }.contains(json["type"])) {
       return UnknownChatCompletionRequestUserMessageContentPart(json);
     }
-    throw FormatException("No variant matched for ChatCompletionRequestUserMessageContentPart");
+    throw FormatException(
+        "No variant matched for ChatCompletionRequestUserMessageContentPart");
   }
 }
 
-final class ChatCompletionRequestUserMessageContentPartText extends ChatCompletionRequestUserMessageContentPart {
+final class ChatCompletionRequestUserMessageContentPartText
+    extends ChatCompletionRequestUserMessageContentPart {
   final ChatCompletionRequestMessageContentPartText value;
   const ChatCompletionRequestUserMessageContentPartText(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ChatCompletionRequestUserMessageContentPartImage extends ChatCompletionRequestUserMessageContentPart {
+final class ChatCompletionRequestUserMessageContentPartImage
+    extends ChatCompletionRequestUserMessageContentPart {
   final ChatCompletionRequestMessageContentPartImage value;
   const ChatCompletionRequestUserMessageContentPartImage(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ChatCompletionRequestUserMessageContentPartAudio extends ChatCompletionRequestUserMessageContentPart {
+final class ChatCompletionRequestUserMessageContentPartAudio
+    extends ChatCompletionRequestUserMessageContentPart {
   final ChatCompletionRequestMessageContentPartAudio value;
   const ChatCompletionRequestUserMessageContentPartAudio(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ChatCompletionRequestUserMessageContentPartFile extends ChatCompletionRequestUserMessageContentPart {
+final class ChatCompletionRequestUserMessageContentPartFile
+    extends ChatCompletionRequestUserMessageContentPart {
   final ChatCompletionRequestMessageContentPartFile value;
   const ChatCompletionRequestUserMessageContentPartFile(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [ChatCompletionRequestUserMessageContentPart] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownChatCompletionRequestUserMessageContentPart extends ChatCompletionRequestUserMessageContentPart {
+final class UnknownChatCompletionRequestUserMessageContentPart
+    extends ChatCompletionRequestUserMessageContentPart {
   final Map<String, dynamic> raw;
   const UnknownChatCompletionRequestUserMessageContentPart(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

@@ -11,59 +11,76 @@ class SafetyCaseNotice implements SdkJsonModel {
 
   const SafetyCaseNotice({required this.type});
 
-  SafetyCaseNotice Function({SafetyCaseNoticeType type}) get copyWith => _copyWith;
+  SafetyCaseNotice Function({SafetyCaseNoticeType type}) get copyWith =>
+      _copyWith;
 
-  SafetyCaseNotice _copyWith({Object? type = sdkOmittedValue}) => SafetyCaseNotice(
-    type: identical(type, sdkOmittedValue) ? this.type : type as SafetyCaseNoticeType,
-  );
+  SafetyCaseNotice _copyWith({Object? type = sdkOmittedValue}) =>
+      SafetyCaseNotice(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as SafetyCaseNoticeType,
+      );
 
-  factory SafetyCaseNotice.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SafetyCaseNotice(
-    type: sdkRequired<SafetyCaseNoticeType>(
-      json['type'] != null ? SafetyCaseNoticeType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory SafetyCaseNotice.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SafetyCaseNotice(
+            type: sdkRequired<SafetyCaseNoticeType>(
+              json['type'] != null
+                  ? SafetyCaseNoticeType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }
 
 /// Typed representation of the `SafetyCaseNoticeType` API schema.
 final class SafetyCaseNoticeType {
-
   final String value;
 
   const SafetyCaseNoticeType._(this.value);
 
-  factory SafetyCaseNoticeType.fromJson(String value) => SafetyCaseNoticeType._(value);
+  factory SafetyCaseNoticeType.fromJson(String value) =>
+      SafetyCaseNoticeType._(value);
 
   static const warning = SafetyCaseNoticeType._('warning');
   static const deactivation = SafetyCaseNoticeType._('deactivation');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SafetyCaseNoticeType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SafetyCaseNoticeType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Typed representation of the `SafetyCaseResource` API schema.
 class SafetyCaseResource implements SdkJsonModel {
   /// Required `string` value serialized in the `id` wire field.
   final String id;
+
   /// Required enumerated value serialized in the `object` wire field.
   final SafetyCaseResourceObject object;
+
   /// Required `unixtime`-formatted value serialized in the `created_at` wire field.
   final int createdAt;
+
   /// Required `string` value serialized in the `entity_identifier` wire field.
   final String entityIdentifier;
+
   /// Required `string` value serialized in the `reason` wire field.
   final String? reason;
+
   /// Required object value serialized in the `notice` wire field.
   final SafetyCaseNotice notice;
 
@@ -92,37 +109,58 @@ class SafetyCaseResource implements SdkJsonModel {
     Object? entityIdentifier = sdkOmittedValue,
     Object? reason = sdkOmittedValue,
     Object? notice = sdkOmittedValue,
-  }) => SafetyCaseResource(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    object: identical(object, sdkOmittedValue) ? this.object : object as SafetyCaseResourceObject,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int,
-    entityIdentifier: identical(entityIdentifier, sdkOmittedValue) ? this.entityIdentifier : entityIdentifier as String,
-    reason: identical(reason, sdkOmittedValue) ? this.reason : reason as String?,
-    notice: identical(notice, sdkOmittedValue) ? this.notice : notice as SafetyCaseNotice,
-  );
+  }) =>
+      SafetyCaseResource(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as SafetyCaseResourceObject,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int,
+        entityIdentifier: identical(entityIdentifier, sdkOmittedValue)
+            ? this.entityIdentifier
+            : entityIdentifier as String,
+        reason: identical(reason, sdkOmittedValue)
+            ? this.reason
+            : reason as String?,
+        notice: identical(notice, sdkOmittedValue)
+            ? this.notice
+            : notice as SafetyCaseNotice,
+      );
 
-  factory SafetyCaseResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SafetyCaseResource(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    object: sdkRequired<SafetyCaseResourceObject>(
-      json['object'] != null ? SafetyCaseResourceObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    createdAt: sdkRequired<int>((json['created_at'] as num?)?.toInt(), 'created_at'),
-    entityIdentifier: sdkRequired<String>(json['entity_identifier'] as String?, 'entity_identifier'),
-    reason: json['reason'] as String?,
-    notice: sdkRequired<SafetyCaseNotice>(
-      json['notice'] != null ? SafetyCaseNotice.fromJson(json['notice'] as Map<String, dynamic>) : null,
-      'notice',
-    ),
-  ), json);
+  factory SafetyCaseResource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SafetyCaseResource(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            object: sdkRequired<SafetyCaseResourceObject>(
+              json['object'] != null
+                  ? SafetyCaseResourceObject.fromJson(json['object'] as String)
+                  : null,
+              'object',
+            ),
+            createdAt: sdkRequired<int>(
+                (json['created_at'] as num?)?.toInt(), 'created_at'),
+            entityIdentifier: sdkRequired<String>(
+                json['entity_identifier'] as String?, 'entity_identifier'),
+            reason: json['reason'] as String?,
+            notice: sdkRequired<SafetyCaseNotice>(
+              json['notice'] != null
+                  ? SafetyCaseNotice.fromJson(
+                      json['notice'] as Map<String, dynamic>)
+                  : null,
+              'notice',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'object': object.toJson(),
-    'created_at': createdAt,
-    'entity_identifier': entityIdentifier,
-    'reason': reason,
-    'notice': notice.toJson(),
-  };
+        'id': id,
+        'object': object.toJson(),
+        'created_at': createdAt,
+        'entity_identifier': entityIdentifier,
+        'reason': reason,
+        'notice': notice.toJson(),
+      };
 }

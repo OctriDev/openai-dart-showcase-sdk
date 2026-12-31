@@ -8,32 +8,44 @@ part of 'certificates.dart';
 class DeleteCertificateResponse implements SdkJsonModel {
   /// The object type, must be `certificate.deleted`.
   final DeleteCertificateResponseObject object;
+
   /// The ID of the certificate that was deleted.
   final String id;
 
   const DeleteCertificateResponse({required this.object, required this.id});
 
-  DeleteCertificateResponse Function({DeleteCertificateResponseObject object, String id}) get copyWith => _copyWith;
+  DeleteCertificateResponse Function(
+      {DeleteCertificateResponseObject object,
+      String id}) get copyWith => _copyWith;
 
   DeleteCertificateResponse _copyWith({
     Object? object = sdkOmittedValue,
     Object? id = sdkOmittedValue,
-  }) => DeleteCertificateResponse(
-    object: identical(object, sdkOmittedValue) ? this.object : object as DeleteCertificateResponseObject,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-  );
+  }) =>
+      DeleteCertificateResponse(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as DeleteCertificateResponseObject,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+      );
 
-  factory DeleteCertificateResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DeleteCertificateResponse(
-    object: sdkRequired<DeleteCertificateResponseObject>(
-      json['object'] != null ? DeleteCertificateResponseObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-  ), json);
+  factory DeleteCertificateResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DeleteCertificateResponse(
+            object: sdkRequired<DeleteCertificateResponseObject>(
+              json['object'] != null
+                  ? DeleteCertificateResponseObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'id': id,
-  };
+        'object': object.toJson(),
+        'id': id,
+      };
 }

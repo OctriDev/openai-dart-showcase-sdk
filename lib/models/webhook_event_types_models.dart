@@ -8,10 +8,12 @@ part of 'webhook_event_types.dart';
 class WebhookEventTypeListResource implements SdkJsonModel {
   /// The object type, which is always list.
   final WebhookEventTypeListResourceObject object;
+
   /// The webhook event types available to the authenticated project.
   final List<String> data;
 
-  const WebhookEventTypeListResource({required this.object, required this.data});
+  const WebhookEventTypeListResource(
+      {required this.object, required this.data});
 
   WebhookEventTypeListResource Function({
     WebhookEventTypeListResourceObject object,
@@ -21,23 +23,34 @@ class WebhookEventTypeListResource implements SdkJsonModel {
   WebhookEventTypeListResource _copyWith({
     Object? object = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => WebhookEventTypeListResource(
-    object: identical(object, sdkOmittedValue) ? this.object : object as WebhookEventTypeListResourceObject,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<String>,
-  );
+  }) =>
+      WebhookEventTypeListResource(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as WebhookEventTypeListResourceObject,
+        data:
+            identical(data, sdkOmittedValue) ? this.data : data as List<String>,
+      );
 
   factory WebhookEventTypeListResource.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookEventTypeListResource(
-    object: sdkRequired<WebhookEventTypeListResourceObject>(
-      json['object'] != null ? WebhookEventTypeListResourceObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    data: sdkRequired<List<String>>((json['data'] as List?)?.map((e) => e as String).toList(), 'data'),
-  ), json);
+      sdkKeepRawJson(
+          WebhookEventTypeListResource(
+            object: sdkRequired<WebhookEventTypeListResourceObject>(
+              json['object'] != null
+                  ? WebhookEventTypeListResourceObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            data: sdkRequired<List<String>>(
+                (json['data'] as List?)?.map((e) => e as String).toList(),
+                'data'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'data': data,
-  };
+        'object': object.toJson(),
+        'data': data,
+      };
 }

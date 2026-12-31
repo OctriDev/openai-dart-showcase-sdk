@@ -5,13 +5,17 @@ part of 'realtime_realtime_beta_server.dart';
 
 // realtime_realtime_beta_server domain models
 /// Required object value serialized in the `rate_limits[]` wire field.
-class RealtimeBetaServerEventRateLimitsUpdatedRateLimitsItem implements SdkJsonModel {
+class RealtimeBetaServerEventRateLimitsUpdatedRateLimitsItem
+    implements SdkJsonModel {
   /// The name of the rate limit (`requests`, `tokens`).
   final RealtimeBetaServerEventRateLimitsUpdatedRateLimitsItemName? name;
+
   /// The maximum allowed value for the rate limit.
   final int? limit;
+
   /// The remaining value before the limit is reached.
   final int? remaining;
+
   /// Seconds until the rate limit resets.
   final double? resetSeconds;
 
@@ -34,33 +38,45 @@ class RealtimeBetaServerEventRateLimitsUpdatedRateLimitsItem implements SdkJsonM
     Object? limit = sdkOmittedValue,
     Object? remaining = sdkOmittedValue,
     Object? resetSeconds = sdkOmittedValue,
-  }) => RealtimeBetaServerEventRateLimitsUpdatedRateLimitsItem(
-    name: identical(
-      name,
-      sdkOmittedValue,
-    ) ? this.name : name as RealtimeBetaServerEventRateLimitsUpdatedRateLimitsItemName?,
-    limit: identical(limit, sdkOmittedValue) ? this.limit : limit as int?,
-    remaining: identical(remaining, sdkOmittedValue) ? this.remaining : remaining as int?,
-    resetSeconds: identical(resetSeconds, sdkOmittedValue) ? this.resetSeconds : resetSeconds as double?,
-  );
+  }) =>
+      RealtimeBetaServerEventRateLimitsUpdatedRateLimitsItem(
+        name: identical(
+          name,
+          sdkOmittedValue,
+        )
+            ? this.name
+            : name
+                as RealtimeBetaServerEventRateLimitsUpdatedRateLimitsItemName?,
+        limit: identical(limit, sdkOmittedValue) ? this.limit : limit as int?,
+        remaining: identical(remaining, sdkOmittedValue)
+            ? this.remaining
+            : remaining as int?,
+        resetSeconds: identical(resetSeconds, sdkOmittedValue)
+            ? this.resetSeconds
+            : resetSeconds as double?,
+      );
 
-  factory RealtimeBetaServerEventRateLimitsUpdatedRateLimitsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeBetaServerEventRateLimitsUpdatedRateLimitsItem(
-    name: json['name'] != null
-      ? RealtimeBetaServerEventRateLimitsUpdatedRateLimitsItemName.fromJson(json['name'] as String)
-      : null,
-    limit: (json['limit'] as num?)?.toInt(),
-    remaining: (json['remaining'] as num?)?.toInt(),
-    resetSeconds: (json['reset_seconds'] as num?)?.toDouble(),
-  ), json);
+  factory RealtimeBetaServerEventRateLimitsUpdatedRateLimitsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeBetaServerEventRateLimitsUpdatedRateLimitsItem(
+            name: json['name'] != null
+                ? RealtimeBetaServerEventRateLimitsUpdatedRateLimitsItemName
+                    .fromJson(json['name'] as String)
+                : null,
+            limit: (json['limit'] as num?)?.toInt(),
+            remaining: (json['remaining'] as num?)?.toInt(),
+            resetSeconds: (json['reset_seconds'] as num?)?.toDouble(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value.toJson(),
-    if (limit case final value?) 'limit': value,
-    if (remaining case final value?) 'remaining': value,
-    if (resetSeconds case final value?) 'reset_seconds': value,
-  };
+        if (name case final value?) 'name': value.toJson(),
+        if (limit case final value?) 'limit': value,
+        if (remaining case final value?) 'remaining': value,
+        if (resetSeconds case final value?) 'reset_seconds': value,
+      };
 }
 
 /// Emitted at the beginning of a Response to indicate the updated rate limits.
@@ -70,12 +86,15 @@ class RealtimeBetaServerEventRateLimitsUpdatedRateLimitsItem implements SdkJsonM
 class RealtimeBetaServerEventRateLimitsUpdated implements SdkJsonModel {
   /// The unique ID of the server event.
   final String eventId;
+
   /// The event type, must be `rate_limits.updated`.
   final RealtimeBetaServerEventRateLimitsUpdatedType type;
+
   /// List of rate limit information.
   final List<RealtimeBetaServerEventRateLimitsUpdatedRateLimitsItem> rateLimits;
 
-  const RealtimeBetaServerEventRateLimitsUpdated({required this.eventId, required this.type, required this.rateLimits});
+  const RealtimeBetaServerEventRateLimitsUpdated(
+      {required this.eventId, required this.type, required this.rateLimits});
 
   RealtimeBetaServerEventRateLimitsUpdated Function({
     String eventId,
@@ -87,34 +106,52 @@ class RealtimeBetaServerEventRateLimitsUpdated implements SdkJsonModel {
     Object? eventId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? rateLimits = sdkOmittedValue,
-  }) => RealtimeBetaServerEventRateLimitsUpdated(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RealtimeBetaServerEventRateLimitsUpdatedType,
-    rateLimits: identical(
-      rateLimits,
-      sdkOmittedValue,
-    ) ? this.rateLimits : rateLimits as List<RealtimeBetaServerEventRateLimitsUpdatedRateLimitsItem>,
-  );
+  }) =>
+      RealtimeBetaServerEventRateLimitsUpdated(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RealtimeBetaServerEventRateLimitsUpdatedType,
+        rateLimits: identical(
+          rateLimits,
+          sdkOmittedValue,
+        )
+            ? this.rateLimits
+            : rateLimits
+                as List<RealtimeBetaServerEventRateLimitsUpdatedRateLimitsItem>,
+      );
 
-  factory RealtimeBetaServerEventRateLimitsUpdated.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeBetaServerEventRateLimitsUpdated(
-    eventId: sdkRequired<String>(json['event_id'] as String?, 'event_id'),
-    type: sdkRequired<RealtimeBetaServerEventRateLimitsUpdatedType>(
-      json['type'] != null ? RealtimeBetaServerEventRateLimitsUpdatedType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    rateLimits: sdkRequired<List<RealtimeBetaServerEventRateLimitsUpdatedRateLimitsItem>>(
-      (json['rate_limits'] as List?)?.map(
-        (e) => RealtimeBetaServerEventRateLimitsUpdatedRateLimitsItem.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'rate_limits',
-    ),
-  ), json);
+  factory RealtimeBetaServerEventRateLimitsUpdated.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeBetaServerEventRateLimitsUpdated(
+            eventId:
+                sdkRequired<String>(json['event_id'] as String?, 'event_id'),
+            type: sdkRequired<RealtimeBetaServerEventRateLimitsUpdatedType>(
+              json['type'] != null
+                  ? RealtimeBetaServerEventRateLimitsUpdatedType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            rateLimits: sdkRequired<
+                List<RealtimeBetaServerEventRateLimitsUpdatedRateLimitsItem>>(
+              (json['rate_limits'] as List?)
+                  ?.map((e) =>
+                      RealtimeBetaServerEventRateLimitsUpdatedRateLimitsItem
+                          .fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'rate_limits',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event_id': eventId,
-    'type': type.toJson(),
-    'rate_limits': rateLimits.map((item) => item.toJson()).toList(),
-  };
+        'event_id': eventId,
+        'type': type.toJson(),
+        'rate_limits': rateLimits.map((item) => item.toJson()).toList(),
+      };
 }

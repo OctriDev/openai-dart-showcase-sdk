@@ -8,16 +8,21 @@ part of 'inline.dart';
 enum RunStepDeltaStepDetailsToolCallsFileSearchObjectType {
   fileSearch;
 
-  static RunStepDeltaStepDetailsToolCallsFileSearchObjectType fromJson(String value) {
+  static RunStepDeltaStepDetailsToolCallsFileSearchObjectType fromJson(
+      String value) {
     switch (value) {
-      case 'file_search': return RunStepDeltaStepDetailsToolCallsFileSearchObjectType.fileSearch;
-      default: throw ArgumentError('Unknown RunStepDeltaStepDetailsToolCallsFileSearchObjectType: $value');
+      case 'file_search':
+        return RunStepDeltaStepDetailsToolCallsFileSearchObjectType.fileSearch;
+      default:
+        throw ArgumentError(
+            'Unknown RunStepDeltaStepDetailsToolCallsFileSearchObjectType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RunStepDeltaStepDetailsToolCallsFileSearchObjectType.fileSearch: return 'file_search';
+      case RunStepDeltaStepDetailsToolCallsFileSearchObjectType.fileSearch:
+        return 'file_search';
     }
   }
 
@@ -29,16 +34,21 @@ enum RunStepDeltaStepDetailsToolCallsFileSearchObjectType {
 enum RunStepDeltaStepDetailsToolCallsFunctionObjectType {
   function;
 
-  static RunStepDeltaStepDetailsToolCallsFunctionObjectType fromJson(String value) {
+  static RunStepDeltaStepDetailsToolCallsFunctionObjectType fromJson(
+      String value) {
     switch (value) {
-      case 'function': return RunStepDeltaStepDetailsToolCallsFunctionObjectType.function;
-      default: throw ArgumentError('Unknown RunStepDeltaStepDetailsToolCallsFunctionObjectType: $value');
+      case 'function':
+        return RunStepDeltaStepDetailsToolCallsFunctionObjectType.function;
+      default:
+        throw ArgumentError(
+            'Unknown RunStepDeltaStepDetailsToolCallsFunctionObjectType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RunStepDeltaStepDetailsToolCallsFunctionObjectType.function: return 'function';
+      case RunStepDeltaStepDetailsToolCallsFunctionObjectType.function:
+        return 'function';
     }
   }
 
@@ -52,14 +62,18 @@ enum RunStepDeltaStepDetailsToolCallsObjectType {
 
   static RunStepDeltaStepDetailsToolCallsObjectType fromJson(String value) {
     switch (value) {
-      case 'tool_calls': return RunStepDeltaStepDetailsToolCallsObjectType.toolCalls;
-      default: throw ArgumentError('Unknown RunStepDeltaStepDetailsToolCallsObjectType: $value');
+      case 'tool_calls':
+        return RunStepDeltaStepDetailsToolCallsObjectType.toolCalls;
+      default:
+        throw ArgumentError(
+            'Unknown RunStepDeltaStepDetailsToolCallsObjectType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RunStepDeltaStepDetailsToolCallsObjectType.toolCalls: return 'tool_calls';
+      case RunStepDeltaStepDetailsToolCallsObjectType.toolCalls:
+        return 'tool_calls';
     }
   }
 
@@ -73,14 +87,18 @@ enum RunStepDetailsMessageCreationObjectType {
 
   static RunStepDetailsMessageCreationObjectType fromJson(String value) {
     switch (value) {
-      case 'message_creation': return RunStepDetailsMessageCreationObjectType.messageCreation;
-      default: throw ArgumentError('Unknown RunStepDetailsMessageCreationObjectType: $value');
+      case 'message_creation':
+        return RunStepDetailsMessageCreationObjectType.messageCreation;
+      default:
+        throw ArgumentError(
+            'Unknown RunStepDetailsMessageCreationObjectType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RunStepDetailsMessageCreationObjectType.messageCreation: return 'message_creation';
+      case RunStepDetailsMessageCreationObjectType.messageCreation:
+        return 'message_creation';
     }
   }
 
@@ -94,14 +112,18 @@ enum RunStepDetailsToolCallsCodeObjectType {
 
   static RunStepDetailsToolCallsCodeObjectType fromJson(String value) {
     switch (value) {
-      case 'code_interpreter': return RunStepDetailsToolCallsCodeObjectType.codeInterpreter;
-      default: throw ArgumentError('Unknown RunStepDetailsToolCallsCodeObjectType: $value');
+      case 'code_interpreter':
+        return RunStepDetailsToolCallsCodeObjectType.codeInterpreter;
+      default:
+        throw ArgumentError(
+            'Unknown RunStepDetailsToolCallsCodeObjectType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RunStepDetailsToolCallsCodeObjectType.codeInterpreter: return 'code_interpreter';
+      case RunStepDetailsToolCallsCodeObjectType.codeInterpreter:
+        return 'code_interpreter';
     }
   }
 
@@ -113,16 +135,21 @@ enum RunStepDetailsToolCallsCodeObjectType {
 enum RunStepDetailsToolCallsCodeOutputImageObjectType {
   image;
 
-  static RunStepDetailsToolCallsCodeOutputImageObjectType fromJson(String value) {
+  static RunStepDetailsToolCallsCodeOutputImageObjectType fromJson(
+      String value) {
     switch (value) {
-      case 'image': return RunStepDetailsToolCallsCodeOutputImageObjectType.image;
-      default: throw ArgumentError('Unknown RunStepDetailsToolCallsCodeOutputImageObjectType: $value');
+      case 'image':
+        return RunStepDetailsToolCallsCodeOutputImageObjectType.image;
+      default:
+        throw ArgumentError(
+            'Unknown RunStepDetailsToolCallsCodeOutputImageObjectType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RunStepDetailsToolCallsCodeOutputImageObjectType.image: return 'image';
+      case RunStepDetailsToolCallsCodeOutputImageObjectType.image:
+        return 'image';
     }
   }
 
@@ -134,16 +161,21 @@ enum RunStepDetailsToolCallsCodeOutputImageObjectType {
 enum RunStepDetailsToolCallsCodeOutputLogsObjectType {
   logs;
 
-  static RunStepDetailsToolCallsCodeOutputLogsObjectType fromJson(String value) {
+  static RunStepDetailsToolCallsCodeOutputLogsObjectType fromJson(
+      String value) {
     switch (value) {
-      case 'logs': return RunStepDetailsToolCallsCodeOutputLogsObjectType.logs;
-      default: throw ArgumentError('Unknown RunStepDetailsToolCallsCodeOutputLogsObjectType: $value');
+      case 'logs':
+        return RunStepDetailsToolCallsCodeOutputLogsObjectType.logs;
+      default:
+        throw ArgumentError(
+            'Unknown RunStepDetailsToolCallsCodeOutputLogsObjectType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RunStepDetailsToolCallsCodeOutputLogsObjectType.logs: return 'logs';
+      case RunStepDetailsToolCallsCodeOutputLogsObjectType.logs:
+        return 'logs';
     }
   }
 
@@ -157,14 +189,18 @@ enum RunStepDetailsToolCallsFileSearchObjectType {
 
   static RunStepDetailsToolCallsFileSearchObjectType fromJson(String value) {
     switch (value) {
-      case 'file_search': return RunStepDetailsToolCallsFileSearchObjectType.fileSearch;
-      default: throw ArgumentError('Unknown RunStepDetailsToolCallsFileSearchObjectType: $value');
+      case 'file_search':
+        return RunStepDetailsToolCallsFileSearchObjectType.fileSearch;
+      default:
+        throw ArgumentError(
+            'Unknown RunStepDetailsToolCallsFileSearchObjectType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RunStepDetailsToolCallsFileSearchObjectType.fileSearch: return 'file_search';
+      case RunStepDetailsToolCallsFileSearchObjectType.fileSearch:
+        return 'file_search';
     }
   }
 
@@ -174,26 +210,30 @@ enum RunStepDetailsToolCallsFileSearchObjectType {
 
 /// The type of the content.
 final class RunStepDetailsToolCallsFileSearchResultObjectContentItemType {
-
   final String value;
 
-  const RunStepDetailsToolCallsFileSearchResultObjectContentItemType._(this.value);
+  const RunStepDetailsToolCallsFileSearchResultObjectContentItemType._(
+      this.value);
 
-  factory RunStepDetailsToolCallsFileSearchResultObjectContentItemType.fromJson(String value) =>
-    RunStepDetailsToolCallsFileSearchResultObjectContentItemType._(value);
+  factory RunStepDetailsToolCallsFileSearchResultObjectContentItemType.fromJson(
+          String value) =>
+      RunStepDetailsToolCallsFileSearchResultObjectContentItemType._(value);
 
-  static const text = RunStepDetailsToolCallsFileSearchResultObjectContentItemType._('text');
+  static const text =
+      RunStepDetailsToolCallsFileSearchResultObjectContentItemType._('text');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is RunStepDetailsToolCallsFileSearchResultObjectContentItemType && other.value == value;
+      other is RunStepDetailsToolCallsFileSearchResultObjectContentItemType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of tool call. This is always going to be `function` for this type of tool call.
@@ -202,14 +242,18 @@ enum RunStepDetailsToolCallsFunctionObjectType {
 
   static RunStepDetailsToolCallsFunctionObjectType fromJson(String value) {
     switch (value) {
-      case 'function': return RunStepDetailsToolCallsFunctionObjectType.function;
-      default: throw ArgumentError('Unknown RunStepDetailsToolCallsFunctionObjectType: $value');
+      case 'function':
+        return RunStepDetailsToolCallsFunctionObjectType.function;
+      default:
+        throw ArgumentError(
+            'Unknown RunStepDetailsToolCallsFunctionObjectType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RunStepDetailsToolCallsFunctionObjectType.function: return 'function';
+      case RunStepDetailsToolCallsFunctionObjectType.function:
+        return 'function';
     }
   }
 
@@ -223,14 +267,18 @@ enum RunStepDetailsToolCallsObjectType {
 
   static RunStepDetailsToolCallsObjectType fromJson(String value) {
     switch (value) {
-      case 'tool_calls': return RunStepDetailsToolCallsObjectType.toolCalls;
-      default: throw ArgumentError('Unknown RunStepDetailsToolCallsObjectType: $value');
+      case 'tool_calls':
+        return RunStepDetailsToolCallsObjectType.toolCalls;
+      default:
+        throw ArgumentError(
+            'Unknown RunStepDetailsToolCallsObjectType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RunStepDetailsToolCallsObjectType.toolCalls: return 'tool_calls';
+      case RunStepDetailsToolCallsObjectType.toolCalls:
+        return 'tool_calls';
     }
   }
 
@@ -240,43 +288,50 @@ enum RunStepDetailsToolCallsObjectType {
 
 /// One of `server_error` or `rate_limit_exceeded`.
 final class RunStepObjectLastErrorCode {
-
   final String value;
 
   const RunStepObjectLastErrorCode._(this.value);
 
-  factory RunStepObjectLastErrorCode.fromJson(String value) => RunStepObjectLastErrorCode._(value);
+  factory RunStepObjectLastErrorCode.fromJson(String value) =>
+      RunStepObjectLastErrorCode._(value);
 
   static const serverError = RunStepObjectLastErrorCode._('server_error');
-  static const rateLimitExceeded = RunStepObjectLastErrorCode._('rate_limit_exceeded');
+  static const rateLimitExceeded =
+      RunStepObjectLastErrorCode._('rate_limit_exceeded');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is RunStepObjectLastErrorCode && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is RunStepObjectLastErrorCode && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The object type, which is always `thread.run.step`.
 final class RunStepObjectObject {
-
   final String value;
 
   const RunStepObjectObject._(this.value);
 
-  factory RunStepObjectObject.fromJson(String value) => RunStepObjectObject._(value);
+  factory RunStepObjectObject.fromJson(String value) =>
+      RunStepObjectObject._(value);
 
   static const threadRunStep = RunStepObjectObject._('thread.run.step');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is RunStepObjectObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is RunStepObjectObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

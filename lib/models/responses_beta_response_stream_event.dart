@@ -10,595 +10,719 @@ sealed class BetaResponseStreamEvent extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = BetaResponseAudioDeltaEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaResponseStreamEventAudioDelta(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaResponseStreamEventAudioDelta(value);
+        }
       } catch (_) {}
       try {
         final value = BetaResponseAudioDoneEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaResponseStreamEventAudioDone(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaResponseStreamEventAudioDone(value);
+        }
       } catch (_) {}
       try {
         final value = BetaResponseAudioTranscriptDeltaEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaResponseStreamEventAudioTranscriptDelta(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaResponseStreamEventAudioTranscriptDelta(value);
+        }
       } catch (_) {}
       try {
         final value = BetaResponseAudioTranscriptDoneEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaResponseStreamEventAudioTranscriptDone(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaResponseStreamEventAudioTranscriptDone(value);
+        }
       } catch (_) {}
       try {
-        final value = BetaResponseCodeInterpreterCallCodeDeltaEvent.fromJson(json);
+        final value =
+            BetaResponseCodeInterpreterCallCodeDeltaEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
           return BetaResponseStreamEventCodeInterpreterCallCodeDelta(value);
         }
       } catch (_) {}
       try {
-        final value = BetaResponseCodeInterpreterCallCodeDoneEvent.fromJson(json);
+        final value =
+            BetaResponseCodeInterpreterCallCodeDoneEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
           return BetaResponseStreamEventCodeInterpreterCallCodeDone(value);
         }
       } catch (_) {}
       try {
-        final value = BetaResponseCodeInterpreterCallCompletedEvent.fromJson(json);
+        final value =
+            BetaResponseCodeInterpreterCallCompletedEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
           return BetaResponseStreamEventCodeInterpreterCallCompleted(value);
         }
       } catch (_) {}
       try {
-        final value = BetaResponseCodeInterpreterCallInProgressEvent.fromJson(json);
+        final value =
+            BetaResponseCodeInterpreterCallInProgressEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
           return BetaResponseStreamEventCodeInterpreterCallInProgress(value);
         }
       } catch (_) {}
       try {
-        final value = BetaResponseCodeInterpreterCallInterpretingEvent.fromJson(json);
+        final value =
+            BetaResponseCodeInterpreterCallInterpretingEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
           return BetaResponseStreamEventCodeInterpreterCallInterpreting(value);
         }
       } catch (_) {}
       try {
-        final value = BetaResponseCompactionCompactingStreamingEvent.fromJson(json);
+        final value =
+            BetaResponseCompactionCompactingStreamingEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
           return BetaResponseStreamEventCompactionCompactingStreaming(value);
         }
       } catch (_) {}
       try {
         final value = BetaResponseCompletedEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaResponseStreamEventCompleted(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaResponseStreamEventCompleted(value);
+        }
       } catch (_) {}
       try {
         final value = BetaResponseContentPartAddedEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaResponseStreamEventContentPartAdded(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaResponseStreamEventContentPartAdded(value);
+        }
       } catch (_) {}
       try {
         final value = BetaResponseContentPartDoneEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaResponseStreamEventContentPartDone(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaResponseStreamEventContentPartDone(value);
+        }
       } catch (_) {}
       try {
         final value = BetaResponseCreatedEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaResponseStreamEventCreated(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaResponseStreamEventCreated(value);
+        }
       } catch (_) {}
       try {
         final value = BetaResponseErrorEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaResponseStreamEventError(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaResponseStreamEventError(value);
+        }
       } catch (_) {}
       try {
         final value = BetaResponseFileSearchCallCompletedEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaResponseStreamEventFileSearchCallCompleted(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaResponseStreamEventFileSearchCallCompleted(value);
+        }
       } catch (_) {}
       try {
         final value = BetaResponseFileSearchCallInProgressEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaResponseStreamEventFileSearchCallInProgress(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaResponseStreamEventFileSearchCallInProgress(value);
+        }
       } catch (_) {}
       try {
         final value = BetaResponseFileSearchCallSearchingEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaResponseStreamEventFileSearchCallSearching(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaResponseStreamEventFileSearchCallSearching(value);
+        }
       } catch (_) {}
       try {
-        final value = BetaResponseFunctionCallArgumentsDeltaEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaResponseStreamEventFunctionCallArgumentsDelta(value); }
+        final value =
+            BetaResponseFunctionCallArgumentsDeltaEvent.fromJson(json);
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaResponseStreamEventFunctionCallArgumentsDelta(value);
+        }
       } catch (_) {}
       try {
         final value = BetaResponseFunctionCallArgumentsDoneEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaResponseStreamEventFunctionCallArgumentsDone(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaResponseStreamEventFunctionCallArgumentsDone(value);
+        }
       } catch (_) {}
       try {
-        final value = BetaResponseShellCallCommandAddedStreamingEvent.fromJson(json);
+        final value =
+            BetaResponseShellCallCommandAddedStreamingEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
           return BetaResponseStreamEventShellCallCommandAddedStreaming(value);
         }
       } catch (_) {}
       try {
-        final value = BetaResponseShellCallCommandDeltaStreamingEvent.fromJson(json);
+        final value =
+            BetaResponseShellCallCommandDeltaStreamingEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
           return BetaResponseStreamEventShellCallCommandDeltaStreaming(value);
         }
       } catch (_) {}
       try {
-        final value = BetaResponseShellCallCommandDoneStreamingEvent.fromJson(json);
+        final value =
+            BetaResponseShellCallCommandDoneStreamingEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
           return BetaResponseStreamEventShellCallCommandDoneStreaming(value);
         }
       } catch (_) {}
       try {
-        final value = BetaResponseShellCallOutputContentDeltaStreamingEvent.fromJson(json);
+        final value =
+            BetaResponseShellCallOutputContentDeltaStreamingEvent.fromJson(
+                json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaResponseStreamEventShellCallOutputContentDeltaStreaming(value);
+          return BetaResponseStreamEventShellCallOutputContentDeltaStreaming(
+              value);
         }
       } catch (_) {}
       try {
-        final value = BetaResponseShellCallOutputContentDoneStreamingEvent.fromJson(json);
+        final value =
+            BetaResponseShellCallOutputContentDoneStreamingEvent.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaResponseStreamEventShellCallOutputContentDoneStreaming(value);
+          return BetaResponseStreamEventShellCallOutputContentDoneStreaming(
+              value);
         }
       } catch (_) {}
       try {
         final value = BetaResponseInProgressEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaResponseStreamEventInProgress(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaResponseStreamEventInProgress(value);
+        }
       } catch (_) {}
       try {
         final value = BetaResponseFailedEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaResponseStreamEventFailed(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaResponseStreamEventFailed(value);
+        }
       } catch (_) {}
       try {
         final value = BetaResponseIncompleteEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaResponseStreamEventIncomplete(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaResponseStreamEventIncomplete(value);
+        }
       } catch (_) {}
       try {
         final value = BetaResponseOutputItemAddedEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaResponseStreamEventOutputItemAdded(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaResponseStreamEventOutputItemAdded(value);
+        }
       } catch (_) {}
       try {
         final value = BetaResponseOutputItemDoneEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaResponseStreamEventOutputItemDone(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaResponseStreamEventOutputItemDone(value);
+        }
       } catch (_) {}
       try {
         final value = BetaResponseReasoningSummaryPartAddedEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaResponseStreamEventReasoningSummaryPartAdded(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaResponseStreamEventReasoningSummaryPartAdded(value);
+        }
       } catch (_) {}
       try {
         final value = BetaResponseReasoningSummaryPartDoneEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaResponseStreamEventReasoningSummaryPartDone(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaResponseStreamEventReasoningSummaryPartDone(value);
+        }
       } catch (_) {}
       try {
         final value = BetaResponseReasoningSummaryTextDeltaEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaResponseStreamEventReasoningSummaryTextDelta(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaResponseStreamEventReasoningSummaryTextDelta(value);
+        }
       } catch (_) {}
       try {
         final value = BetaResponseReasoningSummaryTextDoneEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaResponseStreamEventReasoningSummaryTextDone(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaResponseStreamEventReasoningSummaryTextDone(value);
+        }
       } catch (_) {}
       try {
         final value = BetaResponseReasoningTextDeltaEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaResponseStreamEventReasoningTextDelta(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaResponseStreamEventReasoningTextDelta(value);
+        }
       } catch (_) {}
       try {
         final value = BetaResponseReasoningTextDoneEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaResponseStreamEventReasoningTextDone(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaResponseStreamEventReasoningTextDone(value);
+        }
       } catch (_) {}
       try {
         final value = BetaResponseRefusalDeltaEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaResponseStreamEventRefusalDelta(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaResponseStreamEventRefusalDelta(value);
+        }
       } catch (_) {}
       try {
         final value = BetaResponseRefusalDoneEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaResponseStreamEventRefusalDone(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaResponseStreamEventRefusalDone(value);
+        }
       } catch (_) {}
       try {
         final value = BetaResponseTextDeltaEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaResponseStreamEventTextDelta(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaResponseStreamEventTextDelta(value);
+        }
       } catch (_) {}
       try {
         final value = BetaResponseTextDoneEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaResponseStreamEventTextDone(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaResponseStreamEventTextDone(value);
+        }
       } catch (_) {}
       try {
         final value = BetaResponseWebSearchCallCompletedEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaResponseStreamEventWebSearchCallCompleted(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaResponseStreamEventWebSearchCallCompleted(value);
+        }
       } catch (_) {}
       try {
         final value = BetaResponseWebSearchCallInProgressEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaResponseStreamEventWebSearchCallInProgress(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaResponseStreamEventWebSearchCallInProgress(value);
+        }
       } catch (_) {}
       try {
         final value = BetaResponseWebSearchCallSearchingEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaResponseStreamEventWebSearchCallSearching(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaResponseStreamEventWebSearchCallSearching(value);
+        }
       } catch (_) {}
       try {
         final value = BetaResponseImageGenCallCompletedEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaResponseStreamEventImageGenCallCompleted(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaResponseStreamEventImageGenCallCompleted(value);
+        }
       } catch (_) {}
       try {
         final value = BetaResponseImageGenCallGeneratingEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaResponseStreamEventImageGenCallGenerating(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaResponseStreamEventImageGenCallGenerating(value);
+        }
       } catch (_) {}
       try {
         final value = BetaResponseImageGenCallInProgressEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaResponseStreamEventImageGenCallInProgress(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaResponseStreamEventImageGenCallInProgress(value);
+        }
       } catch (_) {}
       try {
         final value = BetaResponseImageGenCallPartialImageEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaResponseStreamEventImageGenCallPartialImage(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaResponseStreamEventImageGenCallPartialImage(value);
+        }
       } catch (_) {}
       try {
         final value = BetaResponseMCPCallArgumentsDeltaEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaResponseStreamEventMCPCallArgumentsDelta(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaResponseStreamEventMCPCallArgumentsDelta(value);
+        }
       } catch (_) {}
       try {
         final value = BetaResponseMCPCallArgumentsDoneEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaResponseStreamEventMCPCallArgumentsDone(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaResponseStreamEventMCPCallArgumentsDone(value);
+        }
       } catch (_) {}
       try {
         final value = BetaResponseMCPCallCompletedEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaResponseStreamEventMCPCallCompleted(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaResponseStreamEventMCPCallCompleted(value);
+        }
       } catch (_) {}
       try {
         final value = BetaResponseMCPCallFailedEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaResponseStreamEventMCPCallFailed(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaResponseStreamEventMCPCallFailed(value);
+        }
       } catch (_) {}
       try {
         final value = BetaResponseMCPCallInProgressEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaResponseStreamEventMCPCallInProgress(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaResponseStreamEventMCPCallInProgress(value);
+        }
       } catch (_) {}
       try {
         final value = BetaResponseMCPListToolsCompletedEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaResponseStreamEventMCPListToolsCompleted(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaResponseStreamEventMCPListToolsCompleted(value);
+        }
       } catch (_) {}
       try {
         final value = BetaResponseMCPListToolsFailedEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaResponseStreamEventMCPListToolsFailed(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaResponseStreamEventMCPListToolsFailed(value);
+        }
       } catch (_) {}
       try {
         final value = BetaResponseMCPListToolsInProgressEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaResponseStreamEventMCPListToolsInProgress(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaResponseStreamEventMCPListToolsInProgress(value);
+        }
       } catch (_) {}
       try {
         final value = BetaResponseOutputTextAnnotationAddedEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaResponseStreamEventOutputTextAnnotationAdded(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaResponseStreamEventOutputTextAnnotationAdded(value);
+        }
       } catch (_) {}
       try {
         final value = BetaResponseQueuedEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaResponseStreamEventQueued(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaResponseStreamEventQueued(value);
+        }
       } catch (_) {}
       try {
         final value = BetaResponseCustomToolCallInputDeltaEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaResponseStreamEventCustomToolCallInputDelta(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaResponseStreamEventCustomToolCallInputDelta(value);
+        }
       } catch (_) {}
       try {
         final value = BetaResponseCustomToolCallInputDoneEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaResponseStreamEventCustomToolCallInputDone(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaResponseStreamEventCustomToolCallInputDone(value);
+        }
       } catch (_) {}
     }
     try {
-      return BetaResponseStreamEventAudioDelta(BetaResponseAudioDeltaEvent.fromJson(json as Map<String, dynamic>));
+      return BetaResponseStreamEventAudioDelta(
+          BetaResponseAudioDeltaEvent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return BetaResponseStreamEventAudioDone(BetaResponseAudioDoneEvent.fromJson(json as Map<String, dynamic>));
+      return BetaResponseStreamEventAudioDone(
+          BetaResponseAudioDoneEvent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaResponseStreamEventAudioTranscriptDelta(
-        BetaResponseAudioTranscriptDeltaEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseAudioTranscriptDeltaEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaResponseStreamEventAudioTranscriptDone(
-        BetaResponseAudioTranscriptDoneEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseAudioTranscriptDoneEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaResponseStreamEventCodeInterpreterCallCodeDelta(
-        BetaResponseCodeInterpreterCallCodeDeltaEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseCodeInterpreterCallCodeDeltaEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaResponseStreamEventCodeInterpreterCallCodeDone(
-        BetaResponseCodeInterpreterCallCodeDoneEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseCodeInterpreterCallCodeDoneEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaResponseStreamEventCodeInterpreterCallCompleted(
-        BetaResponseCodeInterpreterCallCompletedEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseCodeInterpreterCallCompletedEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaResponseStreamEventCodeInterpreterCallInProgress(
-        BetaResponseCodeInterpreterCallInProgressEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseCodeInterpreterCallInProgressEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaResponseStreamEventCodeInterpreterCallInterpreting(
-        BetaResponseCodeInterpreterCallInterpretingEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseCodeInterpreterCallInterpretingEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaResponseStreamEventCompactionCompactingStreaming(
-        BetaResponseCompactionCompactingStreamingEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseCompactionCompactingStreamingEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return BetaResponseStreamEventCompleted(BetaResponseCompletedEvent.fromJson(json as Map<String, dynamic>));
+      return BetaResponseStreamEventCompleted(
+          BetaResponseCompletedEvent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaResponseStreamEventContentPartAdded(
-        BetaResponseContentPartAddedEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseContentPartAddedEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaResponseStreamEventContentPartDone(
-        BetaResponseContentPartDoneEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseContentPartDoneEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return BetaResponseStreamEventCreated(BetaResponseCreatedEvent.fromJson(json as Map<String, dynamic>));
+      return BetaResponseStreamEventCreated(
+          BetaResponseCreatedEvent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return BetaResponseStreamEventError(BetaResponseErrorEvent.fromJson(json as Map<String, dynamic>));
+      return BetaResponseStreamEventError(
+          BetaResponseErrorEvent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaResponseStreamEventFileSearchCallCompleted(
-        BetaResponseFileSearchCallCompletedEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseFileSearchCallCompletedEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaResponseStreamEventFileSearchCallInProgress(
-        BetaResponseFileSearchCallInProgressEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseFileSearchCallInProgressEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaResponseStreamEventFileSearchCallSearching(
-        BetaResponseFileSearchCallSearchingEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseFileSearchCallSearchingEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaResponseStreamEventFunctionCallArgumentsDelta(
-        BetaResponseFunctionCallArgumentsDeltaEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseFunctionCallArgumentsDeltaEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaResponseStreamEventFunctionCallArgumentsDone(
-        BetaResponseFunctionCallArgumentsDoneEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseFunctionCallArgumentsDoneEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaResponseStreamEventShellCallCommandAddedStreaming(
-        BetaResponseShellCallCommandAddedStreamingEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseShellCallCommandAddedStreamingEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaResponseStreamEventShellCallCommandDeltaStreaming(
-        BetaResponseShellCallCommandDeltaStreamingEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseShellCallCommandDeltaStreamingEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaResponseStreamEventShellCallCommandDoneStreaming(
-        BetaResponseShellCallCommandDoneStreamingEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseShellCallCommandDoneStreamingEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaResponseStreamEventShellCallOutputContentDeltaStreaming(
-        BetaResponseShellCallOutputContentDeltaStreamingEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseShellCallOutputContentDeltaStreamingEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaResponseStreamEventShellCallOutputContentDoneStreaming(
-        BetaResponseShellCallOutputContentDoneStreamingEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseShellCallOutputContentDoneStreamingEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return BetaResponseStreamEventInProgress(BetaResponseInProgressEvent.fromJson(json as Map<String, dynamic>));
+      return BetaResponseStreamEventInProgress(
+          BetaResponseInProgressEvent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return BetaResponseStreamEventFailed(BetaResponseFailedEvent.fromJson(json as Map<String, dynamic>));
+      return BetaResponseStreamEventFailed(
+          BetaResponseFailedEvent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return BetaResponseStreamEventIncomplete(BetaResponseIncompleteEvent.fromJson(json as Map<String, dynamic>));
+      return BetaResponseStreamEventIncomplete(
+          BetaResponseIncompleteEvent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaResponseStreamEventOutputItemAdded(
-        BetaResponseOutputItemAddedEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseOutputItemAddedEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaResponseStreamEventOutputItemDone(
-        BetaResponseOutputItemDoneEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseOutputItemDoneEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaResponseStreamEventReasoningSummaryPartAdded(
-        BetaResponseReasoningSummaryPartAddedEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseReasoningSummaryPartAddedEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaResponseStreamEventReasoningSummaryPartDone(
-        BetaResponseReasoningSummaryPartDoneEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseReasoningSummaryPartDoneEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaResponseStreamEventReasoningSummaryTextDelta(
-        BetaResponseReasoningSummaryTextDeltaEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseReasoningSummaryTextDeltaEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaResponseStreamEventReasoningSummaryTextDone(
-        BetaResponseReasoningSummaryTextDoneEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseReasoningSummaryTextDoneEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaResponseStreamEventReasoningTextDelta(
-        BetaResponseReasoningTextDeltaEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseReasoningTextDeltaEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaResponseStreamEventReasoningTextDone(
-        BetaResponseReasoningTextDoneEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseReasoningTextDoneEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return BetaResponseStreamEventRefusalDelta(BetaResponseRefusalDeltaEvent.fromJson(json as Map<String, dynamic>));
+      return BetaResponseStreamEventRefusalDelta(
+          BetaResponseRefusalDeltaEvent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return BetaResponseStreamEventRefusalDone(BetaResponseRefusalDoneEvent.fromJson(json as Map<String, dynamic>));
+      return BetaResponseStreamEventRefusalDone(
+          BetaResponseRefusalDoneEvent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return BetaResponseStreamEventTextDelta(BetaResponseTextDeltaEvent.fromJson(json as Map<String, dynamic>));
+      return BetaResponseStreamEventTextDelta(
+          BetaResponseTextDeltaEvent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return BetaResponseStreamEventTextDone(BetaResponseTextDoneEvent.fromJson(json as Map<String, dynamic>));
+      return BetaResponseStreamEventTextDone(
+          BetaResponseTextDoneEvent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaResponseStreamEventWebSearchCallCompleted(
-        BetaResponseWebSearchCallCompletedEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseWebSearchCallCompletedEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaResponseStreamEventWebSearchCallInProgress(
-        BetaResponseWebSearchCallInProgressEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseWebSearchCallInProgressEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaResponseStreamEventWebSearchCallSearching(
-        BetaResponseWebSearchCallSearchingEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseWebSearchCallSearchingEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaResponseStreamEventImageGenCallCompleted(
-        BetaResponseImageGenCallCompletedEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseImageGenCallCompletedEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaResponseStreamEventImageGenCallGenerating(
-        BetaResponseImageGenCallGeneratingEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseImageGenCallGeneratingEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaResponseStreamEventImageGenCallInProgress(
-        BetaResponseImageGenCallInProgressEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseImageGenCallInProgressEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaResponseStreamEventImageGenCallPartialImage(
-        BetaResponseImageGenCallPartialImageEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseImageGenCallPartialImageEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaResponseStreamEventMCPCallArgumentsDelta(
-        BetaResponseMCPCallArgumentsDeltaEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseMCPCallArgumentsDeltaEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaResponseStreamEventMCPCallArgumentsDone(
-        BetaResponseMCPCallArgumentsDoneEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseMCPCallArgumentsDoneEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaResponseStreamEventMCPCallCompleted(
-        BetaResponseMCPCallCompletedEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseMCPCallCompletedEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaResponseStreamEventMCPCallFailed(
-        BetaResponseMCPCallFailedEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseMCPCallFailedEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaResponseStreamEventMCPCallInProgress(
-        BetaResponseMCPCallInProgressEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseMCPCallInProgressEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaResponseStreamEventMCPListToolsCompleted(
-        BetaResponseMCPListToolsCompletedEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseMCPListToolsCompletedEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaResponseStreamEventMCPListToolsFailed(
-        BetaResponseMCPListToolsFailedEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseMCPListToolsFailedEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaResponseStreamEventMCPListToolsInProgress(
-        BetaResponseMCPListToolsInProgressEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseMCPListToolsInProgressEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaResponseStreamEventOutputTextAnnotationAdded(
-        BetaResponseOutputTextAnnotationAddedEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseOutputTextAnnotationAddedEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return BetaResponseStreamEventQueued(BetaResponseQueuedEvent.fromJson(json as Map<String, dynamic>));
+      return BetaResponseStreamEventQueued(
+          BetaResponseQueuedEvent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaResponseStreamEventCustomToolCallInputDelta(
-        BetaResponseCustomToolCallInputDeltaEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseCustomToolCallInputDeltaEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaResponseStreamEventCustomToolCallInputDone(
-        BetaResponseCustomToolCallInputDoneEvent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaResponseCustomToolCallInputDoneEvent.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "response.audio.delta",
-        "response.audio.done",
-        "response.audio.transcript.delta",
-        "response.audio.transcript.done",
-        "response.code_interpreter_call_code.delta",
-        "response.code_interpreter_call_code.done",
-        "response.code_interpreter_call.completed",
-        "response.code_interpreter_call.in_progress",
-        "response.code_interpreter_call.interpreting",
-        "response.compaction.compacting",
-        "response.completed",
-        "response.content_part.added",
-        "response.content_part.done",
-        "response.created",
-        "error",
-        "response.file_search_call.completed",
-        "response.file_search_call.in_progress",
-        "response.file_search_call.searching",
-        "response.function_call_arguments.delta",
-        "response.function_call_arguments.done",
-        "response.shell_call_command.added",
-        "response.shell_call_command.delta",
-        "response.shell_call_command.done",
-        "response.shell_call_output_content.delta",
-        "response.shell_call_output_content.done",
-        "response.in_progress",
-        "response.failed",
-        "response.incomplete",
-        "response.output_item.added",
-        "response.output_item.done",
-        "response.reasoning_summary_part.added",
-        "response.reasoning_summary_part.done",
-        "response.reasoning_summary_text.delta",
-        "response.reasoning_summary_text.done",
-        "response.reasoning_text.delta",
-        "response.reasoning_text.done",
-        "response.refusal.delta",
-        "response.refusal.done",
-        "response.output_text.delta",
-        "response.output_text.done",
-        "response.web_search_call.completed",
-        "response.web_search_call.in_progress",
-        "response.web_search_call.searching",
-        "response.image_generation_call.completed",
-        "response.image_generation_call.generating",
-        "response.image_generation_call.in_progress",
-        "response.image_generation_call.partial_image",
-        "response.mcp_call_arguments.delta",
-        "response.mcp_call_arguments.done",
-        "response.mcp_call.completed",
-        "response.mcp_call.failed",
-        "response.mcp_call.in_progress",
-        "response.mcp_list_tools.completed",
-        "response.mcp_list_tools.failed",
-        "response.mcp_list_tools.in_progress",
-        "response.output_text.annotation.added",
-        "response.queued",
-        "response.custom_tool_call_input.delta",
-        "response.custom_tool_call_input.done",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "response.audio.delta",
+          "response.audio.done",
+          "response.audio.transcript.delta",
+          "response.audio.transcript.done",
+          "response.code_interpreter_call_code.delta",
+          "response.code_interpreter_call_code.done",
+          "response.code_interpreter_call.completed",
+          "response.code_interpreter_call.in_progress",
+          "response.code_interpreter_call.interpreting",
+          "response.compaction.compacting",
+          "response.completed",
+          "response.content_part.added",
+          "response.content_part.done",
+          "response.created",
+          "error",
+          "response.file_search_call.completed",
+          "response.file_search_call.in_progress",
+          "response.file_search_call.searching",
+          "response.function_call_arguments.delta",
+          "response.function_call_arguments.done",
+          "response.shell_call_command.added",
+          "response.shell_call_command.delta",
+          "response.shell_call_command.done",
+          "response.shell_call_output_content.delta",
+          "response.shell_call_output_content.done",
+          "response.in_progress",
+          "response.failed",
+          "response.incomplete",
+          "response.output_item.added",
+          "response.output_item.done",
+          "response.reasoning_summary_part.added",
+          "response.reasoning_summary_part.done",
+          "response.reasoning_summary_text.delta",
+          "response.reasoning_summary_text.done",
+          "response.reasoning_text.delta",
+          "response.reasoning_text.done",
+          "response.refusal.delta",
+          "response.refusal.done",
+          "response.output_text.delta",
+          "response.output_text.done",
+          "response.web_search_call.completed",
+          "response.web_search_call.in_progress",
+          "response.web_search_call.searching",
+          "response.image_generation_call.completed",
+          "response.image_generation_call.generating",
+          "response.image_generation_call.in_progress",
+          "response.image_generation_call.partial_image",
+          "response.mcp_call_arguments.delta",
+          "response.mcp_call_arguments.done",
+          "response.mcp_call.completed",
+          "response.mcp_call.failed",
+          "response.mcp_call.in_progress",
+          "response.mcp_list_tools.completed",
+          "response.mcp_list_tools.failed",
+          "response.mcp_list_tools.in_progress",
+          "response.output_text.annotation.added",
+          "response.queued",
+          "response.custom_tool_call_input.delta",
+          "response.custom_tool_call_input.done",
+        }.contains(json["type"])) {
       return UnknownBetaResponseStreamEvent(json);
     }
     throw FormatException("No variant matched for BetaResponseStreamEvent");
@@ -608,143 +732,186 @@ sealed class BetaResponseStreamEvent extends SdkUnion {
 final class BetaResponseStreamEventAudioDelta extends BetaResponseStreamEvent {
   final BetaResponseAudioDeltaEvent value;
   const BetaResponseStreamEventAudioDelta(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaResponseStreamEventAudioDone extends BetaResponseStreamEvent {
   final BetaResponseAudioDoneEvent value;
   const BetaResponseStreamEventAudioDone(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponseStreamEventAudioTranscriptDelta extends BetaResponseStreamEvent {
+final class BetaResponseStreamEventAudioTranscriptDelta
+    extends BetaResponseStreamEvent {
   final BetaResponseAudioTranscriptDeltaEvent value;
   const BetaResponseStreamEventAudioTranscriptDelta(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponseStreamEventAudioTranscriptDone extends BetaResponseStreamEvent {
+final class BetaResponseStreamEventAudioTranscriptDone
+    extends BetaResponseStreamEvent {
   final BetaResponseAudioTranscriptDoneEvent value;
   const BetaResponseStreamEventAudioTranscriptDone(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponseStreamEventCodeInterpreterCallCodeDelta extends BetaResponseStreamEvent {
+final class BetaResponseStreamEventCodeInterpreterCallCodeDelta
+    extends BetaResponseStreamEvent {
   final BetaResponseCodeInterpreterCallCodeDeltaEvent value;
   const BetaResponseStreamEventCodeInterpreterCallCodeDelta(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponseStreamEventCodeInterpreterCallCodeDone extends BetaResponseStreamEvent {
+final class BetaResponseStreamEventCodeInterpreterCallCodeDone
+    extends BetaResponseStreamEvent {
   final BetaResponseCodeInterpreterCallCodeDoneEvent value;
   const BetaResponseStreamEventCodeInterpreterCallCodeDone(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponseStreamEventCodeInterpreterCallCompleted extends BetaResponseStreamEvent {
+final class BetaResponseStreamEventCodeInterpreterCallCompleted
+    extends BetaResponseStreamEvent {
   final BetaResponseCodeInterpreterCallCompletedEvent value;
   const BetaResponseStreamEventCodeInterpreterCallCompleted(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponseStreamEventCodeInterpreterCallInProgress extends BetaResponseStreamEvent {
+final class BetaResponseStreamEventCodeInterpreterCallInProgress
+    extends BetaResponseStreamEvent {
   final BetaResponseCodeInterpreterCallInProgressEvent value;
   const BetaResponseStreamEventCodeInterpreterCallInProgress(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponseStreamEventCodeInterpreterCallInterpreting extends BetaResponseStreamEvent {
+final class BetaResponseStreamEventCodeInterpreterCallInterpreting
+    extends BetaResponseStreamEvent {
   final BetaResponseCodeInterpreterCallInterpretingEvent value;
   const BetaResponseStreamEventCodeInterpreterCallInterpreting(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponseStreamEventCompactionCompactingStreaming extends BetaResponseStreamEvent {
+final class BetaResponseStreamEventCompactionCompactingStreaming
+    extends BetaResponseStreamEvent {
   final BetaResponseCompactionCompactingStreamingEvent value;
   const BetaResponseStreamEventCompactionCompactingStreaming(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaResponseStreamEventCompleted extends BetaResponseStreamEvent {
   final BetaResponseCompletedEvent value;
   const BetaResponseStreamEventCompleted(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponseStreamEventContentPartAdded extends BetaResponseStreamEvent {
+final class BetaResponseStreamEventContentPartAdded
+    extends BetaResponseStreamEvent {
   final BetaResponseContentPartAddedEvent value;
   const BetaResponseStreamEventContentPartAdded(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponseStreamEventContentPartDone extends BetaResponseStreamEvent {
+final class BetaResponseStreamEventContentPartDone
+    extends BetaResponseStreamEvent {
   final BetaResponseContentPartDoneEvent value;
   const BetaResponseStreamEventContentPartDone(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaResponseStreamEventCreated extends BetaResponseStreamEvent {
   final BetaResponseCreatedEvent value;
   const BetaResponseStreamEventCreated(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaResponseStreamEventError extends BetaResponseStreamEvent {
   final BetaResponseErrorEvent value;
   const BetaResponseStreamEventError(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponseStreamEventFileSearchCallCompleted extends BetaResponseStreamEvent {
+final class BetaResponseStreamEventFileSearchCallCompleted
+    extends BetaResponseStreamEvent {
   final BetaResponseFileSearchCallCompletedEvent value;
   const BetaResponseStreamEventFileSearchCallCompleted(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponseStreamEventFileSearchCallInProgress extends BetaResponseStreamEvent {
+final class BetaResponseStreamEventFileSearchCallInProgress
+    extends BetaResponseStreamEvent {
   final BetaResponseFileSearchCallInProgressEvent value;
   const BetaResponseStreamEventFileSearchCallInProgress(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponseStreamEventFileSearchCallSearching extends BetaResponseStreamEvent {
+final class BetaResponseStreamEventFileSearchCallSearching
+    extends BetaResponseStreamEvent {
   final BetaResponseFileSearchCallSearchingEvent value;
   const BetaResponseStreamEventFileSearchCallSearching(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponseStreamEventFunctionCallArgumentsDelta extends BetaResponseStreamEvent {
+final class BetaResponseStreamEventFunctionCallArgumentsDelta
+    extends BetaResponseStreamEvent {
   final BetaResponseFunctionCallArgumentsDeltaEvent value;
   const BetaResponseStreamEventFunctionCallArgumentsDelta(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponseStreamEventFunctionCallArgumentsDone extends BetaResponseStreamEvent {
+final class BetaResponseStreamEventFunctionCallArgumentsDone
+    extends BetaResponseStreamEvent {
   final BetaResponseFunctionCallArgumentsDoneEvent value;
   const BetaResponseStreamEventFunctionCallArgumentsDone(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponseStreamEventShellCallCommandAddedStreaming extends BetaResponseStreamEvent {
+final class BetaResponseStreamEventShellCallCommandAddedStreaming
+    extends BetaResponseStreamEvent {
   final BetaResponseShellCallCommandAddedStreamingEvent value;
   const BetaResponseStreamEventShellCallCommandAddedStreaming(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponseStreamEventShellCallCommandDeltaStreaming extends BetaResponseStreamEvent {
+final class BetaResponseStreamEventShellCallCommandDeltaStreaming
+    extends BetaResponseStreamEvent {
   final BetaResponseShellCallCommandDeltaStreamingEvent value;
   const BetaResponseStreamEventShellCallCommandDeltaStreaming(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponseStreamEventShellCallCommandDoneStreaming extends BetaResponseStreamEvent {
+final class BetaResponseStreamEventShellCallCommandDoneStreaming
+    extends BetaResponseStreamEvent {
   final BetaResponseShellCallCommandDoneStreamingEvent value;
   const BetaResponseStreamEventShellCallCommandDoneStreaming(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponseStreamEventShellCallOutputContentDeltaStreaming extends BetaResponseStreamEvent {
+final class BetaResponseStreamEventShellCallOutputContentDeltaStreaming
+    extends BetaResponseStreamEvent {
   final BetaResponseShellCallOutputContentDeltaStreamingEvent value;
   const BetaResponseStreamEventShellCallOutputContentDeltaStreaming(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

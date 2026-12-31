@@ -8,16 +8,22 @@ part of 'responses_beta_mcpapproval.dart';
 class BetaMCPApprovalRequest implements SdkJsonModel {
   /// The agent that produced this item.
   final BetaAgentTag? agent;
+
   /// The type of the item. Always `mcp_approval_request`.
   final BetaMCPApprovalRequestType type;
+
   /// The unique ID of the approval request.
   final String id;
+
   /// The label of the MCP server making the request.
   final String serverLabel;
+
   /// The name of the tool to run.
   final String name;
+
   /// A JSON string of arguments for the tool.
   final String arguments;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -47,54 +53,78 @@ class BetaMCPApprovalRequest implements SdkJsonModel {
     Object? serverLabel = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? arguments = sdkOmittedValue,
-  }) => BetaMCPApprovalRequest(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as BetaAgentTag?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaMCPApprovalRequestType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    serverLabel: identical(serverLabel, sdkOmittedValue) ? this.serverLabel : serverLabel as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    arguments: identical(arguments, sdkOmittedValue) ? this.arguments : arguments as String,
-    clear: clear,
-  );
+  }) =>
+      BetaMCPApprovalRequest(
+        agent: identical(agent, sdkOmittedValue)
+            ? this.agent
+            : agent as BetaAgentTag?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaMCPApprovalRequestType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        serverLabel: identical(serverLabel, sdkOmittedValue)
+            ? this.serverLabel
+            : serverLabel as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        arguments: identical(arguments, sdkOmittedValue)
+            ? this.arguments
+            : arguments as String,
+        clear: clear,
+      );
 
-  factory BetaMCPApprovalRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaMCPApprovalRequest(
-    agent: json['agent'] != null ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>) : null,
-    type: sdkRequired<BetaMCPApprovalRequestType>(
-      json['type'] != null ? BetaMCPApprovalRequestType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    serverLabel: sdkRequired<String>(json['server_label'] as String?, 'server_label'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    arguments: sdkRequired<String>(json['arguments'] as String?, 'arguments'),
-  ), json);
+  factory BetaMCPApprovalRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaMCPApprovalRequest(
+            agent: json['agent'] != null
+                ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>)
+                : null,
+            type: sdkRequired<BetaMCPApprovalRequestType>(
+              json['type'] != null
+                  ? BetaMCPApprovalRequestType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            serverLabel: sdkRequired<String>(
+                json['server_label'] as String?, 'server_label'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            arguments:
+                sdkRequired<String>(json['arguments'] as String?, 'arguments'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'agent'}),
-    if (agent case final value?) 'agent': value.toJson(),
-    'type': type.toJson(),
-    'id': id,
-    'server_label': serverLabel,
-    'name': name,
-    'arguments': arguments,
-  };
+        ...sdkClearedFields(clear, const {'agent'}),
+        if (agent case final value?) 'agent': value.toJson(),
+        'type': type.toJson(),
+        'id': id,
+        'server_label': serverLabel,
+        'name': name,
+        'arguments': arguments,
+      };
 }
 
 /// A response to an MCP approval request.
 class BetaMCPApprovalResponse implements SdkJsonModel {
   /// The agent that produced this item.
   final BetaAgentTag? agent;
+
   /// The type of the item. Always `mcp_approval_response`.
   final BetaMCPApprovalResponseType type;
+
   /// Optional `string` value serialized in the `id` wire field.
   final String? id;
+
   /// The ID of the approval request being answered.
   final String approvalRequestId;
+
   /// Whether the request was approved.
   final bool approve;
+
   /// Optional `string` value serialized in the `reason` wire field.
   final String? reason;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -124,55 +154,79 @@ class BetaMCPApprovalResponse implements SdkJsonModel {
     Object? approvalRequestId = sdkOmittedValue,
     Object? approve = sdkOmittedValue,
     Object? reason = sdkOmittedValue,
-  }) => BetaMCPApprovalResponse(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as BetaAgentTag?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaMCPApprovalResponseType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    approvalRequestId: identical(
-      approvalRequestId,
-      sdkOmittedValue,
-    ) ? this.approvalRequestId : approvalRequestId as String,
-    approve: identical(approve, sdkOmittedValue) ? this.approve : approve as bool,
-    reason: identical(reason, sdkOmittedValue) ? this.reason : reason as String?,
-    clear: clear,
-  );
+  }) =>
+      BetaMCPApprovalResponse(
+        agent: identical(agent, sdkOmittedValue)
+            ? this.agent
+            : agent as BetaAgentTag?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaMCPApprovalResponseType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        approvalRequestId: identical(
+          approvalRequestId,
+          sdkOmittedValue,
+        )
+            ? this.approvalRequestId
+            : approvalRequestId as String,
+        approve: identical(approve, sdkOmittedValue)
+            ? this.approve
+            : approve as bool,
+        reason: identical(reason, sdkOmittedValue)
+            ? this.reason
+            : reason as String?,
+        clear: clear,
+      );
 
-  factory BetaMCPApprovalResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaMCPApprovalResponse(
-    agent: json['agent'] != null ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>) : null,
-    type: sdkRequired<BetaMCPApprovalResponseType>(
-      json['type'] != null ? BetaMCPApprovalResponseType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: json['id'] as String?,
-    approvalRequestId: sdkRequired<String>(json['approval_request_id'] as String?, 'approval_request_id'),
-    approve: sdkRequired<bool>(json['approve'] as bool?, 'approve'),
-    reason: json['reason'] as String?,
-  ), json);
+  factory BetaMCPApprovalResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaMCPApprovalResponse(
+            agent: json['agent'] != null
+                ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>)
+                : null,
+            type: sdkRequired<BetaMCPApprovalResponseType>(
+              json['type'] != null
+                  ? BetaMCPApprovalResponseType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: json['id'] as String?,
+            approvalRequestId: sdkRequired<String>(
+                json['approval_request_id'] as String?, 'approval_request_id'),
+            approve: sdkRequired<bool>(json['approve'] as bool?, 'approve'),
+            reason: json['reason'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'agent', 'id', 'reason'}),
-    if (agent case final value?) 'agent': value.toJson(),
-    'type': type.toJson(),
-    if (id case final value?) 'id': value,
-    'approval_request_id': approvalRequestId,
-    'approve': approve,
-    if (reason case final value?) 'reason': value,
-  };
+        ...sdkClearedFields(clear, const {'agent', 'id', 'reason'}),
+        if (agent case final value?) 'agent': value.toJson(),
+        'type': type.toJson(),
+        if (id case final value?) 'id': value,
+        'approval_request_id': approvalRequestId,
+        'approve': approve,
+        if (reason case final value?) 'reason': value,
+      };
 }
 
 /// A response to an MCP approval request.
 class BetaMCPApprovalResponseResource implements SdkJsonModel {
   /// The agent that produced this item.
   final BetaAgentTag? agent;
+
   /// The type of the item. Always `mcp_approval_response`.
   final BetaMCPApprovalResponseResourceType type;
+
   /// The unique ID of the approval response
   final String id;
+
   /// The ID of the approval request being answered.
   final String approvalRequestId;
+
   /// Whether the request was approved.
   final bool approve;
+
   /// Optional `string` value serialized in the `reason` wire field.
   final String? reason;
 
@@ -201,38 +255,57 @@ class BetaMCPApprovalResponseResource implements SdkJsonModel {
     Object? approvalRequestId = sdkOmittedValue,
     Object? approve = sdkOmittedValue,
     Object? reason = sdkOmittedValue,
-  }) => BetaMCPApprovalResponseResource(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as BetaAgentTag?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaMCPApprovalResponseResourceType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    approvalRequestId: identical(
-      approvalRequestId,
-      sdkOmittedValue,
-    ) ? this.approvalRequestId : approvalRequestId as String,
-    approve: identical(approve, sdkOmittedValue) ? this.approve : approve as bool,
-    reason: identical(reason, sdkOmittedValue) ? this.reason : reason as String?,
-  );
+  }) =>
+      BetaMCPApprovalResponseResource(
+        agent: identical(agent, sdkOmittedValue)
+            ? this.agent
+            : agent as BetaAgentTag?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaMCPApprovalResponseResourceType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        approvalRequestId: identical(
+          approvalRequestId,
+          sdkOmittedValue,
+        )
+            ? this.approvalRequestId
+            : approvalRequestId as String,
+        approve: identical(approve, sdkOmittedValue)
+            ? this.approve
+            : approve as bool,
+        reason: identical(reason, sdkOmittedValue)
+            ? this.reason
+            : reason as String?,
+      );
 
   factory BetaMCPApprovalResponseResource.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaMCPApprovalResponseResource(
-    agent: json['agent'] != null ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>) : null,
-    type: sdkRequired<BetaMCPApprovalResponseResourceType>(
-      json['type'] != null ? BetaMCPApprovalResponseResourceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    approvalRequestId: sdkRequired<String>(json['approval_request_id'] as String?, 'approval_request_id'),
-    approve: sdkRequired<bool>(json['approve'] as bool?, 'approve'),
-    reason: json['reason'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          BetaMCPApprovalResponseResource(
+            agent: json['agent'] != null
+                ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>)
+                : null,
+            type: sdkRequired<BetaMCPApprovalResponseResourceType>(
+              json['type'] != null
+                  ? BetaMCPApprovalResponseResourceType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            approvalRequestId: sdkRequired<String>(
+                json['approval_request_id'] as String?, 'approval_request_id'),
+            approve: sdkRequired<bool>(json['approve'] as bool?, 'approve'),
+            reason: json['reason'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (agent case final value?) 'agent': value.toJson(),
-    'type': type.toJson(),
-    'id': id,
-    'approval_request_id': approvalRequestId,
-    'approve': approve,
-    if (reason case final value?) 'reason': value,
-  };
+        if (agent case final value?) 'agent': value.toJson(),
+        'type': type.toJson(),
+        'id': id,
+        'approval_request_id': approvalRequestId,
+        'approve': approve,
+        if (reason case final value?) 'reason': value,
+      };
 }

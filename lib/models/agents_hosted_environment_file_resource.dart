@@ -10,46 +10,60 @@ sealed class HostedEnvironmentFileResource extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = HostedEnvironmentFileResourceFileId.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return HostedEnvironmentFileResourceId(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return HostedEnvironmentFileResourceId(value);
+        }
       } catch (_) {}
       try {
         final value = HostedEnvironmentFileResourceInline.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return HostedEnvironmentFileResourceInlineModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return HostedEnvironmentFileResourceInlineModel(value);
+        }
       } catch (_) {}
     }
     try {
       return HostedEnvironmentFileResourceId(
-        HostedEnvironmentFileResourceFileId.fromJson(json as Map<String, dynamic>)
-      );
+          HostedEnvironmentFileResourceFileId.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return HostedEnvironmentFileResourceInlineModel(
-        HostedEnvironmentFileResourceInline.fromJson(json as Map<String, dynamic>)
-      );
+          HostedEnvironmentFileResourceInline.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"file_id", "inline"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"file_id", "inline"}.contains(json["type"])) {
       return UnknownHostedEnvironmentFileResource(json);
     }
-    throw FormatException("No variant matched for HostedEnvironmentFileResource");
+    throw FormatException(
+        "No variant matched for HostedEnvironmentFileResource");
   }
 }
 
-final class HostedEnvironmentFileResourceId extends HostedEnvironmentFileResource {
+final class HostedEnvironmentFileResourceId
+    extends HostedEnvironmentFileResource {
   final HostedEnvironmentFileResourceFileId value;
   const HostedEnvironmentFileResourceId(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class HostedEnvironmentFileResourceInlineModel extends HostedEnvironmentFileResource {
+final class HostedEnvironmentFileResourceInlineModel
+    extends HostedEnvironmentFileResource {
   final HostedEnvironmentFileResourceInline value;
   const HostedEnvironmentFileResourceInlineModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [HostedEnvironmentFileResource] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownHostedEnvironmentFileResource extends HostedEnvironmentFileResource {
+final class UnknownHostedEnvironmentFileResource
+    extends HostedEnvironmentFileResource {
   final Map<String, dynamic> raw;
   const UnknownHostedEnvironmentFileResource(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

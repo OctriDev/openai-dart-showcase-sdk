@@ -5,21 +5,25 @@ part of 'responses_beta_create.dart';
 
 // responses_beta_create domain models
 final class BetaCreateResponseOpenaiBeta {
-
   final String value;
 
   const BetaCreateResponseOpenaiBeta._(this.value);
 
-  factory BetaCreateResponseOpenaiBeta.fromJson(String value) => BetaCreateResponseOpenaiBeta._(value);
+  factory BetaCreateResponseOpenaiBeta.fromJson(String value) =>
+      BetaCreateResponseOpenaiBeta._(value);
 
-  static const responsesMultiAgentV1 = BetaCreateResponseOpenaiBeta._('responses_multi_agent=v1');
+  static const responsesMultiAgentV1 =
+      BetaCreateResponseOpenaiBeta._('responses_multi_agent=v1');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaCreateResponseOpenaiBeta && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaCreateResponseOpenaiBeta && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

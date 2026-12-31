@@ -7,7 +7,9 @@ part of 'assistants_assistant.dart';
 sealed class AssistantObjectName extends SdkUnion {
   const AssistantObjectName();
   factory AssistantObjectName.fromJson(Object? json) {
-    if (json is String) { return AssistantObjectNameString(json); }
+    if (json is String) {
+      return AssistantObjectNameString(json);
+    }
     throw FormatException("No variant matched for AssistantObjectName");
   }
 }
@@ -15,35 +17,44 @@ sealed class AssistantObjectName extends SdkUnion {
 final class AssistantObjectNameString extends AssistantObjectName {
   final String value;
   const AssistantObjectNameString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class AssistantObjectDescription extends SdkUnion {
   const AssistantObjectDescription();
   factory AssistantObjectDescription.fromJson(Object? json) {
-    if (json is String) { return AssistantObjectDescriptionString(json); }
+    if (json is String) {
+      return AssistantObjectDescriptionString(json);
+    }
     throw FormatException("No variant matched for AssistantObjectDescription");
   }
 }
 
-final class AssistantObjectDescriptionString extends AssistantObjectDescription {
+final class AssistantObjectDescriptionString
+    extends AssistantObjectDescription {
   final String value;
   const AssistantObjectDescriptionString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class AssistantObjectInstructions extends SdkUnion {
   const AssistantObjectInstructions();
   factory AssistantObjectInstructions.fromJson(Object? json) {
-    if (json is String) { return AssistantObjectInstructionsString(json); }
+    if (json is String) {
+      return AssistantObjectInstructionsString(json);
+    }
     throw FormatException("No variant matched for AssistantObjectInstructions");
   }
 }
 
-final class AssistantObjectInstructionsString extends AssistantObjectInstructions {
+final class AssistantObjectInstructionsString
+    extends AssistantObjectInstructions {
   final String value;
   const AssistantObjectInstructionsString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Optional object value serialized in the `code_interpreter` wire field.
@@ -54,23 +65,30 @@ class AssistantObjectToolResourcesCodeInterpreter implements SdkJsonModel {
 
   const AssistantObjectToolResourcesCodeInterpreter({this.fileIds});
 
-  AssistantObjectToolResourcesCodeInterpreter Function({List<String>? fileIds}) get copyWith => _copyWith;
+  AssistantObjectToolResourcesCodeInterpreter Function({List<String>? fileIds})
+      get copyWith => _copyWith;
 
   AssistantObjectToolResourcesCodeInterpreter _copyWith(
-    {Object? fileIds = sdkOmittedValue}
-  ) => AssistantObjectToolResourcesCodeInterpreter(
-    fileIds: identical(fileIds, sdkOmittedValue) ? this.fileIds : fileIds as List<String>?,
-  );
+          {Object? fileIds = sdkOmittedValue}) =>
+      AssistantObjectToolResourcesCodeInterpreter(
+        fileIds: identical(fileIds, sdkOmittedValue)
+            ? this.fileIds
+            : fileIds as List<String>?,
+      );
 
-  factory AssistantObjectToolResourcesCodeInterpreter.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AssistantObjectToolResourcesCodeInterpreter(
-    fileIds: (json['file_ids'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory AssistantObjectToolResourcesCodeInterpreter.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AssistantObjectToolResourcesCodeInterpreter(
+            fileIds:
+                (json['file_ids'] as List?)?.map((e) => e as String).toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (fileIds case final value?) 'file_ids': value,
-  };
+        if (fileIds case final value?) 'file_ids': value,
+      };
 }
 
 /// Optional object value serialized in the `file_search` wire field.
@@ -81,23 +99,31 @@ class AssistantObjectToolResourcesFileSearch implements SdkJsonModel {
 
   const AssistantObjectToolResourcesFileSearch({this.vectorStoreIds});
 
-  AssistantObjectToolResourcesFileSearch Function({List<String>? vectorStoreIds}) get copyWith => _copyWith;
+  AssistantObjectToolResourcesFileSearch Function(
+      {List<String>? vectorStoreIds}) get copyWith => _copyWith;
 
-  AssistantObjectToolResourcesFileSearch _copyWith({
-    Object? vectorStoreIds = sdkOmittedValue
-  }) => AssistantObjectToolResourcesFileSearch(
-    vectorStoreIds: identical(vectorStoreIds, sdkOmittedValue) ? this.vectorStoreIds : vectorStoreIds as List<String>?,
-  );
+  AssistantObjectToolResourcesFileSearch _copyWith(
+          {Object? vectorStoreIds = sdkOmittedValue}) =>
+      AssistantObjectToolResourcesFileSearch(
+        vectorStoreIds: identical(vectorStoreIds, sdkOmittedValue)
+            ? this.vectorStoreIds
+            : vectorStoreIds as List<String>?,
+      );
 
-  factory AssistantObjectToolResourcesFileSearch.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AssistantObjectToolResourcesFileSearch(
-    vectorStoreIds: (json['vector_store_ids'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory AssistantObjectToolResourcesFileSearch.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AssistantObjectToolResourcesFileSearch(
+            vectorStoreIds: (json['vector_store_ids'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (vectorStoreIds case final value?) 'vector_store_ids': value,
-  };
+        if (vectorStoreIds case final value?) 'vector_store_ids': value,
+      };
 }
 
 /// A set of resources that are used by the assistant's tools. The resources are specific to the type of tool. For
@@ -106,6 +132,7 @@ class AssistantObjectToolResourcesFileSearch implements SdkJsonModel {
 class AssistantObjectToolResources implements SdkJsonModel {
   /// Optional object value serialized in the `code_interpreter` wire field.
   final AssistantObjectToolResourcesCodeInterpreter? codeInterpreter;
+
   /// Optional object value serialized in the `file_search` wire field.
   final AssistantObjectToolResourcesFileSearch? fileSearch;
 
@@ -119,52 +146,68 @@ class AssistantObjectToolResources implements SdkJsonModel {
   AssistantObjectToolResources _copyWith({
     Object? codeInterpreter = sdkOmittedValue,
     Object? fileSearch = sdkOmittedValue,
-  }) => AssistantObjectToolResources(
-    codeInterpreter: identical(
-      codeInterpreter,
-      sdkOmittedValue,
-    ) ? this.codeInterpreter : codeInterpreter as AssistantObjectToolResourcesCodeInterpreter?,
-    fileSearch: identical(
-      fileSearch,
-      sdkOmittedValue,
-    ) ? this.fileSearch : fileSearch as AssistantObjectToolResourcesFileSearch?,
-  );
+  }) =>
+      AssistantObjectToolResources(
+        codeInterpreter: identical(
+          codeInterpreter,
+          sdkOmittedValue,
+        )
+            ? this.codeInterpreter
+            : codeInterpreter as AssistantObjectToolResourcesCodeInterpreter?,
+        fileSearch: identical(
+          fileSearch,
+          sdkOmittedValue,
+        )
+            ? this.fileSearch
+            : fileSearch as AssistantObjectToolResourcesFileSearch?,
+      );
 
   factory AssistantObjectToolResources.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AssistantObjectToolResources(
-    codeInterpreter: json['code_interpreter'] != null ? AssistantObjectToolResourcesCodeInterpreter.fromJson(
-      json['code_interpreter'] as Map<String, dynamic>
-    ) : null,
-    fileSearch: json['file_search'] != null ? AssistantObjectToolResourcesFileSearch.fromJson(
-      json['file_search'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+      sdkKeepRawJson(
+          AssistantObjectToolResources(
+            codeInterpreter: json['code_interpreter'] != null
+                ? AssistantObjectToolResourcesCodeInterpreter.fromJson(
+                    json['code_interpreter'] as Map<String, dynamic>)
+                : null,
+            fileSearch: json['file_search'] != null
+                ? AssistantObjectToolResourcesFileSearch.fromJson(
+                    json['file_search'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (codeInterpreter case final value?) 'code_interpreter': value.toJson(),
-    if (fileSearch case final value?) 'file_search': value.toJson(),
-  };
+        if (codeInterpreter case final value?)
+          'code_interpreter': value.toJson(),
+        if (fileSearch case final value?) 'file_search': value.toJson(),
+      };
 }
 
 sealed class AssistantObjectTemperature extends SdkUnion {
   const AssistantObjectTemperature();
   factory AssistantObjectTemperature.fromJson(Object? json) {
-    if (json is num) { return AssistantObjectTemperatureDouble(json.toDouble()); }
+    if (json is num) {
+      return AssistantObjectTemperatureDouble(json.toDouble());
+    }
     throw FormatException("No variant matched for AssistantObjectTemperature");
   }
 }
 
-final class AssistantObjectTemperatureDouble extends AssistantObjectTemperature {
+final class AssistantObjectTemperatureDouble
+    extends AssistantObjectTemperature {
   final double value;
   const AssistantObjectTemperatureDouble(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class AssistantObjectTopP extends SdkUnion {
   const AssistantObjectTopP();
   factory AssistantObjectTopP.fromJson(Object? json) {
-    if (json is num) { return AssistantObjectTopPDouble(json.toDouble()); }
+    if (json is num) {
+      return AssistantObjectTopPDouble(json.toDouble());
+    }
     throw FormatException("No variant matched for AssistantObjectTopP");
   }
 }
@@ -172,45 +215,58 @@ sealed class AssistantObjectTopP extends SdkUnion {
 final class AssistantObjectTopPDouble extends AssistantObjectTopP {
   final double value;
   const AssistantObjectTopPDouble(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Represents an `assistant` that can call the model and use tools.
 class AssistantObject implements SdkJsonModel {
   /// The identifier, which can be referenced in API endpoints.
   final String id;
+
   /// The object type, which is always `assistant`.
   final AssistantObjectObject object;
+
   /// The Unix timestamp (in seconds) for when the assistant was created.
   final int createdAt;
+
   /// Required API value serialized in the `name` wire field.
   final String? name;
+
   /// Required API value serialized in the `description` wire field.
   final String? description;
+
   /// ID of the model to use. You can use the [List
   /// models](https://developers.openai.com/api/reference/resources/models/methods/list) API to see all of your
   /// available models, or see our [Model overview](https://developers.openai.com/api/docs/models) for descriptions of
   /// them.
   final String model;
+
   /// Required API value serialized in the `instructions` wire field.
   final String? instructions;
+
   /// A list of tool enabled on the assistant. There can be a maximum of 128 tools per assistant. Tools can be of types
   /// `code_interpreter`, `file_search`, or `function`.
   final List<AssistantObjectToolsItem> tools;
+
   /// A set of resources that are used by the assistant's tools. The resources are specific to the type of tool. For
   /// example, the `code_interpreter` tool requires a list of file IDs, while the `file_search` tool requires a list of
   /// vector store IDs.
   final AssistantObjectToolResources? toolResources;
+
   /// Set of 16 key-value pairs that can be attached to an object. This can be
   /// useful for storing additional information about the object in a structured
   /// format, and querying for objects via API or the dashboard.
   /// Keys are strings with a maximum length of 64 characters. Values are strings
   /// with a maximum length of 512 characters.
   final Map<String, dynamic>? metadata;
+
   /// Optional API value serialized in the `temperature` wire field.
   final double? temperature;
+
   /// Optional API value serialized in the `top_p` wire field.
   final double? topP;
+
   /// Optional API value serialized in the `response_format` wire field.
   final AssistantsApiResponseFormatOption? responseFormat;
 
@@ -260,68 +316,98 @@ class AssistantObject implements SdkJsonModel {
     Object? temperature = sdkOmittedValue,
     Object? topP = sdkOmittedValue,
     Object? responseFormat = sdkOmittedValue,
-  }) => AssistantObject(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    object: identical(object, sdkOmittedValue) ? this.object : object as AssistantObjectObject,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    model: identical(model, sdkOmittedValue) ? this.model : model as String,
-    instructions: identical(instructions, sdkOmittedValue) ? this.instructions : instructions as String?,
-    tools: identical(tools, sdkOmittedValue) ? this.tools : tools as List<AssistantObjectToolsItem>,
-    toolResources: identical(
-      toolResources,
-      sdkOmittedValue,
-    ) ? this.toolResources : toolResources as AssistantObjectToolResources?,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as Map<String, dynamic>?,
-    temperature: identical(temperature, sdkOmittedValue) ? this.temperature : temperature as double?,
-    topP: identical(topP, sdkOmittedValue) ? this.topP : topP as double?,
-    responseFormat: identical(
-      responseFormat,
-      sdkOmittedValue,
-    ) ? this.responseFormat : responseFormat as AssistantsApiResponseFormatOption?,
-  );
+  }) =>
+      AssistantObject(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as AssistantObjectObject,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        model: identical(model, sdkOmittedValue) ? this.model : model as String,
+        instructions: identical(instructions, sdkOmittedValue)
+            ? this.instructions
+            : instructions as String?,
+        tools: identical(tools, sdkOmittedValue)
+            ? this.tools
+            : tools as List<AssistantObjectToolsItem>,
+        toolResources: identical(
+          toolResources,
+          sdkOmittedValue,
+        )
+            ? this.toolResources
+            : toolResources as AssistantObjectToolResources?,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as Map<String, dynamic>?,
+        temperature: identical(temperature, sdkOmittedValue)
+            ? this.temperature
+            : temperature as double?,
+        topP: identical(topP, sdkOmittedValue) ? this.topP : topP as double?,
+        responseFormat: identical(
+          responseFormat,
+          sdkOmittedValue,
+        )
+            ? this.responseFormat
+            : responseFormat as AssistantsApiResponseFormatOption?,
+      );
 
-  factory AssistantObject.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AssistantObject(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    object: sdkRequired<AssistantObjectObject>(
-      json['object'] != null ? AssistantObjectObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    createdAt: sdkRequired<int>((json['created_at'] as num?)?.toInt(), 'created_at'),
-    name: json['name'] as String?,
-    description: json['description'] as String?,
-    model: sdkRequired<String>(json['model'] as String?, 'model'),
-    instructions: json['instructions'] as String?,
-    tools: sdkRequired<List<AssistantObjectToolsItem>>(
-      (json['tools'] as List?)?.map((e) => AssistantObjectToolsItem.fromJson(e)).toList(),
-      'tools',
-    ),
-    toolResources: json['tool_resources'] != null ? AssistantObjectToolResources.fromJson(
-      json['tool_resources'] as Map<String, dynamic>
-    ) : null,
-    metadata: json['metadata'] == null ? null : json['metadata'] as Map<String, dynamic>,
-    temperature: (json['temperature'] as num?)?.toDouble(),
-    topP: (json['top_p'] as num?)?.toDouble(),
-    responseFormat: json['response_format'] != null
-      ? AssistantsApiResponseFormatOption.fromJson(json['response_format'])
-      : null,
-  ), json);
+  factory AssistantObject.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AssistantObject(
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        object: sdkRequired<AssistantObjectObject>(
+          json['object'] != null
+              ? AssistantObjectObject.fromJson(json['object'] as String)
+              : null,
+          'object',
+        ),
+        createdAt: sdkRequired<int>(
+            (json['created_at'] as num?)?.toInt(), 'created_at'),
+        name: json['name'] as String?,
+        description: json['description'] as String?,
+        model: sdkRequired<String>(json['model'] as String?, 'model'),
+        instructions: json['instructions'] as String?,
+        tools: sdkRequired<List<AssistantObjectToolsItem>>(
+          (json['tools'] as List?)
+              ?.map((e) => AssistantObjectToolsItem.fromJson(e))
+              .toList(),
+          'tools',
+        ),
+        toolResources: json['tool_resources'] != null
+            ? AssistantObjectToolResources.fromJson(
+                json['tool_resources'] as Map<String, dynamic>)
+            : null,
+        metadata: json['metadata'] == null
+            ? null
+            : json['metadata'] as Map<String, dynamic>,
+        temperature: (json['temperature'] as num?)?.toDouble(),
+        topP: (json['top_p'] as num?)?.toDouble(),
+        responseFormat: json['response_format'] != null
+            ? AssistantsApiResponseFormatOption.fromJson(
+                json['response_format'])
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'object': object.toJson(),
-    'created_at': createdAt,
-    'name': name,
-    'description': description,
-    'model': model,
-    'instructions': instructions,
-    'tools': tools.map((item) => item.toJson()).toList(),
-    if (toolResources case final value?) 'tool_resources': value.toJson(),
-    'metadata': metadata,
-    if (temperature case final value?) 'temperature': value,
-    if (topP case final value?) 'top_p': value,
-    if (responseFormat case final value?) 'response_format': value.toJson(),
-  };
+        'id': id,
+        'object': object.toJson(),
+        'created_at': createdAt,
+        'name': name,
+        'description': description,
+        'model': model,
+        'instructions': instructions,
+        'tools': tools.map((item) => item.toJson()).toList(),
+        if (toolResources case final value?) 'tool_resources': value.toJson(),
+        'metadata': metadata,
+        if (temperature case final value?) 'temperature': value,
+        if (topP case final value?) 'top_p': value,
+        if (responseFormat case final value?) 'response_format': value.toJson(),
+      };
 }

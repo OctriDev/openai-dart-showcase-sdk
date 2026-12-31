@@ -8,29 +8,40 @@ part of 'shared_chat.dart';
 class ChatSessionHistory implements SdkJsonModel {
   /// Indicates if chat history is persisted for the session.
   final bool enabled;
+
   /// Required `integer` value serialized in the `recent_threads` wire field.
   final int? recentThreads;
 
-  const ChatSessionHistory({required this.enabled, required this.recentThreads});
+  const ChatSessionHistory(
+      {required this.enabled, required this.recentThreads});
 
-  ChatSessionHistory Function({bool enabled, int? recentThreads}) get copyWith => _copyWith;
+  ChatSessionHistory Function({bool enabled, int? recentThreads})
+      get copyWith => _copyWith;
 
   ChatSessionHistory _copyWith({
     Object? enabled = sdkOmittedValue,
     Object? recentThreads = sdkOmittedValue,
-  }) => ChatSessionHistory(
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool,
-    recentThreads: identical(recentThreads, sdkOmittedValue) ? this.recentThreads : recentThreads as int?,
-  );
+  }) =>
+      ChatSessionHistory(
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool,
+        recentThreads: identical(recentThreads, sdkOmittedValue)
+            ? this.recentThreads
+            : recentThreads as int?,
+      );
 
-  factory ChatSessionHistory.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ChatSessionHistory(
-    enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
-    recentThreads: (json['recent_threads'] as num?)?.toInt(),
-  ), json);
+  factory ChatSessionHistory.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ChatSessionHistory(
+            enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
+            recentThreads: (json['recent_threads'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'enabled': enabled,
-    'recent_threads': recentThreads,
-  };
+        'enabled': enabled,
+        'recent_threads': recentThreads,
+      };
 }

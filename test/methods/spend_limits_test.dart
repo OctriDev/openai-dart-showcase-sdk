@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_openai/octridev_openai.dart';
-import 'package:octridev_openai/methods/spend_limits.dart' as spend_limits_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_openai/methods/spend_limits.dart'
+    as spend_limits_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -11,51 +13,65 @@ void main() {
   groupMethodTests('spend_limits', (config) {
     test('deleteSpendLimitsOrganization', () async {
       final example = MethodExample('deleteSpendLimitsOrganization');
-      final actual = await spend_limits_methods.deleteSpendLimitsOrganization(config);
+      final actual =
+          await spend_limits_methods.deleteSpendLimitsOrganization(config);
       example.expectAnswer(actual);
     });
 
-    test('deleteSpendLimitsOrganization answers 403 with its declared error body', () async {
+    test(
+        'deleteSpendLimitsOrganization answers 403 with its declared error body',
+        () async {
       final example = MethodExample('deleteSpendLimitsOrganization', '403');
-      await example.expectError(403, () => spend_limits_methods.deleteSpendLimitsOrganization(config));
+      await example.expectError(403,
+          () => spend_limits_methods.deleteSpendLimitsOrganization(config));
     });
 
     test('deleteSpendLimitsProject', () async {
       final example = MethodExample('deleteSpendLimitsProject');
-      final actual = await spend_limits_methods.deleteSpendLimitsProject(config, projectId: 'proj_123');
+      final actual = await spend_limits_methods.deleteSpendLimitsProject(config,
+          projectId: 'proj_123');
       example.expectAnswer(actual);
     });
 
-    test('deleteSpendLimitsProject answers 400 with its declared error body', () async {
+    test('deleteSpendLimitsProject answers 400 with its declared error body',
+        () async {
       final example = MethodExample('deleteSpendLimitsProject', '400');
       await example.expectError(
         400,
-        () => spend_limits_methods.deleteSpendLimitsProject(config, projectId: 'proj_123'),
+        () => spend_limits_methods.deleteSpendLimitsProject(config,
+            projectId: 'proj_123'),
       );
     });
 
     test('retrieveSpendLimitsOrganization', () async {
       final example = MethodExample('retrieveSpendLimitsOrganization');
-      final actual = await spend_limits_methods.retrieveSpendLimitsOrganization(config);
+      final actual =
+          await spend_limits_methods.retrieveSpendLimitsOrganization(config);
       example.expectAnswer(actual);
     });
 
-    test('retrieveSpendLimitsOrganization answers 403 with its declared error body', () async {
+    test(
+        'retrieveSpendLimitsOrganization answers 403 with its declared error body',
+        () async {
       final example = MethodExample('retrieveSpendLimitsOrganization', '403');
-      await example.expectError(403, () => spend_limits_methods.retrieveSpendLimitsOrganization(config));
+      await example.expectError(403,
+          () => spend_limits_methods.retrieveSpendLimitsOrganization(config));
     });
 
     test('retrieveSpendLimitsProject', () async {
       final example = MethodExample('retrieveSpendLimitsProject');
-      final actual = await spend_limits_methods.retrieveSpendLimitsProject(config, projectId: 'proj_123');
+      final actual = await spend_limits_methods
+          .retrieveSpendLimitsProject(config, projectId: 'proj_123');
       example.expectAnswer(actual);
     });
 
-    test('retrieveSpendLimitsProject answers 400 with its declared error body', () async {
+    test('retrieveSpendLimitsProject answers 400 with its declared error body',
+        () async {
       final example = MethodExample('retrieveSpendLimitsProject', '400');
       await example.expectError(
         400,
-        () => spend_limits_methods.retrieveSpendLimitsProject(config, projectId: 'proj_123'),
+        () => spend_limits_methods.retrieveSpendLimitsProject(config,
+            projectId: 'proj_123'),
       );
     });
 
@@ -71,7 +87,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('updateProjectSpendLimit answers 400 with its declared error body', () async {
+    test('updateProjectSpendLimit answers 400 with its declared error body',
+        () async {
       final example = MethodExample('updateProjectSpendLimit', '400');
       await example.expectError(
         400,
@@ -96,7 +113,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('updateSpendLimitsOrganization answers 400 with its declared error body', () async {
+    test(
+        'updateSpendLimitsOrganization answers 400 with its declared error body',
+        () async {
       final example = MethodExample('updateSpendLimitsOrganization', '400');
       await example.expectError(
         400,

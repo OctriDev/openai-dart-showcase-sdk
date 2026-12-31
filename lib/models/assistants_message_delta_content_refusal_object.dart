@@ -8,12 +8,15 @@ part of 'assistants_message.dart';
 class MessageDeltaContentRefusalObject implements SdkJsonModel {
   /// The index of the refusal part in the message.
   final int index;
+
   /// Always `refusal`.
   final MessageDeltaContentRefusalObjectType type;
+
   /// Optional `string` value serialized in the `refusal` wire field.
   final String? refusal;
 
-  const MessageDeltaContentRefusalObject({required this.index, required this.type, this.refusal});
+  const MessageDeltaContentRefusalObject(
+      {required this.index, required this.type, this.refusal});
 
   MessageDeltaContentRefusalObject Function({
     int index,
@@ -25,26 +28,37 @@ class MessageDeltaContentRefusalObject implements SdkJsonModel {
     Object? index = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? refusal = sdkOmittedValue,
-  }) => MessageDeltaContentRefusalObject(
-    index: identical(index, sdkOmittedValue) ? this.index : index as int,
-    type: identical(type, sdkOmittedValue) ? this.type : type as MessageDeltaContentRefusalObjectType,
-    refusal: identical(refusal, sdkOmittedValue) ? this.refusal : refusal as String?,
-  );
+  }) =>
+      MessageDeltaContentRefusalObject(
+        index: identical(index, sdkOmittedValue) ? this.index : index as int,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as MessageDeltaContentRefusalObjectType,
+        refusal: identical(refusal, sdkOmittedValue)
+            ? this.refusal
+            : refusal as String?,
+      );
 
-  factory MessageDeltaContentRefusalObject.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(MessageDeltaContentRefusalObject(
-    index: sdkRequired<int>((json['index'] as num?)?.toInt(), 'index'),
-    type: sdkRequired<MessageDeltaContentRefusalObjectType>(
-      json['type'] != null ? MessageDeltaContentRefusalObjectType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    refusal: json['refusal'] as String?,
-  ), json);
+  factory MessageDeltaContentRefusalObject.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MessageDeltaContentRefusalObject(
+            index: sdkRequired<int>((json['index'] as num?)?.toInt(), 'index'),
+            type: sdkRequired<MessageDeltaContentRefusalObjectType>(
+              json['type'] != null
+                  ? MessageDeltaContentRefusalObjectType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            refusal: json['refusal'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'index': index,
-    'type': type.toJson(),
-    if (refusal case final value?) 'refusal': value,
-  };
+        'index': index,
+        'type': type.toJson(),
+        if (refusal case final value?) 'refusal': value,
+      };
 }

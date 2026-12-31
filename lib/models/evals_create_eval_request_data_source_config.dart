@@ -10,14 +10,19 @@ sealed class CreateEvalRequestDataSourceConfig extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = CreateEvalCustomDataSourceConfig.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return CreateEvalRequestDataSourceConfigCustom(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return CreateEvalRequestDataSourceConfigCustom(value);
+        }
       } catch (_) {}
       try {
         final value = CreateEvalLogsDataSourceConfig.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return CreateEvalRequestDataSourceConfigLogs(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return CreateEvalRequestDataSourceConfigLogs(value);
+        }
       } catch (_) {}
       try {
-        final value = CreateEvalStoredCompletionsDataSourceConfig.fromJson(json);
+        final value =
+            CreateEvalStoredCompletionsDataSourceConfig.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
           return CreateEvalRequestDataSourceConfigStoredCompletions(value);
         }
@@ -25,54 +30,64 @@ sealed class CreateEvalRequestDataSourceConfig extends SdkUnion {
     }
     try {
       return CreateEvalRequestDataSourceConfigCustom(
-        CreateEvalCustomDataSourceConfig.fromJson(json as Map<String, dynamic>)
-      );
+          CreateEvalCustomDataSourceConfig.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return CreateEvalRequestDataSourceConfigLogs(
-        CreateEvalLogsDataSourceConfig.fromJson(json as Map<String, dynamic>)
-      );
+          CreateEvalLogsDataSourceConfig.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return CreateEvalRequestDataSourceConfigStoredCompletions(
-        CreateEvalStoredCompletionsDataSourceConfig.fromJson(json as Map<String, dynamic>)
-      );
+          CreateEvalStoredCompletionsDataSourceConfig.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "custom",
-        "logs",
-        "stored_completions",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "custom",
+          "logs",
+          "stored_completions",
+        }.contains(json["type"])) {
       return UnknownCreateEvalRequestDataSourceConfig(json);
     }
-    throw FormatException("No variant matched for CreateEvalRequestDataSourceConfig");
+    throw FormatException(
+        "No variant matched for CreateEvalRequestDataSourceConfig");
   }
 }
 
-final class CreateEvalRequestDataSourceConfigCustom extends CreateEvalRequestDataSourceConfig {
+final class CreateEvalRequestDataSourceConfigCustom
+    extends CreateEvalRequestDataSourceConfig {
   final CreateEvalCustomDataSourceConfig value;
   const CreateEvalRequestDataSourceConfigCustom(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateEvalRequestDataSourceConfigLogs extends CreateEvalRequestDataSourceConfig {
+final class CreateEvalRequestDataSourceConfigLogs
+    extends CreateEvalRequestDataSourceConfig {
   final CreateEvalLogsDataSourceConfig value;
   const CreateEvalRequestDataSourceConfigLogs(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateEvalRequestDataSourceConfigStoredCompletions extends CreateEvalRequestDataSourceConfig {
+final class CreateEvalRequestDataSourceConfigStoredCompletions
+    extends CreateEvalRequestDataSourceConfig {
   final CreateEvalStoredCompletionsDataSourceConfig value;
   const CreateEvalRequestDataSourceConfigStoredCompletions(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [CreateEvalRequestDataSourceConfig] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownCreateEvalRequestDataSourceConfig extends CreateEvalRequestDataSourceConfig {
+final class UnknownCreateEvalRequestDataSourceConfig
+    extends CreateEvalRequestDataSourceConfig {
   final Map<String, dynamic> raw;
   const UnknownCreateEvalRequestDataSourceConfig(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

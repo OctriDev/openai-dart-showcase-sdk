@@ -6,6 +6,7 @@ part of '../open_ai.dart';
 class WebhookEndpointsNamespace {
   final ClientConfig _config;
   WebhookEndpointsNamespace(ClientConfig config) : _config = config;
+
   /// Returns webhook endpoints for the authenticated project in newest-first order.
   Future<WebhookEndpointListResource> list(
       {int? limit, String? after, RequestOptions? requestOptions}) async {
@@ -18,7 +19,8 @@ class WebhookEndpointsNamespace {
   }
 
   /// Returns webhook endpoints for the authenticated project in newest-first order.
-  Stream<WebhookEndpointBody> listPaginated({int? limit, String? after, RequestOptions? requestOptions}) async* {
+  Stream<WebhookEndpointBody> listPaginated(
+      {int? limit, String? after, RequestOptions? requestOptions}) async* {
     yield* webhook_endpoints_methods.listWebhookEndpointsPaginated(
       _config,
       limit: limit,
@@ -106,5 +108,4 @@ class WebhookEndpointsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

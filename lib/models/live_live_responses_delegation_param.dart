@@ -8,10 +8,12 @@ part of 'live_live_responses.dart';
 class LiveResponsesDelegationParam implements SdkJsonModel {
   /// The delegation owner. Always `responses` for tasks handled by the Responses API.
   final LiveResponsesDelegationParamType type;
+
   /// Backend model, prompt, and tools used when the Live session delegates a task to Responses.
   final LiveResponsesDelegationSettingsInputParam responses;
 
-  const LiveResponsesDelegationParam({required this.type, required this.responses});
+  const LiveResponsesDelegationParam(
+      {required this.type, required this.responses});
 
   LiveResponsesDelegationParam Function({
     LiveResponsesDelegationParamType type,
@@ -21,31 +23,42 @@ class LiveResponsesDelegationParam implements SdkJsonModel {
   LiveResponsesDelegationParam _copyWith({
     Object? type = sdkOmittedValue,
     Object? responses = sdkOmittedValue,
-  }) => LiveResponsesDelegationParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveResponsesDelegationParamType,
-    responses: identical(
-      responses,
-      sdkOmittedValue,
-    ) ? this.responses : responses as LiveResponsesDelegationSettingsInputParam,
-  );
+  }) =>
+      LiveResponsesDelegationParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveResponsesDelegationParamType,
+        responses: identical(
+          responses,
+          sdkOmittedValue,
+        )
+            ? this.responses
+            : responses as LiveResponsesDelegationSettingsInputParam,
+      );
 
   factory LiveResponsesDelegationParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(LiveResponsesDelegationParam(
-    type: sdkRequired<LiveResponsesDelegationParamType>(
-      json['type'] != null ? LiveResponsesDelegationParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    responses: sdkRequired<LiveResponsesDelegationSettingsInputParam>(
-      json['responses'] != null ? LiveResponsesDelegationSettingsInputParam.fromJson(
-        json['responses'] as Map<String, dynamic>
-      ) : null,
-      'responses',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          LiveResponsesDelegationParam(
+            type: sdkRequired<LiveResponsesDelegationParamType>(
+              json['type'] != null
+                  ? LiveResponsesDelegationParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            responses: sdkRequired<LiveResponsesDelegationSettingsInputParam>(
+              json['responses'] != null
+                  ? LiveResponsesDelegationSettingsInputParam.fromJson(
+                      json['responses'] as Map<String, dynamic>)
+                  : null,
+              'responses',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'responses': responses.toJson(),
-  };
+        'type': type.toJson(),
+        'responses': responses.toJson(),
+      };
 }

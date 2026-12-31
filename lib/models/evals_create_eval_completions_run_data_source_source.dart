@@ -11,7 +11,8 @@ sealed class CreateEvalCompletionsRunDataSourceSource extends SdkUnion {
       try {
         final value = EvalJsonlFileContentSource.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return CreateEvalCompletionsRunDataSourceSourceJsonlFileContent(value);
+          return CreateEvalCompletionsRunDataSourceSourceJsonlFileContent(
+              value);
         }
       } catch (_) {}
       try {
@@ -22,59 +23,68 @@ sealed class CreateEvalCompletionsRunDataSourceSource extends SdkUnion {
       } catch (_) {}
       try {
         final value = EvalStoredCompletionsSource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return CreateEvalCompletionsRunDataSourceSourceStored(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return CreateEvalCompletionsRunDataSourceSourceStored(value);
+        }
       } catch (_) {}
     }
     try {
       return CreateEvalCompletionsRunDataSourceSourceJsonlFileContent(
-        EvalJsonlFileContentSource.fromJson(json as Map<String, dynamic>)
-      );
+          EvalJsonlFileContentSource.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return CreateEvalCompletionsRunDataSourceSourceJsonlFileId(
-        EvalJsonlFileIdSource.fromJson(json as Map<String, dynamic>)
-      );
+          EvalJsonlFileIdSource.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return CreateEvalCompletionsRunDataSourceSourceStored(
-        EvalStoredCompletionsSource.fromJson(json as Map<String, dynamic>)
-      );
+          EvalStoredCompletionsSource.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "file_content",
-        "file_id",
-        "stored_completions",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "file_content",
+          "file_id",
+          "stored_completions",
+        }.contains(json["type"])) {
       return UnknownCreateEvalCompletionsRunDataSourceSource(json);
     }
-    throw FormatException("No variant matched for CreateEvalCompletionsRunDataSourceSource");
+    throw FormatException(
+        "No variant matched for CreateEvalCompletionsRunDataSourceSource");
   }
 }
 
-final class CreateEvalCompletionsRunDataSourceSourceJsonlFileContent extends CreateEvalCompletionsRunDataSourceSource {
+final class CreateEvalCompletionsRunDataSourceSourceJsonlFileContent
+    extends CreateEvalCompletionsRunDataSourceSource {
   final EvalJsonlFileContentSource value;
   const CreateEvalCompletionsRunDataSourceSourceJsonlFileContent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateEvalCompletionsRunDataSourceSourceJsonlFileId extends CreateEvalCompletionsRunDataSourceSource {
+final class CreateEvalCompletionsRunDataSourceSourceJsonlFileId
+    extends CreateEvalCompletionsRunDataSourceSource {
   final EvalJsonlFileIdSource value;
   const CreateEvalCompletionsRunDataSourceSourceJsonlFileId(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateEvalCompletionsRunDataSourceSourceStored extends CreateEvalCompletionsRunDataSourceSource {
+final class CreateEvalCompletionsRunDataSourceSourceStored
+    extends CreateEvalCompletionsRunDataSourceSource {
   final EvalStoredCompletionsSource value;
   const CreateEvalCompletionsRunDataSourceSourceStored(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [CreateEvalCompletionsRunDataSourceSource] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownCreateEvalCompletionsRunDataSourceSource extends CreateEvalCompletionsRunDataSourceSource {
+final class UnknownCreateEvalCompletionsRunDataSourceSource
+    extends CreateEvalCompletionsRunDataSourceSource {
   final Map<String, dynamic> raw;
   const UnknownCreateEvalCompletionsRunDataSourceSource(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

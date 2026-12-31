@@ -3,7 +3,8 @@
 
 import 'package:octridev_openai/octridev_openai.dart';
 import 'package:octridev_openai/methods/evals.dart' as evals_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -11,7 +12,8 @@ void main() {
   groupMethodTests('evals', (config) {
     test('cancelEvalRun', () async {
       final example = MethodExample('cancelEvalRun');
-      final actual = await evals_methods.cancelEvalRun(config, evalId: 'eval-1', runId: 'run-1');
+      final actual = await evals_methods.cancelEvalRun(config,
+          evalId: 'eval-1', runId: 'run-1');
       example.expectAnswer(actual);
     });
 
@@ -20,11 +22,12 @@ void main() {
       final actual = await evals_methods.createEval(
         config,
         dataSourceConfig: CreateEvalRequestDataSourceConfig.fromJson(
-          (example.argument('dataSourceConfig') as Map).cast<String, dynamic>()
-        ),
-        testingCriteria: (example.argument('testingCriteria') as List).map(
-          (element) => CreateEvalRequestTestingCriteriaItem.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
+            (example.argument('dataSourceConfig') as Map)
+                .cast<String, dynamic>()),
+        testingCriteria: (example.argument('testingCriteria') as List)
+            .map((element) => CreateEvalRequestTestingCriteriaItem.fromJson(
+                (element as Map).cast<String, dynamic>()))
+            .toList(),
         name: 'Example Name',
         metadata: {'key': 'key'},
       );
@@ -38,11 +41,12 @@ void main() {
         () => evals_methods.createEval(
           config,
           dataSourceConfig: CreateEvalRequestDataSourceConfig.fromJson(
-            (example.argument('dataSourceConfig') as Map).cast<String, dynamic>()
-          ),
-          testingCriteria: (example.argument('testingCriteria') as List).map(
-            (element) => CreateEvalRequestTestingCriteriaItem.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
+              (example.argument('dataSourceConfig') as Map)
+                  .cast<String, dynamic>()),
+          testingCriteria: (example.argument('testingCriteria') as List)
+              .map((element) => CreateEvalRequestTestingCriteriaItem.fromJson(
+                  (element as Map).cast<String, dynamic>()))
+              .toList(),
           name: 'Example Name',
           metadata: {'key': 'key'},
         ),
@@ -55,8 +59,7 @@ void main() {
         config,
         evalId: 'eval-1',
         dataSource: CreateEvalRunRequestDataSource.fromJson(
-          (example.argument('dataSource') as Map).cast<String, dynamic>()
-        ),
+            (example.argument('dataSource') as Map).cast<String, dynamic>()),
         name: 'Example Name',
         metadata: {'key': 'key'},
       );
@@ -71,8 +74,7 @@ void main() {
           config,
           evalId: 'eval-1',
           dataSource: CreateEvalRunRequestDataSource.fromJson(
-            (example.argument('dataSource') as Map).cast<String, dynamic>()
-          ),
+              (example.argument('dataSource') as Map).cast<String, dynamic>()),
           name: 'Example Name',
           metadata: {'key': 'key'},
         ),
@@ -87,18 +89,23 @@ void main() {
 
     test('deleteEval answers 400 with its declared error body', () async {
       final example = MethodExample('deleteEval', '400');
-      await example.expectError(400, () => evals_methods.deleteEval(config, evalId: 'eval-1'));
+      await example.expectError(
+          400, () => evals_methods.deleteEval(config, evalId: 'eval-1'));
     });
 
     test('deleteEvalRun', () async {
       final example = MethodExample('deleteEvalRun');
-      final actual = await evals_methods.deleteEvalRun(config, evalId: 'eval-1', runId: 'run-1');
+      final actual = await evals_methods.deleteEvalRun(config,
+          evalId: 'eval-1', runId: 'run-1');
       example.expectAnswer(actual);
     });
 
     test('deleteEvalRun answers 400 with its declared error body', () async {
       final example = MethodExample('deleteEvalRun', '400');
-      await example.expectError(400, () => evals_methods.deleteEvalRun(config, evalId: 'eval-1', runId: 'run-1'));
+      await example.expectError(
+          400,
+          () => evals_methods.deleteEvalRun(config,
+              evalId: 'eval-1', runId: 'run-1'));
     });
 
     test('getEval', () async {
@@ -109,18 +116,23 @@ void main() {
 
     test('getEval answers 404 with its declared error body', () async {
       final example = MethodExample('getEval', '404');
-      await example.expectError(404, () => evals_methods.getEval(config, evalId: 'eval-1'));
+      await example.expectError(
+          404, () => evals_methods.getEval(config, evalId: 'eval-1'));
     });
 
     test('getEvalRun', () async {
       final example = MethodExample('getEvalRun');
-      final actual = await evals_methods.getEvalRun(config, evalId: 'eval-1', runId: 'run-1');
+      final actual = await evals_methods.getEvalRun(config,
+          evalId: 'eval-1', runId: 'run-1');
       example.expectAnswer(actual);
     });
 
     test('getEvalRun answers 400 with its declared error body', () async {
       final example = MethodExample('getEvalRun', '400');
-      await example.expectError(400, () => evals_methods.getEvalRun(config, evalId: 'eval-1', runId: 'run-1'));
+      await example.expectError(
+          400,
+          () => evals_methods.getEvalRun(config,
+              evalId: 'eval-1', runId: 'run-1'));
     });
 
     test('getEvalRunOutputItem', () async {
@@ -134,7 +146,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('getEvalRunOutputItem answers 400 with its declared error body', () async {
+    test('getEvalRunOutputItem answers 400 with its declared error body',
+        () async {
       final example = MethodExample('getEvalRunOutputItem', '400');
       await example.expectError(
         400,
@@ -161,7 +174,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('getEvalRunOutputItems answers 400 with its declared error body', () async {
+    test('getEvalRunOutputItems answers 400 with its declared error body',
+        () async {
       final example = MethodExample('getEvalRunOutputItems', '400');
       await example.expectError(
         400,
@@ -232,7 +246,8 @@ void main() {
       final example = MethodExample('updateEval', '400');
       await example.expectError(
         400,
-        () => evals_methods.updateEval(config, evalId: 'eval-1', name: 'Example Name', metadata: {'key': 'key'}),
+        () => evals_methods.updateEval(config,
+            evalId: 'eval-1', name: 'Example Name', metadata: {'key': 'key'}),
       );
     });
   });

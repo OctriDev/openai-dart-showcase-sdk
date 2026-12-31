@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_openai/octridev_openai.dart';
-import 'package:octridev_openai/methods/admin_api_keys.dart' as admin_api_keys_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_openai/methods/admin_api_keys.dart'
+    as admin_api_keys_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -19,23 +21,30 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('createAdminApiKeys answers 400 with its declared error body', () async {
+    test('createAdminApiKeys answers 400 with its declared error body',
+        () async {
       final example = MethodExample('createAdminApiKeys', '400');
       await example.expectError(
         400,
-        () => admin_api_keys_methods.createAdminApiKeys(config, name: 'New Admin Key', expiresInSeconds: 2592000),
+        () => admin_api_keys_methods.createAdminApiKeys(config,
+            name: 'New Admin Key', expiresInSeconds: 2592000),
       );
     });
 
     test('deleteAdminApiKeys', () async {
       final example = MethodExample('deleteAdminApiKeys');
-      final actual = await admin_api_keys_methods.deleteAdminApiKeys(config, keyId: 'key-1');
+      final actual = await admin_api_keys_methods.deleteAdminApiKeys(config,
+          keyId: 'key-1');
       example.expectAnswer(actual);
     });
 
-    test('deleteAdminApiKeys answers 403 with its declared error body', () async {
+    test('deleteAdminApiKeys answers 403 with its declared error body',
+        () async {
       final example = MethodExample('deleteAdminApiKeys', '403');
-      await example.expectError(403, () => admin_api_keys_methods.deleteAdminApiKeys(config, keyId: 'key-1'));
+      await example.expectError(
+          403,
+          () => admin_api_keys_methods.deleteAdminApiKeys(config,
+              keyId: 'key-1'));
     });
 
     test('listAdminApiKeys', () async {
@@ -64,13 +73,18 @@ void main() {
 
     test('retrieveAdminApiKeys', () async {
       final example = MethodExample('retrieveAdminApiKeys');
-      final actual = await admin_api_keys_methods.retrieveAdminApiKeys(config, keyId: 'key-1');
+      final actual = await admin_api_keys_methods.retrieveAdminApiKeys(config,
+          keyId: 'key-1');
       example.expectAnswer(actual);
     });
 
-    test('retrieveAdminApiKeys answers 403 with its declared error body', () async {
+    test('retrieveAdminApiKeys answers 403 with its declared error body',
+        () async {
       final example = MethodExample('retrieveAdminApiKeys', '403');
-      await example.expectError(403, () => admin_api_keys_methods.retrieveAdminApiKeys(config, keyId: 'key-1'));
+      await example.expectError(
+          403,
+          () => admin_api_keys_methods.retrieveAdminApiKeys(config,
+              keyId: 'key-1'));
     });
   });
 }

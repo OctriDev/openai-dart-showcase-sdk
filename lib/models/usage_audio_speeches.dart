@@ -5,12 +5,12 @@ part of 'usage.dart';
 
 // usage domain models
 final class UsageAudioSpeechesBucketWidth {
-
   final String value;
 
   const UsageAudioSpeechesBucketWidth._(this.value);
 
-  factory UsageAudioSpeechesBucketWidth.fromJson(String value) => UsageAudioSpeechesBucketWidth._(value);
+  factory UsageAudioSpeechesBucketWidth.fromJson(String value) =>
+      UsageAudioSpeechesBucketWidth._(value);
 
   static const v1m = UsageAudioSpeechesBucketWidth._('1m');
   static const v1h = UsageAudioSpeechesBucketWidth._('1h');
@@ -18,21 +18,24 @@ final class UsageAudioSpeechesBucketWidth {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UsageAudioSpeechesBucketWidth && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UsageAudioSpeechesBucketWidth && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class UsageAudioSpeechesGroupBy {
-
   final String value;
 
   const UsageAudioSpeechesGroupBy._(this.value);
 
-  factory UsageAudioSpeechesGroupBy.fromJson(String value) => UsageAudioSpeechesGroupBy._(value);
+  factory UsageAudioSpeechesGroupBy.fromJson(String value) =>
+      UsageAudioSpeechesGroupBy._(value);
 
   static const projectId = UsageAudioSpeechesGroupBy._('project_id');
   static const userId = UsageAudioSpeechesGroupBy._('user_id');
@@ -41,10 +44,13 @@ final class UsageAudioSpeechesGroupBy {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UsageAudioSpeechesGroupBy && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UsageAudioSpeechesGroupBy && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

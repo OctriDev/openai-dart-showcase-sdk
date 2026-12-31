@@ -10,14 +10,18 @@ enum LiveInitialDeveloperMessageItemParamRole {
 
   static LiveInitialDeveloperMessageItemParamRole fromJson(String value) {
     switch (value) {
-      case 'developer': return LiveInitialDeveloperMessageItemParamRole.developer;
-      default: throw ArgumentError('Unknown LiveInitialDeveloperMessageItemParamRole: $value');
+      case 'developer':
+        return LiveInitialDeveloperMessageItemParamRole.developer;
+      default:
+        throw ArgumentError(
+            'Unknown LiveInitialDeveloperMessageItemParamRole: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveInitialDeveloperMessageItemParamRole.developer: return 'developer';
+      case LiveInitialDeveloperMessageItemParamRole.developer:
+        return 'developer';
     }
   }
 
@@ -27,46 +31,51 @@ enum LiveInitialDeveloperMessageItemParamRole {
 
 /// The history item type. Always `message`.
 final class LiveInitialDeveloperMessageItemParamType {
-
   final String value;
 
   const LiveInitialDeveloperMessageItemParamType._(this.value);
 
   factory LiveInitialDeveloperMessageItemParamType.fromJson(String value) =>
-    LiveInitialDeveloperMessageItemParamType._(value);
+      LiveInitialDeveloperMessageItemParamType._(value);
 
   static const message = LiveInitialDeveloperMessageItemParamType._('message');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is LiveInitialDeveloperMessageItemParamType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is LiveInitialDeveloperMessageItemParamType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The text content type. Always `input_text`.
 final class LiveInitialInputTextContentPartParamType {
-
   final String value;
 
   const LiveInitialInputTextContentPartParamType._(this.value);
 
   factory LiveInitialInputTextContentPartParamType.fromJson(String value) =>
-    LiveInitialInputTextContentPartParamType._(value);
+      LiveInitialInputTextContentPartParamType._(value);
 
-  static const inputText = LiveInitialInputTextContentPartParamType._('input_text');
+  static const inputText =
+      LiveInitialInputTextContentPartParamType._('input_text');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is LiveInitialInputTextContentPartParamType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is LiveInitialInputTextContentPartParamType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The text content type. Always `output_text`.
@@ -75,14 +84,18 @@ enum LiveInitialOutputTextContentPartParamType {
 
   static LiveInitialOutputTextContentPartParamType fromJson(String value) {
     switch (value) {
-      case 'output_text': return LiveInitialOutputTextContentPartParamType.outputText;
-      default: throw ArgumentError('Unknown LiveInitialOutputTextContentPartParamType: $value');
+      case 'output_text':
+        return LiveInitialOutputTextContentPartParamType.outputText;
+      default:
+        throw ArgumentError(
+            'Unknown LiveInitialOutputTextContentPartParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveInitialOutputTextContentPartParamType.outputText: return 'output_text';
+      case LiveInitialOutputTextContentPartParamType.outputText:
+        return 'output_text';
     }
   }
 
@@ -92,55 +105,69 @@ enum LiveInitialOutputTextContentPartParamType {
 
 /// Optional enumerated value serialized in the `voice` wire field.
 final class LiveInitialSessionAudioOutputParamVoicePreset {
-
   final String value;
 
   const LiveInitialSessionAudioOutputParamVoicePreset._(this.value);
 
-  factory LiveInitialSessionAudioOutputParamVoicePreset.fromJson(String value) =>
-    LiveInitialSessionAudioOutputParamVoicePreset._(value);
+  factory LiveInitialSessionAudioOutputParamVoicePreset.fromJson(
+          String value) =>
+      LiveInitialSessionAudioOutputParamVoicePreset._(value);
 
   static const alloy = LiveInitialSessionAudioOutputParamVoicePreset._('alloy');
   static const ash = LiveInitialSessionAudioOutputParamVoicePreset._('ash');
-  static const ballad = LiveInitialSessionAudioOutputParamVoicePreset._('ballad');
-  static const beacon = LiveInitialSessionAudioOutputParamVoicePreset._('beacon');
+  static const ballad =
+      LiveInitialSessionAudioOutputParamVoicePreset._('ballad');
+  static const beacon =
+      LiveInitialSessionAudioOutputParamVoicePreset._('beacon');
   static const bossa = LiveInitialSessionAudioOutputParamVoicePreset._('bossa');
   static const brise = LiveInitialSessionAudioOutputParamVoicePreset._('brise');
   static const cedar = LiveInitialSessionAudioOutputParamVoicePreset._('cedar');
-  static const cinder = LiveInitialSessionAudioOutputParamVoicePreset._('cinder');
+  static const cinder =
+      LiveInitialSessionAudioOutputParamVoicePreset._('cinder');
   static const coral = LiveInitialSessionAudioOutputParamVoicePreset._('coral');
   static const delta = LiveInitialSessionAudioOutputParamVoicePreset._('delta');
   static const echo = LiveInitialSessionAudioOutputParamVoicePreset._('echo');
   static const flitz = LiveInitialSessionAudioOutputParamVoicePreset._('flitz');
   static const gleam = LiveInitialSessionAudioOutputParamVoicePreset._('gleam');
-  static const harema = LiveInitialSessionAudioOutputParamVoicePreset._('harema');
+  static const harema =
+      LiveInitialSessionAudioOutputParamVoicePreset._('harema');
   static const juni = LiveInitialSessionAudioOutputParamVoicePreset._('juni');
   static const marin = LiveInitialSessionAudioOutputParamVoicePreset._('marin');
-  static const meridian = LiveInitialSessionAudioOutputParamVoicePreset._('meridian');
+  static const meridian =
+      LiveInitialSessionAudioOutputParamVoicePreset._('meridian');
   static const nira = LiveInitialSessionAudioOutputParamVoicePreset._('nira');
   static const noeul = LiveInitialSessionAudioOutputParamVoicePreset._('noeul');
   static const nuri = LiveInitialSessionAudioOutputParamVoicePreset._('nuri');
-  static const quartz = LiveInitialSessionAudioOutputParamVoicePreset._('quartz');
-  static const ripple = LiveInitialSessionAudioOutputParamVoicePreset._('ripple');
+  static const quartz =
+      LiveInitialSessionAudioOutputParamVoicePreset._('quartz');
+  static const ripple =
+      LiveInitialSessionAudioOutputParamVoicePreset._('ripple');
   static const sage = LiveInitialSessionAudioOutputParamVoicePreset._('sage');
   static const shida = LiveInitialSessionAudioOutputParamVoicePreset._('shida');
-  static const shimmer = LiveInitialSessionAudioOutputParamVoicePreset._('shimmer');
-  static const sillage = LiveInitialSessionAudioOutputParamVoicePreset._('sillage');
+  static const shimmer =
+      LiveInitialSessionAudioOutputParamVoicePreset._('shimmer');
+  static const sillage =
+      LiveInitialSessionAudioOutputParamVoicePreset._('sillage');
   static const stone = LiveInitialSessionAudioOutputParamVoicePreset._('stone');
   static const tempo = LiveInitialSessionAudioOutputParamVoicePreset._('tempo');
   static const verse = LiveInitialSessionAudioOutputParamVoicePreset._('verse');
-  static const vesper = LiveInitialSessionAudioOutputParamVoicePreset._('vesper');
-  static const willow = LiveInitialSessionAudioOutputParamVoicePreset._('willow');
+  static const vesper =
+      LiveInitialSessionAudioOutputParamVoicePreset._('vesper');
+  static const willow =
+      LiveInitialSessionAudioOutputParamVoicePreset._('willow');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is LiveInitialSessionAudioOutputParamVoicePreset && other.value == value;
+  bool operator ==(Object other) =>
+      other is LiveInitialSessionAudioOutputParamVoicePreset &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The text content type. Always `text`.
@@ -149,14 +176,18 @@ enum LiveInitialTextContentPartParamType {
 
   static LiveInitialTextContentPartParamType fromJson(String value) {
     switch (value) {
-      case 'text': return LiveInitialTextContentPartParamType.text;
-      default: throw ArgumentError('Unknown LiveInitialTextContentPartParamType: $value');
+      case 'text':
+        return LiveInitialTextContentPartParamType.text;
+      default:
+        throw ArgumentError(
+            'Unknown LiveInitialTextContentPartParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveInitialTextContentPartParamType.text: return 'text';
+      case LiveInitialTextContentPartParamType.text:
+        return 'text';
     }
   }
 
@@ -170,14 +201,18 @@ enum LiveInitialUserMessageItemParamRole {
 
   static LiveInitialUserMessageItemParamRole fromJson(String value) {
     switch (value) {
-      case 'user': return LiveInitialUserMessageItemParamRole.user;
-      default: throw ArgumentError('Unknown LiveInitialUserMessageItemParamRole: $value');
+      case 'user':
+        return LiveInitialUserMessageItemParamRole.user;
+      default:
+        throw ArgumentError(
+            'Unknown LiveInitialUserMessageItemParamRole: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveInitialUserMessageItemParamRole.user: return 'user';
+      case LiveInitialUserMessageItemParamRole.user:
+        return 'user';
     }
   }
 
@@ -187,23 +222,26 @@ enum LiveInitialUserMessageItemParamRole {
 
 /// The history item type. Always `message`.
 final class LiveInitialUserMessageItemParamType {
-
   final String value;
 
   const LiveInitialUserMessageItemParamType._(this.value);
 
-  factory LiveInitialUserMessageItemParamType.fromJson(String value) => LiveInitialUserMessageItemParamType._(value);
+  factory LiveInitialUserMessageItemParamType.fromJson(String value) =>
+      LiveInitialUserMessageItemParamType._(value);
 
   static const message = LiveInitialUserMessageItemParamType._('message');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is LiveInitialUserMessageItemParamType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is LiveInitialUserMessageItemParamType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Defines an inline skill for this request.
@@ -212,14 +250,17 @@ enum LiveInlineSkillParamType {
 
   static LiveInlineSkillParamType fromJson(String value) {
     switch (value) {
-      case 'inline': return LiveInlineSkillParamType.inline;
-      default: throw ArgumentError('Unknown LiveInlineSkillParamType: $value');
+      case 'inline':
+        return LiveInlineSkillParamType.inline;
+      default:
+        throw ArgumentError('Unknown LiveInlineSkillParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveInlineSkillParamType.inline: return 'inline';
+      case LiveInlineSkillParamType.inline:
+        return 'inline';
     }
   }
 
@@ -229,44 +270,51 @@ enum LiveInlineSkillParamType {
 
 /// The media type of the inline skill payload. Must be `application/zip`.
 final class LiveInlineSkillSourceParamMediaType {
-
   final String value;
 
   const LiveInlineSkillSourceParamMediaType._(this.value);
 
-  factory LiveInlineSkillSourceParamMediaType.fromJson(String value) => LiveInlineSkillSourceParamMediaType._(value);
+  factory LiveInlineSkillSourceParamMediaType.fromJson(String value) =>
+      LiveInlineSkillSourceParamMediaType._(value);
 
-  static const applicationZip = LiveInlineSkillSourceParamMediaType._('application/zip');
+  static const applicationZip =
+      LiveInlineSkillSourceParamMediaType._('application/zip');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is LiveInlineSkillSourceParamMediaType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is LiveInlineSkillSourceParamMediaType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the inline skill source. Must be `base64`.
 final class LiveInlineSkillSourceParamType {
-
   final String value;
 
   const LiveInlineSkillSourceParamType._(this.value);
 
-  factory LiveInlineSkillSourceParamType.fromJson(String value) => LiveInlineSkillSourceParamType._(value);
+  factory LiveInlineSkillSourceParamType.fromJson(String value) =>
+      LiveInlineSkillSourceParamType._(value);
 
   static const base64 = LiveInlineSkillSourceParamType._('base64');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is LiveInlineSkillSourceParamType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is LiveInlineSkillSourceParamType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The event type, always `session.input_audio.append`.
@@ -275,14 +323,17 @@ enum LiveInputAudioAppendType {
 
   static LiveInputAudioAppendType fromJson(String value) {
     switch (value) {
-      case 'session.input_audio.append': return LiveInputAudioAppendType.sessionInputAudioAppend;
-      default: throw ArgumentError('Unknown LiveInputAudioAppendType: $value');
+      case 'session.input_audio.append':
+        return LiveInputAudioAppendType.sessionInputAudioAppend;
+      default:
+        throw ArgumentError('Unknown LiveInputAudioAppendType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveInputAudioAppendType.sessionInputAudioAppend: return 'session.input_audio.append';
+      case LiveInputAudioAppendType.sessionInputAudioAppend:
+        return 'session.input_audio.append';
     }
   }
 

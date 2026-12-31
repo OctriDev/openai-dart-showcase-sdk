@@ -12,21 +12,31 @@ class LiveInitialSessionAudioOutputParam implements SdkJsonModel {
 
   const LiveInitialSessionAudioOutputParam({this.voice});
 
-  LiveInitialSessionAudioOutputParam Function({
-    LiveInitialSessionAudioOutputParamVoice? voice
-  }) get copyWith => _copyWith;
+  LiveInitialSessionAudioOutputParam Function(
+          {LiveInitialSessionAudioOutputParamVoice? voice})
+      get copyWith => _copyWith;
 
-  LiveInitialSessionAudioOutputParam _copyWith({Object? voice = sdkOmittedValue}) => LiveInitialSessionAudioOutputParam(
-    voice: identical(voice, sdkOmittedValue) ? this.voice : voice as LiveInitialSessionAudioOutputParamVoice?,
-  );
+  LiveInitialSessionAudioOutputParam _copyWith(
+          {Object? voice = sdkOmittedValue}) =>
+      LiveInitialSessionAudioOutputParam(
+        voice: identical(voice, sdkOmittedValue)
+            ? this.voice
+            : voice as LiveInitialSessionAudioOutputParamVoice?,
+      );
 
-  factory LiveInitialSessionAudioOutputParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(LiveInitialSessionAudioOutputParam(
-    voice: json['voice'] != null ? LiveInitialSessionAudioOutputParamVoice.fromJson(json['voice']) : null,
-  ), json);
+  factory LiveInitialSessionAudioOutputParam.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveInitialSessionAudioOutputParam(
+            voice: json['voice'] != null
+                ? LiveInitialSessionAudioOutputParamVoice.fromJson(
+                    json['voice'])
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (voice case final value?) 'voice': value.toJson(),
-  };
+        if (voice case final value?) 'voice': value.toJson(),
+      };
 }

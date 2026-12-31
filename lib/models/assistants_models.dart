@@ -8,34 +8,48 @@ part of 'assistants.dart';
 class DoneEvent implements SdkJsonModel {
   /// Required enumerated value serialized in the `event` wire field.
   final DoneEventEvent event;
+
   /// Required enumerated value serialized in the `data` wire field.
   final DoneEventData data;
 
   const DoneEvent({required this.event, required this.data});
 
-  DoneEvent Function({DoneEventEvent event, DoneEventData data}) get copyWith => _copyWith;
+  DoneEvent Function({DoneEventEvent event, DoneEventData data}) get copyWith =>
+      _copyWith;
 
-  DoneEvent _copyWith({Object? event = sdkOmittedValue, Object? data = sdkOmittedValue}) => DoneEvent(
-    event: identical(event, sdkOmittedValue) ? this.event : event as DoneEventEvent,
-    data: identical(data, sdkOmittedValue) ? this.data : data as DoneEventData,
-  );
+  DoneEvent _copyWith(
+          {Object? event = sdkOmittedValue, Object? data = sdkOmittedValue}) =>
+      DoneEvent(
+        event: identical(event, sdkOmittedValue)
+            ? this.event
+            : event as DoneEventEvent,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as DoneEventData,
+      );
 
-  factory DoneEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DoneEvent(
-    event: sdkRequired<DoneEventEvent>(
-      json['event'] != null ? DoneEventEvent.fromJson(json['event'] as String) : null,
-      'event',
-    ),
-    data: sdkRequired<DoneEventData>(
-      json['data'] != null ? DoneEventData.fromJson(json['data'] as String) : null,
-      'data',
-    ),
-  ), json);
+  factory DoneEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      DoneEvent(
+        event: sdkRequired<DoneEventEvent>(
+          json['event'] != null
+              ? DoneEventEvent.fromJson(json['event'] as String)
+              : null,
+          'event',
+        ),
+        data: sdkRequired<DoneEventData>(
+          json['data'] != null
+              ? DoneEventData.fromJson(json['data'] as String)
+              : null,
+          'data',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event': event.toJson(),
-    'data': data.toJson(),
-  };
+        'event': event.toJson(),
+        'data': data.toJson(),
+      };
 }
 
 /// Occurs when an [error](https://developers.openai.com/api/docs/guides/error-codes#api-errors) occurs. This can happen
@@ -43,100 +57,129 @@ class DoneEvent implements SdkJsonModel {
 class ErrorEvent implements SdkJsonModel {
   /// Required enumerated value serialized in the `event` wire field.
   final ErrorEventEvent event;
+
   /// Required object value serialized in the `data` wire field.
   final ApiError data;
 
   const ErrorEvent({required this.event, required this.data});
 
-  ErrorEvent Function({ErrorEventEvent event, ApiError data}) get copyWith => _copyWith;
+  ErrorEvent Function({ErrorEventEvent event, ApiError data}) get copyWith =>
+      _copyWith;
 
-  ErrorEvent _copyWith({Object? event = sdkOmittedValue, Object? data = sdkOmittedValue}) => ErrorEvent(
-    event: identical(event, sdkOmittedValue) ? this.event : event as ErrorEventEvent,
-    data: identical(data, sdkOmittedValue) ? this.data : data as ApiError,
-  );
+  ErrorEvent _copyWith(
+          {Object? event = sdkOmittedValue, Object? data = sdkOmittedValue}) =>
+      ErrorEvent(
+        event: identical(event, sdkOmittedValue)
+            ? this.event
+            : event as ErrorEventEvent,
+        data: identical(data, sdkOmittedValue) ? this.data : data as ApiError,
+      );
 
-  factory ErrorEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ErrorEvent(
-    event: sdkRequired<ErrorEventEvent>(
-      json['event'] != null ? ErrorEventEvent.fromJson(json['event'] as String) : null,
-      'event',
-    ),
-    data: sdkRequired<ApiError>(
-      json['data'] != null ? ApiError.fromJson(json['data'] as Map<String, dynamic>) : null,
-      'data',
-    ),
-  ), json);
+  factory ErrorEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ErrorEvent(
+        event: sdkRequired<ErrorEventEvent>(
+          json['event'] != null
+              ? ErrorEventEvent.fromJson(json['event'] as String)
+              : null,
+          'event',
+        ),
+        data: sdkRequired<ApiError>(
+          json['data'] != null
+              ? ApiError.fromJson(json['data'] as Map<String, dynamic>)
+              : null,
+          'data',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event': event.toJson(),
-    'data': data.toJson(),
-  };
+        'event': event.toJson(),
+        'data': data.toJson(),
+      };
 }
 
 final class GetRunStepInclude {
-
   final String value;
 
   const GetRunStepInclude._(this.value);
 
-  factory GetRunStepInclude.fromJson(String value) => GetRunStepInclude._(value);
+  factory GetRunStepInclude.fromJson(String value) =>
+      GetRunStepInclude._(value);
 
-  static const stepDetailsToolCallsFileSearchResultsContent = GetRunStepInclude._(
-    'step_details.tool_calls[*].file_search.results[*].content'
-  );
+  static const stepDetailsToolCallsFileSearchResultsContent =
+      GetRunStepInclude._(
+          'step_details.tool_calls[*].file_search.results[*].content');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is GetRunStepInclude && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is GetRunStepInclude && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required object value serialized in the `tool_outputs[]` wire field.
 class SubmitToolOutputsRunRequestToolOutputsItem implements SdkJsonModel {
   /// The ID of the tool call in the `required_action` object within the run object the output is being submitted for.
   final String? toolCallId;
+
   /// The output of the tool call to be submitted to continue the run.
   final String? output;
 
-  const SubmitToolOutputsRunRequestToolOutputsItem({this.toolCallId, this.output});
+  const SubmitToolOutputsRunRequestToolOutputsItem(
+      {this.toolCallId, this.output});
 
-  SubmitToolOutputsRunRequestToolOutputsItem Function({String? toolCallId, String? output}) get copyWith => _copyWith;
+  SubmitToolOutputsRunRequestToolOutputsItem Function(
+      {String? toolCallId, String? output}) get copyWith => _copyWith;
 
   SubmitToolOutputsRunRequestToolOutputsItem _copyWith({
     Object? toolCallId = sdkOmittedValue,
     Object? output = sdkOmittedValue,
-  }) => SubmitToolOutputsRunRequestToolOutputsItem(
-    toolCallId: identical(toolCallId, sdkOmittedValue) ? this.toolCallId : toolCallId as String?,
-    output: identical(output, sdkOmittedValue) ? this.output : output as String?,
-  );
+  }) =>
+      SubmitToolOutputsRunRequestToolOutputsItem(
+        toolCallId: identical(toolCallId, sdkOmittedValue)
+            ? this.toolCallId
+            : toolCallId as String?,
+        output: identical(output, sdkOmittedValue)
+            ? this.output
+            : output as String?,
+      );
 
-  factory SubmitToolOutputsRunRequestToolOutputsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SubmitToolOutputsRunRequestToolOutputsItem(
-    toolCallId: json['tool_call_id'] as String?,
-    output: json['output'] as String?,
-  ), json);
+  factory SubmitToolOutputsRunRequestToolOutputsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SubmitToolOutputsRunRequestToolOutputsItem(
+            toolCallId: json['tool_call_id'] as String?,
+            output: json['output'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (toolCallId case final value?) 'tool_call_id': value,
-    if (output case final value?) 'output': value,
-  };
+        if (toolCallId case final value?) 'tool_call_id': value,
+        if (output case final value?) 'output': value,
+      };
 }
 
 /// Typed representation of the `SubmitToolOutputsRunRequest` API schema.
 class SubmitToolOutputsRunRequest implements SdkJsonModel {
   /// A list of tools for which the outputs are being submitted.
   final List<SubmitToolOutputsRunRequestToolOutputsItem> toolOutputs;
+
   /// Optional `boolean` value serialized in the `stream` wire field.
   final bool? stream;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const SubmitToolOutputsRunRequest({required this.toolOutputs, this.stream, this.clear = const {}});
+  const SubmitToolOutputsRunRequest(
+      {required this.toolOutputs, this.stream, this.clear = const {}});
 
   SubmitToolOutputsRunRequest Function({
     List<SubmitToolOutputsRunRequestToolOutputsItem> toolOutputs,
@@ -146,31 +189,41 @@ class SubmitToolOutputsRunRequest implements SdkJsonModel {
   SubmitToolOutputsRunRequest _copyWith({
     Object? toolOutputs = sdkOmittedValue,
     Object? stream = sdkOmittedValue,
-  }) => SubmitToolOutputsRunRequest(
-    toolOutputs: identical(
-      toolOutputs,
-      sdkOmittedValue,
-    ) ? this.toolOutputs : toolOutputs as List<SubmitToolOutputsRunRequestToolOutputsItem>,
-    stream: identical(stream, sdkOmittedValue) ? this.stream : stream as bool?,
-    clear: clear,
-  );
+  }) =>
+      SubmitToolOutputsRunRequest(
+        toolOutputs: identical(
+          toolOutputs,
+          sdkOmittedValue,
+        )
+            ? this.toolOutputs
+            : toolOutputs as List<SubmitToolOutputsRunRequestToolOutputsItem>,
+        stream:
+            identical(stream, sdkOmittedValue) ? this.stream : stream as bool?,
+        clear: clear,
+      );
 
-  factory SubmitToolOutputsRunRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SubmitToolOutputsRunRequest(
-    toolOutputs: sdkRequired<List<SubmitToolOutputsRunRequestToolOutputsItem>>(
-      (json['tool_outputs'] as List?)?.map(
-        (e) => SubmitToolOutputsRunRequestToolOutputsItem.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'tool_outputs',
-    ),
-    stream: json['stream'] as bool?,
-  ), json);
+  factory SubmitToolOutputsRunRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SubmitToolOutputsRunRequest(
+            toolOutputs:
+                sdkRequired<List<SubmitToolOutputsRunRequestToolOutputsItem>>(
+              (json['tool_outputs'] as List?)
+                  ?.map((e) =>
+                      SubmitToolOutputsRunRequestToolOutputsItem.fromJson(
+                          e as Map<String, dynamic>))
+                  .toList(),
+              'tool_outputs',
+            ),
+            stream: json['stream'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'stream'}),
-    'tool_outputs': toolOutputs.map((item) => item.toJson()).toList(),
-    if (stream case final value?) 'stream': value,
-  };
+        ...sdkClearedFields(clear, const {'stream'}),
+        'tool_outputs': toolOutputs.map((item) => item.toJson()).toList(),
+        if (stream case final value?) 'stream': value,
+      };
 }
 
 /// Controls for how a thread will be truncated prior to the run. Use this to control the initial context window of the
@@ -180,36 +233,50 @@ class TruncationObject implements SdkJsonModel {
   /// be truncated to the n most recent messages in the thread. When set to `auto`, messages in the middle of the thread
   /// will be dropped to fit the context length of the model, `max_prompt_tokens`.
   final TruncationObjectType type;
+
   /// Optional API value serialized in the `last_messages` wire field.
   final int? lastMessages;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const TruncationObject({required this.type, this.lastMessages, this.clear = const {}});
+  const TruncationObject(
+      {required this.type, this.lastMessages, this.clear = const {}});
 
-  TruncationObject Function({TruncationObjectType type, int? lastMessages}) get copyWith => _copyWith;
+  TruncationObject Function({TruncationObjectType type, int? lastMessages})
+      get copyWith => _copyWith;
 
   TruncationObject _copyWith({
     Object? type = sdkOmittedValue,
     Object? lastMessages = sdkOmittedValue,
-  }) => TruncationObject(
-    type: identical(type, sdkOmittedValue) ? this.type : type as TruncationObjectType,
-    lastMessages: identical(lastMessages, sdkOmittedValue) ? this.lastMessages : lastMessages as int?,
-    clear: clear,
-  );
+  }) =>
+      TruncationObject(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as TruncationObjectType,
+        lastMessages: identical(lastMessages, sdkOmittedValue)
+            ? this.lastMessages
+            : lastMessages as int?,
+        clear: clear,
+      );
 
-  factory TruncationObject.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TruncationObject(
-    type: sdkRequired<TruncationObjectType>(
-      json['type'] != null ? TruncationObjectType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    lastMessages: (json['last_messages'] as num?)?.toInt(),
-  ), json);
+  factory TruncationObject.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          TruncationObject(
+            type: sdkRequired<TruncationObjectType>(
+              json['type'] != null
+                  ? TruncationObjectType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            lastMessages: (json['last_messages'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'last_messages'}),
-    'type': type.toJson(),
-    if (lastMessages case final value?) 'last_messages': value,
-  };
+        ...sdkClearedFields(clear, const {'last_messages'}),
+        'type': type.toJson(),
+        if (lastMessages case final value?) 'last_messages': value,
+      };
 }

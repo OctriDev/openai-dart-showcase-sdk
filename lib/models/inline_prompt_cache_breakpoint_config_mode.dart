@@ -6,60 +6,73 @@ part of 'inline.dart';
 // Inline operation models
 /// The breakpoint mode. Always `explicit`.
 final class PromptCacheBreakpointConfigMode {
-
   final String value;
 
   const PromptCacheBreakpointConfigMode._(this.value);
 
-  factory PromptCacheBreakpointConfigMode.fromJson(String value) => PromptCacheBreakpointConfigMode._(value);
+  factory PromptCacheBreakpointConfigMode.fromJson(String value) =>
+      PromptCacheBreakpointConfigMode._(value);
 
   static const explicit = PromptCacheBreakpointConfigMode._('explicit');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PromptCacheBreakpointConfigMode && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PromptCacheBreakpointConfigMode && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The breakpoint mode. Always `explicit`.
 final class PromptCacheBreakpointParamMode {
-
   final String value;
 
   const PromptCacheBreakpointParamMode._(this.value);
 
-  factory PromptCacheBreakpointParamMode.fromJson(String value) => PromptCacheBreakpointParamMode._(value);
+  factory PromptCacheBreakpointParamMode.fromJson(String value) =>
+      PromptCacheBreakpointParamMode._(value);
 
   static const explicit = PromptCacheBreakpointParamMode._('explicit');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PromptCacheBreakpointParamMode && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PromptCacheBreakpointParamMode && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `type` wire field.
 enum PromptCacheComparisonResponseNotFoundDiagnosticsBodyType {
   comparisonResponseNotFound;
 
-  static PromptCacheComparisonResponseNotFoundDiagnosticsBodyType fromJson(String value) {
+  static PromptCacheComparisonResponseNotFoundDiagnosticsBodyType fromJson(
+      String value) {
     switch (value) {
-      case 'comparison_response_not_found': return PromptCacheComparisonResponseNotFoundDiagnosticsBodyType.comparisonResponseNotFound;
-      default: throw ArgumentError('Unknown PromptCacheComparisonResponseNotFoundDiagnosticsBodyType: $value');
+      case 'comparison_response_not_found':
+        return PromptCacheComparisonResponseNotFoundDiagnosticsBodyType
+            .comparisonResponseNotFound;
+      default:
+        throw ArgumentError(
+            'Unknown PromptCacheComparisonResponseNotFoundDiagnosticsBodyType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case PromptCacheComparisonResponseNotFoundDiagnosticsBodyType.comparisonResponseNotFound: return 'comparison_response_not_found';
+      case PromptCacheComparisonResponseNotFoundDiagnosticsBodyType
+            .comparisonResponseNotFound:
+        return 'comparison_response_not_found';
     }
   }
 
@@ -73,14 +86,18 @@ enum PromptCacheHitDiagnosticsBodyType {
 
   static PromptCacheHitDiagnosticsBodyType fromJson(String value) {
     switch (value) {
-      case 'cache_hit': return PromptCacheHitDiagnosticsBodyType.cacheHit;
-      default: throw ArgumentError('Unknown PromptCacheHitDiagnosticsBodyType: $value');
+      case 'cache_hit':
+        return PromptCacheHitDiagnosticsBodyType.cacheHit;
+      default:
+        throw ArgumentError(
+            'Unknown PromptCacheHitDiagnosticsBodyType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case PromptCacheHitDiagnosticsBodyType.cacheHit: return 'cache_hit';
+      case PromptCacheHitDiagnosticsBodyType.cacheHit:
+        return 'cache_hit';
     }
   }
 
@@ -94,14 +111,18 @@ enum PromptCacheMissDiagnosticsBodyType {
 
   static PromptCacheMissDiagnosticsBodyType fromJson(String value) {
     switch (value) {
-      case 'cache_miss': return PromptCacheMissDiagnosticsBodyType.cacheMiss;
-      default: throw ArgumentError('Unknown PromptCacheMissDiagnosticsBodyType: $value');
+      case 'cache_miss':
+        return PromptCacheMissDiagnosticsBodyType.cacheMiss;
+      default:
+        throw ArgumentError(
+            'Unknown PromptCacheMissDiagnosticsBodyType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case PromptCacheMissDiagnosticsBodyType.cacheMiss: return 'cache_miss';
+      case PromptCacheMissDiagnosticsBodyType.cacheMiss:
+        return 'cache_miss';
     }
   }
 
@@ -115,14 +136,18 @@ enum PromptCacheUnavailableDiagnosticsBodyType {
 
   static PromptCacheUnavailableDiagnosticsBodyType fromJson(String value) {
     switch (value) {
-      case 'unavailable': return PromptCacheUnavailableDiagnosticsBodyType.unavailable;
-      default: throw ArgumentError('Unknown PromptCacheUnavailableDiagnosticsBodyType: $value');
+      case 'unavailable':
+        return PromptCacheUnavailableDiagnosticsBodyType.unavailable;
+      default:
+        throw ArgumentError(
+            'Unknown PromptCacheUnavailableDiagnosticsBodyType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case PromptCacheUnavailableDiagnosticsBodyType.unavailable: return 'unavailable';
+      case PromptCacheUnavailableDiagnosticsBodyType.unavailable:
+        return 'unavailable';
     }
   }
 
@@ -132,67 +157,76 @@ enum PromptCacheUnavailableDiagnosticsBodyType {
 
 /// Required enumerated value serialized in the `object` wire field.
 final class PublicDecisionsUsageResponseResourceObject {
-
   final String value;
 
   const PublicDecisionsUsageResponseResourceObject._(this.value);
 
   factory PublicDecisionsUsageResponseResourceObject.fromJson(String value) =>
-    PublicDecisionsUsageResponseResourceObject._(value);
+      PublicDecisionsUsageResponseResourceObject._(value);
 
   static const page = PublicDecisionsUsageResponseResourceObject._('page');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is PublicDecisionsUsageResponseResourceObject && other.value == value;
+  bool operator ==(Object other) =>
+      other is PublicDecisionsUsageResponseResourceObject &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The object type. Always `agent.environment`.
 final class PublicEnvironmentResourceObject {
-
   final String value;
 
   const PublicEnvironmentResourceObject._(this.value);
 
-  factory PublicEnvironmentResourceObject.fromJson(String value) => PublicEnvironmentResourceObject._(value);
+  factory PublicEnvironmentResourceObject.fromJson(String value) =>
+      PublicEnvironmentResourceObject._(value);
 
-  static const agentEnvironment = PublicEnvironmentResourceObject._('agent.environment');
+  static const agentEnvironment =
+      PublicEnvironmentResourceObject._('agent.environment');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PublicEnvironmentResourceObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PublicEnvironmentResourceObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Always `list`.
 final class PublicRoleListResourceObject {
-
   final String value;
 
   const PublicRoleListResourceObject._(this.value);
 
-  factory PublicRoleListResourceObject.fromJson(String value) => PublicRoleListResourceObject._(value);
+  factory PublicRoleListResourceObject.fromJson(String value) =>
+      PublicRoleListResourceObject._(value);
 
   static const list = PublicRoleListResourceObject._('list');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PublicRoleListResourceObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PublicRoleListResourceObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the object. Always `choice`.
@@ -201,14 +235,17 @@ enum QuestionParamChoiceType {
 
   static QuestionParamChoiceType fromJson(String value) {
     switch (value) {
-      case 'choice': return QuestionParamChoiceType.choice;
-      default: throw ArgumentError('Unknown QuestionParamChoiceType: $value');
+      case 'choice':
+        return QuestionParamChoiceType.choice;
+      default:
+        throw ArgumentError('Unknown QuestionParamChoiceType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case QuestionParamChoiceType.choice: return 'choice';
+      case QuestionParamChoiceType.choice:
+        return 'choice';
     }
   }
 
@@ -222,14 +259,17 @@ enum QuestionParamPredicateType {
 
   static QuestionParamPredicateType fromJson(String value) {
     switch (value) {
-      case 'predicate': return QuestionParamPredicateType.predicate;
-      default: throw ArgumentError('Unknown QuestionParamPredicateType: $value');
+      case 'predicate':
+        return QuestionParamPredicateType.predicate;
+      default:
+        throw ArgumentError('Unknown QuestionParamPredicateType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case QuestionParamPredicateType.predicate: return 'predicate';
+      case QuestionParamPredicateType.predicate:
+        return 'predicate';
     }
   }
 
@@ -243,14 +283,17 @@ enum QuestionParamScoreType {
 
   static QuestionParamScoreType fromJson(String value) {
     switch (value) {
-      case 'score': return QuestionParamScoreType.score;
-      default: throw ArgumentError('Unknown QuestionParamScoreType: $value');
+      case 'score':
+        return QuestionParamScoreType.score;
+      default:
+        throw ArgumentError('Unknown QuestionParamScoreType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case QuestionParamScoreType.score: return 'score';
+      case QuestionParamScoreType.score:
+        return 'score';
     }
   }
 
@@ -260,21 +303,24 @@ enum QuestionParamScoreType {
 
 /// The sample rate of the audio. Always `24000`.
 final class RealtimeAudioFormatsPCMAudioFormatRate {
-
   final int value;
 
   const RealtimeAudioFormatsPCMAudioFormatRate._(this.value);
 
-  factory RealtimeAudioFormatsPCMAudioFormatRate.fromJson(int value) => RealtimeAudioFormatsPCMAudioFormatRate._(value);
+  factory RealtimeAudioFormatsPCMAudioFormatRate.fromJson(int value) =>
+      RealtimeAudioFormatsPCMAudioFormatRate._(value);
 
   static const v24000 = RealtimeAudioFormatsPCMAudioFormatRate._(24000);
 
   int toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is RealtimeAudioFormatsPCMAudioFormatRate && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is RealtimeAudioFormatsPCMAudioFormatRate && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

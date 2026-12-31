@@ -6,6 +6,7 @@ part of '../open_ai.dart';
 class EmbeddingsNamespace {
   final ClientConfig _config;
   EmbeddingsNamespace(ClientConfig config) : _config = config;
+
   /// Creates embedding vectors for the supplied text or token input. Provide `model` and `input`, and use
   /// `encoding_format` or `dimensions` to control the returned vectors when the selected model supports those options.
   ///
@@ -27,5 +28,4 @@ class EmbeddingsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

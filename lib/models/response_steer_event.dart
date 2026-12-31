@@ -31,8 +31,10 @@ part of 'response_steer.dart';
 class ResponseSteerEvent implements SdkJsonModel {
   /// The event discriminator. Always `response.steer`.
   final ResponseSteerEventType type;
+
   /// The ID of the response to steer on this WebSocket connection.
   final String previousResponseId;
+
   /// Input to queue for a continuation of the response. Uses the same string or
   /// input-item shape as `response.create.input`, with a non-empty array when
   /// supplying input items.
@@ -43,7 +45,10 @@ class ResponseSteerEvent implements SdkJsonModel {
   /// supported for steering.
   final ResponseSteerInput input;
 
-  const ResponseSteerEvent({required this.type, required this.previousResponseId, required this.input});
+  const ResponseSteerEvent(
+      {required this.type,
+      required this.previousResponseId,
+      required this.input});
 
   ResponseSteerEvent Function({
     ResponseSteerEventType type,
@@ -55,31 +60,47 @@ class ResponseSteerEvent implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? previousResponseId = sdkOmittedValue,
     Object? input = sdkOmittedValue,
-  }) => ResponseSteerEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseSteerEventType,
-    previousResponseId: identical(
-      previousResponseId,
-      sdkOmittedValue,
-    ) ? this.previousResponseId : previousResponseId as String,
-    input: identical(input, sdkOmittedValue) ? this.input : input as ResponseSteerInput,
-  );
+  }) =>
+      ResponseSteerEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseSteerEventType,
+        previousResponseId: identical(
+          previousResponseId,
+          sdkOmittedValue,
+        )
+            ? this.previousResponseId
+            : previousResponseId as String,
+        input: identical(input, sdkOmittedValue)
+            ? this.input
+            : input as ResponseSteerInput,
+      );
 
-  factory ResponseSteerEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ResponseSteerEvent(
-    type: sdkRequired<ResponseSteerEventType>(
-      json['type'] != null ? ResponseSteerEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    previousResponseId: sdkRequired<String>(json['previous_response_id'] as String?, 'previous_response_id'),
-    input: sdkRequired<ResponseSteerInput>(
-      json['input'] != null ? ResponseSteerInput.fromJson(json['input']) : null,
-      'input',
-    ),
-  ), json);
+  factory ResponseSteerEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseSteerEvent(
+            type: sdkRequired<ResponseSteerEventType>(
+              json['type'] != null
+                  ? ResponseSteerEventType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            previousResponseId: sdkRequired<String>(
+                json['previous_response_id'] as String?,
+                'previous_response_id'),
+            input: sdkRequired<ResponseSteerInput>(
+              json['input'] != null
+                  ? ResponseSteerInput.fromJson(json['input'])
+                  : null,
+              'input',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'previous_response_id': previousResponseId,
-    'input': input.toJson(),
-  };
+        'type': type.toJson(),
+        'previous_response_id': previousResponseId,
+        'input': input.toJson(),
+      };
 }

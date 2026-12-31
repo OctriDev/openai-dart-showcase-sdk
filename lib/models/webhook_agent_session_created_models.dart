@@ -8,10 +8,13 @@ part of 'webhook_agent_session_created.dart';
 class WebhookAgentSessionCreated implements SdkJsonModel {
   /// The unique ID of the event.
   final String id;
+
   /// The object type. Always `event`.
   final WebhookAgentSessionEnvelopeObject object;
+
   /// The Unix timestamp, in seconds, when the event was created.
   final int createdAt;
+
   /// The event type. Always `agent.session.created`.
   final WebhookAgentSessionCreatedType type;
   final AgentSessionCreatedPayloadResource data;
@@ -38,37 +41,59 @@ class WebhookAgentSessionCreated implements SdkJsonModel {
     Object? createdAt = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => WebhookAgentSessionCreated(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    object: identical(object, sdkOmittedValue) ? this.object : object as WebhookAgentSessionEnvelopeObject,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int,
-    type: identical(type, sdkOmittedValue) ? this.type : type as WebhookAgentSessionCreatedType,
-    data: identical(data, sdkOmittedValue) ? this.data : data as AgentSessionCreatedPayloadResource,
-  );
+  }) =>
+      WebhookAgentSessionCreated(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as WebhookAgentSessionEnvelopeObject,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as WebhookAgentSessionCreatedType,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as AgentSessionCreatedPayloadResource,
+      );
 
-  factory WebhookAgentSessionCreated.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhookAgentSessionCreated(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    object: sdkRequired<WebhookAgentSessionEnvelopeObject>(
-      json['object'] != null ? WebhookAgentSessionEnvelopeObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    createdAt: sdkRequired<int>((json['created_at'] as num?)?.toInt(), 'created_at'),
-    type: sdkRequired<WebhookAgentSessionCreatedType>(
-      json['type'] != null ? WebhookAgentSessionCreatedType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    data: sdkRequired<AgentSessionCreatedPayloadResource>(
-      json['data'] != null ? AgentSessionCreatedPayloadResource.fromJson(json['data'] as Map<String, dynamic>) : null,
-      'data',
-    ),
-  ), json);
+  factory WebhookAgentSessionCreated.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookAgentSessionCreated(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            object: sdkRequired<WebhookAgentSessionEnvelopeObject>(
+              json['object'] != null
+                  ? WebhookAgentSessionEnvelopeObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            createdAt: sdkRequired<int>(
+                (json['created_at'] as num?)?.toInt(), 'created_at'),
+            type: sdkRequired<WebhookAgentSessionCreatedType>(
+              json['type'] != null
+                  ? WebhookAgentSessionCreatedType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            data: sdkRequired<AgentSessionCreatedPayloadResource>(
+              json['data'] != null
+                  ? AgentSessionCreatedPayloadResource.fromJson(
+                      json['data'] as Map<String, dynamic>)
+                  : null,
+              'data',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'object': object.toJson(),
-    'created_at': createdAt,
-    'type': type.toJson(),
-    'data': data.toJson(),
-  };
+        'id': id,
+        'object': object.toJson(),
+        'created_at': createdAt,
+        'type': type.toJson(),
+        'data': data.toJson(),
+      };
 }

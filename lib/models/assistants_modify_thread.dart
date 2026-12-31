@@ -12,23 +12,30 @@ class ModifyThreadRequestToolResourcesCodeInterpreter implements SdkJsonModel {
 
   const ModifyThreadRequestToolResourcesCodeInterpreter({this.fileIds});
 
-  ModifyThreadRequestToolResourcesCodeInterpreter Function({List<String>? fileIds}) get copyWith => _copyWith;
+  ModifyThreadRequestToolResourcesCodeInterpreter Function(
+      {List<String>? fileIds}) get copyWith => _copyWith;
 
   ModifyThreadRequestToolResourcesCodeInterpreter _copyWith(
-    {Object? fileIds = sdkOmittedValue}
-  ) => ModifyThreadRequestToolResourcesCodeInterpreter(
-    fileIds: identical(fileIds, sdkOmittedValue) ? this.fileIds : fileIds as List<String>?,
-  );
+          {Object? fileIds = sdkOmittedValue}) =>
+      ModifyThreadRequestToolResourcesCodeInterpreter(
+        fileIds: identical(fileIds, sdkOmittedValue)
+            ? this.fileIds
+            : fileIds as List<String>?,
+      );
 
-  factory ModifyThreadRequestToolResourcesCodeInterpreter.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ModifyThreadRequestToolResourcesCodeInterpreter(
-    fileIds: (json['file_ids'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory ModifyThreadRequestToolResourcesCodeInterpreter.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ModifyThreadRequestToolResourcesCodeInterpreter(
+            fileIds:
+                (json['file_ids'] as List?)?.map((e) => e as String).toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (fileIds case final value?) 'file_ids': value,
-  };
+        if (fileIds case final value?) 'file_ids': value,
+      };
 }
 
 /// Optional object value serialized in the `file_search` wire field.
@@ -39,23 +46,31 @@ class ModifyThreadRequestToolResourcesFileSearch implements SdkJsonModel {
 
   const ModifyThreadRequestToolResourcesFileSearch({this.vectorStoreIds});
 
-  ModifyThreadRequestToolResourcesFileSearch Function({List<String>? vectorStoreIds}) get copyWith => _copyWith;
+  ModifyThreadRequestToolResourcesFileSearch Function(
+      {List<String>? vectorStoreIds}) get copyWith => _copyWith;
 
-  ModifyThreadRequestToolResourcesFileSearch _copyWith({
-    Object? vectorStoreIds = sdkOmittedValue
-  }) => ModifyThreadRequestToolResourcesFileSearch(
-    vectorStoreIds: identical(vectorStoreIds, sdkOmittedValue) ? this.vectorStoreIds : vectorStoreIds as List<String>?,
-  );
+  ModifyThreadRequestToolResourcesFileSearch _copyWith(
+          {Object? vectorStoreIds = sdkOmittedValue}) =>
+      ModifyThreadRequestToolResourcesFileSearch(
+        vectorStoreIds: identical(vectorStoreIds, sdkOmittedValue)
+            ? this.vectorStoreIds
+            : vectorStoreIds as List<String>?,
+      );
 
-  factory ModifyThreadRequestToolResourcesFileSearch.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ModifyThreadRequestToolResourcesFileSearch(
-    vectorStoreIds: (json['vector_store_ids'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory ModifyThreadRequestToolResourcesFileSearch.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ModifyThreadRequestToolResourcesFileSearch(
+            vectorStoreIds: (json['vector_store_ids'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (vectorStoreIds case final value?) 'vector_store_ids': value,
-  };
+        if (vectorStoreIds case final value?) 'vector_store_ids': value,
+      };
 }
 
 /// A set of resources that are made available to the assistant's tools in this thread. The resources are specific to
@@ -64,10 +79,12 @@ class ModifyThreadRequestToolResourcesFileSearch implements SdkJsonModel {
 class ModifyThreadRequestToolResources implements SdkJsonModel {
   /// Optional object value serialized in the `code_interpreter` wire field.
   final ModifyThreadRequestToolResourcesCodeInterpreter? codeInterpreter;
+
   /// Optional object value serialized in the `file_search` wire field.
   final ModifyThreadRequestToolResourcesFileSearch? fileSearch;
 
-  const ModifyThreadRequestToolResources({this.codeInterpreter, this.fileSearch});
+  const ModifyThreadRequestToolResources(
+      {this.codeInterpreter, this.fileSearch});
 
   ModifyThreadRequestToolResources Function({
     ModifyThreadRequestToolResourcesCodeInterpreter? codeInterpreter,
@@ -77,32 +94,44 @@ class ModifyThreadRequestToolResources implements SdkJsonModel {
   ModifyThreadRequestToolResources _copyWith({
     Object? codeInterpreter = sdkOmittedValue,
     Object? fileSearch = sdkOmittedValue,
-  }) => ModifyThreadRequestToolResources(
-    codeInterpreter: identical(
-      codeInterpreter,
-      sdkOmittedValue,
-    ) ? this.codeInterpreter : codeInterpreter as ModifyThreadRequestToolResourcesCodeInterpreter?,
-    fileSearch: identical(
-      fileSearch,
-      sdkOmittedValue,
-    ) ? this.fileSearch : fileSearch as ModifyThreadRequestToolResourcesFileSearch?,
-  );
+  }) =>
+      ModifyThreadRequestToolResources(
+        codeInterpreter: identical(
+          codeInterpreter,
+          sdkOmittedValue,
+        )
+            ? this.codeInterpreter
+            : codeInterpreter
+                as ModifyThreadRequestToolResourcesCodeInterpreter?,
+        fileSearch: identical(
+          fileSearch,
+          sdkOmittedValue,
+        )
+            ? this.fileSearch
+            : fileSearch as ModifyThreadRequestToolResourcesFileSearch?,
+      );
 
-  factory ModifyThreadRequestToolResources.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ModifyThreadRequestToolResources(
-    codeInterpreter: json['code_interpreter'] != null ? ModifyThreadRequestToolResourcesCodeInterpreter.fromJson(
-      json['code_interpreter'] as Map<String, dynamic>
-    ) : null,
-    fileSearch: json['file_search'] != null ? ModifyThreadRequestToolResourcesFileSearch.fromJson(
-      json['file_search'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ModifyThreadRequestToolResources.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ModifyThreadRequestToolResources(
+            codeInterpreter: json['code_interpreter'] != null
+                ? ModifyThreadRequestToolResourcesCodeInterpreter.fromJson(
+                    json['code_interpreter'] as Map<String, dynamic>)
+                : null,
+            fileSearch: json['file_search'] != null
+                ? ModifyThreadRequestToolResourcesFileSearch.fromJson(
+                    json['file_search'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (codeInterpreter case final value?) 'code_interpreter': value.toJson(),
-    if (fileSearch case final value?) 'file_search': value.toJson(),
-  };
+        if (codeInterpreter case final value?)
+          'code_interpreter': value.toJson(),
+        if (fileSearch case final value?) 'file_search': value.toJson(),
+      };
 }
 
 /// Typed representation of the `ModifyThreadRequest` API schema.
@@ -111,16 +140,19 @@ class ModifyThreadRequest implements SdkJsonModel {
   /// the type of tool. For example, the `code_interpreter` tool requires a list of file IDs, while the `file_search`
   /// tool requires a list of vector store IDs.
   final ModifyThreadRequestToolResources? toolResources;
+
   /// Set of 16 key-value pairs that can be attached to an object. This can be
   /// useful for storing additional information about the object in a structured
   /// format, and querying for objects via API or the dashboard.
   /// Keys are strings with a maximum length of 64 characters. Values are strings
   /// with a maximum length of 512 characters.
   final Map<String, dynamic>? metadata;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const ModifyThreadRequest({this.toolResources, this.metadata, this.clear = const {}});
+  const ModifyThreadRequest(
+      {this.toolResources, this.metadata, this.clear = const {}});
 
   ModifyThreadRequest Function({
     ModifyThreadRequestToolResources? toolResources,
@@ -130,26 +162,37 @@ class ModifyThreadRequest implements SdkJsonModel {
   ModifyThreadRequest _copyWith({
     Object? toolResources = sdkOmittedValue,
     Object? metadata = sdkOmittedValue,
-  }) => ModifyThreadRequest(
-    toolResources: identical(
-      toolResources,
-      sdkOmittedValue,
-    ) ? this.toolResources : toolResources as ModifyThreadRequestToolResources?,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as Map<String, dynamic>?,
-    clear: clear,
-  );
+  }) =>
+      ModifyThreadRequest(
+        toolResources: identical(
+          toolResources,
+          sdkOmittedValue,
+        )
+            ? this.toolResources
+            : toolResources as ModifyThreadRequestToolResources?,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as Map<String, dynamic>?,
+        clear: clear,
+      );
 
-  factory ModifyThreadRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ModifyThreadRequest(
-    toolResources: json['tool_resources'] != null ? ModifyThreadRequestToolResources.fromJson(
-      json['tool_resources'] as Map<String, dynamic>
-    ) : null,
-    metadata: json['metadata'] == null ? null : json['metadata'] as Map<String, dynamic>,
-  ), json);
+  factory ModifyThreadRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ModifyThreadRequest(
+            toolResources: json['tool_resources'] != null
+                ? ModifyThreadRequestToolResources.fromJson(
+                    json['tool_resources'] as Map<String, dynamic>)
+                : null,
+            metadata: json['metadata'] == null
+                ? null
+                : json['metadata'] as Map<String, dynamic>,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'tool_resources', 'metadata'}),
-    if (toolResources case final value?) 'tool_resources': value.toJson(),
-    if (metadata case final value?) 'metadata': value,
-  };
+        ...sdkClearedFields(clear, const {'tool_resources', 'metadata'}),
+        if (toolResources case final value?) 'tool_resources': value.toJson(),
+        if (metadata case final value?) 'metadata': value,
+      };
 }

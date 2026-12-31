@@ -9,10 +9,13 @@ part of 'beta_response.dart';
 class BetaResponseInjectCreatedEvent implements SdkJsonModel {
   /// The event discriminator. Always `response.inject.created`.
   final BetaResponseInjectCreatedEventType type;
+
   /// The ID of the response that accepted the input.
   final String responseId;
+
   /// The sequence number for this event.
   final int sequenceNumber;
+
   /// The multiplexed WebSocket stream that emitted the event. This field is
   /// present only when WebSocket multiplexing is enabled separately.
   final String? streamId;
@@ -36,29 +39,45 @@ class BetaResponseInjectCreatedEvent implements SdkJsonModel {
     Object? responseId = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
     Object? streamId = sdkOmittedValue,
-  }) => BetaResponseInjectCreatedEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaResponseInjectCreatedEventType,
-    responseId: identical(responseId, sdkOmittedValue) ? this.responseId : responseId as String,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-    streamId: identical(streamId, sdkOmittedValue) ? this.streamId : streamId as String?,
-  );
+  }) =>
+      BetaResponseInjectCreatedEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaResponseInjectCreatedEventType,
+        responseId: identical(responseId, sdkOmittedValue)
+            ? this.responseId
+            : responseId as String,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+        streamId: identical(streamId, sdkOmittedValue)
+            ? this.streamId
+            : streamId as String?,
+      );
 
   factory BetaResponseInjectCreatedEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaResponseInjectCreatedEvent(
-    type: sdkRequired<BetaResponseInjectCreatedEventType>(
-      json['type'] != null ? BetaResponseInjectCreatedEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    responseId: sdkRequired<String>(json['response_id'] as String?, 'response_id'),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-    streamId: json['stream_id'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          BetaResponseInjectCreatedEvent(
+            type: sdkRequired<BetaResponseInjectCreatedEventType>(
+              json['type'] != null
+                  ? BetaResponseInjectCreatedEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            responseId: sdkRequired<String>(
+                json['response_id'] as String?, 'response_id'),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+            streamId: json['stream_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'response_id': responseId,
-    'sequence_number': sequenceNumber,
-    if (streamId case final value?) 'stream_id': value,
-  };
+        'type': type.toJson(),
+        'response_id': responseId,
+        'sequence_number': sequenceNumber,
+        if (streamId case final value?) 'stream_id': value,
+      };
 }

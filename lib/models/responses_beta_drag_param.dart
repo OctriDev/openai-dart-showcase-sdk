@@ -8,6 +8,7 @@ part of 'responses_beta.dart';
 class BetaDragParam implements SdkJsonModel {
   /// Specifies the event type. For a drag action, this property is always set to `drag`.
   final BetaDragParamType type;
+
   /// An array of coordinates representing the path of the drag action. Coordinates will appear as an array of objects,
   /// eg
   /// ```
@@ -17,12 +18,18 @@ class BetaDragParam implements SdkJsonModel {
   /// ]
   /// ```
   final List<BetaCoordParam> path;
+
   /// The keys being held while dragging the mouse.
   final List<String>? keys;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const BetaDragParam({required this.type, required this.path, this.keys, this.clear = const {}});
+  const BetaDragParam(
+      {required this.type,
+      required this.path,
+      this.keys,
+      this.clear = const {}});
 
   BetaDragParam Function({
     BetaDragParamType type,
@@ -34,30 +41,43 @@ class BetaDragParam implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? path = sdkOmittedValue,
     Object? keys = sdkOmittedValue,
-  }) => BetaDragParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaDragParamType,
-    path: identical(path, sdkOmittedValue) ? this.path : path as List<BetaCoordParam>,
-    keys: identical(keys, sdkOmittedValue) ? this.keys : keys as List<String>?,
-    clear: clear,
-  );
+  }) =>
+      BetaDragParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaDragParamType,
+        path: identical(path, sdkOmittedValue)
+            ? this.path
+            : path as List<BetaCoordParam>,
+        keys: identical(keys, sdkOmittedValue)
+            ? this.keys
+            : keys as List<String>?,
+        clear: clear,
+      );
 
-  factory BetaDragParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaDragParam(
-    type: sdkRequired<BetaDragParamType>(
-      json['type'] != null ? BetaDragParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    path: sdkRequired<List<BetaCoordParam>>(
-      (json['path'] as List?)?.map((e) => BetaCoordParam.fromJson(e as Map<String, dynamic>)).toList(),
-      'path',
-    ),
-    keys: (json['keys'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory BetaDragParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      BetaDragParam(
+        type: sdkRequired<BetaDragParamType>(
+          json['type'] != null
+              ? BetaDragParamType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+        path: sdkRequired<List<BetaCoordParam>>(
+          (json['path'] as List?)
+              ?.map((e) => BetaCoordParam.fromJson(e as Map<String, dynamic>))
+              .toList(),
+          'path',
+        ),
+        keys: (json['keys'] as List?)?.map((e) => e as String).toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'keys'}),
-    'type': type.toJson(),
-    'path': path.map((item) => item.toJson()).toList(),
-    if (keys case final value?) 'keys': value,
-  };
+        ...sdkClearedFields(clear, const {'keys'}),
+        'type': type.toJson(),
+        'path': path.map((item) => item.toJson()).toList(),
+        if (keys case final value?) 'keys': value,
+      };
 }

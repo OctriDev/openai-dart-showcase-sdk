@@ -8,12 +8,16 @@ part of 'evals_eval.dart';
 class EvalGraderStringCheck implements SdkJsonModel {
   /// The object type, which is always `string_check`.
   final GraderStringCheckType type;
+
   /// The name of the grader.
   final String name;
+
   /// The input text. This may include template strings.
   final String input;
+
   /// The reference text. This may include template strings.
   final String reference;
+
   /// The string check operation to perform. One of `eq`, `ne`, `like`, or `ilike`.
   final GraderStringCheckOperation operation;
 
@@ -39,34 +43,50 @@ class EvalGraderStringCheck implements SdkJsonModel {
     Object? input = sdkOmittedValue,
     Object? reference = sdkOmittedValue,
     Object? operation = sdkOmittedValue,
-  }) => EvalGraderStringCheck(
-    type: identical(type, sdkOmittedValue) ? this.type : type as GraderStringCheckType,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    input: identical(input, sdkOmittedValue) ? this.input : input as String,
-    reference: identical(reference, sdkOmittedValue) ? this.reference : reference as String,
-    operation: identical(operation, sdkOmittedValue) ? this.operation : operation as GraderStringCheckOperation,
-  );
+  }) =>
+      EvalGraderStringCheck(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as GraderStringCheckType,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        input: identical(input, sdkOmittedValue) ? this.input : input as String,
+        reference: identical(reference, sdkOmittedValue)
+            ? this.reference
+            : reference as String,
+        operation: identical(operation, sdkOmittedValue)
+            ? this.operation
+            : operation as GraderStringCheckOperation,
+      );
 
-  factory EvalGraderStringCheck.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(EvalGraderStringCheck(
-    type: sdkRequired<GraderStringCheckType>(
-      json['type'] != null ? GraderStringCheckType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    input: sdkRequired<String>(json['input'] as String?, 'input'),
-    reference: sdkRequired<String>(json['reference'] as String?, 'reference'),
-    operation: sdkRequired<GraderStringCheckOperation>(
-      json['operation'] != null ? GraderStringCheckOperation.fromJson(json['operation'] as String) : null,
-      'operation',
-    ),
-  ), json);
+  factory EvalGraderStringCheck.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          EvalGraderStringCheck(
+            type: sdkRequired<GraderStringCheckType>(
+              json['type'] != null
+                  ? GraderStringCheckType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            input: sdkRequired<String>(json['input'] as String?, 'input'),
+            reference:
+                sdkRequired<String>(json['reference'] as String?, 'reference'),
+            operation: sdkRequired<GraderStringCheckOperation>(
+              json['operation'] != null
+                  ? GraderStringCheckOperation.fromJson(
+                      json['operation'] as String)
+                  : null,
+              'operation',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'name': name,
-    'input': input,
-    'reference': reference,
-    'operation': operation.toJson(),
-  };
+        'type': type.toJson(),
+        'name': name,
+        'input': input,
+        'reference': reference,
+        'operation': operation.toJson(),
+      };
 }

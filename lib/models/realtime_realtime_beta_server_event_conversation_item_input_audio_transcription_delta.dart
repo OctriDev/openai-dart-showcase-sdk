@@ -5,17 +5,24 @@ part of 'realtime_realtime_beta_server.dart';
 
 // realtime_realtime_beta_server domain models
 /// Returned when the text value of an input audio transcription content part is updated.
-class RealtimeBetaServerEventConversationItemInputAudioTranscriptionDelta implements SdkJsonModel {
+class RealtimeBetaServerEventConversationItemInputAudioTranscriptionDelta
+    implements SdkJsonModel {
   /// The unique ID of the server event.
   final String eventId;
+
   /// The event type, must be `conversation.item.input_audio_transcription.delta`.
-  final RealtimeBetaServerEventConversationItemInputAudioTranscriptionDeltaType type;
+  final RealtimeBetaServerEventConversationItemInputAudioTranscriptionDeltaType
+      type;
+
   /// The ID of the item.
   final String itemId;
+
   /// The index of the content part in the item's content array.
   final int? contentIndex;
+
   /// The text delta.
   final String? delta;
+
   /// The log probabilities of the transcription.
   final List<LogProbProperties>? logprobs;
 
@@ -30,54 +37,80 @@ class RealtimeBetaServerEventConversationItemInputAudioTranscriptionDelta implem
 
   RealtimeBetaServerEventConversationItemInputAudioTranscriptionDelta Function({
     String eventId,
-    RealtimeBetaServerEventConversationItemInputAudioTranscriptionDeltaType type,
+    RealtimeBetaServerEventConversationItemInputAudioTranscriptionDeltaType
+        type,
     String itemId,
     int? contentIndex,
     String? delta,
     List<LogProbProperties>? logprobs,
   }) get copyWith => _copyWith;
 
-  RealtimeBetaServerEventConversationItemInputAudioTranscriptionDelta _copyWith({
+  RealtimeBetaServerEventConversationItemInputAudioTranscriptionDelta
+      _copyWith({
     Object? eventId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? itemId = sdkOmittedValue,
     Object? contentIndex = sdkOmittedValue,
     Object? delta = sdkOmittedValue,
     Object? logprobs = sdkOmittedValue,
-  }) => RealtimeBetaServerEventConversationItemInputAudioTranscriptionDelta(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String,
-    type: identical(
-      type,
-      sdkOmittedValue,
-    ) ? this.type : type as RealtimeBetaServerEventConversationItemInputAudioTranscriptionDeltaType,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    contentIndex: identical(contentIndex, sdkOmittedValue) ? this.contentIndex : contentIndex as int?,
-    delta: identical(delta, sdkOmittedValue) ? this.delta : delta as String?,
-    logprobs: identical(logprobs, sdkOmittedValue) ? this.logprobs : logprobs as List<LogProbProperties>?,
-  );
+  }) =>
+          RealtimeBetaServerEventConversationItemInputAudioTranscriptionDelta(
+            eventId: identical(eventId, sdkOmittedValue)
+                ? this.eventId
+                : eventId as String,
+            type: identical(
+              type,
+              sdkOmittedValue,
+            )
+                ? this.type
+                : type
+                    as RealtimeBetaServerEventConversationItemInputAudioTranscriptionDeltaType,
+            itemId: identical(itemId, sdkOmittedValue)
+                ? this.itemId
+                : itemId as String,
+            contentIndex: identical(contentIndex, sdkOmittedValue)
+                ? this.contentIndex
+                : contentIndex as int?,
+            delta: identical(delta, sdkOmittedValue)
+                ? this.delta
+                : delta as String?,
+            logprobs: identical(logprobs, sdkOmittedValue)
+                ? this.logprobs
+                : logprobs as List<LogProbProperties>?,
+          );
 
-  factory RealtimeBetaServerEventConversationItemInputAudioTranscriptionDelta.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeBetaServerEventConversationItemInputAudioTranscriptionDelta(
-    eventId: sdkRequired<String>(json['event_id'] as String?, 'event_id'),
-    type: sdkRequired<RealtimeBetaServerEventConversationItemInputAudioTranscriptionDeltaType>(
-      json['type'] != null
-        ? RealtimeBetaServerEventConversationItemInputAudioTranscriptionDeltaType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    contentIndex: (json['content_index'] as num?)?.toInt(),
-    delta: json['delta'] as String?,
-    logprobs: (json['logprobs'] as List?)?.map((e) => LogProbProperties.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory RealtimeBetaServerEventConversationItemInputAudioTranscriptionDelta.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeBetaServerEventConversationItemInputAudioTranscriptionDelta(
+            eventId:
+                sdkRequired<String>(json['event_id'] as String?, 'event_id'),
+            type: sdkRequired<
+                RealtimeBetaServerEventConversationItemInputAudioTranscriptionDeltaType>(
+              json['type'] != null
+                  ? RealtimeBetaServerEventConversationItemInputAudioTranscriptionDeltaType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            contentIndex: (json['content_index'] as num?)?.toInt(),
+            delta: json['delta'] as String?,
+            logprobs: (json['logprobs'] as List?)
+                ?.map((e) =>
+                    LogProbProperties.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event_id': eventId,
-    'type': type.toJson(),
-    'item_id': itemId,
-    if (contentIndex case final value?) 'content_index': value,
-    if (delta case final value?) 'delta': value,
-    if (logprobs case final value?) 'logprobs': value.map((item) => item.toJson()).toList(),
-  };
+        'event_id': eventId,
+        'type': type.toJson(),
+        'item_id': itemId,
+        if (contentIndex case final value?) 'content_index': value,
+        if (delta case final value?) 'delta': value,
+        if (logprobs case final value?)
+          'logprobs': value.map((item) => item.toJson()).toList(),
+      };
 }

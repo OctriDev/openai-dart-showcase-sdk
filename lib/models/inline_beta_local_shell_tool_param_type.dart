@@ -10,14 +10,17 @@ enum BetaLocalShellToolParamType {
 
   static BetaLocalShellToolParamType fromJson(String value) {
     switch (value) {
-      case 'local_shell': return BetaLocalShellToolParamType.localShell;
-      default: throw ArgumentError('Unknown BetaLocalShellToolParamType: $value');
+      case 'local_shell':
+        return BetaLocalShellToolParamType.localShell;
+      default:
+        throw ArgumentError('Unknown BetaLocalShellToolParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaLocalShellToolParamType.localShell: return 'local_shell';
+      case BetaLocalShellToolParamType.localShell:
+        return 'local_shell';
     }
   }
 
@@ -31,14 +34,17 @@ enum BetaMCPApprovalRequestType {
 
   static BetaMCPApprovalRequestType fromJson(String value) {
     switch (value) {
-      case 'mcp_approval_request': return BetaMCPApprovalRequestType.mcpApprovalRequest;
-      default: throw ArgumentError('Unknown BetaMCPApprovalRequestType: $value');
+      case 'mcp_approval_request':
+        return BetaMCPApprovalRequestType.mcpApprovalRequest;
+      default:
+        throw ArgumentError('Unknown BetaMCPApprovalRequestType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaMCPApprovalRequestType.mcpApprovalRequest: return 'mcp_approval_request';
+      case BetaMCPApprovalRequestType.mcpApprovalRequest:
+        return 'mcp_approval_request';
     }
   }
 
@@ -52,14 +58,17 @@ enum BetaMCPApprovalResponseType {
 
   static BetaMCPApprovalResponseType fromJson(String value) {
     switch (value) {
-      case 'mcp_approval_response': return BetaMCPApprovalResponseType.mcpApprovalResponse;
-      default: throw ArgumentError('Unknown BetaMCPApprovalResponseType: $value');
+      case 'mcp_approval_response':
+        return BetaMCPApprovalResponseType.mcpApprovalResponse;
+      default:
+        throw ArgumentError('Unknown BetaMCPApprovalResponseType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaMCPApprovalResponseType.mcpApprovalResponse: return 'mcp_approval_response';
+      case BetaMCPApprovalResponseType.mcpApprovalResponse:
+        return 'mcp_approval_response';
     }
   }
 
@@ -73,14 +82,18 @@ enum BetaMCPApprovalResponseResourceType {
 
   static BetaMCPApprovalResponseResourceType fromJson(String value) {
     switch (value) {
-      case 'mcp_approval_response': return BetaMCPApprovalResponseResourceType.mcpApprovalResponse;
-      default: throw ArgumentError('Unknown BetaMCPApprovalResponseResourceType: $value');
+      case 'mcp_approval_response':
+        return BetaMCPApprovalResponseResourceType.mcpApprovalResponse;
+      default:
+        throw ArgumentError(
+            'Unknown BetaMCPApprovalResponseResourceType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaMCPApprovalResponseResourceType.mcpApprovalResponse: return 'mcp_approval_response';
+      case BetaMCPApprovalResponseResourceType.mcpApprovalResponse:
+        return 'mcp_approval_response';
     }
   }
 
@@ -94,14 +107,17 @@ enum BetaMCPListToolsType {
 
   static BetaMCPListToolsType fromJson(String value) {
     switch (value) {
-      case 'mcp_list_tools': return BetaMCPListToolsType.mcpListTools;
-      default: throw ArgumentError('Unknown BetaMCPListToolsType: $value');
+      case 'mcp_list_tools':
+        return BetaMCPListToolsType.mcpListTools;
+      default:
+        throw ArgumentError('Unknown BetaMCPListToolsType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaMCPListToolsType.mcpListTools: return 'mcp_list_tools';
+      case BetaMCPListToolsType.mcpListTools:
+        return 'mcp_list_tools';
     }
   }
 
@@ -115,14 +131,17 @@ enum BetaMCPProtocolErrorType {
 
   static BetaMCPProtocolErrorType fromJson(String value) {
     switch (value) {
-      case 'mcp_protocol_error': return BetaMCPProtocolErrorType.mcpProtocolError;
-      default: throw ArgumentError('Unknown BetaMCPProtocolErrorType: $value');
+      case 'mcp_protocol_error':
+        return BetaMCPProtocolErrorType.mcpProtocolError;
+      default:
+        throw ArgumentError('Unknown BetaMCPProtocolErrorType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaMCPProtocolErrorType.mcpProtocolError: return 'mcp_protocol_error';
+      case BetaMCPProtocolErrorType.mcpProtocolError:
+        return 'mcp_protocol_error';
     }
   }
 
@@ -146,30 +165,39 @@ enum BetaMCPProtocolErrorType {
 /// - Outlook Email: `connector_outlookemail`
 /// - SharePoint: `connector_sharepoint`
 final class BetaMCPToolConnectorId {
-
   final String value;
 
   const BetaMCPToolConnectorId._(this.value);
 
-  factory BetaMCPToolConnectorId.fromJson(String value) => BetaMCPToolConnectorId._(value);
+  factory BetaMCPToolConnectorId.fromJson(String value) =>
+      BetaMCPToolConnectorId._(value);
 
   static const connectorDropbox = BetaMCPToolConnectorId._('connector_dropbox');
   static const connectorGmail = BetaMCPToolConnectorId._('connector_gmail');
-  static const connectorGooglecalendar = BetaMCPToolConnectorId._('connector_googlecalendar');
-  static const connectorGoogledrive = BetaMCPToolConnectorId._('connector_googledrive');
-  static const connectorMicrosoftteams = BetaMCPToolConnectorId._('connector_microsoftteams');
-  static const connectorOutlookcalendar = BetaMCPToolConnectorId._('connector_outlookcalendar');
-  static const connectorOutlookemail = BetaMCPToolConnectorId._('connector_outlookemail');
-  static const connectorSharepoint = BetaMCPToolConnectorId._('connector_sharepoint');
+  static const connectorGooglecalendar =
+      BetaMCPToolConnectorId._('connector_googlecalendar');
+  static const connectorGoogledrive =
+      BetaMCPToolConnectorId._('connector_googledrive');
+  static const connectorMicrosoftteams =
+      BetaMCPToolConnectorId._('connector_microsoftteams');
+  static const connectorOutlookcalendar =
+      BetaMCPToolConnectorId._('connector_outlookcalendar');
+  static const connectorOutlookemail =
+      BetaMCPToolConnectorId._('connector_outlookemail');
+  static const connectorSharepoint =
+      BetaMCPToolConnectorId._('connector_sharepoint');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaMCPToolConnectorId && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaMCPToolConnectorId && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the MCP tool. Always `mcp`.
@@ -178,14 +206,17 @@ enum BetaMCPToolType {
 
   static BetaMCPToolType fromJson(String value) {
     switch (value) {
-      case 'mcp': return BetaMCPToolType.mcp;
-      default: throw ArgumentError('Unknown BetaMCPToolType: $value');
+      case 'mcp':
+        return BetaMCPToolType.mcp;
+      default:
+        throw ArgumentError('Unknown BetaMCPToolType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaMCPToolType.mcp: return 'mcp';
+      case BetaMCPToolType.mcp:
+        return 'mcp';
     }
   }
 
@@ -199,14 +230,17 @@ enum BetaMCPToolCallType {
 
   static BetaMCPToolCallType fromJson(String value) {
     switch (value) {
-      case 'mcp_call': return BetaMCPToolCallType.mcpCall;
-      default: throw ArgumentError('Unknown BetaMCPToolCallType: $value');
+      case 'mcp_call':
+        return BetaMCPToolCallType.mcpCall;
+      default:
+        throw ArgumentError('Unknown BetaMCPToolCallType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaMCPToolCallType.mcpCall: return 'mcp_call';
+      case BetaMCPToolCallType.mcpCall:
+        return 'mcp_call';
     }
   }
 
@@ -220,14 +254,17 @@ enum BetaMCPToolExecutionErrorType {
 
   static BetaMCPToolExecutionErrorType fromJson(String value) {
     switch (value) {
-      case 'mcp_tool_execution_error': return BetaMCPToolExecutionErrorType.mcpToolExecutionError;
-      default: throw ArgumentError('Unknown BetaMCPToolExecutionErrorType: $value');
+      case 'mcp_tool_execution_error':
+        return BetaMCPToolExecutionErrorType.mcpToolExecutionError;
+      default:
+        throw ArgumentError('Unknown BetaMCPToolExecutionErrorType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaMCPToolExecutionErrorType.mcpToolExecutionError: return 'mcp_tool_execution_error';
+      case BetaMCPToolExecutionErrorType.mcpToolExecutionError:
+        return 'mcp_tool_execution_error';
     }
   }
 
@@ -239,26 +276,31 @@ enum BetaMCPToolExecutionErrorType {
 /// `never`. When set to `always`, all tools will require approval. When
 /// set to `never`, all tools will not require approval.
 final class BetaMCPToolRequireApprovalMCPToolApprovalSetting {
-
   final String value;
 
   const BetaMCPToolRequireApprovalMCPToolApprovalSetting._(this.value);
 
-  factory BetaMCPToolRequireApprovalMCPToolApprovalSetting.fromJson(String value) =>
-    BetaMCPToolRequireApprovalMCPToolApprovalSetting._(value);
+  factory BetaMCPToolRequireApprovalMCPToolApprovalSetting.fromJson(
+          String value) =>
+      BetaMCPToolRequireApprovalMCPToolApprovalSetting._(value);
 
-  static const always = BetaMCPToolRequireApprovalMCPToolApprovalSetting._('always');
-  static const never = BetaMCPToolRequireApprovalMCPToolApprovalSetting._('never');
+  static const always =
+      BetaMCPToolRequireApprovalMCPToolApprovalSetting._('always');
+  static const never =
+      BetaMCPToolRequireApprovalMCPToolApprovalSetting._('never');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is BetaMCPToolRequireApprovalMCPToolApprovalSetting && other.value == value;
+  bool operator ==(Object other) =>
+      other is BetaMCPToolRequireApprovalMCPToolApprovalSetting &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the message. Always set to `message`.
@@ -267,14 +309,17 @@ enum BetaMessageType {
 
   static BetaMessageType fromJson(String value) {
     switch (value) {
-      case 'message': return BetaMessageType.message;
-      default: throw ArgumentError('Unknown BetaMessageType: $value');
+      case 'message':
+        return BetaMessageType.message;
+      default:
+        throw ArgumentError('Unknown BetaMessageType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaMessageType.message: return 'message';
+      case BetaMessageType.message:
+        return 'message';
     }
   }
 

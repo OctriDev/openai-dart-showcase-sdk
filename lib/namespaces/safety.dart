@@ -6,19 +6,21 @@ part of '../open_ai.dart';
 class SafetyNamespace {
   final ClientConfig _config;
   SafetyNamespace(ClientConfig config) : _config = config;
+
   /// Retrieves a safety case by its identifier. Use `id` to specify the safety case you want to inspect; it can contain
   /// at most 128 characters.
   ///
   /// Get a safety case by ID.
   Future<SafetyCaseResource> retrieveCase(
       {required String id, RequestOptions? requestOptions}) async {
-    return safety_methods.retrieveSafetyCase(_config, id: id, requestOptions: requestOptions);
+    return safety_methods.retrieveSafetyCase(_config,
+        id: id, requestOptions: requestOptions);
   }
 
   /// Get a safety alert belonging to the authenticated API project.
   Future<SafetyAlertResource> retrieveAlert(
       {required String id, RequestOptions? requestOptions}) async {
-    return safety_methods.retrieveSafetyAlert(_config, id: id, requestOptions: requestOptions);
+    return safety_methods.retrieveSafetyAlert(_config,
+        id: id, requestOptions: requestOptions);
   }
-
 }

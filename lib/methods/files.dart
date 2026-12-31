@@ -35,17 +35,19 @@ Future<ListFilesResponse> listFiles(ClientConfig config,
             'after': after
           },
           operationId: 'listFiles',
-          fromJsonRaw: (value) => ListFilesResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListFilesResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Lists uploaded files, with optional filtering, sorting, and cursor-based pagination. Use `purpose` to filter the
 /// results, and use `after` with the last file ID from a page to retrieve the next page.
@@ -61,29 +63,32 @@ Future<ListFilesResponse> listFiles(ClientConfig config,
 ///   your place in the list. For instance, if you make a list request and receive
 ///   100 objects, ending with obj_foo, your subsequent call can include
 ///   after=obj_foo in order to fetch the next page of the list.
-Stream<OpenAIFile> listFilesPaginated(
-  ClientConfig config,
-  {String? purpose, int? limit, ListFilesOrder? order, String? after, RequestOptions? requestOptions}
-) async* {
-  await for (
-    final sdkPage in listFilesPages(
-      config,
-      purpose: purpose,
-      limit: limit,
-      order: order,
-      after: after,
-      requestOptions: requestOptions,
-    )
-  ) {
+Stream<OpenAIFile> listFilesPaginated(ClientConfig config,
+    {String? purpose,
+    int? limit,
+    ListFilesOrder? order,
+    String? after,
+    RequestOptions? requestOptions}) async* {
+  await for (final sdkPage in listFilesPages(
+    config,
+    purpose: purpose,
+    limit: limit,
+    order: order,
+    after: after,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listFilesPaginated], each with the answer it came in.
 Stream<SdkPage<ListFilesResponse, OpenAIFile>> listFilesPages(
-  ClientConfig config,
-  {String? purpose, int? limit, ListFilesOrder? order, String? after, RequestOptions? requestOptions}
-) async* {
+    ClientConfig config,
+    {String? purpose,
+    int? limit,
+    ListFilesOrder? order,
+    String? after,
+    RequestOptions? requestOptions}) async* {
   var sdkCursor = after;
   while (true) {
     final sdkPage = await listFiles(
@@ -103,7 +108,6 @@ Stream<SdkPage<ListFilesResponse, OpenAIFile>> listFilesPages(
     sdkCursor = sdkNext;
   }
 }
-
 
 /// Uploads a file for use across supported API endpoints. Send the file and its `purpose` as multipart form data, and
 /// use `expires_after` when you want to set an expiration policy. File uploads are limited to 512 MB per file and 2.5
@@ -145,20 +149,24 @@ Future<OpenAIFile> createFile(ClientConfig config,
           body: {
             'file': file,
             'purpose': purpose,
-            'expires_after': SdkMultipartPart(SdkUtils.optional(expiresAfter), contentType: 'application/json')
+            'expires_after': SdkMultipartPart(SdkUtils.optional(expiresAfter),
+                contentType: 'application/json')
           },
           contentType: 'multipart/form-data',
           operationId: 'createFile',
-          fromJsonRaw: (value) => OpenAIFile.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              OpenAIFile.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Deletes a file and removes it from all vector stores. Use `file_id` to identify the file to remove.
 ///
@@ -171,15 +179,15 @@ Future<DeleteFileResponse> deleteFile(ClientConfig config,
           'DELETE', '/files/${SdkUtils.pathSegment('file_id', fileId)}',
           config: config,
           operationId: 'deleteFile',
-          fromJsonRaw: (value) => DeleteFileResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DeleteFileResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Retrieves metadata for a specific uploaded file. Use `file_id` to identify the file whose purpose, size, status, and
 /// timestamps you need.
@@ -193,15 +201,15 @@ Future<OpenAIFile> retrieveFile(ClientConfig config,
           'GET', '/files/${SdkUtils.pathSegment('file_id', fileId)}',
           config: config,
           operationId: 'retrieveFile',
-          fromJsonRaw: (value) => OpenAIFile.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              OpenAIFile.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Retrieves the contents of a specific uploaded file. Use `file_id` to identify the file, and note that some file
 /// purposes or account permissions do not allow downloads.
@@ -218,10 +226,10 @@ Future<List<int>> downloadFile(ClientConfig config,
           operationId: 'downloadFile',
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

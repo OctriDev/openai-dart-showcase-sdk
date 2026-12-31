@@ -6,11 +6,13 @@ part of '../open_ai.dart';
 class RealtimeNamespace {
   final ClientConfig _config;
   RealtimeNamespace(ClientConfig config) : _config = config;
+
   /// Create a new Realtime API call over WebRTC and receive the SDP answer needed to complete the peer connection.
   Future<String> createCall(
       {required CreateRealtimeCallBody body,
       RequestOptions? requestOptions}) async {
-    return realtime_methods.createRealtimeCall(_config, body: body, requestOptions: requestOptions);
+    return realtime_methods.createRealtimeCall(_config,
+        body: body, requestOptions: requestOptions);
   }
 
   /// Accepts an incoming SIP call and configures the Realtime session that handles it. Set `type` to `realtime` and
@@ -21,7 +23,8 @@ class RealtimeNamespace {
   Future<void> acceptCall(
       {required String callId,
       required RealtimeSessionCreateRequestGAType type,
-      List<RealtimeSessionCreateRequestGAOutputModalitiesItem>? outputModalities,
+      List<RealtimeSessionCreateRequestGAOutputModalitiesItem>?
+          outputModalities,
       String? model,
       String? instructions,
       RealtimeSessionCreateRequestGAAudio? audio,
@@ -59,7 +62,8 @@ class RealtimeNamespace {
   /// End an active Realtime API call, whether it was initiated over SIP or WebRTC.
   Future<void> hangupCall(
       {required String callId, RequestOptions? requestOptions}) async {
-    return realtime_methods.hangupRealtimeCall(_config, callId: callId, requestOptions: requestOptions);
+    return realtime_methods.hangupRealtimeCall(_config,
+        callId: callId, requestOptions: requestOptions);
   }
 
   /// Transfer an active SIP call to a new destination using the SIP REFER verb.
@@ -122,14 +126,16 @@ class RealtimeNamespace {
       VoiceIdsOrCustomVoice? voice,
       String? inputAudioFormat,
       String? outputAudioFormat,
-      RealtimeSessionCreateRequestInputAudioTranscription? inputAudioTranscription,
+      RealtimeSessionCreateRequestInputAudioTranscription?
+          inputAudioTranscription,
       double? speed,
       RealtimeSessionCreateRequestTracing? tracing,
       RealtimeSessionCreateRequestTurnDetection? turnDetection,
       List<RealtimeSessionCreateRequestToolsItem>? tools,
       String? toolChoice,
       double? temperature,
-      RealtimeSessionCreateRequestMaxResponseOutputTokens? maxResponseOutputTokens,
+      RealtimeSessionCreateRequestMaxResponseOutputTokens?
+          maxResponseOutputTokens,
       RealtimeTruncation? truncation,
       Prompt? prompt,
       RequestOptions? requestOptions}) async {
@@ -160,14 +166,15 @@ class RealtimeNamespace {
   /// event. It responds with a session object, plus a `client_secret` key which contains a usable ephemeral API token
   /// that can be used to authenticate browser clients for the Realtime API. Returns the created Realtime transcription
   /// session object, plus an ephemeral key.
-  Future<RealtimeTranscriptionSessionCreateResponse>
-      createTranscriptionSession(
-          {RealtimeTranscriptionSessionCreateRequestTurnDetection? turnDetection,
-          RealtimeTranscriptionSessionCreateRequestInputAudioNoiseReduction? inputAudioNoiseReduction,
-          RealtimeTranscriptionSessionCreateRequestInputAudioFormat? inputAudioFormat,
-          AudioTranscription? inputAudioTranscription,
-          List<RealtimeTranscriptionSessionCreateRequestIncludeItem>? include,
-          RequestOptions? requestOptions}) async {
+  Future<RealtimeTranscriptionSessionCreateResponse> createTranscriptionSession(
+      {RealtimeTranscriptionSessionCreateRequestTurnDetection? turnDetection,
+      RealtimeTranscriptionSessionCreateRequestInputAudioNoiseReduction?
+          inputAudioNoiseReduction,
+      RealtimeTranscriptionSessionCreateRequestInputAudioFormat?
+          inputAudioFormat,
+      AudioTranscription? inputAudioTranscription,
+      List<RealtimeTranscriptionSessionCreateRequestIncludeItem>? include,
+      RequestOptions? requestOptions}) async {
     return realtime_methods.createRealtimeTranscriptionSession(
       _config,
       turnDetection: turnDetection,
@@ -187,7 +194,8 @@ class RealtimeNamespace {
   Future<RealtimeTranslationClientSecretCreateResponse>
       createTranslationClientSecret(
           {required RealtimeTranslationSessionCreateRequest session,
-          RealtimeTranslationClientSecretCreateRequestExpiresAfter? expiresAfter,
+          RealtimeTranslationClientSecretCreateRequestExpiresAfter?
+              expiresAfter,
           RequestOptions? requestOptions}) async {
     return realtime_methods.createRealtimeTranslationClientSecret(
       _config,
@@ -196,5 +204,4 @@ class RealtimeNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

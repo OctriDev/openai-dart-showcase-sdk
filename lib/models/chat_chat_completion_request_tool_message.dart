@@ -8,12 +8,15 @@ part of 'chat_chat_completion_request.dart';
 class ChatCompletionRequestToolMessage implements SdkJsonModel {
   /// The role of the messages author, in this case `tool`.
   final ChatCompletionRequestToolMessageRole role;
+
   /// The contents of the tool message.
   final ChatCompletionRequestToolMessageContent content;
+
   /// Tool call that this message is responding to.
   final String toolCallId;
 
-  const ChatCompletionRequestToolMessage({required this.role, required this.content, required this.toolCallId});
+  const ChatCompletionRequestToolMessage(
+      {required this.role, required this.content, required this.toolCallId});
 
   ChatCompletionRequestToolMessage Function({
     ChatCompletionRequestToolMessageRole role,
@@ -25,29 +28,46 @@ class ChatCompletionRequestToolMessage implements SdkJsonModel {
     Object? role = sdkOmittedValue,
     Object? content = sdkOmittedValue,
     Object? toolCallId = sdkOmittedValue,
-  }) => ChatCompletionRequestToolMessage(
-    role: identical(role, sdkOmittedValue) ? this.role : role as ChatCompletionRequestToolMessageRole,
-    content: identical(content, sdkOmittedValue) ? this.content : content as ChatCompletionRequestToolMessageContent,
-    toolCallId: identical(toolCallId, sdkOmittedValue) ? this.toolCallId : toolCallId as String,
-  );
+  }) =>
+      ChatCompletionRequestToolMessage(
+        role: identical(role, sdkOmittedValue)
+            ? this.role
+            : role as ChatCompletionRequestToolMessageRole,
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as ChatCompletionRequestToolMessageContent,
+        toolCallId: identical(toolCallId, sdkOmittedValue)
+            ? this.toolCallId
+            : toolCallId as String,
+      );
 
-  factory ChatCompletionRequestToolMessage.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ChatCompletionRequestToolMessage(
-    role: sdkRequired<ChatCompletionRequestToolMessageRole>(
-      json['role'] != null ? ChatCompletionRequestToolMessageRole.fromJson(json['role'] as String) : null,
-      'role',
-    ),
-    content: sdkRequired<ChatCompletionRequestToolMessageContent>(
-      json['content'] != null ? ChatCompletionRequestToolMessageContent.fromJson(json['content']) : null,
-      'content',
-    ),
-    toolCallId: sdkRequired<String>(json['tool_call_id'] as String?, 'tool_call_id'),
-  ), json);
+  factory ChatCompletionRequestToolMessage.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ChatCompletionRequestToolMessage(
+            role: sdkRequired<ChatCompletionRequestToolMessageRole>(
+              json['role'] != null
+                  ? ChatCompletionRequestToolMessageRole.fromJson(
+                      json['role'] as String)
+                  : null,
+              'role',
+            ),
+            content: sdkRequired<ChatCompletionRequestToolMessageContent>(
+              json['content'] != null
+                  ? ChatCompletionRequestToolMessageContent.fromJson(
+                      json['content'])
+                  : null,
+              'content',
+            ),
+            toolCallId: sdkRequired<String>(
+                json['tool_call_id'] as String?, 'tool_call_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'role': role.toJson(),
-    'content': content.toJson(),
-    'tool_call_id': toolCallId,
-  };
+        'role': role.toJson(),
+        'content': content.toJson(),
+        'tool_call_id': toolCallId,
+      };
 }

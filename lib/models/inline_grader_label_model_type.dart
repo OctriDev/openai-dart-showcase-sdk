@@ -10,14 +10,17 @@ enum GraderLabelModelType {
 
   static GraderLabelModelType fromJson(String value) {
     switch (value) {
-      case 'label_model': return GraderLabelModelType.labelModel;
-      default: throw ArgumentError('Unknown GraderLabelModelType: $value');
+      case 'label_model':
+        return GraderLabelModelType.labelModel;
+      default:
+        throw ArgumentError('Unknown GraderLabelModelType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case GraderLabelModelType.labelModel: return 'label_model';
+      case GraderLabelModelType.labelModel:
+        return 'label_model';
     }
   }
 
@@ -31,14 +34,17 @@ enum GraderMultiType {
 
   static GraderMultiType fromJson(String value) {
     switch (value) {
-      case 'multi': return GraderMultiType.multi;
-      default: throw ArgumentError('Unknown GraderMultiType: $value');
+      case 'multi':
+        return GraderMultiType.multi;
+      default:
+        throw ArgumentError('Unknown GraderMultiType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case GraderMultiType.multi: return 'multi';
+      case GraderMultiType.multi:
+        return 'multi';
     }
   }
 
@@ -52,14 +58,17 @@ enum GraderPythonType {
 
   static GraderPythonType fromJson(String value) {
     switch (value) {
-      case 'python': return GraderPythonType.python;
-      default: throw ArgumentError('Unknown GraderPythonType: $value');
+      case 'python':
+        return GraderPythonType.python;
+      default:
+        throw ArgumentError('Unknown GraderPythonType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case GraderPythonType.python: return 'python';
+      case GraderPythonType.python:
+        return 'python';
     }
   }
 
@@ -73,14 +82,17 @@ enum GraderScoreModelType {
 
   static GraderScoreModelType fromJson(String value) {
     switch (value) {
-      case 'score_model': return GraderScoreModelType.scoreModel;
-      default: throw ArgumentError('Unknown GraderScoreModelType: $value');
+      case 'score_model':
+        return GraderScoreModelType.scoreModel;
+      default:
+        throw ArgumentError('Unknown GraderScoreModelType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case GraderScoreModelType.scoreModel: return 'score_model';
+      case GraderScoreModelType.scoreModel:
+        return 'score_model';
     }
   }
 
@@ -90,12 +102,12 @@ enum GraderScoreModelType {
 
 /// The string check operation to perform. One of `eq`, `ne`, `like`, or `ilike`.
 final class GraderStringCheckOperation {
-
   final String value;
 
   const GraderStringCheckOperation._(this.value);
 
-  factory GraderStringCheckOperation.fromJson(String value) => GraderStringCheckOperation._(value);
+  factory GraderStringCheckOperation.fromJson(String value) =>
+      GraderStringCheckOperation._(value);
 
   static const eq = GraderStringCheckOperation._('eq');
   static const ne = GraderStringCheckOperation._('ne');
@@ -104,12 +116,15 @@ final class GraderStringCheckOperation {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is GraderStringCheckOperation && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is GraderStringCheckOperation && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The object type, which is always `string_check`.
@@ -118,14 +133,17 @@ enum GraderStringCheckType {
 
   static GraderStringCheckType fromJson(String value) {
     switch (value) {
-      case 'string_check': return GraderStringCheckType.stringCheck;
-      default: throw ArgumentError('Unknown GraderStringCheckType: $value');
+      case 'string_check':
+        return GraderStringCheckType.stringCheck;
+      default:
+        throw ArgumentError('Unknown GraderStringCheckType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case GraderStringCheckType.stringCheck: return 'string_check';
+      case GraderStringCheckType.stringCheck:
+        return 'string_check';
     }
   }
 
@@ -137,15 +155,16 @@ enum GraderStringCheckType {
 /// `gleu`, `meteor`, `rouge_1`, `rouge_2`, `rouge_3`, `rouge_4`, `rouge_5`,
 /// or `rouge_l`.
 final class GraderTextSimilarityEvaluationMetric {
-
   final String value;
 
   const GraderTextSimilarityEvaluationMetric._(this.value);
 
-  factory GraderTextSimilarityEvaluationMetric.fromJson(String value) => GraderTextSimilarityEvaluationMetric._(value);
+  factory GraderTextSimilarityEvaluationMetric.fromJson(String value) =>
+      GraderTextSimilarityEvaluationMetric._(value);
 
   static const cosine = GraderTextSimilarityEvaluationMetric._('cosine');
-  static const fuzzyMatch = GraderTextSimilarityEvaluationMetric._('fuzzy_match');
+  static const fuzzyMatch =
+      GraderTextSimilarityEvaluationMetric._('fuzzy_match');
   static const bleu = GraderTextSimilarityEvaluationMetric._('bleu');
   static const gleu = GraderTextSimilarityEvaluationMetric._('gleu');
   static const meteor = GraderTextSimilarityEvaluationMetric._('meteor');
@@ -158,12 +177,15 @@ final class GraderTextSimilarityEvaluationMetric {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is GraderTextSimilarityEvaluationMetric && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is GraderTextSimilarityEvaluationMetric && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of grader.
@@ -172,14 +194,17 @@ enum GraderTextSimilarityType {
 
   static GraderTextSimilarityType fromJson(String value) {
     switch (value) {
-      case 'text_similarity': return GraderTextSimilarityType.textSimilarity;
-      default: throw ArgumentError('Unknown GraderTextSimilarityType: $value');
+      case 'text_similarity':
+        return GraderTextSimilarityType.textSimilarity;
+      default:
+        throw ArgumentError('Unknown GraderTextSimilarityType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case GraderTextSimilarityType.textSimilarity: return 'text_similarity';
+      case GraderTextSimilarityType.textSimilarity:
+        return 'text_similarity';
     }
   }
 
@@ -189,7 +214,6 @@ enum GraderTextSimilarityType {
 
 /// Always `group`.
 final class GroupObject {
-
   final String value;
 
   const GroupObject._(this.value);
@@ -200,74 +224,86 @@ final class GroupObject {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is GroupObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is GroupObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Always `group.deleted`.
 final class GroupDeletedResourceObject {
-
   final String value;
 
   const GroupDeletedResourceObject._(this.value);
 
-  factory GroupDeletedResourceObject.fromJson(String value) => GroupDeletedResourceObject._(value);
+  factory GroupDeletedResourceObject.fromJson(String value) =>
+      GroupDeletedResourceObject._(value);
 
   static const groupDeleted = GroupDeletedResourceObject._('group.deleted');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is GroupDeletedResourceObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is GroupDeletedResourceObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Always `list`.
 final class GroupListResourceObject {
-
   final String value;
 
   const GroupListResourceObject._(this.value);
 
-  factory GroupListResourceObject.fromJson(String value) => GroupListResourceObject._(value);
+  factory GroupListResourceObject.fromJson(String value) =>
+      GroupListResourceObject._(value);
 
   static const list = GroupListResourceObject._('list');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is GroupListResourceObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is GroupListResourceObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of user.
 final class GroupMemberUserUserType {
-
   final String value;
 
   const GroupMemberUserUserType._(this.value);
 
-  factory GroupMemberUserUserType.fromJson(String value) => GroupMemberUserUserType._(value);
+  factory GroupMemberUserUserType.fromJson(String value) =>
+      GroupMemberUserUserType._(value);
 
   static const user = GroupMemberUserUserType._('user');
   static const tenantUser = GroupMemberUserUserType._('tenant_user');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is GroupMemberUserUserType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is GroupMemberUserUserType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

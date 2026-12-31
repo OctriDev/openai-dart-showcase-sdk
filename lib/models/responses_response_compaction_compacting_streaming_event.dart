@@ -8,10 +8,13 @@ part of 'responses_response.dart';
 class ResponseCompactionCompactingStreamingEvent implements SdkJsonModel {
   /// The type of the event, always `response.compaction.compacting`.
   final ResponseCompactionCompactingStreamingEventType type;
+
   /// The sequence number of the event that was emitted.
   final int sequenceNumber;
+
   /// The index of the compaction output item.
   final int outputIndex;
+
   /// The ID of the compaction output item.
   final String itemId;
 
@@ -34,29 +37,45 @@ class ResponseCompactionCompactingStreamingEvent implements SdkJsonModel {
     Object? sequenceNumber = sdkOmittedValue,
     Object? outputIndex = sdkOmittedValue,
     Object? itemId = sdkOmittedValue,
-  }) => ResponseCompactionCompactingStreamingEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseCompactionCompactingStreamingEventType,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-  );
+  }) =>
+      ResponseCompactionCompactingStreamingEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseCompactionCompactingStreamingEventType,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+      );
 
-  factory ResponseCompactionCompactingStreamingEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponseCompactionCompactingStreamingEvent(
-    type: sdkRequired<ResponseCompactionCompactingStreamingEventType>(
-      json['type'] != null ? ResponseCompactionCompactingStreamingEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-  ), json);
+  factory ResponseCompactionCompactingStreamingEvent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseCompactionCompactingStreamingEvent(
+            type: sdkRequired<ResponseCompactionCompactingStreamingEventType>(
+              json['type'] != null
+                  ? ResponseCompactionCompactingStreamingEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'sequence_number': sequenceNumber,
-    'output_index': outputIndex,
-    'item_id': itemId,
-  };
+        'type': type.toJson(),
+        'sequence_number': sequenceNumber,
+        'output_index': outputIndex,
+        'item_id': itemId,
+      };
 }

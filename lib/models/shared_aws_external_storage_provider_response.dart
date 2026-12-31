@@ -8,14 +8,19 @@ part of 'shared.dart';
 class AwsExternalStorageProviderResponse implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final AwsExternalStorageProviderResponseType type;
+
   /// Required `string` value serialized in the `account_id` wire field.
   final String accountId;
+
   /// Required `string` value serialized in the `region` wire field.
   final String region;
+
   /// Required `string` value serialized in the `bucket` wire field.
   final String bucket;
+
   /// Required `string` value serialized in the `role_arn` wire field.
   final String roleArn;
+
   /// Required `string` value serialized in the `external_id` wire field.
   final String externalId;
 
@@ -44,35 +49,55 @@ class AwsExternalStorageProviderResponse implements SdkJsonModel {
     Object? bucket = sdkOmittedValue,
     Object? roleArn = sdkOmittedValue,
     Object? externalId = sdkOmittedValue,
-  }) => AwsExternalStorageProviderResponse(
-    type: identical(type, sdkOmittedValue) ? this.type : type as AwsExternalStorageProviderResponseType,
-    accountId: identical(accountId, sdkOmittedValue) ? this.accountId : accountId as String,
-    region: identical(region, sdkOmittedValue) ? this.region : region as String,
-    bucket: identical(bucket, sdkOmittedValue) ? this.bucket : bucket as String,
-    roleArn: identical(roleArn, sdkOmittedValue) ? this.roleArn : roleArn as String,
-    externalId: identical(externalId, sdkOmittedValue) ? this.externalId : externalId as String,
-  );
+  }) =>
+      AwsExternalStorageProviderResponse(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as AwsExternalStorageProviderResponseType,
+        accountId: identical(accountId, sdkOmittedValue)
+            ? this.accountId
+            : accountId as String,
+        region:
+            identical(region, sdkOmittedValue) ? this.region : region as String,
+        bucket:
+            identical(bucket, sdkOmittedValue) ? this.bucket : bucket as String,
+        roleArn: identical(roleArn, sdkOmittedValue)
+            ? this.roleArn
+            : roleArn as String,
+        externalId: identical(externalId, sdkOmittedValue)
+            ? this.externalId
+            : externalId as String,
+      );
 
-  factory AwsExternalStorageProviderResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AwsExternalStorageProviderResponse(
-    type: sdkRequired<AwsExternalStorageProviderResponseType>(
-      json['type'] != null ? AwsExternalStorageProviderResponseType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    accountId: sdkRequired<String>(json['account_id'] as String?, 'account_id'),
-    region: sdkRequired<String>(json['region'] as String?, 'region'),
-    bucket: sdkRequired<String>(json['bucket'] as String?, 'bucket'),
-    roleArn: sdkRequired<String>(json['role_arn'] as String?, 'role_arn'),
-    externalId: sdkRequired<String>(json['external_id'] as String?, 'external_id'),
-  ), json);
+  factory AwsExternalStorageProviderResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AwsExternalStorageProviderResponse(
+            type: sdkRequired<AwsExternalStorageProviderResponseType>(
+              json['type'] != null
+                  ? AwsExternalStorageProviderResponseType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            accountId: sdkRequired<String>(
+                json['account_id'] as String?, 'account_id'),
+            region: sdkRequired<String>(json['region'] as String?, 'region'),
+            bucket: sdkRequired<String>(json['bucket'] as String?, 'bucket'),
+            roleArn:
+                sdkRequired<String>(json['role_arn'] as String?, 'role_arn'),
+            externalId: sdkRequired<String>(
+                json['external_id'] as String?, 'external_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'account_id': accountId,
-    'region': region,
-    'bucket': bucket,
-    'role_arn': roleArn,
-    'external_id': externalId,
-  };
+        'type': type.toJson(),
+        'account_id': accountId,
+        'region': region,
+        'bucket': bucket,
+        'role_arn': roleArn,
+        'external_id': externalId,
+      };
 }

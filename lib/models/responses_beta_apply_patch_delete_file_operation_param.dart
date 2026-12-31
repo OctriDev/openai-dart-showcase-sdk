@@ -8,10 +8,12 @@ part of 'responses_beta_apply.dart';
 class BetaApplyPatchDeleteFileOperationParam implements SdkJsonModel {
   /// The operation type. Always `delete_file`.
   final BetaApplyPatchDeleteFileOperationParamType type;
+
   /// Path of the file to delete relative to the workspace root.
   final String path;
 
-  const BetaApplyPatchDeleteFileOperationParam({required this.type, required this.path});
+  const BetaApplyPatchDeleteFileOperationParam(
+      {required this.type, required this.path});
 
   BetaApplyPatchDeleteFileOperationParam Function({
     BetaApplyPatchDeleteFileOperationParamType type,
@@ -21,23 +23,32 @@ class BetaApplyPatchDeleteFileOperationParam implements SdkJsonModel {
   BetaApplyPatchDeleteFileOperationParam _copyWith({
     Object? type = sdkOmittedValue,
     Object? path = sdkOmittedValue,
-  }) => BetaApplyPatchDeleteFileOperationParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaApplyPatchDeleteFileOperationParamType,
-    path: identical(path, sdkOmittedValue) ? this.path : path as String,
-  );
+  }) =>
+      BetaApplyPatchDeleteFileOperationParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaApplyPatchDeleteFileOperationParamType,
+        path: identical(path, sdkOmittedValue) ? this.path : path as String,
+      );
 
-  factory BetaApplyPatchDeleteFileOperationParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaApplyPatchDeleteFileOperationParam(
-    type: sdkRequired<BetaApplyPatchDeleteFileOperationParamType>(
-      json['type'] != null ? BetaApplyPatchDeleteFileOperationParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    path: sdkRequired<String>(json['path'] as String?, 'path'),
-  ), json);
+  factory BetaApplyPatchDeleteFileOperationParam.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaApplyPatchDeleteFileOperationParam(
+            type: sdkRequired<BetaApplyPatchDeleteFileOperationParamType>(
+              json['type'] != null
+                  ? BetaApplyPatchDeleteFileOperationParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            path: sdkRequired<String>(json['path'] as String?, 'path'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'path': path,
-  };
+        'type': type.toJson(),
+        'path': path,
+      };
 }

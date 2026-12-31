@@ -8,29 +8,39 @@ part of 'responses_beta.dart';
 class BetaTypeParam implements SdkJsonModel {
   /// Specifies the event type. For a type action, this property is always set to `type`.
   final BetaTypeParamType type;
+
   /// The text to type.
   final String text;
 
   const BetaTypeParam({required this.type, required this.text});
 
-  BetaTypeParam Function({BetaTypeParamType type, String text}) get copyWith => _copyWith;
+  BetaTypeParam Function({BetaTypeParamType type, String text}) get copyWith =>
+      _copyWith;
 
-  BetaTypeParam _copyWith({Object? type = sdkOmittedValue, Object? text = sdkOmittedValue}) => BetaTypeParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaTypeParamType,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String,
-  );
+  BetaTypeParam _copyWith(
+          {Object? type = sdkOmittedValue, Object? text = sdkOmittedValue}) =>
+      BetaTypeParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaTypeParamType,
+        text: identical(text, sdkOmittedValue) ? this.text : text as String,
+      );
 
-  factory BetaTypeParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaTypeParam(
-    type: sdkRequired<BetaTypeParamType>(
-      json['type'] != null ? BetaTypeParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    text: sdkRequired<String>(json['text'] as String?, 'text'),
-  ), json);
+  factory BetaTypeParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      BetaTypeParam(
+        type: sdkRequired<BetaTypeParamType>(
+          json['type'] != null
+              ? BetaTypeParamType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+        text: sdkRequired<String>(json['text'] as String?, 'text'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'text': text,
-  };
+        'type': type.toJson(),
+        'text': text,
+      };
 }

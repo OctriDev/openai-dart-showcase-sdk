@@ -8,6 +8,7 @@ part of 'responses_beta_code.dart';
 class BetaCodeInterpreterOutputImage implements SdkJsonModel {
   /// The type of the output. Always `image`.
   final BetaCodeInterpreterOutputImageType type;
+
   /// The URL of the image output from the code interpreter.
   final String url;
 
@@ -21,31 +22,40 @@ class BetaCodeInterpreterOutputImage implements SdkJsonModel {
   BetaCodeInterpreterOutputImage _copyWith({
     Object? type = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => BetaCodeInterpreterOutputImage(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaCodeInterpreterOutputImageType,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-  );
+  }) =>
+      BetaCodeInterpreterOutputImage(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaCodeInterpreterOutputImageType,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+      );
 
   factory BetaCodeInterpreterOutputImage.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaCodeInterpreterOutputImage(
-    type: sdkRequired<BetaCodeInterpreterOutputImageType>(
-      json['type'] != null ? BetaCodeInterpreterOutputImageType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+      sdkKeepRawJson(
+          BetaCodeInterpreterOutputImage(
+            type: sdkRequired<BetaCodeInterpreterOutputImageType>(
+              json['type'] != null
+                  ? BetaCodeInterpreterOutputImageType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'url': url,
-  };
+        'type': type.toJson(),
+        'url': url,
+      };
 }
 
 /// The logs output from the code interpreter.
 class BetaCodeInterpreterOutputLogs implements SdkJsonModel {
   /// The type of the output. Always `logs`.
   final BetaCodeInterpreterOutputLogsType type;
+
   /// The logs output from the code interpreter.
   final String logs;
 
@@ -59,37 +69,48 @@ class BetaCodeInterpreterOutputLogs implements SdkJsonModel {
   BetaCodeInterpreterOutputLogs _copyWith({
     Object? type = sdkOmittedValue,
     Object? logs = sdkOmittedValue,
-  }) => BetaCodeInterpreterOutputLogs(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaCodeInterpreterOutputLogsType,
-    logs: identical(logs, sdkOmittedValue) ? this.logs : logs as String,
-  );
+  }) =>
+      BetaCodeInterpreterOutputLogs(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaCodeInterpreterOutputLogsType,
+        logs: identical(logs, sdkOmittedValue) ? this.logs : logs as String,
+      );
 
   factory BetaCodeInterpreterOutputLogs.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaCodeInterpreterOutputLogs(
-    type: sdkRequired<BetaCodeInterpreterOutputLogsType>(
-      json['type'] != null ? BetaCodeInterpreterOutputLogsType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    logs: sdkRequired<String>(json['logs'] as String?, 'logs'),
-  ), json);
+      sdkKeepRawJson(
+          BetaCodeInterpreterOutputLogs(
+            type: sdkRequired<BetaCodeInterpreterOutputLogsType>(
+              json['type'] != null
+                  ? BetaCodeInterpreterOutputLogsType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            logs: sdkRequired<String>(json['logs'] as String?, 'logs'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'logs': logs,
-  };
+        'type': type.toJson(),
+        'logs': logs,
+      };
 }
 
 /// A tool that runs Python code to help generate a response to a prompt.
 class BetaCodeInterpreterTool implements SdkJsonModel {
   /// The type of the code interpreter tool. Always `code_interpreter`.
   final BetaCodeInterpreterToolType type;
+
   /// The code interpreter container. Can be a container ID or an object that
   /// specifies uploaded file IDs to make available to your code, along with an
   /// optional `memory_limit` setting.
   final BetaCodeInterpreterToolContainer container;
+
   /// The tool invocation context(s).
   final List<BetaCallableToolAllowedCaller>? allowedCallers;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -110,57 +131,80 @@ class BetaCodeInterpreterTool implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? container = sdkOmittedValue,
     Object? allowedCallers = sdkOmittedValue,
-  }) => BetaCodeInterpreterTool(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaCodeInterpreterToolType,
-    container: identical(container, sdkOmittedValue) ? this.container : container as BetaCodeInterpreterToolContainer,
-    allowedCallers: identical(
-      allowedCallers,
-      sdkOmittedValue,
-    ) ? this.allowedCallers : allowedCallers as List<BetaCallableToolAllowedCaller>?,
-    clear: clear,
-  );
+  }) =>
+      BetaCodeInterpreterTool(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaCodeInterpreterToolType,
+        container: identical(container, sdkOmittedValue)
+            ? this.container
+            : container as BetaCodeInterpreterToolContainer,
+        allowedCallers: identical(
+          allowedCallers,
+          sdkOmittedValue,
+        )
+            ? this.allowedCallers
+            : allowedCallers as List<BetaCallableToolAllowedCaller>?,
+        clear: clear,
+      );
 
-  factory BetaCodeInterpreterTool.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaCodeInterpreterTool(
-    type: sdkRequired<BetaCodeInterpreterToolType>(
-      json['type'] != null ? BetaCodeInterpreterToolType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    container: sdkRequired<BetaCodeInterpreterToolContainer>(
-      json['container'] != null ? BetaCodeInterpreterToolContainer.fromJson(json['container']) : null,
-      'container',
-    ),
-    allowedCallers: (json['allowed_callers'] as List?)?.map(
-      (e) => BetaCallableToolAllowedCaller.fromJson(e as String)
-    ).toList(),
-  ), json);
+  factory BetaCodeInterpreterTool.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaCodeInterpreterTool(
+            type: sdkRequired<BetaCodeInterpreterToolType>(
+              json['type'] != null
+                  ? BetaCodeInterpreterToolType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            container: sdkRequired<BetaCodeInterpreterToolContainer>(
+              json['container'] != null
+                  ? BetaCodeInterpreterToolContainer.fromJson(json['container'])
+                  : null,
+              'container',
+            ),
+            allowedCallers: (json['allowed_callers'] as List?)
+                ?.map(
+                    (e) => BetaCallableToolAllowedCaller.fromJson(e as String))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'allowed_callers'}),
-    'type': type.toJson(),
-    'container': container.toJson(),
-    if (allowedCallers case final value?) 'allowed_callers': value.map((item) => item.toJson()).toList(),
-  };
+        ...sdkClearedFields(clear, const {'allowed_callers'}),
+        'type': type.toJson(),
+        'container': container.toJson(),
+        if (allowedCallers case final value?)
+          'allowed_callers': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// A tool call to run code.
 class BetaCodeInterpreterToolCall implements SdkJsonModel {
   /// The agent that produced this item.
   final BetaAgentTag? agent;
+
   /// The type of the code interpreter tool call. Always `code_interpreter_call`.
   final BetaCodeInterpreterToolCallType type;
+
   /// The unique ID of the code interpreter tool call.
   final String id;
+
   /// The status of the code interpreter tool call. Valid values are `in_progress`, `completed`, `incomplete`,
   /// `interpreting`, and `failed`.
   final BetaCodeInterpreterToolCallStatus status;
+
   /// The ID of the container used to run the code.
   final String containerId;
+
   /// Required `string` value serialized in the `code` wire field.
   final String? code;
+
   /// The outputs generated by the code interpreter, such as logs or images.
   /// Can be null if no outputs are available.
   final List<BetaCodeInterpreterToolCallOutputsItem>? outputs;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -193,47 +237,72 @@ class BetaCodeInterpreterToolCall implements SdkJsonModel {
     Object? containerId = sdkOmittedValue,
     Object? code = sdkOmittedValue,
     Object? outputs = sdkOmittedValue,
-  }) => BetaCodeInterpreterToolCall(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as BetaAgentTag?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaCodeInterpreterToolCallType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    status: identical(status, sdkOmittedValue) ? this.status : status as BetaCodeInterpreterToolCallStatus,
-    containerId: identical(containerId, sdkOmittedValue) ? this.containerId : containerId as String,
-    code: identical(code, sdkOmittedValue) ? this.code : code as String?,
-    outputs: identical(
-      outputs,
-      sdkOmittedValue,
-    ) ? this.outputs : outputs as List<BetaCodeInterpreterToolCallOutputsItem>?,
-    clear: clear,
-  );
+  }) =>
+      BetaCodeInterpreterToolCall(
+        agent: identical(agent, sdkOmittedValue)
+            ? this.agent
+            : agent as BetaAgentTag?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaCodeInterpreterToolCallType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as BetaCodeInterpreterToolCallStatus,
+        containerId: identical(containerId, sdkOmittedValue)
+            ? this.containerId
+            : containerId as String,
+        code: identical(code, sdkOmittedValue) ? this.code : code as String?,
+        outputs: identical(
+          outputs,
+          sdkOmittedValue,
+        )
+            ? this.outputs
+            : outputs as List<BetaCodeInterpreterToolCallOutputsItem>?,
+        clear: clear,
+      );
 
-  factory BetaCodeInterpreterToolCall.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaCodeInterpreterToolCall(
-    agent: json['agent'] != null ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>) : null,
-    type: sdkRequired<BetaCodeInterpreterToolCallType>(
-      json['type'] != null ? BetaCodeInterpreterToolCallType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    status: sdkRequired<BetaCodeInterpreterToolCallStatus>(
-      json['status'] != null ? BetaCodeInterpreterToolCallStatus.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    containerId: sdkRequired<String>(json['container_id'] as String?, 'container_id'),
-    code: json['code'] as String?,
-    outputs: (json['outputs'] as List?)?.map((e) => BetaCodeInterpreterToolCallOutputsItem.fromJson(e)).toList(),
-  ), json);
+  factory BetaCodeInterpreterToolCall.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaCodeInterpreterToolCall(
+            agent: json['agent'] != null
+                ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>)
+                : null,
+            type: sdkRequired<BetaCodeInterpreterToolCallType>(
+              json['type'] != null
+                  ? BetaCodeInterpreterToolCallType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            status: sdkRequired<BetaCodeInterpreterToolCallStatus>(
+              json['status'] != null
+                  ? BetaCodeInterpreterToolCallStatus.fromJson(
+                      json['status'] as String)
+                  : null,
+              'status',
+            ),
+            containerId: sdkRequired<String>(
+                json['container_id'] as String?, 'container_id'),
+            code: json['code'] as String?,
+            outputs: (json['outputs'] as List?)
+                ?.map((e) => BetaCodeInterpreterToolCallOutputsItem.fromJson(e))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'agent'}),
-    if (agent case final value?) 'agent': value.toJson(),
-    'type': type.toJson(),
-    'id': id,
-    'status': status.toJson(),
-    'container_id': containerId,
-    'code': code,
-    'outputs': outputs?.map((item) => item.toJson()).toList(),
-  };
+        ...sdkClearedFields(clear, const {'agent'}),
+        if (agent case final value?) 'agent': value.toJson(),
+        'type': type.toJson(),
+        'id': id,
+        'status': status.toJson(),
+        'container_id': containerId,
+        'code': code,
+        'outputs': outputs?.map((item) => item.toJson()).toList(),
+      };
 }
 
 sealed class BetaCodeInterpreterToolCallOutputsItem extends SdkUnion {
@@ -242,71 +311,91 @@ sealed class BetaCodeInterpreterToolCallOutputsItem extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = BetaCodeInterpreterOutputLogs.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaCodeInterpreterToolCallOutputsItemOutputLogs(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaCodeInterpreterToolCallOutputsItemOutputLogs(value);
+        }
       } catch (_) {}
       try {
         final value = BetaCodeInterpreterOutputImage.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaCodeInterpreterToolCallOutputsItemOutputImage(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaCodeInterpreterToolCallOutputsItemOutputImage(value);
+        }
       } catch (_) {}
     }
     try {
       return BetaCodeInterpreterToolCallOutputsItemOutputLogs(
-        BetaCodeInterpreterOutputLogs.fromJson(json as Map<String, dynamic>)
-      );
+          BetaCodeInterpreterOutputLogs.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaCodeInterpreterToolCallOutputsItemOutputImage(
-        BetaCodeInterpreterOutputImage.fromJson(json as Map<String, dynamic>)
-      );
+          BetaCodeInterpreterOutputImage.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"logs", "image"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"logs", "image"}.contains(json["type"])) {
       return UnknownBetaCodeInterpreterToolCallOutputsItem(json);
     }
-    throw FormatException("No variant matched for BetaCodeInterpreterToolCallOutputsItem");
+    throw FormatException(
+        "No variant matched for BetaCodeInterpreterToolCallOutputsItem");
   }
 }
 
-final class BetaCodeInterpreterToolCallOutputsItemOutputLogs extends BetaCodeInterpreterToolCallOutputsItem {
+final class BetaCodeInterpreterToolCallOutputsItemOutputLogs
+    extends BetaCodeInterpreterToolCallOutputsItem {
   final BetaCodeInterpreterOutputLogs value;
   const BetaCodeInterpreterToolCallOutputsItemOutputLogs(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaCodeInterpreterToolCallOutputsItemOutputImage extends BetaCodeInterpreterToolCallOutputsItem {
+final class BetaCodeInterpreterToolCallOutputsItemOutputImage
+    extends BetaCodeInterpreterToolCallOutputsItem {
   final BetaCodeInterpreterOutputImage value;
   const BetaCodeInterpreterToolCallOutputsItemOutputImage(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaCodeInterpreterToolCallOutputsItem] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaCodeInterpreterToolCallOutputsItem extends BetaCodeInterpreterToolCallOutputsItem {
+final class UnknownBetaCodeInterpreterToolCallOutputsItem
+    extends BetaCodeInterpreterToolCallOutputsItem {
   final Map<String, dynamic> raw;
   const UnknownBetaCodeInterpreterToolCallOutputsItem(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 sealed class BetaCodeInterpreterToolContainer extends SdkUnion {
   const BetaCodeInterpreterToolContainer();
   factory BetaCodeInterpreterToolContainer.fromJson(Object? json) {
-    if (json is String) { return BetaCodeInterpreterToolContainerString(json); }
+    if (json is String) {
+      return BetaCodeInterpreterToolContainerString(json);
+    }
     try {
       return BetaCodeInterpreterToolContainerAutoParam(
-        BetaAutoCodeInterpreterToolParam.fromJson(json as Map<String, dynamic>)
-      );
+          BetaAutoCodeInterpreterToolParam.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    throw FormatException("No variant matched for BetaCodeInterpreterToolContainer");
+    throw FormatException(
+        "No variant matched for BetaCodeInterpreterToolContainer");
   }
 }
 
-final class BetaCodeInterpreterToolContainerString extends BetaCodeInterpreterToolContainer {
+final class BetaCodeInterpreterToolContainerString
+    extends BetaCodeInterpreterToolContainer {
   final String value;
   const BetaCodeInterpreterToolContainerString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class BetaCodeInterpreterToolContainerAutoParam extends BetaCodeInterpreterToolContainer {
+final class BetaCodeInterpreterToolContainerAutoParam
+    extends BetaCodeInterpreterToolContainer {
   final BetaAutoCodeInterpreterToolParam value;
   const BetaCodeInterpreterToolContainerAutoParam(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

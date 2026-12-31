@@ -55,14 +55,17 @@ Future<Batch> createBatch(ClientConfig config,
           fromJsonRaw: (value) => Batch.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Lists batches created by your organization. Use `after` to continue from a batch ID and `limit` to set the number of
 /// results, from 1 to 100.
@@ -81,17 +84,19 @@ Future<ListBatchesResponse> listBatch(ClientConfig config,
           config: config,
           query: {'after': after, 'limit': limit},
           operationId: 'listBatch',
-          fromJsonRaw: (value) => ListBatchesResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListBatchesResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Lists batches created by your organization. Use `after` to continue from a batch ID and `limit` to set the number of
 /// results, from 1 to 100.
@@ -104,23 +109,21 @@ Future<ListBatchesResponse> listBatch(ClientConfig config,
 ///   after=obj_foo in order to fetch the next page of the list.
 /// [limit] A limit on the number of objects to be returned. Limit can range
 ///   between 1 and 100, and the default is 20.
-Stream<Batch> listBatchPaginated(
-  ClientConfig config,
-  {String? after, int? limit, RequestOptions? requestOptions}
-) async* {
-  await for (final sdkPage in listBatchPages(config, after: after, limit: limit, requestOptions: requestOptions)) {
+Stream<Batch> listBatchPaginated(ClientConfig config,
+    {String? after, int? limit, RequestOptions? requestOptions}) async* {
+  await for (final sdkPage in listBatchPages(config,
+      after: after, limit: limit, requestOptions: requestOptions)) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listBatchPaginated], each with the answer it came in.
-Stream<SdkPage<ListBatchesResponse, Batch>> listBatchPages(
-  ClientConfig config,
-  {String? after, int? limit, RequestOptions? requestOptions}
-) async* {
+Stream<SdkPage<ListBatchesResponse, Batch>> listBatchPages(ClientConfig config,
+    {String? after, int? limit, RequestOptions? requestOptions}) async* {
   var sdkCursor = after;
   while (true) {
-    final sdkPage = await listBatch(config, after: sdkCursor, limit: limit, requestOptions: requestOptions);
+    final sdkPage = await listBatch(config,
+        after: sdkCursor, limit: limit, requestOptions: requestOptions);
     final sdkItems = sdkPage.data;
     if (sdkItems.isEmpty) return;
     final sdkNext = sdkPage.lastId;
@@ -130,7 +133,6 @@ Stream<SdkPage<ListBatchesResponse, Batch>> listBatchPages(
     sdkCursor = sdkNext;
   }
 }
-
 
 /// Retrieves a batch by its identifier. Use `batch_id` to inspect the batch configuration, status, and available output
 /// or error file references.
@@ -147,13 +149,12 @@ Future<Batch> retrieveBatch(ClientConfig config,
           fromJsonRaw: (value) => Batch.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Cancels an in-progress batch. The batch will be in status `cancelling` for up to 10 minutes, before changing to
 /// `cancelled`, where it will have partial results (if any) available in the output file.
@@ -168,10 +169,10 @@ Future<Batch> cancelBatch(ClientConfig config,
           fromJsonRaw: (value) => Batch.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '409': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

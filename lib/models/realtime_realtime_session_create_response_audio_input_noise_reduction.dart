@@ -5,40 +5,53 @@ part of 'realtime_realtime_session.dart';
 
 // realtime_realtime_session domain models
 /// Configuration for input audio noise reduction.
-class RealtimeSessionCreateResponseAudioInputNoiseReduction implements SdkJsonModel {
+class RealtimeSessionCreateResponseAudioInputNoiseReduction
+    implements SdkJsonModel {
   /// Type of noise reduction. `near_field` is for close-talking microphones such as headphones, `far_field` is for
   /// far-field microphones such as laptop or conference room microphones.
   final NoiseReductionType? type;
 
   const RealtimeSessionCreateResponseAudioInputNoiseReduction({this.type});
 
-  RealtimeSessionCreateResponseAudioInputNoiseReduction Function({NoiseReductionType? type}) get copyWith => _copyWith;
+  RealtimeSessionCreateResponseAudioInputNoiseReduction Function(
+      {NoiseReductionType? type}) get copyWith => _copyWith;
 
   RealtimeSessionCreateResponseAudioInputNoiseReduction _copyWith(
-    {Object? type = sdkOmittedValue}
-  ) => RealtimeSessionCreateResponseAudioInputNoiseReduction(
-    type: identical(type, sdkOmittedValue) ? this.type : type as NoiseReductionType?,
-  );
+          {Object? type = sdkOmittedValue}) =>
+      RealtimeSessionCreateResponseAudioInputNoiseReduction(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as NoiseReductionType?,
+      );
 
-  factory RealtimeSessionCreateResponseAudioInputNoiseReduction.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeSessionCreateResponseAudioInputNoiseReduction(
-    type: json['type'] != null ? NoiseReductionType.fromJson(json['type'] as String) : null,
-  ), json);
+  factory RealtimeSessionCreateResponseAudioInputNoiseReduction.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeSessionCreateResponseAudioInputNoiseReduction(
+            type: json['type'] != null
+                ? NoiseReductionType.fromJson(json['type'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-  };
+        if (type case final value?) 'type': value.toJson(),
+      };
 }
 
 /// Configuration for turn detection.
-class RealtimeSessionCreateResponseAudioInputTurnDetection implements SdkJsonModel {
+class RealtimeSessionCreateResponseAudioInputTurnDetection
+    implements SdkJsonModel {
   /// Type of turn detection, only `server_vad` is currently supported.
   final String? type;
+
   /// Optional `number` value serialized in the `threshold` wire field.
   final double? threshold;
+
   /// Optional `integer` value serialized in the `prefix_padding_ms` wire field.
   final int? prefixPaddingMs;
+
   /// Optional `integer` value serialized in the `silence_duration_ms` wire field.
   final int? silenceDurationMs;
 
@@ -61,41 +74,54 @@ class RealtimeSessionCreateResponseAudioInputTurnDetection implements SdkJsonMod
     Object? threshold = sdkOmittedValue,
     Object? prefixPaddingMs = sdkOmittedValue,
     Object? silenceDurationMs = sdkOmittedValue,
-  }) => RealtimeSessionCreateResponseAudioInputTurnDetection(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    threshold: identical(threshold, sdkOmittedValue) ? this.threshold : threshold as double?,
-    prefixPaddingMs: identical(prefixPaddingMs, sdkOmittedValue) ? this.prefixPaddingMs : prefixPaddingMs as int?,
-    silenceDurationMs: identical(
-      silenceDurationMs,
-      sdkOmittedValue,
-    ) ? this.silenceDurationMs : silenceDurationMs as int?,
-  );
+  }) =>
+      RealtimeSessionCreateResponseAudioInputTurnDetection(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        threshold: identical(threshold, sdkOmittedValue)
+            ? this.threshold
+            : threshold as double?,
+        prefixPaddingMs: identical(prefixPaddingMs, sdkOmittedValue)
+            ? this.prefixPaddingMs
+            : prefixPaddingMs as int?,
+        silenceDurationMs: identical(
+          silenceDurationMs,
+          sdkOmittedValue,
+        )
+            ? this.silenceDurationMs
+            : silenceDurationMs as int?,
+      );
 
-  factory RealtimeSessionCreateResponseAudioInputTurnDetection.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeSessionCreateResponseAudioInputTurnDetection(
-    type: json['type'] as String?,
-    threshold: (json['threshold'] as num?)?.toDouble(),
-    prefixPaddingMs: (json['prefix_padding_ms'] as num?)?.toInt(),
-    silenceDurationMs: (json['silence_duration_ms'] as num?)?.toInt(),
-  ), json);
+  factory RealtimeSessionCreateResponseAudioInputTurnDetection.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeSessionCreateResponseAudioInputTurnDetection(
+            type: json['type'] as String?,
+            threshold: (json['threshold'] as num?)?.toDouble(),
+            prefixPaddingMs: (json['prefix_padding_ms'] as num?)?.toInt(),
+            silenceDurationMs: (json['silence_duration_ms'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value,
-    if (threshold case final value?) 'threshold': value,
-    if (prefixPaddingMs case final value?) 'prefix_padding_ms': value,
-    if (silenceDurationMs case final value?) 'silence_duration_ms': value,
-  };
+        if (type case final value?) 'type': value,
+        if (threshold case final value?) 'threshold': value,
+        if (prefixPaddingMs case final value?) 'prefix_padding_ms': value,
+        if (silenceDurationMs case final value?) 'silence_duration_ms': value,
+      };
 }
 
 /// Optional object value serialized in the `input` wire field.
 class RealtimeSessionCreateResponseAudioInput implements SdkJsonModel {
   /// Optional API value serialized in the `format` wire field.
   final RealtimeAudioFormats? format;
+
   /// Configuration for input audio transcription.
   final AudioTranscriptionResponse? transcription;
+
   /// Configuration for input audio noise reduction.
   final RealtimeSessionCreateResponseAudioInputNoiseReduction? noiseReduction;
+
   /// Configuration for turn detection.
   final RealtimeSessionCreateResponseAudioInputTurnDetection? turnDetection;
 
@@ -118,55 +144,77 @@ class RealtimeSessionCreateResponseAudioInput implements SdkJsonModel {
     Object? transcription = sdkOmittedValue,
     Object? noiseReduction = sdkOmittedValue,
     Object? turnDetection = sdkOmittedValue,
-  }) => RealtimeSessionCreateResponseAudioInput(
-    format: identical(format, sdkOmittedValue) ? this.format : format as RealtimeAudioFormats?,
-    transcription: identical(
-      transcription,
-      sdkOmittedValue,
-    ) ? this.transcription : transcription as AudioTranscriptionResponse?,
-    noiseReduction: identical(
-      noiseReduction,
-      sdkOmittedValue,
-    ) ? this.noiseReduction : noiseReduction as RealtimeSessionCreateResponseAudioInputNoiseReduction?,
-    turnDetection: identical(
-      turnDetection,
-      sdkOmittedValue,
-    ) ? this.turnDetection : turnDetection as RealtimeSessionCreateResponseAudioInputTurnDetection?,
-  );
+  }) =>
+      RealtimeSessionCreateResponseAudioInput(
+        format: identical(format, sdkOmittedValue)
+            ? this.format
+            : format as RealtimeAudioFormats?,
+        transcription: identical(
+          transcription,
+          sdkOmittedValue,
+        )
+            ? this.transcription
+            : transcription as AudioTranscriptionResponse?,
+        noiseReduction: identical(
+          noiseReduction,
+          sdkOmittedValue,
+        )
+            ? this.noiseReduction
+            : noiseReduction
+                as RealtimeSessionCreateResponseAudioInputNoiseReduction?,
+        turnDetection: identical(
+          turnDetection,
+          sdkOmittedValue,
+        )
+            ? this.turnDetection
+            : turnDetection
+                as RealtimeSessionCreateResponseAudioInputTurnDetection?,
+      );
 
-  factory RealtimeSessionCreateResponseAudioInput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeSessionCreateResponseAudioInput(
-    format: json['format'] != null ? RealtimeAudioFormats.fromJson(json['format']) : null,
-    transcription: json['transcription'] != null ? AudioTranscriptionResponse.fromJson(
-      json['transcription'] as Map<String, dynamic>
-    ) : null,
-    noiseReduction: json['noise_reduction'] != null ? RealtimeSessionCreateResponseAudioInputNoiseReduction.fromJson(
-      json['noise_reduction'] as Map<String, dynamic>
-    ) : null,
-    turnDetection: json['turn_detection'] != null ? RealtimeSessionCreateResponseAudioInputTurnDetection.fromJson(
-      json['turn_detection'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory RealtimeSessionCreateResponseAudioInput.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeSessionCreateResponseAudioInput(
+            format: json['format'] != null
+                ? RealtimeAudioFormats.fromJson(json['format'])
+                : null,
+            transcription: json['transcription'] != null
+                ? AudioTranscriptionResponse.fromJson(
+                    json['transcription'] as Map<String, dynamic>)
+                : null,
+            noiseReduction: json['noise_reduction'] != null
+                ? RealtimeSessionCreateResponseAudioInputNoiseReduction
+                    .fromJson(json['noise_reduction'] as Map<String, dynamic>)
+                : null,
+            turnDetection: json['turn_detection'] != null
+                ? RealtimeSessionCreateResponseAudioInputTurnDetection.fromJson(
+                    json['turn_detection'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (format case final value?) 'format': value.toJson(),
-    if (transcription case final value?) 'transcription': value.toJson(),
-    if (noiseReduction case final value?) 'noise_reduction': value.toJson(),
-    if (turnDetection case final value?) 'turn_detection': value.toJson(),
-  };
+        if (format case final value?) 'format': value.toJson(),
+        if (transcription case final value?) 'transcription': value.toJson(),
+        if (noiseReduction case final value?) 'noise_reduction': value.toJson(),
+        if (turnDetection case final value?) 'turn_detection': value.toJson(),
+      };
 }
 
 /// Optional object value serialized in the `output` wire field.
 class RealtimeSessionCreateResponseAudioOutput implements SdkJsonModel {
   /// Optional API value serialized in the `format` wire field.
   final RealtimeAudioFormats? format;
+
   /// Optional `string` value serialized in the `voice` wire field.
   final String? voice;
+
   /// Optional `number` value serialized in the `speed` wire field.
   final double? speed;
 
-  const RealtimeSessionCreateResponseAudioOutput({this.format, this.voice, this.speed});
+  const RealtimeSessionCreateResponseAudioOutput(
+      {this.format, this.voice, this.speed});
 
   RealtimeSessionCreateResponseAudioOutput Function({
     RealtimeAudioFormats? format,
@@ -178,31 +226,42 @@ class RealtimeSessionCreateResponseAudioOutput implements SdkJsonModel {
     Object? format = sdkOmittedValue,
     Object? voice = sdkOmittedValue,
     Object? speed = sdkOmittedValue,
-  }) => RealtimeSessionCreateResponseAudioOutput(
-    format: identical(format, sdkOmittedValue) ? this.format : format as RealtimeAudioFormats?,
-    voice: identical(voice, sdkOmittedValue) ? this.voice : voice as String?,
-    speed: identical(speed, sdkOmittedValue) ? this.speed : speed as double?,
-  );
+  }) =>
+      RealtimeSessionCreateResponseAudioOutput(
+        format: identical(format, sdkOmittedValue)
+            ? this.format
+            : format as RealtimeAudioFormats?,
+        voice:
+            identical(voice, sdkOmittedValue) ? this.voice : voice as String?,
+        speed:
+            identical(speed, sdkOmittedValue) ? this.speed : speed as double?,
+      );
 
-  factory RealtimeSessionCreateResponseAudioOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeSessionCreateResponseAudioOutput(
-    format: json['format'] != null ? RealtimeAudioFormats.fromJson(json['format']) : null,
-    voice: json['voice'] as String?,
-    speed: (json['speed'] as num?)?.toDouble(),
-  ), json);
+  factory RealtimeSessionCreateResponseAudioOutput.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeSessionCreateResponseAudioOutput(
+            format: json['format'] != null
+                ? RealtimeAudioFormats.fromJson(json['format'])
+                : null,
+            voice: json['voice'] as String?,
+            speed: (json['speed'] as num?)?.toDouble(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (format case final value?) 'format': value.toJson(),
-    if (voice case final value?) 'voice': value,
-    if (speed case final value?) 'speed': value,
-  };
+        if (format case final value?) 'format': value.toJson(),
+        if (voice case final value?) 'voice': value,
+        if (speed case final value?) 'speed': value,
+      };
 }
 
 /// Configuration for input and output audio for the session.
 class RealtimeSessionCreateResponseAudio implements SdkJsonModel {
   /// Optional object value serialized in the `input` wire field.
   final RealtimeSessionCreateResponseAudioInput? input;
+
   /// Optional object value serialized in the `output` wire field.
   final RealtimeSessionCreateResponseAudioOutput? output;
 
@@ -216,26 +275,36 @@ class RealtimeSessionCreateResponseAudio implements SdkJsonModel {
   RealtimeSessionCreateResponseAudio _copyWith({
     Object? input = sdkOmittedValue,
     Object? output = sdkOmittedValue,
-  }) => RealtimeSessionCreateResponseAudio(
-    input: identical(input, sdkOmittedValue) ? this.input : input as RealtimeSessionCreateResponseAudioInput?,
-    output: identical(output, sdkOmittedValue) ? this.output : output as RealtimeSessionCreateResponseAudioOutput?,
-  );
+  }) =>
+      RealtimeSessionCreateResponseAudio(
+        input: identical(input, sdkOmittedValue)
+            ? this.input
+            : input as RealtimeSessionCreateResponseAudioInput?,
+        output: identical(output, sdkOmittedValue)
+            ? this.output
+            : output as RealtimeSessionCreateResponseAudioOutput?,
+      );
 
-  factory RealtimeSessionCreateResponseAudio.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeSessionCreateResponseAudio(
-    input: json['input'] != null
-      ? RealtimeSessionCreateResponseAudioInput.fromJson(json['input'] as Map<String, dynamic>)
-      : null,
-    output: json['output'] != null
-      ? RealtimeSessionCreateResponseAudioOutput.fromJson(json['output'] as Map<String, dynamic>)
-      : null,
-  ), json);
+  factory RealtimeSessionCreateResponseAudio.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeSessionCreateResponseAudio(
+            input: json['input'] != null
+                ? RealtimeSessionCreateResponseAudioInput.fromJson(
+                    json['input'] as Map<String, dynamic>)
+                : null,
+            output: json['output'] != null
+                ? RealtimeSessionCreateResponseAudioOutput.fromJson(
+                    json['output'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (input case final value?) 'input': value.toJson(),
-    if (output case final value?) 'output': value.toJson(),
-  };
+        if (input case final value?) 'input': value.toJson(),
+        if (output case final value?) 'output': value.toJson(),
+      };
 }
 
 /// Configuration for turn detection. Can be set to `null` to turn off. Server
@@ -244,13 +313,16 @@ class RealtimeSessionCreateResponseAudio implements SdkJsonModel {
 class RealtimeSessionCreateResponseTurnDetection implements SdkJsonModel {
   /// Type of turn detection, only `server_vad` is currently supported.
   final String? type;
+
   /// Activation threshold for VAD (0.0 to 1.0), this defaults to 0.5. A
   /// higher threshold will require louder audio to activate the model, and
   /// thus might perform better in noisy environments.
   final double? threshold;
+
   /// Amount of audio to include before the VAD detected speech (in
   /// milliseconds). Defaults to 300ms.
   final int? prefixPaddingMs;
+
   /// Duration of silence to detect speech stop (in milliseconds). Defaults
   /// to 500ms. With shorter values the model will respond more quickly,
   /// but may jump in on short pauses from the user.
@@ -275,29 +347,39 @@ class RealtimeSessionCreateResponseTurnDetection implements SdkJsonModel {
     Object? threshold = sdkOmittedValue,
     Object? prefixPaddingMs = sdkOmittedValue,
     Object? silenceDurationMs = sdkOmittedValue,
-  }) => RealtimeSessionCreateResponseTurnDetection(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    threshold: identical(threshold, sdkOmittedValue) ? this.threshold : threshold as double?,
-    prefixPaddingMs: identical(prefixPaddingMs, sdkOmittedValue) ? this.prefixPaddingMs : prefixPaddingMs as int?,
-    silenceDurationMs: identical(
-      silenceDurationMs,
-      sdkOmittedValue,
-    ) ? this.silenceDurationMs : silenceDurationMs as int?,
-  );
+  }) =>
+      RealtimeSessionCreateResponseTurnDetection(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        threshold: identical(threshold, sdkOmittedValue)
+            ? this.threshold
+            : threshold as double?,
+        prefixPaddingMs: identical(prefixPaddingMs, sdkOmittedValue)
+            ? this.prefixPaddingMs
+            : prefixPaddingMs as int?,
+        silenceDurationMs: identical(
+          silenceDurationMs,
+          sdkOmittedValue,
+        )
+            ? this.silenceDurationMs
+            : silenceDurationMs as int?,
+      );
 
-  factory RealtimeSessionCreateResponseTurnDetection.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeSessionCreateResponseTurnDetection(
-    type: json['type'] as String?,
-    threshold: (json['threshold'] as num?)?.toDouble(),
-    prefixPaddingMs: (json['prefix_padding_ms'] as num?)?.toInt(),
-    silenceDurationMs: (json['silence_duration_ms'] as num?)?.toInt(),
-  ), json);
+  factory RealtimeSessionCreateResponseTurnDetection.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeSessionCreateResponseTurnDetection(
+            type: json['type'] as String?,
+            threshold: (json['threshold'] as num?)?.toDouble(),
+            prefixPaddingMs: (json['prefix_padding_ms'] as num?)?.toInt(),
+            silenceDurationMs: (json['silence_duration_ms'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value,
-    if (threshold case final value?) 'threshold': value,
-    if (prefixPaddingMs case final value?) 'prefix_padding_ms': value,
-    if (silenceDurationMs case final value?) 'silence_duration_ms': value,
-  };
+        if (type case final value?) 'type': value,
+        if (threshold case final value?) 'threshold': value,
+        if (prefixPaddingMs case final value?) 'prefix_padding_ms': value,
+        if (silenceDurationMs case final value?) 'silence_duration_ms': value,
+      };
 }

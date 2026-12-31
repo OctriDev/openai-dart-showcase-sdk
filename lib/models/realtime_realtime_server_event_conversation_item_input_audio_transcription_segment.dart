@@ -5,23 +5,33 @@ part of 'realtime_realtime_server_event.dart';
 
 // realtime_realtime_server_event domain models
 /// Returned when an input audio transcription segment is identified for an item.
-class RealtimeServerEventConversationItemInputAudioTranscriptionSegment implements SdkJsonModel {
+class RealtimeServerEventConversationItemInputAudioTranscriptionSegment
+    implements SdkJsonModel {
   /// The unique ID of the server event.
   final String eventId;
+
   /// The event type, must be `conversation.item.input_audio_transcription.segment`.
-  final RealtimeServerEventConversationItemInputAudioTranscriptionSegmentType type;
+  final RealtimeServerEventConversationItemInputAudioTranscriptionSegmentType
+      type;
+
   /// The ID of the item containing the input audio content.
   final String itemId;
+
   /// The index of the input audio content part within the item.
   final int contentIndex;
+
   /// The text for this segment.
   final String text;
+
   /// The segment identifier.
   final String id;
+
   /// The detected speaker label for this segment.
   final String speaker;
+
   /// Start time of the segment in seconds.
   final double start;
+
   /// End time of the segment in seconds.
   final double end;
 
@@ -59,49 +69,68 @@ class RealtimeServerEventConversationItemInputAudioTranscriptionSegment implemen
     Object? speaker = sdkOmittedValue,
     Object? start = sdkOmittedValue,
     Object? end = sdkOmittedValue,
-  }) => RealtimeServerEventConversationItemInputAudioTranscriptionSegment(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String,
-    type: identical(
-      type,
-      sdkOmittedValue,
-    ) ? this.type : type as RealtimeServerEventConversationItemInputAudioTranscriptionSegmentType,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    contentIndex: identical(contentIndex, sdkOmittedValue) ? this.contentIndex : contentIndex as int,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    speaker: identical(speaker, sdkOmittedValue) ? this.speaker : speaker as String,
-    start: identical(start, sdkOmittedValue) ? this.start : start as double,
-    end: identical(end, sdkOmittedValue) ? this.end : end as double,
-  );
+  }) =>
+      RealtimeServerEventConversationItemInputAudioTranscriptionSegment(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String,
+        type: identical(
+          type,
+          sdkOmittedValue,
+        )
+            ? this.type
+            : type
+                as RealtimeServerEventConversationItemInputAudioTranscriptionSegmentType,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        contentIndex: identical(contentIndex, sdkOmittedValue)
+            ? this.contentIndex
+            : contentIndex as int,
+        text: identical(text, sdkOmittedValue) ? this.text : text as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        speaker: identical(speaker, sdkOmittedValue)
+            ? this.speaker
+            : speaker as String,
+        start: identical(start, sdkOmittedValue) ? this.start : start as double,
+        end: identical(end, sdkOmittedValue) ? this.end : end as double,
+      );
 
-  factory RealtimeServerEventConversationItemInputAudioTranscriptionSegment.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeServerEventConversationItemInputAudioTranscriptionSegment(
-    eventId: sdkRequired<String>(json['event_id'] as String?, 'event_id'),
-    type: sdkRequired<RealtimeServerEventConversationItemInputAudioTranscriptionSegmentType>(
-      json['type'] != null
-        ? RealtimeServerEventConversationItemInputAudioTranscriptionSegmentType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    contentIndex: sdkRequired<int>((json['content_index'] as num?)?.toInt(), 'content_index'),
-    text: sdkRequired<String>(json['text'] as String?, 'text'),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    speaker: sdkRequired<String>(json['speaker'] as String?, 'speaker'),
-    start: sdkRequired<double>((json['start'] as num?)?.toDouble(), 'start'),
-    end: sdkRequired<double>((json['end'] as num?)?.toDouble(), 'end'),
-  ), json);
+  factory RealtimeServerEventConversationItemInputAudioTranscriptionSegment.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeServerEventConversationItemInputAudioTranscriptionSegment(
+            eventId:
+                sdkRequired<String>(json['event_id'] as String?, 'event_id'),
+            type: sdkRequired<
+                RealtimeServerEventConversationItemInputAudioTranscriptionSegmentType>(
+              json['type'] != null
+                  ? RealtimeServerEventConversationItemInputAudioTranscriptionSegmentType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            contentIndex: sdkRequired<int>(
+                (json['content_index'] as num?)?.toInt(), 'content_index'),
+            text: sdkRequired<String>(json['text'] as String?, 'text'),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            speaker: sdkRequired<String>(json['speaker'] as String?, 'speaker'),
+            start: sdkRequired<double>(
+                (json['start'] as num?)?.toDouble(), 'start'),
+            end: sdkRequired<double>((json['end'] as num?)?.toDouble(), 'end'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event_id': eventId,
-    'type': type.toJson(),
-    'item_id': itemId,
-    'content_index': contentIndex,
-    'text': text,
-    'id': id,
-    'speaker': speaker,
-    'start': start,
-    'end': end,
-  };
+        'event_id': eventId,
+        'type': type.toJson(),
+        'item_id': itemId,
+        'content_index': contentIndex,
+        'text': text,
+        'id': id,
+        'speaker': speaker,
+        'start': start,
+        'end': end,
+      };
 }

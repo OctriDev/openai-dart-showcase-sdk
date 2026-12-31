@@ -6,12 +6,12 @@ part of 'live_live_container.dart';
 // live_live_container domain models
 /// Typed representation of the `LiveContainerMemoryLimit` API schema.
 final class LiveContainerMemoryLimit {
-
   final String value;
 
   const LiveContainerMemoryLimit._(this.value);
 
-  factory LiveContainerMemoryLimit.fromJson(String value) => LiveContainerMemoryLimit._(value);
+  factory LiveContainerMemoryLimit.fromJson(String value) =>
+      LiveContainerMemoryLimit._(value);
 
   static const v1g = LiveContainerMemoryLimit._('1g');
   static const v4g = LiveContainerMemoryLimit._('4g');
@@ -20,12 +20,15 @@ final class LiveContainerMemoryLimit {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is LiveContainerMemoryLimit && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is LiveContainerMemoryLimit && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Typed representation of the `LiveContainerNetworkPolicyDisabledParam` API schema.
@@ -35,38 +38,48 @@ class LiveContainerNetworkPolicyDisabledParam implements SdkJsonModel {
 
   const LiveContainerNetworkPolicyDisabledParam({required this.type});
 
-  LiveContainerNetworkPolicyDisabledParam Function({
-    LiveContainerNetworkPolicyDisabledParamType type
-  }) get copyWith => _copyWith;
+  LiveContainerNetworkPolicyDisabledParam Function(
+          {LiveContainerNetworkPolicyDisabledParamType type})
+      get copyWith => _copyWith;
 
   LiveContainerNetworkPolicyDisabledParam _copyWith(
-    {Object? type = sdkOmittedValue}
-  ) => LiveContainerNetworkPolicyDisabledParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveContainerNetworkPolicyDisabledParamType,
-  );
+          {Object? type = sdkOmittedValue}) =>
+      LiveContainerNetworkPolicyDisabledParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveContainerNetworkPolicyDisabledParamType,
+      );
 
-  factory LiveContainerNetworkPolicyDisabledParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(LiveContainerNetworkPolicyDisabledParam(
-    type: sdkRequired<LiveContainerNetworkPolicyDisabledParamType>(
-      json['type'] != null ? LiveContainerNetworkPolicyDisabledParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory LiveContainerNetworkPolicyDisabledParam.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveContainerNetworkPolicyDisabledParam(
+            type: sdkRequired<LiveContainerNetworkPolicyDisabledParamType>(
+              json['type'] != null
+                  ? LiveContainerNetworkPolicyDisabledParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }
 
 /// Typed representation of the `LiveContainerReferenceParam` API schema.
 class LiveContainerReferenceParam implements SdkJsonModel {
   /// References a container created with the /v1/containers endpoint
   final LiveContainerReferenceParamType type;
+
   /// The ID of the referenced container.
   final String containerId;
 
-  const LiveContainerReferenceParam({required this.type, required this.containerId});
+  const LiveContainerReferenceParam(
+      {required this.type, required this.containerId});
 
   LiveContainerReferenceParam Function({
     LiveContainerReferenceParamType type,
@@ -76,22 +89,34 @@ class LiveContainerReferenceParam implements SdkJsonModel {
   LiveContainerReferenceParam _copyWith({
     Object? type = sdkOmittedValue,
     Object? containerId = sdkOmittedValue,
-  }) => LiveContainerReferenceParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveContainerReferenceParamType,
-    containerId: identical(containerId, sdkOmittedValue) ? this.containerId : containerId as String,
-  );
+  }) =>
+      LiveContainerReferenceParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveContainerReferenceParamType,
+        containerId: identical(containerId, sdkOmittedValue)
+            ? this.containerId
+            : containerId as String,
+      );
 
-  factory LiveContainerReferenceParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveContainerReferenceParam(
-    type: sdkRequired<LiveContainerReferenceParamType>(
-      json['type'] != null ? LiveContainerReferenceParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    containerId: sdkRequired<String>(json['container_id'] as String?, 'container_id'),
-  ), json);
+  factory LiveContainerReferenceParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveContainerReferenceParam(
+            type: sdkRequired<LiveContainerReferenceParamType>(
+              json['type'] != null
+                  ? LiveContainerReferenceParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            containerId: sdkRequired<String>(
+                json['container_id'] as String?, 'container_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'container_id': containerId,
-  };
+        'type': type.toJson(),
+        'container_id': containerId,
+      };
 }

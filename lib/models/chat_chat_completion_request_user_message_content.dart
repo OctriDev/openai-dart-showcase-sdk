@@ -7,24 +7,32 @@ part of 'chat_chat_completion_request.dart';
 sealed class ChatCompletionRequestUserMessageContent extends SdkUnion {
   const ChatCompletionRequestUserMessageContent();
   factory ChatCompletionRequestUserMessageContent.fromJson(Object? json) {
-    if (json is String) { return ChatCompletionRequestUserMessageContentString(json); }
-    if (json is List) {
-      return ChatCompletionRequestUserMessageContentList(
-        json.map((item) => ChatCompletionRequestUserMessageContentPart.fromJson(item)).toList()
-      );
+    if (json is String) {
+      return ChatCompletionRequestUserMessageContentString(json);
     }
-    throw FormatException("No variant matched for ChatCompletionRequestUserMessageContent");
+    if (json is List) {
+      return ChatCompletionRequestUserMessageContentList(json
+          .map((item) =>
+              ChatCompletionRequestUserMessageContentPart.fromJson(item))
+          .toList());
+    }
+    throw FormatException(
+        "No variant matched for ChatCompletionRequestUserMessageContent");
   }
 }
 
-final class ChatCompletionRequestUserMessageContentString extends ChatCompletionRequestUserMessageContent {
+final class ChatCompletionRequestUserMessageContentString
+    extends ChatCompletionRequestUserMessageContent {
   final String value;
   const ChatCompletionRequestUserMessageContentString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class ChatCompletionRequestUserMessageContentList extends ChatCompletionRequestUserMessageContent {
+final class ChatCompletionRequestUserMessageContentList
+    extends ChatCompletionRequestUserMessageContent {
   final List<ChatCompletionRequestUserMessageContentPart> value;
   const ChatCompletionRequestUserMessageContentList(this.value);
-  @override Object? toJson() => value.map((item) => item.toJson()).toList();
+  @override
+  Object? toJson() => value.map((item) => item.toJson()).toList();
 }

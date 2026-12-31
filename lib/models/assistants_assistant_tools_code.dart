@@ -11,21 +11,30 @@ class AssistantToolsCode implements SdkJsonModel {
 
   const AssistantToolsCode({required this.type});
 
-  AssistantToolsCode Function({AssistantToolsCodeType type}) get copyWith => _copyWith;
+  AssistantToolsCode Function({AssistantToolsCodeType type}) get copyWith =>
+      _copyWith;
 
-  AssistantToolsCode _copyWith({Object? type = sdkOmittedValue}) => AssistantToolsCode(
-    type: identical(type, sdkOmittedValue) ? this.type : type as AssistantToolsCodeType,
-  );
+  AssistantToolsCode _copyWith({Object? type = sdkOmittedValue}) =>
+      AssistantToolsCode(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as AssistantToolsCodeType,
+      );
 
-  factory AssistantToolsCode.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AssistantToolsCode(
-    type: sdkRequired<AssistantToolsCodeType>(
-      json['type'] != null ? AssistantToolsCodeType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory AssistantToolsCode.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AssistantToolsCode(
+            type: sdkRequired<AssistantToolsCodeType>(
+              json['type'] != null
+                  ? AssistantToolsCodeType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

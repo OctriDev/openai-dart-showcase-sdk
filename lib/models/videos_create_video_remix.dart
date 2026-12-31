@@ -13,16 +13,21 @@ class CreateVideoRemixBody implements SdkJsonModel {
 
   CreateVideoRemixBody Function({String prompt}) get copyWith => _copyWith;
 
-  CreateVideoRemixBody _copyWith({Object? prompt = sdkOmittedValue}) => CreateVideoRemixBody(
-    prompt: identical(prompt, sdkOmittedValue) ? this.prompt : prompt as String,
-  );
+  CreateVideoRemixBody _copyWith({Object? prompt = sdkOmittedValue}) =>
+      CreateVideoRemixBody(
+        prompt:
+            identical(prompt, sdkOmittedValue) ? this.prompt : prompt as String,
+      );
 
-  factory CreateVideoRemixBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateVideoRemixBody(
-    prompt: sdkRequired<String>(json['prompt'] as String?, 'prompt'),
-  ), json);
+  factory CreateVideoRemixBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateVideoRemixBody(
+            prompt: sdkRequired<String>(json['prompt'] as String?, 'prompt'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'prompt': prompt,
-  };
+        'prompt': prompt,
+      };
 }

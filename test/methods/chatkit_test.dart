@@ -3,7 +3,8 @@
 
 import 'package:octridev_openai/octridev_openai.dart';
 import 'package:octridev_openai/methods/chatkit.dart' as chatkit_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -11,56 +12,72 @@ void main() {
   groupMethodTests('chatkit', (config) {
     test('cancelChatkitSession', () async {
       final example = MethodExample('cancelChatkitSession');
-      final actual = await chatkit_methods.cancelChatkitSession(config, sessionId: 'cksess_123');
+      final actual = await chatkit_methods.cancelChatkitSession(config,
+          sessionId: 'cksess_123');
       example.expectAnswer(actual);
     });
 
-    test('cancelChatkitSession answers 400 with its declared error body', () async {
+    test('cancelChatkitSession answers 400 with its declared error body',
+        () async {
       final example = MethodExample('cancelChatkitSession', '400');
-      await example.expectError(400, () => chatkit_methods.cancelChatkitSession(config, sessionId: 'cksess_123'));
+      await example.expectError(
+          400,
+          () => chatkit_methods.cancelChatkitSession(config,
+              sessionId: 'cksess_123'));
     });
 
     test('createChatkitSession', () async {
       final example = MethodExample('createChatkitSession');
       final actual = await chatkit_methods.createChatkitSession(
         config,
-        workflow: WorkflowParam.fromJson((example.argument('workflow') as Map).cast<String, dynamic>()),
+        workflow: WorkflowParam.fromJson(
+            (example.argument('workflow') as Map).cast<String, dynamic>()),
         user: 'x',
-        expiresAfter: ExpiresAfterParam.fromJson({'anchor': 'created_at', 'seconds': 1}),
+        expiresAfter:
+            ExpiresAfterParam.fromJson({'anchor': 'created_at', 'seconds': 1}),
         rateLimits: RateLimitsParam.fromJson({'max_requests_per_1_minute': 1}),
         chatkitConfiguration: ChatkitConfigurationParam.fromJson(
-          (example.argument('chatkitConfiguration') as Map).cast<String, dynamic>()
-        ),
+            (example.argument('chatkitConfiguration') as Map)
+                .cast<String, dynamic>()),
       );
       example.expectAnswer(actual);
     });
 
-    test('createChatkitSession answers 400 with its declared error body', () async {
+    test('createChatkitSession answers 400 with its declared error body',
+        () async {
       final example = MethodExample('createChatkitSession', '400');
       await example.expectError(
         400,
         () => chatkit_methods.createChatkitSession(
           config,
-          workflow: WorkflowParam.fromJson((example.argument('workflow') as Map).cast<String, dynamic>()),
+          workflow: WorkflowParam.fromJson(
+              (example.argument('workflow') as Map).cast<String, dynamic>()),
           user: 'x',
-          expiresAfter: ExpiresAfterParam.fromJson({'anchor': 'created_at', 'seconds': 1}),
-          rateLimits: RateLimitsParam.fromJson({'max_requests_per_1_minute': 1}),
+          expiresAfter: ExpiresAfterParam.fromJson(
+              {'anchor': 'created_at', 'seconds': 1}),
+          rateLimits:
+              RateLimitsParam.fromJson({'max_requests_per_1_minute': 1}),
           chatkitConfiguration: ChatkitConfigurationParam.fromJson(
-            (example.argument('chatkitConfiguration') as Map).cast<String, dynamic>()
-          ),
+              (example.argument('chatkitConfiguration') as Map)
+                  .cast<String, dynamic>()),
         ),
       );
     });
 
     test('deleteChatkitThread', () async {
       final example = MethodExample('deleteChatkitThread');
-      final actual = await chatkit_methods.deleteChatkitThread(config, threadId: 'cthr_123');
+      final actual = await chatkit_methods.deleteChatkitThread(config,
+          threadId: 'cthr_123');
       example.expectAnswer(actual);
     });
 
-    test('deleteChatkitThread answers 400 with its declared error body', () async {
+    test('deleteChatkitThread answers 400 with its declared error body',
+        () async {
       final example = MethodExample('deleteChatkitThread', '400');
-      await example.expectError(400, () => chatkit_methods.deleteChatkitThread(config, threadId: 'cthr_123'));
+      await example.expectError(
+          400,
+          () => chatkit_methods.deleteChatkitThread(config,
+              threadId: 'cthr_123'));
     });
 
     test('listChatkitThreadItems', () async {
@@ -76,7 +93,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listChatkitThreadItems answers 400 with its declared error body', () async {
+    test('listChatkitThreadItems answers 400 with its declared error body',
+        () async {
       final example = MethodExample('listChatkitThreadItems', '400');
       await example.expectError(
         400,
@@ -104,7 +122,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listChatkitThreads answers 400 with its declared error body', () async {
+    test('listChatkitThreads answers 400 with its declared error body',
+        () async {
       final example = MethodExample('listChatkitThreads', '400');
       await example.expectError(
         400,
@@ -121,13 +140,18 @@ void main() {
 
     test('retrieveChatkitThread', () async {
       final example = MethodExample('retrieveChatkitThread');
-      final actual = await chatkit_methods.retrieveChatkitThread(config, threadId: 'cthr_123');
+      final actual = await chatkit_methods.retrieveChatkitThread(config,
+          threadId: 'cthr_123');
       example.expectAnswer(actual);
     });
 
-    test('retrieveChatkitThread answers 400 with its declared error body', () async {
+    test('retrieveChatkitThread answers 400 with its declared error body',
+        () async {
       final example = MethodExample('retrieveChatkitThread', '400');
-      await example.expectError(400, () => chatkit_methods.retrieveChatkitThread(config, threadId: 'cthr_123'));
+      await example.expectError(
+          400,
+          () => chatkit_methods.retrieveChatkitThread(config,
+              threadId: 'cthr_123'));
     });
   });
 }

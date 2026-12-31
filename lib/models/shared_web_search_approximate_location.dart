@@ -8,14 +8,19 @@ part of 'shared_web.dart';
 class WebSearchApproximateLocation implements SdkJsonModel {
   /// The type of location approximation. Always `approximate`.
   final WebSearchApproximateLocationType? type;
+
   /// Optional `string` value serialized in the `country` wire field.
   final String? country;
+
   /// Optional `string` value serialized in the `region` wire field.
   final String? region;
+
   /// Optional `string` value serialized in the `city` wire field.
   final String? city;
+
   /// Optional `string` value serialized in the `timezone` wire field.
   final String? timezone;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -42,31 +47,46 @@ class WebSearchApproximateLocation implements SdkJsonModel {
     Object? region = sdkOmittedValue,
     Object? city = sdkOmittedValue,
     Object? timezone = sdkOmittedValue,
-  }) => WebSearchApproximateLocation(
-    type: identical(type, sdkOmittedValue) ? this.type : type as WebSearchApproximateLocationType?,
-    country: identical(country, sdkOmittedValue) ? this.country : country as String?,
-    region: identical(region, sdkOmittedValue) ? this.region : region as String?,
-    city: identical(city, sdkOmittedValue) ? this.city : city as String?,
-    timezone: identical(timezone, sdkOmittedValue) ? this.timezone : timezone as String?,
-    clear: clear,
-  );
+  }) =>
+      WebSearchApproximateLocation(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as WebSearchApproximateLocationType?,
+        country: identical(country, sdkOmittedValue)
+            ? this.country
+            : country as String?,
+        region: identical(region, sdkOmittedValue)
+            ? this.region
+            : region as String?,
+        city: identical(city, sdkOmittedValue) ? this.city : city as String?,
+        timezone: identical(timezone, sdkOmittedValue)
+            ? this.timezone
+            : timezone as String?,
+        clear: clear,
+      );
 
   factory WebSearchApproximateLocation.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebSearchApproximateLocation(
-    type: json['type'] != null ? WebSearchApproximateLocationType.fromJson(json['type'] as String) : null,
-    country: json['country'] as String?,
-    region: json['region'] as String?,
-    city: json['city'] as String?,
-    timezone: json['timezone'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          WebSearchApproximateLocation(
+            type: json['type'] != null
+                ? WebSearchApproximateLocationType.fromJson(
+                    json['type'] as String)
+                : null,
+            country: json['country'] as String?,
+            region: json['region'] as String?,
+            city: json['city'] as String?,
+            timezone: json['timezone'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'country', 'region', 'city', 'timezone'}),
-    if (type case final value?) 'type': value.toJson(),
-    if (country case final value?) 'country': value,
-    if (region case final value?) 'region': value,
-    if (city case final value?) 'city': value,
-    if (timezone case final value?) 'timezone': value,
-  };
+        ...sdkClearedFields(
+            clear, const {'country', 'region', 'city', 'timezone'}),
+        if (type case final value?) 'type': value.toJson(),
+        if (country case final value?) 'country': value,
+        if (region case final value?) 'region': value,
+        if (city case final value?) 'city': value,
+        if (timezone case final value?) 'timezone': value,
+      };
 }

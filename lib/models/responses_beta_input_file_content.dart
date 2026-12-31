@@ -8,21 +8,28 @@ part of 'responses_beta_input.dart';
 class BetaInputFileContent implements SdkJsonModel {
   /// The type of the input item. Always `input_file`.
   final BetaInputFileContentType type;
+
   /// Optional `string` value serialized in the `file_id` wire field.
   final String? fileId;
+
   /// The name of the file to be sent to the model.
   final String? filename;
+
   /// The content of the file to be sent to the model.
   final String? fileData;
+
   /// Marks the exact end of a reusable prompt prefix. The breakpoint inherits its TTL from the request's
   /// `prompt_cache_options.ttl`; the boundary is not rounded to a token block.
   final BetaPromptCacheBreakpointConfig? promptCacheBreakpoint;
+
   /// The URL of the file to be sent to the model.
   final String? fileUrl;
+
   /// The detail level of the file to be sent to the model. Use `auto` to let the system select the detail level; for
   /// GPT-5.6 and later models, `auto` uses high-quality rendering, which may increase input token usage. Use `low` for
   /// lower-cost rendering, or `high` to render the file at higher quality. Defaults to `auto`.
   final BetaFileInputDetail? detail;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -55,44 +62,68 @@ class BetaInputFileContent implements SdkJsonModel {
     Object? promptCacheBreakpoint = sdkOmittedValue,
     Object? fileUrl = sdkOmittedValue,
     Object? detail = sdkOmittedValue,
-  }) => BetaInputFileContent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaInputFileContentType,
-    fileId: identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String?,
-    filename: identical(filename, sdkOmittedValue) ? this.filename : filename as String?,
-    fileData: identical(fileData, sdkOmittedValue) ? this.fileData : fileData as String?,
-    promptCacheBreakpoint: identical(
-      promptCacheBreakpoint,
-      sdkOmittedValue,
-    ) ? this.promptCacheBreakpoint : promptCacheBreakpoint as BetaPromptCacheBreakpointConfig?,
-    fileUrl: identical(fileUrl, sdkOmittedValue) ? this.fileUrl : fileUrl as String?,
-    detail: identical(detail, sdkOmittedValue) ? this.detail : detail as BetaFileInputDetail?,
-    clear: clear,
-  );
+  }) =>
+      BetaInputFileContent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaInputFileContentType,
+        fileId: identical(fileId, sdkOmittedValue)
+            ? this.fileId
+            : fileId as String?,
+        filename: identical(filename, sdkOmittedValue)
+            ? this.filename
+            : filename as String?,
+        fileData: identical(fileData, sdkOmittedValue)
+            ? this.fileData
+            : fileData as String?,
+        promptCacheBreakpoint: identical(
+          promptCacheBreakpoint,
+          sdkOmittedValue,
+        )
+            ? this.promptCacheBreakpoint
+            : promptCacheBreakpoint as BetaPromptCacheBreakpointConfig?,
+        fileUrl: identical(fileUrl, sdkOmittedValue)
+            ? this.fileUrl
+            : fileUrl as String?,
+        detail: identical(detail, sdkOmittedValue)
+            ? this.detail
+            : detail as BetaFileInputDetail?,
+        clear: clear,
+      );
 
-  factory BetaInputFileContent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaInputFileContent(
-    type: sdkRequired<BetaInputFileContentType>(
-      json['type'] != null ? BetaInputFileContentType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    fileId: json['file_id'] as String?,
-    filename: json['filename'] as String?,
-    fileData: json['file_data'] as String?,
-    promptCacheBreakpoint: json['prompt_cache_breakpoint'] != null ? BetaPromptCacheBreakpointConfig.fromJson(
-      json['prompt_cache_breakpoint'] as Map<String, dynamic>
-    ) : null,
-    fileUrl: json['file_url'] as String?,
-    detail: json['detail'] != null ? BetaFileInputDetail.fromJson(json['detail'] as String) : null,
-  ), json);
+  factory BetaInputFileContent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaInputFileContent(
+            type: sdkRequired<BetaInputFileContentType>(
+              json['type'] != null
+                  ? BetaInputFileContentType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            fileId: json['file_id'] as String?,
+            filename: json['filename'] as String?,
+            fileData: json['file_data'] as String?,
+            promptCacheBreakpoint: json['prompt_cache_breakpoint'] != null
+                ? BetaPromptCacheBreakpointConfig.fromJson(
+                    json['prompt_cache_breakpoint'] as Map<String, dynamic>)
+                : null,
+            fileUrl: json['file_url'] as String?,
+            detail: json['detail'] != null
+                ? BetaFileInputDetail.fromJson(json['detail'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'file_id'}),
-    'type': type.toJson(),
-    if (fileId case final value?) 'file_id': value,
-    if (filename case final value?) 'filename': value,
-    if (fileData case final value?) 'file_data': value,
-    if (promptCacheBreakpoint case final value?) 'prompt_cache_breakpoint': value.toJson(),
-    if (fileUrl case final value?) 'file_url': value,
-    if (detail case final value?) 'detail': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'file_id'}),
+        'type': type.toJson(),
+        if (fileId case final value?) 'file_id': value,
+        if (filename case final value?) 'filename': value,
+        if (fileData case final value?) 'file_data': value,
+        if (promptCacheBreakpoint case final value?)
+          'prompt_cache_breakpoint': value.toJson(),
+        if (fileUrl case final value?) 'file_url': value,
+        if (detail case final value?) 'detail': value.toJson(),
+      };
 }

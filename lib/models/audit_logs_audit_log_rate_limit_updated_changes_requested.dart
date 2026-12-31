@@ -8,14 +8,19 @@ part of 'audit_logs.dart';
 class AuditLogRateLimitUpdatedChangesRequested implements SdkJsonModel {
   /// The maximum requests per minute.
   final int? maxRequestsPer1Minute;
+
   /// The maximum tokens per minute.
   final int? maxTokensPer1Minute;
+
   /// The maximum images per minute. Only relevant for certain models.
   final int? maxImagesPer1Minute;
+
   /// The maximum audio megabytes per minute. Only relevant for certain models.
   final int? maxAudioMegabytesPer1Minute;
+
   /// The maximum requests per day. Only relevant for certain models.
   final int? maxRequestsPer1Day;
+
   /// The maximum batch input tokens per day. Only relevant for certain models.
   final int? batch1DayMaxInputTokens;
 
@@ -44,58 +49,87 @@ class AuditLogRateLimitUpdatedChangesRequested implements SdkJsonModel {
     Object? maxAudioMegabytesPer1Minute = sdkOmittedValue,
     Object? maxRequestsPer1Day = sdkOmittedValue,
     Object? batch1DayMaxInputTokens = sdkOmittedValue,
-  }) => AuditLogRateLimitUpdatedChangesRequested(
-    maxRequestsPer1Minute: identical(
-      maxRequestsPer1Minute,
-      sdkOmittedValue,
-    ) ? this.maxRequestsPer1Minute : maxRequestsPer1Minute as int?,
-    maxTokensPer1Minute: identical(
-      maxTokensPer1Minute,
-      sdkOmittedValue,
-    ) ? this.maxTokensPer1Minute : maxTokensPer1Minute as int?,
-    maxImagesPer1Minute: identical(
-      maxImagesPer1Minute,
-      sdkOmittedValue,
-    ) ? this.maxImagesPer1Minute : maxImagesPer1Minute as int?,
-    maxAudioMegabytesPer1Minute: identical(
-      maxAudioMegabytesPer1Minute,
-      sdkOmittedValue,
-    ) ? this.maxAudioMegabytesPer1Minute : maxAudioMegabytesPer1Minute as int?,
-    maxRequestsPer1Day: identical(
-      maxRequestsPer1Day,
-      sdkOmittedValue,
-    ) ? this.maxRequestsPer1Day : maxRequestsPer1Day as int?,
-    batch1DayMaxInputTokens: identical(
-      batch1DayMaxInputTokens,
-      sdkOmittedValue,
-    ) ? this.batch1DayMaxInputTokens : batch1DayMaxInputTokens as int?,
-  );
+  }) =>
+      AuditLogRateLimitUpdatedChangesRequested(
+        maxRequestsPer1Minute: identical(
+          maxRequestsPer1Minute,
+          sdkOmittedValue,
+        )
+            ? this.maxRequestsPer1Minute
+            : maxRequestsPer1Minute as int?,
+        maxTokensPer1Minute: identical(
+          maxTokensPer1Minute,
+          sdkOmittedValue,
+        )
+            ? this.maxTokensPer1Minute
+            : maxTokensPer1Minute as int?,
+        maxImagesPer1Minute: identical(
+          maxImagesPer1Minute,
+          sdkOmittedValue,
+        )
+            ? this.maxImagesPer1Minute
+            : maxImagesPer1Minute as int?,
+        maxAudioMegabytesPer1Minute: identical(
+          maxAudioMegabytesPer1Minute,
+          sdkOmittedValue,
+        )
+            ? this.maxAudioMegabytesPer1Minute
+            : maxAudioMegabytesPer1Minute as int?,
+        maxRequestsPer1Day: identical(
+          maxRequestsPer1Day,
+          sdkOmittedValue,
+        )
+            ? this.maxRequestsPer1Day
+            : maxRequestsPer1Day as int?,
+        batch1DayMaxInputTokens: identical(
+          batch1DayMaxInputTokens,
+          sdkOmittedValue,
+        )
+            ? this.batch1DayMaxInputTokens
+            : batch1DayMaxInputTokens as int?,
+      );
 
-  factory AuditLogRateLimitUpdatedChangesRequested.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AuditLogRateLimitUpdatedChangesRequested(
-    maxRequestsPer1Minute: (json['max_requests_per_1_minute'] as num?)?.toInt(),
-    maxTokensPer1Minute: (json['max_tokens_per_1_minute'] as num?)?.toInt(),
-    maxImagesPer1Minute: (json['max_images_per_1_minute'] as num?)?.toInt(),
-    maxAudioMegabytesPer1Minute: (json['max_audio_megabytes_per_1_minute'] as num?)?.toInt(),
-    maxRequestsPer1Day: (json['max_requests_per_1_day'] as num?)?.toInt(),
-    batch1DayMaxInputTokens: (json['batch_1_day_max_input_tokens'] as num?)?.toInt(),
-  ), json);
+  factory AuditLogRateLimitUpdatedChangesRequested.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AuditLogRateLimitUpdatedChangesRequested(
+            maxRequestsPer1Minute:
+                (json['max_requests_per_1_minute'] as num?)?.toInt(),
+            maxTokensPer1Minute:
+                (json['max_tokens_per_1_minute'] as num?)?.toInt(),
+            maxImagesPer1Minute:
+                (json['max_images_per_1_minute'] as num?)?.toInt(),
+            maxAudioMegabytesPer1Minute:
+                (json['max_audio_megabytes_per_1_minute'] as num?)?.toInt(),
+            maxRequestsPer1Day:
+                (json['max_requests_per_1_day'] as num?)?.toInt(),
+            batch1DayMaxInputTokens:
+                (json['batch_1_day_max_input_tokens'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (maxRequestsPer1Minute case final value?) 'max_requests_per_1_minute': value,
-    if (maxTokensPer1Minute case final value?) 'max_tokens_per_1_minute': value,
-    if (maxImagesPer1Minute case final value?) 'max_images_per_1_minute': value,
-    if (maxAudioMegabytesPer1Minute case final value?) 'max_audio_megabytes_per_1_minute': value,
-    if (maxRequestsPer1Day case final value?) 'max_requests_per_1_day': value,
-    if (batch1DayMaxInputTokens case final value?) 'batch_1_day_max_input_tokens': value,
-  };
+        if (maxRequestsPer1Minute case final value?)
+          'max_requests_per_1_minute': value,
+        if (maxTokensPer1Minute case final value?)
+          'max_tokens_per_1_minute': value,
+        if (maxImagesPer1Minute case final value?)
+          'max_images_per_1_minute': value,
+        if (maxAudioMegabytesPer1Minute case final value?)
+          'max_audio_megabytes_per_1_minute': value,
+        if (maxRequestsPer1Day case final value?)
+          'max_requests_per_1_day': value,
+        if (batch1DayMaxInputTokens case final value?)
+          'batch_1_day_max_input_tokens': value,
+      };
 }
 
 /// The details for events with this `type`.
 class AuditLogRateLimitUpdated implements SdkJsonModel {
   /// The rate limit ID
   final String? id;
+
   /// The payload used to update the rate limits.
   final AuditLogRateLimitUpdatedChangesRequested? changesRequested;
 
@@ -109,26 +143,34 @@ class AuditLogRateLimitUpdated implements SdkJsonModel {
   AuditLogRateLimitUpdated _copyWith({
     Object? id = sdkOmittedValue,
     Object? changesRequested = sdkOmittedValue,
-  }) => AuditLogRateLimitUpdated(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    changesRequested: identical(
-      changesRequested,
-      sdkOmittedValue,
-    ) ? this.changesRequested : changesRequested as AuditLogRateLimitUpdatedChangesRequested?,
-  );
+  }) =>
+      AuditLogRateLimitUpdated(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        changesRequested: identical(
+          changesRequested,
+          sdkOmittedValue,
+        )
+            ? this.changesRequested
+            : changesRequested as AuditLogRateLimitUpdatedChangesRequested?,
+      );
 
-  factory AuditLogRateLimitUpdated.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AuditLogRateLimitUpdated(
-    id: json['id'] as String?,
-    changesRequested: json['changes_requested'] != null ? AuditLogRateLimitUpdatedChangesRequested.fromJson(
-      json['changes_requested'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory AuditLogRateLimitUpdated.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AuditLogRateLimitUpdated(
+            id: json['id'] as String?,
+            changesRequested: json['changes_requested'] != null
+                ? AuditLogRateLimitUpdatedChangesRequested.fromJson(
+                    json['changes_requested'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (changesRequested case final value?) 'changes_requested': value.toJson(),
-  };
+        if (id case final value?) 'id': value,
+        if (changesRequested case final value?)
+          'changes_requested': value.toJson(),
+      };
 }
 
 /// The details for events with this `type`.
@@ -140,34 +182,47 @@ class AuditLogRateLimitDeleted implements SdkJsonModel {
 
   AuditLogRateLimitDeleted Function({String? id}) get copyWith => _copyWith;
 
-  AuditLogRateLimitDeleted _copyWith({Object? id = sdkOmittedValue}) => AuditLogRateLimitDeleted(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-  );
+  AuditLogRateLimitDeleted _copyWith({Object? id = sdkOmittedValue}) =>
+      AuditLogRateLimitDeleted(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+      );
 
-  factory AuditLogRateLimitDeleted.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AuditLogRateLimitDeleted(
-    id: json['id'] as String?,
-  ), json);
+  factory AuditLogRateLimitDeleted.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AuditLogRateLimitDeleted(
+            id: json['id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-  };
+        if (id case final value?) 'id': value,
+      };
 }
 
 /// The details for events with this `type`.
 class AuditLogRoleCreated implements SdkJsonModel {
   /// The role ID.
   final String? id;
+
   /// The name of the role.
   final String? roleName;
+
   /// The permissions granted by the role.
   final List<String>? permissions;
+
   /// The type of resource the role belongs to.
   final String? resourceType;
+
   /// The resource the role is scoped to.
   final String? resourceId;
 
-  const AuditLogRoleCreated({this.id, this.roleName, this.permissions, this.resourceType, this.resourceId});
+  const AuditLogRoleCreated(
+      {this.id,
+      this.roleName,
+      this.permissions,
+      this.resourceType,
+      this.resourceId});
 
   AuditLogRoleCreated Function({
     String? id,
@@ -183,46 +238,66 @@ class AuditLogRoleCreated implements SdkJsonModel {
     Object? permissions = sdkOmittedValue,
     Object? resourceType = sdkOmittedValue,
     Object? resourceId = sdkOmittedValue,
-  }) => AuditLogRoleCreated(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    roleName: identical(roleName, sdkOmittedValue) ? this.roleName : roleName as String?,
-    permissions: identical(permissions, sdkOmittedValue) ? this.permissions : permissions as List<String>?,
-    resourceType: identical(resourceType, sdkOmittedValue) ? this.resourceType : resourceType as String?,
-    resourceId: identical(resourceId, sdkOmittedValue) ? this.resourceId : resourceId as String?,
-  );
+  }) =>
+      AuditLogRoleCreated(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        roleName: identical(roleName, sdkOmittedValue)
+            ? this.roleName
+            : roleName as String?,
+        permissions: identical(permissions, sdkOmittedValue)
+            ? this.permissions
+            : permissions as List<String>?,
+        resourceType: identical(resourceType, sdkOmittedValue)
+            ? this.resourceType
+            : resourceType as String?,
+        resourceId: identical(resourceId, sdkOmittedValue)
+            ? this.resourceId
+            : resourceId as String?,
+      );
 
-  factory AuditLogRoleCreated.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AuditLogRoleCreated(
-    id: json['id'] as String?,
-    roleName: json['role_name'] as String?,
-    permissions: (json['permissions'] as List?)?.map((e) => e as String).toList(),
-    resourceType: json['resource_type'] as String?,
-    resourceId: json['resource_id'] as String?,
-  ), json);
+  factory AuditLogRoleCreated.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AuditLogRoleCreated(
+            id: json['id'] as String?,
+            roleName: json['role_name'] as String?,
+            permissions: (json['permissions'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            resourceType: json['resource_type'] as String?,
+            resourceId: json['resource_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (roleName case final value?) 'role_name': value,
-    if (permissions case final value?) 'permissions': value,
-    if (resourceType case final value?) 'resource_type': value,
-    if (resourceId case final value?) 'resource_id': value,
-  };
+        if (id case final value?) 'id': value,
+        if (roleName case final value?) 'role_name': value,
+        if (permissions case final value?) 'permissions': value,
+        if (resourceType case final value?) 'resource_type': value,
+        if (resourceId case final value?) 'resource_id': value,
+      };
 }
 
 /// The payload used to update the role.
 class AuditLogRoleUpdatedChangesRequested implements SdkJsonModel {
   /// The updated role name, when provided.
   final String? roleName;
+
   /// The resource the role is scoped to.
   final String? resourceId;
+
   /// The type of resource the role belongs to.
   final String? resourceType;
+
   /// The permissions added to the role.
   final List<String>? permissionsAdded;
+
   /// The permissions removed from the role.
   final List<String>? permissionsRemoved;
+
   /// The updated role description, when provided.
   final String? description;
+
   /// Additional metadata stored on the role.
   final Map<String, dynamic>? metadata;
 
@@ -254,49 +329,74 @@ class AuditLogRoleUpdatedChangesRequested implements SdkJsonModel {
     Object? permissionsRemoved = sdkOmittedValue,
     Object? description = sdkOmittedValue,
     Object? metadata = sdkOmittedValue,
-  }) => AuditLogRoleUpdatedChangesRequested(
-    roleName: identical(roleName, sdkOmittedValue) ? this.roleName : roleName as String?,
-    resourceId: identical(resourceId, sdkOmittedValue) ? this.resourceId : resourceId as String?,
-    resourceType: identical(resourceType, sdkOmittedValue) ? this.resourceType : resourceType as String?,
-    permissionsAdded: identical(
-      permissionsAdded,
-      sdkOmittedValue,
-    ) ? this.permissionsAdded : permissionsAdded as List<String>?,
-    permissionsRemoved: identical(
-      permissionsRemoved,
-      sdkOmittedValue,
-    ) ? this.permissionsRemoved : permissionsRemoved as List<String>?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as Map<String, dynamic>?,
-  );
+  }) =>
+      AuditLogRoleUpdatedChangesRequested(
+        roleName: identical(roleName, sdkOmittedValue)
+            ? this.roleName
+            : roleName as String?,
+        resourceId: identical(resourceId, sdkOmittedValue)
+            ? this.resourceId
+            : resourceId as String?,
+        resourceType: identical(resourceType, sdkOmittedValue)
+            ? this.resourceType
+            : resourceType as String?,
+        permissionsAdded: identical(
+          permissionsAdded,
+          sdkOmittedValue,
+        )
+            ? this.permissionsAdded
+            : permissionsAdded as List<String>?,
+        permissionsRemoved: identical(
+          permissionsRemoved,
+          sdkOmittedValue,
+        )
+            ? this.permissionsRemoved
+            : permissionsRemoved as List<String>?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as Map<String, dynamic>?,
+      );
 
-  factory AuditLogRoleUpdatedChangesRequested.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AuditLogRoleUpdatedChangesRequested(
-    roleName: json['role_name'] as String?,
-    resourceId: json['resource_id'] as String?,
-    resourceType: json['resource_type'] as String?,
-    permissionsAdded: (json['permissions_added'] as List?)?.map((e) => e as String).toList(),
-    permissionsRemoved: (json['permissions_removed'] as List?)?.map((e) => e as String).toList(),
-    description: json['description'] as String?,
-    metadata: json['metadata'] == null ? null : json['metadata'] as Map<String, dynamic>,
-  ), json);
+  factory AuditLogRoleUpdatedChangesRequested.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AuditLogRoleUpdatedChangesRequested(
+            roleName: json['role_name'] as String?,
+            resourceId: json['resource_id'] as String?,
+            resourceType: json['resource_type'] as String?,
+            permissionsAdded: (json['permissions_added'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            permissionsRemoved: (json['permissions_removed'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            description: json['description'] as String?,
+            metadata: json['metadata'] == null
+                ? null
+                : json['metadata'] as Map<String, dynamic>,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (roleName case final value?) 'role_name': value,
-    if (resourceId case final value?) 'resource_id': value,
-    if (resourceType case final value?) 'resource_type': value,
-    if (permissionsAdded case final value?) 'permissions_added': value,
-    if (permissionsRemoved case final value?) 'permissions_removed': value,
-    if (description case final value?) 'description': value,
-    if (metadata case final value?) 'metadata': value,
-  };
+        if (roleName case final value?) 'role_name': value,
+        if (resourceId case final value?) 'resource_id': value,
+        if (resourceType case final value?) 'resource_type': value,
+        if (permissionsAdded case final value?) 'permissions_added': value,
+        if (permissionsRemoved case final value?) 'permissions_removed': value,
+        if (description case final value?) 'description': value,
+        if (metadata case final value?) 'metadata': value,
+      };
 }
 
 /// The details for events with this `type`.
 class AuditLogRoleUpdated implements SdkJsonModel {
   /// The role ID.
   final String? id;
+
   /// The payload used to update the role.
   final AuditLogRoleUpdatedChangesRequested? changesRequested;
 
@@ -310,26 +410,34 @@ class AuditLogRoleUpdated implements SdkJsonModel {
   AuditLogRoleUpdated _copyWith({
     Object? id = sdkOmittedValue,
     Object? changesRequested = sdkOmittedValue,
-  }) => AuditLogRoleUpdated(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    changesRequested: identical(
-      changesRequested,
-      sdkOmittedValue,
-    ) ? this.changesRequested : changesRequested as AuditLogRoleUpdatedChangesRequested?,
-  );
+  }) =>
+      AuditLogRoleUpdated(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        changesRequested: identical(
+          changesRequested,
+          sdkOmittedValue,
+        )
+            ? this.changesRequested
+            : changesRequested as AuditLogRoleUpdatedChangesRequested?,
+      );
 
-  factory AuditLogRoleUpdated.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AuditLogRoleUpdated(
-    id: json['id'] as String?,
-    changesRequested: json['changes_requested'] != null ? AuditLogRoleUpdatedChangesRequested.fromJson(
-      json['changes_requested'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory AuditLogRoleUpdated.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AuditLogRoleUpdated(
+            id: json['id'] as String?,
+            changesRequested: json['changes_requested'] != null
+                ? AuditLogRoleUpdatedChangesRequested.fromJson(
+                    json['changes_requested'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (changesRequested case final value?) 'changes_requested': value.toJson(),
-  };
+        if (id case final value?) 'id': value,
+        if (changesRequested case final value?)
+          'changes_requested': value.toJson(),
+      };
 }
 
 /// The details for events with this `type`.
@@ -341,30 +449,38 @@ class AuditLogRoleDeleted implements SdkJsonModel {
 
   AuditLogRoleDeleted Function({String? id}) get copyWith => _copyWith;
 
-  AuditLogRoleDeleted _copyWith({Object? id = sdkOmittedValue}) => AuditLogRoleDeleted(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-  );
+  AuditLogRoleDeleted _copyWith({Object? id = sdkOmittedValue}) =>
+      AuditLogRoleDeleted(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+      );
 
-  factory AuditLogRoleDeleted.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AuditLogRoleDeleted(
-    id: json['id'] as String?,
-  ), json);
+  factory AuditLogRoleDeleted.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AuditLogRoleDeleted(
+            id: json['id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-  };
+        if (id case final value?) 'id': value,
+      };
 }
 
 /// The details for events with this `type`.
 class AuditLogRoleAssignmentCreated implements SdkJsonModel {
   /// The identifier of the role assignment.
   final String? id;
+
   /// The principal (user or group) that received the role.
   final String? principalId;
+
   /// The type of principal (user or group) that received the role.
   final String? principalType;
+
   /// The resource the role assignment is scoped to.
   final String? resourceId;
+
   /// The type of resource the role assignment is scoped to.
   final String? resourceType;
 
@@ -390,29 +506,40 @@ class AuditLogRoleAssignmentCreated implements SdkJsonModel {
     Object? principalType = sdkOmittedValue,
     Object? resourceId = sdkOmittedValue,
     Object? resourceType = sdkOmittedValue,
-  }) => AuditLogRoleAssignmentCreated(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    principalId: identical(principalId, sdkOmittedValue) ? this.principalId : principalId as String?,
-    principalType: identical(principalType, sdkOmittedValue) ? this.principalType : principalType as String?,
-    resourceId: identical(resourceId, sdkOmittedValue) ? this.resourceId : resourceId as String?,
-    resourceType: identical(resourceType, sdkOmittedValue) ? this.resourceType : resourceType as String?,
-  );
+  }) =>
+      AuditLogRoleAssignmentCreated(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        principalId: identical(principalId, sdkOmittedValue)
+            ? this.principalId
+            : principalId as String?,
+        principalType: identical(principalType, sdkOmittedValue)
+            ? this.principalType
+            : principalType as String?,
+        resourceId: identical(resourceId, sdkOmittedValue)
+            ? this.resourceId
+            : resourceId as String?,
+        resourceType: identical(resourceType, sdkOmittedValue)
+            ? this.resourceType
+            : resourceType as String?,
+      );
 
   factory AuditLogRoleAssignmentCreated.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AuditLogRoleAssignmentCreated(
-    id: json['id'] as String?,
-    principalId: json['principal_id'] as String?,
-    principalType: json['principal_type'] as String?,
-    resourceId: json['resource_id'] as String?,
-    resourceType: json['resource_type'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          AuditLogRoleAssignmentCreated(
+            id: json['id'] as String?,
+            principalId: json['principal_id'] as String?,
+            principalType: json['principal_type'] as String?,
+            resourceId: json['resource_id'] as String?,
+            resourceType: json['resource_type'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (principalId case final value?) 'principal_id': value,
-    if (principalType case final value?) 'principal_type': value,
-    if (resourceId case final value?) 'resource_id': value,
-    if (resourceType case final value?) 'resource_type': value,
-  };
+        if (id case final value?) 'id': value,
+        if (principalId case final value?) 'principal_id': value,
+        if (principalType case final value?) 'principal_type': value,
+        if (resourceId case final value?) 'resource_id': value,
+        if (resourceType case final value?) 'resource_type': value,
+      };
 }

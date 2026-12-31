@@ -6,7 +6,8 @@ part of 'responses_beta_tool.dart';
 // responses_beta_tool domain models
 sealed class BetaToolSearchOutputNamespaceToolParamToolsItem extends SdkUnion {
   const BetaToolSearchOutputNamespaceToolParamToolsItem();
-  factory BetaToolSearchOutputNamespaceToolParamToolsItem.fromJson(Object? json) {
+  factory BetaToolSearchOutputNamespaceToolParamToolsItem.fromJson(
+      Object? json) {
     if (json is Map<String, dynamic>) {
       try {
         final value = BetaToolSearchOutputFunctionToolParam.fromJson(json);
@@ -23,42 +24,46 @@ sealed class BetaToolSearchOutputNamespaceToolParamToolsItem extends SdkUnion {
     }
     try {
       return BetaToolSearchOutputNamespaceToolParamToolsItemFunction(
-        BetaToolSearchOutputFunctionToolParam.fromJson(json as Map<String, dynamic>)
-      );
+          BetaToolSearchOutputFunctionToolParam.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaToolSearchOutputNamespaceToolParamToolsItemCustom(
-        BetaCustomToolParam.fromJson(json as Map<String, dynamic>)
-      );
+          BetaCustomToolParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {"function", "custom"}.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"function", "custom"}.contains(json["type"])) {
       return UnknownBetaToolSearchOutputNamespaceToolParamToolsItem(json);
     }
-    throw FormatException("No variant matched for BetaToolSearchOutputNamespaceToolParamToolsItem");
+    throw FormatException(
+        "No variant matched for BetaToolSearchOutputNamespaceToolParamToolsItem");
   }
 }
 
 final class BetaToolSearchOutputNamespaceToolParamToolsItemFunction
-  extends BetaToolSearchOutputNamespaceToolParamToolsItem {
+    extends BetaToolSearchOutputNamespaceToolParamToolsItem {
   final BetaToolSearchOutputFunctionToolParam value;
   const BetaToolSearchOutputNamespaceToolParamToolsItemFunction(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaToolSearchOutputNamespaceToolParamToolsItemCustom
-  extends BetaToolSearchOutputNamespaceToolParamToolsItem {
+    extends BetaToolSearchOutputNamespaceToolParamToolsItem {
   final BetaCustomToolParam value;
   const BetaToolSearchOutputNamespaceToolParamToolsItemCustom(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaToolSearchOutputNamespaceToolParamToolsItem] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownBetaToolSearchOutputNamespaceToolParamToolsItem
-  extends BetaToolSearchOutputNamespaceToolParamToolsItem {
+    extends BetaToolSearchOutputNamespaceToolParamToolsItem {
   final Map<String, dynamic> raw;
   const UnknownBetaToolSearchOutputNamespaceToolParamToolsItem(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

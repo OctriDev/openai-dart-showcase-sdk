@@ -11,19 +11,27 @@ class ChatSessionAutomaticThreadTitling implements SdkJsonModel {
 
   const ChatSessionAutomaticThreadTitling({required this.enabled});
 
-  ChatSessionAutomaticThreadTitling Function({bool enabled}) get copyWith => _copyWith;
+  ChatSessionAutomaticThreadTitling Function({bool enabled}) get copyWith =>
+      _copyWith;
 
-  ChatSessionAutomaticThreadTitling _copyWith({Object? enabled = sdkOmittedValue}) => ChatSessionAutomaticThreadTitling(
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool,
-  );
+  ChatSessionAutomaticThreadTitling _copyWith(
+          {Object? enabled = sdkOmittedValue}) =>
+      ChatSessionAutomaticThreadTitling(
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool,
+      );
 
-  factory ChatSessionAutomaticThreadTitling.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ChatSessionAutomaticThreadTitling(
-    enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
-  ), json);
+  factory ChatSessionAutomaticThreadTitling.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ChatSessionAutomaticThreadTitling(
+            enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'enabled': enabled,
-  };
+        'enabled': enabled,
+      };
 }

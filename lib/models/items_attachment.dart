@@ -7,7 +7,9 @@ part of 'items.dart';
 sealed class AttachmentPreviewUrl extends SdkUnion {
   const AttachmentPreviewUrl();
   factory AttachmentPreviewUrl.fromJson(Object? json) {
-    if (json is String) { return AttachmentPreviewUrlString(json); }
+    if (json is String) {
+      return AttachmentPreviewUrlString(json);
+    }
     throw FormatException("No variant matched for AttachmentPreviewUrl");
   }
 }
@@ -15,19 +17,24 @@ sealed class AttachmentPreviewUrl extends SdkUnion {
 final class AttachmentPreviewUrlString extends AttachmentPreviewUrl {
   final String value;
   const AttachmentPreviewUrlString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Attachment metadata included on thread items.
 class Attachment implements SdkJsonModel {
   /// Attachment discriminator.
   final AttachmentType type;
+
   /// Identifier for the attachment.
   final String id;
+
   /// Original display name for the attachment.
   final String name;
+
   /// MIME type of the attachment.
   final String mimeType;
+
   /// Required API value serialized in the `preview_url` wire field.
   final String? previewUrl;
 
@@ -53,31 +60,43 @@ class Attachment implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? mimeType = sdkOmittedValue,
     Object? previewUrl = sdkOmittedValue,
-  }) => Attachment(
-    type: identical(type, sdkOmittedValue) ? this.type : type as AttachmentType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    mimeType: identical(mimeType, sdkOmittedValue) ? this.mimeType : mimeType as String,
-    previewUrl: identical(previewUrl, sdkOmittedValue) ? this.previewUrl : previewUrl as String?,
-  );
+  }) =>
+      Attachment(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as AttachmentType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        mimeType: identical(mimeType, sdkOmittedValue)
+            ? this.mimeType
+            : mimeType as String,
+        previewUrl: identical(previewUrl, sdkOmittedValue)
+            ? this.previewUrl
+            : previewUrl as String?,
+      );
 
-  factory Attachment.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Attachment(
-    type: sdkRequired<AttachmentType>(
-      json['type'] != null ? AttachmentType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    mimeType: sdkRequired<String>(json['mime_type'] as String?, 'mime_type'),
-    previewUrl: json['preview_url'] as String?,
-  ), json);
+  factory Attachment.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Attachment(
+        type: sdkRequired<AttachmentType>(
+          json['type'] != null
+              ? AttachmentType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        mimeType:
+            sdkRequired<String>(json['mime_type'] as String?, 'mime_type'),
+        previewUrl: json['preview_url'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'name': name,
-    'mime_type': mimeType,
-    'preview_url': previewUrl,
-  };
+        'type': type.toJson(),
+        'id': id,
+        'name': name,
+        'mime_type': mimeType,
+        'preview_url': previewUrl,
+      };
 }

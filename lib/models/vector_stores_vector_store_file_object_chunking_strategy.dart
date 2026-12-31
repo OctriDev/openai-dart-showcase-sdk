@@ -11,7 +11,8 @@ sealed class VectorStoreFileObjectChunkingStrategy extends SdkUnion {
       try {
         final value = StaticChunkingStrategyResponseParam.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return VectorStoreFileObjectChunkingStrategyStaticResponseParam(value);
+          return VectorStoreFileObjectChunkingStrategyStaticResponseParam(
+              value);
         }
       } catch (_) {}
       try {
@@ -23,37 +24,47 @@ sealed class VectorStoreFileObjectChunkingStrategy extends SdkUnion {
     }
     try {
       return VectorStoreFileObjectChunkingStrategyStaticResponseParam(
-        StaticChunkingStrategyResponseParam.fromJson(json as Map<String, dynamic>)
-      );
+          StaticChunkingStrategyResponseParam.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return VectorStoreFileObjectChunkingStrategyOtherResponseParam(
-        OtherChunkingStrategyResponseParam.fromJson(json as Map<String, dynamic>)
-      );
+          OtherChunkingStrategyResponseParam.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"static", "other"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"static", "other"}.contains(json["type"])) {
       return UnknownVectorStoreFileObjectChunkingStrategy(json);
     }
-    throw FormatException("No variant matched for VectorStoreFileObjectChunkingStrategy");
+    throw FormatException(
+        "No variant matched for VectorStoreFileObjectChunkingStrategy");
   }
 }
 
-final class VectorStoreFileObjectChunkingStrategyStaticResponseParam extends VectorStoreFileObjectChunkingStrategy {
+final class VectorStoreFileObjectChunkingStrategyStaticResponseParam
+    extends VectorStoreFileObjectChunkingStrategy {
   final StaticChunkingStrategyResponseParam value;
   const VectorStoreFileObjectChunkingStrategyStaticResponseParam(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class VectorStoreFileObjectChunkingStrategyOtherResponseParam extends VectorStoreFileObjectChunkingStrategy {
+final class VectorStoreFileObjectChunkingStrategyOtherResponseParam
+    extends VectorStoreFileObjectChunkingStrategy {
   final OtherChunkingStrategyResponseParam value;
   const VectorStoreFileObjectChunkingStrategyOtherResponseParam(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [VectorStoreFileObjectChunkingStrategy] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownVectorStoreFileObjectChunkingStrategy extends VectorStoreFileObjectChunkingStrategy {
+final class UnknownVectorStoreFileObjectChunkingStrategy
+    extends VectorStoreFileObjectChunkingStrategy {
   final Map<String, dynamic> raw;
   const UnknownVectorStoreFileObjectChunkingStrategy(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

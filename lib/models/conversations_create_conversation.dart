@@ -8,33 +8,51 @@ part of 'conversations.dart';
 class CreateConversationBody implements SdkJsonModel {
   /// Optional API value serialized in the `metadata` wire field.
   final Map<String, dynamic>? metadata;
+
   /// Initial items to include in the conversation context. You may add up to 20 items at a time.
   final List<InputItem>? items;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const CreateConversationBody({this.metadata, this.items, this.clear = const {}});
+  const CreateConversationBody(
+      {this.metadata, this.items, this.clear = const {}});
 
-  CreateConversationBody Function({Map<String, dynamic>? metadata, List<InputItem>? items}) get copyWith => _copyWith;
+  CreateConversationBody Function(
+      {Map<String, dynamic>? metadata,
+      List<InputItem>? items}) get copyWith => _copyWith;
 
   CreateConversationBody _copyWith({
     Object? metadata = sdkOmittedValue,
     Object? items = sdkOmittedValue,
-  }) => CreateConversationBody(
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as Map<String, dynamic>?,
-    items: identical(items, sdkOmittedValue) ? this.items : items as List<InputItem>?,
-    clear: clear,
-  );
+  }) =>
+      CreateConversationBody(
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as Map<String, dynamic>?,
+        items: identical(items, sdkOmittedValue)
+            ? this.items
+            : items as List<InputItem>?,
+        clear: clear,
+      );
 
-  factory CreateConversationBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateConversationBody(
-    metadata: json['metadata'] == null ? null : json['metadata'] as Map<String, dynamic>,
-    items: (json['items'] as List?)?.map((e) => InputItem.fromJson(e)).toList(),
-  ), json);
+  factory CreateConversationBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateConversationBody(
+            metadata: json['metadata'] == null
+                ? null
+                : json['metadata'] as Map<String, dynamic>,
+            items: (json['items'] as List?)
+                ?.map((e) => InputItem.fromJson(e))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'metadata', 'items'}),
-    if (metadata case final value?) 'metadata': value,
-    if (items case final value?) 'items': value.map((item) => item.toJson()).toList(),
-  };
+        ...sdkClearedFields(clear, const {'metadata', 'items'}),
+        if (metadata case final value?) 'metadata': value,
+        if (items case final value?)
+          'items': value.map((item) => item.toJson()).toList(),
+      };
 }

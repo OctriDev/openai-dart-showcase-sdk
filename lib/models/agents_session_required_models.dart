@@ -9,17 +9,23 @@ sealed class SessionRequiredActionResource extends SdkUnion {
   factory SessionRequiredActionResource.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       try {
-        final value = SessionRequiredActionResourceComputerUseApprovalRequest.fromJson(json);
+        final value =
+            SessionRequiredActionResourceComputerUseApprovalRequest.fromJson(
+                json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return SessionRequiredActionResourceComputerUseApprovalRequestModel(value);
+          return SessionRequiredActionResourceComputerUseApprovalRequestModel(
+              value);
         }
       } catch (_) {}
       try {
         final value = SessionRequiredActionResourceFunctionCall.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return SessionRequiredActionResourceFunctionCallModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return SessionRequiredActionResourceFunctionCallModel(value);
+        }
       } catch (_) {}
       try {
-        final value = SessionRequiredActionResourceEnvironmentConnection.fromJson(json);
+        final value =
+            SessionRequiredActionResourceEnvironmentConnection.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
           return SessionRequiredActionResourceEnvironmentConnectionModel(value);
         }
@@ -27,66 +33,81 @@ sealed class SessionRequiredActionResource extends SdkUnion {
     }
     try {
       return SessionRequiredActionResourceComputerUseApprovalRequestModel(
-        SessionRequiredActionResourceComputerUseApprovalRequest.fromJson(json as Map<String, dynamic>)
-      );
+          SessionRequiredActionResourceComputerUseApprovalRequest.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return SessionRequiredActionResourceFunctionCallModel(
-        SessionRequiredActionResourceFunctionCall.fromJson(json as Map<String, dynamic>)
-      );
+          SessionRequiredActionResourceFunctionCall.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return SessionRequiredActionResourceEnvironmentConnectionModel(
-        SessionRequiredActionResourceEnvironmentConnection.fromJson(json as Map<String, dynamic>)
-      );
+          SessionRequiredActionResourceEnvironmentConnection.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "computer_use_approval_request",
-        "function_call",
-        "environment_connection",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "computer_use_approval_request",
+          "function_call",
+          "environment_connection",
+        }.contains(json["type"])) {
       return UnknownSessionRequiredActionResource(json);
     }
-    throw FormatException("No variant matched for SessionRequiredActionResource");
+    throw FormatException(
+        "No variant matched for SessionRequiredActionResource");
   }
 }
 
-final class SessionRequiredActionResourceComputerUseApprovalRequestModel extends SessionRequiredActionResource {
+final class SessionRequiredActionResourceComputerUseApprovalRequestModel
+    extends SessionRequiredActionResource {
   final SessionRequiredActionResourceComputerUseApprovalRequest value;
-  const SessionRequiredActionResourceComputerUseApprovalRequestModel(this.value);
-  @override Object? toJson() => value.toJson();
+  const SessionRequiredActionResourceComputerUseApprovalRequestModel(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class SessionRequiredActionResourceFunctionCallModel extends SessionRequiredActionResource {
+final class SessionRequiredActionResourceFunctionCallModel
+    extends SessionRequiredActionResource {
   final SessionRequiredActionResourceFunctionCall value;
   const SessionRequiredActionResourceFunctionCallModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class SessionRequiredActionResourceEnvironmentConnectionModel extends SessionRequiredActionResource {
+final class SessionRequiredActionResourceEnvironmentConnectionModel
+    extends SessionRequiredActionResource {
   final SessionRequiredActionResourceEnvironmentConnection value;
   const SessionRequiredActionResourceEnvironmentConnectionModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [SessionRequiredActionResource] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownSessionRequiredActionResource extends SessionRequiredActionResource {
+final class UnknownSessionRequiredActionResource
+    extends SessionRequiredActionResource {
   final Map<String, dynamic> raw;
   const UnknownSessionRequiredActionResource(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 /// Respond to a computer-use request.
-class SessionRequiredActionResourceComputerUseApprovalRequest implements SdkJsonModel {
+class SessionRequiredActionResourceComputerUseApprovalRequest
+    implements SdkJsonModel {
   /// The type of the object. Always `computer_use_approval_request`.
   final SessionRequiredActionResourceComputerUseApprovalRequestType type;
+
   /// The turn that requested approval.
   final String turnId;
+
   /// The registered request ID to echo when responding.
   final String requestId;
+
   /// The information needed to render the request.
   final ComputerUseApprovalRequestKindResource request;
 
@@ -109,49 +130,70 @@ class SessionRequiredActionResourceComputerUseApprovalRequest implements SdkJson
     Object? turnId = sdkOmittedValue,
     Object? requestId = sdkOmittedValue,
     Object? request = sdkOmittedValue,
-  }) => SessionRequiredActionResourceComputerUseApprovalRequest(
-    type: identical(
-      type,
-      sdkOmittedValue,
-    ) ? this.type : type as SessionRequiredActionResourceComputerUseApprovalRequestType,
-    turnId: identical(turnId, sdkOmittedValue) ? this.turnId : turnId as String,
-    requestId: identical(requestId, sdkOmittedValue) ? this.requestId : requestId as String,
-    request: identical(request, sdkOmittedValue) ? this.request : request as ComputerUseApprovalRequestKindResource,
-  );
+  }) =>
+      SessionRequiredActionResourceComputerUseApprovalRequest(
+        type: identical(
+          type,
+          sdkOmittedValue,
+        )
+            ? this.type
+            : type
+                as SessionRequiredActionResourceComputerUseApprovalRequestType,
+        turnId:
+            identical(turnId, sdkOmittedValue) ? this.turnId : turnId as String,
+        requestId: identical(requestId, sdkOmittedValue)
+            ? this.requestId
+            : requestId as String,
+        request: identical(request, sdkOmittedValue)
+            ? this.request
+            : request as ComputerUseApprovalRequestKindResource,
+      );
 
-  factory SessionRequiredActionResourceComputerUseApprovalRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SessionRequiredActionResourceComputerUseApprovalRequest(
-    type: sdkRequired<SessionRequiredActionResourceComputerUseApprovalRequestType>(
-      json['type'] != null
-        ? SessionRequiredActionResourceComputerUseApprovalRequestType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    turnId: sdkRequired<String>(json['turn_id'] as String?, 'turn_id'),
-    requestId: sdkRequired<String>(json['request_id'] as String?, 'request_id'),
-    request: sdkRequired<ComputerUseApprovalRequestKindResource>(
-      json['request'] != null ? ComputerUseApprovalRequestKindResource.fromJson(json['request']) : null,
-      'request',
-    ),
-  ), json);
+  factory SessionRequiredActionResourceComputerUseApprovalRequest.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SessionRequiredActionResourceComputerUseApprovalRequest(
+            type: sdkRequired<
+                SessionRequiredActionResourceComputerUseApprovalRequestType>(
+              json['type'] != null
+                  ? SessionRequiredActionResourceComputerUseApprovalRequestType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            turnId: sdkRequired<String>(json['turn_id'] as String?, 'turn_id'),
+            requestId: sdkRequired<String>(
+                json['request_id'] as String?, 'request_id'),
+            request: sdkRequired<ComputerUseApprovalRequestKindResource>(
+              json['request'] != null
+                  ? ComputerUseApprovalRequestKindResource.fromJson(
+                      json['request'])
+                  : null,
+              'request',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'turn_id': turnId,
-    'request_id': requestId,
-    'request': request.toJson(),
-  };
+        'type': type.toJson(),
+        'turn_id': turnId,
+        'request_id': requestId,
+        'request': request.toJson(),
+      };
 }
 
 /// Reconnect a session environment.
-class SessionRequiredActionResourceEnvironmentConnection implements SdkJsonModel {
+class SessionRequiredActionResourceEnvironmentConnection
+    implements SdkJsonModel {
   /// The type of the object. Always `environment_connection`.
   final SessionRequiredActionResourceEnvironmentConnectionType type;
+
   /// The ID of the environment to reconnect.
   final String environmentId;
 
-  const SessionRequiredActionResourceEnvironmentConnection({required this.type, required this.environmentId});
+  const SessionRequiredActionResourceEnvironmentConnection(
+      {required this.type, required this.environmentId});
 
   SessionRequiredActionResourceEnvironmentConnection Function({
     SessionRequiredActionResourceEnvironmentConnectionType type,
@@ -161,39 +203,54 @@ class SessionRequiredActionResourceEnvironmentConnection implements SdkJsonModel
   SessionRequiredActionResourceEnvironmentConnection _copyWith({
     Object? type = sdkOmittedValue,
     Object? environmentId = sdkOmittedValue,
-  }) => SessionRequiredActionResourceEnvironmentConnection(
-    type: identical(type, sdkOmittedValue) ? this.type : type as SessionRequiredActionResourceEnvironmentConnectionType,
-    environmentId: identical(environmentId, sdkOmittedValue) ? this.environmentId : environmentId as String,
-  );
+  }) =>
+      SessionRequiredActionResourceEnvironmentConnection(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as SessionRequiredActionResourceEnvironmentConnectionType,
+        environmentId: identical(environmentId, sdkOmittedValue)
+            ? this.environmentId
+            : environmentId as String,
+      );
 
-  factory SessionRequiredActionResourceEnvironmentConnection.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SessionRequiredActionResourceEnvironmentConnection(
-    type: sdkRequired<SessionRequiredActionResourceEnvironmentConnectionType>(
-      json['type'] != null
-        ? SessionRequiredActionResourceEnvironmentConnectionType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    environmentId: sdkRequired<String>(json['environment_id'] as String?, 'environment_id'),
-  ), json);
+  factory SessionRequiredActionResourceEnvironmentConnection.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SessionRequiredActionResourceEnvironmentConnection(
+            type: sdkRequired<
+                SessionRequiredActionResourceEnvironmentConnectionType>(
+              json['type'] != null
+                  ? SessionRequiredActionResourceEnvironmentConnectionType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            environmentId: sdkRequired<String>(
+                json['environment_id'] as String?, 'environment_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'environment_id': environmentId,
-  };
+        'type': type.toJson(),
+        'environment_id': environmentId,
+      };
 }
 
 /// Run a function tool and submit its result.
 class SessionRequiredActionResourceFunctionCall implements SdkJsonModel {
   /// The type of the object. Always `function_call`.
   final SessionRequiredActionResourceFunctionCallType type;
+
   /// The ID of the turn that requested the function call.
   final String turnId;
+
   /// The ID to include when submitting the function result.
   final String callId;
+
   /// The function name.
   final String name;
+
   /// The arguments supplied by the model.
   final dynamic arguments;
 
@@ -219,32 +276,45 @@ class SessionRequiredActionResourceFunctionCall implements SdkJsonModel {
     Object? callId = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? arguments = sdkOmittedValue,
-  }) => SessionRequiredActionResourceFunctionCall(
-    type: identical(type, sdkOmittedValue) ? this.type : type as SessionRequiredActionResourceFunctionCallType,
-    turnId: identical(turnId, sdkOmittedValue) ? this.turnId : turnId as String,
-    callId: identical(callId, sdkOmittedValue) ? this.callId : callId as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    arguments: identical(arguments, sdkOmittedValue) ? this.arguments : arguments as dynamic,
-  );
+  }) =>
+      SessionRequiredActionResourceFunctionCall(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as SessionRequiredActionResourceFunctionCallType,
+        turnId:
+            identical(turnId, sdkOmittedValue) ? this.turnId : turnId as String,
+        callId:
+            identical(callId, sdkOmittedValue) ? this.callId : callId as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        arguments: identical(arguments, sdkOmittedValue)
+            ? this.arguments
+            : arguments as dynamic,
+      );
 
-  factory SessionRequiredActionResourceFunctionCall.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SessionRequiredActionResourceFunctionCall(
-    type: sdkRequired<SessionRequiredActionResourceFunctionCallType>(
-      json['type'] != null ? SessionRequiredActionResourceFunctionCallType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    turnId: sdkRequired<String>(json['turn_id'] as String?, 'turn_id'),
-    callId: sdkRequired<String>(json['call_id'] as String?, 'call_id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    arguments: json['arguments'],
-  ), json);
+  factory SessionRequiredActionResourceFunctionCall.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SessionRequiredActionResourceFunctionCall(
+            type: sdkRequired<SessionRequiredActionResourceFunctionCallType>(
+              json['type'] != null
+                  ? SessionRequiredActionResourceFunctionCallType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            turnId: sdkRequired<String>(json['turn_id'] as String?, 'turn_id'),
+            callId: sdkRequired<String>(json['call_id'] as String?, 'call_id'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            arguments: json['arguments'],
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'turn_id': turnId,
-    'call_id': callId,
-    'name': name,
-    'arguments': arguments,
-  };
+        'type': type.toJson(),
+        'turn_id': turnId,
+        'call_id': callId,
+        'name': name,
+        'arguments': arguments,
+      };
 }

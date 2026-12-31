@@ -8,15 +8,22 @@ part of 'shared_chatkit.dart';
 class ChatkitWorkflow implements SdkJsonModel {
   /// Identifier of the workflow backing the session.
   final String id;
+
   /// Required `string` value serialized in the `version` wire field.
   final String? version;
+
   /// State variable key-value pairs applied when invoking the workflow. Defaults to null when no overrides were
   /// provided.
   final Map<String, ChatkitWorkflowStateVariablesValue?>? stateVariables;
+
   /// Tracing settings applied to the workflow.
   final ChatkitWorkflowTracing tracing;
 
-  const ChatkitWorkflow({required this.id, required this.version, required this.stateVariables, required this.tracing});
+  const ChatkitWorkflow(
+      {required this.id,
+      required this.version,
+      required this.stateVariables,
+      required this.tracing});
 
   ChatkitWorkflow Function({
     String id,
@@ -30,72 +37,106 @@ class ChatkitWorkflow implements SdkJsonModel {
     Object? version = sdkOmittedValue,
     Object? stateVariables = sdkOmittedValue,
     Object? tracing = sdkOmittedValue,
-  }) => ChatkitWorkflow(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    version: identical(version, sdkOmittedValue) ? this.version : version as String?,
-    stateVariables: identical(
-      stateVariables,
-      sdkOmittedValue,
-    ) ? this.stateVariables : stateVariables as Map<String, ChatkitWorkflowStateVariablesValue?>?,
-    tracing: identical(tracing, sdkOmittedValue) ? this.tracing : tracing as ChatkitWorkflowTracing,
-  );
+  }) =>
+      ChatkitWorkflow(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        version: identical(version, sdkOmittedValue)
+            ? this.version
+            : version as String?,
+        stateVariables: identical(
+          stateVariables,
+          sdkOmittedValue,
+        )
+            ? this.stateVariables
+            : stateVariables
+                as Map<String, ChatkitWorkflowStateVariablesValue?>?,
+        tracing: identical(tracing, sdkOmittedValue)
+            ? this.tracing
+            : tracing as ChatkitWorkflowTracing,
+      );
 
-  factory ChatkitWorkflow.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ChatkitWorkflow(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    version: json['version'] as String?,
-    stateVariables: json['state_variables'] == null
-      ? null
-      : Map<String, dynamic>.from(json['state_variables'] as Map).map(
-      (key, value) => MapEntry(key, value == null ? null : ChatkitWorkflowStateVariablesValue.fromJson(value))
-    ),
-    tracing: sdkRequired<ChatkitWorkflowTracing>(
-      json['tracing'] != null ? ChatkitWorkflowTracing.fromJson(json['tracing'] as Map<String, dynamic>) : null,
-      'tracing',
-    ),
-  ), json);
+  factory ChatkitWorkflow.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ChatkitWorkflow(
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        version: json['version'] as String?,
+        stateVariables: json['state_variables'] == null
+            ? null
+            : Map<String, dynamic>.from(json['state_variables'] as Map).map(
+                (key, value) => MapEntry(
+                    key,
+                    value == null
+                        ? null
+                        : ChatkitWorkflowStateVariablesValue.fromJson(value))),
+        tracing: sdkRequired<ChatkitWorkflowTracing>(
+          json['tracing'] != null
+              ? ChatkitWorkflowTracing.fromJson(
+                  json['tracing'] as Map<String, dynamic>)
+              : null,
+          'tracing',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'version': version,
-    'state_variables': stateVariables?.map((key, value) => MapEntry(key, value?.toJson())),
-    'tracing': tracing.toJson(),
-  };
+        'id': id,
+        'version': version,
+        'state_variables':
+            stateVariables?.map((key, value) => MapEntry(key, value?.toJson())),
+        'tracing': tracing.toJson(),
+      };
 }
 
 sealed class ChatkitWorkflowStateVariablesValue extends SdkUnion {
   const ChatkitWorkflowStateVariablesValue();
   factory ChatkitWorkflowStateVariablesValue.fromJson(Object? json) {
-    if (json is String) { return ChatkitWorkflowStateVariablesValueString(json); }
-    if (json is int) { return ChatkitWorkflowStateVariablesValueInt(json); }
-    if (json is bool) { return ChatkitWorkflowStateVariablesValueBool(json); }
-    if (json is num) { return ChatkitWorkflowStateVariablesValueDouble(json.toDouble()); }
-    throw FormatException("No variant matched for ChatkitWorkflowStateVariablesValue");
+    if (json is String) {
+      return ChatkitWorkflowStateVariablesValueString(json);
+    }
+    if (json is int) {
+      return ChatkitWorkflowStateVariablesValueInt(json);
+    }
+    if (json is bool) {
+      return ChatkitWorkflowStateVariablesValueBool(json);
+    }
+    if (json is num) {
+      return ChatkitWorkflowStateVariablesValueDouble(json.toDouble());
+    }
+    throw FormatException(
+        "No variant matched for ChatkitWorkflowStateVariablesValue");
   }
 }
 
-final class ChatkitWorkflowStateVariablesValueString extends ChatkitWorkflowStateVariablesValue {
+final class ChatkitWorkflowStateVariablesValueString
+    extends ChatkitWorkflowStateVariablesValue {
   final String value;
   const ChatkitWorkflowStateVariablesValueString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class ChatkitWorkflowStateVariablesValueInt extends ChatkitWorkflowStateVariablesValue {
+final class ChatkitWorkflowStateVariablesValueInt
+    extends ChatkitWorkflowStateVariablesValue {
   final int value;
   const ChatkitWorkflowStateVariablesValueInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class ChatkitWorkflowStateVariablesValueBool extends ChatkitWorkflowStateVariablesValue {
+final class ChatkitWorkflowStateVariablesValueBool
+    extends ChatkitWorkflowStateVariablesValue {
   final bool value;
   const ChatkitWorkflowStateVariablesValueBool(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class ChatkitWorkflowStateVariablesValueDouble extends ChatkitWorkflowStateVariablesValue {
+final class ChatkitWorkflowStateVariablesValueDouble
+    extends ChatkitWorkflowStateVariablesValue {
   final double value;
   const ChatkitWorkflowStateVariablesValueDouble(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Controls diagnostic tracing during the session.
@@ -107,16 +148,22 @@ class ChatkitWorkflowTracing implements SdkJsonModel {
 
   ChatkitWorkflowTracing Function({bool enabled}) get copyWith => _copyWith;
 
-  ChatkitWorkflowTracing _copyWith({Object? enabled = sdkOmittedValue}) => ChatkitWorkflowTracing(
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool,
-  );
+  ChatkitWorkflowTracing _copyWith({Object? enabled = sdkOmittedValue}) =>
+      ChatkitWorkflowTracing(
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool,
+      );
 
-  factory ChatkitWorkflowTracing.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ChatkitWorkflowTracing(
-    enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
-  ), json);
+  factory ChatkitWorkflowTracing.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ChatkitWorkflowTracing(
+            enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'enabled': enabled,
-  };
+        'enabled': enabled,
+      };
 }

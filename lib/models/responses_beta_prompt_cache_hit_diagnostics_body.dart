@@ -11,22 +11,33 @@ class BetaPromptCacheHitDiagnosticsBody implements SdkJsonModel {
 
   const BetaPromptCacheHitDiagnosticsBody({required this.type});
 
-  BetaPromptCacheHitDiagnosticsBody Function({BetaPromptCacheHitDiagnosticsBodyType type}) get copyWith => _copyWith;
+  BetaPromptCacheHitDiagnosticsBody Function(
+      {BetaPromptCacheHitDiagnosticsBodyType type}) get copyWith => _copyWith;
 
-  BetaPromptCacheHitDiagnosticsBody _copyWith({Object? type = sdkOmittedValue}) => BetaPromptCacheHitDiagnosticsBody(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaPromptCacheHitDiagnosticsBodyType,
-  );
+  BetaPromptCacheHitDiagnosticsBody _copyWith(
+          {Object? type = sdkOmittedValue}) =>
+      BetaPromptCacheHitDiagnosticsBody(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaPromptCacheHitDiagnosticsBodyType,
+      );
 
-  factory BetaPromptCacheHitDiagnosticsBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaPromptCacheHitDiagnosticsBody(
-    type: sdkRequired<BetaPromptCacheHitDiagnosticsBodyType>(
-      json['type'] != null ? BetaPromptCacheHitDiagnosticsBodyType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaPromptCacheHitDiagnosticsBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaPromptCacheHitDiagnosticsBody(
+            type: sdkRequired<BetaPromptCacheHitDiagnosticsBodyType>(
+              json['type'] != null
+                  ? BetaPromptCacheHitDiagnosticsBodyType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

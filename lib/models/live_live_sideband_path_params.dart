@@ -13,16 +13,23 @@ class LiveSidebandPathParams implements SdkJsonModel {
 
   LiveSidebandPathParams Function({String sessionId}) get copyWith => _copyWith;
 
-  LiveSidebandPathParams _copyWith({Object? sessionId = sdkOmittedValue}) => LiveSidebandPathParams(
-    sessionId: identical(sessionId, sdkOmittedValue) ? this.sessionId : sessionId as String,
-  );
+  LiveSidebandPathParams _copyWith({Object? sessionId = sdkOmittedValue}) =>
+      LiveSidebandPathParams(
+        sessionId: identical(sessionId, sdkOmittedValue)
+            ? this.sessionId
+            : sessionId as String,
+      );
 
-  factory LiveSidebandPathParams.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveSidebandPathParams(
-    sessionId: sdkRequired<String>(json['session_id'] as String?, 'session_id'),
-  ), json);
+  factory LiveSidebandPathParams.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveSidebandPathParams(
+            sessionId: sdkRequired<String>(
+                json['session_id'] as String?, 'session_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'session_id': sessionId,
-  };
+        'session_id': sessionId,
+      };
 }

@@ -16,13 +16,16 @@ part of 'realtime_realtime_beta_client.dart';
 class RealtimeBetaClientEventSessionUpdate implements SdkJsonModel {
   /// Optional client-generated ID used to identify this event.
   final String? eventId;
+
   /// The event type, must be `session.update`.
   final RealtimeBetaClientEventSessionUpdateType type;
+
   /// A new Realtime session configuration, with an ephemeral key. Default TTL
   /// for keys is one minute.
   final RealtimeSessionCreateRequest session;
 
-  const RealtimeBetaClientEventSessionUpdate({this.eventId, required this.type, required this.session});
+  const RealtimeBetaClientEventSessionUpdate(
+      {this.eventId, required this.type, required this.session});
 
   RealtimeBetaClientEventSessionUpdate Function({
     String? eventId,
@@ -34,29 +37,45 @@ class RealtimeBetaClientEventSessionUpdate implements SdkJsonModel {
     Object? eventId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? session = sdkOmittedValue,
-  }) => RealtimeBetaClientEventSessionUpdate(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RealtimeBetaClientEventSessionUpdateType,
-    session: identical(session, sdkOmittedValue) ? this.session : session as RealtimeSessionCreateRequest,
-  );
+  }) =>
+      RealtimeBetaClientEventSessionUpdate(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RealtimeBetaClientEventSessionUpdateType,
+        session: identical(session, sdkOmittedValue)
+            ? this.session
+            : session as RealtimeSessionCreateRequest,
+      );
 
-  factory RealtimeBetaClientEventSessionUpdate.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeBetaClientEventSessionUpdate(
-    eventId: json['event_id'] as String?,
-    type: sdkRequired<RealtimeBetaClientEventSessionUpdateType>(
-      json['type'] != null ? RealtimeBetaClientEventSessionUpdateType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    session: sdkRequired<RealtimeSessionCreateRequest>(
-      json['session'] != null ? RealtimeSessionCreateRequest.fromJson(json['session'] as Map<String, dynamic>) : null,
-      'session',
-    ),
-  ), json);
+  factory RealtimeBetaClientEventSessionUpdate.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeBetaClientEventSessionUpdate(
+            eventId: json['event_id'] as String?,
+            type: sdkRequired<RealtimeBetaClientEventSessionUpdateType>(
+              json['type'] != null
+                  ? RealtimeBetaClientEventSessionUpdateType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            session: sdkRequired<RealtimeSessionCreateRequest>(
+              json['session'] != null
+                  ? RealtimeSessionCreateRequest.fromJson(
+                      json['session'] as Map<String, dynamic>)
+                  : null,
+              'session',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (eventId case final value?) 'event_id': value,
-    'type': type.toJson(),
-    'session': session.toJson(),
-  };
+        if (eventId case final value?) 'event_id': value,
+        'type': type.toJson(),
+        'session': session.toJson(),
+      };
 }

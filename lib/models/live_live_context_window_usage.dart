@@ -13,18 +13,26 @@ class LiveContextWindowUsage implements SdkJsonModel {
 
   const LiveContextWindowUsage({required this.usageRatio});
 
-  LiveContextWindowUsage Function({double usageRatio}) get copyWith => _copyWith;
+  LiveContextWindowUsage Function({double usageRatio}) get copyWith =>
+      _copyWith;
 
-  LiveContextWindowUsage _copyWith({Object? usageRatio = sdkOmittedValue}) => LiveContextWindowUsage(
-    usageRatio: identical(usageRatio, sdkOmittedValue) ? this.usageRatio : usageRatio as double,
-  );
+  LiveContextWindowUsage _copyWith({Object? usageRatio = sdkOmittedValue}) =>
+      LiveContextWindowUsage(
+        usageRatio: identical(usageRatio, sdkOmittedValue)
+            ? this.usageRatio
+            : usageRatio as double,
+      );
 
-  factory LiveContextWindowUsage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveContextWindowUsage(
-    usageRatio: sdkRequired<double>((json['usage_ratio'] as num?)?.toDouble(), 'usage_ratio'),
-  ), json);
+  factory LiveContextWindowUsage.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveContextWindowUsage(
+            usageRatio: sdkRequired<double>(
+                (json['usage_ratio'] as num?)?.toDouble(), 'usage_ratio'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'usage_ratio': usageRatio,
-  };
+        'usage_ratio': usageRatio,
+      };
 }

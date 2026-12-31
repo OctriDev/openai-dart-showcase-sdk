@@ -10,14 +10,18 @@ enum LiveDecisionChoiceQuestionParamType {
 
   static LiveDecisionChoiceQuestionParamType fromJson(String value) {
     switch (value) {
-      case 'choice': return LiveDecisionChoiceQuestionParamType.choice;
-      default: throw ArgumentError('Unknown LiveDecisionChoiceQuestionParamType: $value');
+      case 'choice':
+        return LiveDecisionChoiceQuestionParamType.choice;
+      default:
+        throw ArgumentError(
+            'Unknown LiveDecisionChoiceQuestionParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveDecisionChoiceQuestionParamType.choice: return 'choice';
+      case LiveDecisionChoiceQuestionParamType.choice:
+        return 'choice';
     }
   }
 
@@ -27,23 +31,27 @@ enum LiveDecisionChoiceQuestionParamType {
 
 /// Required enumerated value serialized in the `type` wire field.
 final class LiveDecisionCompletedType {
-
   final String value;
 
   const LiveDecisionCompletedType._(this.value);
 
-  factory LiveDecisionCompletedType.fromJson(String value) => LiveDecisionCompletedType._(value);
+  factory LiveDecisionCompletedType.fromJson(String value) =>
+      LiveDecisionCompletedType._(value);
 
-  static const decisionCompleted = LiveDecisionCompletedType._('decision.completed');
+  static const decisionCompleted =
+      LiveDecisionCompletedType._('decision.completed');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is LiveDecisionCompletedType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is LiveDecisionCompletedType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `type` wire field.
@@ -52,14 +60,17 @@ enum LiveDecisionCreateParamType {
 
   static LiveDecisionCreateParamType fromJson(String value) {
     switch (value) {
-      case 'decision.create': return LiveDecisionCreateParamType.decisionCreate;
-      default: throw ArgumentError('Unknown LiveDecisionCreateParamType: $value');
+      case 'decision.create':
+        return LiveDecisionCreateParamType.decisionCreate;
+      default:
+        throw ArgumentError('Unknown LiveDecisionCreateParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveDecisionCreateParamType.decisionCreate: return 'decision.create';
+      case LiveDecisionCreateParamType.decisionCreate:
+        return 'decision.create';
     }
   }
 
@@ -69,24 +80,29 @@ enum LiveDecisionCreateParamType {
 
 /// Required enumerated value serialized in the `source_event_type` wire field.
 final class LiveDecisionEventSourceEventType {
-
   final String value;
 
   const LiveDecisionEventSourceEventType._(this.value);
 
-  factory LiveDecisionEventSourceEventType.fromJson(String value) => LiveDecisionEventSourceEventType._(value);
+  factory LiveDecisionEventSourceEventType.fromJson(String value) =>
+      LiveDecisionEventSourceEventType._(value);
 
-  static const sessionInputTranscriptDelta = LiveDecisionEventSourceEventType._('session.input_transcript.delta');
-  static const sessionOutputTranscriptDelta = LiveDecisionEventSourceEventType._('session.output_transcript.delta');
+  static const sessionInputTranscriptDelta =
+      LiveDecisionEventSourceEventType._('session.input_transcript.delta');
+  static const sessionOutputTranscriptDelta =
+      LiveDecisionEventSourceEventType._('session.output_transcript.delta');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is LiveDecisionEventSourceEventType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is LiveDecisionEventSourceEventType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `type` wire field.
@@ -95,14 +111,17 @@ enum LiveDecisionEventType {
 
   static LiveDecisionEventType fromJson(String value) {
     switch (value) {
-      case 'decision.event': return LiveDecisionEventType.decisionEvent;
-      default: throw ArgumentError('Unknown LiveDecisionEventType: $value');
+      case 'decision.event':
+        return LiveDecisionEventType.decisionEvent;
+      default:
+        throw ArgumentError('Unknown LiveDecisionEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveDecisionEventType.decisionEvent: return 'decision.event';
+      case LiveDecisionEventType.decisionEvent:
+        return 'decision.event';
     }
   }
 
@@ -116,14 +135,17 @@ enum LiveDecisionInputImageParamType {
 
   static LiveDecisionInputImageParamType fromJson(String value) {
     switch (value) {
-      case 'input_image': return LiveDecisionInputImageParamType.inputImage;
-      default: throw ArgumentError('Unknown LiveDecisionInputImageParamType: $value');
+      case 'input_image':
+        return LiveDecisionInputImageParamType.inputImage;
+      default:
+        throw ArgumentError('Unknown LiveDecisionInputImageParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveDecisionInputImageParamType.inputImage: return 'input_image';
+      case LiveDecisionInputImageParamType.inputImage:
+        return 'input_image';
     }
   }
 
@@ -133,44 +155,50 @@ enum LiveDecisionInputImageParamType {
 
 /// The message role. Always `user`.
 final class LiveDecisionInputItemParamRole {
-
   final String value;
 
   const LiveDecisionInputItemParamRole._(this.value);
 
-  factory LiveDecisionInputItemParamRole.fromJson(String value) => LiveDecisionInputItemParamRole._(value);
+  factory LiveDecisionInputItemParamRole.fromJson(String value) =>
+      LiveDecisionInputItemParamRole._(value);
 
   static const user = LiveDecisionInputItemParamRole._('user');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is LiveDecisionInputItemParamRole && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is LiveDecisionInputItemParamRole && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `type` wire field.
 final class LiveDecisionInputItemParamType {
-
   final String value;
 
   const LiveDecisionInputItemParamType._(this.value);
 
-  factory LiveDecisionInputItemParamType.fromJson(String value) => LiveDecisionInputItemParamType._(value);
+  factory LiveDecisionInputItemParamType.fromJson(String value) =>
+      LiveDecisionInputItemParamType._(value);
 
   static const message = LiveDecisionInputItemParamType._('message');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is LiveDecisionInputItemParamType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is LiveDecisionInputItemParamType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the input item. Always `input_text`.
@@ -179,14 +207,17 @@ enum LiveDecisionInputTextParamType {
 
   static LiveDecisionInputTextParamType fromJson(String value) {
     switch (value) {
-      case 'input_text': return LiveDecisionInputTextParamType.inputText;
-      default: throw ArgumentError('Unknown LiveDecisionInputTextParamType: $value');
+      case 'input_text':
+        return LiveDecisionInputTextParamType.inputText;
+      default:
+        throw ArgumentError('Unknown LiveDecisionInputTextParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveDecisionInputTextParamType.inputText: return 'input_text';
+      case LiveDecisionInputTextParamType.inputText:
+        return 'input_text';
     }
   }
 
@@ -200,14 +231,17 @@ enum LiveDecisionItemCreatedType {
 
   static LiveDecisionItemCreatedType fromJson(String value) {
     switch (value) {
-      case 'decision.item.created': return LiveDecisionItemCreatedType.decisionItemCreated;
-      default: throw ArgumentError('Unknown LiveDecisionItemCreatedType: $value');
+      case 'decision.item.created':
+        return LiveDecisionItemCreatedType.decisionItemCreated;
+      default:
+        throw ArgumentError('Unknown LiveDecisionItemCreatedType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveDecisionItemCreatedType.decisionItemCreated: return 'decision.item.created';
+      case LiveDecisionItemCreatedType.decisionItemCreated:
+        return 'decision.item.created';
     }
   }
 
@@ -221,14 +255,17 @@ enum LiveDecisionItemCreateParamType {
 
   static LiveDecisionItemCreateParamType fromJson(String value) {
     switch (value) {
-      case 'decision.item.create': return LiveDecisionItemCreateParamType.decisionItemCreate;
-      default: throw ArgumentError('Unknown LiveDecisionItemCreateParamType: $value');
+      case 'decision.item.create':
+        return LiveDecisionItemCreateParamType.decisionItemCreate;
+      default:
+        throw ArgumentError('Unknown LiveDecisionItemCreateParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveDecisionItemCreateParamType.decisionItemCreate: return 'decision.item.create';
+      case LiveDecisionItemCreateParamType.decisionItemCreate:
+        return 'decision.item.create';
     }
   }
 
@@ -242,14 +279,17 @@ enum LiveDecisionItemDeletedType {
 
   static LiveDecisionItemDeletedType fromJson(String value) {
     switch (value) {
-      case 'decision.item.deleted': return LiveDecisionItemDeletedType.decisionItemDeleted;
-      default: throw ArgumentError('Unknown LiveDecisionItemDeletedType: $value');
+      case 'decision.item.deleted':
+        return LiveDecisionItemDeletedType.decisionItemDeleted;
+      default:
+        throw ArgumentError('Unknown LiveDecisionItemDeletedType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveDecisionItemDeletedType.decisionItemDeleted: return 'decision.item.deleted';
+      case LiveDecisionItemDeletedType.decisionItemDeleted:
+        return 'decision.item.deleted';
     }
   }
 
@@ -263,14 +303,17 @@ enum LiveDecisionItemDeleteParamType {
 
   static LiveDecisionItemDeleteParamType fromJson(String value) {
     switch (value) {
-      case 'decision.item.delete': return LiveDecisionItemDeleteParamType.decisionItemDelete;
-      default: throw ArgumentError('Unknown LiveDecisionItemDeleteParamType: $value');
+      case 'decision.item.delete':
+        return LiveDecisionItemDeleteParamType.decisionItemDelete;
+      default:
+        throw ArgumentError('Unknown LiveDecisionItemDeleteParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveDecisionItemDeleteParamType.decisionItemDelete: return 'decision.item.delete';
+      case LiveDecisionItemDeleteParamType.decisionItemDelete:
+        return 'decision.item.delete';
     }
   }
 

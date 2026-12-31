@@ -8,10 +8,12 @@ part of 'agent_session.dart';
 class AgentSessionActionRequiredPayloadResource implements SdkJsonModel {
   /// The ID of the session.
   final String id;
+
   /// The action type. Retrieve the session for action details.
   final AgentSessionRequiredActionPayloadResource requiredAction;
 
-  const AgentSessionActionRequiredPayloadResource({required this.id, required this.requiredAction});
+  const AgentSessionActionRequiredPayloadResource(
+      {required this.id, required this.requiredAction});
 
   AgentSessionActionRequiredPayloadResource Function({
     String id,
@@ -21,30 +23,38 @@ class AgentSessionActionRequiredPayloadResource implements SdkJsonModel {
   AgentSessionActionRequiredPayloadResource _copyWith({
     Object? id = sdkOmittedValue,
     Object? requiredAction = sdkOmittedValue,
-  }) => AgentSessionActionRequiredPayloadResource(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    requiredAction: identical(
-      requiredAction,
-      sdkOmittedValue,
-    ) ? this.requiredAction : requiredAction as AgentSessionRequiredActionPayloadResource,
-  );
+  }) =>
+      AgentSessionActionRequiredPayloadResource(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        requiredAction: identical(
+          requiredAction,
+          sdkOmittedValue,
+        )
+            ? this.requiredAction
+            : requiredAction as AgentSessionRequiredActionPayloadResource,
+      );
 
-  factory AgentSessionActionRequiredPayloadResource.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentSessionActionRequiredPayloadResource(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    requiredAction: sdkRequired<AgentSessionRequiredActionPayloadResource>(
-      json['required_action'] != null ? AgentSessionRequiredActionPayloadResource.fromJson(
-        json['required_action'] as Map<String, dynamic>
-      ) : null,
-      'required_action',
-    ),
-  ), json);
+  factory AgentSessionActionRequiredPayloadResource.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentSessionActionRequiredPayloadResource(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            requiredAction:
+                sdkRequired<AgentSessionRequiredActionPayloadResource>(
+              json['required_action'] != null
+                  ? AgentSessionRequiredActionPayloadResource.fromJson(
+                      json['required_action'] as Map<String, dynamic>)
+                  : null,
+              'required_action',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'required_action': requiredAction.toJson(),
-  };
+        'id': id,
+        'required_action': requiredAction.toJson(),
+      };
 }
 
 /// Typed representation of the `AgentSessionConnectPayloadResource` API schema.
@@ -54,33 +64,43 @@ class AgentSessionConnectPayloadResource implements SdkJsonModel {
 
   const AgentSessionConnectPayloadResource({required this.remoteUrl});
 
-  AgentSessionConnectPayloadResource Function({String remoteUrl}) get copyWith => _copyWith;
+  AgentSessionConnectPayloadResource Function({String remoteUrl})
+      get copyWith => _copyWith;
 
   AgentSessionConnectPayloadResource _copyWith(
-    {Object? remoteUrl = sdkOmittedValue}
-  ) => AgentSessionConnectPayloadResource(
-    remoteUrl: identical(remoteUrl, sdkOmittedValue) ? this.remoteUrl : remoteUrl as String,
-  );
+          {Object? remoteUrl = sdkOmittedValue}) =>
+      AgentSessionConnectPayloadResource(
+        remoteUrl: identical(remoteUrl, sdkOmittedValue)
+            ? this.remoteUrl
+            : remoteUrl as String,
+      );
 
-  factory AgentSessionConnectPayloadResource.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentSessionConnectPayloadResource(
-    remoteUrl: sdkRequired<String>(json['remote_url'] as String?, 'remote_url'),
-  ), json);
+  factory AgentSessionConnectPayloadResource.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentSessionConnectPayloadResource(
+            remoteUrl: sdkRequired<String>(
+                json['remote_url'] as String?, 'remote_url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'remote_url': remoteUrl,
-  };
+        'remote_url': remoteUrl,
+      };
 }
 
 /// Typed representation of the `AgentSessionCreatedPayloadResource` API schema.
 class AgentSessionCreatedPayloadResource implements SdkJsonModel {
   /// The ID of the session.
   final String id;
+
   /// The ID of the environment, when one exists.
   final String? environmentId;
+
   /// The environment type: `none`, `openai_hosted`, or `self_hosted`.
   final String environmentType;
+
   /// Optional object value serialized in the `connect` wire field.
   final AgentSessionConnectPayloadResource? connect;
 
@@ -103,42 +123,57 @@ class AgentSessionCreatedPayloadResource implements SdkJsonModel {
     Object? environmentId = sdkOmittedValue,
     Object? environmentType = sdkOmittedValue,
     Object? connect = sdkOmittedValue,
-  }) => AgentSessionCreatedPayloadResource(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    environmentId: identical(environmentId, sdkOmittedValue) ? this.environmentId : environmentId as String?,
-    environmentType: identical(environmentType, sdkOmittedValue) ? this.environmentType : environmentType as String,
-    connect: identical(connect, sdkOmittedValue) ? this.connect : connect as AgentSessionConnectPayloadResource?,
-  );
+  }) =>
+      AgentSessionCreatedPayloadResource(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        environmentId: identical(environmentId, sdkOmittedValue)
+            ? this.environmentId
+            : environmentId as String?,
+        environmentType: identical(environmentType, sdkOmittedValue)
+            ? this.environmentType
+            : environmentType as String,
+        connect: identical(connect, sdkOmittedValue)
+            ? this.connect
+            : connect as AgentSessionConnectPayloadResource?,
+      );
 
-  factory AgentSessionCreatedPayloadResource.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentSessionCreatedPayloadResource(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    environmentId: json['environment_id'] as String?,
-    environmentType: sdkRequired<String>(json['environment_type'] as String?, 'environment_type'),
-    connect: json['connect'] != null
-      ? AgentSessionConnectPayloadResource.fromJson(json['connect'] as Map<String, dynamic>)
-      : null,
-  ), json);
+  factory AgentSessionCreatedPayloadResource.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentSessionCreatedPayloadResource(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            environmentId: json['environment_id'] as String?,
+            environmentType: sdkRequired<String>(
+                json['environment_type'] as String?, 'environment_type'),
+            connect: json['connect'] != null
+                ? AgentSessionConnectPayloadResource.fromJson(
+                    json['connect'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    if (environmentId case final value?) 'environment_id': value,
-    'environment_type': environmentType,
-    if (connect case final value?) 'connect': value.toJson(),
-  };
+        'id': id,
+        if (environmentId case final value?) 'environment_id': value,
+        'environment_type': environmentType,
+        if (connect case final value?) 'connect': value.toJson(),
+      };
 }
 
 /// Typed representation of the `AgentSessionEnvironmentPayloadResource` API schema.
 class AgentSessionEnvironmentPayloadResource implements SdkJsonModel {
   /// The ID of the session.
   final String id;
+
   /// The ID of the environment, when one exists.
   final String? environmentId;
+
   /// The environment type: `none`, `openai_hosted`, or `self_hosted`.
   final String environmentType;
 
-  const AgentSessionEnvironmentPayloadResource({required this.id, this.environmentId, required this.environmentType});
+  const AgentSessionEnvironmentPayloadResource(
+      {required this.id, this.environmentId, required this.environmentType});
 
   AgentSessionEnvironmentPayloadResource Function({
     String id,
@@ -150,25 +185,34 @@ class AgentSessionEnvironmentPayloadResource implements SdkJsonModel {
     Object? id = sdkOmittedValue,
     Object? environmentId = sdkOmittedValue,
     Object? environmentType = sdkOmittedValue,
-  }) => AgentSessionEnvironmentPayloadResource(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    environmentId: identical(environmentId, sdkOmittedValue) ? this.environmentId : environmentId as String?,
-    environmentType: identical(environmentType, sdkOmittedValue) ? this.environmentType : environmentType as String,
-  );
+  }) =>
+      AgentSessionEnvironmentPayloadResource(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        environmentId: identical(environmentId, sdkOmittedValue)
+            ? this.environmentId
+            : environmentId as String?,
+        environmentType: identical(environmentType, sdkOmittedValue)
+            ? this.environmentType
+            : environmentType as String,
+      );
 
-  factory AgentSessionEnvironmentPayloadResource.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentSessionEnvironmentPayloadResource(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    environmentId: json['environment_id'] as String?,
-    environmentType: sdkRequired<String>(json['environment_type'] as String?, 'environment_type'),
-  ), json);
+  factory AgentSessionEnvironmentPayloadResource.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentSessionEnvironmentPayloadResource(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            environmentId: json['environment_id'] as String?,
+            environmentType: sdkRequired<String>(
+                json['environment_type'] as String?, 'environment_type'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    if (environmentId case final value?) 'environment_id': value,
-    'environment_type': environmentType,
-  };
+        'id': id,
+        if (environmentId case final value?) 'environment_id': value,
+        'environment_type': environmentType,
+      };
 }
 
 /// Typed representation of the `AgentSessionRequiredActionPayloadResource` API schema.
@@ -178,50 +222,62 @@ class AgentSessionRequiredActionPayloadResource implements SdkJsonModel {
 
   const AgentSessionRequiredActionPayloadResource({required this.type});
 
-  AgentSessionRequiredActionPayloadResource Function({
-    AgentSessionRequiredActionTypeResource type
-  }) get copyWith => _copyWith;
+  AgentSessionRequiredActionPayloadResource Function(
+      {AgentSessionRequiredActionTypeResource type}) get copyWith => _copyWith;
 
   AgentSessionRequiredActionPayloadResource _copyWith(
-    {Object? type = sdkOmittedValue}
-  ) => AgentSessionRequiredActionPayloadResource(
-    type: identical(type, sdkOmittedValue) ? this.type : type as AgentSessionRequiredActionTypeResource,
-  );
+          {Object? type = sdkOmittedValue}) =>
+      AgentSessionRequiredActionPayloadResource(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as AgentSessionRequiredActionTypeResource,
+      );
 
-  factory AgentSessionRequiredActionPayloadResource.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentSessionRequiredActionPayloadResource(
-    type: sdkRequired<AgentSessionRequiredActionTypeResource>(
-      json['type'] != null ? AgentSessionRequiredActionTypeResource.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory AgentSessionRequiredActionPayloadResource.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentSessionRequiredActionPayloadResource(
+            type: sdkRequired<AgentSessionRequiredActionTypeResource>(
+              json['type'] != null
+                  ? AgentSessionRequiredActionTypeResource.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }
 
 /// Typed representation of the `AgentSessionRequiredActionTypeResource` API schema.
 final class AgentSessionRequiredActionTypeResource {
-
   final String value;
 
   const AgentSessionRequiredActionTypeResource._(this.value);
 
   factory AgentSessionRequiredActionTypeResource.fromJson(String value) =>
-    AgentSessionRequiredActionTypeResource._(value);
+      AgentSessionRequiredActionTypeResource._(value);
 
-  static const computerUseApprovalRequest = AgentSessionRequiredActionTypeResource._('computer_use_approval_request');
-  static const functionCall = AgentSessionRequiredActionTypeResource._('function_call');
-  static const environmentConnection = AgentSessionRequiredActionTypeResource._('environment_connection');
+  static const computerUseApprovalRequest =
+      AgentSessionRequiredActionTypeResource._('computer_use_approval_request');
+  static const functionCall =
+      AgentSessionRequiredActionTypeResource._('function_call');
+  static const environmentConnection =
+      AgentSessionRequiredActionTypeResource._('environment_connection');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AgentSessionRequiredActionTypeResource && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AgentSessionRequiredActionTypeResource && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

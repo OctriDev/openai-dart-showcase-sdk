@@ -6,23 +6,27 @@ part of 'inline.dart';
 // Inline operation models
 /// Required enumerated value serialized in the `object` wire field.
 final class DeleteVectorStoreResponseObject {
-
   final String value;
 
   const DeleteVectorStoreResponseObject._(this.value);
 
-  factory DeleteVectorStoreResponseObject.fromJson(String value) => DeleteVectorStoreResponseObject._(value);
+  factory DeleteVectorStoreResponseObject.fromJson(String value) =>
+      DeleteVectorStoreResponseObject._(value);
 
-  static const vectorStoreDeleted = DeleteVectorStoreResponseObject._('vector_store.deleted');
+  static const vectorStoreDeleted =
+      DeleteVectorStoreResponseObject._('vector_store.deleted');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is DeleteVectorStoreResponseObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is DeleteVectorStoreResponseObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `type` wire field.
@@ -31,14 +35,17 @@ enum DirectToolCallCallerType {
 
   static DirectToolCallCallerType fromJson(String value) {
     switch (value) {
-      case 'direct': return DirectToolCallCallerType.direct;
-      default: throw ArgumentError('Unknown DirectToolCallCallerType: $value');
+      case 'direct':
+        return DirectToolCallCallerType.direct;
+      default:
+        throw ArgumentError('Unknown DirectToolCallCallerType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case DirectToolCallCallerType.direct: return 'direct';
+      case DirectToolCallCallerType.direct:
+        return 'direct';
     }
   }
 
@@ -52,14 +59,17 @@ enum DirectToolCallCallerParamType {
 
   static DirectToolCallCallerParamType fromJson(String value) {
     switch (value) {
-      case 'direct': return DirectToolCallCallerParamType.direct;
-      default: throw ArgumentError('Unknown DirectToolCallCallerParamType: $value');
+      case 'direct':
+        return DirectToolCallCallerParamType.direct;
+      default:
+        throw ArgumentError('Unknown DirectToolCallCallerParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case DirectToolCallCallerParamType.direct: return 'direct';
+      case DirectToolCallCallerParamType.direct:
+        return 'direct';
     }
   }
 
@@ -69,7 +79,6 @@ enum DirectToolCallCallerParamType {
 
 /// Required enumerated value serialized in the `data` wire field.
 final class DoneEventData {
-
   final String value;
 
   const DoneEventData._(this.value);
@@ -80,12 +89,15 @@ final class DoneEventData {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is DoneEventData && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is DoneEventData && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `event` wire field.
@@ -94,14 +106,17 @@ enum DoneEventEvent {
 
   static DoneEventEvent fromJson(String value) {
     switch (value) {
-      case 'done': return DoneEventEvent.done;
-      default: throw ArgumentError('Unknown DoneEventEvent: $value');
+      case 'done':
+        return DoneEventEvent.done;
+      default:
+        throw ArgumentError('Unknown DoneEventEvent: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case DoneEventEvent.done: return 'done';
+      case DoneEventEvent.done:
+        return 'done';
     }
   }
 
@@ -115,14 +130,17 @@ enum DoubleClickActionType {
 
   static DoubleClickActionType fromJson(String value) {
     switch (value) {
-      case 'double_click': return DoubleClickActionType.doubleClick;
-      default: throw ArgumentError('Unknown DoubleClickActionType: $value');
+      case 'double_click':
+        return DoubleClickActionType.doubleClick;
+      default:
+        throw ArgumentError('Unknown DoubleClickActionType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case DoubleClickActionType.doubleClick: return 'double_click';
+      case DoubleClickActionType.doubleClick:
+        return 'double_click';
     }
   }
 
@@ -136,14 +154,17 @@ enum DragParamType {
 
   static DragParamType fromJson(String value) {
     switch (value) {
-      case 'drag': return DragParamType.drag;
-      default: throw ArgumentError('Unknown DragParamType: $value');
+      case 'drag':
+        return DragParamType.drag;
+      default:
+        throw ArgumentError('Unknown DragParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case DragParamType.drag: return 'drag';
+      case DragParamType.drag:
+        return 'drag';
     }
   }
 
@@ -154,12 +175,12 @@ enum DragParamType {
 /// The role of the message input. One of `user`, `assistant`, `system`, or
 /// `developer`.
 final class EasyInputMessageRole {
-
   final String value;
 
   const EasyInputMessageRole._(this.value);
 
-  factory EasyInputMessageRole.fromJson(String value) => EasyInputMessageRole._(value);
+  factory EasyInputMessageRole.fromJson(String value) =>
+      EasyInputMessageRole._(value);
 
   static const user = EasyInputMessageRole._('user');
   static const assistant = EasyInputMessageRole._('assistant');
@@ -168,12 +189,15 @@ final class EasyInputMessageRole {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is EasyInputMessageRole && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is EasyInputMessageRole && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the message input. Always `message`.
@@ -182,14 +206,17 @@ enum EasyInputMessageType {
 
   static EasyInputMessageType fromJson(String value) {
     switch (value) {
-      case 'message': return EasyInputMessageType.message;
-      default: throw ArgumentError('Unknown EasyInputMessageType: $value');
+      case 'message':
+        return EasyInputMessageType.message;
+      default:
+        throw ArgumentError('Unknown EasyInputMessageType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case EasyInputMessageType.message: return 'message';
+      case EasyInputMessageType.message:
+        return 'message';
     }
   }
 
@@ -199,84 +226,90 @@ enum EasyInputMessageType {
 
 /// Optional enumerated value serialized in the `background` wire field.
 final class EditImageBodyJsonParamBackgroundPreset {
-
   final String value;
 
   const EditImageBodyJsonParamBackgroundPreset._(this.value);
 
   factory EditImageBodyJsonParamBackgroundPreset.fromJson(String value) =>
-    EditImageBodyJsonParamBackgroundPreset._(value);
+      EditImageBodyJsonParamBackgroundPreset._(value);
 
-  static const transparent = EditImageBodyJsonParamBackgroundPreset._('transparent');
+  static const transparent =
+      EditImageBodyJsonParamBackgroundPreset._('transparent');
   static const opaque = EditImageBodyJsonParamBackgroundPreset._('opaque');
   static const auto = EditImageBodyJsonParamBackgroundPreset._('auto');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is EditImageBodyJsonParamBackgroundPreset && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is EditImageBodyJsonParamBackgroundPreset && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `input_fidelity` wire field.
 final class EditImageBodyJsonParamInputFidelityPreset {
-
   final String value;
 
   const EditImageBodyJsonParamInputFidelityPreset._(this.value);
 
   factory EditImageBodyJsonParamInputFidelityPreset.fromJson(String value) =>
-    EditImageBodyJsonParamInputFidelityPreset._(value);
+      EditImageBodyJsonParamInputFidelityPreset._(value);
 
   static const high = EditImageBodyJsonParamInputFidelityPreset._('high');
   static const low = EditImageBodyJsonParamInputFidelityPreset._('low');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is EditImageBodyJsonParamInputFidelityPreset && other.value == value;
+  bool operator ==(Object other) =>
+      other is EditImageBodyJsonParamInputFidelityPreset &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `moderation` wire field.
 final class EditImageBodyJsonParamModerationPreset {
-
   final String value;
 
   const EditImageBodyJsonParamModerationPreset._(this.value);
 
   factory EditImageBodyJsonParamModerationPreset.fromJson(String value) =>
-    EditImageBodyJsonParamModerationPreset._(value);
+      EditImageBodyJsonParamModerationPreset._(value);
 
   static const low = EditImageBodyJsonParamModerationPreset._('low');
   static const auto = EditImageBodyJsonParamModerationPreset._('auto');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is EditImageBodyJsonParamModerationPreset && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is EditImageBodyJsonParamModerationPreset && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `output_format` wire field.
 final class EditImageBodyJsonParamOutputFormatPreset {
-
   final String value;
 
   const EditImageBodyJsonParamOutputFormatPreset._(this.value);
 
   factory EditImageBodyJsonParamOutputFormatPreset.fromJson(String value) =>
-    EditImageBodyJsonParamOutputFormatPreset._(value);
+      EditImageBodyJsonParamOutputFormatPreset._(value);
 
   static const png = EditImageBodyJsonParamOutputFormatPreset._('png');
   static const jpeg = EditImageBodyJsonParamOutputFormatPreset._('jpeg');
@@ -284,10 +317,13 @@ final class EditImageBodyJsonParamOutputFormatPreset {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is EditImageBodyJsonParamOutputFormatPreset && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is EditImageBodyJsonParamOutputFormatPreset && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

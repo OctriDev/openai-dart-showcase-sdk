@@ -6,144 +6,164 @@ part of 'inline.dart';
 // Inline operation models
 /// The event type, must be `response.output_text.delta`.
 final class RealtimeBetaServerEventResponseTextDeltaType {
-
   final String value;
 
   const RealtimeBetaServerEventResponseTextDeltaType._(this.value);
 
   factory RealtimeBetaServerEventResponseTextDeltaType.fromJson(String value) =>
-    RealtimeBetaServerEventResponseTextDeltaType._(value);
+      RealtimeBetaServerEventResponseTextDeltaType._(value);
 
-  static const responseOutputTextDelta = RealtimeBetaServerEventResponseTextDeltaType._('response.output_text.delta');
+  static const responseOutputTextDelta =
+      RealtimeBetaServerEventResponseTextDeltaType._(
+          'response.output_text.delta');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is RealtimeBetaServerEventResponseTextDeltaType && other.value == value;
+  bool operator ==(Object other) =>
+      other is RealtimeBetaServerEventResponseTextDeltaType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The event type, must be `response.output_text.done`.
 final class RealtimeBetaServerEventResponseTextDoneType {
-
   final String value;
 
   const RealtimeBetaServerEventResponseTextDoneType._(this.value);
 
   factory RealtimeBetaServerEventResponseTextDoneType.fromJson(String value) =>
-    RealtimeBetaServerEventResponseTextDoneType._(value);
+      RealtimeBetaServerEventResponseTextDoneType._(value);
 
-  static const responseOutputTextDone = RealtimeBetaServerEventResponseTextDoneType._('response.output_text.done');
+  static const responseOutputTextDone =
+      RealtimeBetaServerEventResponseTextDoneType._(
+          'response.output_text.done');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is RealtimeBetaServerEventResponseTextDoneType && other.value == value;
+  bool operator ==(Object other) =>
+      other is RealtimeBetaServerEventResponseTextDoneType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The event type, must be `session.created`.
 final class RealtimeBetaServerEventSessionCreatedType {
-
   final String value;
 
   const RealtimeBetaServerEventSessionCreatedType._(this.value);
 
   factory RealtimeBetaServerEventSessionCreatedType.fromJson(String value) =>
-    RealtimeBetaServerEventSessionCreatedType._(value);
+      RealtimeBetaServerEventSessionCreatedType._(value);
 
-  static const sessionCreated = RealtimeBetaServerEventSessionCreatedType._('session.created');
+  static const sessionCreated =
+      RealtimeBetaServerEventSessionCreatedType._('session.created');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is RealtimeBetaServerEventSessionCreatedType && other.value == value;
+  bool operator ==(Object other) =>
+      other is RealtimeBetaServerEventSessionCreatedType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The event type, must be `session.updated`.
 final class RealtimeBetaServerEventSessionUpdatedType {
-
   final String value;
 
   const RealtimeBetaServerEventSessionUpdatedType._(this.value);
 
   factory RealtimeBetaServerEventSessionUpdatedType.fromJson(String value) =>
-    RealtimeBetaServerEventSessionUpdatedType._(value);
+      RealtimeBetaServerEventSessionUpdatedType._(value);
 
-  static const sessionUpdated = RealtimeBetaServerEventSessionUpdatedType._('session.updated');
+  static const sessionUpdated =
+      RealtimeBetaServerEventSessionUpdatedType._('session.updated');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is RealtimeBetaServerEventSessionUpdatedType && other.value == value;
+  bool operator ==(Object other) =>
+      other is RealtimeBetaServerEventSessionUpdatedType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The event type, must be `transcription_session.created`.
 final class RealtimeBetaServerEventTranscriptionSessionCreatedType {
-
   final String value;
 
   const RealtimeBetaServerEventTranscriptionSessionCreatedType._(this.value);
 
-  factory RealtimeBetaServerEventTranscriptionSessionCreatedType.fromJson(String value) =>
-    RealtimeBetaServerEventTranscriptionSessionCreatedType._(value);
+  factory RealtimeBetaServerEventTranscriptionSessionCreatedType.fromJson(
+          String value) =>
+      RealtimeBetaServerEventTranscriptionSessionCreatedType._(value);
 
   static const transcriptionSessionCreated =
-    RealtimeBetaServerEventTranscriptionSessionCreatedType._('transcription_session.created');
+      RealtimeBetaServerEventTranscriptionSessionCreatedType._(
+          'transcription_session.created');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is RealtimeBetaServerEventTranscriptionSessionCreatedType && other.value == value;
+      other is RealtimeBetaServerEventTranscriptionSessionCreatedType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The event type, must be `transcription_session.updated`.
 final class RealtimeBetaServerEventTranscriptionSessionUpdatedType {
-
   final String value;
 
   const RealtimeBetaServerEventTranscriptionSessionUpdatedType._(this.value);
 
-  factory RealtimeBetaServerEventTranscriptionSessionUpdatedType.fromJson(String value) =>
-    RealtimeBetaServerEventTranscriptionSessionUpdatedType._(value);
+  factory RealtimeBetaServerEventTranscriptionSessionUpdatedType.fromJson(
+          String value) =>
+      RealtimeBetaServerEventTranscriptionSessionUpdatedType._(value);
 
   static const transcriptionSessionUpdated =
-    RealtimeBetaServerEventTranscriptionSessionUpdatedType._('transcription_session.updated');
+      RealtimeBetaServerEventTranscriptionSessionUpdatedType._(
+          'transcription_session.updated');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is RealtimeBetaServerEventTranscriptionSessionUpdatedType && other.value == value;
+      other is RealtimeBetaServerEventTranscriptionSessionUpdatedType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The event type, must be `conversation.item.create`.
@@ -152,14 +172,19 @@ enum RealtimeClientEventConversationItemCreateType {
 
   static RealtimeClientEventConversationItemCreateType fromJson(String value) {
     switch (value) {
-      case 'conversation.item.create': return RealtimeClientEventConversationItemCreateType.conversationItemCreate;
-      default: throw ArgumentError('Unknown RealtimeClientEventConversationItemCreateType: $value');
+      case 'conversation.item.create':
+        return RealtimeClientEventConversationItemCreateType
+            .conversationItemCreate;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeClientEventConversationItemCreateType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeClientEventConversationItemCreateType.conversationItemCreate: return 'conversation.item.create';
+      case RealtimeClientEventConversationItemCreateType.conversationItemCreate:
+        return 'conversation.item.create';
     }
   }
 
@@ -173,14 +198,19 @@ enum RealtimeClientEventConversationItemDeleteType {
 
   static RealtimeClientEventConversationItemDeleteType fromJson(String value) {
     switch (value) {
-      case 'conversation.item.delete': return RealtimeClientEventConversationItemDeleteType.conversationItemDelete;
-      default: throw ArgumentError('Unknown RealtimeClientEventConversationItemDeleteType: $value');
+      case 'conversation.item.delete':
+        return RealtimeClientEventConversationItemDeleteType
+            .conversationItemDelete;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeClientEventConversationItemDeleteType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeClientEventConversationItemDeleteType.conversationItemDelete: return 'conversation.item.delete';
+      case RealtimeClientEventConversationItemDeleteType.conversationItemDelete:
+        return 'conversation.item.delete';
     }
   }
 
@@ -192,16 +222,23 @@ enum RealtimeClientEventConversationItemDeleteType {
 enum RealtimeClientEventConversationItemRetrieveType {
   conversationItemRetrieve;
 
-  static RealtimeClientEventConversationItemRetrieveType fromJson(String value) {
+  static RealtimeClientEventConversationItemRetrieveType fromJson(
+      String value) {
     switch (value) {
-      case 'conversation.item.retrieve': return RealtimeClientEventConversationItemRetrieveType.conversationItemRetrieve;
-      default: throw ArgumentError('Unknown RealtimeClientEventConversationItemRetrieveType: $value');
+      case 'conversation.item.retrieve':
+        return RealtimeClientEventConversationItemRetrieveType
+            .conversationItemRetrieve;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeClientEventConversationItemRetrieveType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeClientEventConversationItemRetrieveType.conversationItemRetrieve: return 'conversation.item.retrieve';
+      case RealtimeClientEventConversationItemRetrieveType
+            .conversationItemRetrieve:
+        return 'conversation.item.retrieve';
     }
   }
 
@@ -213,16 +250,23 @@ enum RealtimeClientEventConversationItemRetrieveType {
 enum RealtimeClientEventConversationItemTruncateType {
   conversationItemTruncate;
 
-  static RealtimeClientEventConversationItemTruncateType fromJson(String value) {
+  static RealtimeClientEventConversationItemTruncateType fromJson(
+      String value) {
     switch (value) {
-      case 'conversation.item.truncate': return RealtimeClientEventConversationItemTruncateType.conversationItemTruncate;
-      default: throw ArgumentError('Unknown RealtimeClientEventConversationItemTruncateType: $value');
+      case 'conversation.item.truncate':
+        return RealtimeClientEventConversationItemTruncateType
+            .conversationItemTruncate;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeClientEventConversationItemTruncateType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeClientEventConversationItemTruncateType.conversationItemTruncate: return 'conversation.item.truncate';
+      case RealtimeClientEventConversationItemTruncateType
+            .conversationItemTruncate:
+        return 'conversation.item.truncate';
     }
   }
 
@@ -236,14 +280,19 @@ enum RealtimeClientEventInputAudioBufferAppendType {
 
   static RealtimeClientEventInputAudioBufferAppendType fromJson(String value) {
     switch (value) {
-      case 'input_audio_buffer.append': return RealtimeClientEventInputAudioBufferAppendType.inputAudioBufferAppend;
-      default: throw ArgumentError('Unknown RealtimeClientEventInputAudioBufferAppendType: $value');
+      case 'input_audio_buffer.append':
+        return RealtimeClientEventInputAudioBufferAppendType
+            .inputAudioBufferAppend;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeClientEventInputAudioBufferAppendType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeClientEventInputAudioBufferAppendType.inputAudioBufferAppend: return 'input_audio_buffer.append';
+      case RealtimeClientEventInputAudioBufferAppendType.inputAudioBufferAppend:
+        return 'input_audio_buffer.append';
     }
   }
 
@@ -257,14 +306,19 @@ enum RealtimeClientEventInputAudioBufferClearType {
 
   static RealtimeClientEventInputAudioBufferClearType fromJson(String value) {
     switch (value) {
-      case 'input_audio_buffer.clear': return RealtimeClientEventInputAudioBufferClearType.inputAudioBufferClear;
-      default: throw ArgumentError('Unknown RealtimeClientEventInputAudioBufferClearType: $value');
+      case 'input_audio_buffer.clear':
+        return RealtimeClientEventInputAudioBufferClearType
+            .inputAudioBufferClear;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeClientEventInputAudioBufferClearType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeClientEventInputAudioBufferClearType.inputAudioBufferClear: return 'input_audio_buffer.clear';
+      case RealtimeClientEventInputAudioBufferClearType.inputAudioBufferClear:
+        return 'input_audio_buffer.clear';
     }
   }
 
@@ -278,14 +332,19 @@ enum RealtimeClientEventInputAudioBufferCommitType {
 
   static RealtimeClientEventInputAudioBufferCommitType fromJson(String value) {
     switch (value) {
-      case 'input_audio_buffer.commit': return RealtimeClientEventInputAudioBufferCommitType.inputAudioBufferCommit;
-      default: throw ArgumentError('Unknown RealtimeClientEventInputAudioBufferCommitType: $value');
+      case 'input_audio_buffer.commit':
+        return RealtimeClientEventInputAudioBufferCommitType
+            .inputAudioBufferCommit;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeClientEventInputAudioBufferCommitType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeClientEventInputAudioBufferCommitType.inputAudioBufferCommit: return 'input_audio_buffer.commit';
+      case RealtimeClientEventInputAudioBufferCommitType.inputAudioBufferCommit:
+        return 'input_audio_buffer.commit';
     }
   }
 

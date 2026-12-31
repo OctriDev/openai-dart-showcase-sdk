@@ -10,115 +10,144 @@ sealed class PersistedAgentToolConfigParam extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = PersistedAgentToolConfigParamFunction.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return PersistedAgentToolConfigParamFunctionModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return PersistedAgentToolConfigParamFunctionModel(value);
+        }
       } catch (_) {}
       try {
         final value = PersistedAgentToolConfigParamToolSearch.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return PersistedAgentToolConfigParamSearch(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return PersistedAgentToolConfigParamSearch(value);
+        }
       } catch (_) {}
       try {
-        final value = PersistedAgentToolConfigParamProgrammaticToolCalling.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return PersistedAgentToolConfigParamProgrammaticCalling(value); }
+        final value =
+            PersistedAgentToolConfigParamProgrammaticToolCalling.fromJson(json);
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return PersistedAgentToolConfigParamProgrammaticCalling(value);
+        }
       } catch (_) {}
       try {
         final value = PersistedAgentToolConfigParamMcp.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return PersistedAgentToolConfigParamMcpModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return PersistedAgentToolConfigParamMcpModel(value);
+        }
       } catch (_) {}
       try {
         final value = PersistedAgentToolConfigParamWebSearch.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return PersistedAgentToolConfigParamWebSearchModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return PersistedAgentToolConfigParamWebSearchModel(value);
+        }
       } catch (_) {}
       try {
         final value = PersistedAgentToolConfigParamComputerUse.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return PersistedAgentToolConfigParamComputerUseModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return PersistedAgentToolConfigParamComputerUseModel(value);
+        }
       } catch (_) {}
     }
     try {
       return PersistedAgentToolConfigParamFunctionModel(
-        PersistedAgentToolConfigParamFunction.fromJson(json as Map<String, dynamic>)
-      );
+          PersistedAgentToolConfigParamFunction.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return PersistedAgentToolConfigParamSearch(
-        PersistedAgentToolConfigParamToolSearch.fromJson(json as Map<String, dynamic>)
-      );
+          PersistedAgentToolConfigParamToolSearch.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return PersistedAgentToolConfigParamProgrammaticCalling(
-        PersistedAgentToolConfigParamProgrammaticToolCalling.fromJson(json as Map<String, dynamic>)
-      );
+          PersistedAgentToolConfigParamProgrammaticToolCalling.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return PersistedAgentToolConfigParamMcpModel(
-        PersistedAgentToolConfigParamMcp.fromJson(json as Map<String, dynamic>)
-      );
+          PersistedAgentToolConfigParamMcp.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return PersistedAgentToolConfigParamWebSearchModel(
-        PersistedAgentToolConfigParamWebSearch.fromJson(json as Map<String, dynamic>)
-      );
+          PersistedAgentToolConfigParamWebSearch.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return PersistedAgentToolConfigParamComputerUseModel(
-        PersistedAgentToolConfigParamComputerUse.fromJson(json as Map<String, dynamic>)
-      );
+          PersistedAgentToolConfigParamComputerUse.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "function",
-        "tool_search",
-        "programmatic_tool_calling",
-        "mcp",
-        "web_search",
-        "computer_use",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "function",
+          "tool_search",
+          "programmatic_tool_calling",
+          "mcp",
+          "web_search",
+          "computer_use",
+        }.contains(json["type"])) {
       return UnknownPersistedAgentToolConfigParam(json);
     }
-    throw FormatException("No variant matched for PersistedAgentToolConfigParam");
+    throw FormatException(
+        "No variant matched for PersistedAgentToolConfigParam");
   }
 }
 
-final class PersistedAgentToolConfigParamFunctionModel extends PersistedAgentToolConfigParam {
+final class PersistedAgentToolConfigParamFunctionModel
+    extends PersistedAgentToolConfigParam {
   final PersistedAgentToolConfigParamFunction value;
   const PersistedAgentToolConfigParamFunctionModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class PersistedAgentToolConfigParamSearch extends PersistedAgentToolConfigParam {
+final class PersistedAgentToolConfigParamSearch
+    extends PersistedAgentToolConfigParam {
   final PersistedAgentToolConfigParamToolSearch value;
   const PersistedAgentToolConfigParamSearch(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class PersistedAgentToolConfigParamProgrammaticCalling extends PersistedAgentToolConfigParam {
+final class PersistedAgentToolConfigParamProgrammaticCalling
+    extends PersistedAgentToolConfigParam {
   final PersistedAgentToolConfigParamProgrammaticToolCalling value;
   const PersistedAgentToolConfigParamProgrammaticCalling(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class PersistedAgentToolConfigParamMcpModel extends PersistedAgentToolConfigParam {
+final class PersistedAgentToolConfigParamMcpModel
+    extends PersistedAgentToolConfigParam {
   final PersistedAgentToolConfigParamMcp value;
   const PersistedAgentToolConfigParamMcpModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class PersistedAgentToolConfigParamWebSearchModel extends PersistedAgentToolConfigParam {
+final class PersistedAgentToolConfigParamWebSearchModel
+    extends PersistedAgentToolConfigParam {
   final PersistedAgentToolConfigParamWebSearch value;
   const PersistedAgentToolConfigParamWebSearchModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class PersistedAgentToolConfigParamComputerUseModel extends PersistedAgentToolConfigParam {
+final class PersistedAgentToolConfigParamComputerUseModel
+    extends PersistedAgentToolConfigParam {
   final PersistedAgentToolConfigParamComputerUse value;
   const PersistedAgentToolConfigParamComputerUseModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [PersistedAgentToolConfigParam] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownPersistedAgentToolConfigParam extends PersistedAgentToolConfigParam {
+final class UnknownPersistedAgentToolConfigParam
+    extends PersistedAgentToolConfigParam {
   final Map<String, dynamic> raw;
   const UnknownPersistedAgentToolConfigParam(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

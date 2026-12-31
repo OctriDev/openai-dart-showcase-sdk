@@ -9,30 +9,40 @@ class ResponseConfigurationUpdateItemParamReasoning implements SdkJsonModel {
   /// The reasoning effort to use for subsequent responses until another
   /// configuration update replaces it.
   final ReasoningEffort? effort;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const ResponseConfigurationUpdateItemParamReasoning({this.effort, this.clear = const {}});
+  const ResponseConfigurationUpdateItemParamReasoning(
+      {this.effort, this.clear = const {}});
 
-  ResponseConfigurationUpdateItemParamReasoning Function({ReasoningEffort? effort}) get copyWith => _copyWith;
+  ResponseConfigurationUpdateItemParamReasoning Function(
+      {ReasoningEffort? effort}) get copyWith => _copyWith;
 
   ResponseConfigurationUpdateItemParamReasoning _copyWith(
-    {Object? effort = sdkOmittedValue}
-  ) => ResponseConfigurationUpdateItemParamReasoning(
-    effort: identical(effort, sdkOmittedValue) ? this.effort : effort as ReasoningEffort?,
-    clear: clear,
-  );
+          {Object? effort = sdkOmittedValue}) =>
+      ResponseConfigurationUpdateItemParamReasoning(
+        effort: identical(effort, sdkOmittedValue)
+            ? this.effort
+            : effort as ReasoningEffort?,
+        clear: clear,
+      );
 
-  factory ResponseConfigurationUpdateItemParamReasoning.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponseConfigurationUpdateItemParamReasoning(
-    effort: json['effort'] != null ? ReasoningEffort.fromJson(json['effort']) : null,
-  ), json);
+  factory ResponseConfigurationUpdateItemParamReasoning.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseConfigurationUpdateItemParamReasoning(
+            effort: json['effort'] != null
+                ? ReasoningEffort.fromJson(json['effort'])
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'effort'}),
-    if (effort case final value?) 'effort': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'effort'}),
+        if (effort case final value?) 'effort': value.toJson(),
+      };
 }
 
 /// An update to the conversation's response configuration. The configuration
@@ -41,14 +51,18 @@ class ResponseConfigurationUpdateItemParamReasoning implements SdkJsonModel {
 class ResponseConfigurationUpdateItemParam implements SdkJsonModel {
   /// Optional `string` value serialized in the `id` wire field.
   final String? id;
+
   /// The item type. Always `configuration_update`.
   final ResponseConfigurationUpdateItemParamType type;
+
   /// Updates to reasoning configuration. Only effort is supported.
   final ResponseConfigurationUpdateItemParamReasoning? reasoning;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const ResponseConfigurationUpdateItemParam({this.id, required this.type, this.reasoning, this.clear = const {}});
+  const ResponseConfigurationUpdateItemParam(
+      {this.id, required this.type, this.reasoning, this.clear = const {}});
 
   ResponseConfigurationUpdateItemParam Function({
     String? id,
@@ -60,33 +74,45 @@ class ResponseConfigurationUpdateItemParam implements SdkJsonModel {
     Object? id = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? reasoning = sdkOmittedValue,
-  }) => ResponseConfigurationUpdateItemParam(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseConfigurationUpdateItemParamType,
-    reasoning: identical(
-      reasoning,
-      sdkOmittedValue,
-    ) ? this.reasoning : reasoning as ResponseConfigurationUpdateItemParamReasoning?,
-    clear: clear,
-  );
+  }) =>
+      ResponseConfigurationUpdateItemParam(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseConfigurationUpdateItemParamType,
+        reasoning: identical(
+          reasoning,
+          sdkOmittedValue,
+        )
+            ? this.reasoning
+            : reasoning as ResponseConfigurationUpdateItemParamReasoning?,
+        clear: clear,
+      );
 
-  factory ResponseConfigurationUpdateItemParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponseConfigurationUpdateItemParam(
-    id: json['id'] as String?,
-    type: sdkRequired<ResponseConfigurationUpdateItemParamType>(
-      json['type'] != null ? ResponseConfigurationUpdateItemParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    reasoning: json['reasoning'] != null ? ResponseConfigurationUpdateItemParamReasoning.fromJson(
-      json['reasoning'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ResponseConfigurationUpdateItemParam.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseConfigurationUpdateItemParam(
+            id: json['id'] as String?,
+            type: sdkRequired<ResponseConfigurationUpdateItemParamType>(
+              json['type'] != null
+                  ? ResponseConfigurationUpdateItemParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            reasoning: json['reasoning'] != null
+                ? ResponseConfigurationUpdateItemParamReasoning.fromJson(
+                    json['reasoning'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'id'}),
-    if (id case final value?) 'id': value,
-    'type': type.toJson(),
-    if (reasoning case final value?) 'reasoning': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'id'}),
+        if (id case final value?) 'id': value,
+        'type': type.toJson(),
+        if (reasoning case final value?) 'reasoning': value.toJson(),
+      };
 }

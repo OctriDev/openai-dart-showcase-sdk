@@ -8,32 +8,42 @@ part of 'responses_beta_tool.dart';
 class BetaToolChoiceFunction implements SdkJsonModel {
   /// For function calling, the type is always `function`.
   final BetaToolChoiceFunctionType type;
+
   /// The name of the function to call.
   final String name;
 
   const BetaToolChoiceFunction({required this.type, required this.name});
 
-  BetaToolChoiceFunction Function({BetaToolChoiceFunctionType type, String name}) get copyWith => _copyWith;
+  BetaToolChoiceFunction Function(
+      {BetaToolChoiceFunctionType type, String name}) get copyWith => _copyWith;
 
   BetaToolChoiceFunction _copyWith({
     Object? type = sdkOmittedValue,
     Object? name = sdkOmittedValue,
-  }) => BetaToolChoiceFunction(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaToolChoiceFunctionType,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-  );
+  }) =>
+      BetaToolChoiceFunction(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaToolChoiceFunctionType,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+      );
 
-  factory BetaToolChoiceFunction.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaToolChoiceFunction(
-    type: sdkRequired<BetaToolChoiceFunctionType>(
-      json['type'] != null ? BetaToolChoiceFunctionType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-  ), json);
+  factory BetaToolChoiceFunction.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaToolChoiceFunction(
+            type: sdkRequired<BetaToolChoiceFunctionType>(
+              json['type'] != null
+                  ? BetaToolChoiceFunctionType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'name': name,
-  };
+        'type': type.toJson(),
+        'name': name,
+      };
 }

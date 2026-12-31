@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_openai/octridev_openai.dart';
-import 'package:octridev_openai/methods/project_group_role_assignments.dart' as project_group_role_assignments_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_openai/methods/project_group_role_assignments.dart'
+    as project_group_role_assignments_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -11,7 +13,8 @@ void main() {
   groupMethodTests('project_group_role_assignments', (config) {
     test('assignProjectGroupRole', () async {
       final example = MethodExample('assignProjectGroupRole');
-      final actual = await project_group_role_assignments_methods.assignProjectGroupRole(
+      final actual =
+          await project_group_role_assignments_methods.assignProjectGroupRole(
         config,
         projectId: 'project-1',
         groupId: 'group-1',
@@ -20,7 +23,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('assignProjectGroupRole answers 400 with its declared error body', () async {
+    test('assignProjectGroupRole answers 400 with its declared error body',
+        () async {
       final example = MethodExample('assignProjectGroupRole', '400');
       await example.expectError(
         400,
@@ -35,7 +39,8 @@ void main() {
 
     test('listProjectGroupRoleAssignments', () async {
       final example = MethodExample('listProjectGroupRoleAssignments');
-      final actual = await project_group_role_assignments_methods.listProjectGroupRoleAssignments(
+      final actual = await project_group_role_assignments_methods
+          .listProjectGroupRoleAssignments(
         config,
         projectId: 'project-1',
         groupId: 'group-1',
@@ -46,11 +51,14 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listProjectGroupRoleAssignments answers 400 with its declared error body', () async {
+    test(
+        'listProjectGroupRoleAssignments answers 400 with its declared error body',
+        () async {
       final example = MethodExample('listProjectGroupRoleAssignments', '400');
       await example.expectError(
         400,
-        () => project_group_role_assignments_methods.listProjectGroupRoleAssignments(
+        () => project_group_role_assignments_methods
+            .listProjectGroupRoleAssignments(
           config,
           projectId: 'project-1',
           groupId: 'group-1',
@@ -63,7 +71,8 @@ void main() {
 
     test('retrieveProjectGroupRole', () async {
       final example = MethodExample('retrieveProjectGroupRole');
-      final actual = await project_group_role_assignments_methods.retrieveProjectGroupRole(
+      final actual =
+          await project_group_role_assignments_methods.retrieveProjectGroupRole(
         config,
         projectId: 'project-1',
         groupId: 'group-1',
@@ -72,7 +81,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('retrieveProjectGroupRole answers 400 with its declared error body', () async {
+    test('retrieveProjectGroupRole answers 400 with its declared error body',
+        () async {
       final example = MethodExample('retrieveProjectGroupRole', '400');
       await example.expectError(
         400,
@@ -87,7 +97,8 @@ void main() {
 
     test('unassignProjectGroupRole', () async {
       final example = MethodExample('unassignProjectGroupRole');
-      final actual = await project_group_role_assignments_methods.unassignProjectGroupRole(
+      final actual =
+          await project_group_role_assignments_methods.unassignProjectGroupRole(
         config,
         projectId: 'project-1',
         groupId: 'group-1',
@@ -96,7 +107,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('unassignProjectGroupRole answers 400 with its declared error body', () async {
+    test('unassignProjectGroupRole answers 400 with its declared error body',
+        () async {
       final example = MethodExample('unassignProjectGroupRole', '400');
       await example.expectError(
         400,

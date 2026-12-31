@@ -5,41 +5,52 @@ part of 'assistants_message.dart';
 
 // assistants_message domain models
 /// Required object value serialized in the `file_path` wire field.
-class MessageContentTextAnnotationsFilePathObjectFilePath implements SdkJsonModel {
+class MessageContentTextAnnotationsFilePathObjectFilePath
+    implements SdkJsonModel {
   /// The ID of the file that was generated.
   final String fileId;
 
-  const MessageContentTextAnnotationsFilePathObjectFilePath({required this.fileId});
+  const MessageContentTextAnnotationsFilePathObjectFilePath(
+      {required this.fileId});
 
-  MessageContentTextAnnotationsFilePathObjectFilePath Function({String fileId}) get copyWith => _copyWith;
+  MessageContentTextAnnotationsFilePathObjectFilePath Function({String fileId})
+      get copyWith => _copyWith;
 
   MessageContentTextAnnotationsFilePathObjectFilePath _copyWith(
-    {Object? fileId = sdkOmittedValue}
-  ) => MessageContentTextAnnotationsFilePathObjectFilePath(
-    fileId: identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String,
-  );
+          {Object? fileId = sdkOmittedValue}) =>
+      MessageContentTextAnnotationsFilePathObjectFilePath(
+        fileId:
+            identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String,
+      );
 
-  factory MessageContentTextAnnotationsFilePathObjectFilePath.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(MessageContentTextAnnotationsFilePathObjectFilePath(
-    fileId: sdkRequired<String>(json['file_id'] as String?, 'file_id'),
-  ), json);
+  factory MessageContentTextAnnotationsFilePathObjectFilePath.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MessageContentTextAnnotationsFilePathObjectFilePath(
+            fileId: sdkRequired<String>(json['file_id'] as String?, 'file_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'file_id': fileId,
-  };
+        'file_id': fileId,
+      };
 }
 
 /// A URL for the file that's generated when the assistant used the `code_interpreter` tool to generate a file.
 class MessageContentTextAnnotationsFilePathObject implements SdkJsonModel {
   /// Always `file_path`.
   final MessageContentTextAnnotationsFilePathObjectType type;
+
   /// The text in the message content that needs to be replaced.
   final String text;
+
   /// Required object value serialized in the `file_path` wire field.
   final MessageContentTextAnnotationsFilePathObjectFilePath filePath;
+
   /// Required `integer` value serialized in the `start_index` wire field.
   final int startIndex;
+
   /// Required `integer` value serialized in the `end_index` wire field.
   final int endIndex;
 
@@ -65,40 +76,59 @@ class MessageContentTextAnnotationsFilePathObject implements SdkJsonModel {
     Object? filePath = sdkOmittedValue,
     Object? startIndex = sdkOmittedValue,
     Object? endIndex = sdkOmittedValue,
-  }) => MessageContentTextAnnotationsFilePathObject(
-    type: identical(type, sdkOmittedValue) ? this.type : type as MessageContentTextAnnotationsFilePathObjectType,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String,
-    filePath: identical(
-      filePath,
-      sdkOmittedValue,
-    ) ? this.filePath : filePath as MessageContentTextAnnotationsFilePathObjectFilePath,
-    startIndex: identical(startIndex, sdkOmittedValue) ? this.startIndex : startIndex as int,
-    endIndex: identical(endIndex, sdkOmittedValue) ? this.endIndex : endIndex as int,
-  );
+  }) =>
+      MessageContentTextAnnotationsFilePathObject(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as MessageContentTextAnnotationsFilePathObjectType,
+        text: identical(text, sdkOmittedValue) ? this.text : text as String,
+        filePath: identical(
+          filePath,
+          sdkOmittedValue,
+        )
+            ? this.filePath
+            : filePath as MessageContentTextAnnotationsFilePathObjectFilePath,
+        startIndex: identical(startIndex, sdkOmittedValue)
+            ? this.startIndex
+            : startIndex as int,
+        endIndex: identical(endIndex, sdkOmittedValue)
+            ? this.endIndex
+            : endIndex as int,
+      );
 
-  factory MessageContentTextAnnotationsFilePathObject.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(MessageContentTextAnnotationsFilePathObject(
-    type: sdkRequired<MessageContentTextAnnotationsFilePathObjectType>(
-      json['type'] != null ? MessageContentTextAnnotationsFilePathObjectType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    text: sdkRequired<String>(json['text'] as String?, 'text'),
-    filePath: sdkRequired<MessageContentTextAnnotationsFilePathObjectFilePath>(
-      json['file_path'] != null ? MessageContentTextAnnotationsFilePathObjectFilePath.fromJson(
-        json['file_path'] as Map<String, dynamic>
-      ) : null,
-      'file_path',
-    ),
-    startIndex: sdkRequired<int>((json['start_index'] as num?)?.toInt(), 'start_index'),
-    endIndex: sdkRequired<int>((json['end_index'] as num?)?.toInt(), 'end_index'),
-  ), json);
+  factory MessageContentTextAnnotationsFilePathObject.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MessageContentTextAnnotationsFilePathObject(
+            type: sdkRequired<MessageContentTextAnnotationsFilePathObjectType>(
+              json['type'] != null
+                  ? MessageContentTextAnnotationsFilePathObjectType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            text: sdkRequired<String>(json['text'] as String?, 'text'),
+            filePath: sdkRequired<
+                MessageContentTextAnnotationsFilePathObjectFilePath>(
+              json['file_path'] != null
+                  ? MessageContentTextAnnotationsFilePathObjectFilePath
+                      .fromJson(json['file_path'] as Map<String, dynamic>)
+                  : null,
+              'file_path',
+            ),
+            startIndex: sdkRequired<int>(
+                (json['start_index'] as num?)?.toInt(), 'start_index'),
+            endIndex: sdkRequired<int>(
+                (json['end_index'] as num?)?.toInt(), 'end_index'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'text': text,
-    'file_path': filePath.toJson(),
-    'start_index': startIndex,
-    'end_index': endIndex,
-  };
+        'type': type.toJson(),
+        'text': text,
+        'file_path': filePath.toJson(),
+        'start_index': startIndex,
+        'end_index': endIndex,
+      };
 }

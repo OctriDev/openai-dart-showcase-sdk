@@ -10,35 +10,44 @@ sealed class EvalRunDataSource extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = CreateEvalJsonlRunDataSource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return EvalRunDataSourceCreateJsonl(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return EvalRunDataSourceCreateJsonl(value);
+        }
       } catch (_) {}
       try {
         final value = CreateEvalCompletionsRunDataSource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return EvalRunDataSourceCreateCompletions(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return EvalRunDataSourceCreateCompletions(value);
+        }
       } catch (_) {}
       try {
         final value = CreateEvalResponsesRunDataSource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return EvalRunDataSourceCreateResponses(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return EvalRunDataSourceCreateResponses(value);
+        }
       } catch (_) {}
     }
     try {
-      return EvalRunDataSourceCreateJsonl(CreateEvalJsonlRunDataSource.fromJson(json as Map<String, dynamic>));
+      return EvalRunDataSourceCreateJsonl(
+          CreateEvalJsonlRunDataSource.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return EvalRunDataSourceCreateCompletions(
-        CreateEvalCompletionsRunDataSource.fromJson(json as Map<String, dynamic>)
-      );
+          CreateEvalCompletionsRunDataSource.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return EvalRunDataSourceCreateResponses(CreateEvalResponsesRunDataSource.fromJson(json as Map<String, dynamic>));
+      return EvalRunDataSourceCreateResponses(
+          CreateEvalResponsesRunDataSource.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "jsonl",
-        "completions",
-        "responses",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "jsonl",
+          "completions",
+          "responses",
+        }.contains(json["type"])) {
       return UnknownEvalRunDataSource(json);
     }
     throw FormatException("No variant matched for EvalRunDataSource");
@@ -48,25 +57,30 @@ sealed class EvalRunDataSource extends SdkUnion {
 final class EvalRunDataSourceCreateJsonl extends EvalRunDataSource {
   final CreateEvalJsonlRunDataSource value;
   const EvalRunDataSourceCreateJsonl(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class EvalRunDataSourceCreateCompletions extends EvalRunDataSource {
   final CreateEvalCompletionsRunDataSource value;
   const EvalRunDataSourceCreateCompletions(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class EvalRunDataSourceCreateResponses extends EvalRunDataSource {
   final CreateEvalResponsesRunDataSource value;
   const EvalRunDataSourceCreateResponses(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [EvalRunDataSource] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownEvalRunDataSource extends EvalRunDataSource {
   final Map<String, dynamic> raw;
   const UnknownEvalRunDataSource(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

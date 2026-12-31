@@ -12,22 +12,31 @@ class BetaPromptCacheBreakpointConfig implements SdkJsonModel {
 
   const BetaPromptCacheBreakpointConfig({required this.mode});
 
-  BetaPromptCacheBreakpointConfig Function({BetaPromptCacheBreakpointConfigMode mode}) get copyWith => _copyWith;
+  BetaPromptCacheBreakpointConfig Function(
+      {BetaPromptCacheBreakpointConfigMode mode}) get copyWith => _copyWith;
 
-  BetaPromptCacheBreakpointConfig _copyWith({Object? mode = sdkOmittedValue}) => BetaPromptCacheBreakpointConfig(
-    mode: identical(mode, sdkOmittedValue) ? this.mode : mode as BetaPromptCacheBreakpointConfigMode,
-  );
+  BetaPromptCacheBreakpointConfig _copyWith({Object? mode = sdkOmittedValue}) =>
+      BetaPromptCacheBreakpointConfig(
+        mode: identical(mode, sdkOmittedValue)
+            ? this.mode
+            : mode as BetaPromptCacheBreakpointConfigMode,
+      );
 
   factory BetaPromptCacheBreakpointConfig.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaPromptCacheBreakpointConfig(
-    mode: sdkRequired<BetaPromptCacheBreakpointConfigMode>(
-      json['mode'] != null ? BetaPromptCacheBreakpointConfigMode.fromJson(json['mode'] as String) : null,
-      'mode',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          BetaPromptCacheBreakpointConfig(
+            mode: sdkRequired<BetaPromptCacheBreakpointConfigMode>(
+              json['mode'] != null
+                  ? BetaPromptCacheBreakpointConfigMode.fromJson(
+                      json['mode'] as String)
+                  : null,
+              'mode',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'mode': mode.toJson(),
-  };
+        'mode': mode.toJson(),
+      };
 }

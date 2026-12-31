@@ -6,13 +6,15 @@ part of '../open_ai.dart';
 class DataRetentionNamespace {
   final ClientConfig _config;
   DataRetentionNamespace(ClientConfig config) : _config = config;
+
   /// Retrieves the organization's data retention controls. Use this endpoint to inspect the configured retention type,
   /// such as zero data retention or modified abuse monitoring.
   ///
   /// Retrieves organization data retention controls.
   Future<OrganizationDataRetention> retrieveOrganization(
       {RequestOptions? requestOptions}) async {
-    return data_retention_methods.retrieveOrganizationDataRetention(_config, requestOptions: requestOptions);
+    return data_retention_methods.retrieveOrganizationDataRetention(_config,
+        requestOptions: requestOptions);
   }
 
   /// Updates the organization's data retention controls. Set `retention_type` to one of the supported retention modes;
@@ -57,5 +59,4 @@ class DataRetentionNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

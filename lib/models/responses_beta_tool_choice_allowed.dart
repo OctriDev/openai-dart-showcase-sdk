@@ -8,11 +8,13 @@ part of 'responses_beta_tool.dart';
 class BetaToolChoiceAllowed implements SdkJsonModel {
   /// Allowed tool configuration type. Always `allowed_tools`.
   final BetaToolChoiceAllowedType type;
+
   /// Constrains the tools available to the model to a pre-defined set.
   /// `auto` allows the model to pick from among the allowed tools and generate a
   /// message.
   /// `required` requires the model to call one or more of the allowed tools.
   final BetaToolChoiceAllowedMode mode;
+
   /// A list of tool definitions that the model should be allowed to call.
   /// For the Responses API, the list of tool definitions might look like:
   /// ```json
@@ -24,7 +26,8 @@ class BetaToolChoiceAllowed implements SdkJsonModel {
   /// ```
   final List<Map<String, Object?>> tools;
 
-  const BetaToolChoiceAllowed({required this.type, required this.mode, required this.tools});
+  const BetaToolChoiceAllowed(
+      {required this.type, required this.mode, required this.tools});
 
   BetaToolChoiceAllowed Function({
     BetaToolChoiceAllowedType type,
@@ -36,33 +39,48 @@ class BetaToolChoiceAllowed implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? mode = sdkOmittedValue,
     Object? tools = sdkOmittedValue,
-  }) => BetaToolChoiceAllowed(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaToolChoiceAllowedType,
-    mode: identical(mode, sdkOmittedValue) ? this.mode : mode as BetaToolChoiceAllowedMode,
-    tools: identical(tools, sdkOmittedValue) ? this.tools : tools as List<Map<String, Object?>>,
-  );
+  }) =>
+      BetaToolChoiceAllowed(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaToolChoiceAllowedType,
+        mode: identical(mode, sdkOmittedValue)
+            ? this.mode
+            : mode as BetaToolChoiceAllowedMode,
+        tools: identical(tools, sdkOmittedValue)
+            ? this.tools
+            : tools as List<Map<String, Object?>>,
+      );
 
-  factory BetaToolChoiceAllowed.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaToolChoiceAllowed(
-    type: sdkRequired<BetaToolChoiceAllowedType>(
-      json['type'] != null ? BetaToolChoiceAllowedType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    mode: sdkRequired<BetaToolChoiceAllowedMode>(
-      json['mode'] != null ? BetaToolChoiceAllowedMode.fromJson(json['mode'] as String) : null,
-      'mode',
-    ),
-    tools: sdkRequired<List<Map<String, Object?>>>(
-      (json['tools'] as List?)?.map(
-        (e) => Map<String, dynamic>.from(e as Map).map((key, value) => MapEntry(key, value))
-      ).toList(),
-      'tools',
-    ),
-  ), json);
+  factory BetaToolChoiceAllowed.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaToolChoiceAllowed(
+            type: sdkRequired<BetaToolChoiceAllowedType>(
+              json['type'] != null
+                  ? BetaToolChoiceAllowedType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            mode: sdkRequired<BetaToolChoiceAllowedMode>(
+              json['mode'] != null
+                  ? BetaToolChoiceAllowedMode.fromJson(json['mode'] as String)
+                  : null,
+              'mode',
+            ),
+            tools: sdkRequired<List<Map<String, Object?>>>(
+              (json['tools'] as List?)
+                  ?.map((e) => Map<String, dynamic>.from(e as Map)
+                      .map((key, value) => MapEntry(key, value)))
+                  .toList(),
+              'tools',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'mode': mode.toJson(),
-    'tools': tools,
-  };
+        'type': type.toJson(),
+        'mode': mode.toJson(),
+        'tools': tools,
+      };
 }

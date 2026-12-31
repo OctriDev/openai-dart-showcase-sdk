@@ -6,12 +6,12 @@ part of 'inline.dart';
 // Inline operation models
 /// The status of the message, which can be either `in_progress`, `incomplete`, or `completed`.
 final class MessageObjectStatus {
-
   final String value;
 
   const MessageObjectStatus._(this.value);
 
-  factory MessageObjectStatus.fromJson(String value) => MessageObjectStatus._(value);
+  factory MessageObjectStatus.fromJson(String value) =>
+      MessageObjectStatus._(value);
 
   static const inProgress = MessageObjectStatus._('in_progress');
   static const incomplete = MessageObjectStatus._('incomplete');
@@ -19,12 +19,15 @@ final class MessageObjectStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is MessageObjectStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is MessageObjectStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Always `text`.
@@ -33,14 +36,18 @@ enum MessageRequestContentTextObjectType {
 
   static MessageRequestContentTextObjectType fromJson(String value) {
     switch (value) {
-      case 'text': return MessageRequestContentTextObjectType.text;
-      default: throw ArgumentError('Unknown MessageRequestContentTextObjectType: $value');
+      case 'text':
+        return MessageRequestContentTextObjectType.text;
+      default:
+        throw ArgumentError(
+            'Unknown MessageRequestContentTextObjectType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case MessageRequestContentTextObjectType.text: return 'text';
+      case MessageRequestContentTextObjectType.text:
+        return 'text';
     }
   }
 
@@ -53,14 +60,18 @@ enum MessageStreamEventThreadMessageCreatedEvent {
 
   static MessageStreamEventThreadMessageCreatedEvent fromJson(String value) {
     switch (value) {
-      case 'thread.message.created': return MessageStreamEventThreadMessageCreatedEvent.threadMessageCreated;
-      default: throw ArgumentError('Unknown MessageStreamEventThreadMessageCreatedEvent: $value');
+      case 'thread.message.created':
+        return MessageStreamEventThreadMessageCreatedEvent.threadMessageCreated;
+      default:
+        throw ArgumentError(
+            'Unknown MessageStreamEventThreadMessageCreatedEvent: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case MessageStreamEventThreadMessageCreatedEvent.threadMessageCreated: return 'thread.message.created';
+      case MessageStreamEventThreadMessageCreatedEvent.threadMessageCreated:
+        return 'thread.message.created';
     }
   }
 
@@ -73,14 +84,20 @@ enum MessageStreamEventThreadMessageInProgressEvent {
 
   static MessageStreamEventThreadMessageInProgressEvent fromJson(String value) {
     switch (value) {
-      case 'thread.message.in_progress': return MessageStreamEventThreadMessageInProgressEvent.threadMessageInProgress;
-      default: throw ArgumentError('Unknown MessageStreamEventThreadMessageInProgressEvent: $value');
+      case 'thread.message.in_progress':
+        return MessageStreamEventThreadMessageInProgressEvent
+            .threadMessageInProgress;
+      default:
+        throw ArgumentError(
+            'Unknown MessageStreamEventThreadMessageInProgressEvent: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case MessageStreamEventThreadMessageInProgressEvent.threadMessageInProgress: return 'thread.message.in_progress';
+      case MessageStreamEventThreadMessageInProgressEvent
+            .threadMessageInProgress:
+        return 'thread.message.in_progress';
     }
   }
 
@@ -93,14 +110,18 @@ enum MessageStreamEventThreadMessageDeltaEvent {
 
   static MessageStreamEventThreadMessageDeltaEvent fromJson(String value) {
     switch (value) {
-      case 'thread.message.delta': return MessageStreamEventThreadMessageDeltaEvent.threadMessageDelta;
-      default: throw ArgumentError('Unknown MessageStreamEventThreadMessageDeltaEvent: $value');
+      case 'thread.message.delta':
+        return MessageStreamEventThreadMessageDeltaEvent.threadMessageDelta;
+      default:
+        throw ArgumentError(
+            'Unknown MessageStreamEventThreadMessageDeltaEvent: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case MessageStreamEventThreadMessageDeltaEvent.threadMessageDelta: return 'thread.message.delta';
+      case MessageStreamEventThreadMessageDeltaEvent.threadMessageDelta:
+        return 'thread.message.delta';
     }
   }
 
@@ -113,14 +134,19 @@ enum MessageStreamEventThreadMessageCompletedEvent {
 
   static MessageStreamEventThreadMessageCompletedEvent fromJson(String value) {
     switch (value) {
-      case 'thread.message.completed': return MessageStreamEventThreadMessageCompletedEvent.threadMessageCompleted;
-      default: throw ArgumentError('Unknown MessageStreamEventThreadMessageCompletedEvent: $value');
+      case 'thread.message.completed':
+        return MessageStreamEventThreadMessageCompletedEvent
+            .threadMessageCompleted;
+      default:
+        throw ArgumentError(
+            'Unknown MessageStreamEventThreadMessageCompletedEvent: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case MessageStreamEventThreadMessageCompletedEvent.threadMessageCompleted: return 'thread.message.completed';
+      case MessageStreamEventThreadMessageCompletedEvent.threadMessageCompleted:
+        return 'thread.message.completed';
     }
   }
 
@@ -133,14 +159,20 @@ enum MessageStreamEventThreadMessageIncompleteEvent {
 
   static MessageStreamEventThreadMessageIncompleteEvent fromJson(String value) {
     switch (value) {
-      case 'thread.message.incomplete': return MessageStreamEventThreadMessageIncompleteEvent.threadMessageIncomplete;
-      default: throw ArgumentError('Unknown MessageStreamEventThreadMessageIncompleteEvent: $value');
+      case 'thread.message.incomplete':
+        return MessageStreamEventThreadMessageIncompleteEvent
+            .threadMessageIncomplete;
+      default:
+        throw ArgumentError(
+            'Unknown MessageStreamEventThreadMessageIncompleteEvent: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case MessageStreamEventThreadMessageIncompleteEvent.threadMessageIncomplete: return 'thread.message.incomplete';
+      case MessageStreamEventThreadMessageIncompleteEvent
+            .threadMessageIncomplete:
+        return 'thread.message.incomplete';
     }
   }
 
@@ -150,7 +182,6 @@ enum MessageStreamEventThreadMessageIncompleteEvent {
 
 /// The object type, which is always "model".
 final class ModelObject {
-
   final String value;
 
   const ModelObject._(this.value);
@@ -161,12 +192,15 @@ final class ModelObject {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ModelObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ModelObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Deprecated. Use `prompt_cache_options.ttl` instead.
@@ -182,26 +216,31 @@ final class ModelObject {
 ///   - Organizations without ZDR enabled default to `24h`.
 ///   - Organizations with ZDR enabled default to `in_memory` when `prompt_cache_retention` is not specified.
 final class ModelResponsePropertiesPromptCacheRetentionPreset {
-
   final String value;
 
   const ModelResponsePropertiesPromptCacheRetentionPreset._(this.value);
 
-  factory ModelResponsePropertiesPromptCacheRetentionPreset.fromJson(String value) =>
-    ModelResponsePropertiesPromptCacheRetentionPreset._(value);
+  factory ModelResponsePropertiesPromptCacheRetentionPreset.fromJson(
+          String value) =>
+      ModelResponsePropertiesPromptCacheRetentionPreset._(value);
 
-  static const inMemory = ModelResponsePropertiesPromptCacheRetentionPreset._('in_memory');
-  static const v24h = ModelResponsePropertiesPromptCacheRetentionPreset._('24h');
+  static const inMemory =
+      ModelResponsePropertiesPromptCacheRetentionPreset._('in_memory');
+  static const v24h =
+      ModelResponsePropertiesPromptCacheRetentionPreset._('24h');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is ModelResponsePropertiesPromptCacheRetentionPreset && other.value == value;
+  bool operator ==(Object other) =>
+      other is ModelResponsePropertiesPromptCacheRetentionPreset &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The object type, which was always `error` for moderation failures.
@@ -210,14 +249,17 @@ enum ModerationErrorBodyType {
 
   static ModerationErrorBodyType fromJson(String value) {
     switch (value) {
-      case 'error': return ModerationErrorBodyType.error;
-      default: throw ArgumentError('Unknown ModerationErrorBodyType: $value');
+      case 'error':
+        return ModerationErrorBodyType.error;
+      default:
+        throw ArgumentError('Unknown ModerationErrorBodyType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ModerationErrorBodyType.error: return 'error';
+      case ModerationErrorBodyType.error:
+        return 'error';
     }
   }
 
@@ -231,14 +273,17 @@ enum ModerationResultBodyType {
 
   static ModerationResultBodyType fromJson(String value) {
     switch (value) {
-      case 'moderation_result': return ModerationResultBodyType.moderationResult;
-      default: throw ArgumentError('Unknown ModerationResultBodyType: $value');
+      case 'moderation_result':
+        return ModerationResultBodyType.moderationResult;
+      default:
+        throw ArgumentError('Unknown ModerationResultBodyType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ModerationResultBodyType.moderationResult: return 'moderation_result';
+      case ModerationResultBodyType.moderationResult:
+        return 'moderation_result';
     }
   }
 

@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_openai/octridev_openai.dart';
-import 'package:octridev_openai/methods/fine_tuning.dart' as fine_tuning_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_openai/methods/fine_tuning.dart'
+    as fine_tuning_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -18,31 +20,39 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('cancelFineTuningJob answers 400 with its declared error body', () async {
+    test('cancelFineTuningJob answers 400 with its declared error body',
+        () async {
       final example = MethodExample('cancelFineTuningJob', '400');
       await example.expectError(
         400,
-        () => fine_tuning_methods.cancelFineTuningJob(config, fineTuningJobId: 'ft-AF1WoRqd3aJAHsqc9NY7iL8F'),
+        () => fine_tuning_methods.cancelFineTuningJob(config,
+            fineTuningJobId: 'ft-AF1WoRqd3aJAHsqc9NY7iL8F'),
       );
     });
 
     test('createFineTuningCheckpointPermission', () async {
       final example = MethodExample('createFineTuningCheckpointPermission');
-      final actual = await fine_tuning_methods.createFineTuningCheckpointPermission(
+      final actual =
+          await fine_tuning_methods.createFineTuningCheckpointPermission(
         config,
-        fineTunedModelCheckpoint: 'ft:gpt-4o-mini-2024-07-18:org:weather:B7R9VjQd',
+        fineTunedModelCheckpoint:
+            'ft:gpt-4o-mini-2024-07-18:org:weather:B7R9VjQd',
         projectIds: ['project_ids'],
       );
       example.expectAnswer(actual);
     });
 
-    test('createFineTuningCheckpointPermission answers 400 with its declared error body', () async {
-      final example = MethodExample('createFineTuningCheckpointPermission', '400');
+    test(
+        'createFineTuningCheckpointPermission answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('createFineTuningCheckpointPermission', '400');
       await example.expectError(
         400,
         () => fine_tuning_methods.createFineTuningCheckpointPermission(
           config,
-          fineTunedModelCheckpoint: 'ft:gpt-4o-mini-2024-07-18:org:weather:B7R9VjQd',
+          fineTunedModelCheckpoint:
+              'ft:gpt-4o-mini-2024-07-18:org:weather:B7R9VjQd',
           projectIds: ['project_ids'],
         ),
       );
@@ -55,21 +65,25 @@ void main() {
         model: 'gpt-4o-mini',
         trainingFile: 'file-abc123',
         hyperparameters: CreateFineTuningJobRequestHyperparameters.fromJson(
-          (example.argument('hyperparameters') as Map).cast<String, dynamic>()
-        ),
+            (example.argument('hyperparameters') as Map)
+                .cast<String, dynamic>()),
         suffix: null,
         validationFile: 'file-abc123',
-        integrations: (example.argument('integrations') as List).map(
-          (element) => CreateFineTuningJobRequestIntegrationsItem.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
+        integrations: (example.argument('integrations') as List)
+            .map((element) =>
+                CreateFineTuningJobRequestIntegrationsItem.fromJson(
+                    (element as Map).cast<String, dynamic>()))
+            .toList(),
         seed: 42,
-        method: FineTuneMethod.fromJson((example.argument('method') as Map).cast<String, dynamic>()),
+        method: FineTuneMethod.fromJson(
+            (example.argument('method') as Map).cast<String, dynamic>()),
         metadata: {'key': 'key'},
       );
       example.expectAnswer(actual);
     });
 
-    test('createFineTuningJob answers 400 with its declared error body', () async {
+    test('createFineTuningJob answers 400 with its declared error body',
+        () async {
       final example = MethodExample('createFineTuningJob', '400');
       await example.expectError(
         400,
@@ -78,15 +92,18 @@ void main() {
           model: 'gpt-4o-mini',
           trainingFile: 'file-abc123',
           hyperparameters: CreateFineTuningJobRequestHyperparameters.fromJson(
-            (example.argument('hyperparameters') as Map).cast<String, dynamic>()
-          ),
+              (example.argument('hyperparameters') as Map)
+                  .cast<String, dynamic>()),
           suffix: null,
           validationFile: 'file-abc123',
-          integrations: (example.argument('integrations') as List).map(
-            (element) => CreateFineTuningJobRequestIntegrationsItem.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
+          integrations: (example.argument('integrations') as List)
+              .map((element) =>
+                  CreateFineTuningJobRequestIntegrationsItem.fromJson(
+                      (element as Map).cast<String, dynamic>()))
+              .toList(),
           seed: 42,
-          method: FineTuneMethod.fromJson((example.argument('method') as Map).cast<String, dynamic>()),
+          method: FineTuneMethod.fromJson(
+              (example.argument('method') as Map).cast<String, dynamic>()),
           metadata: {'key': 'key'},
         ),
       );
@@ -94,21 +111,27 @@ void main() {
 
     test('deleteFineTuningCheckpointPermission', () async {
       final example = MethodExample('deleteFineTuningCheckpointPermission');
-      final actual = await fine_tuning_methods.deleteFineTuningCheckpointPermission(
+      final actual =
+          await fine_tuning_methods.deleteFineTuningCheckpointPermission(
         config,
-        fineTunedModelCheckpoint: 'ft:gpt-4o-mini-2024-07-18:org:weather:B7R9VjQd',
+        fineTunedModelCheckpoint:
+            'ft:gpt-4o-mini-2024-07-18:org:weather:B7R9VjQd',
         permissionId: 'cp_zc4Q7MP6XxulcVzj4MZdwsAB',
       );
       example.expectAnswer(actual);
     });
 
-    test('deleteFineTuningCheckpointPermission answers 400 with its declared error body', () async {
-      final example = MethodExample('deleteFineTuningCheckpointPermission', '400');
+    test(
+        'deleteFineTuningCheckpointPermission answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('deleteFineTuningCheckpointPermission', '400');
       await example.expectError(
         400,
         () => fine_tuning_methods.deleteFineTuningCheckpointPermission(
           config,
-          fineTunedModelCheckpoint: 'ft:gpt-4o-mini-2024-07-18:org:weather:B7R9VjQd',
+          fineTunedModelCheckpoint:
+              'ft:gpt-4o-mini-2024-07-18:org:weather:B7R9VjQd',
           permissionId: 'cp_zc4Q7MP6XxulcVzj4MZdwsAB',
         ),
       );
@@ -116,7 +139,8 @@ void main() {
 
     test('listFineTuningCheckpointPermissions', () async {
       final example = MethodExample('listFineTuningCheckpointPermissions');
-      final actual = await fine_tuning_methods.listFineTuningCheckpointPermissions(
+      final actual =
+          await fine_tuning_methods.listFineTuningCheckpointPermissions(
         config,
         fineTunedModelCheckpoint: 'ft-AF1WoRqd3aJAHsqc9NY7iL8F',
         projectId: 'project-1',
@@ -127,8 +151,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listFineTuningCheckpointPermissions answers 400 with its declared error body', () async {
-      final example = MethodExample('listFineTuningCheckpointPermissions', '400');
+    test(
+        'listFineTuningCheckpointPermissions answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('listFineTuningCheckpointPermissions', '400');
       await example.expectError(
         400,
         () => fine_tuning_methods.listFineTuningCheckpointPermissions(
@@ -137,7 +164,8 @@ void main() {
           projectId: 'project-1',
           after: 'after',
           limit: 10,
-          order: ListFineTuningCheckpointPermissionsOrder.fromJson('descending'),
+          order:
+              ListFineTuningCheckpointPermissionsOrder.fromJson('descending'),
         ),
       );
     });
@@ -153,7 +181,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listFineTuningEvents answers 400 with its declared error body', () async {
+    test('listFineTuningEvents answers 400 with its declared error body',
+        () async {
       final example = MethodExample('listFineTuningEvents', '400');
       await example.expectError(
         400,
@@ -177,7 +206,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listFineTuningJobCheckpoints answers 400 with its declared error body', () async {
+    test(
+        'listFineTuningJobCheckpoints answers 400 with its declared error body',
+        () async {
       final example = MethodExample('listFineTuningJobCheckpoints', '400');
       await example.expectError(
         400,
@@ -201,11 +232,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listFineTuningJobs answers 400 with its declared error body', () async {
+    test('listFineTuningJobs answers 400 with its declared error body',
+        () async {
       final example = MethodExample('listFineTuningJobs', '400');
       await example.expectError(
         400,
-        () => fine_tuning_methods.listFineTuningJobs(config, after: 'after', limit: 20, metadata: {'key': 'key'}),
+        () => fine_tuning_methods.listFineTuningJobs(config,
+            after: 'after', limit: 20, metadata: {'key': 'key'}),
       );
     });
 
@@ -218,11 +251,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('pauseFineTuningJob answers 400 with its declared error body', () async {
+    test('pauseFineTuningJob answers 400 with its declared error body',
+        () async {
       final example = MethodExample('pauseFineTuningJob', '400');
       await example.expectError(
         400,
-        () => fine_tuning_methods.pauseFineTuningJob(config, fineTuningJobId: 'ft-AF1WoRqd3aJAHsqc9NY7iL8F'),
+        () => fine_tuning_methods.pauseFineTuningJob(config,
+            fineTuningJobId: 'ft-AF1WoRqd3aJAHsqc9NY7iL8F'),
       );
     });
 
@@ -235,11 +270,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('resumeFineTuningJob answers 400 with its declared error body', () async {
+    test('resumeFineTuningJob answers 400 with its declared error body',
+        () async {
       final example = MethodExample('resumeFineTuningJob', '400');
       await example.expectError(
         400,
-        () => fine_tuning_methods.resumeFineTuningJob(config, fineTuningJobId: 'ft-AF1WoRqd3aJAHsqc9NY7iL8F'),
+        () => fine_tuning_methods.resumeFineTuningJob(config,
+            fineTuningJobId: 'ft-AF1WoRqd3aJAHsqc9NY7iL8F'),
       );
     });
 
@@ -252,11 +289,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('retrieveFineTuningJob answers 404 with its declared error body', () async {
+    test('retrieveFineTuningJob answers 404 with its declared error body',
+        () async {
       final example = MethodExample('retrieveFineTuningJob', '404');
       await example.expectError(
         404,
-        () => fine_tuning_methods.retrieveFineTuningJob(config, fineTuningJobId: 'ft-AF1WoRqd3aJAHsqc9NY7iL8F'),
+        () => fine_tuning_methods.retrieveFineTuningJob(config,
+            fineTuningJobId: 'ft-AF1WoRqd3aJAHsqc9NY7iL8F'),
       );
     });
 
@@ -264,7 +303,8 @@ void main() {
       final example = MethodExample('runGrader');
       final actual = await fine_tuning_methods.runGrader(
         config,
-        grader: RunGraderRequestGrader.fromJson((example.argument('grader') as Map).cast<String, dynamic>()),
+        grader: RunGraderRequestGrader.fromJson(
+            (example.argument('grader') as Map).cast<String, dynamic>()),
         modelSample: 'model_sample',
         item: {},
       );
@@ -277,7 +317,8 @@ void main() {
         400,
         () => fine_tuning_methods.runGrader(
           config,
-          grader: RunGraderRequestGrader.fromJson((example.argument('grader') as Map).cast<String, dynamic>()),
+          grader: RunGraderRequestGrader.fromJson(
+              (example.argument('grader') as Map).cast<String, dynamic>()),
           modelSample: 'model_sample',
           item: {},
         ),
@@ -288,7 +329,8 @@ void main() {
       final example = MethodExample('validateGrader');
       final actual = await fine_tuning_methods.validateGrader(
         config,
-        grader: ValidateGraderRequestGrader.fromJson((example.argument('grader') as Map).cast<String, dynamic>()),
+        grader: ValidateGraderRequestGrader.fromJson(
+            (example.argument('grader') as Map).cast<String, dynamic>()),
       );
       example.expectAnswer(actual);
     });
@@ -299,7 +341,8 @@ void main() {
         400,
         () => fine_tuning_methods.validateGrader(
           config,
-          grader: ValidateGraderRequestGrader.fromJson((example.argument('grader') as Map).cast<String, dynamic>()),
+          grader: ValidateGraderRequestGrader.fromJson(
+              (example.argument('grader') as Map).cast<String, dynamic>()),
         ),
       );
     });

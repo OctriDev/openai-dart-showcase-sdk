@@ -7,33 +7,45 @@ part of 'responses_beta_tool.dart';
 sealed class BetaToolSearchOutputItemParamCallId extends SdkUnion {
   const BetaToolSearchOutputItemParamCallId();
   factory BetaToolSearchOutputItemParamCallId.fromJson(Object? json) {
-    if (json is String) { return BetaToolSearchOutputItemParamCallIdString(json); }
-    throw FormatException("No variant matched for BetaToolSearchOutputItemParamCallId");
+    if (json is String) {
+      return BetaToolSearchOutputItemParamCallIdString(json);
+    }
+    throw FormatException(
+        "No variant matched for BetaToolSearchOutputItemParamCallId");
   }
 }
 
-final class BetaToolSearchOutputItemParamCallIdString extends BetaToolSearchOutputItemParamCallId {
+final class BetaToolSearchOutputItemParamCallIdString
+    extends BetaToolSearchOutputItemParamCallId {
   final String value;
   const BetaToolSearchOutputItemParamCallIdString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Typed representation of the `BetaToolSearchOutputItemParam` API schema.
 class BetaToolSearchOutputItemParam implements SdkJsonModel {
   /// Optional API value serialized in the `agent` wire field.
   final BetaAgentTagParam? agent;
+
   /// Optional `string` value serialized in the `id` wire field.
   final String? id;
+
   /// Optional API value serialized in the `call_id` wire field.
   final String? callId;
+
   /// The item type. Always `tool_search_output`.
   final BetaToolSearchOutputItemParamType type;
+
   /// Whether tool search was executed by the server or by the client.
   final BetaToolSearchExecutionType? execution;
+
   /// The loaded tool definitions returned by the tool search output.
   final List<BetaToolSearchOutputTool> tools;
+
   /// Optional API value serialized in the `status` wire field.
   final BetaFunctionCallItemStatus? status;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -66,43 +78,71 @@ class BetaToolSearchOutputItemParam implements SdkJsonModel {
     Object? execution = sdkOmittedValue,
     Object? tools = sdkOmittedValue,
     Object? status = sdkOmittedValue,
-  }) => BetaToolSearchOutputItemParam(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as BetaAgentTagParam?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    callId: identical(callId, sdkOmittedValue) ? this.callId : callId as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaToolSearchOutputItemParamType,
-    execution: identical(execution, sdkOmittedValue) ? this.execution : execution as BetaToolSearchExecutionType?,
-    tools: identical(tools, sdkOmittedValue) ? this.tools : tools as List<BetaToolSearchOutputTool>,
-    status: identical(status, sdkOmittedValue) ? this.status : status as BetaFunctionCallItemStatus?,
-    clear: clear,
-  );
+  }) =>
+      BetaToolSearchOutputItemParam(
+        agent: identical(agent, sdkOmittedValue)
+            ? this.agent
+            : agent as BetaAgentTagParam?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        callId: identical(callId, sdkOmittedValue)
+            ? this.callId
+            : callId as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaToolSearchOutputItemParamType,
+        execution: identical(execution, sdkOmittedValue)
+            ? this.execution
+            : execution as BetaToolSearchExecutionType?,
+        tools: identical(tools, sdkOmittedValue)
+            ? this.tools
+            : tools as List<BetaToolSearchOutputTool>,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as BetaFunctionCallItemStatus?,
+        clear: clear,
+      );
 
   factory BetaToolSearchOutputItemParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaToolSearchOutputItemParam(
-    agent: json['agent'] != null ? BetaAgentTagParam.fromJson(json['agent'] as Map<String, dynamic>) : null,
-    id: json['id'] as String?,
-    callId: json['call_id'] as String?,
-    type: sdkRequired<BetaToolSearchOutputItemParamType>(
-      json['type'] != null ? BetaToolSearchOutputItemParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    execution: json['execution'] != null ? BetaToolSearchExecutionType.fromJson(json['execution'] as String) : null,
-    tools: sdkRequired<List<BetaToolSearchOutputTool>>(
-      (json['tools'] as List?)?.map((e) => BetaToolSearchOutputTool.fromJson(e)).toList(),
-      'tools',
-    ),
-    status: json['status'] != null ? BetaFunctionCallItemStatus.fromJson(json['status'] as String) : null,
-  ), json);
+      sdkKeepRawJson(
+          BetaToolSearchOutputItemParam(
+            agent: json['agent'] != null
+                ? BetaAgentTagParam.fromJson(
+                    json['agent'] as Map<String, dynamic>)
+                : null,
+            id: json['id'] as String?,
+            callId: json['call_id'] as String?,
+            type: sdkRequired<BetaToolSearchOutputItemParamType>(
+              json['type'] != null
+                  ? BetaToolSearchOutputItemParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            execution: json['execution'] != null
+                ? BetaToolSearchExecutionType.fromJson(
+                    json['execution'] as String)
+                : null,
+            tools: sdkRequired<List<BetaToolSearchOutputTool>>(
+              (json['tools'] as List?)
+                  ?.map((e) => BetaToolSearchOutputTool.fromJson(e))
+                  .toList(),
+              'tools',
+            ),
+            status: json['status'] != null
+                ? BetaFunctionCallItemStatus.fromJson(json['status'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'agent', 'id', 'call_id', 'status'}),
-    if (agent case final value?) 'agent': value.toJson(),
-    if (id case final value?) 'id': value,
-    if (callId case final value?) 'call_id': value,
-    'type': type.toJson(),
-    if (execution case final value?) 'execution': value.toJson(),
-    'tools': tools.map((item) => item.toJson()).toList(),
-    if (status case final value?) 'status': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'agent', 'id', 'call_id', 'status'}),
+        if (agent case final value?) 'agent': value.toJson(),
+        if (id case final value?) 'id': value,
+        if (callId case final value?) 'call_id': value,
+        'type': type.toJson(),
+        if (execution case final value?) 'execution': value.toJson(),
+        'tools': tools.map((item) => item.toJson()).toList(),
+        if (status case final value?) 'status': value.toJson(),
+      };
 }

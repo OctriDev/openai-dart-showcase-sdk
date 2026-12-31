@@ -9,13 +9,17 @@ part of 'live_live_instructions.dart';
 class LiveInstructionsAppended implements SdkJsonModel {
   /// The unique ID of the Live server event.
   final String eventId;
+
   /// The event_id of the client command associated with this server event, when supplied.
   final String? clientEventId;
+
   /// The start of this event on the Live session timeline, in milliseconds from the beginning of the session.
   final int startMs;
+
   /// The end of this event on the Live session timeline, in milliseconds from the beginning of the session. For
   /// appended context, this can equal start_ms.
   final int endMs;
+
   /// The event type, always `session.instructions.appended`.
   final LiveInstructionsAppendedType type;
 
@@ -41,61 +45,88 @@ class LiveInstructionsAppended implements SdkJsonModel {
     Object? startMs = sdkOmittedValue,
     Object? endMs = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => LiveInstructionsAppended(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String,
-    clientEventId: identical(clientEventId, sdkOmittedValue) ? this.clientEventId : clientEventId as String?,
-    startMs: identical(startMs, sdkOmittedValue) ? this.startMs : startMs as int,
-    endMs: identical(endMs, sdkOmittedValue) ? this.endMs : endMs as int,
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveInstructionsAppendedType,
-  );
+  }) =>
+      LiveInstructionsAppended(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String,
+        clientEventId: identical(clientEventId, sdkOmittedValue)
+            ? this.clientEventId
+            : clientEventId as String?,
+        startMs:
+            identical(startMs, sdkOmittedValue) ? this.startMs : startMs as int,
+        endMs: identical(endMs, sdkOmittedValue) ? this.endMs : endMs as int,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveInstructionsAppendedType,
+      );
 
-  factory LiveInstructionsAppended.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveInstructionsAppended(
-    eventId: sdkRequired<String>(json['event_id'] as String?, 'event_id'),
-    clientEventId: json['client_event_id'] as String?,
-    startMs: sdkRequired<int>((json['start_ms'] as num?)?.toInt(), 'start_ms'),
-    endMs: sdkRequired<int>((json['end_ms'] as num?)?.toInt(), 'end_ms'),
-    type: sdkRequired<LiveInstructionsAppendedType>(
-      json['type'] != null ? LiveInstructionsAppendedType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory LiveInstructionsAppended.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveInstructionsAppended(
+            eventId:
+                sdkRequired<String>(json['event_id'] as String?, 'event_id'),
+            clientEventId: json['client_event_id'] as String?,
+            startMs: sdkRequired<int>(
+                (json['start_ms'] as num?)?.toInt(), 'start_ms'),
+            endMs:
+                sdkRequired<int>((json['end_ms'] as num?)?.toInt(), 'end_ms'),
+            type: sdkRequired<LiveInstructionsAppendedType>(
+              json['type'] != null
+                  ? LiveInstructionsAppendedType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event_id': eventId,
-    if (clientEventId case final value?) 'client_event_id': value,
-    'start_ms': startMs,
-    'end_ms': endMs,
-    'type': type.toJson(),
-  };
+        'event_id': eventId,
+        if (clientEventId case final value?) 'client_event_id': value,
+        'start_ms': startMs,
+        'end_ms': endMs,
+        'type': type.toJson(),
+      };
 }
 
 sealed class LiveInstructionsAppendParamEventId extends SdkUnion {
   const LiveInstructionsAppendParamEventId();
   factory LiveInstructionsAppendParamEventId.fromJson(Object? json) {
-    if (json is String) { return LiveInstructionsAppendParamEventIdString(json); }
-    throw FormatException("No variant matched for LiveInstructionsAppendParamEventId");
+    if (json is String) {
+      return LiveInstructionsAppendParamEventIdString(json);
+    }
+    throw FormatException(
+        "No variant matched for LiveInstructionsAppendParamEventId");
   }
 }
 
-final class LiveInstructionsAppendParamEventIdString extends LiveInstructionsAppendParamEventId {
+final class LiveInstructionsAppendParamEventIdString
+    extends LiveInstructionsAppendParamEventId {
   final String value;
   const LiveInstructionsAppendParamEventIdString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class LiveInstructionsAppendParamDelegationId extends SdkUnion {
   const LiveInstructionsAppendParamDelegationId();
   factory LiveInstructionsAppendParamDelegationId.fromJson(Object? json) {
-    if (json is String) { return LiveInstructionsAppendParamDelegationIdString(json); }
-    throw FormatException("No variant matched for LiveInstructionsAppendParamDelegationId");
+    if (json is String) {
+      return LiveInstructionsAppendParamDelegationIdString(json);
+    }
+    throw FormatException(
+        "No variant matched for LiveInstructionsAppendParamDelegationId");
   }
 }
 
-final class LiveInstructionsAppendParamDelegationIdString extends LiveInstructionsAppendParamDelegationId {
+final class LiveInstructionsAppendParamDelegationIdString
+    extends LiveInstructionsAppendParamDelegationId {
   final String value;
   const LiveInstructionsAppendParamDelegationIdString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Append developer instructions to the Live conversation while it is running, optionally associating them with an
@@ -105,10 +136,13 @@ final class LiveInstructionsAppendParamDelegationIdString extends LiveInstructio
 class LiveInstructionsAppendParam implements SdkJsonModel {
   /// Optional API value serialized in the `event_id` wire field.
   final String? eventId;
+
   /// The Live client event type. Always `session.instructions.append`.
   final LiveInstructionsAppendParamType type;
+
   /// Required API value serialized in the `delegation_id` wire field.
   final String? delegationId;
+
   /// Instruction text to append, limited to 500 tokens. This is a plain string, not an array of content parts.
   final String content;
 
@@ -131,28 +165,43 @@ class LiveInstructionsAppendParam implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? delegationId = sdkOmittedValue,
     Object? content = sdkOmittedValue,
-  }) => LiveInstructionsAppendParam(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveInstructionsAppendParamType,
-    delegationId: identical(delegationId, sdkOmittedValue) ? this.delegationId : delegationId as String?,
-    content: identical(content, sdkOmittedValue) ? this.content : content as String,
-  );
+  }) =>
+      LiveInstructionsAppendParam(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveInstructionsAppendParamType,
+        delegationId: identical(delegationId, sdkOmittedValue)
+            ? this.delegationId
+            : delegationId as String?,
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as String,
+      );
 
-  factory LiveInstructionsAppendParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveInstructionsAppendParam(
-    eventId: json['event_id'] as String?,
-    type: sdkRequired<LiveInstructionsAppendParamType>(
-      json['type'] != null ? LiveInstructionsAppendParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    delegationId: json['delegation_id'] as String?,
-    content: sdkRequired<String>(json['content'] as String?, 'content'),
-  ), json);
+  factory LiveInstructionsAppendParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveInstructionsAppendParam(
+            eventId: json['event_id'] as String?,
+            type: sdkRequired<LiveInstructionsAppendParamType>(
+              json['type'] != null
+                  ? LiveInstructionsAppendParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            delegationId: json['delegation_id'] as String?,
+            content: sdkRequired<String>(json['content'] as String?, 'content'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (eventId case final value?) 'event_id': value,
-    'type': type.toJson(),
-    'delegation_id': delegationId,
-    'content': content,
-  };
+        if (eventId case final value?) 'event_id': value,
+        'type': type.toJson(),
+        'delegation_id': delegationId,
+        'content': content,
+      };
 }

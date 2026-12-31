@@ -4,64 +4,73 @@
 part of 'realtime_realtime_beta_server.dart';
 
 // realtime_realtime_beta_server domain models
-sealed class RealtimeBetaServerEventConversationItemInputAudioTranscriptionCompletedUsage extends SdkUnion {
+sealed class RealtimeBetaServerEventConversationItemInputAudioTranscriptionCompletedUsage
+    extends SdkUnion {
   const RealtimeBetaServerEventConversationItemInputAudioTranscriptionCompletedUsage();
-  factory RealtimeBetaServerEventConversationItemInputAudioTranscriptionCompletedUsage.fromJson(Object? json) {
+  factory RealtimeBetaServerEventConversationItemInputAudioTranscriptionCompletedUsage.fromJson(
+      Object? json) {
     if (json is Map<String, dynamic>) {
       try {
         final value = TranscriptTextUsageTokens.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return RealtimeBetaServerEventConversationItemInputAudioTranscriptionCompletedUsageTranscriptTextTokens(value);
+          return RealtimeBetaServerEventConversationItemInputAudioTranscriptionCompletedUsageTranscriptTextTokens(
+              value);
         }
       } catch (_) {}
       try {
         final value = TranscriptTextUsageDuration.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return RealtimeBetaServerEventConversationItemInputAudioTranscriptionCompletedUsageTranscriptTextDuration(value);
+          return RealtimeBetaServerEventConversationItemInputAudioTranscriptionCompletedUsageTranscriptTextDuration(
+              value);
         }
       } catch (_) {}
     }
     try {
       return RealtimeBetaServerEventConversationItemInputAudioTranscriptionCompletedUsageTranscriptTextTokens(
-        TranscriptTextUsageTokens.fromJson(json as Map<String, dynamic>)
-      );
+          TranscriptTextUsageTokens.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return RealtimeBetaServerEventConversationItemInputAudioTranscriptionCompletedUsageTranscriptTextDuration(
-        TranscriptTextUsageDuration.fromJson(json as Map<String, dynamic>)
-      );
+          TranscriptTextUsageDuration.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {"tokens", "duration"}.contains(json["type"])
-    ) {
-      return UnknownRealtimeBetaServerEventConversationItemInputAudioTranscriptionCompletedUsage(json);
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"tokens", "duration"}.contains(json["type"])) {
+      return UnknownRealtimeBetaServerEventConversationItemInputAudioTranscriptionCompletedUsage(
+          json);
     }
     throw FormatException(
-      "No variant matched for RealtimeBetaServerEventConversationItemInputAudioTranscriptionCompletedUsage"
-    );
+        "No variant matched for RealtimeBetaServerEventConversationItemInputAudioTranscriptionCompletedUsage");
   }
 }
 
 final class RealtimeBetaServerEventConversationItemInputAudioTranscriptionCompletedUsageTranscriptTextTokens
-  extends RealtimeBetaServerEventConversationItemInputAudioTranscriptionCompletedUsage {
+    extends RealtimeBetaServerEventConversationItemInputAudioTranscriptionCompletedUsage {
   final TranscriptTextUsageTokens value;
-  const RealtimeBetaServerEventConversationItemInputAudioTranscriptionCompletedUsageTranscriptTextTokens(this.value);
-  @override Object? toJson() => value.toJson();
+  const RealtimeBetaServerEventConversationItemInputAudioTranscriptionCompletedUsageTranscriptTextTokens(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RealtimeBetaServerEventConversationItemInputAudioTranscriptionCompletedUsageTranscriptTextDuration
-  extends RealtimeBetaServerEventConversationItemInputAudioTranscriptionCompletedUsage {
+    extends RealtimeBetaServerEventConversationItemInputAudioTranscriptionCompletedUsage {
   final TranscriptTextUsageDuration value;
-  const RealtimeBetaServerEventConversationItemInputAudioTranscriptionCompletedUsageTranscriptTextDuration(this.value);
-  @override Object? toJson() => value.toJson();
+  const RealtimeBetaServerEventConversationItemInputAudioTranscriptionCompletedUsageTranscriptTextDuration(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [RealtimeBetaServerEventConversationItemInputAudioTranscriptionCompletedUsage] whose `type` names no branch this
 /// SDK knows, kept as received.
 final class UnknownRealtimeBetaServerEventConversationItemInputAudioTranscriptionCompletedUsage
-  extends RealtimeBetaServerEventConversationItemInputAudioTranscriptionCompletedUsage {
+    extends RealtimeBetaServerEventConversationItemInputAudioTranscriptionCompletedUsage {
   final Map<String, dynamic> raw;
-  const UnknownRealtimeBetaServerEventConversationItemInputAudioTranscriptionCompletedUsage(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  const UnknownRealtimeBetaServerEventConversationItemInputAudioTranscriptionCompletedUsage(
+      this.raw);
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

@@ -5,7 +5,8 @@ import 'dart:convert';
 
 import 'package:octridev_openai/octridev_openai.dart';
 import 'package:octridev_openai/methods/realtime.dart' as realtime_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -17,25 +18,35 @@ void main() {
         config,
         callId: 'call-1',
         type: RealtimeSessionCreateRequestGAType.fromJson('realtime'),
-        outputModalities: [RealtimeSessionCreateRequestGAOutputModalitiesItem.fromJson('audio')],
+        outputModalities: [
+          RealtimeSessionCreateRequestGAOutputModalitiesItem.fromJson('audio')
+        ],
         model: 'model',
         instructions: 'instructions',
-        audio: RealtimeSessionCreateRequestGAAudio.fromJson((example.argument('audio') as Map).cast<String, dynamic>()),
-        include: [RealtimeSessionCreateRequestGAIncludeItem.fromJson('item.input_audio_transcription.logprobs')],
+        audio: RealtimeSessionCreateRequestGAAudio.fromJson(
+            (example.argument('audio') as Map).cast<String, dynamic>()),
+        include: [
+          RealtimeSessionCreateRequestGAIncludeItem.fromJson(
+              'item.input_audio_transcription.logprobs')
+        ],
         tracing: null,
-        tools: (example.argument('tools') as List).map(
-          (element) => RealtimeSessionCreateRequestGAToolsItem.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
+        tools: (example.argument('tools') as List)
+            .map((element) => RealtimeSessionCreateRequestGAToolsItem.fromJson(
+                (element as Map).cast<String, dynamic>()))
+            .toList(),
         toolChoice: RealtimeSessionCreateRequestGAToolChoice.fromJson('auto'),
         parallelToolCalls: false,
         reasoning: RealtimeReasoning.fromJson({'effort': 'low'}),
-        maxOutputTokens: RealtimeSessionCreateRequestGAMaxOutputTokens.fromJson(1),
+        maxOutputTokens:
+            RealtimeSessionCreateRequestGAMaxOutputTokens.fromJson(1),
         truncation: RealtimeTruncation.fromJson('auto'),
-        prompt: Prompt.fromJson((example.argument('prompt') as Map).cast<String, dynamic>()),
+        prompt: Prompt.fromJson(
+            (example.argument('prompt') as Map).cast<String, dynamic>()),
       );
     });
 
-    test('acceptRealtimeCall answers 404 with its declared error body', () async {
+    test('acceptRealtimeCall answers 404 with its declared error body',
+        () async {
       final example = MethodExample('acceptRealtimeCall', '404');
       await example.expectError(
         404,
@@ -43,23 +54,31 @@ void main() {
           config,
           callId: 'call-1',
           type: RealtimeSessionCreateRequestGAType.fromJson('realtime'),
-          outputModalities: [RealtimeSessionCreateRequestGAOutputModalitiesItem.fromJson('audio')],
+          outputModalities: [
+            RealtimeSessionCreateRequestGAOutputModalitiesItem.fromJson('audio')
+          ],
           model: 'model',
           instructions: 'instructions',
           audio: RealtimeSessionCreateRequestGAAudio.fromJson(
-            (example.argument('audio') as Map).cast<String, dynamic>()
-          ),
-          include: [RealtimeSessionCreateRequestGAIncludeItem.fromJson('item.input_audio_transcription.logprobs')],
+              (example.argument('audio') as Map).cast<String, dynamic>()),
+          include: [
+            RealtimeSessionCreateRequestGAIncludeItem.fromJson(
+                'item.input_audio_transcription.logprobs')
+          ],
           tracing: null,
-          tools: (example.argument('tools') as List).map(
-            (element) => RealtimeSessionCreateRequestGAToolsItem.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
+          tools: (example.argument('tools') as List)
+              .map((element) =>
+                  RealtimeSessionCreateRequestGAToolsItem.fromJson(
+                      (element as Map).cast<String, dynamic>()))
+              .toList(),
           toolChoice: RealtimeSessionCreateRequestGAToolChoice.fromJson('auto'),
           parallelToolCalls: false,
           reasoning: RealtimeReasoning.fromJson({'effort': 'low'}),
-          maxOutputTokens: RealtimeSessionCreateRequestGAMaxOutputTokens.fromJson(1),
+          maxOutputTokens:
+              RealtimeSessionCreateRequestGAMaxOutputTokens.fromJson(1),
           truncation: RealtimeTruncation.fromJson('auto'),
-          prompt: Prompt.fromJson((example.argument('prompt') as Map).cast<String, dynamic>()),
+          prompt: Prompt.fromJson(
+              (example.argument('prompt') as Map).cast<String, dynamic>()),
         ),
       );
     });
@@ -69,8 +88,8 @@ void main() {
       final actual = await realtime_methods.createRealtimeCall(
         config,
         body: CreateRealtimeCallBody.realtimeCallCreateRequest(
-          RealtimeCallCreateRequest.fromJson((example.argument('body') as Map).cast<String, dynamic>())
-        ),
+            RealtimeCallCreateRequest.fromJson(
+                (example.argument('body') as Map).cast<String, dynamic>())),
       );
       example.expectAnswer(actual);
     });
@@ -79,7 +98,8 @@ void main() {
       final example = MethodExample('createRealtimeCall', 'application/sdp');
       final actual = await realtime_methods.createRealtimeCall(
         config,
-        body: CreateRealtimeCallBody.bytes(utf8.encode(example.argument('body') as String)),
+        body: CreateRealtimeCallBody.bytes(
+            utf8.encode(example.argument('body') as String)),
       );
       example.expectAnswer(actual);
     });
@@ -88,15 +108,16 @@ void main() {
       final example = MethodExample('createRealtimeClientSecret');
       final actual = await realtime_methods.createRealtimeClientSecret(
         config,
-        expiresAfter: RealtimeCreateClientSecretRequestExpiresAfter.fromJson({'anchor': 'created_at', 'seconds': 600}),
+        expiresAfter: RealtimeCreateClientSecretRequestExpiresAfter.fromJson(
+            {'anchor': 'created_at', 'seconds': 600}),
         session: RealtimeCreateClientSecretRequestSession.fromJson(
-          (example.argument('session') as Map).cast<String, dynamic>()
-        ),
+            (example.argument('session') as Map).cast<String, dynamic>()),
       );
       example.expectAnswer(actual);
     });
 
-    test('createRealtimeClientSecret answers 400 with its declared error body', () async {
+    test('createRealtimeClientSecret answers 400 with its declared error body',
+        () async {
       final example = MethodExample('createRealtimeClientSecret', '400');
       await example.expectError(
         400,
@@ -107,8 +128,7 @@ void main() {
             'seconds': 600,
           }),
           session: RealtimeCreateClientSecretRequestSession.fromJson(
-            (example.argument('session') as Map).cast<String, dynamic>()
-          ),
+              (example.argument('session') as Map).cast<String, dynamic>()),
         ),
       );
     });
@@ -117,26 +137,33 @@ void main() {
       final example = MethodExample('createRealtimeSession');
       final actual = await realtime_methods.createRealtimeSession(
         config,
-        clientSecret: RealtimeSessionCreateRequestClientSecret.fromJson({'value': 'value', 'expires_at': 1}),
-        modalities: [RealtimeSessionCreateRequestModalitiesItem.fromJson('text')],
+        clientSecret: RealtimeSessionCreateRequestClientSecret.fromJson(
+            {'value': 'value', 'expires_at': 1}),
+        modalities: [
+          RealtimeSessionCreateRequestModalitiesItem.fromJson('text')
+        ],
         instructions: 'instructions',
         voice: VoiceIdsOrCustomVoice.fromJson('ash'),
         inputAudioFormat: '2024-01-01T00:00:00Z',
         outputAudioFormat: '2024-01-01T00:00:00Z',
-        inputAudioTranscription: RealtimeSessionCreateRequestInputAudioTranscription.fromJson({'model': 'model'}),
+        inputAudioTranscription:
+            RealtimeSessionCreateRequestInputAudioTranscription.fromJson(
+                {'model': 'model'}),
         speed: 1,
         tracing: RealtimeSessionCreateRequestTracing.fromJson('auto'),
         turnDetection: RealtimeSessionCreateRequestTurnDetection.fromJson(
-          (example.argument('turnDetection') as Map).cast<String, dynamic>()
-        ),
-        tools: (example.argument('tools') as List).map(
-          (element) => RealtimeSessionCreateRequestToolsItem.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
+            (example.argument('turnDetection') as Map).cast<String, dynamic>()),
+        tools: (example.argument('tools') as List)
+            .map((element) => RealtimeSessionCreateRequestToolsItem.fromJson(
+                (element as Map).cast<String, dynamic>()))
+            .toList(),
         toolChoice: 'tool_choice',
         temperature: 1,
-        maxResponseOutputTokens: RealtimeSessionCreateRequestMaxResponseOutputTokens.fromJson(1),
+        maxResponseOutputTokens:
+            RealtimeSessionCreateRequestMaxResponseOutputTokens.fromJson(1),
         truncation: RealtimeTruncation.fromJson('auto'),
-        prompt: Prompt.fromJson((example.argument('prompt') as Map).cast<String, dynamic>()),
+        prompt: Prompt.fromJson(
+            (example.argument('prompt') as Map).cast<String, dynamic>()),
       );
       example.expectAnswer(actual);
     });
@@ -145,18 +172,22 @@ void main() {
       final example = MethodExample('createRealtimeTranscriptionSession');
       final actual = await realtime_methods.createRealtimeTranscriptionSession(
         config,
-        turnDetection: RealtimeTranscriptionSessionCreateRequestTurnDetection.fromJson(
-          (example.argument('turnDetection') as Map).cast<String, dynamic>()
-        ),
-        inputAudioNoiseReduction: RealtimeTranscriptionSessionCreateRequestInputAudioNoiseReduction.fromJson(
-          {'type': 'near_field'}
-        ),
-        inputAudioFormat: RealtimeTranscriptionSessionCreateRequestInputAudioFormat.fromJson('pcm16'),
+        turnDetection:
+            RealtimeTranscriptionSessionCreateRequestTurnDetection.fromJson(
+                (example.argument('turnDetection') as Map)
+                    .cast<String, dynamic>()),
+        inputAudioNoiseReduction:
+            RealtimeTranscriptionSessionCreateRequestInputAudioNoiseReduction
+                .fromJson({'type': 'near_field'}),
+        inputAudioFormat:
+            RealtimeTranscriptionSessionCreateRequestInputAudioFormat.fromJson(
+                'pcm16'),
         inputAudioTranscription: AudioTranscription.fromJson(
-          (example.argument('inputAudioTranscription') as Map).cast<String, dynamic>()
-        ),
+            (example.argument('inputAudioTranscription') as Map)
+                .cast<String, dynamic>()),
         include: [
-          RealtimeTranscriptionSessionCreateRequestIncludeItem.fromJson('item.input_audio_transcription.logprobs')
+          RealtimeTranscriptionSessionCreateRequestIncludeItem.fromJson(
+              'item.input_audio_transcription.logprobs')
         ],
       );
       example.expectAnswer(actual);
@@ -164,12 +195,13 @@ void main() {
 
     test('createRealtimeTranslationClientSecret', () async {
       final example = MethodExample('createRealtimeTranslationClientSecret');
-      final actual = await realtime_methods.createRealtimeTranslationClientSecret(
+      final actual =
+          await realtime_methods.createRealtimeTranslationClientSecret(
         config,
         session: RealtimeTranslationSessionCreateRequest.fromJson(
-          (example.argument('session') as Map).cast<String, dynamic>()
-        ),
-        expiresAfter: RealtimeTranslationClientSecretCreateRequestExpiresAfter.fromJson({
+            (example.argument('session') as Map).cast<String, dynamic>()),
+        expiresAfter:
+            RealtimeTranslationClientSecretCreateRequestExpiresAfter.fromJson({
           'anchor': 'created_at',
           'seconds': 600,
         }),
@@ -177,16 +209,19 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('createRealtimeTranslationClientSecret answers 400 with its declared error body', () async {
-      final example = MethodExample('createRealtimeTranslationClientSecret', '400');
+    test(
+        'createRealtimeTranslationClientSecret answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('createRealtimeTranslationClientSecret', '400');
       await example.expectError(
         400,
         () => realtime_methods.createRealtimeTranslationClientSecret(
           config,
           session: RealtimeTranslationSessionCreateRequest.fromJson(
-            (example.argument('session') as Map).cast<String, dynamic>()
-          ),
-          expiresAfter: RealtimeTranslationClientSecretCreateRequestExpiresAfter.fromJson({
+              (example.argument('session') as Map).cast<String, dynamic>()),
+          expiresAfter: RealtimeTranslationClientSecretCreateRequestExpiresAfter
+              .fromJson({
             'anchor': 'created_at',
             'seconds': 600,
           }),
@@ -198,32 +233,40 @@ void main() {
       await realtime_methods.hangupRealtimeCall(config, callId: 'call-1');
     });
 
-    test('hangupRealtimeCall answers 404 with its declared error body', () async {
+    test('hangupRealtimeCall answers 404 with its declared error body',
+        () async {
       final example = MethodExample('hangupRealtimeCall', '404');
-      await example.expectError(404, () => realtime_methods.hangupRealtimeCall(config, callId: 'call-1'));
+      await example.expectError(404,
+          () => realtime_methods.hangupRealtimeCall(config, callId: 'call-1'));
     });
 
     test('referRealtimeCall', () async {
-      await realtime_methods.referRealtimeCall(config, callId: 'call-1', targetUri: 'tel:+14155550123');
+      await realtime_methods.referRealtimeCall(config,
+          callId: 'call-1', targetUri: 'tel:+14155550123');
     });
 
-    test('referRealtimeCall answers 404 with its declared error body', () async {
+    test('referRealtimeCall answers 404 with its declared error body',
+        () async {
       final example = MethodExample('referRealtimeCall', '404');
       await example.expectError(
         404,
-        () => realtime_methods.referRealtimeCall(config, callId: 'call-1', targetUri: 'tel:+14155550123'),
+        () => realtime_methods.referRealtimeCall(config,
+            callId: 'call-1', targetUri: 'tel:+14155550123'),
       );
     });
 
     test('rejectRealtimeCall', () async {
-      await realtime_methods.rejectRealtimeCall(config, callId: 'call-1', statusCode: 486);
+      await realtime_methods.rejectRealtimeCall(config,
+          callId: 'call-1', statusCode: 486);
     });
 
-    test('rejectRealtimeCall answers 404 with its declared error body', () async {
+    test('rejectRealtimeCall answers 404 with its declared error body',
+        () async {
       final example = MethodExample('rejectRealtimeCall', '404');
       await example.expectError(
         404,
-        () => realtime_methods.rejectRealtimeCall(config, callId: 'call-1', statusCode: 486),
+        () => realtime_methods.rejectRealtimeCall(config,
+            callId: 'call-1', statusCode: 486),
       );
     });
   });

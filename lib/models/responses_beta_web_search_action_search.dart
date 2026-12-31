@@ -8,10 +8,12 @@ part of 'responses_beta_web.dart';
 class BetaWebSearchActionSearchSourcesItem implements SdkJsonModel {
   /// The type of source. Always `url`.
   final BetaWebSearchActionSearchSourcesItemType type;
+
   /// The URL of the source.
   final String url;
 
-  const BetaWebSearchActionSearchSourcesItem({required this.type, required this.url});
+  const BetaWebSearchActionSearchSourcesItem(
+      {required this.type, required this.url});
 
   BetaWebSearchActionSearchSourcesItem Function({
     BetaWebSearchActionSearchSourcesItemType type,
@@ -21,39 +23,52 @@ class BetaWebSearchActionSearchSourcesItem implements SdkJsonModel {
   BetaWebSearchActionSearchSourcesItem _copyWith({
     Object? type = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => BetaWebSearchActionSearchSourcesItem(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaWebSearchActionSearchSourcesItemType,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-  );
+  }) =>
+      BetaWebSearchActionSearchSourcesItem(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaWebSearchActionSearchSourcesItemType,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+      );
 
-  factory BetaWebSearchActionSearchSourcesItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaWebSearchActionSearchSourcesItem(
-    type: sdkRequired<BetaWebSearchActionSearchSourcesItemType>(
-      json['type'] != null ? BetaWebSearchActionSearchSourcesItemType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+  factory BetaWebSearchActionSearchSourcesItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaWebSearchActionSearchSourcesItem(
+            type: sdkRequired<BetaWebSearchActionSearchSourcesItemType>(
+              json['type'] != null
+                  ? BetaWebSearchActionSearchSourcesItemType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'url': url,
-  };
+        'type': type.toJson(),
+        'url': url,
+      };
 }
 
 /// Action type "search" - Performs a web search query.
 class BetaWebSearchActionSearch implements SdkJsonModel {
   /// The action type.
   final BetaWebSearchActionSearchType type;
+
   /// The search query.
   final String? query;
+
   /// The search queries.
   final List<String>? queries;
+
   /// The sources used in the search.
   final List<BetaWebSearchActionSearchSourcesItem>? sources;
 
-  const BetaWebSearchActionSearch({required this.type, this.query, this.queries, this.sources});
+  const BetaWebSearchActionSearch(
+      {required this.type, this.query, this.queries, this.sources});
 
   BetaWebSearchActionSearch Function({
     BetaWebSearchActionSearchType type,
@@ -67,33 +82,50 @@ class BetaWebSearchActionSearch implements SdkJsonModel {
     Object? query = sdkOmittedValue,
     Object? queries = sdkOmittedValue,
     Object? sources = sdkOmittedValue,
-  }) => BetaWebSearchActionSearch(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaWebSearchActionSearchType,
-    query: identical(query, sdkOmittedValue) ? this.query : query as String?,
-    queries: identical(queries, sdkOmittedValue) ? this.queries : queries as List<String>?,
-    sources: identical(
-      sources,
-      sdkOmittedValue,
-    ) ? this.sources : sources as List<BetaWebSearchActionSearchSourcesItem>?,
-  );
+  }) =>
+      BetaWebSearchActionSearch(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaWebSearchActionSearchType,
+        query:
+            identical(query, sdkOmittedValue) ? this.query : query as String?,
+        queries: identical(queries, sdkOmittedValue)
+            ? this.queries
+            : queries as List<String>?,
+        sources: identical(
+          sources,
+          sdkOmittedValue,
+        )
+            ? this.sources
+            : sources as List<BetaWebSearchActionSearchSourcesItem>?,
+      );
 
-  factory BetaWebSearchActionSearch.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaWebSearchActionSearch(
-    type: sdkRequired<BetaWebSearchActionSearchType>(
-      json['type'] != null ? BetaWebSearchActionSearchType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    query: json['query'] as String?,
-    queries: (json['queries'] as List?)?.map((e) => e as String).toList(),
-    sources: (json['sources'] as List?)?.map(
-      (e) => BetaWebSearchActionSearchSourcesItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory BetaWebSearchActionSearch.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaWebSearchActionSearch(
+            type: sdkRequired<BetaWebSearchActionSearchType>(
+              json['type'] != null
+                  ? BetaWebSearchActionSearchType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            query: json['query'] as String?,
+            queries:
+                (json['queries'] as List?)?.map((e) => e as String).toList(),
+            sources: (json['sources'] as List?)
+                ?.map((e) => BetaWebSearchActionSearchSourcesItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (query case final value?) 'query': value,
-    if (queries case final value?) 'queries': value,
-    if (sources case final value?) 'sources': value.map((item) => item.toJson()).toList(),
-  };
+        'type': type.toJson(),
+        if (query case final value?) 'query': value,
+        if (queries case final value?) 'queries': value,
+        if (sources case final value?)
+          'sources': value.map((item) => item.toJson()).toList(),
+      };
 }

@@ -14,6 +14,7 @@ class BetaPromptCacheOptionsParam implements SdkJsonModel {
   /// The minimum lifetime applied to every implicit and explicit cache breakpoint written by the request. Defaults to
   /// `30m`, which is currently the only supported value. The backend may retain cache entries for longer.
   final BetaPromptCacheTTLEnum? ttl;
+
   /// Controls whether OpenAI automatically creates an implicit cache breakpoint. Defaults to `implicit`. With
   /// `implicit`, OpenAI creates one implicit breakpoint and writes up to the latest three explicit breakpoints in the
   /// request. With `explicit`, OpenAI does not create an implicit breakpoint and writes up to the latest four explicit
@@ -30,19 +31,31 @@ class BetaPromptCacheOptionsParam implements SdkJsonModel {
   BetaPromptCacheOptionsParam _copyWith({
     Object? ttl = sdkOmittedValue,
     Object? mode = sdkOmittedValue,
-  }) => BetaPromptCacheOptionsParam(
-    ttl: identical(ttl, sdkOmittedValue) ? this.ttl : ttl as BetaPromptCacheTTLEnum?,
-    mode: identical(mode, sdkOmittedValue) ? this.mode : mode as BetaPromptCacheModeEnum?,
-  );
+  }) =>
+      BetaPromptCacheOptionsParam(
+        ttl: identical(ttl, sdkOmittedValue)
+            ? this.ttl
+            : ttl as BetaPromptCacheTTLEnum?,
+        mode: identical(mode, sdkOmittedValue)
+            ? this.mode
+            : mode as BetaPromptCacheModeEnum?,
+      );
 
-  factory BetaPromptCacheOptionsParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaPromptCacheOptionsParam(
-    ttl: json['ttl'] != null ? BetaPromptCacheTTLEnum.fromJson(json['ttl'] as String) : null,
-    mode: json['mode'] != null ? BetaPromptCacheModeEnum.fromJson(json['mode'] as String) : null,
-  ), json);
+  factory BetaPromptCacheOptionsParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaPromptCacheOptionsParam(
+            ttl: json['ttl'] != null
+                ? BetaPromptCacheTTLEnum.fromJson(json['ttl'] as String)
+                : null,
+            mode: json['mode'] != null
+                ? BetaPromptCacheModeEnum.fromJson(json['mode'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (ttl case final value?) 'ttl': value.toJson(),
-    if (mode case final value?) 'mode': value.toJson(),
-  };
+        if (ttl case final value?) 'ttl': value.toJson(),
+        if (mode case final value?) 'mode': value.toJson(),
+      };
 }

@@ -11,23 +11,34 @@ class FineTuneSupervisedMethod implements SdkJsonModel {
 
   const FineTuneSupervisedMethod({this.hyperparameters});
 
-  FineTuneSupervisedMethod Function({FineTuneSupervisedHyperparameters? hyperparameters}) get copyWith => _copyWith;
+  FineTuneSupervisedMethod Function(
+          {FineTuneSupervisedHyperparameters? hyperparameters})
+      get copyWith => _copyWith;
 
-  FineTuneSupervisedMethod _copyWith({Object? hyperparameters = sdkOmittedValue}) => FineTuneSupervisedMethod(
-    hyperparameters: identical(
-      hyperparameters,
-      sdkOmittedValue,
-    ) ? this.hyperparameters : hyperparameters as FineTuneSupervisedHyperparameters?,
-  );
+  FineTuneSupervisedMethod _copyWith(
+          {Object? hyperparameters = sdkOmittedValue}) =>
+      FineTuneSupervisedMethod(
+        hyperparameters: identical(
+          hyperparameters,
+          sdkOmittedValue,
+        )
+            ? this.hyperparameters
+            : hyperparameters as FineTuneSupervisedHyperparameters?,
+      );
 
-  factory FineTuneSupervisedMethod.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(FineTuneSupervisedMethod(
-    hyperparameters: json['hyperparameters'] != null ? FineTuneSupervisedHyperparameters.fromJson(
-      json['hyperparameters'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory FineTuneSupervisedMethod.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          FineTuneSupervisedMethod(
+            hyperparameters: json['hyperparameters'] != null
+                ? FineTuneSupervisedHyperparameters.fromJson(
+                    json['hyperparameters'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (hyperparameters case final value?) 'hyperparameters': value.toJson(),
-  };
+        if (hyperparameters case final value?)
+          'hyperparameters': value.toJson(),
+      };
 }

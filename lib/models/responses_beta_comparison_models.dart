@@ -16,12 +16,15 @@ class BetaComparisonFilter implements SdkJsonModel {
   /// - `in`: in
   /// - `nin`: not in
   final BetaComparisonFilterType type;
+
   /// The key to compare against the value.
   final String key;
+
   /// The value to compare against the attribute key; supports string, number, or boolean types.
   final BetaComparisonFilterValue value;
 
-  const BetaComparisonFilter({required this.type, required this.key, required this.value});
+  const BetaComparisonFilter(
+      {required this.type, required this.key, required this.value});
 
   BetaComparisonFilter Function({
     BetaComparisonFilterType type,
@@ -33,40 +36,60 @@ class BetaComparisonFilter implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? key = sdkOmittedValue,
     Object? value = sdkOmittedValue,
-  }) => BetaComparisonFilter(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaComparisonFilterType,
-    key: identical(key, sdkOmittedValue) ? this.key : key as String,
-    value: identical(value, sdkOmittedValue) ? this.value : value as BetaComparisonFilterValue,
-  );
+  }) =>
+      BetaComparisonFilter(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaComparisonFilterType,
+        key: identical(key, sdkOmittedValue) ? this.key : key as String,
+        value: identical(value, sdkOmittedValue)
+            ? this.value
+            : value as BetaComparisonFilterValue,
+      );
 
-  factory BetaComparisonFilter.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaComparisonFilter(
-    type: sdkRequired<BetaComparisonFilterType>(
-      json['type'] != null ? BetaComparisonFilterType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    key: sdkRequired<String>(json['key'] as String?, 'key'),
-    value: sdkRequired<BetaComparisonFilterValue>(
-      json['value'] != null ? BetaComparisonFilterValue.fromJson(json['value']) : null,
-      'value',
-    ),
-  ), json);
+  factory BetaComparisonFilter.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaComparisonFilter(
+            type: sdkRequired<BetaComparisonFilterType>(
+              json['type'] != null
+                  ? BetaComparisonFilterType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            key: sdkRequired<String>(json['key'] as String?, 'key'),
+            value: sdkRequired<BetaComparisonFilterValue>(
+              json['value'] != null
+                  ? BetaComparisonFilterValue.fromJson(json['value'])
+                  : null,
+              'value',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'key': key,
-    'value': value.toJson(),
-  };
+        'type': type.toJson(),
+        'key': key,
+        'value': value.toJson(),
+      };
 }
 
 sealed class BetaComparisonFilterValue extends SdkUnion {
   const BetaComparisonFilterValue();
   factory BetaComparisonFilterValue.fromJson(Object? json) {
-    if (json is String) { return BetaComparisonFilterValueString(json); }
-    if (json is num) { return BetaComparisonFilterValueDouble(json.toDouble()); }
-    if (json is bool) { return BetaComparisonFilterValueBool(json); }
+    if (json is String) {
+      return BetaComparisonFilterValueString(json);
+    }
+    if (json is num) {
+      return BetaComparisonFilterValueDouble(json.toDouble());
+    }
+    if (json is bool) {
+      return BetaComparisonFilterValueBool(json);
+    }
     if (json is List) {
-      return BetaComparisonFilterValueList(json.map((item) => BetaComparisonFilterValueItem.fromJson(item)).toList());
+      return BetaComparisonFilterValueList(json
+          .map((item) => BetaComparisonFilterValueItem.fromJson(item))
+          .toList());
     }
     throw FormatException("No variant matched for BetaComparisonFilterValue");
   }
@@ -75,44 +98,57 @@ sealed class BetaComparisonFilterValue extends SdkUnion {
 final class BetaComparisonFilterValueString extends BetaComparisonFilterValue {
   final String value;
   const BetaComparisonFilterValueString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class BetaComparisonFilterValueDouble extends BetaComparisonFilterValue {
   final double value;
   const BetaComparisonFilterValueDouble(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class BetaComparisonFilterValueBool extends BetaComparisonFilterValue {
   final bool value;
   const BetaComparisonFilterValueBool(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class BetaComparisonFilterValueList extends BetaComparisonFilterValue {
   final List<BetaComparisonFilterValueItem> value;
   const BetaComparisonFilterValueList(this.value);
-  @override Object? toJson() => value.map((item) => item.toJson()).toList();
+  @override
+  Object? toJson() => value.map((item) => item.toJson()).toList();
 }
 
 sealed class BetaComparisonFilterValueItem extends SdkUnion {
   const BetaComparisonFilterValueItem();
   factory BetaComparisonFilterValueItem.fromJson(Object? json) {
-    if (json is String) { return BetaComparisonFilterValueItemString(json); }
-    if (json is num) { return BetaComparisonFilterValueItemDouble(json.toDouble()); }
-    throw FormatException("No variant matched for BetaComparisonFilterValueItem");
+    if (json is String) {
+      return BetaComparisonFilterValueItemString(json);
+    }
+    if (json is num) {
+      return BetaComparisonFilterValueItemDouble(json.toDouble());
+    }
+    throw FormatException(
+        "No variant matched for BetaComparisonFilterValueItem");
   }
 }
 
-final class BetaComparisonFilterValueItemString extends BetaComparisonFilterValueItem {
+final class BetaComparisonFilterValueItemString
+    extends BetaComparisonFilterValueItem {
   final String value;
   const BetaComparisonFilterValueItemString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class BetaComparisonFilterValueItemDouble extends BetaComparisonFilterValueItem {
+final class BetaComparisonFilterValueItemDouble
+    extends BetaComparisonFilterValueItem {
   final double value;
   const BetaComparisonFilterValueItemDouble(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

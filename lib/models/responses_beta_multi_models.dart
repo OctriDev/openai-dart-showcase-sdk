@@ -6,12 +6,12 @@ part of 'responses_beta_multi.dart';
 // responses_beta_multi domain models
 /// Typed representation of the `BetaMultiAgentAction` API schema.
 final class BetaMultiAgentAction {
-
   final String value;
 
   const BetaMultiAgentAction._(this.value);
 
-  factory BetaMultiAgentAction.fromJson(String value) => BetaMultiAgentAction._(value);
+  factory BetaMultiAgentAction.fromJson(String value) =>
+      BetaMultiAgentAction._(value);
 
   static const spawnAgent = BetaMultiAgentAction._('spawn_agent');
   static const interruptAgent = BetaMultiAgentAction._('interrupt_agent');
@@ -22,22 +22,25 @@ final class BetaMultiAgentAction {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaMultiAgentAction && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaMultiAgentAction && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Typed representation of the `BetaMultiAgentAction1` API schema.
 final class BetaMultiAgentAction1 {
-
   final String value;
 
   const BetaMultiAgentAction1._(this.value);
 
-  factory BetaMultiAgentAction1.fromJson(String value) => BetaMultiAgentAction1._(value);
+  factory BetaMultiAgentAction1.fromJson(String value) =>
+      BetaMultiAgentAction1._(value);
 
   static const spawnAgent = BetaMultiAgentAction1._('spawn_agent');
   static const interruptAgent = BetaMultiAgentAction1._('interrupt_agent');
@@ -48,26 +51,34 @@ final class BetaMultiAgentAction1 {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaMultiAgentAction1 && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaMultiAgentAction1 && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Typed representation of the `BetaMultiAgentCall` API schema.
 class BetaMultiAgentCall implements SdkJsonModel {
   /// The agent that produced this item.
   final BetaAgentTag? agent;
+
   /// The type of the multi-agent call. Always `multi_agent_call`.
   final BetaMultiAgentCallType type;
+
   /// The unique ID of the multi-agent call item.
   final String id;
+
   /// The unique ID linking this call to its output.
   final String callId;
+
   /// The multi-agent action to execute.
   final BetaMultiAgentAction action;
+
   /// The JSON string of arguments generated for the action.
   final String arguments;
 
@@ -96,55 +107,81 @@ class BetaMultiAgentCall implements SdkJsonModel {
     Object? callId = sdkOmittedValue,
     Object? action = sdkOmittedValue,
     Object? arguments = sdkOmittedValue,
-  }) => BetaMultiAgentCall(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as BetaAgentTag?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaMultiAgentCallType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    callId: identical(callId, sdkOmittedValue) ? this.callId : callId as String,
-    action: identical(action, sdkOmittedValue) ? this.action : action as BetaMultiAgentAction,
-    arguments: identical(arguments, sdkOmittedValue) ? this.arguments : arguments as String,
-  );
+  }) =>
+      BetaMultiAgentCall(
+        agent: identical(agent, sdkOmittedValue)
+            ? this.agent
+            : agent as BetaAgentTag?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaMultiAgentCallType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        callId:
+            identical(callId, sdkOmittedValue) ? this.callId : callId as String,
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as BetaMultiAgentAction,
+        arguments: identical(arguments, sdkOmittedValue)
+            ? this.arguments
+            : arguments as String,
+      );
 
-  factory BetaMultiAgentCall.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaMultiAgentCall(
-    agent: json['agent'] != null ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>) : null,
-    type: sdkRequired<BetaMultiAgentCallType>(
-      json['type'] != null ? BetaMultiAgentCallType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    callId: sdkRequired<String>(json['call_id'] as String?, 'call_id'),
-    action: sdkRequired<BetaMultiAgentAction>(
-      json['action'] != null ? BetaMultiAgentAction.fromJson(json['action'] as String) : null,
-      'action',
-    ),
-    arguments: sdkRequired<String>(json['arguments'] as String?, 'arguments'),
-  ), json);
+  factory BetaMultiAgentCall.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaMultiAgentCall(
+            agent: json['agent'] != null
+                ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>)
+                : null,
+            type: sdkRequired<BetaMultiAgentCallType>(
+              json['type'] != null
+                  ? BetaMultiAgentCallType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            callId: sdkRequired<String>(json['call_id'] as String?, 'call_id'),
+            action: sdkRequired<BetaMultiAgentAction>(
+              json['action'] != null
+                  ? BetaMultiAgentAction.fromJson(json['action'] as String)
+                  : null,
+              'action',
+            ),
+            arguments:
+                sdkRequired<String>(json['arguments'] as String?, 'arguments'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (agent case final value?) 'agent': value.toJson(),
-    'type': type.toJson(),
-    'id': id,
-    'call_id': callId,
-    'action': action.toJson(),
-    'arguments': arguments,
-  };
+        if (agent case final value?) 'agent': value.toJson(),
+        'type': type.toJson(),
+        'id': id,
+        'call_id': callId,
+        'action': action.toJson(),
+        'arguments': arguments,
+      };
 }
 
 /// Typed representation of the `BetaMultiAgentCallItemParam` API schema.
 class BetaMultiAgentCallItemParam implements SdkJsonModel {
   /// Optional API value serialized in the `agent` wire field.
   final BetaAgentTagParam? agent;
+
   /// Optional `string` value serialized in the `id` wire field.
   final String? id;
+
   /// The unique ID linking this call to its output.
   final String callId;
+
   /// The item type. Always `multi_agent_call`.
   final BetaMultiAgentCallItemParamType type;
+
   /// The multi-agent action that was executed.
   final BetaMultiAgentAction1 action;
+
   /// The action arguments as a JSON string.
   final String arguments;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -174,55 +211,82 @@ class BetaMultiAgentCallItemParam implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? action = sdkOmittedValue,
     Object? arguments = sdkOmittedValue,
-  }) => BetaMultiAgentCallItemParam(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as BetaAgentTagParam?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    callId: identical(callId, sdkOmittedValue) ? this.callId : callId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaMultiAgentCallItemParamType,
-    action: identical(action, sdkOmittedValue) ? this.action : action as BetaMultiAgentAction1,
-    arguments: identical(arguments, sdkOmittedValue) ? this.arguments : arguments as String,
-    clear: clear,
-  );
+  }) =>
+      BetaMultiAgentCallItemParam(
+        agent: identical(agent, sdkOmittedValue)
+            ? this.agent
+            : agent as BetaAgentTagParam?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        callId:
+            identical(callId, sdkOmittedValue) ? this.callId : callId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaMultiAgentCallItemParamType,
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as BetaMultiAgentAction1,
+        arguments: identical(arguments, sdkOmittedValue)
+            ? this.arguments
+            : arguments as String,
+        clear: clear,
+      );
 
-  factory BetaMultiAgentCallItemParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaMultiAgentCallItemParam(
-    agent: json['agent'] != null ? BetaAgentTagParam.fromJson(json['agent'] as Map<String, dynamic>) : null,
-    id: json['id'] as String?,
-    callId: sdkRequired<String>(json['call_id'] as String?, 'call_id'),
-    type: sdkRequired<BetaMultiAgentCallItemParamType>(
-      json['type'] != null ? BetaMultiAgentCallItemParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    action: sdkRequired<BetaMultiAgentAction1>(
-      json['action'] != null ? BetaMultiAgentAction1.fromJson(json['action'] as String) : null,
-      'action',
-    ),
-    arguments: sdkRequired<String>(json['arguments'] as String?, 'arguments'),
-  ), json);
+  factory BetaMultiAgentCallItemParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaMultiAgentCallItemParam(
+            agent: json['agent'] != null
+                ? BetaAgentTagParam.fromJson(
+                    json['agent'] as Map<String, dynamic>)
+                : null,
+            id: json['id'] as String?,
+            callId: sdkRequired<String>(json['call_id'] as String?, 'call_id'),
+            type: sdkRequired<BetaMultiAgentCallItemParamType>(
+              json['type'] != null
+                  ? BetaMultiAgentCallItemParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            action: sdkRequired<BetaMultiAgentAction1>(
+              json['action'] != null
+                  ? BetaMultiAgentAction1.fromJson(json['action'] as String)
+                  : null,
+              'action',
+            ),
+            arguments:
+                sdkRequired<String>(json['arguments'] as String?, 'arguments'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'agent', 'id'}),
-    if (agent case final value?) 'agent': value.toJson(),
-    if (id case final value?) 'id': value,
-    'call_id': callId,
-    'type': type.toJson(),
-    'action': action.toJson(),
-    'arguments': arguments,
-  };
+        ...sdkClearedFields(clear, const {'agent', 'id'}),
+        if (agent case final value?) 'agent': value.toJson(),
+        if (id case final value?) 'id': value,
+        'call_id': callId,
+        'type': type.toJson(),
+        'action': action.toJson(),
+        'arguments': arguments,
+      };
 }
 
 /// Typed representation of the `BetaMultiAgentCallOutput` API schema.
 class BetaMultiAgentCallOutput implements SdkJsonModel {
   /// The agent that produced this item.
   final BetaAgentTag? agent;
+
   /// The type of the multi-agent result. Always `multi_agent_call_output`.
   final BetaMultiAgentCallOutputType type;
+
   /// The unique ID of the multi-agent call output item.
   final String id;
+
   /// The unique ID of the multi-agent call.
   final String callId;
+
   /// The multi-agent action that produced this result.
   final BetaMultiAgentAction action;
+
   /// Text output returned by the multi-agent action.
   final List<BetaOutputTextContent> output;
 
@@ -251,58 +315,87 @@ class BetaMultiAgentCallOutput implements SdkJsonModel {
     Object? callId = sdkOmittedValue,
     Object? action = sdkOmittedValue,
     Object? output = sdkOmittedValue,
-  }) => BetaMultiAgentCallOutput(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as BetaAgentTag?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaMultiAgentCallOutputType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    callId: identical(callId, sdkOmittedValue) ? this.callId : callId as String,
-    action: identical(action, sdkOmittedValue) ? this.action : action as BetaMultiAgentAction,
-    output: identical(output, sdkOmittedValue) ? this.output : output as List<BetaOutputTextContent>,
-  );
+  }) =>
+      BetaMultiAgentCallOutput(
+        agent: identical(agent, sdkOmittedValue)
+            ? this.agent
+            : agent as BetaAgentTag?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaMultiAgentCallOutputType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        callId:
+            identical(callId, sdkOmittedValue) ? this.callId : callId as String,
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as BetaMultiAgentAction,
+        output: identical(output, sdkOmittedValue)
+            ? this.output
+            : output as List<BetaOutputTextContent>,
+      );
 
-  factory BetaMultiAgentCallOutput.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaMultiAgentCallOutput(
-    agent: json['agent'] != null ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>) : null,
-    type: sdkRequired<BetaMultiAgentCallOutputType>(
-      json['type'] != null ? BetaMultiAgentCallOutputType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    callId: sdkRequired<String>(json['call_id'] as String?, 'call_id'),
-    action: sdkRequired<BetaMultiAgentAction>(
-      json['action'] != null ? BetaMultiAgentAction.fromJson(json['action'] as String) : null,
-      'action',
-    ),
-    output: sdkRequired<List<BetaOutputTextContent>>(
-      (json['output'] as List?)?.map((e) => BetaOutputTextContent.fromJson(e as Map<String, dynamic>)).toList(),
-      'output',
-    ),
-  ), json);
+  factory BetaMultiAgentCallOutput.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaMultiAgentCallOutput(
+            agent: json['agent'] != null
+                ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>)
+                : null,
+            type: sdkRequired<BetaMultiAgentCallOutputType>(
+              json['type'] != null
+                  ? BetaMultiAgentCallOutputType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            callId: sdkRequired<String>(json['call_id'] as String?, 'call_id'),
+            action: sdkRequired<BetaMultiAgentAction>(
+              json['action'] != null
+                  ? BetaMultiAgentAction.fromJson(json['action'] as String)
+                  : null,
+              'action',
+            ),
+            output: sdkRequired<List<BetaOutputTextContent>>(
+              (json['output'] as List?)
+                  ?.map((e) =>
+                      BetaOutputTextContent.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'output',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (agent case final value?) 'agent': value.toJson(),
-    'type': type.toJson(),
-    'id': id,
-    'call_id': callId,
-    'action': action.toJson(),
-    'output': output.map((item) => item.toJson()).toList(),
-  };
+        if (agent case final value?) 'agent': value.toJson(),
+        'type': type.toJson(),
+        'id': id,
+        'call_id': callId,
+        'action': action.toJson(),
+        'output': output.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// Typed representation of the `BetaMultiAgentCallOutputItemParam` API schema.
 class BetaMultiAgentCallOutputItemParam implements SdkJsonModel {
   /// Optional API value serialized in the `agent` wire field.
   final BetaAgentTagParam? agent;
+
   /// Optional `string` value serialized in the `id` wire field.
   final String? id;
+
   /// The unique ID of the multi-agent call.
   final String callId;
+
   /// The item type. Always `multi_agent_call_output`.
   final BetaMultiAgentCallOutputItemParamType type;
+
   /// The multi-agent action that produced this result.
   final BetaMultiAgentAction1 action;
+
   /// Text output returned by the multi-agent action.
   final List<BetaOutputTextContentParam> output;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -332,51 +425,76 @@ class BetaMultiAgentCallOutputItemParam implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? action = sdkOmittedValue,
     Object? output = sdkOmittedValue,
-  }) => BetaMultiAgentCallOutputItemParam(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as BetaAgentTagParam?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    callId: identical(callId, sdkOmittedValue) ? this.callId : callId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaMultiAgentCallOutputItemParamType,
-    action: identical(action, sdkOmittedValue) ? this.action : action as BetaMultiAgentAction1,
-    output: identical(output, sdkOmittedValue) ? this.output : output as List<BetaOutputTextContentParam>,
-    clear: clear,
-  );
+  }) =>
+      BetaMultiAgentCallOutputItemParam(
+        agent: identical(agent, sdkOmittedValue)
+            ? this.agent
+            : agent as BetaAgentTagParam?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        callId:
+            identical(callId, sdkOmittedValue) ? this.callId : callId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaMultiAgentCallOutputItemParamType,
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as BetaMultiAgentAction1,
+        output: identical(output, sdkOmittedValue)
+            ? this.output
+            : output as List<BetaOutputTextContentParam>,
+        clear: clear,
+      );
 
-  factory BetaMultiAgentCallOutputItemParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaMultiAgentCallOutputItemParam(
-    agent: json['agent'] != null ? BetaAgentTagParam.fromJson(json['agent'] as Map<String, dynamic>) : null,
-    id: json['id'] as String?,
-    callId: sdkRequired<String>(json['call_id'] as String?, 'call_id'),
-    type: sdkRequired<BetaMultiAgentCallOutputItemParamType>(
-      json['type'] != null ? BetaMultiAgentCallOutputItemParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    action: sdkRequired<BetaMultiAgentAction1>(
-      json['action'] != null ? BetaMultiAgentAction1.fromJson(json['action'] as String) : null,
-      'action',
-    ),
-    output: sdkRequired<List<BetaOutputTextContentParam>>(
-      (json['output'] as List?)?.map((e) => BetaOutputTextContentParam.fromJson(e as Map<String, dynamic>)).toList(),
-      'output',
-    ),
-  ), json);
+  factory BetaMultiAgentCallOutputItemParam.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaMultiAgentCallOutputItemParam(
+            agent: json['agent'] != null
+                ? BetaAgentTagParam.fromJson(
+                    json['agent'] as Map<String, dynamic>)
+                : null,
+            id: json['id'] as String?,
+            callId: sdkRequired<String>(json['call_id'] as String?, 'call_id'),
+            type: sdkRequired<BetaMultiAgentCallOutputItemParamType>(
+              json['type'] != null
+                  ? BetaMultiAgentCallOutputItemParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            action: sdkRequired<BetaMultiAgentAction1>(
+              json['action'] != null
+                  ? BetaMultiAgentAction1.fromJson(json['action'] as String)
+                  : null,
+              'action',
+            ),
+            output: sdkRequired<List<BetaOutputTextContentParam>>(
+              (json['output'] as List?)
+                  ?.map((e) => BetaOutputTextContentParam.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'output',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'agent', 'id'}),
-    if (agent case final value?) 'agent': value.toJson(),
-    if (id case final value?) 'id': value,
-    'call_id': callId,
-    'type': type.toJson(),
-    'action': action.toJson(),
-    'output': output.map((item) => item.toJson()).toList(),
-  };
+        ...sdkClearedFields(clear, const {'agent', 'id'}),
+        if (agent case final value?) 'agent': value.toJson(),
+        if (id case final value?) 'id': value,
+        'call_id': callId,
+        'type': type.toJson(),
+        'action': action.toJson(),
+        'output': output.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// Configuration for server-hosted multi-agent execution.
 class BetaMultiAgentParam implements SdkJsonModel {
   /// Whether to enable server-hosted multi-agent execution for this response.
   final bool enabled;
+
   /// `max_concurrent_subagents` sets the maximum number of subagents that can be active simultaneously across the
   /// entire agent tree. It includes all descendants—children, grandchildren, and deeper subagents—but excludes the root
   /// agent.
@@ -385,29 +503,41 @@ class BetaMultiAgentParam implements SdkJsonModel {
   /// a run.
   final int? maxConcurrentSubagents;
 
-  const BetaMultiAgentParam({required this.enabled, this.maxConcurrentSubagents});
+  const BetaMultiAgentParam(
+      {required this.enabled, this.maxConcurrentSubagents});
 
-  BetaMultiAgentParam Function({bool enabled, int? maxConcurrentSubagents}) get copyWith => _copyWith;
+  BetaMultiAgentParam Function({bool enabled, int? maxConcurrentSubagents})
+      get copyWith => _copyWith;
 
   BetaMultiAgentParam _copyWith({
     Object? enabled = sdkOmittedValue,
     Object? maxConcurrentSubagents = sdkOmittedValue,
-  }) => BetaMultiAgentParam(
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool,
-    maxConcurrentSubagents: identical(
-      maxConcurrentSubagents,
-      sdkOmittedValue,
-    ) ? this.maxConcurrentSubagents : maxConcurrentSubagents as int?,
-  );
+  }) =>
+      BetaMultiAgentParam(
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool,
+        maxConcurrentSubagents: identical(
+          maxConcurrentSubagents,
+          sdkOmittedValue,
+        )
+            ? this.maxConcurrentSubagents
+            : maxConcurrentSubagents as int?,
+      );
 
-  factory BetaMultiAgentParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaMultiAgentParam(
-    enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
-    maxConcurrentSubagents: (json['max_concurrent_subagents'] as num?)?.toInt(),
-  ), json);
+  factory BetaMultiAgentParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaMultiAgentParam(
+            enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
+            maxConcurrentSubagents:
+                (json['max_concurrent_subagents'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'enabled': enabled,
-    if (maxConcurrentSubagents case final value?) 'max_concurrent_subagents': value,
-  };
+        'enabled': enabled,
+        if (maxConcurrentSubagents case final value?)
+          'max_concurrent_subagents': value,
+      };
 }

@@ -8,20 +8,25 @@ part of 'responses_response.dart';
 class ResponseProperties implements SdkJsonModel {
   /// Optional `string` value serialized in the `previous_response_id` wire field.
   final String? previousResponseId;
+
   /// Model ID used to generate the response, like `gpt-6-astra`. OpenAI
   /// offers a wide range of models with different capabilities, performance
   /// characteristics, and price points. Refer to the [model guide](https://developers.openai.com/api/docs/models)
   /// to browse and compare available models.
   final ModelIdsResponses? model;
+
   /// Optional `boolean` value serialized in the `background` wire field.
   final bool? background;
+
   /// Optional `integer` value serialized in the `max_tool_calls` wire field.
   final int? maxToolCalls;
+
   /// Configuration options for a text response from the model. Can be plain
   /// text or structured JSON data. Learn more:
   /// - [Text inputs and outputs](https://developers.openai.com/api/docs/guides/text)
   /// - [Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs)
   final ResponseTextParam? text;
+
   /// An array of tools the model may call while generating a response. You
   /// can specify which tool to use by setting the `tool_choice` parameter.
   /// We support the following categories of tools:
@@ -38,13 +43,16 @@ class ResponseProperties implements SdkJsonModel {
   ///   [function calling](https://developers.openai.com/api/docs/guides/function-calling). You can also use
   ///   custom tools to call your own code.
   final List<Tool>? tools;
+
   /// How the model should select which tool (or tools) to use when generating
   /// a response. See the `tools` parameter to see how to specify which tools
   /// the model can call.
   final ToolChoiceParam? toolChoice;
+
   /// Reference to a prompt template and its variables.
   /// [Learn more](https://developers.openai.com/api/docs/guides/text?api-mode=responses#version-prompts-in-code).
   final Prompt? prompt;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -80,42 +88,78 @@ class ResponseProperties implements SdkJsonModel {
     Object? tools = sdkOmittedValue,
     Object? toolChoice = sdkOmittedValue,
     Object? prompt = sdkOmittedValue,
-  }) => ResponseProperties(
-    previousResponseId: identical(
-      previousResponseId,
-      sdkOmittedValue,
-    ) ? this.previousResponseId : previousResponseId as String?,
-    model: identical(model, sdkOmittedValue) ? this.model : model as ModelIdsResponses?,
-    background: identical(background, sdkOmittedValue) ? this.background : background as bool?,
-    maxToolCalls: identical(maxToolCalls, sdkOmittedValue) ? this.maxToolCalls : maxToolCalls as int?,
-    text: identical(text, sdkOmittedValue) ? this.text : text as ResponseTextParam?,
-    tools: identical(tools, sdkOmittedValue) ? this.tools : tools as List<Tool>?,
-    toolChoice: identical(toolChoice, sdkOmittedValue) ? this.toolChoice : toolChoice as ToolChoiceParam?,
-    prompt: identical(prompt, sdkOmittedValue) ? this.prompt : prompt as Prompt?,
-    clear: clear,
-  );
+  }) =>
+      ResponseProperties(
+        previousResponseId: identical(
+          previousResponseId,
+          sdkOmittedValue,
+        )
+            ? this.previousResponseId
+            : previousResponseId as String?,
+        model: identical(model, sdkOmittedValue)
+            ? this.model
+            : model as ModelIdsResponses?,
+        background: identical(background, sdkOmittedValue)
+            ? this.background
+            : background as bool?,
+        maxToolCalls: identical(maxToolCalls, sdkOmittedValue)
+            ? this.maxToolCalls
+            : maxToolCalls as int?,
+        text: identical(text, sdkOmittedValue)
+            ? this.text
+            : text as ResponseTextParam?,
+        tools: identical(tools, sdkOmittedValue)
+            ? this.tools
+            : tools as List<Tool>?,
+        toolChoice: identical(toolChoice, sdkOmittedValue)
+            ? this.toolChoice
+            : toolChoice as ToolChoiceParam?,
+        prompt: identical(prompt, sdkOmittedValue)
+            ? this.prompt
+            : prompt as Prompt?,
+        clear: clear,
+      );
 
-  factory ResponseProperties.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ResponseProperties(
-    previousResponseId: json['previous_response_id'] as String?,
-    model: json['model'] != null ? ModelIdsResponses.fromJson(json['model'] as String) : null,
-    background: json['background'] as bool?,
-    maxToolCalls: (json['max_tool_calls'] as num?)?.toInt(),
-    text: json['text'] != null ? ResponseTextParam.fromJson(json['text'] as Map<String, dynamic>) : null,
-    tools: (json['tools'] as List?)?.map((e) => Tool.fromJson(e)).toList(),
-    toolChoice: json['tool_choice'] != null ? ToolChoiceParam.fromJson(json['tool_choice']) : null,
-    prompt: json['prompt'] != null ? Prompt.fromJson(json['prompt'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ResponseProperties.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseProperties(
+            previousResponseId: json['previous_response_id'] as String?,
+            model: json['model'] != null
+                ? ModelIdsResponses.fromJson(json['model'] as String)
+                : null,
+            background: json['background'] as bool?,
+            maxToolCalls: (json['max_tool_calls'] as num?)?.toInt(),
+            text: json['text'] != null
+                ? ResponseTextParam.fromJson(
+                    json['text'] as Map<String, dynamic>)
+                : null,
+            tools:
+                (json['tools'] as List?)?.map((e) => Tool.fromJson(e)).toList(),
+            toolChoice: json['tool_choice'] != null
+                ? ToolChoiceParam.fromJson(json['tool_choice'])
+                : null,
+            prompt: json['prompt'] != null
+                ? Prompt.fromJson(json['prompt'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'previous_response_id', 'background', 'max_tool_calls', 'prompt'}),
-    if (previousResponseId case final value?) 'previous_response_id': value,
-    if (model case final value?) 'model': value.toJson(),
-    if (background case final value?) 'background': value,
-    if (maxToolCalls case final value?) 'max_tool_calls': value,
-    if (text case final value?) 'text': value.toJson(),
-    if (tools case final value?) 'tools': value.map((item) => item.toJson()).toList(),
-    if (toolChoice case final value?) 'tool_choice': value.toJson(),
-    if (prompt case final value?) 'prompt': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {
+          'previous_response_id',
+          'background',
+          'max_tool_calls',
+          'prompt'
+        }),
+        if (previousResponseId case final value?) 'previous_response_id': value,
+        if (model case final value?) 'model': value.toJson(),
+        if (background case final value?) 'background': value,
+        if (maxToolCalls case final value?) 'max_tool_calls': value,
+        if (text case final value?) 'text': value.toJson(),
+        if (tools case final value?)
+          'tools': value.map((item) => item.toJson()).toList(),
+        if (toolChoice case final value?) 'tool_choice': value.toJson(),
+        if (prompt case final value?) 'prompt': value.toJson(),
+      };
 }

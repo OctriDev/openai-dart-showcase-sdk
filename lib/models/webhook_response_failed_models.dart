@@ -13,30 +13,38 @@ class WebhookResponseFailedData implements SdkJsonModel {
 
   WebhookResponseFailedData Function({String id}) get copyWith => _copyWith;
 
-  WebhookResponseFailedData _copyWith({Object? id = sdkOmittedValue}) => WebhookResponseFailedData(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-  );
+  WebhookResponseFailedData _copyWith({Object? id = sdkOmittedValue}) =>
+      WebhookResponseFailedData(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+      );
 
-  factory WebhookResponseFailedData.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhookResponseFailedData(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-  ), json);
+  factory WebhookResponseFailedData.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookResponseFailedData(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-  };
+        'id': id,
+      };
 }
 
 /// Sent when a background response has failed.
 class WebhookResponseFailed implements SdkJsonModel {
   /// The Unix timestamp (in seconds) of when the model response failed.
   final int createdAt;
+
   /// The unique ID of the event.
   final String id;
+
   /// Event data payload.
   final WebhookResponseFailedData data;
+
   /// The object of the event. Always `event`.
   final WebhookResponseFailedObject? object;
+
   /// The type of the event. Always `response.failed`.
   final WebhookResponseFailedType type;
 
@@ -62,34 +70,54 @@ class WebhookResponseFailed implements SdkJsonModel {
     Object? data = sdkOmittedValue,
     Object? object = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => WebhookResponseFailed(
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    data: identical(data, sdkOmittedValue) ? this.data : data as WebhookResponseFailedData,
-    object: identical(object, sdkOmittedValue) ? this.object : object as WebhookResponseFailedObject?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as WebhookResponseFailedType,
-  );
+  }) =>
+      WebhookResponseFailed(
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as WebhookResponseFailedData,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as WebhookResponseFailedObject?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as WebhookResponseFailedType,
+      );
 
-  factory WebhookResponseFailed.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhookResponseFailed(
-    createdAt: sdkRequired<int>((json['created_at'] as num?)?.toInt(), 'created_at'),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    data: sdkRequired<WebhookResponseFailedData>(
-      json['data'] != null ? WebhookResponseFailedData.fromJson(json['data'] as Map<String, dynamic>) : null,
-      'data',
-    ),
-    object: json['object'] != null ? WebhookResponseFailedObject.fromJson(json['object'] as String) : null,
-    type: sdkRequired<WebhookResponseFailedType>(
-      json['type'] != null ? WebhookResponseFailedType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory WebhookResponseFailed.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookResponseFailed(
+            createdAt: sdkRequired<int>(
+                (json['created_at'] as num?)?.toInt(), 'created_at'),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            data: sdkRequired<WebhookResponseFailedData>(
+              json['data'] != null
+                  ? WebhookResponseFailedData.fromJson(
+                      json['data'] as Map<String, dynamic>)
+                  : null,
+              'data',
+            ),
+            object: json['object'] != null
+                ? WebhookResponseFailedObject.fromJson(json['object'] as String)
+                : null,
+            type: sdkRequired<WebhookResponseFailedType>(
+              json['type'] != null
+                  ? WebhookResponseFailedType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'created_at': createdAt,
-    'id': id,
-    'data': data.toJson(),
-    if (object case final value?) 'object': value.toJson(),
-    'type': type.toJson(),
-  };
+        'created_at': createdAt,
+        'id': id,
+        'data': data.toJson(),
+        if (object case final value?) 'object': value.toJson(),
+        'type': type.toJson(),
+      };
 }

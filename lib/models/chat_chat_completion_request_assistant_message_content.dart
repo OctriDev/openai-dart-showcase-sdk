@@ -7,24 +7,32 @@ part of 'chat_chat_completion_request.dart';
 sealed class ChatCompletionRequestAssistantMessageContent extends SdkUnion {
   const ChatCompletionRequestAssistantMessageContent();
   factory ChatCompletionRequestAssistantMessageContent.fromJson(Object? json) {
-    if (json is String) { return ChatCompletionRequestAssistantMessageContentString(json); }
-    if (json is List) {
-      return ChatCompletionRequestAssistantMessageContentList(
-        json.map((item) => ChatCompletionRequestAssistantMessageContentPart.fromJson(item)).toList()
-      );
+    if (json is String) {
+      return ChatCompletionRequestAssistantMessageContentString(json);
     }
-    throw FormatException("No variant matched for ChatCompletionRequestAssistantMessageContent");
+    if (json is List) {
+      return ChatCompletionRequestAssistantMessageContentList(json
+          .map((item) =>
+              ChatCompletionRequestAssistantMessageContentPart.fromJson(item))
+          .toList());
+    }
+    throw FormatException(
+        "No variant matched for ChatCompletionRequestAssistantMessageContent");
   }
 }
 
-final class ChatCompletionRequestAssistantMessageContentString extends ChatCompletionRequestAssistantMessageContent {
+final class ChatCompletionRequestAssistantMessageContentString
+    extends ChatCompletionRequestAssistantMessageContent {
   final String value;
   const ChatCompletionRequestAssistantMessageContentString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class ChatCompletionRequestAssistantMessageContentList extends ChatCompletionRequestAssistantMessageContent {
+final class ChatCompletionRequestAssistantMessageContentList
+    extends ChatCompletionRequestAssistantMessageContent {
   final List<ChatCompletionRequestAssistantMessageContentPart> value;
   const ChatCompletionRequestAssistantMessageContentList(this.value);
-  @override Object? toJson() => value.map((item) => item.toJson()).toList();
+  @override
+  Object? toJson() => value.map((item) => item.toJson()).toList();
 }

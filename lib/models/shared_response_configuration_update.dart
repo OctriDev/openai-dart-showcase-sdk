@@ -12,23 +12,31 @@ class ResponseConfigurationUpdateReasoning implements SdkJsonModel {
 
   const ResponseConfigurationUpdateReasoning({this.effort});
 
-  ResponseConfigurationUpdateReasoning Function({ReasoningEffort? effort}) get copyWith => _copyWith;
+  ResponseConfigurationUpdateReasoning Function({ReasoningEffort? effort})
+      get copyWith => _copyWith;
 
   ResponseConfigurationUpdateReasoning _copyWith(
-    {Object? effort = sdkOmittedValue}
-  ) => ResponseConfigurationUpdateReasoning(
-    effort: identical(effort, sdkOmittedValue) ? this.effort : effort as ReasoningEffort?,
-  );
+          {Object? effort = sdkOmittedValue}) =>
+      ResponseConfigurationUpdateReasoning(
+        effort: identical(effort, sdkOmittedValue)
+            ? this.effort
+            : effort as ReasoningEffort?,
+      );
 
-  factory ResponseConfigurationUpdateReasoning.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponseConfigurationUpdateReasoning(
-    effort: json['effort'] != null ? ReasoningEffort.fromJson(json['effort']) : null,
-  ), json);
+  factory ResponseConfigurationUpdateReasoning.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseConfigurationUpdateReasoning(
+            effort: json['effort'] != null
+                ? ReasoningEffort.fromJson(json['effort'])
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (effort case final value?) 'effort': value.toJson(),
-  };
+        if (effort case final value?) 'effort': value.toJson(),
+      };
 }
 
 /// A configuration update that applies to subsequent responses until it is
@@ -36,12 +44,15 @@ class ResponseConfigurationUpdateReasoning implements SdkJsonModel {
 class ResponseConfigurationUpdate implements SdkJsonModel {
   /// The unique ID of the configuration update item.
   final String id;
+
   /// The item type. Always `configuration_update`.
   final ResponseConfigurationUpdateType type;
+
   /// The reasoning configuration applied by this update.
   final ResponseConfigurationUpdateReasoning? reasoning;
 
-  const ResponseConfigurationUpdate({required this.id, required this.type, this.reasoning});
+  const ResponseConfigurationUpdate(
+      {required this.id, required this.type, this.reasoning});
 
   ResponseConfigurationUpdate Function({
     String id,
@@ -53,30 +64,42 @@ class ResponseConfigurationUpdate implements SdkJsonModel {
     Object? id = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? reasoning = sdkOmittedValue,
-  }) => ResponseConfigurationUpdate(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseConfigurationUpdateType,
-    reasoning: identical(
-      reasoning,
-      sdkOmittedValue,
-    ) ? this.reasoning : reasoning as ResponseConfigurationUpdateReasoning?,
-  );
+  }) =>
+      ResponseConfigurationUpdate(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseConfigurationUpdateType,
+        reasoning: identical(
+          reasoning,
+          sdkOmittedValue,
+        )
+            ? this.reasoning
+            : reasoning as ResponseConfigurationUpdateReasoning?,
+      );
 
-  factory ResponseConfigurationUpdate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ResponseConfigurationUpdate(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    type: sdkRequired<ResponseConfigurationUpdateType>(
-      json['type'] != null ? ResponseConfigurationUpdateType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    reasoning: json['reasoning'] != null ? ResponseConfigurationUpdateReasoning.fromJson(
-      json['reasoning'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ResponseConfigurationUpdate.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseConfigurationUpdate(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            type: sdkRequired<ResponseConfigurationUpdateType>(
+              json['type'] != null
+                  ? ResponseConfigurationUpdateType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            reasoning: json['reasoning'] != null
+                ? ResponseConfigurationUpdateReasoning.fromJson(
+                    json['reasoning'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'type': type.toJson(),
-    if (reasoning case final value?) 'reasoning': value.toJson(),
-  };
+        'id': id,
+        'type': type.toJson(),
+        if (reasoning case final value?) 'reasoning': value.toJson(),
+      };
 }

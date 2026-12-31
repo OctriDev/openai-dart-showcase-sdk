@@ -8,32 +8,42 @@ part of 'items.dart';
 class UserMessageInputText implements SdkJsonModel {
   /// Type discriminator that is always `input_text`.
   final UserMessageInputTextType type;
+
   /// Plain-text content supplied by the user.
   final String text;
 
   const UserMessageInputText({required this.type, required this.text});
 
-  UserMessageInputText Function({UserMessageInputTextType type, String text}) get copyWith => _copyWith;
+  UserMessageInputText Function({UserMessageInputTextType type, String text})
+      get copyWith => _copyWith;
 
   UserMessageInputText _copyWith({
     Object? type = sdkOmittedValue,
     Object? text = sdkOmittedValue,
-  }) => UserMessageInputText(
-    type: identical(type, sdkOmittedValue) ? this.type : type as UserMessageInputTextType,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String,
-  );
+  }) =>
+      UserMessageInputText(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as UserMessageInputTextType,
+        text: identical(text, sdkOmittedValue) ? this.text : text as String,
+      );
 
-  factory UserMessageInputText.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(UserMessageInputText(
-    type: sdkRequired<UserMessageInputTextType>(
-      json['type'] != null ? UserMessageInputTextType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    text: sdkRequired<String>(json['text'] as String?, 'text'),
-  ), json);
+  factory UserMessageInputText.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UserMessageInputText(
+            type: sdkRequired<UserMessageInputTextType>(
+              json['type'] != null
+                  ? UserMessageInputTextType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            text: sdkRequired<String>(json['text'] as String?, 'text'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'text': text,
-  };
+        'type': type.toJson(),
+        'text': text,
+      };
 }

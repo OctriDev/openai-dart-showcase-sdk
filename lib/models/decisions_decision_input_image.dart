@@ -12,41 +12,53 @@ class DecisionInputImagePromptCacheBreakpoint implements SdkJsonModel {
 
   const DecisionInputImagePromptCacheBreakpoint({required this.mode});
 
-  DecisionInputImagePromptCacheBreakpoint Function({
-    DecisionInputImagePromptCacheBreakpointMode mode
-  }) get copyWith => _copyWith;
+  DecisionInputImagePromptCacheBreakpoint Function(
+          {DecisionInputImagePromptCacheBreakpointMode mode})
+      get copyWith => _copyWith;
 
   DecisionInputImagePromptCacheBreakpoint _copyWith(
-    {Object? mode = sdkOmittedValue}
-  ) => DecisionInputImagePromptCacheBreakpoint(
-    mode: identical(mode, sdkOmittedValue) ? this.mode : mode as DecisionInputImagePromptCacheBreakpointMode,
-  );
+          {Object? mode = sdkOmittedValue}) =>
+      DecisionInputImagePromptCacheBreakpoint(
+        mode: identical(mode, sdkOmittedValue)
+            ? this.mode
+            : mode as DecisionInputImagePromptCacheBreakpointMode,
+      );
 
-  factory DecisionInputImagePromptCacheBreakpoint.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DecisionInputImagePromptCacheBreakpoint(
-    mode: sdkRequired<DecisionInputImagePromptCacheBreakpointMode>(
-      json['mode'] != null ? DecisionInputImagePromptCacheBreakpointMode.fromJson(json['mode'] as String) : null,
-      'mode',
-    ),
-  ), json);
+  factory DecisionInputImagePromptCacheBreakpoint.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DecisionInputImagePromptCacheBreakpoint(
+            mode: sdkRequired<DecisionInputImagePromptCacheBreakpointMode>(
+              json['mode'] != null
+                  ? DecisionInputImagePromptCacheBreakpointMode.fromJson(
+                      json['mode'] as String)
+                  : null,
+              'mode',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'mode': mode.toJson(),
-  };
+        'mode': mode.toJson(),
+      };
 }
 
 /// An image provided as a base64 data URL or a publicly accessible HTTP(S) URL. File IDs are not supported.
 class DecisionInputImage implements SdkJsonModel {
   /// A base64-encoded image in a data URL or a publicly accessible HTTP(S) image URL.
   final String imageUrl;
+
   /// The image detail level, using the selected model's image profile. Defaults to auto.
   final ImageDetailParam? detail;
+
   /// Marks the exact end of a reusable prompt prefix. The breakpoint inherits its TTL from the request's
   /// `prompt_cache_options.ttl`; the boundary is not rounded to a token block.
   final DecisionInputImagePromptCacheBreakpoint? promptCacheBreakpoint;
+
   /// Required enumerated value serialized in the `type` wire field.
   final DecisionInputImageType type;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -70,35 +82,54 @@ class DecisionInputImage implements SdkJsonModel {
     Object? detail = sdkOmittedValue,
     Object? promptCacheBreakpoint = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => DecisionInputImage(
-    imageUrl: identical(imageUrl, sdkOmittedValue) ? this.imageUrl : imageUrl as String,
-    detail: identical(detail, sdkOmittedValue) ? this.detail : detail as ImageDetailParam?,
-    promptCacheBreakpoint: identical(
-      promptCacheBreakpoint,
-      sdkOmittedValue,
-    ) ? this.promptCacheBreakpoint : promptCacheBreakpoint as DecisionInputImagePromptCacheBreakpoint?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as DecisionInputImageType,
-    clear: clear,
-  );
+  }) =>
+      DecisionInputImage(
+        imageUrl: identical(imageUrl, sdkOmittedValue)
+            ? this.imageUrl
+            : imageUrl as String,
+        detail: identical(detail, sdkOmittedValue)
+            ? this.detail
+            : detail as ImageDetailParam?,
+        promptCacheBreakpoint: identical(
+          promptCacheBreakpoint,
+          sdkOmittedValue,
+        )
+            ? this.promptCacheBreakpoint
+            : promptCacheBreakpoint as DecisionInputImagePromptCacheBreakpoint?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as DecisionInputImageType,
+        clear: clear,
+      );
 
-  factory DecisionInputImage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DecisionInputImage(
-    imageUrl: sdkRequired<String>(json['image_url'] as String?, 'image_url'),
-    detail: json['detail'] != null ? ImageDetailParam.fromJson(json['detail'] as String) : null,
-    promptCacheBreakpoint: json['prompt_cache_breakpoint'] != null ? DecisionInputImagePromptCacheBreakpoint.fromJson(
-      json['prompt_cache_breakpoint'] as Map<String, dynamic>
-    ) : null,
-    type: sdkRequired<DecisionInputImageType>(
-      json['type'] != null ? DecisionInputImageType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory DecisionInputImage.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DecisionInputImage(
+            imageUrl:
+                sdkRequired<String>(json['image_url'] as String?, 'image_url'),
+            detail: json['detail'] != null
+                ? ImageDetailParam.fromJson(json['detail'] as String)
+                : null,
+            promptCacheBreakpoint: json['prompt_cache_breakpoint'] != null
+                ? DecisionInputImagePromptCacheBreakpoint.fromJson(
+                    json['prompt_cache_breakpoint'] as Map<String, dynamic>)
+                : null,
+            type: sdkRequired<DecisionInputImageType>(
+              json['type'] != null
+                  ? DecisionInputImageType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'detail', 'prompt_cache_breakpoint'}),
-    'image_url': imageUrl,
-    if (detail case final value?) 'detail': value.toJson(),
-    if (promptCacheBreakpoint case final value?) 'prompt_cache_breakpoint': value.toJson(),
-    'type': type.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'detail', 'prompt_cache_breakpoint'}),
+        'image_url': imageUrl,
+        if (detail case final value?) 'detail': value.toJson(),
+        if (promptCacheBreakpoint case final value?)
+          'prompt_cache_breakpoint': value.toJson(),
+        'type': type.toJson(),
+      };
 }

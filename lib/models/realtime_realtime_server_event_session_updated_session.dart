@@ -11,55 +11,66 @@ sealed class RealtimeServerEventSessionUpdatedSession extends SdkUnion {
       try {
         final value = RealtimeSessionCreateResponseGA.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return RealtimeServerEventSessionUpdatedSessionCreateResponseGA(value);
+          return RealtimeServerEventSessionUpdatedSessionCreateResponseGA(
+              value);
         }
       } catch (_) {}
       try {
-        final value = RealtimeTranscriptionSessionCreateResponseGA.fromJson(json);
+        final value =
+            RealtimeTranscriptionSessionCreateResponseGA.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return RealtimeServerEventSessionUpdatedSessionTranscriptionCreateResponseGA(value);
+          return RealtimeServerEventSessionUpdatedSessionTranscriptionCreateResponseGA(
+              value);
         }
       } catch (_) {}
     }
     try {
       return RealtimeServerEventSessionUpdatedSessionCreateResponseGA(
-        RealtimeSessionCreateResponseGA.fromJson(json as Map<String, dynamic>)
-      );
+          RealtimeSessionCreateResponseGA.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return RealtimeServerEventSessionUpdatedSessionTranscriptionCreateResponseGA(
-        RealtimeTranscriptionSessionCreateResponseGA.fromJson(json as Map<String, dynamic>)
-      );
+          RealtimeTranscriptionSessionCreateResponseGA.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "realtime",
-        "transcription",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "realtime",
+          "transcription",
+        }.contains(json["type"])) {
       return UnknownRealtimeServerEventSessionUpdatedSession(json);
     }
-    throw FormatException("No variant matched for RealtimeServerEventSessionUpdatedSession");
+    throw FormatException(
+        "No variant matched for RealtimeServerEventSessionUpdatedSession");
   }
 }
 
-final class RealtimeServerEventSessionUpdatedSessionCreateResponseGA extends RealtimeServerEventSessionUpdatedSession {
+final class RealtimeServerEventSessionUpdatedSessionCreateResponseGA
+    extends RealtimeServerEventSessionUpdatedSession {
   final RealtimeSessionCreateResponseGA value;
   const RealtimeServerEventSessionUpdatedSessionCreateResponseGA(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RealtimeServerEventSessionUpdatedSessionTranscriptionCreateResponseGA
-  extends RealtimeServerEventSessionUpdatedSession {
+    extends RealtimeServerEventSessionUpdatedSession {
   final RealtimeTranscriptionSessionCreateResponseGA value;
-  const RealtimeServerEventSessionUpdatedSessionTranscriptionCreateResponseGA(this.value);
-  @override Object? toJson() => value.toJson();
+  const RealtimeServerEventSessionUpdatedSessionTranscriptionCreateResponseGA(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [RealtimeServerEventSessionUpdatedSession] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownRealtimeServerEventSessionUpdatedSession extends RealtimeServerEventSessionUpdatedSession {
+final class UnknownRealtimeServerEventSessionUpdatedSession
+    extends RealtimeServerEventSessionUpdatedSession {
   final Map<String, dynamic> raw;
   const UnknownRealtimeServerEventSessionUpdatedSession(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

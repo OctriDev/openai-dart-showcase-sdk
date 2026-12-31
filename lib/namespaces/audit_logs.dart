@@ -6,6 +6,7 @@ part of '../open_ai.dart';
 class AuditLogsNamespace {
   final ClientConfig _config;
   AuditLogsNamespace(ClientConfig config) : _config = config;
+
   /// List user actions and configuration changes within this organization.
   Future<ListAuditLogsResponse> list(
       {ListAuditLogsEffectiveAt? effectiveAt,
@@ -64,5 +65,4 @@ class AuditLogsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

@@ -8,18 +8,24 @@ part of 'shared_computer.dart';
 class ComputerToolCallOutputResource implements SdkJsonModel {
   /// The type of the computer tool call output. Always `computer_call_output`.
   final ComputerToolCallOutputType type;
+
   /// The ID of the computer tool call output.
   final String id;
+
   /// The ID of the computer tool call that produced the output.
   final String callId;
+
   /// The safety checks reported by the API that have been acknowledged by the
   /// developer.
   final List<ComputerCallSafetyCheckParam>? acknowledgedSafetyChecks;
+
   /// A computer screenshot image used with the computer use tool.
   final ComputerScreenshotImage output;
+
   /// The status of the message input. One of `in_progress`, `completed`, or
   /// `incomplete`. Populated when input items are returned via API.
   final ComputerCallOutputStatus status;
+
   /// The identifier of the actor that created the item.
   final String? createdBy;
 
@@ -51,51 +57,74 @@ class ComputerToolCallOutputResource implements SdkJsonModel {
     Object? output = sdkOmittedValue,
     Object? status = sdkOmittedValue,
     Object? createdBy = sdkOmittedValue,
-  }) => ComputerToolCallOutputResource(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ComputerToolCallOutputType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    callId: identical(callId, sdkOmittedValue) ? this.callId : callId as String,
-    acknowledgedSafetyChecks: identical(
-      acknowledgedSafetyChecks,
-      sdkOmittedValue,
-    ) ? this.acknowledgedSafetyChecks : acknowledgedSafetyChecks as List<ComputerCallSafetyCheckParam>?,
-    output: identical(output, sdkOmittedValue) ? this.output : output as ComputerScreenshotImage,
-    status: identical(status, sdkOmittedValue) ? this.status : status as ComputerCallOutputStatus,
-    createdBy: identical(createdBy, sdkOmittedValue) ? this.createdBy : createdBy as String?,
-  );
+  }) =>
+      ComputerToolCallOutputResource(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ComputerToolCallOutputType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        callId:
+            identical(callId, sdkOmittedValue) ? this.callId : callId as String,
+        acknowledgedSafetyChecks: identical(
+          acknowledgedSafetyChecks,
+          sdkOmittedValue,
+        )
+            ? this.acknowledgedSafetyChecks
+            : acknowledgedSafetyChecks as List<ComputerCallSafetyCheckParam>?,
+        output: identical(output, sdkOmittedValue)
+            ? this.output
+            : output as ComputerScreenshotImage,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as ComputerCallOutputStatus,
+        createdBy: identical(createdBy, sdkOmittedValue)
+            ? this.createdBy
+            : createdBy as String?,
+      );
 
   factory ComputerToolCallOutputResource.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ComputerToolCallOutputResource(
-    type: sdkRequired<ComputerToolCallOutputType>(
-      json['type'] != null ? ComputerToolCallOutputType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    callId: sdkRequired<String>(json['call_id'] as String?, 'call_id'),
-    acknowledgedSafetyChecks: (json['acknowledged_safety_checks'] as List?)?.map(
-      (e) => ComputerCallSafetyCheckParam.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    output: sdkRequired<ComputerScreenshotImage>(
-      json['output'] != null ? ComputerScreenshotImage.fromJson(json['output'] as Map<String, dynamic>) : null,
-      'output',
-    ),
-    status: sdkRequired<ComputerCallOutputStatus>(
-      json['status'] != null ? ComputerCallOutputStatus.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    createdBy: json['created_by'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          ComputerToolCallOutputResource(
+            type: sdkRequired<ComputerToolCallOutputType>(
+              json['type'] != null
+                  ? ComputerToolCallOutputType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            callId: sdkRequired<String>(json['call_id'] as String?, 'call_id'),
+            acknowledgedSafetyChecks:
+                (json['acknowledged_safety_checks'] as List?)
+                    ?.map((e) => ComputerCallSafetyCheckParam.fromJson(
+                        e as Map<String, dynamic>))
+                    .toList(),
+            output: sdkRequired<ComputerScreenshotImage>(
+              json['output'] != null
+                  ? ComputerScreenshotImage.fromJson(
+                      json['output'] as Map<String, dynamic>)
+                  : null,
+              'output',
+            ),
+            status: sdkRequired<ComputerCallOutputStatus>(
+              json['status'] != null
+                  ? ComputerCallOutputStatus.fromJson(json['status'] as String)
+                  : null,
+              'status',
+            ),
+            createdBy: json['created_by'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'call_id': callId,
-    if (
-      acknowledgedSafetyChecks case final value?
-    ) 'acknowledged_safety_checks': value.map((item) => item.toJson()).toList(),
-    'output': output.toJson(),
-    'status': status.toJson(),
-    if (createdBy case final value?) 'created_by': value,
-  };
+        'type': type.toJson(),
+        'id': id,
+        'call_id': callId,
+        if (acknowledgedSafetyChecks case final value?)
+          'acknowledged_safety_checks':
+              value.map((item) => item.toJson()).toList(),
+        'output': output.toJson(),
+        'status': status.toJson(),
+        if (createdBy case final value?) 'created_by': value,
+      };
 }

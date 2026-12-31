@@ -10,46 +10,60 @@ sealed class FunctionShellCallOutputOutcomeParam extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = FunctionShellCallOutputTimeoutOutcomeParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return FunctionShellCallOutputOutcomeParamTimeout(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return FunctionShellCallOutputOutcomeParamTimeout(value);
+        }
       } catch (_) {}
       try {
         final value = FunctionShellCallOutputExitOutcomeParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return FunctionShellCallOutputOutcomeParamExit(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return FunctionShellCallOutputOutcomeParamExit(value);
+        }
       } catch (_) {}
     }
     try {
       return FunctionShellCallOutputOutcomeParamTimeout(
-        FunctionShellCallOutputTimeoutOutcomeParam.fromJson(json as Map<String, dynamic>)
-      );
+          FunctionShellCallOutputTimeoutOutcomeParam.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return FunctionShellCallOutputOutcomeParamExit(
-        FunctionShellCallOutputExitOutcomeParam.fromJson(json as Map<String, dynamic>)
-      );
+          FunctionShellCallOutputExitOutcomeParam.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"timeout", "exit"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"timeout", "exit"}.contains(json["type"])) {
       return UnknownFunctionShellCallOutputOutcomeParam(json);
     }
-    throw FormatException("No variant matched for FunctionShellCallOutputOutcomeParam");
+    throw FormatException(
+        "No variant matched for FunctionShellCallOutputOutcomeParam");
   }
 }
 
-final class FunctionShellCallOutputOutcomeParamTimeout extends FunctionShellCallOutputOutcomeParam {
+final class FunctionShellCallOutputOutcomeParamTimeout
+    extends FunctionShellCallOutputOutcomeParam {
   final FunctionShellCallOutputTimeoutOutcomeParam value;
   const FunctionShellCallOutputOutcomeParamTimeout(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class FunctionShellCallOutputOutcomeParamExit extends FunctionShellCallOutputOutcomeParam {
+final class FunctionShellCallOutputOutcomeParamExit
+    extends FunctionShellCallOutputOutcomeParam {
   final FunctionShellCallOutputExitOutcomeParam value;
   const FunctionShellCallOutputOutcomeParamExit(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [FunctionShellCallOutputOutcomeParam] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownFunctionShellCallOutputOutcomeParam extends FunctionShellCallOutputOutcomeParam {
+final class UnknownFunctionShellCallOutputOutcomeParam
+    extends FunctionShellCallOutputOutcomeParam {
   final Map<String, dynamic> raw;
   const UnknownFunctionShellCallOutputOutcomeParam(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

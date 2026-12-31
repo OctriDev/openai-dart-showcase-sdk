@@ -8,18 +8,25 @@ part of 'images.dart';
 class ImageEditPartialImageEvent implements SdkJsonModel {
   /// The type of the event. Always `image_edit.partial_image`.
   final ImageEditPartialImageEventType type;
+
   /// Base64-encoded partial image data, suitable for rendering as an image.
   final String b64Json;
+
   /// The Unix timestamp when the event was created.
   final int createdAt;
+
   /// The image dimensions as a `WIDTHxHEIGHT` string, for example `1536x864`.
   final String size;
+
   /// The quality setting for the requested edited image.
   final ImageEditPartialImageEventQuality quality;
+
   /// The background setting for the requested edited image.
   final ImageEditPartialImageEventBackground background;
+
   /// The output format for the requested edited image.
   final ImageEditPartialImageEventOutputFormat outputFormat;
+
   /// 0-based index for the partial image (streaming).
   final int partialImageIndex;
 
@@ -54,57 +61,89 @@ class ImageEditPartialImageEvent implements SdkJsonModel {
     Object? background = sdkOmittedValue,
     Object? outputFormat = sdkOmittedValue,
     Object? partialImageIndex = sdkOmittedValue,
-  }) => ImageEditPartialImageEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ImageEditPartialImageEventType,
-    b64Json: identical(b64Json, sdkOmittedValue) ? this.b64Json : b64Json as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int,
-    size: identical(size, sdkOmittedValue) ? this.size : size as String,
-    quality: identical(quality, sdkOmittedValue) ? this.quality : quality as ImageEditPartialImageEventQuality,
-    background: identical(
-      background,
-      sdkOmittedValue,
-    ) ? this.background : background as ImageEditPartialImageEventBackground,
-    outputFormat: identical(
-      outputFormat,
-      sdkOmittedValue,
-    ) ? this.outputFormat : outputFormat as ImageEditPartialImageEventOutputFormat,
-    partialImageIndex: identical(partialImageIndex, sdkOmittedValue) ? this.partialImageIndex : partialImageIndex as int,
-  );
+  }) =>
+      ImageEditPartialImageEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ImageEditPartialImageEventType,
+        b64Json: identical(b64Json, sdkOmittedValue)
+            ? this.b64Json
+            : b64Json as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int,
+        size: identical(size, sdkOmittedValue) ? this.size : size as String,
+        quality: identical(quality, sdkOmittedValue)
+            ? this.quality
+            : quality as ImageEditPartialImageEventQuality,
+        background: identical(
+          background,
+          sdkOmittedValue,
+        )
+            ? this.background
+            : background as ImageEditPartialImageEventBackground,
+        outputFormat: identical(
+          outputFormat,
+          sdkOmittedValue,
+        )
+            ? this.outputFormat
+            : outputFormat as ImageEditPartialImageEventOutputFormat,
+        partialImageIndex: identical(partialImageIndex, sdkOmittedValue)
+            ? this.partialImageIndex
+            : partialImageIndex as int,
+      );
 
-  factory ImageEditPartialImageEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ImageEditPartialImageEvent(
-    type: sdkRequired<ImageEditPartialImageEventType>(
-      json['type'] != null ? ImageEditPartialImageEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    b64Json: sdkRequired<String>(json['b64_json'] as String?, 'b64_json'),
-    createdAt: sdkRequired<int>((json['created_at'] as num?)?.toInt(), 'created_at'),
-    size: sdkRequired<String>(json['size'] as String?, 'size'),
-    quality: sdkRequired<ImageEditPartialImageEventQuality>(
-      json['quality'] != null ? ImageEditPartialImageEventQuality.fromJson(json['quality'] as String) : null,
-      'quality',
-    ),
-    background: sdkRequired<ImageEditPartialImageEventBackground>(
-      json['background'] != null ? ImageEditPartialImageEventBackground.fromJson(json['background'] as String) : null,
-      'background',
-    ),
-    outputFormat: sdkRequired<ImageEditPartialImageEventOutputFormat>(
-      json['output_format'] != null
-        ? ImageEditPartialImageEventOutputFormat.fromJson(json['output_format'] as String)
-        : null,
-      'output_format',
-    ),
-    partialImageIndex: sdkRequired<int>((json['partial_image_index'] as num?)?.toInt(), 'partial_image_index'),
-  ), json);
+  factory ImageEditPartialImageEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ImageEditPartialImageEvent(
+            type: sdkRequired<ImageEditPartialImageEventType>(
+              json['type'] != null
+                  ? ImageEditPartialImageEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            b64Json:
+                sdkRequired<String>(json['b64_json'] as String?, 'b64_json'),
+            createdAt: sdkRequired<int>(
+                (json['created_at'] as num?)?.toInt(), 'created_at'),
+            size: sdkRequired<String>(json['size'] as String?, 'size'),
+            quality: sdkRequired<ImageEditPartialImageEventQuality>(
+              json['quality'] != null
+                  ? ImageEditPartialImageEventQuality.fromJson(
+                      json['quality'] as String)
+                  : null,
+              'quality',
+            ),
+            background: sdkRequired<ImageEditPartialImageEventBackground>(
+              json['background'] != null
+                  ? ImageEditPartialImageEventBackground.fromJson(
+                      json['background'] as String)
+                  : null,
+              'background',
+            ),
+            outputFormat: sdkRequired<ImageEditPartialImageEventOutputFormat>(
+              json['output_format'] != null
+                  ? ImageEditPartialImageEventOutputFormat.fromJson(
+                      json['output_format'] as String)
+                  : null,
+              'output_format',
+            ),
+            partialImageIndex: sdkRequired<int>(
+                (json['partial_image_index'] as num?)?.toInt(),
+                'partial_image_index'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'b64_json': b64Json,
-    'created_at': createdAt,
-    'size': size,
-    'quality': quality.toJson(),
-    'background': background.toJson(),
-    'output_format': outputFormat.toJson(),
-    'partial_image_index': partialImageIndex,
-  };
+        'type': type.toJson(),
+        'b64_json': b64Json,
+        'created_at': createdAt,
+        'size': size,
+        'quality': quality.toJson(),
+        'background': background.toJson(),
+        'output_format': outputFormat.toJson(),
+        'partial_image_index': partialImageIndex,
+      };
 }

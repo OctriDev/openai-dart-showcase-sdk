@@ -7,8 +7,14 @@ part of 'responses_beta_mcptool.dart';
 sealed class BetaMCPToolAllowedTools extends SdkUnion {
   const BetaMCPToolAllowedTools();
   factory BetaMCPToolAllowedTools.fromJson(Object? json) {
-    if (json is List) { return BetaMCPToolAllowedToolsList(json.map((item) => item as String).toList()); }
-    try { return BetaMCPToolAllowedToolsFilter(BetaMCPToolFilter.fromJson(json as Map<String, dynamic>)); } catch (_) {}
+    if (json is List) {
+      return BetaMCPToolAllowedToolsList(
+          json.map((item) => item as String).toList());
+    }
+    try {
+      return BetaMCPToolAllowedToolsFilter(
+          BetaMCPToolFilter.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
     throw FormatException("No variant matched for BetaMCPToolAllowedTools");
   }
 }
@@ -16,11 +22,13 @@ sealed class BetaMCPToolAllowedTools extends SdkUnion {
 final class BetaMCPToolAllowedToolsList extends BetaMCPToolAllowedTools {
   final List<String> value;
   const BetaMCPToolAllowedToolsList(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class BetaMCPToolAllowedToolsFilter extends BetaMCPToolAllowedTools {
   final BetaMCPToolFilter value;
   const BetaMCPToolAllowedToolsFilter(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

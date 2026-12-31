@@ -8,6 +8,7 @@ part of 'assistants_message.dart';
 class MessageDeltaContentTextObjectText implements SdkJsonModel {
   /// The data that makes up the text.
   final String? value;
+
   /// Optional array value serialized in the `annotations` wire field.
   final List<MessageDeltaContentTextObjectTextAnnotationsItem>? annotations;
 
@@ -21,39 +22,53 @@ class MessageDeltaContentTextObjectText implements SdkJsonModel {
   MessageDeltaContentTextObjectText _copyWith({
     Object? value = sdkOmittedValue,
     Object? annotations = sdkOmittedValue,
-  }) => MessageDeltaContentTextObjectText(
-    value: identical(value, sdkOmittedValue) ? this.value : value as String?,
-    annotations: identical(
-      annotations,
-      sdkOmittedValue,
-    ) ? this.annotations : annotations as List<MessageDeltaContentTextObjectTextAnnotationsItem>?,
-  );
+  }) =>
+      MessageDeltaContentTextObjectText(
+        value:
+            identical(value, sdkOmittedValue) ? this.value : value as String?,
+        annotations: identical(
+          annotations,
+          sdkOmittedValue,
+        )
+            ? this.annotations
+            : annotations
+                as List<MessageDeltaContentTextObjectTextAnnotationsItem>?,
+      );
 
-  factory MessageDeltaContentTextObjectText.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(MessageDeltaContentTextObjectText(
-    value: json['value'] as String?,
-    annotations: (json['annotations'] as List?)?.map(
-      (e) => MessageDeltaContentTextObjectTextAnnotationsItem.fromJson(e)
-    ).toList(),
-  ), json);
+  factory MessageDeltaContentTextObjectText.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MessageDeltaContentTextObjectText(
+            value: json['value'] as String?,
+            annotations: (json['annotations'] as List?)
+                ?.map((e) =>
+                    MessageDeltaContentTextObjectTextAnnotationsItem.fromJson(
+                        e))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (value case final value?) 'value': value,
-    if (annotations case final value?) 'annotations': value.map((item) => item.toJson()).toList(),
-  };
+        if (value case final value?) 'value': value,
+        if (annotations case final value?)
+          'annotations': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// The text content that is part of a message.
 class MessageDeltaContentTextObject implements SdkJsonModel {
   /// The index of the content part in the message.
   final int index;
+
   /// Always `text`.
   final MessageDeltaContentTextObjectType type;
+
   /// Optional object value serialized in the `text` wire field.
   final MessageDeltaContentTextObjectText? text;
 
-  const MessageDeltaContentTextObject({required this.index, required this.type, this.text});
+  const MessageDeltaContentTextObject(
+      {required this.index, required this.type, this.text});
 
   MessageDeltaContentTextObject Function({
     int index,
@@ -65,28 +80,39 @@ class MessageDeltaContentTextObject implements SdkJsonModel {
     Object? index = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? text = sdkOmittedValue,
-  }) => MessageDeltaContentTextObject(
-    index: identical(index, sdkOmittedValue) ? this.index : index as int,
-    type: identical(type, sdkOmittedValue) ? this.type : type as MessageDeltaContentTextObjectType,
-    text: identical(text, sdkOmittedValue) ? this.text : text as MessageDeltaContentTextObjectText?,
-  );
+  }) =>
+      MessageDeltaContentTextObject(
+        index: identical(index, sdkOmittedValue) ? this.index : index as int,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as MessageDeltaContentTextObjectType,
+        text: identical(text, sdkOmittedValue)
+            ? this.text
+            : text as MessageDeltaContentTextObjectText?,
+      );
 
   factory MessageDeltaContentTextObject.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(MessageDeltaContentTextObject(
-    index: sdkRequired<int>((json['index'] as num?)?.toInt(), 'index'),
-    type: sdkRequired<MessageDeltaContentTextObjectType>(
-      json['type'] != null ? MessageDeltaContentTextObjectType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    text: json['text'] != null
-      ? MessageDeltaContentTextObjectText.fromJson(json['text'] as Map<String, dynamic>)
-      : null,
-  ), json);
+      sdkKeepRawJson(
+          MessageDeltaContentTextObject(
+            index: sdkRequired<int>((json['index'] as num?)?.toInt(), 'index'),
+            type: sdkRequired<MessageDeltaContentTextObjectType>(
+              json['type'] != null
+                  ? MessageDeltaContentTextObjectType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            text: json['text'] != null
+                ? MessageDeltaContentTextObjectText.fromJson(
+                    json['text'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'index': index,
-    'type': type.toJson(),
-    if (text case final value?) 'text': value.toJson(),
-  };
+        'index': index,
+        'type': type.toJson(),
+        if (text case final value?) 'text': value.toJson(),
+      };
 }

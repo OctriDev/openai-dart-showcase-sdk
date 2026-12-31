@@ -26,7 +26,8 @@ import 'methods/certificates.dart' as certificates_methods;
 import 'methods/usage.dart' as usage_methods;
 import 'methods/data_retention.dart' as data_retention_methods;
 import 'methods/groups.dart' as groups_methods;
-import 'methods/group_organization_role_assignments.dart' as group_organization_role_assignments_methods;
+import 'methods/group_organization_role_assignments.dart'
+    as group_organization_role_assignments_methods;
 import 'methods/group_users.dart' as group_users_methods;
 import 'methods/invites.dart' as invites_methods;
 import 'methods/projects.dart' as projects_methods;
@@ -35,9 +36,12 @@ import 'methods/hosted_tools.dart' as hosted_tools_methods;
 import 'methods/spend_alerts.dart' as spend_alerts_methods;
 import 'methods/roles.dart' as roles_methods;
 import 'methods/users.dart' as users_methods;
-import 'methods/user_organization_role_assignments.dart' as user_organization_role_assignments_methods;
-import 'methods/project_group_role_assignments.dart' as project_group_role_assignments_methods;
-import 'methods/project_user_role_assignments.dart' as project_user_role_assignments_methods;
+import 'methods/user_organization_role_assignments.dart'
+    as user_organization_role_assignments_methods;
+import 'methods/project_group_role_assignments.dart'
+    as project_group_role_assignments_methods;
+import 'methods/project_user_role_assignments.dart'
+    as project_user_role_assignments_methods;
 import 'methods/realtime.dart' as realtime_methods;
 import 'methods/responses.dart' as responses_methods;
 import 'methods/uploads.dart' as uploads_methods;
@@ -45,7 +49,8 @@ import 'methods/vector_stores.dart' as vector_stores_methods;
 import 'methods/safety.dart' as safety_methods;
 import 'methods/external_storage.dart' as external_storage_methods;
 import 'methods/spend_limits.dart' as spend_limits_methods;
-import 'methods/content_provenance_checks.dart' as content_provenance_checks_methods;
+import 'methods/content_provenance_checks.dart'
+    as content_provenance_checks_methods;
 import 'methods/videos.dart' as videos_methods;
 import 'methods/skills.dart' as skills_methods;
 import 'methods/chatkit.dart' as chatkit_methods;
@@ -128,7 +133,8 @@ class OpenAI {
   late final UsageNamespace usage;
   late final DataRetentionNamespace dataRetention;
   late final GroupsNamespace groups;
-  late final GroupOrganizationRoleAssignmentsNamespace groupOrganizationRoleAssignments;
+  late final GroupOrganizationRoleAssignmentsNamespace
+      groupOrganizationRoleAssignments;
   late final GroupUsersNamespace groupUsers;
   late final InvitesNamespace invites;
   late final ProjectsNamespace projects;
@@ -137,7 +143,8 @@ class OpenAI {
   late final SpendAlertsNamespace spendAlerts;
   late final RolesNamespace roles;
   late final UsersNamespace users;
-  late final UserOrganizationRoleAssignmentsNamespace userOrganizationRoleAssignments;
+  late final UserOrganizationRoleAssignmentsNamespace
+      userOrganizationRoleAssignments;
   late final ProjectGroupRoleAssignmentsNamespace projectGroupRoleAssignments;
   late final ProjectUserRoleAssignmentsNamespace projectUserRoleAssignments;
   late final RealtimeNamespace realtime;
@@ -178,7 +185,8 @@ class OpenAI {
     usage = UsageNamespace(config);
     dataRetention = DataRetentionNamespace(config);
     groups = GroupsNamespace(config);
-    groupOrganizationRoleAssignments = GroupOrganizationRoleAssignmentsNamespace(config);
+    groupOrganizationRoleAssignments =
+        GroupOrganizationRoleAssignmentsNamespace(config);
     groupUsers = GroupUsersNamespace(config);
     invites = InvitesNamespace(config);
     projects = ProjectsNamespace(config);
@@ -187,7 +195,8 @@ class OpenAI {
     spendAlerts = SpendAlertsNamespace(config);
     roles = RolesNamespace(config);
     users = UsersNamespace(config);
-    userOrganizationRoleAssignments = UserOrganizationRoleAssignmentsNamespace(config);
+    userOrganizationRoleAssignments =
+        UserOrganizationRoleAssignmentsNamespace(config);
     projectGroupRoleAssignments = ProjectGroupRoleAssignmentsNamespace(config);
     projectUserRoleAssignments = ProjectUserRoleAssignmentsNamespace(config);
     realtime = RealtimeNamespace(config);
@@ -234,5 +243,4 @@ class OpenAI {
     logging.enabled = enabled ?? true;
     return logging;
   }
-
 }

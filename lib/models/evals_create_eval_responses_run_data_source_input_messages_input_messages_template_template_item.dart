@@ -6,9 +6,10 @@ part of 'evals_create.dart';
 // evals_create domain models
 /// Required object value serialized in the `template[]` wire field.
 class CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItemChatMessage
-  implements SdkJsonModel {
+    implements SdkJsonModel {
   /// The role of the message (e.g. "system", "assistant", "user").
   final String role;
+
   /// The content of the message.
   final String content;
 
@@ -17,75 +18,92 @@ class CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplate
     required this.content,
   });
 
-  CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItemChatMessage Function({
+  CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItemChatMessage
+      Function({
     String role,
     String content,
   }) get copyWith => _copyWith;
 
-  CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItemChatMessage _copyWith({
+  CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItemChatMessage
+      _copyWith({
     Object? role = sdkOmittedValue,
     Object? content = sdkOmittedValue,
-  }) => CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItemChatMessage(
-    role: identical(role, sdkOmittedValue) ? this.role : role as String,
-    content: identical(content, sdkOmittedValue) ? this.content : content as String,
-  );
+  }) =>
+          CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItemChatMessage(
+            role: identical(role, sdkOmittedValue) ? this.role : role as String,
+            content: identical(content, sdkOmittedValue)
+                ? this.content
+                : content as String,
+          );
 
-  factory CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItemChatMessage.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItemChatMessage(
-    role: sdkRequired<String>(json['role'] as String?, 'role'),
-    content: sdkRequired<String>(json['content'] as String?, 'content'),
-  ), json);
+  factory CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItemChatMessage.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItemChatMessage(
+            role: sdkRequired<String>(json['role'] as String?, 'role'),
+            content: sdkRequired<String>(json['content'] as String?, 'content'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'role': role,
-    'content': content,
-  };
+        'role': role,
+        'content': content,
+      };
 }
 
-sealed class CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItem extends SdkUnion {
+sealed class CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItem
+    extends SdkUnion {
   const CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItem();
-  factory CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItem.fromJson(Object? json) {
+  factory CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItem.fromJson(
+      Object? json) {
     if (json is Map<String, dynamic>) {
       try {
-        final value = CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItemChatMessage.fromJson(json);
+        final value =
+            CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItemChatMessage
+                .fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItemChatMessageModel(value);
+          return CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItemChatMessageModel(
+              value);
         }
       } catch (_) {}
       try {
         final value = EvalItem.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItemEvalItem(value);
+          return CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItemEvalItem(
+              value);
         }
       } catch (_) {}
     }
     try {
       return CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItemChatMessageModel(
-        CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItemChatMessage.fromJson(json as Map<String, dynamic>)
-      );
+          CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItemChatMessage
+              .fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItemEvalItem(
-        EvalItem.fromJson(json as Map<String, dynamic>)
-      );
+          EvalItem.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     throw FormatException(
-      "No variant matched for CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItem"
-    );
+        "No variant matched for CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItem");
   }
 }
 
 final class CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItemChatMessageModel
-  extends CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItem {
-  final CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItemChatMessage value;
-  const CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItemChatMessageModel(this.value);
-  @override Object? toJson() => value.toJson();
+    extends CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItem {
+  final CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItemChatMessage
+      value;
+  const CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItemChatMessageModel(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItemEvalItem
-  extends CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItem {
+    extends CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItem {
   final EvalItem value;
-  const CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItemEvalItem(this.value);
-  @override Object? toJson() => value.toJson();
+  const CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItemEvalItem(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }

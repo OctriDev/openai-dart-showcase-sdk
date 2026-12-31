@@ -11,22 +11,31 @@ class AgentToolConfigParamToolSearch implements SdkJsonModel {
 
   const AgentToolConfigParamToolSearch({required this.type});
 
-  AgentToolConfigParamToolSearch Function({AgentToolConfigParamToolSearchType type}) get copyWith => _copyWith;
+  AgentToolConfigParamToolSearch Function(
+      {AgentToolConfigParamToolSearchType type}) get copyWith => _copyWith;
 
-  AgentToolConfigParamToolSearch _copyWith({Object? type = sdkOmittedValue}) => AgentToolConfigParamToolSearch(
-    type: identical(type, sdkOmittedValue) ? this.type : type as AgentToolConfigParamToolSearchType,
-  );
+  AgentToolConfigParamToolSearch _copyWith({Object? type = sdkOmittedValue}) =>
+      AgentToolConfigParamToolSearch(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as AgentToolConfigParamToolSearchType,
+      );
 
   factory AgentToolConfigParamToolSearch.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentToolConfigParamToolSearch(
-    type: sdkRequired<AgentToolConfigParamToolSearchType>(
-      json['type'] != null ? AgentToolConfigParamToolSearchType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          AgentToolConfigParamToolSearch(
+            type: sdkRequired<AgentToolConfigParamToolSearchType>(
+              json['type'] != null
+                  ? AgentToolConfigParamToolSearchType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

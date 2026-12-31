@@ -10,85 +10,105 @@ sealed class BetaPromptCacheDiagnostics extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = BetaPromptCacheMissDiagnosticsBody.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaPromptCacheDiagnosticsMissBody(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaPromptCacheDiagnosticsMissBody(value);
+        }
       } catch (_) {}
       try {
         final value = BetaPromptCacheHitDiagnosticsBody.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaPromptCacheDiagnosticsHitBody(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaPromptCacheDiagnosticsHitBody(value);
+        }
       } catch (_) {}
       try {
-        final value = BetaPromptCacheComparisonResponseNotFoundDiagnosticsBody.fromJson(json);
+        final value =
+            BetaPromptCacheComparisonResponseNotFoundDiagnosticsBody.fromJson(
+                json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaPromptCacheDiagnosticsComparisonResponseNotFoundBody(value);
+          return BetaPromptCacheDiagnosticsComparisonResponseNotFoundBody(
+              value);
         }
       } catch (_) {}
       try {
         final value = BetaPromptCacheUnavailableDiagnosticsBody.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaPromptCacheDiagnosticsUnavailableBody(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaPromptCacheDiagnosticsUnavailableBody(value);
+        }
       } catch (_) {}
     }
     try {
       return BetaPromptCacheDiagnosticsMissBody(
-        BetaPromptCacheMissDiagnosticsBody.fromJson(json as Map<String, dynamic>)
-      );
+          BetaPromptCacheMissDiagnosticsBody.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaPromptCacheDiagnosticsHitBody(
-        BetaPromptCacheHitDiagnosticsBody.fromJson(json as Map<String, dynamic>)
-      );
+          BetaPromptCacheHitDiagnosticsBody.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaPromptCacheDiagnosticsComparisonResponseNotFoundBody(
-        BetaPromptCacheComparisonResponseNotFoundDiagnosticsBody.fromJson(json as Map<String, dynamic>)
-      );
+          BetaPromptCacheComparisonResponseNotFoundDiagnosticsBody.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaPromptCacheDiagnosticsUnavailableBody(
-        BetaPromptCacheUnavailableDiagnosticsBody.fromJson(json as Map<String, dynamic>)
-      );
+          BetaPromptCacheUnavailableDiagnosticsBody.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "cache_miss",
-        "cache_hit",
-        "comparison_response_not_found",
-        "unavailable",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "cache_miss",
+          "cache_hit",
+          "comparison_response_not_found",
+          "unavailable",
+        }.contains(json["type"])) {
       return UnknownBetaPromptCacheDiagnostics(json);
     }
     throw FormatException("No variant matched for BetaPromptCacheDiagnostics");
   }
 }
 
-final class BetaPromptCacheDiagnosticsMissBody extends BetaPromptCacheDiagnostics {
+final class BetaPromptCacheDiagnosticsMissBody
+    extends BetaPromptCacheDiagnostics {
   final BetaPromptCacheMissDiagnosticsBody value;
   const BetaPromptCacheDiagnosticsMissBody(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaPromptCacheDiagnosticsHitBody extends BetaPromptCacheDiagnostics {
+final class BetaPromptCacheDiagnosticsHitBody
+    extends BetaPromptCacheDiagnostics {
   final BetaPromptCacheHitDiagnosticsBody value;
   const BetaPromptCacheDiagnosticsHitBody(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaPromptCacheDiagnosticsComparisonResponseNotFoundBody extends BetaPromptCacheDiagnostics {
+final class BetaPromptCacheDiagnosticsComparisonResponseNotFoundBody
+    extends BetaPromptCacheDiagnostics {
   final BetaPromptCacheComparisonResponseNotFoundDiagnosticsBody value;
   const BetaPromptCacheDiagnosticsComparisonResponseNotFoundBody(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaPromptCacheDiagnosticsUnavailableBody extends BetaPromptCacheDiagnostics {
+final class BetaPromptCacheDiagnosticsUnavailableBody
+    extends BetaPromptCacheDiagnostics {
   final BetaPromptCacheUnavailableDiagnosticsBody value;
   const BetaPromptCacheDiagnosticsUnavailableBody(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaPromptCacheDiagnostics] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaPromptCacheDiagnostics extends BetaPromptCacheDiagnostics {
+final class UnknownBetaPromptCacheDiagnostics
+    extends BetaPromptCacheDiagnostics {
   final Map<String, dynamic> raw;
   const UnknownBetaPromptCacheDiagnostics(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

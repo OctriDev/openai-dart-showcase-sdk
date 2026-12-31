@@ -9,7 +9,8 @@ class DeleteAdminApiKeysResponse implements SdkJsonModel {
   final DeleteAdminApiKeysResponseObject object;
   final bool deleted;
 
-  const DeleteAdminApiKeysResponse({required this.id, required this.object, required this.deleted});
+  const DeleteAdminApiKeysResponse(
+      {required this.id, required this.object, required this.deleted});
 
   DeleteAdminApiKeysResponse Function({
     String id,
@@ -21,69 +22,88 @@ class DeleteAdminApiKeysResponse implements SdkJsonModel {
     Object? id = sdkOmittedValue,
     Object? object = sdkOmittedValue,
     Object? deleted = sdkOmittedValue,
-  }) => DeleteAdminApiKeysResponse(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    object: identical(object, sdkOmittedValue) ? this.object : object as DeleteAdminApiKeysResponseObject,
-    deleted: identical(deleted, sdkOmittedValue) ? this.deleted : deleted as bool,
-  );
+  }) =>
+      DeleteAdminApiKeysResponse(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as DeleteAdminApiKeysResponseObject,
+        deleted: identical(deleted, sdkOmittedValue)
+            ? this.deleted
+            : deleted as bool,
+      );
 
-  factory DeleteAdminApiKeysResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DeleteAdminApiKeysResponse(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    object: sdkRequired<DeleteAdminApiKeysResponseObject>(
-      json['object'] != null ? DeleteAdminApiKeysResponseObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    deleted: sdkRequired<bool>(json['deleted'] as bool?, 'deleted'),
-  ), json);
+  factory DeleteAdminApiKeysResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DeleteAdminApiKeysResponse(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            object: sdkRequired<DeleteAdminApiKeysResponseObject>(
+              json['object'] != null
+                  ? DeleteAdminApiKeysResponseObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            deleted: sdkRequired<bool>(json['deleted'] as bool?, 'deleted'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'object': object.toJson(),
-    'deleted': deleted,
-  };
+        'id': id,
+        'object': object.toJson(),
+        'deleted': deleted,
+      };
 }
 
 class ListAuditLogsEffectiveAt implements SdkJsonModel {
   /// Return only events whose `effective_at` (Unix seconds) is greater than this value.
   final int? gt;
+
   /// Return only events whose `effective_at` (Unix seconds) is greater than or equal to this value.
   final int? gte;
+
   /// Return only events whose `effective_at` (Unix seconds) is less than this value.
   final int? lt;
+
   /// Return only events whose `effective_at` (Unix seconds) is less than or equal to this value.
   final int? lte;
 
   const ListAuditLogsEffectiveAt({this.gt, this.gte, this.lt, this.lte});
 
-  ListAuditLogsEffectiveAt Function({int? gt, int? gte, int? lt, int? lte}) get copyWith => _copyWith;
+  ListAuditLogsEffectiveAt Function({int? gt, int? gte, int? lt, int? lte})
+      get copyWith => _copyWith;
 
   ListAuditLogsEffectiveAt _copyWith({
     Object? gt = sdkOmittedValue,
     Object? gte = sdkOmittedValue,
     Object? lt = sdkOmittedValue,
     Object? lte = sdkOmittedValue,
-  }) => ListAuditLogsEffectiveAt(
-    gt: identical(gt, sdkOmittedValue) ? this.gt : gt as int?,
-    gte: identical(gte, sdkOmittedValue) ? this.gte : gte as int?,
-    lt: identical(lt, sdkOmittedValue) ? this.lt : lt as int?,
-    lte: identical(lte, sdkOmittedValue) ? this.lte : lte as int?,
-  );
+  }) =>
+      ListAuditLogsEffectiveAt(
+        gt: identical(gt, sdkOmittedValue) ? this.gt : gt as int?,
+        gte: identical(gte, sdkOmittedValue) ? this.gte : gte as int?,
+        lt: identical(lt, sdkOmittedValue) ? this.lt : lt as int?,
+        lte: identical(lte, sdkOmittedValue) ? this.lte : lte as int?,
+      );
 
-  factory ListAuditLogsEffectiveAt.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ListAuditLogsEffectiveAt(
-    gt: (json['gt'] as num?)?.toInt(),
-    gte: (json['gte'] as num?)?.toInt(),
-    lt: (json['lt'] as num?)?.toInt(),
-    lte: (json['lte'] as num?)?.toInt(),
-  ), json);
+  factory ListAuditLogsEffectiveAt.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListAuditLogsEffectiveAt(
+            gt: (json['gt'] as num?)?.toInt(),
+            gte: (json['gte'] as num?)?.toInt(),
+            lt: (json['lt'] as num?)?.toInt(),
+            lte: (json['lte'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (gt case final value?) 'gt': value,
-    if (gte case final value?) 'gte': value,
-    if (lt case final value?) 'lt': value,
-    if (lte case final value?) 'lte': value,
-  };
+        if (gt case final value?) 'gt': value,
+        if (gte case final value?) 'gte': value,
+        if (lt case final value?) 'lt': value,
+        if (lte case final value?) 'lte': value,
+      };
 }
 
 /// The request body: one of the values the operation accepts, each sent as its media type.
@@ -91,12 +111,13 @@ class CreateRealtimeCallBody {
   const CreateRealtimeCallBody._(this.value, this.mediaType);
 
   /// Sent as `multipart/form-data`.
-  CreateRealtimeCallBody.realtimeCallCreateRequest(RealtimeCallCreateRequest value)
-    : this._(SdkFormValue(value, const {}), 'multipart/form-data');
+  CreateRealtimeCallBody.realtimeCallCreateRequest(
+      RealtimeCallCreateRequest value)
+      : this._(SdkFormValue(value, const {}), 'multipart/form-data');
 
   /// Sent as `application/sdp`.
   CreateRealtimeCallBody.bytes(List<int> value)
-    : this._(value, 'application/sdp');
+      : this._(value, 'application/sdp');
 
   /// The value sent, in its wire form.
   final Object value;
@@ -110,7 +131,8 @@ class DeleteResponseResponse implements SdkJsonModel {
   final bool deleted;
   final String id;
 
-  const DeleteResponseResponse({required this.object, required this.deleted, required this.id});
+  const DeleteResponseResponse(
+      {required this.object, required this.deleted, required this.id});
 
   DeleteResponseResponse Function({
     DeleteResponseResponseObject object,
@@ -122,27 +144,38 @@ class DeleteResponseResponse implements SdkJsonModel {
     Object? object = sdkOmittedValue,
     Object? deleted = sdkOmittedValue,
     Object? id = sdkOmittedValue,
-  }) => DeleteResponseResponse(
-    object: identical(object, sdkOmittedValue) ? this.object : object as DeleteResponseResponseObject,
-    deleted: identical(deleted, sdkOmittedValue) ? this.deleted : deleted as bool,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-  );
+  }) =>
+      DeleteResponseResponse(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as DeleteResponseResponseObject,
+        deleted: identical(deleted, sdkOmittedValue)
+            ? this.deleted
+            : deleted as bool,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+      );
 
-  factory DeleteResponseResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DeleteResponseResponse(
-    object: sdkRequired<DeleteResponseResponseObject>(
-      json['object'] != null ? DeleteResponseResponseObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    deleted: sdkRequired<bool>(json['deleted'] as bool?, 'deleted'),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-  ), json);
+  factory DeleteResponseResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DeleteResponseResponse(
+            object: sdkRequired<DeleteResponseResponseObject>(
+              json['object'] != null
+                  ? DeleteResponseResponseObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            deleted: sdkRequired<bool>(json['deleted'] as bool?, 'deleted'),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'deleted': deleted,
-    'id': id,
-  };
+        'object': object.toJson(),
+        'deleted': deleted,
+        'id': id,
+      };
 }
 
 class BetaDeleteResponseResponse implements SdkJsonModel {
@@ -150,7 +183,8 @@ class BetaDeleteResponseResponse implements SdkJsonModel {
   final bool deleted;
   final String id;
 
-  const BetaDeleteResponseResponse({required this.object, required this.deleted, required this.id});
+  const BetaDeleteResponseResponse(
+      {required this.object, required this.deleted, required this.id});
 
   BetaDeleteResponseResponse Function({
     BetaDeleteResponseResponseObject object,
@@ -162,27 +196,38 @@ class BetaDeleteResponseResponse implements SdkJsonModel {
     Object? object = sdkOmittedValue,
     Object? deleted = sdkOmittedValue,
     Object? id = sdkOmittedValue,
-  }) => BetaDeleteResponseResponse(
-    object: identical(object, sdkOmittedValue) ? this.object : object as BetaDeleteResponseResponseObject,
-    deleted: identical(deleted, sdkOmittedValue) ? this.deleted : deleted as bool,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-  );
+  }) =>
+      BetaDeleteResponseResponse(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as BetaDeleteResponseResponseObject,
+        deleted: identical(deleted, sdkOmittedValue)
+            ? this.deleted
+            : deleted as bool,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+      );
 
-  factory BetaDeleteResponseResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaDeleteResponseResponse(
-    object: sdkRequired<BetaDeleteResponseResponseObject>(
-      json['object'] != null ? BetaDeleteResponseResponseObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    deleted: sdkRequired<bool>(json['deleted'] as bool?, 'deleted'),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-  ), json);
+  factory BetaDeleteResponseResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaDeleteResponseResponse(
+            object: sdkRequired<BetaDeleteResponseResponseObject>(
+              json['object'] != null
+                  ? BetaDeleteResponseResponseObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            deleted: sdkRequired<bool>(json['deleted'] as bool?, 'deleted'),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'deleted': deleted,
-    'id': id,
-  };
+        'object': object.toJson(),
+        'deleted': deleted,
+        'id': id,
+      };
 }
 
 /// The request body: one of the values the operation accepts, each sent as its media type.
@@ -191,11 +236,11 @@ class CreateVideoBody {
 
   /// Sent as `application/json`.
   CreateVideoBody.createVideoJsonBody(CreateVideoJsonBody value)
-    : this._(value, 'application/json');
+      : this._(value, 'application/json');
 
   /// Sent as `multipart/form-data`.
   CreateVideoBody.createVideoMultipartBody(CreateVideoMultipartBody value)
-    : this._(SdkFormValue(value, const {}), 'multipart/form-data');
+      : this._(SdkFormValue(value, const {}), 'multipart/form-data');
 
   /// The value sent, in its wire form.
   final Object value;
@@ -210,11 +255,12 @@ class CreateVideoEditBody {
 
   /// Sent as `application/json`.
   CreateVideoEditBody.createVideoEditJsonBody(CreateVideoEditJsonBody value)
-    : this._(value, 'application/json');
+      : this._(value, 'application/json');
 
   /// Sent as `multipart/form-data`.
-  CreateVideoEditBody.createVideoEditMultipartBody(CreateVideoEditMultipartBody value)
-    : this._(SdkFormValue(value, const {}), 'multipart/form-data');
+  CreateVideoEditBody.createVideoEditMultipartBody(
+      CreateVideoEditMultipartBody value)
+      : this._(SdkFormValue(value, const {}), 'multipart/form-data');
 
   /// The value sent, in its wire form.
   final Object value;
@@ -228,12 +274,14 @@ class CreateVideoExtendBody {
   const CreateVideoExtendBody._(this.value, this.mediaType);
 
   /// Sent as `application/json`.
-  CreateVideoExtendBody.createVideoExtendJsonBody(CreateVideoExtendJsonBody value)
-    : this._(value, 'application/json');
+  CreateVideoExtendBody.createVideoExtendJsonBody(
+      CreateVideoExtendJsonBody value)
+      : this._(value, 'application/json');
 
   /// Sent as `multipart/form-data`.
-  CreateVideoExtendBody.createVideoExtendMultipartBody(CreateVideoExtendMultipartBody value)
-    : this._(SdkFormValue(value, const {}), 'multipart/form-data');
+  CreateVideoExtendBody.createVideoExtendMultipartBody(
+      CreateVideoExtendMultipartBody value)
+      : this._(SdkFormValue(value, const {}), 'multipart/form-data');
 
   /// The value sent, in its wire form.
   final Object value;
@@ -246,13 +294,17 @@ class CreateVideoExtendBody {
 class ListAgentSessionSubagentsResponse implements SdkJsonModel {
   /// The object type, which is always `list`.
   final ListAgentSessionSubagentsResponseObject object;
+
   /// The resources returned in this page, in the requested sort order.
   final List<SubagentResource> data;
+
   /// The ID of the first resource in `data`, or `null` if the page is empty.
   final String? firstId;
+
   /// The ID of the last resource in `data`, or `null` if the page is empty. Pass this as `after` with the same order
   /// and filters.
   final String? lastId;
+
   /// Whether there are more resources to retrieve after this page.
   final bool hasMore;
 
@@ -278,35 +330,55 @@ class ListAgentSessionSubagentsResponse implements SdkJsonModel {
     Object? firstId = sdkOmittedValue,
     Object? lastId = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
-  }) => ListAgentSessionSubagentsResponse(
-    object: identical(object, sdkOmittedValue) ? this.object : object as ListAgentSessionSubagentsResponseObject,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<SubagentResource>,
-    firstId: identical(firstId, sdkOmittedValue) ? this.firstId : firstId as String?,
-    lastId: identical(lastId, sdkOmittedValue) ? this.lastId : lastId as String?,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool,
-  );
+  }) =>
+      ListAgentSessionSubagentsResponse(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as ListAgentSessionSubagentsResponseObject,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<SubagentResource>,
+        firstId: identical(firstId, sdkOmittedValue)
+            ? this.firstId
+            : firstId as String?,
+        lastId: identical(lastId, sdkOmittedValue)
+            ? this.lastId
+            : lastId as String?,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool,
+      );
 
-  factory ListAgentSessionSubagentsResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListAgentSessionSubagentsResponse(
-    object: sdkRequired<ListAgentSessionSubagentsResponseObject>(
-      json['object'] != null ? ListAgentSessionSubagentsResponseObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    data: sdkRequired<List<SubagentResource>>(
-      (json['data'] as List?)?.map((e) => SubagentResource.fromJson(e as Map<String, dynamic>)).toList(),
-      'data',
-    ),
-    firstId: json['first_id'] as String?,
-    lastId: json['last_id'] as String?,
-    hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
-  ), json);
+  factory ListAgentSessionSubagentsResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListAgentSessionSubagentsResponse(
+            object: sdkRequired<ListAgentSessionSubagentsResponseObject>(
+              json['object'] != null
+                  ? ListAgentSessionSubagentsResponseObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            data: sdkRequired<List<SubagentResource>>(
+              (json['data'] as List?)
+                  ?.map((e) =>
+                      SubagentResource.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'data',
+            ),
+            firstId: json['first_id'] as String?,
+            lastId: json['last_id'] as String?,
+            hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'data': data.map((item) => item.toJson()).toList(),
-    'first_id': firstId,
-    'last_id': lastId,
-    'has_more': hasMore,
-  };
+        'object': object.toJson(),
+        'data': data.map((item) => item.toJson()).toList(),
+        'first_id': firstId,
+        'last_id': lastId,
+        'has_more': hasMore,
+      };
 }

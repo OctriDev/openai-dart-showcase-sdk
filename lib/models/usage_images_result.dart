@@ -8,20 +8,28 @@ part of 'usage.dart';
 class UsageImagesResult implements SdkJsonModel {
   /// Required enumerated value serialized in the `object` wire field.
   final UsageImagesResultObject object;
+
   /// The number of images processed.
   final int images;
+
   /// The count of requests made to the model.
   final int numModelRequests;
+
   /// Optional `string` value serialized in the `source` wire field.
   final String? source;
+
   /// Optional `string` value serialized in the `size` wire field.
   final String? size;
+
   /// Optional `string` value serialized in the `project_id` wire field.
   final String? projectId;
+
   /// Optional `string` value serialized in the `user_id` wire field.
   final String? userId;
+
   /// Optional `string` value serialized in the `api_key_id` wire field.
   final String? apiKeyId;
+
   /// Optional `string` value serialized in the `model` wire field.
   final String? model;
 
@@ -59,43 +67,66 @@ class UsageImagesResult implements SdkJsonModel {
     Object? userId = sdkOmittedValue,
     Object? apiKeyId = sdkOmittedValue,
     Object? model = sdkOmittedValue,
-  }) => UsageImagesResult(
-    object: identical(object, sdkOmittedValue) ? this.object : object as UsageImagesResultObject,
-    images: identical(images, sdkOmittedValue) ? this.images : images as int,
-    numModelRequests: identical(numModelRequests, sdkOmittedValue) ? this.numModelRequests : numModelRequests as int,
-    source: identical(source, sdkOmittedValue) ? this.source : source as String?,
-    size: identical(size, sdkOmittedValue) ? this.size : size as String?,
-    projectId: identical(projectId, sdkOmittedValue) ? this.projectId : projectId as String?,
-    userId: identical(userId, sdkOmittedValue) ? this.userId : userId as String?,
-    apiKeyId: identical(apiKeyId, sdkOmittedValue) ? this.apiKeyId : apiKeyId as String?,
-    model: identical(model, sdkOmittedValue) ? this.model : model as String?,
-  );
+  }) =>
+      UsageImagesResult(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as UsageImagesResultObject,
+        images:
+            identical(images, sdkOmittedValue) ? this.images : images as int,
+        numModelRequests: identical(numModelRequests, sdkOmittedValue)
+            ? this.numModelRequests
+            : numModelRequests as int,
+        source: identical(source, sdkOmittedValue)
+            ? this.source
+            : source as String?,
+        size: identical(size, sdkOmittedValue) ? this.size : size as String?,
+        projectId: identical(projectId, sdkOmittedValue)
+            ? this.projectId
+            : projectId as String?,
+        userId: identical(userId, sdkOmittedValue)
+            ? this.userId
+            : userId as String?,
+        apiKeyId: identical(apiKeyId, sdkOmittedValue)
+            ? this.apiKeyId
+            : apiKeyId as String?,
+        model:
+            identical(model, sdkOmittedValue) ? this.model : model as String?,
+      );
 
-  factory UsageImagesResult.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(UsageImagesResult(
-    object: sdkRequired<UsageImagesResultObject>(
-      json['object'] != null ? UsageImagesResultObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    images: sdkRequired<int>((json['images'] as num?)?.toInt(), 'images'),
-    numModelRequests: sdkRequired<int>((json['num_model_requests'] as num?)?.toInt(), 'num_model_requests'),
-    source: json['source'] as String?,
-    size: json['size'] as String?,
-    projectId: json['project_id'] as String?,
-    userId: json['user_id'] as String?,
-    apiKeyId: json['api_key_id'] as String?,
-    model: json['model'] as String?,
-  ), json);
+  factory UsageImagesResult.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UsageImagesResult(
+            object: sdkRequired<UsageImagesResultObject>(
+              json['object'] != null
+                  ? UsageImagesResultObject.fromJson(json['object'] as String)
+                  : null,
+              'object',
+            ),
+            images:
+                sdkRequired<int>((json['images'] as num?)?.toInt(), 'images'),
+            numModelRequests: sdkRequired<int>(
+                (json['num_model_requests'] as num?)?.toInt(),
+                'num_model_requests'),
+            source: json['source'] as String?,
+            size: json['size'] as String?,
+            projectId: json['project_id'] as String?,
+            userId: json['user_id'] as String?,
+            apiKeyId: json['api_key_id'] as String?,
+            model: json['model'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'images': images,
-    'num_model_requests': numModelRequests,
-    if (source case final value?) 'source': value,
-    if (size case final value?) 'size': value,
-    if (projectId case final value?) 'project_id': value,
-    if (userId case final value?) 'user_id': value,
-    if (apiKeyId case final value?) 'api_key_id': value,
-    if (model case final value?) 'model': value,
-  };
+        'object': object.toJson(),
+        'images': images,
+        'num_model_requests': numModelRequests,
+        if (source case final value?) 'source': value,
+        if (size case final value?) 'size': value,
+        if (projectId case final value?) 'project_id': value,
+        if (userId case final value?) 'user_id': value,
+        if (apiKeyId case final value?) 'api_key_id': value,
+        if (model case final value?) 'model': value,
+      };
 }

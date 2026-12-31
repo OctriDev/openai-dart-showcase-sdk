@@ -9,24 +9,30 @@ sealed class CreateTranscriptionRequestChunkingStrategy extends SdkUnion {
   factory CreateTranscriptionRequestChunkingStrategy.fromJson(Object? json) {
     try {
       return CreateTranscriptionRequestChunkingStrategyAutoModel(
-        CreateTranscriptionRequestChunkingStrategyAuto.fromJson(json as String)
-      );
+          CreateTranscriptionRequestChunkingStrategyAuto.fromJson(
+              json as String));
     } catch (_) {}
     try {
-      return CreateTranscriptionRequestChunkingStrategyVadConfig(VadConfig.fromJson(json as Map<String, dynamic>));
+      return CreateTranscriptionRequestChunkingStrategyVadConfig(
+          VadConfig.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    throw FormatException("No variant matched for CreateTranscriptionRequestChunkingStrategy");
+    throw FormatException(
+        "No variant matched for CreateTranscriptionRequestChunkingStrategy");
   }
 }
 
-final class CreateTranscriptionRequestChunkingStrategyAutoModel extends CreateTranscriptionRequestChunkingStrategy {
+final class CreateTranscriptionRequestChunkingStrategyAutoModel
+    extends CreateTranscriptionRequestChunkingStrategy {
   final CreateTranscriptionRequestChunkingStrategyAuto value;
   const CreateTranscriptionRequestChunkingStrategyAutoModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateTranscriptionRequestChunkingStrategyVadConfig extends CreateTranscriptionRequestChunkingStrategy {
+final class CreateTranscriptionRequestChunkingStrategyVadConfig
+    extends CreateTranscriptionRequestChunkingStrategy {
   final VadConfig value;
   const CreateTranscriptionRequestChunkingStrategyVadConfig(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

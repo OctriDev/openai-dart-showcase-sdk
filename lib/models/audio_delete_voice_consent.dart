@@ -8,12 +8,15 @@ part of 'audio.dart';
 class VoiceConsentDeletedResource implements SdkJsonModel {
   /// The consent recording identifier.
   final String id;
+
   /// Required enumerated value serialized in the `object` wire field.
   final VoiceConsentDeletedResourceObject object;
+
   /// Required `boolean` value serialized in the `deleted` wire field.
   final bool deleted;
 
-  const VoiceConsentDeletedResource({required this.id, required this.object, required this.deleted});
+  const VoiceConsentDeletedResource(
+      {required this.id, required this.object, required this.deleted});
 
   VoiceConsentDeletedResource Function({
     String id,
@@ -25,25 +28,36 @@ class VoiceConsentDeletedResource implements SdkJsonModel {
     Object? id = sdkOmittedValue,
     Object? object = sdkOmittedValue,
     Object? deleted = sdkOmittedValue,
-  }) => VoiceConsentDeletedResource(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    object: identical(object, sdkOmittedValue) ? this.object : object as VoiceConsentDeletedResourceObject,
-    deleted: identical(deleted, sdkOmittedValue) ? this.deleted : deleted as bool,
-  );
+  }) =>
+      VoiceConsentDeletedResource(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as VoiceConsentDeletedResourceObject,
+        deleted: identical(deleted, sdkOmittedValue)
+            ? this.deleted
+            : deleted as bool,
+      );
 
-  factory VoiceConsentDeletedResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(VoiceConsentDeletedResource(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    object: sdkRequired<VoiceConsentDeletedResourceObject>(
-      json['object'] != null ? VoiceConsentDeletedResourceObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    deleted: sdkRequired<bool>(json['deleted'] as bool?, 'deleted'),
-  ), json);
+  factory VoiceConsentDeletedResource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          VoiceConsentDeletedResource(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            object: sdkRequired<VoiceConsentDeletedResourceObject>(
+              json['object'] != null
+                  ? VoiceConsentDeletedResourceObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            deleted: sdkRequired<bool>(json['deleted'] as bool?, 'deleted'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'object': object.toJson(),
-    'deleted': deleted,
-  };
+        'id': id,
+        'object': object.toJson(),
+        'deleted': deleted,
+      };
 }

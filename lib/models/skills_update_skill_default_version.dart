@@ -11,18 +11,27 @@ class SetDefaultSkillVersionBody implements SdkJsonModel {
 
   const SetDefaultSkillVersionBody({required this.defaultVersion});
 
-  SetDefaultSkillVersionBody Function({String defaultVersion}) get copyWith => _copyWith;
+  SetDefaultSkillVersionBody Function({String defaultVersion}) get copyWith =>
+      _copyWith;
 
-  SetDefaultSkillVersionBody _copyWith({Object? defaultVersion = sdkOmittedValue}) => SetDefaultSkillVersionBody(
-    defaultVersion: identical(defaultVersion, sdkOmittedValue) ? this.defaultVersion : defaultVersion as String,
-  );
+  SetDefaultSkillVersionBody _copyWith(
+          {Object? defaultVersion = sdkOmittedValue}) =>
+      SetDefaultSkillVersionBody(
+        defaultVersion: identical(defaultVersion, sdkOmittedValue)
+            ? this.defaultVersion
+            : defaultVersion as String,
+      );
 
-  factory SetDefaultSkillVersionBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SetDefaultSkillVersionBody(
-    defaultVersion: sdkRequired<String>(json['default_version'] as String?, 'default_version'),
-  ), json);
+  factory SetDefaultSkillVersionBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SetDefaultSkillVersionBody(
+            defaultVersion: sdkRequired<String>(
+                json['default_version'] as String?, 'default_version'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'default_version': defaultVersion,
-  };
+        'default_version': defaultVersion,
+      };
 }

@@ -8,16 +8,22 @@ part of 'responses_beta.dart';
 class BetaScrollParam implements SdkJsonModel {
   /// Specifies the event type. For a scroll action, this property is always set to `scroll`.
   final BetaScrollParamType type;
+
   /// The x-coordinate where the scroll occurred.
   final int x;
+
   /// The y-coordinate where the scroll occurred.
   final int y;
+
   /// The horizontal scroll distance.
   final int scrollX;
+
   /// The vertical scroll distance.
   final int scrollY;
+
   /// The keys being held while scrolling.
   final List<String>? keys;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -47,36 +53,49 @@ class BetaScrollParam implements SdkJsonModel {
     Object? scrollX = sdkOmittedValue,
     Object? scrollY = sdkOmittedValue,
     Object? keys = sdkOmittedValue,
-  }) => BetaScrollParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaScrollParamType,
-    x: identical(x, sdkOmittedValue) ? this.x : x as int,
-    y: identical(y, sdkOmittedValue) ? this.y : y as int,
-    scrollX: identical(scrollX, sdkOmittedValue) ? this.scrollX : scrollX as int,
-    scrollY: identical(scrollY, sdkOmittedValue) ? this.scrollY : scrollY as int,
-    keys: identical(keys, sdkOmittedValue) ? this.keys : keys as List<String>?,
-    clear: clear,
-  );
+  }) =>
+      BetaScrollParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaScrollParamType,
+        x: identical(x, sdkOmittedValue) ? this.x : x as int,
+        y: identical(y, sdkOmittedValue) ? this.y : y as int,
+        scrollX:
+            identical(scrollX, sdkOmittedValue) ? this.scrollX : scrollX as int,
+        scrollY:
+            identical(scrollY, sdkOmittedValue) ? this.scrollY : scrollY as int,
+        keys: identical(keys, sdkOmittedValue)
+            ? this.keys
+            : keys as List<String>?,
+        clear: clear,
+      );
 
-  factory BetaScrollParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaScrollParam(
-    type: sdkRequired<BetaScrollParamType>(
-      json['type'] != null ? BetaScrollParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    x: sdkRequired<int>((json['x'] as num?)?.toInt(), 'x'),
-    y: sdkRequired<int>((json['y'] as num?)?.toInt(), 'y'),
-    scrollX: sdkRequired<int>((json['scroll_x'] as num?)?.toInt(), 'scroll_x'),
-    scrollY: sdkRequired<int>((json['scroll_y'] as num?)?.toInt(), 'scroll_y'),
-    keys: (json['keys'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory BetaScrollParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      BetaScrollParam(
+        type: sdkRequired<BetaScrollParamType>(
+          json['type'] != null
+              ? BetaScrollParamType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+        x: sdkRequired<int>((json['x'] as num?)?.toInt(), 'x'),
+        y: sdkRequired<int>((json['y'] as num?)?.toInt(), 'y'),
+        scrollX:
+            sdkRequired<int>((json['scroll_x'] as num?)?.toInt(), 'scroll_x'),
+        scrollY:
+            sdkRequired<int>((json['scroll_y'] as num?)?.toInt(), 'scroll_y'),
+        keys: (json['keys'] as List?)?.map((e) => e as String).toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'keys'}),
-    'type': type.toJson(),
-    'x': x,
-    'y': y,
-    'scroll_x': scrollX,
-    'scroll_y': scrollY,
-    if (keys case final value?) 'keys': value,
-  };
+        ...sdkClearedFields(clear, const {'keys'}),
+        'type': type.toJson(),
+        'x': x,
+        'y': y,
+        'scroll_x': scrollX,
+        'scroll_y': scrollY,
+        if (keys case final value?) 'keys': value,
+      };
 }

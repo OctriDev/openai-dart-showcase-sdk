@@ -7,70 +7,92 @@ part of 'assistants_modify.dart';
 sealed class ModifyAssistantRequestName extends SdkUnion {
   const ModifyAssistantRequestName();
   factory ModifyAssistantRequestName.fromJson(Object? json) {
-    if (json is String) { return ModifyAssistantRequestNameString(json); }
+    if (json is String) {
+      return ModifyAssistantRequestNameString(json);
+    }
     throw FormatException("No variant matched for ModifyAssistantRequestName");
   }
 }
 
-final class ModifyAssistantRequestNameString extends ModifyAssistantRequestName {
+final class ModifyAssistantRequestNameString
+    extends ModifyAssistantRequestName {
   final String value;
   const ModifyAssistantRequestNameString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class ModifyAssistantRequestDescription extends SdkUnion {
   const ModifyAssistantRequestDescription();
   factory ModifyAssistantRequestDescription.fromJson(Object? json) {
-    if (json is String) { return ModifyAssistantRequestDescriptionString(json); }
-    throw FormatException("No variant matched for ModifyAssistantRequestDescription");
+    if (json is String) {
+      return ModifyAssistantRequestDescriptionString(json);
+    }
+    throw FormatException(
+        "No variant matched for ModifyAssistantRequestDescription");
   }
 }
 
-final class ModifyAssistantRequestDescriptionString extends ModifyAssistantRequestDescription {
+final class ModifyAssistantRequestDescriptionString
+    extends ModifyAssistantRequestDescription {
   final String value;
   const ModifyAssistantRequestDescriptionString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class ModifyAssistantRequestInstructions extends SdkUnion {
   const ModifyAssistantRequestInstructions();
   factory ModifyAssistantRequestInstructions.fromJson(Object? json) {
-    if (json is String) { return ModifyAssistantRequestInstructionsString(json); }
-    throw FormatException("No variant matched for ModifyAssistantRequestInstructions");
+    if (json is String) {
+      return ModifyAssistantRequestInstructionsString(json);
+    }
+    throw FormatException(
+        "No variant matched for ModifyAssistantRequestInstructions");
   }
 }
 
-final class ModifyAssistantRequestInstructionsString extends ModifyAssistantRequestInstructions {
+final class ModifyAssistantRequestInstructionsString
+    extends ModifyAssistantRequestInstructions {
   final String value;
   const ModifyAssistantRequestInstructionsString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Optional object value serialized in the `code_interpreter` wire field.
-class ModifyAssistantRequestToolResourcesCodeInterpreter implements SdkJsonModel {
+class ModifyAssistantRequestToolResourcesCodeInterpreter
+    implements SdkJsonModel {
   /// Overrides the list of [file](https://developers.openai.com/api/reference/resources/files) IDs made available to
   /// the `code_interpreter` tool. There can be a maximum of 20 files associated with the tool.
   final List<String>? fileIds;
 
   const ModifyAssistantRequestToolResourcesCodeInterpreter({this.fileIds});
 
-  ModifyAssistantRequestToolResourcesCodeInterpreter Function({List<String>? fileIds}) get copyWith => _copyWith;
+  ModifyAssistantRequestToolResourcesCodeInterpreter Function(
+      {List<String>? fileIds}) get copyWith => _copyWith;
 
   ModifyAssistantRequestToolResourcesCodeInterpreter _copyWith(
-    {Object? fileIds = sdkOmittedValue}
-  ) => ModifyAssistantRequestToolResourcesCodeInterpreter(
-    fileIds: identical(fileIds, sdkOmittedValue) ? this.fileIds : fileIds as List<String>?,
-  );
+          {Object? fileIds = sdkOmittedValue}) =>
+      ModifyAssistantRequestToolResourcesCodeInterpreter(
+        fileIds: identical(fileIds, sdkOmittedValue)
+            ? this.fileIds
+            : fileIds as List<String>?,
+      );
 
-  factory ModifyAssistantRequestToolResourcesCodeInterpreter.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ModifyAssistantRequestToolResourcesCodeInterpreter(
-    fileIds: (json['file_ids'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory ModifyAssistantRequestToolResourcesCodeInterpreter.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ModifyAssistantRequestToolResourcesCodeInterpreter(
+            fileIds:
+                (json['file_ids'] as List?)?.map((e) => e as String).toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (fileIds case final value?) 'file_ids': value,
-  };
+        if (fileIds case final value?) 'file_ids': value,
+      };
 }
 
 /// Optional object value serialized in the `file_search` wire field.
@@ -81,23 +103,31 @@ class ModifyAssistantRequestToolResourcesFileSearch implements SdkJsonModel {
 
   const ModifyAssistantRequestToolResourcesFileSearch({this.vectorStoreIds});
 
-  ModifyAssistantRequestToolResourcesFileSearch Function({List<String>? vectorStoreIds}) get copyWith => _copyWith;
+  ModifyAssistantRequestToolResourcesFileSearch Function(
+      {List<String>? vectorStoreIds}) get copyWith => _copyWith;
 
-  ModifyAssistantRequestToolResourcesFileSearch _copyWith({
-    Object? vectorStoreIds = sdkOmittedValue
-  }) => ModifyAssistantRequestToolResourcesFileSearch(
-    vectorStoreIds: identical(vectorStoreIds, sdkOmittedValue) ? this.vectorStoreIds : vectorStoreIds as List<String>?,
-  );
+  ModifyAssistantRequestToolResourcesFileSearch _copyWith(
+          {Object? vectorStoreIds = sdkOmittedValue}) =>
+      ModifyAssistantRequestToolResourcesFileSearch(
+        vectorStoreIds: identical(vectorStoreIds, sdkOmittedValue)
+            ? this.vectorStoreIds
+            : vectorStoreIds as List<String>?,
+      );
 
-  factory ModifyAssistantRequestToolResourcesFileSearch.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ModifyAssistantRequestToolResourcesFileSearch(
-    vectorStoreIds: (json['vector_store_ids'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory ModifyAssistantRequestToolResourcesFileSearch.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ModifyAssistantRequestToolResourcesFileSearch(
+            vectorStoreIds: (json['vector_store_ids'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (vectorStoreIds case final value?) 'vector_store_ids': value,
-  };
+        if (vectorStoreIds case final value?) 'vector_store_ids': value,
+      };
 }
 
 /// A set of resources that are used by the assistant's tools. The resources are specific to the type of tool. For
@@ -106,10 +136,12 @@ class ModifyAssistantRequestToolResourcesFileSearch implements SdkJsonModel {
 class ModifyAssistantRequestToolResources implements SdkJsonModel {
   /// Optional object value serialized in the `code_interpreter` wire field.
   final ModifyAssistantRequestToolResourcesCodeInterpreter? codeInterpreter;
+
   /// Optional object value serialized in the `file_search` wire field.
   final ModifyAssistantRequestToolResourcesFileSearch? fileSearch;
 
-  const ModifyAssistantRequestToolResources({this.codeInterpreter, this.fileSearch});
+  const ModifyAssistantRequestToolResources(
+      {this.codeInterpreter, this.fileSearch});
 
   ModifyAssistantRequestToolResources Function({
     ModifyAssistantRequestToolResourcesCodeInterpreter? codeInterpreter,
@@ -119,60 +151,81 @@ class ModifyAssistantRequestToolResources implements SdkJsonModel {
   ModifyAssistantRequestToolResources _copyWith({
     Object? codeInterpreter = sdkOmittedValue,
     Object? fileSearch = sdkOmittedValue,
-  }) => ModifyAssistantRequestToolResources(
-    codeInterpreter: identical(
-      codeInterpreter,
-      sdkOmittedValue,
-    ) ? this.codeInterpreter : codeInterpreter as ModifyAssistantRequestToolResourcesCodeInterpreter?,
-    fileSearch: identical(
-      fileSearch,
-      sdkOmittedValue,
-    ) ? this.fileSearch : fileSearch as ModifyAssistantRequestToolResourcesFileSearch?,
-  );
+  }) =>
+      ModifyAssistantRequestToolResources(
+        codeInterpreter: identical(
+          codeInterpreter,
+          sdkOmittedValue,
+        )
+            ? this.codeInterpreter
+            : codeInterpreter
+                as ModifyAssistantRequestToolResourcesCodeInterpreter?,
+        fileSearch: identical(
+          fileSearch,
+          sdkOmittedValue,
+        )
+            ? this.fileSearch
+            : fileSearch as ModifyAssistantRequestToolResourcesFileSearch?,
+      );
 
-  factory ModifyAssistantRequestToolResources.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ModifyAssistantRequestToolResources(
-    codeInterpreter: json['code_interpreter'] != null ? ModifyAssistantRequestToolResourcesCodeInterpreter.fromJson(
-      json['code_interpreter'] as Map<String, dynamic>
-    ) : null,
-    fileSearch: json['file_search'] != null ? ModifyAssistantRequestToolResourcesFileSearch.fromJson(
-      json['file_search'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ModifyAssistantRequestToolResources.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ModifyAssistantRequestToolResources(
+            codeInterpreter: json['code_interpreter'] != null
+                ? ModifyAssistantRequestToolResourcesCodeInterpreter.fromJson(
+                    json['code_interpreter'] as Map<String, dynamic>)
+                : null,
+            fileSearch: json['file_search'] != null
+                ? ModifyAssistantRequestToolResourcesFileSearch.fromJson(
+                    json['file_search'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (codeInterpreter case final value?) 'code_interpreter': value.toJson(),
-    if (fileSearch case final value?) 'file_search': value.toJson(),
-  };
+        if (codeInterpreter case final value?)
+          'code_interpreter': value.toJson(),
+        if (fileSearch case final value?) 'file_search': value.toJson(),
+      };
 }
 
 sealed class ModifyAssistantRequestTemperature extends SdkUnion {
   const ModifyAssistantRequestTemperature();
   factory ModifyAssistantRequestTemperature.fromJson(Object? json) {
-    if (json is num) { return ModifyAssistantRequestTemperatureDouble(json.toDouble()); }
-    throw FormatException("No variant matched for ModifyAssistantRequestTemperature");
+    if (json is num) {
+      return ModifyAssistantRequestTemperatureDouble(json.toDouble());
+    }
+    throw FormatException(
+        "No variant matched for ModifyAssistantRequestTemperature");
   }
 }
 
-final class ModifyAssistantRequestTemperatureDouble extends ModifyAssistantRequestTemperature {
+final class ModifyAssistantRequestTemperatureDouble
+    extends ModifyAssistantRequestTemperature {
   final double value;
   const ModifyAssistantRequestTemperatureDouble(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class ModifyAssistantRequestTopP extends SdkUnion {
   const ModifyAssistantRequestTopP();
   factory ModifyAssistantRequestTopP.fromJson(Object? json) {
-    if (json is num) { return ModifyAssistantRequestTopPDouble(json.toDouble()); }
+    if (json is num) {
+      return ModifyAssistantRequestTopPDouble(json.toDouble());
+    }
     throw FormatException("No variant matched for ModifyAssistantRequestTopP");
   }
 }
 
-final class ModifyAssistantRequestTopPDouble extends ModifyAssistantRequestTopP {
+final class ModifyAssistantRequestTopPDouble
+    extends ModifyAssistantRequestTopP {
   final double value;
   const ModifyAssistantRequestTopPDouble(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Typed representation of the `ModifyAssistantRequest` API schema.
@@ -182,33 +235,44 @@ class ModifyAssistantRequest implements SdkJsonModel {
   /// available models, or see our [Model overview](https://developers.openai.com/api/docs/models) for descriptions of
   /// them.
   final ModifyAssistantRequestModel? model;
+
   /// Optional API value serialized in the `reasoning_effort` wire field.
   final ReasoningEffort? reasoningEffort;
+
   /// Optional API value serialized in the `name` wire field.
   final String? name;
+
   /// Optional API value serialized in the `description` wire field.
   final String? description;
+
   /// Optional API value serialized in the `instructions` wire field.
   final String? instructions;
+
   /// A list of tool enabled on the assistant. There can be a maximum of 128 tools per assistant. Tools can be of types
   /// `code_interpreter`, `file_search`, or `function`.
   final List<ModifyAssistantRequestToolsItem>? tools;
+
   /// A set of resources that are used by the assistant's tools. The resources are specific to the type of tool. For
   /// example, the `code_interpreter` tool requires a list of file IDs, while the `file_search` tool requires a list of
   /// vector store IDs.
   final ModifyAssistantRequestToolResources? toolResources;
+
   /// Set of 16 key-value pairs that can be attached to an object. This can be
   /// useful for storing additional information about the object in a structured
   /// format, and querying for objects via API or the dashboard.
   /// Keys are strings with a maximum length of 64 characters. Values are strings
   /// with a maximum length of 512 characters.
   final Map<String, dynamic>? metadata;
+
   /// Optional API value serialized in the `temperature` wire field.
   final double? temperature;
+
   /// Optional API value serialized in the `top_p` wire field.
   final double? topP;
+
   /// Optional API value serialized in the `response_format` wire field.
   final AssistantsApiResponseFormatOption? responseFormat;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -253,76 +317,110 @@ class ModifyAssistantRequest implements SdkJsonModel {
     Object? temperature = sdkOmittedValue,
     Object? topP = sdkOmittedValue,
     Object? responseFormat = sdkOmittedValue,
-  }) => ModifyAssistantRequest(
-    model: identical(model, sdkOmittedValue) ? this.model : model as ModifyAssistantRequestModel?,
-    reasoningEffort: identical(
-      reasoningEffort,
-      sdkOmittedValue,
-    ) ? this.reasoningEffort : reasoningEffort as ReasoningEffort?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    instructions: identical(instructions, sdkOmittedValue) ? this.instructions : instructions as String?,
-    tools: identical(tools, sdkOmittedValue) ? this.tools : tools as List<ModifyAssistantRequestToolsItem>?,
-    toolResources: identical(
-      toolResources,
-      sdkOmittedValue,
-    ) ? this.toolResources : toolResources as ModifyAssistantRequestToolResources?,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as Map<String, dynamic>?,
-    temperature: identical(temperature, sdkOmittedValue) ? this.temperature : temperature as double?,
-    topP: identical(topP, sdkOmittedValue) ? this.topP : topP as double?,
-    responseFormat: identical(
-      responseFormat,
-      sdkOmittedValue,
-    ) ? this.responseFormat : responseFormat as AssistantsApiResponseFormatOption?,
-    clear: clear,
-  );
+  }) =>
+      ModifyAssistantRequest(
+        model: identical(model, sdkOmittedValue)
+            ? this.model
+            : model as ModifyAssistantRequestModel?,
+        reasoningEffort: identical(
+          reasoningEffort,
+          sdkOmittedValue,
+        )
+            ? this.reasoningEffort
+            : reasoningEffort as ReasoningEffort?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        instructions: identical(instructions, sdkOmittedValue)
+            ? this.instructions
+            : instructions as String?,
+        tools: identical(tools, sdkOmittedValue)
+            ? this.tools
+            : tools as List<ModifyAssistantRequestToolsItem>?,
+        toolResources: identical(
+          toolResources,
+          sdkOmittedValue,
+        )
+            ? this.toolResources
+            : toolResources as ModifyAssistantRequestToolResources?,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as Map<String, dynamic>?,
+        temperature: identical(temperature, sdkOmittedValue)
+            ? this.temperature
+            : temperature as double?,
+        topP: identical(topP, sdkOmittedValue) ? this.topP : topP as double?,
+        responseFormat: identical(
+          responseFormat,
+          sdkOmittedValue,
+        )
+            ? this.responseFormat
+            : responseFormat as AssistantsApiResponseFormatOption?,
+        clear: clear,
+      );
 
-  factory ModifyAssistantRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ModifyAssistantRequest(
-    model: json['model'] != null ? ModifyAssistantRequestModel.fromJson(json['model'] as String) : null,
-    reasoningEffort: json['reasoning_effort'] != null ? ReasoningEffort.fromJson(json['reasoning_effort']) : null,
-    name: json['name'] as String?,
-    description: json['description'] as String?,
-    instructions: json['instructions'] as String?,
-    tools: (json['tools'] as List?)?.map((e) => ModifyAssistantRequestToolsItem.fromJson(e)).toList(),
-    toolResources: json['tool_resources'] != null ? ModifyAssistantRequestToolResources.fromJson(
-      json['tool_resources'] as Map<String, dynamic>
-    ) : null,
-    metadata: json['metadata'] == null ? null : json['metadata'] as Map<String, dynamic>,
-    temperature: (json['temperature'] as num?)?.toDouble(),
-    topP: (json['top_p'] as num?)?.toDouble(),
-    responseFormat: json['response_format'] != null
-      ? AssistantsApiResponseFormatOption.fromJson(json['response_format'])
-      : null,
-  ), json);
+  factory ModifyAssistantRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ModifyAssistantRequest(
+            model: json['model'] != null
+                ? ModifyAssistantRequestModel.fromJson(json['model'] as String)
+                : null,
+            reasoningEffort: json['reasoning_effort'] != null
+                ? ReasoningEffort.fromJson(json['reasoning_effort'])
+                : null,
+            name: json['name'] as String?,
+            description: json['description'] as String?,
+            instructions: json['instructions'] as String?,
+            tools: (json['tools'] as List?)
+                ?.map((e) => ModifyAssistantRequestToolsItem.fromJson(e))
+                .toList(),
+            toolResources: json['tool_resources'] != null
+                ? ModifyAssistantRequestToolResources.fromJson(
+                    json['tool_resources'] as Map<String, dynamic>)
+                : null,
+            metadata: json['metadata'] == null
+                ? null
+                : json['metadata'] as Map<String, dynamic>,
+            temperature: (json['temperature'] as num?)?.toDouble(),
+            topP: (json['top_p'] as num?)?.toDouble(),
+            responseFormat: json['response_format'] != null
+                ? AssistantsApiResponseFormatOption.fromJson(
+                    json['response_format'])
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(
-      clear,
-      const {
-        'reasoning_effort',
-        'name',
-        'description',
-        'instructions',
-        'tool_resources',
-        'metadata',
-        'temperature',
-        'top_p',
-        'response_format',
-      },
-    ),
-    if (model case final value?) 'model': value.toJson(),
-    if (reasoningEffort case final value?) 'reasoning_effort': value.toJson(),
-    if (name case final value?) 'name': value,
-    if (description case final value?) 'description': value,
-    if (instructions case final value?) 'instructions': value,
-    if (tools case final value?) 'tools': value.map((item) => item.toJson()).toList(),
-    if (toolResources case final value?) 'tool_resources': value.toJson(),
-    if (metadata case final value?) 'metadata': value,
-    if (temperature case final value?) 'temperature': value,
-    if (topP case final value?) 'top_p': value,
-    if (responseFormat case final value?) 'response_format': value.toJson(),
-  };
+        ...sdkClearedFields(
+          clear,
+          const {
+            'reasoning_effort',
+            'name',
+            'description',
+            'instructions',
+            'tool_resources',
+            'metadata',
+            'temperature',
+            'top_p',
+            'response_format',
+          },
+        ),
+        if (model case final value?) 'model': value.toJson(),
+        if (reasoningEffort case final value?)
+          'reasoning_effort': value.toJson(),
+        if (name case final value?) 'name': value,
+        if (description case final value?) 'description': value,
+        if (instructions case final value?) 'instructions': value,
+        if (tools case final value?)
+          'tools': value.map((item) => item.toJson()).toList(),
+        if (toolResources case final value?) 'tool_resources': value.toJson(),
+        if (metadata case final value?) 'metadata': value,
+        if (temperature case final value?) 'temperature': value,
+        if (topP case final value?) 'top_p': value,
+        if (responseFormat case final value?) 'response_format': value.toJson(),
+      };
 }
 
 sealed class ModifyAssistantRequestToolsItem extends SdkUnion {
@@ -331,61 +429,80 @@ sealed class ModifyAssistantRequestToolsItem extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = AssistantToolsCode.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ModifyAssistantRequestToolsItemCode(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ModifyAssistantRequestToolsItemCode(value);
+        }
       } catch (_) {}
       try {
         final value = AssistantToolsFileSearch.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ModifyAssistantRequestToolsItemFileSearch(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ModifyAssistantRequestToolsItemFileSearch(value);
+        }
       } catch (_) {}
       try {
         final value = AssistantToolsFunction.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ModifyAssistantRequestToolsItemFunction(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ModifyAssistantRequestToolsItemFunction(value);
+        }
       } catch (_) {}
     }
     try {
-      return ModifyAssistantRequestToolsItemCode(AssistantToolsCode.fromJson(json as Map<String, dynamic>));
+      return ModifyAssistantRequestToolsItemCode(
+          AssistantToolsCode.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return ModifyAssistantRequestToolsItemFileSearch(AssistantToolsFileSearch.fromJson(json as Map<String, dynamic>));
+      return ModifyAssistantRequestToolsItemFileSearch(
+          AssistantToolsFileSearch.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return ModifyAssistantRequestToolsItemFunction(AssistantToolsFunction.fromJson(json as Map<String, dynamic>));
+      return ModifyAssistantRequestToolsItemFunction(
+          AssistantToolsFunction.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "code_interpreter",
-        "file_search",
-        "function",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "code_interpreter",
+          "file_search",
+          "function",
+        }.contains(json["type"])) {
       return UnknownModifyAssistantRequestToolsItem(json);
     }
-    throw FormatException("No variant matched for ModifyAssistantRequestToolsItem");
+    throw FormatException(
+        "No variant matched for ModifyAssistantRequestToolsItem");
   }
 }
 
-final class ModifyAssistantRequestToolsItemCode extends ModifyAssistantRequestToolsItem {
+final class ModifyAssistantRequestToolsItemCode
+    extends ModifyAssistantRequestToolsItem {
   final AssistantToolsCode value;
   const ModifyAssistantRequestToolsItemCode(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ModifyAssistantRequestToolsItemFileSearch extends ModifyAssistantRequestToolsItem {
+final class ModifyAssistantRequestToolsItemFileSearch
+    extends ModifyAssistantRequestToolsItem {
   final AssistantToolsFileSearch value;
   const ModifyAssistantRequestToolsItemFileSearch(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ModifyAssistantRequestToolsItemFunction extends ModifyAssistantRequestToolsItem {
+final class ModifyAssistantRequestToolsItemFunction
+    extends ModifyAssistantRequestToolsItem {
   final AssistantToolsFunction value;
   const ModifyAssistantRequestToolsItemFunction(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [ModifyAssistantRequestToolsItem] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownModifyAssistantRequestToolsItem extends ModifyAssistantRequestToolsItem {
+final class UnknownModifyAssistantRequestToolsItem
+    extends ModifyAssistantRequestToolsItem {
   final Map<String, dynamic> raw;
   const UnknownModifyAssistantRequestToolsItem(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

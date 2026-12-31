@@ -8,12 +8,16 @@ part of 'shared.dart';
 class ApiError implements SdkJsonModel {
   /// Required `string` value serialized in the `code` wire field.
   final String? code;
+
   /// Required `string` value serialized in the `message` wire field.
   final String message;
+
   /// Required `string` value serialized in the `param` wire field.
   final String? param;
+
   /// Required `string` value serialized in the `type` wire field.
   final String type;
+
   /// Optional object value serialized in the `misalignment` wire field.
   final MisalignmentErrorDetailsResource? misalignment;
 
@@ -39,33 +43,42 @@ class ApiError implements SdkJsonModel {
     Object? param = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? misalignment = sdkOmittedValue,
-  }) => ApiError(
-    code: identical(code, sdkOmittedValue) ? this.code : code as String?,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    param: identical(param, sdkOmittedValue) ? this.param : param as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as String,
-    misalignment: identical(
-      misalignment,
-      sdkOmittedValue,
-    ) ? this.misalignment : misalignment as MisalignmentErrorDetailsResource?,
-  );
+  }) =>
+      ApiError(
+        code: identical(code, sdkOmittedValue) ? this.code : code as String?,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        param:
+            identical(param, sdkOmittedValue) ? this.param : param as String?,
+        type: identical(type, sdkOmittedValue) ? this.type : type as String,
+        misalignment: identical(
+          misalignment,
+          sdkOmittedValue,
+        )
+            ? this.misalignment
+            : misalignment as MisalignmentErrorDetailsResource?,
+      );
 
-  factory ApiError.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiError(
-    code: json['code'] as String?,
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    param: json['param'] as String?,
-    type: sdkRequired<String>(json['type'] as String?, 'type'),
-    misalignment: json['misalignment'] != null ? MisalignmentErrorDetailsResource.fromJson(
-      json['misalignment'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ApiError.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ApiError(
+        code: json['code'] as String?,
+        message: sdkRequired<String>(json['message'] as String?, 'message'),
+        param: json['param'] as String?,
+        type: sdkRequired<String>(json['type'] as String?, 'type'),
+        misalignment: json['misalignment'] != null
+            ? MisalignmentErrorDetailsResource.fromJson(
+                json['misalignment'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'code': code,
-    'message': message,
-    'param': param,
-    'type': type,
-    if (misalignment case final value?) 'misalignment': value.toJson(),
-  };
+        'code': code,
+        'message': message,
+        'param': param,
+        'type': type,
+        if (misalignment case final value?) 'misalignment': value.toJson(),
+      };
 }

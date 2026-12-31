@@ -11,22 +11,32 @@ class LiveDecisionQuestionsInputParam2 implements SdkJsonModel {
 
   const LiveDecisionQuestionsInputParam2({required this.questions});
 
-  LiveDecisionQuestionsInputParam2 Function({List<QuestionParam> questions}) get copyWith => _copyWith;
+  LiveDecisionQuestionsInputParam2 Function({List<QuestionParam> questions})
+      get copyWith => _copyWith;
 
-  LiveDecisionQuestionsInputParam2 _copyWith({Object? questions = sdkOmittedValue}) => LiveDecisionQuestionsInputParam2(
-    questions: identical(questions, sdkOmittedValue) ? this.questions : questions as List<QuestionParam>,
-  );
+  LiveDecisionQuestionsInputParam2 _copyWith(
+          {Object? questions = sdkOmittedValue}) =>
+      LiveDecisionQuestionsInputParam2(
+        questions: identical(questions, sdkOmittedValue)
+            ? this.questions
+            : questions as List<QuestionParam>,
+      );
 
-  factory LiveDecisionQuestionsInputParam2.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(LiveDecisionQuestionsInputParam2(
-    questions: sdkRequired<List<QuestionParam>>(
-      (json['questions'] as List?)?.map((e) => QuestionParam.fromJson(e)).toList(),
-      'questions',
-    ),
-  ), json);
+  factory LiveDecisionQuestionsInputParam2.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveDecisionQuestionsInputParam2(
+            questions: sdkRequired<List<QuestionParam>>(
+              (json['questions'] as List?)
+                  ?.map((e) => QuestionParam.fromJson(e))
+                  .toList(),
+              'questions',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'questions': questions.map((item) => item.toJson()).toList(),
-  };
+        'questions': questions.map((item) => item.toJson()).toList(),
+      };
 }

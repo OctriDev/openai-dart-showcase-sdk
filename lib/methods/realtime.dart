@@ -21,7 +21,6 @@ Future<String> createRealtimeCall(ClientConfig config,
       .data;
 }
 
-
 /// Accepts an incoming SIP call and configures the Realtime session that handles it. Set `type` to `realtime` and
 /// configure session behavior through fields such as `model`, `audio`, and `tools`; `output_modalities` supports text
 /// or audio, but not both. The caller is bridged to the model after the session configuration is applied.
@@ -128,12 +127,13 @@ Future<void> acceptRealtimeCall(ClientConfig config,
           operationId: 'acceptRealtimeCall',
           options: requestOptions,
           errors: {
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// End an active Realtime API call, whether it was initiated over SIP or WebRTC.
 ///
@@ -153,10 +153,11 @@ Future<void> hangupRealtimeCall(ClientConfig config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'hangupRealtimeCall',
           options: requestOptions,
-          errors: {'404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
-
 
 /// Transfer an active SIP call to a new destination using the SIP REFER verb.
 ///
@@ -176,10 +177,12 @@ Future<void> referRealtimeCall(ClientConfig config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'referRealtimeCall',
           options: requestOptions,
-          errors: {'404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
-
 
 /// Decline an incoming SIP call by returning a SIP status code to the caller.
 ///
@@ -200,12 +203,13 @@ Future<void> rejectRealtimeCall(ClientConfig config,
           operationId: 'rejectRealtimeCall',
           options: requestOptions,
           errors: {
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Create a Realtime client secret with an associated session configuration. Client secrets are short-lived tokens that
 /// can be passed to a client app, such as a web frontend or mobile client, which grants access to the Realtime API
@@ -221,11 +225,11 @@ Future<void> rejectRealtimeCall(ClientConfig config,
 ///   started. A secret can be used to create multiple sessions until it expires.
 /// [session] Session configuration to use for the client secret. Choose either
 ///   a realtime session or a transcription session.
-Future<RealtimeCreateClientSecretResponse>
-    createRealtimeClientSecret(ClientConfig config,
-        {RealtimeCreateClientSecretRequestExpiresAfter? expiresAfter,
-        RealtimeCreateClientSecretRequestSession? session,
-        RequestOptions? requestOptions}) async {
+Future<RealtimeCreateClientSecretResponse> createRealtimeClientSecret(
+    ClientConfig config,
+    {RealtimeCreateClientSecretRequestExpiresAfter? expiresAfter,
+    RealtimeCreateClientSecretRequestSession? session,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<RealtimeCreateClientSecretResponse>(
           'POST', '/realtime/client_secrets',
           config: config,
@@ -234,16 +238,19 @@ Future<RealtimeCreateClientSecretResponse>
             'session': SdkUtils.optional(session)
           },
           operationId: 'createRealtimeClientSecret',
-          fromJsonRaw: (value) => RealtimeCreateClientSecretResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => RealtimeCreateClientSecretResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Creates a Realtime session and an ephemeral API key for authenticating client-side connections. Configure the
 /// session with fields such as `modalities`, `instructions`, and `tools`; the key expires after one minute. Use the
@@ -325,14 +332,16 @@ Future<RealtimeSessionCreateResponse> createRealtimeSession(ClientConfig config,
     VoiceIdsOrCustomVoice? voice,
     String? inputAudioFormat,
     String? outputAudioFormat,
-    RealtimeSessionCreateRequestInputAudioTranscription? inputAudioTranscription,
+    RealtimeSessionCreateRequestInputAudioTranscription?
+        inputAudioTranscription,
     double? speed,
     RealtimeSessionCreateRequestTracing? tracing,
     RealtimeSessionCreateRequestTurnDetection? turnDetection,
     List<RealtimeSessionCreateRequestToolsItem>? tools,
     String? toolChoice,
     double? temperature,
-    RealtimeSessionCreateRequestMaxResponseOutputTokens? maxResponseOutputTokens,
+    RealtimeSessionCreateRequestMaxResponseOutputTokens?
+        maxResponseOutputTokens,
     RealtimeTruncation? truncation,
     Prompt? prompt,
     RequestOptions? requestOptions}) async {
@@ -350,23 +359,25 @@ Future<RealtimeSessionCreateResponse> createRealtimeSession(ClientConfig config,
             'voice': SdkUtils.optional(voice),
             'input_audio_format': SdkUtils.optional(inputAudioFormat),
             'output_audio_format': SdkUtils.optional(outputAudioFormat),
-            'input_audio_transcription': SdkUtils.optional(inputAudioTranscription),
+            'input_audio_transcription':
+                SdkUtils.optional(inputAudioTranscription),
             'speed': SdkUtils.optional(speed),
             'tracing': SdkUtils.optional(tracing),
             'turn_detection': SdkUtils.optional(turnDetection),
             'tools': SdkUtils.optional(tools),
             'tool_choice': SdkUtils.optional(toolChoice),
             'temperature': SdkUtils.optional(temperature),
-            'max_response_output_tokens': SdkUtils.optional(maxResponseOutputTokens),
+            'max_response_output_tokens':
+                SdkUtils.optional(maxResponseOutputTokens),
             'truncation': SdkUtils.optional(truncation),
             'prompt': SdkUtils.optional(prompt)
           },
           operationId: 'createRealtimeSession',
-          fromJsonRaw: (value) => RealtimeSessionCreateResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => RealtimeSessionCreateResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Create an ephemeral API token for use in client-side applications with the Realtime API specifically for realtime
 /// transcriptions. Can be configured with the same session parameters as the `transcription_session.update` client
@@ -393,8 +404,10 @@ Future<RealtimeSessionCreateResponse> createRealtimeSession(ClientConfig config,
 Future<RealtimeTranscriptionSessionCreateResponse>
     createRealtimeTranscriptionSession(ClientConfig config,
         {RealtimeTranscriptionSessionCreateRequestTurnDetection? turnDetection,
-        RealtimeTranscriptionSessionCreateRequestInputAudioNoiseReduction? inputAudioNoiseReduction,
-        RealtimeTranscriptionSessionCreateRequestInputAudioFormat? inputAudioFormat,
+        RealtimeTranscriptionSessionCreateRequestInputAudioNoiseReduction?
+            inputAudioNoiseReduction,
+        RealtimeTranscriptionSessionCreateRequestInputAudioFormat?
+            inputAudioFormat,
         AudioTranscription? inputAudioTranscription,
         List<RealtimeTranscriptionSessionCreateRequestIncludeItem>? include,
         RequestOptions? requestOptions}) async {
@@ -403,17 +416,20 @@ Future<RealtimeTranscriptionSessionCreateResponse>
           config: config,
           body: {
             'turn_detection': SdkUtils.optional(turnDetection),
-            'input_audio_noise_reduction': SdkUtils.optional(inputAudioNoiseReduction),
+            'input_audio_noise_reduction':
+                SdkUtils.optional(inputAudioNoiseReduction),
             'input_audio_format': SdkUtils.optional(inputAudioFormat),
-            'input_audio_transcription': SdkUtils.optional(inputAudioTranscription),
+            'input_audio_transcription':
+                SdkUtils.optional(inputAudioTranscription),
             'include': SdkUtils.optional(include)
           },
           operationId: 'createRealtimeTranscriptionSession',
-          fromJsonRaw: (value) => RealtimeTranscriptionSessionCreateResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              RealtimeTranscriptionSessionCreateResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
-
 
 /// Create a Realtime translation client secret with an associated translation session configuration. Client secrets are
 /// short-lived tokens that can be passed to a client app, such as a web frontend or mobile client, which grants access
@@ -441,12 +457,17 @@ Future<RealtimeTranslationClientSecretCreateResponse>
             'expires_after': SdkUtils.optional(expiresAfter)
           },
           operationId: 'createRealtimeTranslationClientSecret',
-          fromJsonRaw: (value) => RealtimeTranslationClientSecretCreateResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              RealtimeTranslationClientSecretCreateResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }

@@ -8,10 +8,13 @@ part of 'agents_hosted.dart';
 class HostedPluginParamInline implements SdkJsonModel {
   /// The type of the object. Always `inline`.
   final HostedPluginParamInlineType type;
+
   /// The plugin name declared in `.codex-plugin/plugin.json`.
   final String name;
+
   /// The plugin description declared in `.codex-plugin/plugin.json`.
   final String description;
+
   /// The inline ZIP archive.
   final InlineCapabilitySourceParam source;
 
@@ -34,31 +37,46 @@ class HostedPluginParamInline implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? description = sdkOmittedValue,
     Object? source = sdkOmittedValue,
-  }) => HostedPluginParamInline(
-    type: identical(type, sdkOmittedValue) ? this.type : type as HostedPluginParamInlineType,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String,
-    source: identical(source, sdkOmittedValue) ? this.source : source as InlineCapabilitySourceParam,
-  );
+  }) =>
+      HostedPluginParamInline(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as HostedPluginParamInlineType,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String,
+        source: identical(source, sdkOmittedValue)
+            ? this.source
+            : source as InlineCapabilitySourceParam,
+      );
 
-  factory HostedPluginParamInline.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(HostedPluginParamInline(
-    type: sdkRequired<HostedPluginParamInlineType>(
-      json['type'] != null ? HostedPluginParamInlineType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    description: sdkRequired<String>(json['description'] as String?, 'description'),
-    source: sdkRequired<InlineCapabilitySourceParam>(
-      json['source'] != null ? InlineCapabilitySourceParam.fromJson(json['source']) : null,
-      'source',
-    ),
-  ), json);
+  factory HostedPluginParamInline.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          HostedPluginParamInline(
+            type: sdkRequired<HostedPluginParamInlineType>(
+              json['type'] != null
+                  ? HostedPluginParamInlineType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            description: sdkRequired<String>(
+                json['description'] as String?, 'description'),
+            source: sdkRequired<InlineCapabilitySourceParam>(
+              json['source'] != null
+                  ? InlineCapabilitySourceParam.fromJson(json['source'])
+                  : null,
+              'source',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'name': name,
-    'description': description,
-    'source': source.toJson(),
-  };
+        'type': type.toJson(),
+        'name': name,
+        'description': description,
+        'source': source.toJson(),
+      };
 }

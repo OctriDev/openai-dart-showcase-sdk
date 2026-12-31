@@ -10,14 +10,17 @@ enum ProgramOutputType {
 
   static ProgramOutputType fromJson(String value) {
     switch (value) {
-      case 'program_output': return ProgramOutputType.programOutput;
-      default: throw ArgumentError('Unknown ProgramOutputType: $value');
+      case 'program_output':
+        return ProgramOutputType.programOutput;
+      default:
+        throw ArgumentError('Unknown ProgramOutputType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ProgramOutputType.programOutput: return 'program_output';
+      case ProgramOutputType.programOutput:
+        return 'program_output';
     }
   }
 
@@ -31,14 +34,17 @@ enum ProgramOutputItemParamType {
 
   static ProgramOutputItemParamType fromJson(String value) {
     switch (value) {
-      case 'program_output': return ProgramOutputItemParamType.programOutput;
-      default: throw ArgumentError('Unknown ProgramOutputItemParamType: $value');
+      case 'program_output':
+        return ProgramOutputItemParamType.programOutput;
+      default:
+        throw ArgumentError('Unknown ProgramOutputItemParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ProgramOutputItemParamType.programOutput: return 'program_output';
+      case ProgramOutputItemParamType.programOutput:
+        return 'program_output';
     }
   }
 
@@ -52,14 +58,17 @@ enum ProgramToolCallCallerType {
 
   static ProgramToolCallCallerType fromJson(String value) {
     switch (value) {
-      case 'program': return ProgramToolCallCallerType.program;
-      default: throw ArgumentError('Unknown ProgramToolCallCallerType: $value');
+      case 'program':
+        return ProgramToolCallCallerType.program;
+      default:
+        throw ArgumentError('Unknown ProgramToolCallCallerType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ProgramToolCallCallerType.program: return 'program';
+      case ProgramToolCallCallerType.program:
+        return 'program';
     }
   }
 
@@ -73,14 +82,17 @@ enum ProgramToolCallCallerParamType {
 
   static ProgramToolCallCallerParamType fromJson(String value) {
     switch (value) {
-      case 'program': return ProgramToolCallCallerParamType.program;
-      default: throw ArgumentError('Unknown ProgramToolCallCallerParamType: $value');
+      case 'program':
+        return ProgramToolCallCallerParamType.program;
+      default:
+        throw ArgumentError('Unknown ProgramToolCallCallerParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ProgramToolCallCallerParamType.program: return 'program';
+      case ProgramToolCallCallerParamType.program:
+        return 'program';
     }
   }
 
@@ -90,7 +102,6 @@ enum ProgramToolCallCallerParamType {
 
 /// The object type, which is always `organization.project`
 final class ProjectObject {
-
   final String value;
 
   const ProjectObject._(this.value);
@@ -101,187 +112,222 @@ final class ProjectObject {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ProjectObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ProjectObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The object type, which is always `organization.project.api_key`
 final class ProjectApiKeyObject {
-
   final String value;
 
   const ProjectApiKeyObject._(this.value);
 
-  factory ProjectApiKeyObject.fromJson(String value) => ProjectApiKeyObject._(value);
+  factory ProjectApiKeyObject.fromJson(String value) =>
+      ProjectApiKeyObject._(value);
 
-  static const organizationProjectApiKey = ProjectApiKeyObject._('organization.project.api_key');
+  static const organizationProjectApiKey =
+      ProjectApiKeyObject._('organization.project.api_key');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ProjectApiKeyObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ProjectApiKeyObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Whether the API key's owner currently has effective access to the project.
 final class ProjectApiKeyOwnerProjectAccess {
-
   final String value;
 
   const ProjectApiKeyOwnerProjectAccess._(this.value);
 
-  factory ProjectApiKeyOwnerProjectAccess.fromJson(String value) => ProjectApiKeyOwnerProjectAccess._(value);
+  factory ProjectApiKeyOwnerProjectAccess.fromJson(String value) =>
+      ProjectApiKeyOwnerProjectAccess._(value);
 
   static const active = ProjectApiKeyOwnerProjectAccess._('active');
   static const inactive = ProjectApiKeyOwnerProjectAccess._('inactive');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ProjectApiKeyOwnerProjectAccess && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ProjectApiKeyOwnerProjectAccess && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// `user` or `service_account`
 final class ProjectApiKeyOwnerType {
-
   final String value;
 
   const ProjectApiKeyOwnerType._(this.value);
 
-  factory ProjectApiKeyOwnerType.fromJson(String value) => ProjectApiKeyOwnerType._(value);
+  factory ProjectApiKeyOwnerType.fromJson(String value) =>
+      ProjectApiKeyOwnerType._(value);
 
   static const user = ProjectApiKeyOwnerType._('user');
   static const serviceAccount = ProjectApiKeyOwnerType._('service_account');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ProjectApiKeyOwnerType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ProjectApiKeyOwnerType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `object` wire field.
 final class ProjectApiKeyDeleteResponseObject {
-
   final String value;
 
   const ProjectApiKeyDeleteResponseObject._(this.value);
 
-  factory ProjectApiKeyDeleteResponseObject.fromJson(String value) => ProjectApiKeyDeleteResponseObject._(value);
+  factory ProjectApiKeyDeleteResponseObject.fromJson(String value) =>
+      ProjectApiKeyDeleteResponseObject._(value);
 
   static const organizationProjectApiKeyDeleted =
-    ProjectApiKeyDeleteResponseObject._('organization.project.api_key.deleted');
+      ProjectApiKeyDeleteResponseObject._(
+          'organization.project.api_key.deleted');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ProjectApiKeyDeleteResponseObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ProjectApiKeyDeleteResponseObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `object` wire field.
 final class ProjectApiKeyListResponseObject {
-
   final String value;
 
   const ProjectApiKeyListResponseObject._(this.value);
 
-  factory ProjectApiKeyListResponseObject.fromJson(String value) => ProjectApiKeyListResponseObject._(value);
+  factory ProjectApiKeyListResponseObject.fromJson(String value) =>
+      ProjectApiKeyListResponseObject._(value);
 
   static const list = ProjectApiKeyListResponseObject._('list');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ProjectApiKeyListResponseObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ProjectApiKeyListResponseObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The object type, which is always `project.data_retention`.
 final class ProjectDataRetentionObject {
-
   final String value;
 
   const ProjectDataRetentionObject._(this.value);
 
-  factory ProjectDataRetentionObject.fromJson(String value) => ProjectDataRetentionObject._(value);
+  factory ProjectDataRetentionObject.fromJson(String value) =>
+      ProjectDataRetentionObject._(value);
 
-  static const projectDataRetention = ProjectDataRetentionObject._('project.data_retention');
+  static const projectDataRetention =
+      ProjectDataRetentionObject._('project.data_retention');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ProjectDataRetentionObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ProjectDataRetentionObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The configured project data retention type.
 final class ProjectDataRetentionType {
-
   final String value;
 
   const ProjectDataRetentionType._(this.value);
 
-  factory ProjectDataRetentionType.fromJson(String value) => ProjectDataRetentionType._(value);
+  factory ProjectDataRetentionType.fromJson(String value) =>
+      ProjectDataRetentionType._(value);
 
-  static const organizationDefault = ProjectDataRetentionType._('organization_default');
+  static const organizationDefault =
+      ProjectDataRetentionType._('organization_default');
   static const none = ProjectDataRetentionType._('none');
-  static const zeroDataRetention = ProjectDataRetentionType._('zero_data_retention');
-  static const modifiedAbuseMonitoring = ProjectDataRetentionType._('modified_abuse_monitoring');
-  static const enhancedZeroDataRetention = ProjectDataRetentionType._('enhanced_zero_data_retention');
-  static const enhancedModifiedAbuseMonitoring = ProjectDataRetentionType._('enhanced_modified_abuse_monitoring');
+  static const zeroDataRetention =
+      ProjectDataRetentionType._('zero_data_retention');
+  static const modifiedAbuseMonitoring =
+      ProjectDataRetentionType._('modified_abuse_monitoring');
+  static const enhancedZeroDataRetention =
+      ProjectDataRetentionType._('enhanced_zero_data_retention');
+  static const enhancedModifiedAbuseMonitoring =
+      ProjectDataRetentionType._('enhanced_modified_abuse_monitoring');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ProjectDataRetentionType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ProjectDataRetentionType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the group.
 final class ProjectGroupGroupType {
-
   final String value;
 
   const ProjectGroupGroupType._(this.value);
 
-  factory ProjectGroupGroupType.fromJson(String value) => ProjectGroupGroupType._(value);
+  factory ProjectGroupGroupType.fromJson(String value) =>
+      ProjectGroupGroupType._(value);
 
   static const group = ProjectGroupGroupType._('group');
   static const tenantGroup = ProjectGroupGroupType._('tenant_group');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ProjectGroupGroupType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ProjectGroupGroupType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

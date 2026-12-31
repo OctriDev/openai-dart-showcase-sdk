@@ -10,12 +10,15 @@ part of 'realtime_realtime_server_event.dart';
 class RealtimeServerEventConversationItemDeleted implements SdkJsonModel {
   /// The unique ID of the server event.
   final String eventId;
+
   /// The event type, must be `conversation.item.deleted`.
   final RealtimeServerEventConversationItemDeletedType type;
+
   /// The ID of the item that was deleted.
   final String itemId;
 
-  const RealtimeServerEventConversationItemDeleted({required this.eventId, required this.type, required this.itemId});
+  const RealtimeServerEventConversationItemDeleted(
+      {required this.eventId, required this.type, required this.itemId});
 
   RealtimeServerEventConversationItemDeleted Function({
     String eventId,
@@ -27,26 +30,39 @@ class RealtimeServerEventConversationItemDeleted implements SdkJsonModel {
     Object? eventId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? itemId = sdkOmittedValue,
-  }) => RealtimeServerEventConversationItemDeleted(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RealtimeServerEventConversationItemDeletedType,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-  );
+  }) =>
+      RealtimeServerEventConversationItemDeleted(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RealtimeServerEventConversationItemDeletedType,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+      );
 
-  factory RealtimeServerEventConversationItemDeleted.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeServerEventConversationItemDeleted(
-    eventId: sdkRequired<String>(json['event_id'] as String?, 'event_id'),
-    type: sdkRequired<RealtimeServerEventConversationItemDeletedType>(
-      json['type'] != null ? RealtimeServerEventConversationItemDeletedType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-  ), json);
+  factory RealtimeServerEventConversationItemDeleted.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeServerEventConversationItemDeleted(
+            eventId:
+                sdkRequired<String>(json['event_id'] as String?, 'event_id'),
+            type: sdkRequired<RealtimeServerEventConversationItemDeletedType>(
+              json['type'] != null
+                  ? RealtimeServerEventConversationItemDeletedType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event_id': eventId,
-    'type': type.toJson(),
-    'item_id': itemId,
-  };
+        'event_id': eventId,
+        'type': type.toJson(),
+        'item_id': itemId,
+      };
 }

@@ -9,12 +9,15 @@ class ComputerScreenshotImage implements SdkJsonModel {
   /// Specifies the event type. For a computer screenshot, this property is
   /// always set to `computer_screenshot`.
   final ComputerScreenshotImageType type;
+
   /// The URL of the screenshot image.
   final String? imageUrl;
+
   /// The identifier of an uploaded file that contains the screenshot.
   final String? fileId;
 
-  const ComputerScreenshotImage({required this.type, this.imageUrl, this.fileId});
+  const ComputerScreenshotImage(
+      {required this.type, this.imageUrl, this.fileId});
 
   ComputerScreenshotImage Function({
     ComputerScreenshotImageType type,
@@ -26,25 +29,37 @@ class ComputerScreenshotImage implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? imageUrl = sdkOmittedValue,
     Object? fileId = sdkOmittedValue,
-  }) => ComputerScreenshotImage(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ComputerScreenshotImageType,
-    imageUrl: identical(imageUrl, sdkOmittedValue) ? this.imageUrl : imageUrl as String?,
-    fileId: identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String?,
-  );
+  }) =>
+      ComputerScreenshotImage(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ComputerScreenshotImageType,
+        imageUrl: identical(imageUrl, sdkOmittedValue)
+            ? this.imageUrl
+            : imageUrl as String?,
+        fileId: identical(fileId, sdkOmittedValue)
+            ? this.fileId
+            : fileId as String?,
+      );
 
-  factory ComputerScreenshotImage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ComputerScreenshotImage(
-    type: sdkRequired<ComputerScreenshotImageType>(
-      json['type'] != null ? ComputerScreenshotImageType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    imageUrl: json['image_url'] as String?,
-    fileId: json['file_id'] as String?,
-  ), json);
+  factory ComputerScreenshotImage.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ComputerScreenshotImage(
+            type: sdkRequired<ComputerScreenshotImageType>(
+              json['type'] != null
+                  ? ComputerScreenshotImageType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            imageUrl: json['image_url'] as String?,
+            fileId: json['file_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (imageUrl case final value?) 'image_url': value,
-    if (fileId case final value?) 'file_id': value,
-  };
+        'type': type.toJson(),
+        if (imageUrl case final value?) 'image_url': value,
+        if (fileId case final value?) 'file_id': value,
+      };
 }

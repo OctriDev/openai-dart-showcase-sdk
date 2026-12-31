@@ -5,13 +5,16 @@ part of 'vaults_create.dart';
 
 // vaults_create domain models
 /// Sends the client ID and secret in the token request body.
-class CreateMcpOauthTokenEndpointAuthParamClientSecretPost implements SdkJsonModel {
+class CreateMcpOauthTokenEndpointAuthParamClientSecretPost
+    implements SdkJsonModel {
   /// The type of the object. Always `client_secret_post`.
   final CreateMcpOauthTokenEndpointAuthParamClientSecretPostType type;
+
   /// The OAuth client secret to store. Never returned in credential resources.
   final String clientSecret;
 
-  const CreateMcpOauthTokenEndpointAuthParamClientSecretPost({required this.type, required this.clientSecret});
+  const CreateMcpOauthTokenEndpointAuthParamClientSecretPost(
+      {required this.type, required this.clientSecret});
 
   CreateMcpOauthTokenEndpointAuthParamClientSecretPost Function({
     CreateMcpOauthTokenEndpointAuthParamClientSecretPostType type,
@@ -21,28 +24,39 @@ class CreateMcpOauthTokenEndpointAuthParamClientSecretPost implements SdkJsonMod
   CreateMcpOauthTokenEndpointAuthParamClientSecretPost _copyWith({
     Object? type = sdkOmittedValue,
     Object? clientSecret = sdkOmittedValue,
-  }) => CreateMcpOauthTokenEndpointAuthParamClientSecretPost(
-    type: identical(
-      type,
-      sdkOmittedValue,
-    ) ? this.type : type as CreateMcpOauthTokenEndpointAuthParamClientSecretPostType,
-    clientSecret: identical(clientSecret, sdkOmittedValue) ? this.clientSecret : clientSecret as String,
-  );
+  }) =>
+      CreateMcpOauthTokenEndpointAuthParamClientSecretPost(
+        type: identical(
+          type,
+          sdkOmittedValue,
+        )
+            ? this.type
+            : type as CreateMcpOauthTokenEndpointAuthParamClientSecretPostType,
+        clientSecret: identical(clientSecret, sdkOmittedValue)
+            ? this.clientSecret
+            : clientSecret as String,
+      );
 
-  factory CreateMcpOauthTokenEndpointAuthParamClientSecretPost.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateMcpOauthTokenEndpointAuthParamClientSecretPost(
-    type: sdkRequired<CreateMcpOauthTokenEndpointAuthParamClientSecretPostType>(
-      json['type'] != null
-        ? CreateMcpOauthTokenEndpointAuthParamClientSecretPostType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    clientSecret: sdkRequired<String>(json['client_secret'] as String?, 'client_secret'),
-  ), json);
+  factory CreateMcpOauthTokenEndpointAuthParamClientSecretPost.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateMcpOauthTokenEndpointAuthParamClientSecretPost(
+            type: sdkRequired<
+                CreateMcpOauthTokenEndpointAuthParamClientSecretPostType>(
+              json['type'] != null
+                  ? CreateMcpOauthTokenEndpointAuthParamClientSecretPostType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            clientSecret: sdkRequired<String>(
+                json['client_secret'] as String?, 'client_secret'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'client_secret': clientSecret,
-  };
+        'type': type.toJson(),
+        'client_secret': clientSecret,
+      };
 }

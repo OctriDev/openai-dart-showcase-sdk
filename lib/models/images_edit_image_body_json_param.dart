@@ -7,7 +7,9 @@ part of 'images.dart';
 sealed class EditImageBodyJsonParamN extends SdkUnion {
   const EditImageBodyJsonParamN();
   factory EditImageBodyJsonParamN.fromJson(Object? json) {
-    if (json is num) { return EditImageBodyJsonParamNInt(json.toInt()); }
+    if (json is num) {
+      return EditImageBodyJsonParamNInt(json.toInt());
+    }
     throw FormatException("No variant matched for EditImageBodyJsonParamN");
   }
 }
@@ -15,23 +17,28 @@ sealed class EditImageBodyJsonParamN extends SdkUnion {
 final class EditImageBodyJsonParamNInt extends EditImageBodyJsonParamN {
   final int value;
   const EditImageBodyJsonParamNInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class EditImageBodyJsonParamQuality extends SdkUnion {
   const EditImageBodyJsonParamQuality();
   factory EditImageBodyJsonParamQuality.fromJson(Object? json) {
     try {
-      return EditImageBodyJsonParamQualityPresetModel(EditImageBodyJsonParamQualityPreset.fromJson(json as String));
+      return EditImageBodyJsonParamQualityPresetModel(
+          EditImageBodyJsonParamQualityPreset.fromJson(json as String));
     } catch (_) {}
-    throw FormatException("No variant matched for EditImageBodyJsonParamQuality");
+    throw FormatException(
+        "No variant matched for EditImageBodyJsonParamQuality");
   }
 }
 
-final class EditImageBodyJsonParamQualityPresetModel extends EditImageBodyJsonParamQuality {
+final class EditImageBodyJsonParamQualityPresetModel
+    extends EditImageBodyJsonParamQuality {
   final EditImageBodyJsonParamQualityPreset value;
   const EditImageBodyJsonParamQualityPresetModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 sealed class EditImageBodyJsonParamInputFidelity extends SdkUnion {
@@ -39,17 +46,19 @@ sealed class EditImageBodyJsonParamInputFidelity extends SdkUnion {
   factory EditImageBodyJsonParamInputFidelity.fromJson(Object? json) {
     try {
       return EditImageBodyJsonParamInputFidelityPresetModel(
-        EditImageBodyJsonParamInputFidelityPreset.fromJson(json as String)
-      );
+          EditImageBodyJsonParamInputFidelityPreset.fromJson(json as String));
     } catch (_) {}
-    throw FormatException("No variant matched for EditImageBodyJsonParamInputFidelity");
+    throw FormatException(
+        "No variant matched for EditImageBodyJsonParamInputFidelity");
   }
 }
 
-final class EditImageBodyJsonParamInputFidelityPresetModel extends EditImageBodyJsonParamInputFidelity {
+final class EditImageBodyJsonParamInputFidelityPresetModel
+    extends EditImageBodyJsonParamInputFidelity {
   final EditImageBodyJsonParamInputFidelityPreset value;
   const EditImageBodyJsonParamInputFidelityPresetModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 sealed class EditImageBodyJsonParamOutputFormat extends SdkUnion {
@@ -57,31 +66,38 @@ sealed class EditImageBodyJsonParamOutputFormat extends SdkUnion {
   factory EditImageBodyJsonParamOutputFormat.fromJson(Object? json) {
     try {
       return EditImageBodyJsonParamOutputFormatPresetModel(
-        EditImageBodyJsonParamOutputFormatPreset.fromJson(json as String)
-      );
+          EditImageBodyJsonParamOutputFormatPreset.fromJson(json as String));
     } catch (_) {}
-    throw FormatException("No variant matched for EditImageBodyJsonParamOutputFormat");
+    throw FormatException(
+        "No variant matched for EditImageBodyJsonParamOutputFormat");
   }
 }
 
-final class EditImageBodyJsonParamOutputFormatPresetModel extends EditImageBodyJsonParamOutputFormat {
+final class EditImageBodyJsonParamOutputFormatPresetModel
+    extends EditImageBodyJsonParamOutputFormat {
   final EditImageBodyJsonParamOutputFormatPreset value;
   const EditImageBodyJsonParamOutputFormatPresetModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 sealed class EditImageBodyJsonParamOutputCompression extends SdkUnion {
   const EditImageBodyJsonParamOutputCompression();
   factory EditImageBodyJsonParamOutputCompression.fromJson(Object? json) {
-    if (json is num) { return EditImageBodyJsonParamOutputCompressionInt(json.toInt()); }
-    throw FormatException("No variant matched for EditImageBodyJsonParamOutputCompression");
+    if (json is num) {
+      return EditImageBodyJsonParamOutputCompressionInt(json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for EditImageBodyJsonParamOutputCompression");
   }
 }
 
-final class EditImageBodyJsonParamOutputCompressionInt extends EditImageBodyJsonParamOutputCompression {
+final class EditImageBodyJsonParamOutputCompressionInt
+    extends EditImageBodyJsonParamOutputCompression {
   final int value;
   const EditImageBodyJsonParamOutputCompressionInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class EditImageBodyJsonParamModeration extends SdkUnion {
@@ -89,17 +105,19 @@ sealed class EditImageBodyJsonParamModeration extends SdkUnion {
   factory EditImageBodyJsonParamModeration.fromJson(Object? json) {
     try {
       return EditImageBodyJsonParamModerationPresetModel(
-        EditImageBodyJsonParamModerationPreset.fromJson(json as String)
-      );
+          EditImageBodyJsonParamModerationPreset.fromJson(json as String));
     } catch (_) {}
-    throw FormatException("No variant matched for EditImageBodyJsonParamModeration");
+    throw FormatException(
+        "No variant matched for EditImageBodyJsonParamModeration");
   }
 }
 
-final class EditImageBodyJsonParamModerationPresetModel extends EditImageBodyJsonParamModeration {
+final class EditImageBodyJsonParamModerationPresetModel
+    extends EditImageBodyJsonParamModeration {
   final EditImageBodyJsonParamModerationPreset value;
   const EditImageBodyJsonParamModerationPresetModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 sealed class EditImageBodyJsonParamBackground extends SdkUnion {
@@ -107,17 +125,19 @@ sealed class EditImageBodyJsonParamBackground extends SdkUnion {
   factory EditImageBodyJsonParamBackground.fromJson(Object? json) {
     try {
       return EditImageBodyJsonParamBackgroundPresetModel(
-        EditImageBodyJsonParamBackgroundPreset.fromJson(json as String)
-      );
+          EditImageBodyJsonParamBackgroundPreset.fromJson(json as String));
     } catch (_) {}
-    throw FormatException("No variant matched for EditImageBodyJsonParamBackground");
+    throw FormatException(
+        "No variant matched for EditImageBodyJsonParamBackground");
   }
 }
 
-final class EditImageBodyJsonParamBackgroundPresetModel extends EditImageBodyJsonParamBackground {
+final class EditImageBodyJsonParamBackgroundPresetModel
+    extends EditImageBodyJsonParamBackground {
   final EditImageBodyJsonParamBackgroundPreset value;
   const EditImageBodyJsonParamBackgroundPresetModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// JSON request body for image edits.
@@ -129,24 +149,31 @@ class EditImageBodyJsonParam implements SdkJsonModel {
   /// `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
   /// and `gpt-image-2.5-flare-2026-09-08`. Defaults to `gpt-image-2.5-sunburst`.
   final String? model;
+
   /// Input image references to edit.
   /// For GPT image models, you can provide up to 16 images.
   final List<ImageRefParam> images;
+
   /// Reference an input image by either URL or uploaded file ID.
   /// Provide exactly one of `image_url` or `file_id`.
   final ImageRefParam? mask;
+
   /// A text description of the desired image edit.
   final String prompt;
+
   /// The number of edited images to generate.
   final int? n;
+
   /// Output quality for GPT image models. The GPT image models support `low`, `medium`,
   /// and `high`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including their
   /// `2026-09-08` snapshots, also support `xhigh` and `max`. Defaults to `auto`.
   final EditImageBodyJsonParamQualityPreset? quality;
+
   /// Control how much effort the model will exert to match the style and features, especially facial features, of input
   /// images. Supports `high` and `low` on `gpt-image-1` and `gpt-image-1.5`; `gpt-image-1-mini` supports only `low`.
   /// For `gpt-image-2`, omit this parameter. Defaults to `low` on supported models.
   final EditImageBodyJsonParamInputFidelityPreset? inputFidelity;
+
   /// The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
   /// `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary
   /// resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be
@@ -155,30 +182,39 @@ class EditImageBodyJsonParam implements SdkJsonModel {
   /// model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported
   /// by the GPT image models; `auto` is supported for models that allow automatic sizing.
   final String? size;
+
   /// A stable identifier for an end user in your organization, used for safety monitoring and abuse detection. Hash a
   /// username or email address to avoid sending identifying information. A non-empty value takes precedence over the
   /// deprecated `user` parameter. If omitted, null, or empty, the API uses `user` when available. [Learn
   /// more](https://developers.openai.com/api/docs/guides/safety-best-practices#implement-safety-identifiers).
   final String? safetyIdentifier;
+
   /// Deprecated: use `safety_identifier` instead. This parameter remains accepted for backward compatibility and is
   /// used when `safety_identifier` is omitted, null, or empty. [Learn
   /// more](https://developers.openai.com/api/docs/guides/safety-best-practices#implement-safety-identifiers).
   final String? user;
+
   /// Output image format. Supported for GPT image models.
   final EditImageBodyJsonParamOutputFormatPreset? outputFormat;
+
   /// Compression level for `jpeg` or `webp` output.
   final int? outputCompression;
+
   /// Moderation level for GPT image models.
   final EditImageBodyJsonParamModerationPreset? moderation;
+
   /// Set the background of the generated image output. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including
   /// their `2026-09-08` snapshots, support `opaque` and `transparent` backgrounds. Transparent backgrounds are
   /// available for supported GPT Image models. For `gpt-image-2` and `gpt-image-2-2026-04-21`, this support is in
   /// preview. When using `transparent`, set the output format to `png` or `webp`.
   final EditImageBodyJsonParamBackgroundPreset? background;
+
   /// Stream partial image results as events.
   final bool? stream;
+
   /// Optional API value serialized in the `partial_images` wire field.
   final PartialImages? partialImages;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -238,108 +274,149 @@ class EditImageBodyJsonParam implements SdkJsonModel {
     Object? background = sdkOmittedValue,
     Object? stream = sdkOmittedValue,
     Object? partialImages = sdkOmittedValue,
-  }) => EditImageBodyJsonParam(
-    model: identical(model, sdkOmittedValue) ? this.model : model as String?,
-    images: identical(images, sdkOmittedValue) ? this.images : images as List<ImageRefParam>,
-    mask: identical(mask, sdkOmittedValue) ? this.mask : mask as ImageRefParam?,
-    prompt: identical(prompt, sdkOmittedValue) ? this.prompt : prompt as String,
-    n: identical(n, sdkOmittedValue) ? this.n : n as int?,
-    quality: identical(quality, sdkOmittedValue) ? this.quality : quality as EditImageBodyJsonParamQualityPreset?,
-    inputFidelity: identical(
-      inputFidelity,
-      sdkOmittedValue,
-    ) ? this.inputFidelity : inputFidelity as EditImageBodyJsonParamInputFidelityPreset?,
-    size: identical(size, sdkOmittedValue) ? this.size : size as String?,
-    safetyIdentifier: identical(
-      safetyIdentifier,
-      sdkOmittedValue,
-    ) ? this.safetyIdentifier : safetyIdentifier as String?,
-    user: identical(user, sdkOmittedValue) ? this.user : user as String?,
-    outputFormat: identical(
-      outputFormat,
-      sdkOmittedValue,
-    ) ? this.outputFormat : outputFormat as EditImageBodyJsonParamOutputFormatPreset?,
-    outputCompression: identical(
-      outputCompression,
-      sdkOmittedValue,
-    ) ? this.outputCompression : outputCompression as int?,
-    moderation: identical(
-      moderation,
-      sdkOmittedValue,
-    ) ? this.moderation : moderation as EditImageBodyJsonParamModerationPreset?,
-    background: identical(
-      background,
-      sdkOmittedValue,
-    ) ? this.background : background as EditImageBodyJsonParamBackgroundPreset?,
-    stream: identical(stream, sdkOmittedValue) ? this.stream : stream as bool?,
-    partialImages: identical(partialImages, sdkOmittedValue) ? this.partialImages : partialImages as PartialImages?,
-    clear: clear,
-  );
+  }) =>
+      EditImageBodyJsonParam(
+        model:
+            identical(model, sdkOmittedValue) ? this.model : model as String?,
+        images: identical(images, sdkOmittedValue)
+            ? this.images
+            : images as List<ImageRefParam>,
+        mask: identical(mask, sdkOmittedValue)
+            ? this.mask
+            : mask as ImageRefParam?,
+        prompt:
+            identical(prompt, sdkOmittedValue) ? this.prompt : prompt as String,
+        n: identical(n, sdkOmittedValue) ? this.n : n as int?,
+        quality: identical(quality, sdkOmittedValue)
+            ? this.quality
+            : quality as EditImageBodyJsonParamQualityPreset?,
+        inputFidelity: identical(
+          inputFidelity,
+          sdkOmittedValue,
+        )
+            ? this.inputFidelity
+            : inputFidelity as EditImageBodyJsonParamInputFidelityPreset?,
+        size: identical(size, sdkOmittedValue) ? this.size : size as String?,
+        safetyIdentifier: identical(
+          safetyIdentifier,
+          sdkOmittedValue,
+        )
+            ? this.safetyIdentifier
+            : safetyIdentifier as String?,
+        user: identical(user, sdkOmittedValue) ? this.user : user as String?,
+        outputFormat: identical(
+          outputFormat,
+          sdkOmittedValue,
+        )
+            ? this.outputFormat
+            : outputFormat as EditImageBodyJsonParamOutputFormatPreset?,
+        outputCompression: identical(
+          outputCompression,
+          sdkOmittedValue,
+        )
+            ? this.outputCompression
+            : outputCompression as int?,
+        moderation: identical(
+          moderation,
+          sdkOmittedValue,
+        )
+            ? this.moderation
+            : moderation as EditImageBodyJsonParamModerationPreset?,
+        background: identical(
+          background,
+          sdkOmittedValue,
+        )
+            ? this.background
+            : background as EditImageBodyJsonParamBackgroundPreset?,
+        stream:
+            identical(stream, sdkOmittedValue) ? this.stream : stream as bool?,
+        partialImages: identical(partialImages, sdkOmittedValue)
+            ? this.partialImages
+            : partialImages as PartialImages?,
+        clear: clear,
+      );
 
-  factory EditImageBodyJsonParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(EditImageBodyJsonParam(
-    model: json['model'] as String?,
-    images: sdkRequired<List<ImageRefParam>>(
-      (json['images'] as List?)?.map((e) => ImageRefParam.fromJson(e as Map<String, dynamic>)).toList(),
-      'images',
-    ),
-    mask: json['mask'] != null ? ImageRefParam.fromJson(json['mask'] as Map<String, dynamic>) : null,
-    prompt: sdkRequired<String>(json['prompt'] as String?, 'prompt'),
-    n: (json['n'] as num?)?.toInt(),
-    quality: json['quality'] != null ? EditImageBodyJsonParamQualityPreset.fromJson(json['quality'] as String) : null,
-    inputFidelity: json['input_fidelity'] != null
-      ? EditImageBodyJsonParamInputFidelityPreset.fromJson(json['input_fidelity'] as String)
-      : null,
-    size: json['size'] as String?,
-    safetyIdentifier: json['safety_identifier'] as String?,
-    user: json['user'] as String?,
-    outputFormat: json['output_format'] != null
-      ? EditImageBodyJsonParamOutputFormatPreset.fromJson(json['output_format'] as String)
-      : null,
-    outputCompression: (json['output_compression'] as num?)?.toInt(),
-    moderation: json['moderation'] != null
-      ? EditImageBodyJsonParamModerationPreset.fromJson(json['moderation'] as String)
-      : null,
-    background: json['background'] != null
-      ? EditImageBodyJsonParamBackgroundPreset.fromJson(json['background'] as String)
-      : null,
-    stream: json['stream'] as bool?,
-    partialImages: json['partial_images'] != null ? PartialImages.fromJson(json['partial_images']) : null,
-  ), json);
+  factory EditImageBodyJsonParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          EditImageBodyJsonParam(
+            model: json['model'] as String?,
+            images: sdkRequired<List<ImageRefParam>>(
+              (json['images'] as List?)
+                  ?.map(
+                      (e) => ImageRefParam.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'images',
+            ),
+            mask: json['mask'] != null
+                ? ImageRefParam.fromJson(json['mask'] as Map<String, dynamic>)
+                : null,
+            prompt: sdkRequired<String>(json['prompt'] as String?, 'prompt'),
+            n: (json['n'] as num?)?.toInt(),
+            quality: json['quality'] != null
+                ? EditImageBodyJsonParamQualityPreset.fromJson(
+                    json['quality'] as String)
+                : null,
+            inputFidelity: json['input_fidelity'] != null
+                ? EditImageBodyJsonParamInputFidelityPreset.fromJson(
+                    json['input_fidelity'] as String)
+                : null,
+            size: json['size'] as String?,
+            safetyIdentifier: json['safety_identifier'] as String?,
+            user: json['user'] as String?,
+            outputFormat: json['output_format'] != null
+                ? EditImageBodyJsonParamOutputFormatPreset.fromJson(
+                    json['output_format'] as String)
+                : null,
+            outputCompression: (json['output_compression'] as num?)?.toInt(),
+            moderation: json['moderation'] != null
+                ? EditImageBodyJsonParamModerationPreset.fromJson(
+                    json['moderation'] as String)
+                : null,
+            background: json['background'] != null
+                ? EditImageBodyJsonParamBackgroundPreset.fromJson(
+                    json['background'] as String)
+                : null,
+            stream: json['stream'] as bool?,
+            partialImages: json['partial_images'] != null
+                ? PartialImages.fromJson(json['partial_images'])
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(
-      clear,
-      const {
-        'model',
-        'n',
-        'quality',
-        'input_fidelity',
-        'size',
-        'safety_identifier',
-        'output_format',
-        'output_compression',
-        'moderation',
-        'background',
-        'stream',
-        'partial_images',
-      },
-    ),
-    if (model case final value?) 'model': value,
-    'images': images.map((item) => item.toJson()).toList(),
-    if (mask case final value?) 'mask': value.toJson(),
-    'prompt': prompt,
-    if (n case final value?) 'n': value,
-    if (quality case final value?) 'quality': value.toJson(),
-    if (inputFidelity case final value?) 'input_fidelity': value.toJson(),
-    if (size case final value?) 'size': value,
-    if (safetyIdentifier case final value?) 'safety_identifier': value,
-    if (user case final value?) 'user': value,
-    if (outputFormat case final value?) 'output_format': value.toJson(),
-    if (outputCompression case final value?) 'output_compression': value,
-    if (moderation case final value?) 'moderation': value.toJson(),
-    if (background case final value?) 'background': value.toJson(),
-    if (stream case final value?) 'stream': value,
-    if (partialImages case final value?) 'partial_images': value.toJson(),
-  };
+        ...sdkClearedFields(
+          clear,
+          const {
+            'model',
+            'n',
+            'quality',
+            'input_fidelity',
+            'size',
+            'safety_identifier',
+            'output_format',
+            'output_compression',
+            'moderation',
+            'background',
+            'stream',
+            'partial_images',
+          },
+        ),
+        if (model case final value?) 'model': value,
+        'images': images.map((item) => item.toJson()).toList(),
+        if (mask case final value?) 'mask': value.toJson(),
+        'prompt': prompt,
+        if (n case final value?) 'n': value,
+        if (quality case final value?) 'quality': value.toJson(),
+        if (inputFidelity case final value?) 'input_fidelity': value.toJson(),
+        if (size case final value?) 'size': value,
+        if (safetyIdentifier case final value?) 'safety_identifier': value,
+        if (user case final value?) 'user': value,
+        if (outputFormat case final value?) 'output_format': value.toJson(),
+        if (outputCompression case final value?) 'output_compression': value,
+        if (moderation case final value?) 'moderation': value.toJson(),
+        if (background case final value?) 'background': value.toJson(),
+        if (stream case final value?) 'stream': value,
+        if (partialImages case final value?) 'partial_images': value.toJson(),
+      };
 }

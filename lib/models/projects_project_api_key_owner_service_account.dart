@@ -8,10 +8,13 @@ part of 'projects.dart';
 class ProjectApiKeyOwnerServiceAccount implements SdkJsonModel {
   /// The identifier, which can be referenced in API endpoints
   final String id;
+
   /// The name of the service account.
   final String name;
+
   /// The Unix timestamp (in seconds) of when the service account was created.
   final int createdAt;
+
   /// The service account's project role.
   final String role;
 
@@ -34,26 +37,33 @@ class ProjectApiKeyOwnerServiceAccount implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? role = sdkOmittedValue,
-  }) => ProjectApiKeyOwnerServiceAccount(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int,
-    role: identical(role, sdkOmittedValue) ? this.role : role as String,
-  );
+  }) =>
+      ProjectApiKeyOwnerServiceAccount(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int,
+        role: identical(role, sdkOmittedValue) ? this.role : role as String,
+      );
 
-  factory ProjectApiKeyOwnerServiceAccount.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ProjectApiKeyOwnerServiceAccount(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    createdAt: sdkRequired<int>((json['created_at'] as num?)?.toInt(), 'created_at'),
-    role: sdkRequired<String>(json['role'] as String?, 'role'),
-  ), json);
+  factory ProjectApiKeyOwnerServiceAccount.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ProjectApiKeyOwnerServiceAccount(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            createdAt: sdkRequired<int>(
+                (json['created_at'] as num?)?.toInt(), 'created_at'),
+            role: sdkRequired<String>(json['role'] as String?, 'role'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'name': name,
-    'created_at': createdAt,
-    'role': role,
-  };
+        'id': id,
+        'name': name,
+        'created_at': createdAt,
+        'role': role,
+      };
 }

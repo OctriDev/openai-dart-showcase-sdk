@@ -5,11 +5,16 @@ part of 'agents_computer.dart';
 
 // agents_computer domain models
 /// Typed representation of the `ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource` API schema.
-class ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource implements SdkJsonModel {
+class ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource
+    implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
-  final ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResourceType type;
+  final ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResourceType
+      type;
+
   /// Required enumerated value serialized in the `action` wire field.
-  final ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResourceAction action;
+  final ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResourceAction
+      action;
+
   /// The chosen sign-in method, or null when no options were offered.
   final String? selectedOption;
 
@@ -19,49 +24,69 @@ class ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource
     required this.selectedOption,
   });
 
-  ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource Function({
-    ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResourceType type,
-    ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResourceAction action,
+  ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource
+      Function({
+    ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResourceType
+        type,
+    ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResourceAction
+        action,
     String? selectedOption,
   }) get copyWith => _copyWith;
 
-  ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource _copyWith({
+  ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource
+      _copyWith({
     Object? type = sdkOmittedValue,
     Object? action = sdkOmittedValue,
     Object? selectedOption = sdkOmittedValue,
-  }) => ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource(
-    type: identical(
-      type,
-      sdkOmittedValue,
-    ) ? this.type : type as ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResourceType,
-    action: identical(
-      action,
-      sdkOmittedValue,
-    ) ? this.action : action as ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResourceAction,
-    selectedOption: identical(selectedOption, sdkOmittedValue) ? this.selectedOption : selectedOption as String?,
-  );
+  }) =>
+          ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource(
+            type: identical(
+              type,
+              sdkOmittedValue,
+            )
+                ? this.type
+                : type
+                    as ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResourceType,
+            action: identical(
+              action,
+              sdkOmittedValue,
+            )
+                ? this.action
+                : action
+                    as ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResourceAction,
+            selectedOption: identical(selectedOption, sdkOmittedValue)
+                ? this.selectedOption
+                : selectedOption as String?,
+          );
 
-  factory ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource(
-    type: sdkRequired<ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResourceType>(
-      json['type'] != null
-        ? ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResourceType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    action: sdkRequired<ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResourceAction>(
-      json['action'] != null
-        ? ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResourceAction.fromJson(json['action'] as String)
-        : null,
-      'action',
-    ),
-    selectedOption: json['selected_option'] as String?,
-  ), json);
+  factory ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource(
+            type: sdkRequired<
+                ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResourceType>(
+              json['type'] != null
+                  ? ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResourceType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            action: sdkRequired<
+                ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResourceAction>(
+              json['action'] != null
+                  ? ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResourceAction
+                      .fromJson(json['action'] as String)
+                  : null,
+              'action',
+            ),
+            selectedOption: json['selected_option'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'action': action.toJson(),
-    'selected_option': selectedOption,
-  };
+        'type': type.toJson(),
+        'action': action.toJson(),
+        'selected_option': selectedOption,
+      };
 }

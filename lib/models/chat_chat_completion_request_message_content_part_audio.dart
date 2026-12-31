@@ -5,13 +5,16 @@ part of 'chat_chat_completion_request.dart';
 
 // chat_chat_completion_request domain models
 /// Required object value serialized in the `input_audio` wire field.
-class ChatCompletionRequestMessageContentPartAudioInputAudio implements SdkJsonModel {
+class ChatCompletionRequestMessageContentPartAudioInputAudio
+    implements SdkJsonModel {
   /// Base64 encoded audio data.
   final String data;
+
   /// The format of the encoded audio data. Currently supports "wav" and "mp3".
   final ChatCompletionRequestMessageContentPartAudioInputAudioFormat format;
 
-  const ChatCompletionRequestMessageContentPartAudioInputAudio({required this.data, required this.format});
+  const ChatCompletionRequestMessageContentPartAudioInputAudio(
+      {required this.data, required this.format});
 
   ChatCompletionRequestMessageContentPartAudioInputAudio Function({
     String data,
@@ -21,38 +24,49 @@ class ChatCompletionRequestMessageContentPartAudioInputAudio implements SdkJsonM
   ChatCompletionRequestMessageContentPartAudioInputAudio _copyWith({
     Object? data = sdkOmittedValue,
     Object? format = sdkOmittedValue,
-  }) => ChatCompletionRequestMessageContentPartAudioInputAudio(
-    data: identical(data, sdkOmittedValue) ? this.data : data as String,
-    format: identical(
-      format,
-      sdkOmittedValue,
-    ) ? this.format : format as ChatCompletionRequestMessageContentPartAudioInputAudioFormat,
-  );
+  }) =>
+      ChatCompletionRequestMessageContentPartAudioInputAudio(
+        data: identical(data, sdkOmittedValue) ? this.data : data as String,
+        format: identical(
+          format,
+          sdkOmittedValue,
+        )
+            ? this.format
+            : format
+                as ChatCompletionRequestMessageContentPartAudioInputAudioFormat,
+      );
 
-  factory ChatCompletionRequestMessageContentPartAudioInputAudio.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ChatCompletionRequestMessageContentPartAudioInputAudio(
-    data: sdkRequired<String>(json['data'] as String?, 'data'),
-    format: sdkRequired<ChatCompletionRequestMessageContentPartAudioInputAudioFormat>(
-      json['format'] != null
-        ? ChatCompletionRequestMessageContentPartAudioInputAudioFormat.fromJson(json['format'] as String)
-        : null,
-      'format',
-    ),
-  ), json);
+  factory ChatCompletionRequestMessageContentPartAudioInputAudio.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ChatCompletionRequestMessageContentPartAudioInputAudio(
+            data: sdkRequired<String>(json['data'] as String?, 'data'),
+            format: sdkRequired<
+                ChatCompletionRequestMessageContentPartAudioInputAudioFormat>(
+              json['format'] != null
+                  ? ChatCompletionRequestMessageContentPartAudioInputAudioFormat
+                      .fromJson(json['format'] as String)
+                  : null,
+              'format',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'data': data,
-    'format': format.toJson(),
-  };
+        'data': data,
+        'format': format.toJson(),
+      };
 }
 
 /// Learn about [audio inputs](https://developers.openai.com/api/docs/guides/audio).
 class ChatCompletionRequestMessageContentPartAudio implements SdkJsonModel {
   /// The type of the content part. Always `input_audio`.
   final ChatCompletionRequestMessageContentPartAudioType type;
+
   /// Required object value serialized in the `input_audio` wire field.
   final ChatCompletionRequestMessageContentPartAudioInputAudio inputAudio;
+
   /// Marks the exact end of a reusable prompt prefix. The breakpoint inherits its TTL from the request's
   /// `prompt_cache_options.ttl`; the boundary is not rounded to a token block.
   final PromptCacheBreakpointParam? promptCacheBreakpoint;
@@ -73,39 +87,57 @@ class ChatCompletionRequestMessageContentPartAudio implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? inputAudio = sdkOmittedValue,
     Object? promptCacheBreakpoint = sdkOmittedValue,
-  }) => ChatCompletionRequestMessageContentPartAudio(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ChatCompletionRequestMessageContentPartAudioType,
-    inputAudio: identical(
-      inputAudio,
-      sdkOmittedValue,
-    ) ? this.inputAudio : inputAudio as ChatCompletionRequestMessageContentPartAudioInputAudio,
-    promptCacheBreakpoint: identical(
-      promptCacheBreakpoint,
-      sdkOmittedValue,
-    ) ? this.promptCacheBreakpoint : promptCacheBreakpoint as PromptCacheBreakpointParam?,
-  );
+  }) =>
+      ChatCompletionRequestMessageContentPartAudio(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ChatCompletionRequestMessageContentPartAudioType,
+        inputAudio: identical(
+          inputAudio,
+          sdkOmittedValue,
+        )
+            ? this.inputAudio
+            : inputAudio
+                as ChatCompletionRequestMessageContentPartAudioInputAudio,
+        promptCacheBreakpoint: identical(
+          promptCacheBreakpoint,
+          sdkOmittedValue,
+        )
+            ? this.promptCacheBreakpoint
+            : promptCacheBreakpoint as PromptCacheBreakpointParam?,
+      );
 
-  factory ChatCompletionRequestMessageContentPartAudio.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ChatCompletionRequestMessageContentPartAudio(
-    type: sdkRequired<ChatCompletionRequestMessageContentPartAudioType>(
-      json['type'] != null ? ChatCompletionRequestMessageContentPartAudioType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    inputAudio: sdkRequired<ChatCompletionRequestMessageContentPartAudioInputAudio>(
-      json['input_audio'] != null ? ChatCompletionRequestMessageContentPartAudioInputAudio.fromJson(
-        json['input_audio'] as Map<String, dynamic>
-      ) : null,
-      'input_audio',
-    ),
-    promptCacheBreakpoint: json['prompt_cache_breakpoint'] != null ? PromptCacheBreakpointParam.fromJson(
-      json['prompt_cache_breakpoint'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ChatCompletionRequestMessageContentPartAudio.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ChatCompletionRequestMessageContentPartAudio(
+            type: sdkRequired<ChatCompletionRequestMessageContentPartAudioType>(
+              json['type'] != null
+                  ? ChatCompletionRequestMessageContentPartAudioType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            inputAudio: sdkRequired<
+                ChatCompletionRequestMessageContentPartAudioInputAudio>(
+              json['input_audio'] != null
+                  ? ChatCompletionRequestMessageContentPartAudioInputAudio
+                      .fromJson(json['input_audio'] as Map<String, dynamic>)
+                  : null,
+              'input_audio',
+            ),
+            promptCacheBreakpoint: json['prompt_cache_breakpoint'] != null
+                ? PromptCacheBreakpointParam.fromJson(
+                    json['prompt_cache_breakpoint'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'input_audio': inputAudio.toJson(),
-    if (promptCacheBreakpoint case final value?) 'prompt_cache_breakpoint': value.toJson(),
-  };
+        'type': type.toJson(),
+        'input_audio': inputAudio.toJson(),
+        if (promptCacheBreakpoint case final value?)
+          'prompt_cache_breakpoint': value.toJson(),
+      };
 }

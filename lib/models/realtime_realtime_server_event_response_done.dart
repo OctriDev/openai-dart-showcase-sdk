@@ -14,12 +14,15 @@ part of 'realtime_realtime_server_event.dart';
 class RealtimeServerEventResponseDone implements SdkJsonModel {
   /// The unique ID of the server event.
   final String eventId;
+
   /// The event type, must be `response.done`.
   final RealtimeServerEventResponseDoneType type;
+
   /// The response resource.
   final RealtimeResponse response;
 
-  const RealtimeServerEventResponseDone({required this.eventId, required this.type, required this.response});
+  const RealtimeServerEventResponseDone(
+      {required this.eventId, required this.type, required this.response});
 
   RealtimeServerEventResponseDone Function({
     String eventId,
@@ -31,29 +34,45 @@ class RealtimeServerEventResponseDone implements SdkJsonModel {
     Object? eventId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? response = sdkOmittedValue,
-  }) => RealtimeServerEventResponseDone(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RealtimeServerEventResponseDoneType,
-    response: identical(response, sdkOmittedValue) ? this.response : response as RealtimeResponse,
-  );
+  }) =>
+      RealtimeServerEventResponseDone(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RealtimeServerEventResponseDoneType,
+        response: identical(response, sdkOmittedValue)
+            ? this.response
+            : response as RealtimeResponse,
+      );
 
   factory RealtimeServerEventResponseDone.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeServerEventResponseDone(
-    eventId: sdkRequired<String>(json['event_id'] as String?, 'event_id'),
-    type: sdkRequired<RealtimeServerEventResponseDoneType>(
-      json['type'] != null ? RealtimeServerEventResponseDoneType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    response: sdkRequired<RealtimeResponse>(
-      json['response'] != null ? RealtimeResponse.fromJson(json['response'] as Map<String, dynamic>) : null,
-      'response',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          RealtimeServerEventResponseDone(
+            eventId:
+                sdkRequired<String>(json['event_id'] as String?, 'event_id'),
+            type: sdkRequired<RealtimeServerEventResponseDoneType>(
+              json['type'] != null
+                  ? RealtimeServerEventResponseDoneType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            response: sdkRequired<RealtimeResponse>(
+              json['response'] != null
+                  ? RealtimeResponse.fromJson(
+                      json['response'] as Map<String, dynamic>)
+                  : null,
+              'response',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event_id': eventId,
-    'type': type.toJson(),
-    'response': response.toJson(),
-  };
+        'event_id': eventId,
+        'type': type.toJson(),
+        'response': response.toJson(),
+      };
 }

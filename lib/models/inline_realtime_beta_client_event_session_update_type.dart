@@ -6,103 +6,115 @@ part of 'inline.dart';
 // Inline operation models
 /// The event type, must be `session.update`.
 final class RealtimeBetaClientEventSessionUpdateType {
-
   final String value;
 
   const RealtimeBetaClientEventSessionUpdateType._(this.value);
 
   factory RealtimeBetaClientEventSessionUpdateType.fromJson(String value) =>
-    RealtimeBetaClientEventSessionUpdateType._(value);
+      RealtimeBetaClientEventSessionUpdateType._(value);
 
-  static const sessionUpdate = RealtimeBetaClientEventSessionUpdateType._('session.update');
+  static const sessionUpdate =
+      RealtimeBetaClientEventSessionUpdateType._('session.update');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is RealtimeBetaClientEventSessionUpdateType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is RealtimeBetaClientEventSessionUpdateType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The event type, must be `transcription_session.update`.
 final class RealtimeBetaClientEventTranscriptionSessionUpdateType {
-
   final String value;
 
   const RealtimeBetaClientEventTranscriptionSessionUpdateType._(this.value);
 
-  factory RealtimeBetaClientEventTranscriptionSessionUpdateType.fromJson(String value) =>
-    RealtimeBetaClientEventTranscriptionSessionUpdateType._(value);
+  factory RealtimeBetaClientEventTranscriptionSessionUpdateType.fromJson(
+          String value) =>
+      RealtimeBetaClientEventTranscriptionSessionUpdateType._(value);
 
   static const transcriptionSessionUpdate =
-    RealtimeBetaClientEventTranscriptionSessionUpdateType._('transcription_session.update');
+      RealtimeBetaClientEventTranscriptionSessionUpdateType._(
+          'transcription_session.update');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is RealtimeBetaClientEventTranscriptionSessionUpdateType && other.value == value;
+      other is RealtimeBetaClientEventTranscriptionSessionUpdateType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `modalities[]` wire field.
 final class RealtimeBetaResponseModalitiesItem {
-
   final String value;
 
   const RealtimeBetaResponseModalitiesItem._(this.value);
 
-  factory RealtimeBetaResponseModalitiesItem.fromJson(String value) => RealtimeBetaResponseModalitiesItem._(value);
+  factory RealtimeBetaResponseModalitiesItem.fromJson(String value) =>
+      RealtimeBetaResponseModalitiesItem._(value);
 
   static const text = RealtimeBetaResponseModalitiesItem._('text');
   static const audio = RealtimeBetaResponseModalitiesItem._('audio');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is RealtimeBetaResponseModalitiesItem && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is RealtimeBetaResponseModalitiesItem && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The object type, must be `realtime.response`.
 final class RealtimeBetaResponseObject {
-
   final String value;
 
   const RealtimeBetaResponseObject._(this.value);
 
-  factory RealtimeBetaResponseObject.fromJson(String value) => RealtimeBetaResponseObject._(value);
+  factory RealtimeBetaResponseObject.fromJson(String value) =>
+      RealtimeBetaResponseObject._(value);
 
-  static const realtimeResponse = RealtimeBetaResponseObject._('realtime.response');
+  static const realtimeResponse =
+      RealtimeBetaResponseObject._('realtime.response');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is RealtimeBetaResponseObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is RealtimeBetaResponseObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The format of output audio. Options are `pcm16`, `g711_ulaw`, or `g711_alaw`.
 final class RealtimeBetaResponseOutputAudioFormat {
-
   final String value;
 
   const RealtimeBetaResponseOutputAudioFormat._(this.value);
 
   factory RealtimeBetaResponseOutputAudioFormat.fromJson(String value) =>
-    RealtimeBetaResponseOutputAudioFormat._(value);
+      RealtimeBetaResponseOutputAudioFormat._(value);
 
   static const pcm16 = RealtimeBetaResponseOutputAudioFormat._('pcm16');
   static const g711Ulaw = RealtimeBetaResponseOutputAudioFormat._('g711_ulaw');
@@ -110,23 +122,26 @@ final class RealtimeBetaResponseOutputAudioFormat {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is RealtimeBetaResponseOutputAudioFormat && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is RealtimeBetaResponseOutputAudioFormat && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The final status of the response (`completed`, `cancelled`, `failed`, or
 /// `incomplete`, `in_progress`).
 final class RealtimeBetaResponseStatus {
-
   final String value;
 
   const RealtimeBetaResponseStatus._(this.value);
 
-  factory RealtimeBetaResponseStatus.fromJson(String value) => RealtimeBetaResponseStatus._(value);
+  factory RealtimeBetaResponseStatus.fromJson(String value) =>
+      RealtimeBetaResponseStatus._(value);
 
   static const completed = RealtimeBetaResponseStatus._('completed');
   static const cancelled = RealtimeBetaResponseStatus._('cancelled');
@@ -136,12 +151,15 @@ final class RealtimeBetaResponseStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is RealtimeBetaResponseStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is RealtimeBetaResponseStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The reason the Response did not complete. For a `cancelled` Response,
@@ -150,54 +168,63 @@ final class RealtimeBetaResponseStatus {
 /// `incomplete` Response, one of `max_output_tokens` or `content_filter`
 /// (the server-side safety filter activated and cut off the response).
 final class RealtimeBetaResponseStatusDetailsReason {
-
   final String value;
 
   const RealtimeBetaResponseStatusDetailsReason._(this.value);
 
   factory RealtimeBetaResponseStatusDetailsReason.fromJson(String value) =>
-    RealtimeBetaResponseStatusDetailsReason._(value);
+      RealtimeBetaResponseStatusDetailsReason._(value);
 
-  static const turnDetected = RealtimeBetaResponseStatusDetailsReason._('turn_detected');
-  static const clientCancelled = RealtimeBetaResponseStatusDetailsReason._('client_cancelled');
-  static const maxOutputTokens = RealtimeBetaResponseStatusDetailsReason._('max_output_tokens');
-  static const contentFilter = RealtimeBetaResponseStatusDetailsReason._('content_filter');
+  static const turnDetected =
+      RealtimeBetaResponseStatusDetailsReason._('turn_detected');
+  static const clientCancelled =
+      RealtimeBetaResponseStatusDetailsReason._('client_cancelled');
+  static const maxOutputTokens =
+      RealtimeBetaResponseStatusDetailsReason._('max_output_tokens');
+  static const contentFilter =
+      RealtimeBetaResponseStatusDetailsReason._('content_filter');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is RealtimeBetaResponseStatusDetailsReason && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is RealtimeBetaResponseStatusDetailsReason && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of error that caused the response to fail, corresponding
 /// with the `status` field (`completed`, `cancelled`, `incomplete`,
 /// `failed`).
 final class RealtimeBetaResponseStatusDetailsType {
-
   final String value;
 
   const RealtimeBetaResponseStatusDetailsType._(this.value);
 
   factory RealtimeBetaResponseStatusDetailsType.fromJson(String value) =>
-    RealtimeBetaResponseStatusDetailsType._(value);
+      RealtimeBetaResponseStatusDetailsType._(value);
 
   static const completed = RealtimeBetaResponseStatusDetailsType._('completed');
   static const cancelled = RealtimeBetaResponseStatusDetailsType._('cancelled');
   static const failed = RealtimeBetaResponseStatusDetailsType._('failed');
-  static const incomplete = RealtimeBetaResponseStatusDetailsType._('incomplete');
+  static const incomplete =
+      RealtimeBetaResponseStatusDetailsType._('incomplete');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is RealtimeBetaResponseStatusDetailsType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is RealtimeBetaResponseStatusDetailsType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Controls which conversation the response is added to. Currently supports
@@ -206,96 +233,112 @@ final class RealtimeBetaResponseStatusDetailsType {
 /// conversation. Set this to `none` to create an out-of-band response which
 /// will not add items to default conversation.
 final class RealtimeBetaResponseCreateParamsConversation {
-
   final String value;
 
   const RealtimeBetaResponseCreateParamsConversation._(this.value);
 
   factory RealtimeBetaResponseCreateParamsConversation.fromJson(String value) =>
-    RealtimeBetaResponseCreateParamsConversation._(value);
+      RealtimeBetaResponseCreateParamsConversation._(value);
 
   static const auto = RealtimeBetaResponseCreateParamsConversation._('auto');
   static const none = RealtimeBetaResponseCreateParamsConversation._('none');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is RealtimeBetaResponseCreateParamsConversation && other.value == value;
+  bool operator ==(Object other) =>
+      other is RealtimeBetaResponseCreateParamsConversation &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `modalities[]` wire field.
 final class RealtimeBetaResponseCreateParamsModalitiesItem {
-
   final String value;
 
   const RealtimeBetaResponseCreateParamsModalitiesItem._(this.value);
 
-  factory RealtimeBetaResponseCreateParamsModalitiesItem.fromJson(String value) =>
-    RealtimeBetaResponseCreateParamsModalitiesItem._(value);
+  factory RealtimeBetaResponseCreateParamsModalitiesItem.fromJson(
+          String value) =>
+      RealtimeBetaResponseCreateParamsModalitiesItem._(value);
 
   static const text = RealtimeBetaResponseCreateParamsModalitiesItem._('text');
-  static const audio = RealtimeBetaResponseCreateParamsModalitiesItem._('audio');
+  static const audio =
+      RealtimeBetaResponseCreateParamsModalitiesItem._('audio');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is RealtimeBetaResponseCreateParamsModalitiesItem && other.value == value;
+  bool operator ==(Object other) =>
+      other is RealtimeBetaResponseCreateParamsModalitiesItem &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The format of output audio. Options are `pcm16`, `g711_ulaw`, or `g711_alaw`.
 final class RealtimeBetaResponseCreateParamsOutputAudioFormat {
-
   final String value;
 
   const RealtimeBetaResponseCreateParamsOutputAudioFormat._(this.value);
 
-  factory RealtimeBetaResponseCreateParamsOutputAudioFormat.fromJson(String value) =>
-    RealtimeBetaResponseCreateParamsOutputAudioFormat._(value);
+  factory RealtimeBetaResponseCreateParamsOutputAudioFormat.fromJson(
+          String value) =>
+      RealtimeBetaResponseCreateParamsOutputAudioFormat._(value);
 
-  static const pcm16 = RealtimeBetaResponseCreateParamsOutputAudioFormat._('pcm16');
-  static const g711Ulaw = RealtimeBetaResponseCreateParamsOutputAudioFormat._('g711_ulaw');
-  static const g711Alaw = RealtimeBetaResponseCreateParamsOutputAudioFormat._('g711_alaw');
+  static const pcm16 =
+      RealtimeBetaResponseCreateParamsOutputAudioFormat._('pcm16');
+  static const g711Ulaw =
+      RealtimeBetaResponseCreateParamsOutputAudioFormat._('g711_ulaw');
+  static const g711Alaw =
+      RealtimeBetaResponseCreateParamsOutputAudioFormat._('g711_alaw');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is RealtimeBetaResponseCreateParamsOutputAudioFormat && other.value == value;
+  bool operator ==(Object other) =>
+      other is RealtimeBetaResponseCreateParamsOutputAudioFormat &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the tool, i.e. `function`.
 final class RealtimeBetaResponseCreateParamsToolsItemType {
-
   final String value;
 
   const RealtimeBetaResponseCreateParamsToolsItemType._(this.value);
 
-  factory RealtimeBetaResponseCreateParamsToolsItemType.fromJson(String value) =>
-    RealtimeBetaResponseCreateParamsToolsItemType._(value);
+  factory RealtimeBetaResponseCreateParamsToolsItemType.fromJson(
+          String value) =>
+      RealtimeBetaResponseCreateParamsToolsItemType._(value);
 
-  static const function = RealtimeBetaResponseCreateParamsToolsItemType._('function');
+  static const function =
+      RealtimeBetaResponseCreateParamsToolsItemType._('function');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is RealtimeBetaResponseCreateParamsToolsItemType && other.value == value;
+  bool operator ==(Object other) =>
+      other is RealtimeBetaResponseCreateParamsToolsItemType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

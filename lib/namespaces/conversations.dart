@@ -6,6 +6,7 @@ part of '../open_ai.dart';
 class ConversationsNamespace {
   final ClientConfig _config;
   ConversationsNamespace(ClientConfig config) : _config = config;
+
   /// Adds items to a conversation. Supply up to 20 items in `items`; a compaction trigger, if included, must be the
   /// final item in the request.
   ///
@@ -156,5 +157,4 @@ class ConversationsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

@@ -8,17 +8,24 @@ part of 'conversations.dart';
 class ConversationResource implements SdkJsonModel {
   /// The unique ID of the conversation.
   final String id;
+
   /// The object type, which is always `conversation`.
   final ConversationResourceObject object;
+
   /// Set of 16 key-value pairs that can be attached to an object. This can be useful for storing additional information
   /// about the object in a structured format, and querying for objects via API or the dashboard.
   ///         Keys are strings with a maximum length of 64 characters. Values are strings with a maximum length of 512
   ///         characters.
   final Map<String, String> metadata;
+
   /// The time at which the conversation was created, measured in seconds since the Unix epoch.
   final int createdAt;
 
-  const ConversationResource({required this.id, required this.object, required this.metadata, required this.createdAt});
+  const ConversationResource(
+      {required this.id,
+      required this.object,
+      required this.metadata,
+      required this.createdAt});
 
   ConversationResource Function({
     String id,
@@ -32,33 +39,48 @@ class ConversationResource implements SdkJsonModel {
     Object? object = sdkOmittedValue,
     Object? metadata = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
-  }) => ConversationResource(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    object: identical(object, sdkOmittedValue) ? this.object : object as ConversationResourceObject,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as Map<String, String>,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int,
-  );
+  }) =>
+      ConversationResource(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as ConversationResourceObject,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as Map<String, String>,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int,
+      );
 
-  factory ConversationResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ConversationResource(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    object: sdkRequired<ConversationResourceObject>(
-      json['object'] != null ? ConversationResourceObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    metadata: sdkRequired<Map<String, String>>(
-      json['metadata'] == null ? null : Map<String, dynamic>.from(json['metadata'] as Map).map(
-        (key, value) => MapEntry(key, value as String)
-      ),
-      'metadata',
-    ),
-    createdAt: sdkRequired<int>((json['created_at'] as num?)?.toInt(), 'created_at'),
-  ), json);
+  factory ConversationResource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ConversationResource(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            object: sdkRequired<ConversationResourceObject>(
+              json['object'] != null
+                  ? ConversationResourceObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            metadata: sdkRequired<Map<String, String>>(
+              json['metadata'] == null
+                  ? null
+                  : Map<String, dynamic>.from(json['metadata'] as Map)
+                      .map((key, value) => MapEntry(key, value as String)),
+              'metadata',
+            ),
+            createdAt: sdkRequired<int>(
+                (json['created_at'] as num?)?.toInt(), 'created_at'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'object': object.toJson(),
-    'metadata': metadata,
-    'created_at': createdAt,
-  };
+        'id': id,
+        'object': object.toJson(),
+        'metadata': metadata,
+        'created_at': createdAt,
+      };
 }

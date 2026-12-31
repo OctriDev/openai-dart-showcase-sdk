@@ -8,12 +8,16 @@ part of 'realtime_realtime_beta_server.dart';
 class RealtimeBetaServerEventResponseOutputItemAdded implements SdkJsonModel {
   /// The unique ID of the server event.
   final String eventId;
+
   /// The event type, must be `response.output_item.added`.
   final RealtimeBetaServerEventResponseOutputItemAddedType type;
+
   /// The ID of the Response to which the item belongs.
   final String responseId;
+
   /// The index of the output item in the Response.
   final int outputIndex;
+
   /// A single item within a Realtime conversation.
   final RealtimeConversationItem item;
 
@@ -39,35 +43,58 @@ class RealtimeBetaServerEventResponseOutputItemAdded implements SdkJsonModel {
     Object? responseId = sdkOmittedValue,
     Object? outputIndex = sdkOmittedValue,
     Object? item = sdkOmittedValue,
-  }) => RealtimeBetaServerEventResponseOutputItemAdded(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RealtimeBetaServerEventResponseOutputItemAddedType,
-    responseId: identical(responseId, sdkOmittedValue) ? this.responseId : responseId as String,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    item: identical(item, sdkOmittedValue) ? this.item : item as RealtimeConversationItem,
-  );
+  }) =>
+      RealtimeBetaServerEventResponseOutputItemAdded(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RealtimeBetaServerEventResponseOutputItemAddedType,
+        responseId: identical(responseId, sdkOmittedValue)
+            ? this.responseId
+            : responseId as String,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        item: identical(item, sdkOmittedValue)
+            ? this.item
+            : item as RealtimeConversationItem,
+      );
 
-  factory RealtimeBetaServerEventResponseOutputItemAdded.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeBetaServerEventResponseOutputItemAdded(
-    eventId: sdkRequired<String>(json['event_id'] as String?, 'event_id'),
-    type: sdkRequired<RealtimeBetaServerEventResponseOutputItemAddedType>(
-      json['type'] != null ? RealtimeBetaServerEventResponseOutputItemAddedType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    responseId: sdkRequired<String>(json['response_id'] as String?, 'response_id'),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    item: sdkRequired<RealtimeConversationItem>(
-      json['item'] != null ? RealtimeConversationItem.fromJson(json['item']) : null,
-      'item',
-    ),
-  ), json);
+  factory RealtimeBetaServerEventResponseOutputItemAdded.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeBetaServerEventResponseOutputItemAdded(
+            eventId:
+                sdkRequired<String>(json['event_id'] as String?, 'event_id'),
+            type:
+                sdkRequired<RealtimeBetaServerEventResponseOutputItemAddedType>(
+              json['type'] != null
+                  ? RealtimeBetaServerEventResponseOutputItemAddedType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            responseId: sdkRequired<String>(
+                json['response_id'] as String?, 'response_id'),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            item: sdkRequired<RealtimeConversationItem>(
+              json['item'] != null
+                  ? RealtimeConversationItem.fromJson(json['item'])
+                  : null,
+              'item',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event_id': eventId,
-    'type': type.toJson(),
-    'response_id': responseId,
-    'output_index': outputIndex,
-    'item': item.toJson(),
-  };
+        'event_id': eventId,
+        'type': type.toJson(),
+        'response_id': responseId,
+        'output_index': outputIndex,
+        'item': item.toJson(),
+      };
 }

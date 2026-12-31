@@ -9,10 +9,13 @@ part of 'shared_computer.dart';
 class ComputerUsePreviewTool implements SdkJsonModel {
   /// The type of the computer use tool. Always `computer_use_preview`.
   final ComputerUsePreviewToolType type;
+
   /// The type of computer environment to control.
   final ComputerEnvironment environment;
+
   /// The width of the computer display.
   final int displayWidth;
+
   /// The height of the computer display.
   final int displayHeight;
 
@@ -35,31 +38,49 @@ class ComputerUsePreviewTool implements SdkJsonModel {
     Object? environment = sdkOmittedValue,
     Object? displayWidth = sdkOmittedValue,
     Object? displayHeight = sdkOmittedValue,
-  }) => ComputerUsePreviewTool(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ComputerUsePreviewToolType,
-    environment: identical(environment, sdkOmittedValue) ? this.environment : environment as ComputerEnvironment,
-    displayWidth: identical(displayWidth, sdkOmittedValue) ? this.displayWidth : displayWidth as int,
-    displayHeight: identical(displayHeight, sdkOmittedValue) ? this.displayHeight : displayHeight as int,
-  );
+  }) =>
+      ComputerUsePreviewTool(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ComputerUsePreviewToolType,
+        environment: identical(environment, sdkOmittedValue)
+            ? this.environment
+            : environment as ComputerEnvironment,
+        displayWidth: identical(displayWidth, sdkOmittedValue)
+            ? this.displayWidth
+            : displayWidth as int,
+        displayHeight: identical(displayHeight, sdkOmittedValue)
+            ? this.displayHeight
+            : displayHeight as int,
+      );
 
-  factory ComputerUsePreviewTool.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ComputerUsePreviewTool(
-    type: sdkRequired<ComputerUsePreviewToolType>(
-      json['type'] != null ? ComputerUsePreviewToolType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    environment: sdkRequired<ComputerEnvironment>(
-      json['environment'] != null ? ComputerEnvironment.fromJson(json['environment'] as String) : null,
-      'environment',
-    ),
-    displayWidth: sdkRequired<int>((json['display_width'] as num?)?.toInt(), 'display_width'),
-    displayHeight: sdkRequired<int>((json['display_height'] as num?)?.toInt(), 'display_height'),
-  ), json);
+  factory ComputerUsePreviewTool.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ComputerUsePreviewTool(
+            type: sdkRequired<ComputerUsePreviewToolType>(
+              json['type'] != null
+                  ? ComputerUsePreviewToolType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            environment: sdkRequired<ComputerEnvironment>(
+              json['environment'] != null
+                  ? ComputerEnvironment.fromJson(json['environment'] as String)
+                  : null,
+              'environment',
+            ),
+            displayWidth: sdkRequired<int>(
+                (json['display_width'] as num?)?.toInt(), 'display_width'),
+            displayHeight: sdkRequired<int>(
+                (json['display_height'] as num?)?.toInt(), 'display_height'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'environment': environment.toJson(),
-    'display_width': displayWidth,
-    'display_height': displayHeight,
-  };
+        'type': type.toJson(),
+        'environment': environment.toJson(),
+        'display_width': displayWidth,
+        'display_height': displayHeight,
+      };
 }

@@ -8,67 +8,95 @@ part of 'shared_input.dart';
 class InputAudioInputAudio implements SdkJsonModel {
   /// Base64-encoded audio data.
   final String data;
+
   /// The format of the audio data. Currently supported formats are `mp3` and
   /// `wav`.
   final InputAudioInputAudioFormat format;
 
   const InputAudioInputAudio({required this.data, required this.format});
 
-  InputAudioInputAudio Function({String data, InputAudioInputAudioFormat format}) get copyWith => _copyWith;
+  InputAudioInputAudio Function(
+      {String data,
+      InputAudioInputAudioFormat format}) get copyWith => _copyWith;
 
   InputAudioInputAudio _copyWith({
     Object? data = sdkOmittedValue,
     Object? format = sdkOmittedValue,
-  }) => InputAudioInputAudio(
-    data: identical(data, sdkOmittedValue) ? this.data : data as String,
-    format: identical(format, sdkOmittedValue) ? this.format : format as InputAudioInputAudioFormat,
-  );
+  }) =>
+      InputAudioInputAudio(
+        data: identical(data, sdkOmittedValue) ? this.data : data as String,
+        format: identical(format, sdkOmittedValue)
+            ? this.format
+            : format as InputAudioInputAudioFormat,
+      );
 
-  factory InputAudioInputAudio.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(InputAudioInputAudio(
-    data: sdkRequired<String>(json['data'] as String?, 'data'),
-    format: sdkRequired<InputAudioInputAudioFormat>(
-      json['format'] != null ? InputAudioInputAudioFormat.fromJson(json['format'] as String) : null,
-      'format',
-    ),
-  ), json);
+  factory InputAudioInputAudio.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          InputAudioInputAudio(
+            data: sdkRequired<String>(json['data'] as String?, 'data'),
+            format: sdkRequired<InputAudioInputAudioFormat>(
+              json['format'] != null
+                  ? InputAudioInputAudioFormat.fromJson(
+                      json['format'] as String)
+                  : null,
+              'format',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'data': data,
-    'format': format.toJson(),
-  };
+        'data': data,
+        'format': format.toJson(),
+      };
 }
 
 /// An audio input to the model.
 class InputAudio implements SdkJsonModel {
   /// The type of the input item. Always `input_audio`.
   final InputAudioType type;
+
   /// Required object value serialized in the `input_audio` wire field.
   final InputAudioInputAudio inputAudio;
 
   const InputAudio({required this.type, required this.inputAudio});
 
-  InputAudio Function({InputAudioType type, InputAudioInputAudio inputAudio}) get copyWith => _copyWith;
+  InputAudio Function({InputAudioType type, InputAudioInputAudio inputAudio})
+      get copyWith => _copyWith;
 
-  InputAudio _copyWith({Object? type = sdkOmittedValue, Object? inputAudio = sdkOmittedValue}) => InputAudio(
-    type: identical(type, sdkOmittedValue) ? this.type : type as InputAudioType,
-    inputAudio: identical(inputAudio, sdkOmittedValue) ? this.inputAudio : inputAudio as InputAudioInputAudio,
-  );
+  InputAudio _copyWith(
+          {Object? type = sdkOmittedValue,
+          Object? inputAudio = sdkOmittedValue}) =>
+      InputAudio(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as InputAudioType,
+        inputAudio: identical(inputAudio, sdkOmittedValue)
+            ? this.inputAudio
+            : inputAudio as InputAudioInputAudio,
+      );
 
-  factory InputAudio.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(InputAudio(
-    type: sdkRequired<InputAudioType>(
-      json['type'] != null ? InputAudioType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    inputAudio: sdkRequired<InputAudioInputAudio>(
-      json['input_audio'] != null ? InputAudioInputAudio.fromJson(json['input_audio'] as Map<String, dynamic>) : null,
-      'input_audio',
-    ),
-  ), json);
+  factory InputAudio.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      InputAudio(
+        type: sdkRequired<InputAudioType>(
+          json['type'] != null
+              ? InputAudioType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+        inputAudio: sdkRequired<InputAudioInputAudio>(
+          json['input_audio'] != null
+              ? InputAudioInputAudio.fromJson(
+                  json['input_audio'] as Map<String, dynamic>)
+              : null,
+          'input_audio',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'input_audio': inputAudio.toJson(),
-  };
+        'type': type.toJson(),
+        'input_audio': inputAudio.toJson(),
+      };
 }

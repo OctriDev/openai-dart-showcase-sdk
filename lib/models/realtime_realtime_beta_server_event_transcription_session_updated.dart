@@ -6,11 +6,14 @@ part of 'realtime_realtime_beta_server.dart';
 // realtime_realtime_beta_server domain models
 /// Returned when a transcription session is updated with a `transcription_session.update` event, unless
 /// there is an error.
-class RealtimeBetaServerEventTranscriptionSessionUpdated implements SdkJsonModel {
+class RealtimeBetaServerEventTranscriptionSessionUpdated
+    implements SdkJsonModel {
   /// The unique ID of the server event.
   final String eventId;
+
   /// The event type, must be `transcription_session.updated`.
   final RealtimeBetaServerEventTranscriptionSessionUpdatedType type;
+
   /// A new Realtime transcription session configuration.
   /// When a session is created on the server via REST API, the session object
   /// also contains an ephemeral key. Default TTL for keys is 10 minutes. This
@@ -33,33 +36,47 @@ class RealtimeBetaServerEventTranscriptionSessionUpdated implements SdkJsonModel
     Object? eventId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? session = sdkOmittedValue,
-  }) => RealtimeBetaServerEventTranscriptionSessionUpdated(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RealtimeBetaServerEventTranscriptionSessionUpdatedType,
-    session: identical(session, sdkOmittedValue) ? this.session : session as RealtimeTranscriptionSessionCreateResponse,
-  );
+  }) =>
+      RealtimeBetaServerEventTranscriptionSessionUpdated(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RealtimeBetaServerEventTranscriptionSessionUpdatedType,
+        session: identical(session, sdkOmittedValue)
+            ? this.session
+            : session as RealtimeTranscriptionSessionCreateResponse,
+      );
 
-  factory RealtimeBetaServerEventTranscriptionSessionUpdated.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeBetaServerEventTranscriptionSessionUpdated(
-    eventId: sdkRequired<String>(json['event_id'] as String?, 'event_id'),
-    type: sdkRequired<RealtimeBetaServerEventTranscriptionSessionUpdatedType>(
-      json['type'] != null
-        ? RealtimeBetaServerEventTranscriptionSessionUpdatedType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    session: sdkRequired<RealtimeTranscriptionSessionCreateResponse>(
-      json['session'] != null
-        ? RealtimeTranscriptionSessionCreateResponse.fromJson(json['session'] as Map<String, dynamic>)
-        : null,
-      'session',
-    ),
-  ), json);
+  factory RealtimeBetaServerEventTranscriptionSessionUpdated.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeBetaServerEventTranscriptionSessionUpdated(
+            eventId:
+                sdkRequired<String>(json['event_id'] as String?, 'event_id'),
+            type: sdkRequired<
+                RealtimeBetaServerEventTranscriptionSessionUpdatedType>(
+              json['type'] != null
+                  ? RealtimeBetaServerEventTranscriptionSessionUpdatedType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            session: sdkRequired<RealtimeTranscriptionSessionCreateResponse>(
+              json['session'] != null
+                  ? RealtimeTranscriptionSessionCreateResponse.fromJson(
+                      json['session'] as Map<String, dynamic>)
+                  : null,
+              'session',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event_id': eventId,
-    'type': type.toJson(),
-    'session': session.toJson(),
-  };
+        'event_id': eventId,
+        'type': type.toJson(),
+        'session': session.toJson(),
+      };
 }

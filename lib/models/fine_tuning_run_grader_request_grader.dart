@@ -10,45 +10,64 @@ sealed class RunGraderRequestGrader extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = GraderStringCheck.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RunGraderRequestGraderStringCheck(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RunGraderRequestGraderStringCheck(value);
+        }
       } catch (_) {}
       try {
         final value = GraderTextSimilarity.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RunGraderRequestGraderTextSimilarity(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RunGraderRequestGraderTextSimilarity(value);
+        }
       } catch (_) {}
       try {
         final value = GraderPython.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RunGraderRequestGraderPython(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RunGraderRequestGraderPython(value);
+        }
       } catch (_) {}
       try {
         final value = GraderScoreModel.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RunGraderRequestGraderScoreModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RunGraderRequestGraderScoreModel(value);
+        }
       } catch (_) {}
       try {
         final value = GraderMulti.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RunGraderRequestGraderMulti(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RunGraderRequestGraderMulti(value);
+        }
       } catch (_) {}
     }
     try {
-      return RunGraderRequestGraderStringCheck(GraderStringCheck.fromJson(json as Map<String, dynamic>));
+      return RunGraderRequestGraderStringCheck(
+          GraderStringCheck.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return RunGraderRequestGraderTextSimilarity(GraderTextSimilarity.fromJson(json as Map<String, dynamic>));
+      return RunGraderRequestGraderTextSimilarity(
+          GraderTextSimilarity.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    try { return RunGraderRequestGraderPython(GraderPython.fromJson(json as Map<String, dynamic>)); } catch (_) {}
     try {
-      return RunGraderRequestGraderScoreModel(GraderScoreModel.fromJson(json as Map<String, dynamic>));
+      return RunGraderRequestGraderPython(
+          GraderPython.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    try { return RunGraderRequestGraderMulti(GraderMulti.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "string_check",
-        "text_similarity",
-        "python",
-        "score_model",
-        "multi",
-      }.contains(json["type"])
-    ) {
+    try {
+      return RunGraderRequestGraderScoreModel(
+          GraderScoreModel.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return RunGraderRequestGraderMulti(
+          GraderMulti.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "string_check",
+          "text_similarity",
+          "python",
+          "score_model",
+          "multi",
+        }.contains(json["type"])) {
       return UnknownRunGraderRequestGrader(json);
     }
     throw FormatException("No variant matched for RunGraderRequestGrader");
@@ -58,37 +77,45 @@ sealed class RunGraderRequestGrader extends SdkUnion {
 final class RunGraderRequestGraderStringCheck extends RunGraderRequestGrader {
   final GraderStringCheck value;
   const RunGraderRequestGraderStringCheck(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RunGraderRequestGraderTextSimilarity extends RunGraderRequestGrader {
+final class RunGraderRequestGraderTextSimilarity
+    extends RunGraderRequestGrader {
   final GraderTextSimilarity value;
   const RunGraderRequestGraderTextSimilarity(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RunGraderRequestGraderPython extends RunGraderRequestGrader {
   final GraderPython value;
   const RunGraderRequestGraderPython(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RunGraderRequestGraderScoreModel extends RunGraderRequestGrader {
   final GraderScoreModel value;
   const RunGraderRequestGraderScoreModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RunGraderRequestGraderMulti extends RunGraderRequestGrader {
   final GraderMulti value;
   const RunGraderRequestGraderMulti(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [RunGraderRequestGrader] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownRunGraderRequestGrader extends RunGraderRequestGrader {
   final Map<String, dynamic> raw;
   const UnknownRunGraderRequestGrader(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

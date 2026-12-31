@@ -11,22 +11,33 @@ class BetaProgrammaticToolCallingParam implements SdkJsonModel {
 
   const BetaProgrammaticToolCallingParam({required this.type});
 
-  BetaProgrammaticToolCallingParam Function({BetaProgrammaticToolCallingParamType type}) get copyWith => _copyWith;
+  BetaProgrammaticToolCallingParam Function(
+      {BetaProgrammaticToolCallingParamType type}) get copyWith => _copyWith;
 
-  BetaProgrammaticToolCallingParam _copyWith({Object? type = sdkOmittedValue}) => BetaProgrammaticToolCallingParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaProgrammaticToolCallingParamType,
-  );
+  BetaProgrammaticToolCallingParam _copyWith(
+          {Object? type = sdkOmittedValue}) =>
+      BetaProgrammaticToolCallingParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaProgrammaticToolCallingParamType,
+      );
 
-  factory BetaProgrammaticToolCallingParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaProgrammaticToolCallingParam(
-    type: sdkRequired<BetaProgrammaticToolCallingParamType>(
-      json['type'] != null ? BetaProgrammaticToolCallingParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaProgrammaticToolCallingParam.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaProgrammaticToolCallingParam(
+            type: sdkRequired<BetaProgrammaticToolCallingParamType>(
+              json['type'] != null
+                  ? BetaProgrammaticToolCallingParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

@@ -17,21 +17,29 @@ class ResponseStreamOptions implements SdkJsonModel {
 
   const ResponseStreamOptions({this.includeObfuscation});
 
-  ResponseStreamOptions Function({bool? includeObfuscation}) get copyWith => _copyWith;
+  ResponseStreamOptions Function({bool? includeObfuscation}) get copyWith =>
+      _copyWith;
 
-  ResponseStreamOptions _copyWith({Object? includeObfuscation = sdkOmittedValue}) => ResponseStreamOptions(
-    includeObfuscation: identical(
-      includeObfuscation,
-      sdkOmittedValue,
-    ) ? this.includeObfuscation : includeObfuscation as bool?,
-  );
+  ResponseStreamOptions _copyWith(
+          {Object? includeObfuscation = sdkOmittedValue}) =>
+      ResponseStreamOptions(
+        includeObfuscation: identical(
+          includeObfuscation,
+          sdkOmittedValue,
+        )
+            ? this.includeObfuscation
+            : includeObfuscation as bool?,
+      );
 
-  factory ResponseStreamOptions.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ResponseStreamOptions(
-    includeObfuscation: json['include_obfuscation'] as bool?,
-  ), json);
+  factory ResponseStreamOptions.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseStreamOptions(
+            includeObfuscation: json['include_obfuscation'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (includeObfuscation case final value?) 'include_obfuscation': value,
-  };
+        if (includeObfuscation case final value?) 'include_obfuscation': value,
+      };
 }

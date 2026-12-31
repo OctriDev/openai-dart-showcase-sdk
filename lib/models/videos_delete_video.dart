@@ -8,38 +8,55 @@ part of 'videos.dart';
 class DeletedVideoResource implements SdkJsonModel {
   /// The object type that signals the deletion response.
   final DeletedVideoResourceObject object;
+
   /// Indicates that the video resource was deleted.
   final bool deleted;
+
   /// Identifier of the deleted video.
   final String id;
 
-  const DeletedVideoResource({required this.object, required this.deleted, required this.id});
+  const DeletedVideoResource(
+      {required this.object, required this.deleted, required this.id});
 
-  DeletedVideoResource Function({DeletedVideoResourceObject object, bool deleted, String id}) get copyWith => _copyWith;
+  DeletedVideoResource Function(
+      {DeletedVideoResourceObject object,
+      bool deleted,
+      String id}) get copyWith => _copyWith;
 
   DeletedVideoResource _copyWith({
     Object? object = sdkOmittedValue,
     Object? deleted = sdkOmittedValue,
     Object? id = sdkOmittedValue,
-  }) => DeletedVideoResource(
-    object: identical(object, sdkOmittedValue) ? this.object : object as DeletedVideoResourceObject,
-    deleted: identical(deleted, sdkOmittedValue) ? this.deleted : deleted as bool,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-  );
+  }) =>
+      DeletedVideoResource(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as DeletedVideoResourceObject,
+        deleted: identical(deleted, sdkOmittedValue)
+            ? this.deleted
+            : deleted as bool,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+      );
 
-  factory DeletedVideoResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DeletedVideoResource(
-    object: sdkRequired<DeletedVideoResourceObject>(
-      json['object'] != null ? DeletedVideoResourceObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    deleted: sdkRequired<bool>(json['deleted'] as bool?, 'deleted'),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-  ), json);
+  factory DeletedVideoResource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DeletedVideoResource(
+            object: sdkRequired<DeletedVideoResourceObject>(
+              json['object'] != null
+                  ? DeletedVideoResourceObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            deleted: sdkRequired<bool>(json['deleted'] as bool?, 'deleted'),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'deleted': deleted,
-    'id': id,
-  };
+        'object': object.toJson(),
+        'deleted': deleted,
+        'id': id,
+      };
 }

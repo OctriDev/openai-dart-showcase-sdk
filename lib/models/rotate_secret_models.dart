@@ -12,21 +12,31 @@ class PublicRotateSecretBody implements SdkJsonModel {
 
   const PublicRotateSecretBody({this.keepOldSecretActiveFor24Hours});
 
-  PublicRotateSecretBody Function({bool? keepOldSecretActiveFor24Hours}) get copyWith => _copyWith;
+  PublicRotateSecretBody Function({bool? keepOldSecretActiveFor24Hours})
+      get copyWith => _copyWith;
 
-  PublicRotateSecretBody _copyWith({Object? keepOldSecretActiveFor24Hours = sdkOmittedValue}) => PublicRotateSecretBody(
-    keepOldSecretActiveFor24Hours: identical(
-      keepOldSecretActiveFor24Hours,
-      sdkOmittedValue,
-    ) ? this.keepOldSecretActiveFor24Hours : keepOldSecretActiveFor24Hours as bool?,
-  );
+  PublicRotateSecretBody _copyWith(
+          {Object? keepOldSecretActiveFor24Hours = sdkOmittedValue}) =>
+      PublicRotateSecretBody(
+        keepOldSecretActiveFor24Hours: identical(
+          keepOldSecretActiveFor24Hours,
+          sdkOmittedValue,
+        )
+            ? this.keepOldSecretActiveFor24Hours
+            : keepOldSecretActiveFor24Hours as bool?,
+      );
 
-  factory PublicRotateSecretBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PublicRotateSecretBody(
-    keepOldSecretActiveFor24Hours: json['keep_old_secret_active_for_24_hours'] as bool?,
-  ), json);
+  factory PublicRotateSecretBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PublicRotateSecretBody(
+            keepOldSecretActiveFor24Hours:
+                json['keep_old_secret_active_for_24_hours'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (keepOldSecretActiveFor24Hours case final value?) 'keep_old_secret_active_for_24_hours': value,
-  };
+        if (keepOldSecretActiveFor24Hours case final value?)
+          'keep_old_secret_active_for_24_hours': value,
+      };
 }

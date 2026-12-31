@@ -6,6 +6,7 @@ part of '../open_ai.dart';
 class ProjectUserRoleAssignmentsNamespace {
   final ClientConfig _config;
   ProjectUserRoleAssignmentsNamespace(ClientConfig config) : _config = config;
+
   /// Lists the project roles assigned to a user within a project.
   Future<RoleListResource> list(
       {required String projectId,
@@ -34,7 +35,8 @@ class ProjectUserRoleAssignmentsNamespace {
     ListProjectUserRoleAssignmentsOrder? order,
     RequestOptions? requestOptions,
   }) async* {
-    yield* project_user_role_assignments_methods.listProjectUserRoleAssignmentsPaginated(
+    yield* project_user_role_assignments_methods
+        .listProjectUserRoleAssignmentsPaginated(
       _config,
       projectId: projectId,
       userId: userId,
@@ -92,5 +94,4 @@ class ProjectUserRoleAssignmentsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

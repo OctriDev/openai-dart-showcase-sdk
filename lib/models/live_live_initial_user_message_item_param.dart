@@ -8,14 +8,19 @@ part of 'live_live_initial.dart';
 class LiveInitialUserMessageItemParam implements SdkJsonModel {
   /// Optional `string` value serialized in the `id` wire field.
   final String? id;
+
   /// The history item type. Always `message`.
   final LiveInitialUserMessageItemParamType? type;
+
   /// Optional API value serialized in the `status` wire field.
   final LiveInitialMessageStatus? status;
+
   /// The author of this history message. Always `user`.
   final LiveInitialUserMessageItemParamRole role;
+
   /// The message content. Supply exactly one text part for the initial Live conversation history.
   final List<LiveInitialInputTextContentPartParam> content;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -42,39 +47,59 @@ class LiveInitialUserMessageItemParam implements SdkJsonModel {
     Object? status = sdkOmittedValue,
     Object? role = sdkOmittedValue,
     Object? content = sdkOmittedValue,
-  }) => LiveInitialUserMessageItemParam(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveInitialUserMessageItemParamType?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as LiveInitialMessageStatus?,
-    role: identical(role, sdkOmittedValue) ? this.role : role as LiveInitialUserMessageItemParamRole,
-    content: identical(content, sdkOmittedValue) ? this.content : content as List<LiveInitialInputTextContentPartParam>,
-    clear: clear,
-  );
+  }) =>
+      LiveInitialUserMessageItemParam(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveInitialUserMessageItemParamType?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as LiveInitialMessageStatus?,
+        role: identical(role, sdkOmittedValue)
+            ? this.role
+            : role as LiveInitialUserMessageItemParamRole,
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as List<LiveInitialInputTextContentPartParam>,
+        clear: clear,
+      );
 
   factory LiveInitialUserMessageItemParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(LiveInitialUserMessageItemParam(
-    id: json['id'] as String?,
-    type: json['type'] != null ? LiveInitialUserMessageItemParamType.fromJson(json['type'] as String) : null,
-    status: json['status'] != null ? LiveInitialMessageStatus.fromJson(json['status'] as String) : null,
-    role: sdkRequired<LiveInitialUserMessageItemParamRole>(
-      json['role'] != null ? LiveInitialUserMessageItemParamRole.fromJson(json['role'] as String) : null,
-      'role',
-    ),
-    content: sdkRequired<List<LiveInitialInputTextContentPartParam>>(
-      (json['content'] as List?)?.map(
-        (e) => LiveInitialInputTextContentPartParam.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'content',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          LiveInitialUserMessageItemParam(
+            id: json['id'] as String?,
+            type: json['type'] != null
+                ? LiveInitialUserMessageItemParamType.fromJson(
+                    json['type'] as String)
+                : null,
+            status: json['status'] != null
+                ? LiveInitialMessageStatus.fromJson(json['status'] as String)
+                : null,
+            role: sdkRequired<LiveInitialUserMessageItemParamRole>(
+              json['role'] != null
+                  ? LiveInitialUserMessageItemParamRole.fromJson(
+                      json['role'] as String)
+                  : null,
+              'role',
+            ),
+            content: sdkRequired<List<LiveInitialInputTextContentPartParam>>(
+              (json['content'] as List?)
+                  ?.map((e) => LiveInitialInputTextContentPartParam.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'content',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'id', 'status'}),
-    if (id case final value?) 'id': value,
-    if (type case final value?) 'type': value.toJson(),
-    if (status case final value?) 'status': value.toJson(),
-    'role': role.toJson(),
-    'content': content.map((item) => item.toJson()).toList(),
-  };
+        ...sdkClearedFields(clear, const {'id', 'status'}),
+        if (id case final value?) 'id': value,
+        if (type case final value?) 'type': value.toJson(),
+        if (status case final value?) 'status': value.toJson(),
+        'role': role.toJson(),
+        'content': content.map((item) => item.toJson()).toList(),
+      };
 }

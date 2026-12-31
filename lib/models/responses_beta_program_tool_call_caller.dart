@@ -8,32 +8,47 @@ part of 'responses_beta_program.dart';
 class BetaProgramToolCallCaller implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaProgramToolCallCallerType type;
+
   /// The call ID of the program item that produced this tool call.
   final String callerId;
 
   const BetaProgramToolCallCaller({required this.type, required this.callerId});
 
-  BetaProgramToolCallCaller Function({BetaProgramToolCallCallerType type, String callerId}) get copyWith => _copyWith;
+  BetaProgramToolCallCaller Function(
+      {BetaProgramToolCallCallerType type,
+      String callerId}) get copyWith => _copyWith;
 
   BetaProgramToolCallCaller _copyWith({
     Object? type = sdkOmittedValue,
     Object? callerId = sdkOmittedValue,
-  }) => BetaProgramToolCallCaller(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaProgramToolCallCallerType,
-    callerId: identical(callerId, sdkOmittedValue) ? this.callerId : callerId as String,
-  );
+  }) =>
+      BetaProgramToolCallCaller(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaProgramToolCallCallerType,
+        callerId: identical(callerId, sdkOmittedValue)
+            ? this.callerId
+            : callerId as String,
+      );
 
-  factory BetaProgramToolCallCaller.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaProgramToolCallCaller(
-    type: sdkRequired<BetaProgramToolCallCallerType>(
-      json['type'] != null ? BetaProgramToolCallCallerType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    callerId: sdkRequired<String>(json['caller_id'] as String?, 'caller_id'),
-  ), json);
+  factory BetaProgramToolCallCaller.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaProgramToolCallCaller(
+            type: sdkRequired<BetaProgramToolCallCallerType>(
+              json['type'] != null
+                  ? BetaProgramToolCallCallerType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            callerId:
+                sdkRequired<String>(json['caller_id'] as String?, 'caller_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'caller_id': callerId,
-  };
+        'type': type.toJson(),
+        'caller_id': callerId,
+      };
 }

@@ -13,17 +13,26 @@ class BetaEasyInputMessage implements SdkJsonModel {
   /// The role of the message input. One of `user`, `assistant`, `system`, or
   /// `developer`.
   final BetaEasyInputMessageRole role;
+
   /// Text, image, or audio input to the model, used to generate a response.
   /// Can also contain previous assistant responses.
   final BetaEasyInputMessageContent content;
+
   /// Optional API value serialized in the `phase` wire field.
   final BetaMessagePhase? phase;
+
   /// The type of the message input. Always `message`.
   final BetaEasyInputMessageType? type;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const BetaEasyInputMessage({required this.role, required this.content, this.phase, this.type, this.clear = const {}});
+  const BetaEasyInputMessage(
+      {required this.role,
+      required this.content,
+      this.phase,
+      this.type,
+      this.clear = const {}});
 
   BetaEasyInputMessage Function({
     BetaEasyInputMessageRole role,
@@ -37,56 +46,83 @@ class BetaEasyInputMessage implements SdkJsonModel {
     Object? content = sdkOmittedValue,
     Object? phase = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BetaEasyInputMessage(
-    role: identical(role, sdkOmittedValue) ? this.role : role as BetaEasyInputMessageRole,
-    content: identical(content, sdkOmittedValue) ? this.content : content as BetaEasyInputMessageContent,
-    phase: identical(phase, sdkOmittedValue) ? this.phase : phase as BetaMessagePhase?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaEasyInputMessageType?,
-    clear: clear,
-  );
+  }) =>
+      BetaEasyInputMessage(
+        role: identical(role, sdkOmittedValue)
+            ? this.role
+            : role as BetaEasyInputMessageRole,
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as BetaEasyInputMessageContent,
+        phase: identical(phase, sdkOmittedValue)
+            ? this.phase
+            : phase as BetaMessagePhase?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaEasyInputMessageType?,
+        clear: clear,
+      );
 
-  factory BetaEasyInputMessage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaEasyInputMessage(
-    role: sdkRequired<BetaEasyInputMessageRole>(
-      json['role'] != null ? BetaEasyInputMessageRole.fromJson(json['role'] as String) : null,
-      'role',
-    ),
-    content: sdkRequired<BetaEasyInputMessageContent>(
-      json['content'] != null ? BetaEasyInputMessageContent.fromJson(json['content']) : null,
-      'content',
-    ),
-    phase: json['phase'] != null ? BetaMessagePhase.fromJson(json['phase'] as String) : null,
-    type: json['type'] != null ? BetaEasyInputMessageType.fromJson(json['type'] as String) : null,
-  ), json);
+  factory BetaEasyInputMessage.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaEasyInputMessage(
+            role: sdkRequired<BetaEasyInputMessageRole>(
+              json['role'] != null
+                  ? BetaEasyInputMessageRole.fromJson(json['role'] as String)
+                  : null,
+              'role',
+            ),
+            content: sdkRequired<BetaEasyInputMessageContent>(
+              json['content'] != null
+                  ? BetaEasyInputMessageContent.fromJson(json['content'])
+                  : null,
+              'content',
+            ),
+            phase: json['phase'] != null
+                ? BetaMessagePhase.fromJson(json['phase'] as String)
+                : null,
+            type: json['type'] != null
+                ? BetaEasyInputMessageType.fromJson(json['type'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'phase'}),
-    'role': role.toJson(),
-    'content': content.toJson(),
-    if (phase case final value?) 'phase': value.toJson(),
-    if (type case final value?) 'type': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'phase'}),
+        'role': role.toJson(),
+        'content': content.toJson(),
+        if (phase case final value?) 'phase': value.toJson(),
+        if (type case final value?) 'type': value.toJson(),
+      };
 }
 
 sealed class BetaEasyInputMessageContent extends SdkUnion {
   const BetaEasyInputMessageContent();
   factory BetaEasyInputMessageContent.fromJson(Object? json) {
-    if (json is String) { return BetaEasyInputMessageContentString(json); }
+    if (json is String) {
+      return BetaEasyInputMessageContentString(json);
+    }
     if (json is List) {
-      return BetaEasyInputMessageContentList(json.map((item) => BetaInputContent.fromJson(item)).toList());
+      return BetaEasyInputMessageContentList(
+          json.map((item) => BetaInputContent.fromJson(item)).toList());
     }
     throw FormatException("No variant matched for BetaEasyInputMessageContent");
   }
 }
 
-final class BetaEasyInputMessageContentString extends BetaEasyInputMessageContent {
+final class BetaEasyInputMessageContentString
+    extends BetaEasyInputMessageContent {
   final String value;
   const BetaEasyInputMessageContentString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class BetaEasyInputMessageContentList extends BetaEasyInputMessageContent {
+final class BetaEasyInputMessageContentList
+    extends BetaEasyInputMessageContent {
   final List<BetaInputContent> value;
   const BetaEasyInputMessageContentList(this.value);
-  @override Object? toJson() => value.map((item) => item.toJson()).toList();
+  @override
+  Object? toJson() => value.map((item) => item.toJson()).toList();
 }

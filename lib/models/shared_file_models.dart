@@ -8,14 +8,21 @@ part of 'shared_file.dart';
 class FileCitationBody implements SdkJsonModel {
   /// The type of the file citation. Always `file_citation`.
   final FileCitationBodyType type;
+
   /// The ID of the file.
   final String fileId;
+
   /// The index in the output text at which to insert the file citation.
   final int index;
+
   /// The filename of the file cited.
   final String filename;
 
-  const FileCitationBody({required this.type, required this.fileId, required this.index, required this.filename});
+  const FileCitationBody(
+      {required this.type,
+      required this.fileId,
+      required this.index,
+      required this.filename});
 
   FileCitationBody Function({
     FileCitationBodyType type,
@@ -29,35 +36,46 @@ class FileCitationBody implements SdkJsonModel {
     Object? fileId = sdkOmittedValue,
     Object? index = sdkOmittedValue,
     Object? filename = sdkOmittedValue,
-  }) => FileCitationBody(
-    type: identical(type, sdkOmittedValue) ? this.type : type as FileCitationBodyType,
-    fileId: identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String,
-    index: identical(index, sdkOmittedValue) ? this.index : index as int,
-    filename: identical(filename, sdkOmittedValue) ? this.filename : filename as String,
-  );
+  }) =>
+      FileCitationBody(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as FileCitationBodyType,
+        fileId:
+            identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String,
+        index: identical(index, sdkOmittedValue) ? this.index : index as int,
+        filename: identical(filename, sdkOmittedValue)
+            ? this.filename
+            : filename as String,
+      );
 
-  factory FileCitationBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(FileCitationBody(
-    type: sdkRequired<FileCitationBodyType>(
-      json['type'] != null ? FileCitationBodyType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    fileId: sdkRequired<String>(json['file_id'] as String?, 'file_id'),
-    index: sdkRequired<int>((json['index'] as num?)?.toInt(), 'index'),
-    filename: sdkRequired<String>(json['filename'] as String?, 'filename'),
-  ), json);
+  factory FileCitationBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          FileCitationBody(
+            type: sdkRequired<FileCitationBodyType>(
+              json['type'] != null
+                  ? FileCitationBodyType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            fileId: sdkRequired<String>(json['file_id'] as String?, 'file_id'),
+            index: sdkRequired<int>((json['index'] as num?)?.toInt(), 'index'),
+            filename:
+                sdkRequired<String>(json['filename'] as String?, 'filename'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'file_id': fileId,
-    'index': index,
-    'filename': filename,
-  };
+        'type': type.toJson(),
+        'file_id': fileId,
+        'index': index,
+        'filename': filename,
+      };
 }
 
 /// Typed representation of the `FileDetailEnum` API schema.
 final class FileDetailEnum {
-
   final String value;
 
   const FileDetailEnum._(this.value);
@@ -70,12 +88,15 @@ final class FileDetailEnum {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is FileDetailEnum && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is FileDetailEnum && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The expiration policy for a file. By default, files with `purpose=batch` expire after 30 days and all other files
@@ -83,40 +104,51 @@ final class FileDetailEnum {
 class FileExpirationAfter implements SdkJsonModel {
   /// Anchor timestamp after which the expiration policy applies. Supported anchors: `created_at`.
   final FileExpirationAfterAnchor anchor;
+
   /// The number of seconds after the anchor time that the file will expire. Must be between 3600 (1 hour) and 2592000
   /// (30 days).
   final int seconds;
 
   const FileExpirationAfter({required this.anchor, required this.seconds});
 
-  FileExpirationAfter Function({FileExpirationAfterAnchor anchor, int seconds}) get copyWith => _copyWith;
+  FileExpirationAfter Function({FileExpirationAfterAnchor anchor, int seconds})
+      get copyWith => _copyWith;
 
   FileExpirationAfter _copyWith({
     Object? anchor = sdkOmittedValue,
     Object? seconds = sdkOmittedValue,
-  }) => FileExpirationAfter(
-    anchor: identical(anchor, sdkOmittedValue) ? this.anchor : anchor as FileExpirationAfterAnchor,
-    seconds: identical(seconds, sdkOmittedValue) ? this.seconds : seconds as int,
-  );
+  }) =>
+      FileExpirationAfter(
+        anchor: identical(anchor, sdkOmittedValue)
+            ? this.anchor
+            : anchor as FileExpirationAfterAnchor,
+        seconds:
+            identical(seconds, sdkOmittedValue) ? this.seconds : seconds as int,
+      );
 
-  factory FileExpirationAfter.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(FileExpirationAfter(
-    anchor: sdkRequired<FileExpirationAfterAnchor>(
-      json['anchor'] != null ? FileExpirationAfterAnchor.fromJson(json['anchor'] as String) : null,
-      'anchor',
-    ),
-    seconds: sdkRequired<int>((json['seconds'] as num?)?.toInt(), 'seconds'),
-  ), json);
+  factory FileExpirationAfter.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          FileExpirationAfter(
+            anchor: sdkRequired<FileExpirationAfterAnchor>(
+              json['anchor'] != null
+                  ? FileExpirationAfterAnchor.fromJson(json['anchor'] as String)
+                  : null,
+              'anchor',
+            ),
+            seconds:
+                sdkRequired<int>((json['seconds'] as num?)?.toInt(), 'seconds'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'anchor': anchor.toJson(),
-    'seconds': seconds,
-  };
+        'anchor': anchor.toJson(),
+        'seconds': seconds,
+      };
 }
 
 /// Typed representation of the `FileInputDetail` API schema.
 final class FileInputDetail {
-
   final String value;
 
   const FileInputDetail._(this.value);
@@ -129,52 +161,66 @@ final class FileInputDetail {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is FileInputDetail && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is FileInputDetail && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// A path to a file.
 class FilePath implements SdkJsonModel {
   /// The type of the file path. Always `file_path`.
   final FilePathType type;
+
   /// The ID of the file.
   final String fileId;
+
   /// The index of the file in the list of files.
   final int index;
 
-  const FilePath({required this.type, required this.fileId, required this.index});
+  const FilePath(
+      {required this.type, required this.fileId, required this.index});
 
-  FilePath Function({FilePathType type, String fileId, int index}) get copyWith => _copyWith;
+  FilePath Function({FilePathType type, String fileId, int index})
+      get copyWith => _copyWith;
 
   FilePath _copyWith({
     Object? type = sdkOmittedValue,
     Object? fileId = sdkOmittedValue,
     Object? index = sdkOmittedValue,
-  }) => FilePath(
-    type: identical(type, sdkOmittedValue) ? this.type : type as FilePathType,
-    fileId: identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String,
-    index: identical(index, sdkOmittedValue) ? this.index : index as int,
-  );
+  }) =>
+      FilePath(
+        type:
+            identical(type, sdkOmittedValue) ? this.type : type as FilePathType,
+        fileId:
+            identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String,
+        index: identical(index, sdkOmittedValue) ? this.index : index as int,
+      );
 
-  factory FilePath.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(FilePath(
-    type: sdkRequired<FilePathType>(
-      json['type'] != null ? FilePathType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    fileId: sdkRequired<String>(json['file_id'] as String?, 'file_id'),
-    index: sdkRequired<int>((json['index'] as num?)?.toInt(), 'index'),
-  ), json);
+  factory FilePath.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      FilePath(
+        type: sdkRequired<FilePathType>(
+          json['type'] != null
+              ? FilePathType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+        fileId: sdkRequired<String>(json['file_id'] as String?, 'file_id'),
+        index: sdkRequired<int>((json['index'] as num?)?.toInt(), 'index'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'file_id': fileId,
-    'index': index,
-  };
+        'type': type.toJson(),
+        'file_id': fileId,
+        'index': index,
+      };
 }
 
 /// A tool that searches for relevant content from uploaded files. Learn more about the [file search
@@ -182,14 +228,19 @@ class FilePath implements SdkJsonModel {
 class FileSearchTool implements SdkJsonModel {
   /// The type of the file search tool. Always `file_search`.
   final FileSearchToolType type;
+
   /// The IDs of the vector stores to search.
   final List<String> vectorStoreIds;
+
   /// The maximum number of results to return. This number should be between 1 and 50 inclusive.
   final int? maxNumResults;
+
   /// Ranking options for search.
   final RankingOptions? rankingOptions;
+
   /// Optional API value serialized in the `filters` wire field.
   final Filters? filters;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -216,61 +267,83 @@ class FileSearchTool implements SdkJsonModel {
     Object? maxNumResults = sdkOmittedValue,
     Object? rankingOptions = sdkOmittedValue,
     Object? filters = sdkOmittedValue,
-  }) => FileSearchTool(
-    type: identical(type, sdkOmittedValue) ? this.type : type as FileSearchToolType,
-    vectorStoreIds: identical(vectorStoreIds, sdkOmittedValue) ? this.vectorStoreIds : vectorStoreIds as List<String>,
-    maxNumResults: identical(maxNumResults, sdkOmittedValue) ? this.maxNumResults : maxNumResults as int?,
-    rankingOptions: identical(
-      rankingOptions,
-      sdkOmittedValue,
-    ) ? this.rankingOptions : rankingOptions as RankingOptions?,
-    filters: identical(filters, sdkOmittedValue) ? this.filters : filters as Filters?,
-    clear: clear,
-  );
+  }) =>
+      FileSearchTool(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as FileSearchToolType,
+        vectorStoreIds: identical(vectorStoreIds, sdkOmittedValue)
+            ? this.vectorStoreIds
+            : vectorStoreIds as List<String>,
+        maxNumResults: identical(maxNumResults, sdkOmittedValue)
+            ? this.maxNumResults
+            : maxNumResults as int?,
+        rankingOptions: identical(
+          rankingOptions,
+          sdkOmittedValue,
+        )
+            ? this.rankingOptions
+            : rankingOptions as RankingOptions?,
+        filters: identical(filters, sdkOmittedValue)
+            ? this.filters
+            : filters as Filters?,
+        clear: clear,
+      );
 
-  factory FileSearchTool.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(FileSearchTool(
-    type: sdkRequired<FileSearchToolType>(
-      json['type'] != null ? FileSearchToolType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    vectorStoreIds: sdkRequired<List<String>>(
-      (json['vector_store_ids'] as List?)?.map((e) => e as String).toList(),
-      'vector_store_ids',
-    ),
-    maxNumResults: (json['max_num_results'] as num?)?.toInt(),
-    rankingOptions: json['ranking_options'] != null ? RankingOptions.fromJson(
-      json['ranking_options'] as Map<String, dynamic>
-    ) : null,
-    filters: json['filters'] != null ? Filters.fromJson(json['filters']) : null,
-  ), json);
+  factory FileSearchTool.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      FileSearchTool(
+        type: sdkRequired<FileSearchToolType>(
+          json['type'] != null
+              ? FileSearchToolType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+        vectorStoreIds: sdkRequired<List<String>>(
+          (json['vector_store_ids'] as List?)?.map((e) => e as String).toList(),
+          'vector_store_ids',
+        ),
+        maxNumResults: (json['max_num_results'] as num?)?.toInt(),
+        rankingOptions: json['ranking_options'] != null
+            ? RankingOptions.fromJson(
+                json['ranking_options'] as Map<String, dynamic>)
+            : null,
+        filters:
+            json['filters'] != null ? Filters.fromJson(json['filters']) : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'filters'}),
-    'type': type.toJson(),
-    'vector_store_ids': vectorStoreIds,
-    if (maxNumResults case final value?) 'max_num_results': value,
-    if (rankingOptions case final value?) 'ranking_options': value.toJson(),
-    if (filters case final value?) 'filters': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'filters'}),
+        'type': type.toJson(),
+        'vector_store_ids': vectorStoreIds,
+        if (maxNumResults case final value?) 'max_num_results': value,
+        if (rankingOptions case final value?) 'ranking_options': value.toJson(),
+        if (filters case final value?) 'filters': value.toJson(),
+      };
 }
 
 /// Required object value serialized in the `results[]` wire field.
 class FileSearchToolCallResultsItem implements SdkJsonModel {
   /// The unique ID of the file.
   final String? fileId;
+
   /// The text that was retrieved from the file.
   final String? text;
+
   /// The name of the file.
   final String? filename;
+
   /// Set of 16 key-value pairs that can be attached to an object. This can be
   /// useful for storing additional information about the object in a structured
   /// format, and querying for objects via API or the dashboard. Keys are strings
   /// with a maximum length of 64 characters. Values are strings with a maximum
   /// length of 512 characters, booleans, or numbers.
   final Map<String, dynamic>? attributes;
+
   /// The relevance score of the file - a value between 0 and 1.
   final double? score;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -297,33 +370,45 @@ class FileSearchToolCallResultsItem implements SdkJsonModel {
     Object? filename = sdkOmittedValue,
     Object? attributes = sdkOmittedValue,
     Object? score = sdkOmittedValue,
-  }) => FileSearchToolCallResultsItem(
-    fileId: identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String?,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String?,
-    filename: identical(filename, sdkOmittedValue) ? this.filename : filename as String?,
-    attributes: identical(attributes, sdkOmittedValue) ? this.attributes : attributes as Map<String, dynamic>?,
-    score: identical(score, sdkOmittedValue) ? this.score : score as double?,
-    clear: clear,
-  );
+  }) =>
+      FileSearchToolCallResultsItem(
+        fileId: identical(fileId, sdkOmittedValue)
+            ? this.fileId
+            : fileId as String?,
+        text: identical(text, sdkOmittedValue) ? this.text : text as String?,
+        filename: identical(filename, sdkOmittedValue)
+            ? this.filename
+            : filename as String?,
+        attributes: identical(attributes, sdkOmittedValue)
+            ? this.attributes
+            : attributes as Map<String, dynamic>?,
+        score:
+            identical(score, sdkOmittedValue) ? this.score : score as double?,
+        clear: clear,
+      );
 
   factory FileSearchToolCallResultsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(FileSearchToolCallResultsItem(
-    fileId: json['file_id'] as String?,
-    text: json['text'] as String?,
-    filename: json['filename'] as String?,
-    attributes: json['attributes'] == null ? null : json['attributes'] as Map<String, dynamic>,
-    score: (json['score'] as num?)?.toDouble(),
-  ), json);
+      sdkKeepRawJson(
+          FileSearchToolCallResultsItem(
+            fileId: json['file_id'] as String?,
+            text: json['text'] as String?,
+            filename: json['filename'] as String?,
+            attributes: json['attributes'] == null
+                ? null
+                : json['attributes'] as Map<String, dynamic>,
+            score: (json['score'] as num?)?.toDouble(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'attributes'}),
-    if (fileId case final value?) 'file_id': value,
-    if (text case final value?) 'text': value,
-    if (filename case final value?) 'filename': value,
-    if (attributes case final value?) 'attributes': value,
-    if (score case final value?) 'score': value,
-  };
+        ...sdkClearedFields(clear, const {'attributes'}),
+        if (fileId case final value?) 'file_id': value,
+        if (text case final value?) 'text': value,
+        if (filename case final value?) 'filename': value,
+        if (attributes case final value?) 'attributes': value,
+        if (score case final value?) 'score': value,
+      };
 }
 
 /// The results of a file search tool call. See the
@@ -331,15 +416,20 @@ class FileSearchToolCallResultsItem implements SdkJsonModel {
 class FileSearchToolCall implements SdkJsonModel {
   /// The unique ID of the file search tool call.
   final String id;
+
   /// The type of the file search tool call. Always `file_search_call`.
   final FileSearchToolCallType type;
+
   /// The status of the file search tool call. One of `in_progress`,
   /// `searching`, `incomplete` or `failed`,
   final FileSearchToolCallStatus status;
+
   /// The queries used to search for files.
   final List<String> queries;
+
   /// The results of the file search tool call.
   final List<FileSearchToolCallResultsItem>? results;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -366,38 +456,58 @@ class FileSearchToolCall implements SdkJsonModel {
     Object? status = sdkOmittedValue,
     Object? queries = sdkOmittedValue,
     Object? results = sdkOmittedValue,
-  }) => FileSearchToolCall(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as FileSearchToolCallType,
-    status: identical(status, sdkOmittedValue) ? this.status : status as FileSearchToolCallStatus,
-    queries: identical(queries, sdkOmittedValue) ? this.queries : queries as List<String>,
-    results: identical(results, sdkOmittedValue) ? this.results : results as List<FileSearchToolCallResultsItem>?,
-    clear: clear,
-  );
+  }) =>
+      FileSearchToolCall(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as FileSearchToolCallType,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as FileSearchToolCallStatus,
+        queries: identical(queries, sdkOmittedValue)
+            ? this.queries
+            : queries as List<String>,
+        results: identical(results, sdkOmittedValue)
+            ? this.results
+            : results as List<FileSearchToolCallResultsItem>?,
+        clear: clear,
+      );
 
-  factory FileSearchToolCall.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(FileSearchToolCall(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    type: sdkRequired<FileSearchToolCallType>(
-      json['type'] != null ? FileSearchToolCallType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    status: sdkRequired<FileSearchToolCallStatus>(
-      json['status'] != null ? FileSearchToolCallStatus.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    queries: sdkRequired<List<String>>((json['queries'] as List?)?.map((e) => e as String).toList(), 'queries'),
-    results: (json['results'] as List?)?.map(
-      (e) => FileSearchToolCallResultsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory FileSearchToolCall.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          FileSearchToolCall(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            type: sdkRequired<FileSearchToolCallType>(
+              json['type'] != null
+                  ? FileSearchToolCallType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            status: sdkRequired<FileSearchToolCallStatus>(
+              json['status'] != null
+                  ? FileSearchToolCallStatus.fromJson(json['status'] as String)
+                  : null,
+              'status',
+            ),
+            queries: sdkRequired<List<String>>(
+                (json['queries'] as List?)?.map((e) => e as String).toList(),
+                'queries'),
+            results: (json['results'] as List?)
+                ?.map((e) => FileSearchToolCallResultsItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'results'}),
-    'id': id,
-    'type': type.toJson(),
-    'status': status.toJson(),
-    'queries': queries,
-    if (results case final value?) 'results': value.map((item) => item.toJson()).toList(),
-  };
+        ...sdkClearedFields(clear, const {'results'}),
+        'id': id,
+        'type': type.toJson(),
+        'status': status.toJson(),
+        'queries': queries,
+        if (results case final value?)
+          'results': value.map((item) => item.toJson()).toList(),
+      };
 }

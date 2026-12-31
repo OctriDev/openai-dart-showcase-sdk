@@ -5,55 +5,77 @@ part of 'agents_computer.dart';
 
 // agents_computer domain models
 /// Typed representation of the `ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResource` API schema.
-class ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResource implements SdkJsonModel {
+class ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResource
+    implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
-  final ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResourceType type;
+  final ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResourceType
+      type;
+
   /// Required enumerated value serialized in the `action` wire field.
-  final ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResourceAction action;
+  final ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResourceAction
+      action;
 
   const ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResource({
     required this.type,
     required this.action,
   });
 
-  ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResource Function({
-    ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResourceType type,
-    ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResourceAction action,
+  ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResource
+      Function({
+    ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResourceType
+        type,
+    ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResourceAction
+        action,
   }) get copyWith => _copyWith;
 
-  ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResource _copyWith({
+  ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResource
+      _copyWith({
     Object? type = sdkOmittedValue,
     Object? action = sdkOmittedValue,
-  }) => ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResource(
-    type: identical(
-      type,
-      sdkOmittedValue,
-    ) ? this.type : type as ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResourceType,
-    action: identical(
-      action,
-      sdkOmittedValue,
-    ) ? this.action : action as ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResourceAction,
-  );
+  }) =>
+          ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResource(
+            type: identical(
+              type,
+              sdkOmittedValue,
+            )
+                ? this.type
+                : type
+                    as ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResourceType,
+            action: identical(
+              action,
+              sdkOmittedValue,
+            )
+                ? this.action
+                : action
+                    as ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResourceAction,
+          );
 
-  factory ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResource.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResource(
-    type: sdkRequired<ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResourceType>(
-      json['type'] != null
-        ? ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResourceType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    action: sdkRequired<ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResourceAction>(
-      json['action'] != null
-        ? ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResourceAction.fromJson(json['action'] as String)
-        : null,
-      'action',
-    ),
-  ), json);
+  factory ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResource.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResource(
+            type: sdkRequired<
+                ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResourceType>(
+              json['type'] != null
+                  ? ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResourceType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            action: sdkRequired<
+                ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResourceAction>(
+              json['action'] != null
+                  ? ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResourceAction
+                      .fromJson(json['action'] as String)
+                  : null,
+              'action',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'action': action.toJson(),
-  };
+        'type': type.toJson(),
+        'action': action.toJson(),
+      };
 }

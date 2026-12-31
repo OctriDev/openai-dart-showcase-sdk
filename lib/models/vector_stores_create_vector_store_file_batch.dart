@@ -12,19 +12,23 @@ class CreateVectorStoreFileBatchRequest implements SdkJsonModel {
   /// recommended for multi-file ingestion and helps reduce per-vector-store write request pressure. Mutually exclusive
   /// with `files`.
   final List<String>? fileIds;
+
   /// A list of objects that each include a `file_id` plus optional `attributes` or `chunking_strategy`. Use this when
   /// you need to override metadata for specific files. The global `attributes` or `chunking_strategy` will be ignored
   /// and must be specified for each file. The maximum batch size is 2000 files. This endpoint is recommended for
   /// multi-file ingestion and helps reduce per-vector-store write request pressure. Mutually exclusive with `file_ids`.
   final List<CreateVectorStoreFileRequest>? files;
+
   /// The chunking strategy used to chunk the file(s). If not set, will use the `auto` strategy.
   final ChunkingStrategyRequestParam? chunkingStrategy;
+
   /// Set of 16 key-value pairs that can be attached to an object. This can be
   /// useful for storing additional information about the object in a structured
   /// format, and querying for objects via API or the dashboard. Keys are strings
   /// with a maximum length of 64 characters. Values are strings with a maximum
   /// length of 512 characters, booleans, or numbers.
   final Map<String, dynamic>? attributes;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -48,35 +52,54 @@ class CreateVectorStoreFileBatchRequest implements SdkJsonModel {
     Object? files = sdkOmittedValue,
     Object? chunkingStrategy = sdkOmittedValue,
     Object? attributes = sdkOmittedValue,
-  }) => CreateVectorStoreFileBatchRequest(
-    fileIds: identical(fileIds, sdkOmittedValue) ? this.fileIds : fileIds as List<String>?,
-    files: identical(files, sdkOmittedValue) ? this.files : files as List<CreateVectorStoreFileRequest>?,
-    chunkingStrategy: identical(
-      chunkingStrategy,
-      sdkOmittedValue,
-    ) ? this.chunkingStrategy : chunkingStrategy as ChunkingStrategyRequestParam?,
-    attributes: identical(attributes, sdkOmittedValue) ? this.attributes : attributes as Map<String, dynamic>?,
-    clear: clear,
-  );
+  }) =>
+      CreateVectorStoreFileBatchRequest(
+        fileIds: identical(fileIds, sdkOmittedValue)
+            ? this.fileIds
+            : fileIds as List<String>?,
+        files: identical(files, sdkOmittedValue)
+            ? this.files
+            : files as List<CreateVectorStoreFileRequest>?,
+        chunkingStrategy: identical(
+          chunkingStrategy,
+          sdkOmittedValue,
+        )
+            ? this.chunkingStrategy
+            : chunkingStrategy as ChunkingStrategyRequestParam?,
+        attributes: identical(attributes, sdkOmittedValue)
+            ? this.attributes
+            : attributes as Map<String, dynamic>?,
+        clear: clear,
+      );
 
-  factory CreateVectorStoreFileBatchRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateVectorStoreFileBatchRequest(
-    fileIds: (json['file_ids'] as List?)?.map((e) => e as String).toList(),
-    files: (json['files'] as List?)?.map(
-      (e) => CreateVectorStoreFileRequest.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    chunkingStrategy: json['chunking_strategy'] != null
-      ? ChunkingStrategyRequestParam.fromJson(json['chunking_strategy'])
-      : null,
-    attributes: json['attributes'] == null ? null : json['attributes'] as Map<String, dynamic>,
-  ), json);
+  factory CreateVectorStoreFileBatchRequest.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateVectorStoreFileBatchRequest(
+            fileIds:
+                (json['file_ids'] as List?)?.map((e) => e as String).toList(),
+            files: (json['files'] as List?)
+                ?.map((e) => CreateVectorStoreFileRequest.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            chunkingStrategy: json['chunking_strategy'] != null
+                ? ChunkingStrategyRequestParam.fromJson(
+                    json['chunking_strategy'])
+                : null,
+            attributes: json['attributes'] == null
+                ? null
+                : json['attributes'] as Map<String, dynamic>,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'attributes'}),
-    if (fileIds case final value?) 'file_ids': value,
-    if (files case final value?) 'files': value.map((item) => item.toJson()).toList(),
-    if (chunkingStrategy case final value?) 'chunking_strategy': value.toJson(),
-    if (attributes case final value?) 'attributes': value,
-  };
+        ...sdkClearedFields(clear, const {'attributes'}),
+        if (fileIds case final value?) 'file_ids': value,
+        if (files case final value?)
+          'files': value.map((item) => item.toJson()).toList(),
+        if (chunkingStrategy case final value?)
+          'chunking_strategy': value.toJson(),
+        if (attributes case final value?) 'attributes': value,
+      };
 }

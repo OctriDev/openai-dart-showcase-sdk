@@ -8,10 +8,12 @@ part of 'assistants_message.dart';
 class MessageContentRefusalObject implements SdkJsonModel {
   /// Always `refusal`.
   final MessageContentRefusalObjectType type;
+
   /// Required `string` value serialized in the `refusal` wire field.
   final String refusal;
 
-  const MessageContentRefusalObject({required this.type, required this.refusal});
+  const MessageContentRefusalObject(
+      {required this.type, required this.refusal});
 
   MessageContentRefusalObject Function({
     MessageContentRefusalObjectType type,
@@ -21,22 +23,33 @@ class MessageContentRefusalObject implements SdkJsonModel {
   MessageContentRefusalObject _copyWith({
     Object? type = sdkOmittedValue,
     Object? refusal = sdkOmittedValue,
-  }) => MessageContentRefusalObject(
-    type: identical(type, sdkOmittedValue) ? this.type : type as MessageContentRefusalObjectType,
-    refusal: identical(refusal, sdkOmittedValue) ? this.refusal : refusal as String,
-  );
+  }) =>
+      MessageContentRefusalObject(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as MessageContentRefusalObjectType,
+        refusal: identical(refusal, sdkOmittedValue)
+            ? this.refusal
+            : refusal as String,
+      );
 
-  factory MessageContentRefusalObject.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(MessageContentRefusalObject(
-    type: sdkRequired<MessageContentRefusalObjectType>(
-      json['type'] != null ? MessageContentRefusalObjectType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    refusal: sdkRequired<String>(json['refusal'] as String?, 'refusal'),
-  ), json);
+  factory MessageContentRefusalObject.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MessageContentRefusalObject(
+            type: sdkRequired<MessageContentRefusalObjectType>(
+              json['type'] != null
+                  ? MessageContentRefusalObjectType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            refusal: sdkRequired<String>(json['refusal'] as String?, 'refusal'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'refusal': refusal,
-  };
+        'type': type.toJson(),
+        'refusal': refusal,
+      };
 }

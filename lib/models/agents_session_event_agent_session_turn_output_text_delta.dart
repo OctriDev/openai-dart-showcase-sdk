@@ -8,18 +8,25 @@ part of 'agents_session_event.dart';
 class SessionEventAgentSessionTurnOutputTextDelta implements SdkJsonModel {
   /// The type of the object. Always `agent.session.turn.output_text.delta`.
   final SessionEventAgentSessionTurnOutputTextDeltaType type;
+
   /// The unique ID of the event.
   final String eventId;
+
   /// The ID of the session associated with the event.
   final String sessionId;
+
   /// The ID of the turn associated with the event, when applicable.
   final String? turnId;
+
   /// The ID of the message item.
   final String itemId;
+
   /// The index of the item in the turn output.
   final int outputIndex;
+
   /// The index of the content part in the message.
   final int contentIndex;
+
   /// The text that was appended.
   final String delta;
 
@@ -54,41 +61,65 @@ class SessionEventAgentSessionTurnOutputTextDelta implements SdkJsonModel {
     Object? outputIndex = sdkOmittedValue,
     Object? contentIndex = sdkOmittedValue,
     Object? delta = sdkOmittedValue,
-  }) => SessionEventAgentSessionTurnOutputTextDelta(
-    type: identical(type, sdkOmittedValue) ? this.type : type as SessionEventAgentSessionTurnOutputTextDeltaType,
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String,
-    sessionId: identical(sessionId, sdkOmittedValue) ? this.sessionId : sessionId as String,
-    turnId: identical(turnId, sdkOmittedValue) ? this.turnId : turnId as String?,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    contentIndex: identical(contentIndex, sdkOmittedValue) ? this.contentIndex : contentIndex as int,
-    delta: identical(delta, sdkOmittedValue) ? this.delta : delta as String,
-  );
+  }) =>
+      SessionEventAgentSessionTurnOutputTextDelta(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as SessionEventAgentSessionTurnOutputTextDeltaType,
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String,
+        sessionId: identical(sessionId, sdkOmittedValue)
+            ? this.sessionId
+            : sessionId as String,
+        turnId: identical(turnId, sdkOmittedValue)
+            ? this.turnId
+            : turnId as String?,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        contentIndex: identical(contentIndex, sdkOmittedValue)
+            ? this.contentIndex
+            : contentIndex as int,
+        delta: identical(delta, sdkOmittedValue) ? this.delta : delta as String,
+      );
 
-  factory SessionEventAgentSessionTurnOutputTextDelta.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SessionEventAgentSessionTurnOutputTextDelta(
-    type: sdkRequired<SessionEventAgentSessionTurnOutputTextDeltaType>(
-      json['type'] != null ? SessionEventAgentSessionTurnOutputTextDeltaType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    eventId: sdkRequired<String>(json['event_id'] as String?, 'event_id'),
-    sessionId: sdkRequired<String>(json['session_id'] as String?, 'session_id'),
-    turnId: json['turn_id'] as String?,
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    contentIndex: sdkRequired<int>((json['content_index'] as num?)?.toInt(), 'content_index'),
-    delta: sdkRequired<String>(json['delta'] as String?, 'delta'),
-  ), json);
+  factory SessionEventAgentSessionTurnOutputTextDelta.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SessionEventAgentSessionTurnOutputTextDelta(
+            type: sdkRequired<SessionEventAgentSessionTurnOutputTextDeltaType>(
+              json['type'] != null
+                  ? SessionEventAgentSessionTurnOutputTextDeltaType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            eventId:
+                sdkRequired<String>(json['event_id'] as String?, 'event_id'),
+            sessionId: sdkRequired<String>(
+                json['session_id'] as String?, 'session_id'),
+            turnId: json['turn_id'] as String?,
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            contentIndex: sdkRequired<int>(
+                (json['content_index'] as num?)?.toInt(), 'content_index'),
+            delta: sdkRequired<String>(json['delta'] as String?, 'delta'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'event_id': eventId,
-    'session_id': sessionId,
-    'turn_id': turnId,
-    'item_id': itemId,
-    'output_index': outputIndex,
-    'content_index': contentIndex,
-    'delta': delta,
-  };
+        'type': type.toJson(),
+        'event_id': eventId,
+        'session_id': sessionId,
+        'turn_id': turnId,
+        'item_id': itemId,
+        'output_index': outputIndex,
+        'content_index': contentIndex,
+        'delta': delta,
+      };
 }

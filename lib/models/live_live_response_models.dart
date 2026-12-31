@@ -7,15 +7,20 @@ part of 'live_live_response.dart';
 sealed class LiveResponseCreateParamEventId extends SdkUnion {
   const LiveResponseCreateParamEventId();
   factory LiveResponseCreateParamEventId.fromJson(Object? json) {
-    if (json is String) { return LiveResponseCreateParamEventIdString(json); }
-    throw FormatException("No variant matched for LiveResponseCreateParamEventId");
+    if (json is String) {
+      return LiveResponseCreateParamEventIdString(json);
+    }
+    throw FormatException(
+        "No variant matched for LiveResponseCreateParamEventId");
   }
 }
 
-final class LiveResponseCreateParamEventIdString extends LiveResponseCreateParamEventId {
+final class LiveResponseCreateParamEventIdString
+    extends LiveResponseCreateParamEventId {
   final String value;
   const LiveResponseCreateParamEventIdString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Request a response from the Live session’s Responses backend, or continue a delegated response waiting for tool
@@ -23,34 +28,47 @@ final class LiveResponseCreateParamEventIdString extends LiveResponseCreateParam
 class LiveResponseCreateParam implements SdkJsonModel {
   /// Optional API value serialized in the `event_id` wire field.
   final String? eventId;
+
   /// The Live client event type. Always `response.create`.
   final LiveResponseCreateParamType type;
 
   const LiveResponseCreateParam({this.eventId, required this.type});
 
-  LiveResponseCreateParam Function({String? eventId, LiveResponseCreateParamType type}) get copyWith => _copyWith;
+  LiveResponseCreateParam Function(
+      {String? eventId,
+      LiveResponseCreateParamType type}) get copyWith => _copyWith;
 
   LiveResponseCreateParam _copyWith({
     Object? eventId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => LiveResponseCreateParam(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveResponseCreateParamType,
-  );
+  }) =>
+      LiveResponseCreateParam(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveResponseCreateParamType,
+      );
 
-  factory LiveResponseCreateParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveResponseCreateParam(
-    eventId: json['event_id'] as String?,
-    type: sdkRequired<LiveResponseCreateParamType>(
-      json['type'] != null ? LiveResponseCreateParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory LiveResponseCreateParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveResponseCreateParam(
+            eventId: json['event_id'] as String?,
+            type: sdkRequired<LiveResponseCreateParamType>(
+              json['type'] != null
+                  ? LiveResponseCreateParamType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (eventId case final value?) 'event_id': value,
-    'type': type.toJson(),
-  };
+        if (eventId case final value?) 'event_id': value,
+        'type': type.toJson(),
+      };
 }
 
 /// A streaming Responses API event from a backend delegated to by the Live session. Use the outer delegation_id to
@@ -58,12 +76,16 @@ class LiveResponseCreateParam implements SdkJsonModel {
 class LiveResponseEvent implements SdkJsonModel {
   /// The unique ID of the Live server event.
   final String eventId;
+
   /// The event_id of the client command associated with this server event, when supplied.
   final String? clientEventId;
+
   /// The event type, always `response.event`.
   final LiveResponseEventType type;
+
   /// Optional `string` value serialized in the `delegation_id` wire field.
   final String? delegationId;
+
   /// The nested Responses streaming event. Dispatch on its type field. Response lifecycle snapshots omit input and
   /// clear instructions, tools, and output to keep messages small; consume granular output events for the generated
   /// content.
@@ -91,50 +113,74 @@ class LiveResponseEvent implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? delegationId = sdkOmittedValue,
     Object? event = sdkOmittedValue,
-  }) => LiveResponseEvent(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String,
-    clientEventId: identical(clientEventId, sdkOmittedValue) ? this.clientEventId : clientEventId as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveResponseEventType,
-    delegationId: identical(delegationId, sdkOmittedValue) ? this.delegationId : delegationId as String?,
-    event: identical(event, sdkOmittedValue) ? this.event : event as Map<String, dynamic>,
-  );
+  }) =>
+      LiveResponseEvent(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String,
+        clientEventId: identical(clientEventId, sdkOmittedValue)
+            ? this.clientEventId
+            : clientEventId as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveResponseEventType,
+        delegationId: identical(delegationId, sdkOmittedValue)
+            ? this.delegationId
+            : delegationId as String?,
+        event: identical(event, sdkOmittedValue)
+            ? this.event
+            : event as Map<String, dynamic>,
+      );
 
-  factory LiveResponseEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveResponseEvent(
-    eventId: sdkRequired<String>(json['event_id'] as String?, 'event_id'),
-    clientEventId: json['client_event_id'] as String?,
-    type: sdkRequired<LiveResponseEventType>(
-      json['type'] != null ? LiveResponseEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    delegationId: json['delegation_id'] as String?,
-    event: sdkRequired<Map<String, dynamic>>(
-      json['event'] == null ? null : json['event'] as Map<String, dynamic>,
-      'event',
-    ),
-  ), json);
+  factory LiveResponseEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveResponseEvent(
+            eventId:
+                sdkRequired<String>(json['event_id'] as String?, 'event_id'),
+            clientEventId: json['client_event_id'] as String?,
+            type: sdkRequired<LiveResponseEventType>(
+              json['type'] != null
+                  ? LiveResponseEventType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            delegationId: json['delegation_id'] as String?,
+            event: sdkRequired<Map<String, dynamic>>(
+              json['event'] == null
+                  ? null
+                  : json['event'] as Map<String, dynamic>,
+              'event',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event_id': eventId,
-    if (clientEventId case final value?) 'client_event_id': value,
-    'type': type.toJson(),
-    if (delegationId case final value?) 'delegation_id': value,
-    'event': event,
-  };
+        'event_id': eventId,
+        if (clientEventId case final value?) 'client_event_id': value,
+        'type': type.toJson(),
+        if (delegationId case final value?) 'delegation_id': value,
+        'event': event,
+      };
 }
 
 sealed class LiveResponseItemCreateParamEventId extends SdkUnion {
   const LiveResponseItemCreateParamEventId();
   factory LiveResponseItemCreateParamEventId.fromJson(Object? json) {
-    if (json is String) { return LiveResponseItemCreateParamEventIdString(json); }
-    throw FormatException("No variant matched for LiveResponseItemCreateParamEventId");
+    if (json is String) {
+      return LiveResponseItemCreateParamEventIdString(json);
+    }
+    throw FormatException(
+        "No variant matched for LiveResponseItemCreateParamEventId");
   }
 }
 
-final class LiveResponseItemCreateParamEventIdString extends LiveResponseItemCreateParamEventId {
+final class LiveResponseItemCreateParamEventIdString
+    extends LiveResponseItemCreateParamEventId {
   final String value;
   const LiveResponseItemCreateParamEventIdString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Add an input item to the Live session’s Responses backend. Requires Responses delegation; use `response.create` to
@@ -142,12 +188,15 @@ final class LiveResponseItemCreateParamEventIdString extends LiveResponseItemCre
 class LiveResponseItemCreateParam implements SdkJsonModel {
   /// Optional API value serialized in the `event_id` wire field.
   final String? eventId;
+
   /// The Live client event type. Always `response.item.create`.
   final LiveResponseItemCreateParamType type;
+
   /// An input item to append to the Responses backend conversation, such as a user message or a function tool result.
   final InputItem item;
 
-  const LiveResponseItemCreateParam({this.eventId, required this.type, required this.item});
+  const LiveResponseItemCreateParam(
+      {this.eventId, required this.type, required this.item});
 
   LiveResponseItemCreateParam Function({
     String? eventId,
@@ -159,25 +208,38 @@ class LiveResponseItemCreateParam implements SdkJsonModel {
     Object? eventId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? item = sdkOmittedValue,
-  }) => LiveResponseItemCreateParam(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveResponseItemCreateParamType,
-    item: identical(item, sdkOmittedValue) ? this.item : item as InputItem,
-  );
+  }) =>
+      LiveResponseItemCreateParam(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveResponseItemCreateParamType,
+        item: identical(item, sdkOmittedValue) ? this.item : item as InputItem,
+      );
 
-  factory LiveResponseItemCreateParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveResponseItemCreateParam(
-    eventId: json['event_id'] as String?,
-    type: sdkRequired<LiveResponseItemCreateParamType>(
-      json['type'] != null ? LiveResponseItemCreateParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    item: sdkRequired<InputItem>(json['item'] != null ? InputItem.fromJson(json['item']) : null, 'item'),
-  ), json);
+  factory LiveResponseItemCreateParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveResponseItemCreateParam(
+            eventId: json['event_id'] as String?,
+            type: sdkRequired<LiveResponseItemCreateParamType>(
+              json['type'] != null
+                  ? LiveResponseItemCreateParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            item: sdkRequired<InputItem>(
+                json['item'] != null ? InputItem.fromJson(json['item']) : null,
+                'item'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (eventId case final value?) 'event_id': value,
-    'type': type.toJson(),
-    'item': item.toJson(),
-  };
+        if (eventId case final value?) 'event_id': value,
+        'type': type.toJson(),
+        'item': item.toJson(),
+      };
 }

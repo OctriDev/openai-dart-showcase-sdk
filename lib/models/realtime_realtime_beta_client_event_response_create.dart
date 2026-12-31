@@ -26,12 +26,15 @@ part of 'realtime_realtime_beta_client.dart';
 class RealtimeBetaClientEventResponseCreate implements SdkJsonModel {
   /// Optional client-generated ID used to identify this event.
   final String? eventId;
+
   /// The event type, must be `response.create`.
   final RealtimeBetaClientEventResponseCreateType type;
+
   /// Create a new Realtime response with these parameters
   final RealtimeBetaResponseCreateParams? response;
 
-  const RealtimeBetaClientEventResponseCreate({this.eventId, required this.type, this.response});
+  const RealtimeBetaClientEventResponseCreate(
+      {this.eventId, required this.type, this.response});
 
   RealtimeBetaClientEventResponseCreate Function({
     String? eventId,
@@ -43,28 +46,42 @@ class RealtimeBetaClientEventResponseCreate implements SdkJsonModel {
     Object? eventId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? response = sdkOmittedValue,
-  }) => RealtimeBetaClientEventResponseCreate(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RealtimeBetaClientEventResponseCreateType,
-    response: identical(response, sdkOmittedValue) ? this.response : response as RealtimeBetaResponseCreateParams?,
-  );
+  }) =>
+      RealtimeBetaClientEventResponseCreate(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RealtimeBetaClientEventResponseCreateType,
+        response: identical(response, sdkOmittedValue)
+            ? this.response
+            : response as RealtimeBetaResponseCreateParams?,
+      );
 
-  factory RealtimeBetaClientEventResponseCreate.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeBetaClientEventResponseCreate(
-    eventId: json['event_id'] as String?,
-    type: sdkRequired<RealtimeBetaClientEventResponseCreateType>(
-      json['type'] != null ? RealtimeBetaClientEventResponseCreateType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    response: json['response'] != null ? RealtimeBetaResponseCreateParams.fromJson(
-      json['response'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory RealtimeBetaClientEventResponseCreate.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeBetaClientEventResponseCreate(
+            eventId: json['event_id'] as String?,
+            type: sdkRequired<RealtimeBetaClientEventResponseCreateType>(
+              json['type'] != null
+                  ? RealtimeBetaClientEventResponseCreateType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            response: json['response'] != null
+                ? RealtimeBetaResponseCreateParams.fromJson(
+                    json['response'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (eventId case final value?) 'event_id': value,
-    'type': type.toJson(),
-    if (response case final value?) 'response': value.toJson(),
-  };
+        if (eventId case final value?) 'event_id': value,
+        'type': type.toJson(),
+        if (response case final value?) 'response': value.toJson(),
+      };
 }

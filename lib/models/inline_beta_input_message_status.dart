@@ -7,12 +7,12 @@ part of 'inline.dart';
 /// The status of item. One of `in_progress`, `completed`, or
 /// `incomplete`. Populated when items are returned via API.
 final class BetaInputMessageStatus {
-
   final String value;
 
   const BetaInputMessageStatus._(this.value);
 
-  factory BetaInputMessageStatus.fromJson(String value) => BetaInputMessageStatus._(value);
+  factory BetaInputMessageStatus.fromJson(String value) =>
+      BetaInputMessageStatus._(value);
 
   static const inProgress = BetaInputMessageStatus._('in_progress');
   static const completed = BetaInputMessageStatus._('completed');
@@ -20,12 +20,15 @@ final class BetaInputMessageStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaInputMessageStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaInputMessageStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the message input. Always set to `message`.
@@ -34,14 +37,17 @@ enum BetaInputMessageType {
 
   static BetaInputMessageType fromJson(String value) {
     switch (value) {
-      case 'message': return BetaInputMessageType.message;
-      default: throw ArgumentError('Unknown BetaInputMessageType: $value');
+      case 'message':
+        return BetaInputMessageType.message;
+      default:
+        throw ArgumentError('Unknown BetaInputMessageType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaInputMessageType.message: return 'message';
+      case BetaInputMessageType.message:
+        return 'message';
     }
   }
 
@@ -55,14 +61,17 @@ enum BetaInputTextContentType {
 
   static BetaInputTextContentType fromJson(String value) {
     switch (value) {
-      case 'input_text': return BetaInputTextContentType.inputText;
-      default: throw ArgumentError('Unknown BetaInputTextContentType: $value');
+      case 'input_text':
+        return BetaInputTextContentType.inputText;
+      default:
+        throw ArgumentError('Unknown BetaInputTextContentType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaInputTextContentType.inputText: return 'input_text';
+      case BetaInputTextContentType.inputText:
+        return 'input_text';
     }
   }
 
@@ -76,14 +85,17 @@ enum BetaInputTextContentParamType {
 
   static BetaInputTextContentParamType fromJson(String value) {
     switch (value) {
-      case 'input_text': return BetaInputTextContentParamType.inputText;
-      default: throw ArgumentError('Unknown BetaInputTextContentParamType: $value');
+      case 'input_text':
+        return BetaInputTextContentParamType.inputText;
+      default:
+        throw ArgumentError('Unknown BetaInputTextContentParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaInputTextContentParamType.inputText: return 'input_text';
+      case BetaInputTextContentParamType.inputText:
+        return 'input_text';
     }
   }
 
@@ -93,24 +105,27 @@ enum BetaInputTextContentParamType {
 
 /// The type of item to reference. Always `item_reference`.
 final class BetaItemReferenceParamTypeItemReference {
-
   final String value;
 
   const BetaItemReferenceParamTypeItemReference._(this.value);
 
   factory BetaItemReferenceParamTypeItemReference.fromJson(String value) =>
-    BetaItemReferenceParamTypeItemReference._(value);
+      BetaItemReferenceParamTypeItemReference._(value);
 
-  static const itemReference = BetaItemReferenceParamTypeItemReference._('item_reference');
+  static const itemReference =
+      BetaItemReferenceParamTypeItemReference._('item_reference');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaItemReferenceParamTypeItemReference && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaItemReferenceParamTypeItemReference && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Specifies the event type. For a keypress action, this property is always set to `keypress`.
@@ -119,14 +134,17 @@ enum BetaKeyPressActionType {
 
   static BetaKeyPressActionType fromJson(String value) {
     switch (value) {
-      case 'keypress': return BetaKeyPressActionType.keypress;
-      default: throw ArgumentError('Unknown BetaKeyPressActionType: $value');
+      case 'keypress':
+        return BetaKeyPressActionType.keypress;
+      default:
+        throw ArgumentError('Unknown BetaKeyPressActionType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaKeyPressActionType.keypress: return 'keypress';
+      case BetaKeyPressActionType.keypress:
+        return 'keypress';
     }
   }
 
@@ -140,14 +158,17 @@ enum BetaLocalEnvironmentParamType {
 
   static BetaLocalEnvironmentParamType fromJson(String value) {
     switch (value) {
-      case 'local': return BetaLocalEnvironmentParamType.local;
-      default: throw ArgumentError('Unknown BetaLocalEnvironmentParamType: $value');
+      case 'local':
+        return BetaLocalEnvironmentParamType.local;
+      default:
+        throw ArgumentError('Unknown BetaLocalEnvironmentParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaLocalEnvironmentParamType.local: return 'local';
+      case BetaLocalEnvironmentParamType.local:
+        return 'local';
     }
   }
 
@@ -161,14 +182,17 @@ enum BetaLocalEnvironmentResourceType {
 
   static BetaLocalEnvironmentResourceType fromJson(String value) {
     switch (value) {
-      case 'local': return BetaLocalEnvironmentResourceType.local;
-      default: throw ArgumentError('Unknown BetaLocalEnvironmentResourceType: $value');
+      case 'local':
+        return BetaLocalEnvironmentResourceType.local;
+      default:
+        throw ArgumentError('Unknown BetaLocalEnvironmentResourceType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaLocalEnvironmentResourceType.local: return 'local';
+      case BetaLocalEnvironmentResourceType.local:
+        return 'local';
     }
   }
 
@@ -178,33 +202,36 @@ enum BetaLocalEnvironmentResourceType {
 
 /// The type of the local shell action. Always `exec`.
 final class BetaLocalShellExecActionType {
-
   final String value;
 
   const BetaLocalShellExecActionType._(this.value);
 
-  factory BetaLocalShellExecActionType.fromJson(String value) => BetaLocalShellExecActionType._(value);
+  factory BetaLocalShellExecActionType.fromJson(String value) =>
+      BetaLocalShellExecActionType._(value);
 
   static const exec = BetaLocalShellExecActionType._('exec');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaLocalShellExecActionType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaLocalShellExecActionType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The status of the local shell call.
 final class BetaLocalShellToolCallStatus {
-
   final String value;
 
   const BetaLocalShellToolCallStatus._(this.value);
 
-  factory BetaLocalShellToolCallStatus.fromJson(String value) => BetaLocalShellToolCallStatus._(value);
+  factory BetaLocalShellToolCallStatus.fromJson(String value) =>
+      BetaLocalShellToolCallStatus._(value);
 
   static const inProgress = BetaLocalShellToolCallStatus._('in_progress');
   static const completed = BetaLocalShellToolCallStatus._('completed');
@@ -212,12 +239,15 @@ final class BetaLocalShellToolCallStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaLocalShellToolCallStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaLocalShellToolCallStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the local shell call. Always `local_shell_call`.
@@ -226,14 +256,17 @@ enum BetaLocalShellToolCallType {
 
   static BetaLocalShellToolCallType fromJson(String value) {
     switch (value) {
-      case 'local_shell_call': return BetaLocalShellToolCallType.localShellCall;
-      default: throw ArgumentError('Unknown BetaLocalShellToolCallType: $value');
+      case 'local_shell_call':
+        return BetaLocalShellToolCallType.localShellCall;
+      default:
+        throw ArgumentError('Unknown BetaLocalShellToolCallType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaLocalShellToolCallType.localShellCall: return 'local_shell_call';
+      case BetaLocalShellToolCallType.localShellCall:
+        return 'local_shell_call';
     }
   }
 
@@ -243,26 +276,31 @@ enum BetaLocalShellToolCallType {
 
 /// The status of the item. One of `in_progress`, `completed`, or `incomplete`.
 final class BetaLocalShellToolCallOutputStatusPreset {
-
   final String value;
 
   const BetaLocalShellToolCallOutputStatusPreset._(this.value);
 
   factory BetaLocalShellToolCallOutputStatusPreset.fromJson(String value) =>
-    BetaLocalShellToolCallOutputStatusPreset._(value);
+      BetaLocalShellToolCallOutputStatusPreset._(value);
 
-  static const inProgress = BetaLocalShellToolCallOutputStatusPreset._('in_progress');
-  static const completed = BetaLocalShellToolCallOutputStatusPreset._('completed');
-  static const incomplete = BetaLocalShellToolCallOutputStatusPreset._('incomplete');
+  static const inProgress =
+      BetaLocalShellToolCallOutputStatusPreset._('in_progress');
+  static const completed =
+      BetaLocalShellToolCallOutputStatusPreset._('completed');
+  static const incomplete =
+      BetaLocalShellToolCallOutputStatusPreset._('incomplete');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaLocalShellToolCallOutputStatusPreset && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaLocalShellToolCallOutputStatusPreset && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the local shell tool call output. Always `local_shell_call_output`.
@@ -271,14 +309,17 @@ enum BetaLocalShellToolCallOutputType {
 
   static BetaLocalShellToolCallOutputType fromJson(String value) {
     switch (value) {
-      case 'local_shell_call_output': return BetaLocalShellToolCallOutputType.localShellCallOutput;
-      default: throw ArgumentError('Unknown BetaLocalShellToolCallOutputType: $value');
+      case 'local_shell_call_output':
+        return BetaLocalShellToolCallOutputType.localShellCallOutput;
+      default:
+        throw ArgumentError('Unknown BetaLocalShellToolCallOutputType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaLocalShellToolCallOutputType.localShellCallOutput: return 'local_shell_call_output';
+      case BetaLocalShellToolCallOutputType.localShellCallOutput:
+        return 'local_shell_call_output';
     }
   }
 

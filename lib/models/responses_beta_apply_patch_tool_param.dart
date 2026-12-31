@@ -8,12 +8,15 @@ part of 'responses_beta_apply.dart';
 class BetaApplyPatchToolParam implements SdkJsonModel {
   /// The type of the tool. Always `apply_patch`.
   final BetaApplyPatchToolParamType type;
+
   /// The tool invocation context(s).
   final List<BetaCallableToolAllowedCaller>? allowedCallers;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const BetaApplyPatchToolParam({required this.type, this.allowedCallers, this.clear = const {}});
+  const BetaApplyPatchToolParam(
+      {required this.type, this.allowedCallers, this.clear = const {}});
 
   BetaApplyPatchToolParam Function({
     BetaApplyPatchToolParamType type,
@@ -23,29 +26,41 @@ class BetaApplyPatchToolParam implements SdkJsonModel {
   BetaApplyPatchToolParam _copyWith({
     Object? type = sdkOmittedValue,
     Object? allowedCallers = sdkOmittedValue,
-  }) => BetaApplyPatchToolParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaApplyPatchToolParamType,
-    allowedCallers: identical(
-      allowedCallers,
-      sdkOmittedValue,
-    ) ? this.allowedCallers : allowedCallers as List<BetaCallableToolAllowedCaller>?,
-    clear: clear,
-  );
+  }) =>
+      BetaApplyPatchToolParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaApplyPatchToolParamType,
+        allowedCallers: identical(
+          allowedCallers,
+          sdkOmittedValue,
+        )
+            ? this.allowedCallers
+            : allowedCallers as List<BetaCallableToolAllowedCaller>?,
+        clear: clear,
+      );
 
-  factory BetaApplyPatchToolParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaApplyPatchToolParam(
-    type: sdkRequired<BetaApplyPatchToolParamType>(
-      json['type'] != null ? BetaApplyPatchToolParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    allowedCallers: (json['allowed_callers'] as List?)?.map(
-      (e) => BetaCallableToolAllowedCaller.fromJson(e as String)
-    ).toList(),
-  ), json);
+  factory BetaApplyPatchToolParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaApplyPatchToolParam(
+            type: sdkRequired<BetaApplyPatchToolParamType>(
+              json['type'] != null
+                  ? BetaApplyPatchToolParamType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            allowedCallers: (json['allowed_callers'] as List?)
+                ?.map(
+                    (e) => BetaCallableToolAllowedCaller.fromJson(e as String))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'allowed_callers'}),
-    'type': type.toJson(),
-    if (allowedCallers case final value?) 'allowed_callers': value.map((item) => item.toJson()).toList(),
-  };
+        ...sdkClearedFields(clear, const {'allowed_callers'}),
+        'type': type.toJson(),
+        if (allowedCallers case final value?)
+          'allowed_callers': value.map((item) => item.toJson()).toList(),
+      };
 }

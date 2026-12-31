@@ -10,23 +10,33 @@ sealed class UsageTimeBucketResultsItem extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = UsageCompletionsResult.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return UsageTimeBucketResultsItemCompletionsResult(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return UsageTimeBucketResultsItemCompletionsResult(value);
+        }
       } catch (_) {}
       try {
         final value = UsageEmbeddingsResult.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return UsageTimeBucketResultsItemEmbeddingsResult(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return UsageTimeBucketResultsItemEmbeddingsResult(value);
+        }
       } catch (_) {}
       try {
         final value = UsageModerationsResult.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return UsageTimeBucketResultsItemModerationsResult(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return UsageTimeBucketResultsItemModerationsResult(value);
+        }
       } catch (_) {}
       try {
         final value = UsageImagesResult.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return UsageTimeBucketResultsItemImagesResult(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return UsageTimeBucketResultsItemImagesResult(value);
+        }
       } catch (_) {}
       try {
         final value = UsageAudioSpeechesResult.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return UsageTimeBucketResultsItemAudioSpeechesResult(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return UsageTimeBucketResultsItemAudioSpeechesResult(value);
+        }
       } catch (_) {}
       try {
         final value = UsageAudioTranscriptionsResult.fromJson(json);
@@ -36,7 +46,9 @@ sealed class UsageTimeBucketResultsItem extends SdkUnion {
       } catch (_) {}
       try {
         final value = UsageVectorStoresResult.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return UsageTimeBucketResultsItemVectorStoresResult(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return UsageTimeBucketResultsItemVectorStoresResult(value);
+        }
       } catch (_) {}
       try {
         final value = UsageCodeInterpreterSessionsResult.fromJson(json);
@@ -46,153 +58,185 @@ sealed class UsageTimeBucketResultsItem extends SdkUnion {
       } catch (_) {}
       try {
         final value = UsageFileSearchCallsResult.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return UsageTimeBucketResultsItemFileSearchCallsResult(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return UsageTimeBucketResultsItemFileSearchCallsResult(value);
+        }
       } catch (_) {}
       try {
         final value = UsageWebSearchCallsResult.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return UsageTimeBucketResultsItemWebSearchCallsResult(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return UsageTimeBucketResultsItemWebSearchCallsResult(value);
+        }
       } catch (_) {}
       try {
         final value = CostsResult.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return UsageTimeBucketResultsItemCostsResult(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return UsageTimeBucketResultsItemCostsResult(value);
+        }
       } catch (_) {}
     }
     try {
-      return UsageTimeBucketResultsItemCompletionsResult(UsageCompletionsResult.fromJson(json as Map<String, dynamic>));
+      return UsageTimeBucketResultsItemCompletionsResult(
+          UsageCompletionsResult.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return UsageTimeBucketResultsItemEmbeddingsResult(UsageEmbeddingsResult.fromJson(json as Map<String, dynamic>));
+      return UsageTimeBucketResultsItemEmbeddingsResult(
+          UsageEmbeddingsResult.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return UsageTimeBucketResultsItemModerationsResult(UsageModerationsResult.fromJson(json as Map<String, dynamic>));
+      return UsageTimeBucketResultsItemModerationsResult(
+          UsageModerationsResult.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return UsageTimeBucketResultsItemImagesResult(UsageImagesResult.fromJson(json as Map<String, dynamic>));
+      return UsageTimeBucketResultsItemImagesResult(
+          UsageImagesResult.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return UsageTimeBucketResultsItemAudioSpeechesResult(
-        UsageAudioSpeechesResult.fromJson(json as Map<String, dynamic>)
-      );
+          UsageAudioSpeechesResult.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return UsageTimeBucketResultsItemAudioTranscriptionsResult(
-        UsageAudioTranscriptionsResult.fromJson(json as Map<String, dynamic>)
-      );
+          UsageAudioTranscriptionsResult.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return UsageTimeBucketResultsItemVectorStoresResult(
-        UsageVectorStoresResult.fromJson(json as Map<String, dynamic>)
-      );
+          UsageVectorStoresResult.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return UsageTimeBucketResultsItemCodeInterpreterSessionsResult(
-        UsageCodeInterpreterSessionsResult.fromJson(json as Map<String, dynamic>)
-      );
+          UsageCodeInterpreterSessionsResult.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return UsageTimeBucketResultsItemFileSearchCallsResult(
-        UsageFileSearchCallsResult.fromJson(json as Map<String, dynamic>)
-      );
+          UsageFileSearchCallsResult.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return UsageTimeBucketResultsItemWebSearchCallsResult(
-        UsageWebSearchCallsResult.fromJson(json as Map<String, dynamic>)
-      );
+          UsageWebSearchCallsResult.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return UsageTimeBucketResultsItemCostsResult(CostsResult.fromJson(json as Map<String, dynamic>));
+      return UsageTimeBucketResultsItemCostsResult(
+          CostsResult.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["object"] is String && !const {
-        "organization.usage.completions.result",
-        "organization.usage.embeddings.result",
-        "organization.usage.moderations.result",
-        "organization.usage.images.result",
-        "organization.usage.audio_speeches.result",
-        "organization.usage.audio_transcriptions.result",
-        "organization.usage.vector_stores.result",
-        "organization.usage.code_interpreter_sessions.result",
-        "organization.usage.file_searches.result",
-        "organization.usage.web_searches.result",
-        "organization.costs.result",
-      }.contains(json["object"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["object"] is String &&
+        !const {
+          "organization.usage.completions.result",
+          "organization.usage.embeddings.result",
+          "organization.usage.moderations.result",
+          "organization.usage.images.result",
+          "organization.usage.audio_speeches.result",
+          "organization.usage.audio_transcriptions.result",
+          "organization.usage.vector_stores.result",
+          "organization.usage.code_interpreter_sessions.result",
+          "organization.usage.file_searches.result",
+          "organization.usage.web_searches.result",
+          "organization.costs.result",
+        }.contains(json["object"])) {
       return UnknownUsageTimeBucketResultsItem(json);
     }
     throw FormatException("No variant matched for UsageTimeBucketResultsItem");
   }
 }
 
-final class UsageTimeBucketResultsItemCompletionsResult extends UsageTimeBucketResultsItem {
+final class UsageTimeBucketResultsItemCompletionsResult
+    extends UsageTimeBucketResultsItem {
   final UsageCompletionsResult value;
   const UsageTimeBucketResultsItemCompletionsResult(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class UsageTimeBucketResultsItemEmbeddingsResult extends UsageTimeBucketResultsItem {
+final class UsageTimeBucketResultsItemEmbeddingsResult
+    extends UsageTimeBucketResultsItem {
   final UsageEmbeddingsResult value;
   const UsageTimeBucketResultsItemEmbeddingsResult(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class UsageTimeBucketResultsItemModerationsResult extends UsageTimeBucketResultsItem {
+final class UsageTimeBucketResultsItemModerationsResult
+    extends UsageTimeBucketResultsItem {
   final UsageModerationsResult value;
   const UsageTimeBucketResultsItemModerationsResult(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class UsageTimeBucketResultsItemImagesResult extends UsageTimeBucketResultsItem {
+final class UsageTimeBucketResultsItemImagesResult
+    extends UsageTimeBucketResultsItem {
   final UsageImagesResult value;
   const UsageTimeBucketResultsItemImagesResult(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class UsageTimeBucketResultsItemAudioSpeechesResult extends UsageTimeBucketResultsItem {
+final class UsageTimeBucketResultsItemAudioSpeechesResult
+    extends UsageTimeBucketResultsItem {
   final UsageAudioSpeechesResult value;
   const UsageTimeBucketResultsItemAudioSpeechesResult(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class UsageTimeBucketResultsItemAudioTranscriptionsResult extends UsageTimeBucketResultsItem {
+final class UsageTimeBucketResultsItemAudioTranscriptionsResult
+    extends UsageTimeBucketResultsItem {
   final UsageAudioTranscriptionsResult value;
   const UsageTimeBucketResultsItemAudioTranscriptionsResult(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class UsageTimeBucketResultsItemVectorStoresResult extends UsageTimeBucketResultsItem {
+final class UsageTimeBucketResultsItemVectorStoresResult
+    extends UsageTimeBucketResultsItem {
   final UsageVectorStoresResult value;
   const UsageTimeBucketResultsItemVectorStoresResult(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class UsageTimeBucketResultsItemCodeInterpreterSessionsResult extends UsageTimeBucketResultsItem {
+final class UsageTimeBucketResultsItemCodeInterpreterSessionsResult
+    extends UsageTimeBucketResultsItem {
   final UsageCodeInterpreterSessionsResult value;
   const UsageTimeBucketResultsItemCodeInterpreterSessionsResult(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class UsageTimeBucketResultsItemFileSearchCallsResult extends UsageTimeBucketResultsItem {
+final class UsageTimeBucketResultsItemFileSearchCallsResult
+    extends UsageTimeBucketResultsItem {
   final UsageFileSearchCallsResult value;
   const UsageTimeBucketResultsItemFileSearchCallsResult(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class UsageTimeBucketResultsItemWebSearchCallsResult extends UsageTimeBucketResultsItem {
+final class UsageTimeBucketResultsItemWebSearchCallsResult
+    extends UsageTimeBucketResultsItem {
   final UsageWebSearchCallsResult value;
   const UsageTimeBucketResultsItemWebSearchCallsResult(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class UsageTimeBucketResultsItemCostsResult extends UsageTimeBucketResultsItem {
+final class UsageTimeBucketResultsItemCostsResult
+    extends UsageTimeBucketResultsItem {
   final CostsResult value;
   const UsageTimeBucketResultsItemCostsResult(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [UsageTimeBucketResultsItem] whose `object` names no branch this SDK knows, kept as received.
-final class UnknownUsageTimeBucketResultsItem extends UsageTimeBucketResultsItem {
+final class UnknownUsageTimeBucketResultsItem
+    extends UsageTimeBucketResultsItem {
   final Map<String, dynamic> raw;
   const UnknownUsageTimeBucketResultsItem(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

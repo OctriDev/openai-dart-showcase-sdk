@@ -8,33 +8,45 @@ part of 'responses_token.dart';
 class TokenCountsBody implements SdkJsonModel {
   /// Optional `string` value serialized in the `model` wire field.
   final String? model;
+
   /// Optional API value serialized in the `input` wire field.
   final TokenCountsBodyInput? input;
+
   /// Optional `string` value serialized in the `previous_response_id` wire field.
   final String? previousResponseId;
+
   /// An array of tools the model may call while generating a response. You can specify which tool to use by setting the
   /// `tool_choice` parameter.
   final List<Tool>? tools;
+
   /// Optional API value serialized in the `text` wire field.
   final ResponseTextParam? text;
+
   /// Optional API value serialized in the `reasoning` wire field.
   final Reasoning? reasoning;
+
   /// The truncation strategy to use for the model response. - `auto`: If the input to this Response exceeds the model's
   /// context window size, the model will truncate the response to fit the context window by dropping items from the
   /// beginning of the conversation. - `disabled` (default): If the input size will exceed the context window size for a
   /// model, the request will fail with a 400 error.
   final TruncationEnum? truncation;
+
   /// Optional `string` value serialized in the `instructions` wire field.
   final String? instructions;
+
   /// A model-owned style preset to apply to this request. Omit this parameter to use the model's default style.
   /// Supported values may expand over time. Values must be at most 64 characters.
   final String? personality;
+
   /// Optional API value serialized in the `conversation` wire field.
   final ConversationParam? conversation;
+
   /// Optional API value serialized in the `tool_choice` wire field.
   final ToolChoiceParam? toolChoice;
+
   /// Optional `boolean` value serialized in the `parallel_tool_calls` wire field.
   final bool? parallelToolCalls;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -82,80 +94,124 @@ class TokenCountsBody implements SdkJsonModel {
     Object? conversation = sdkOmittedValue,
     Object? toolChoice = sdkOmittedValue,
     Object? parallelToolCalls = sdkOmittedValue,
-  }) => TokenCountsBody(
-    model: identical(model, sdkOmittedValue) ? this.model : model as String?,
-    input: identical(input, sdkOmittedValue) ? this.input : input as TokenCountsBodyInput?,
-    previousResponseId: identical(
-      previousResponseId,
-      sdkOmittedValue,
-    ) ? this.previousResponseId : previousResponseId as String?,
-    tools: identical(tools, sdkOmittedValue) ? this.tools : tools as List<Tool>?,
-    text: identical(text, sdkOmittedValue) ? this.text : text as ResponseTextParam?,
-    reasoning: identical(reasoning, sdkOmittedValue) ? this.reasoning : reasoning as Reasoning?,
-    truncation: identical(truncation, sdkOmittedValue) ? this.truncation : truncation as TruncationEnum?,
-    instructions: identical(instructions, sdkOmittedValue) ? this.instructions : instructions as String?,
-    personality: identical(personality, sdkOmittedValue) ? this.personality : personality as String?,
-    conversation: identical(conversation, sdkOmittedValue) ? this.conversation : conversation as ConversationParam?,
-    toolChoice: identical(toolChoice, sdkOmittedValue) ? this.toolChoice : toolChoice as ToolChoiceParam?,
-    parallelToolCalls: identical(
-      parallelToolCalls,
-      sdkOmittedValue,
-    ) ? this.parallelToolCalls : parallelToolCalls as bool?,
-    clear: clear,
-  );
+  }) =>
+      TokenCountsBody(
+        model:
+            identical(model, sdkOmittedValue) ? this.model : model as String?,
+        input: identical(input, sdkOmittedValue)
+            ? this.input
+            : input as TokenCountsBodyInput?,
+        previousResponseId: identical(
+          previousResponseId,
+          sdkOmittedValue,
+        )
+            ? this.previousResponseId
+            : previousResponseId as String?,
+        tools: identical(tools, sdkOmittedValue)
+            ? this.tools
+            : tools as List<Tool>?,
+        text: identical(text, sdkOmittedValue)
+            ? this.text
+            : text as ResponseTextParam?,
+        reasoning: identical(reasoning, sdkOmittedValue)
+            ? this.reasoning
+            : reasoning as Reasoning?,
+        truncation: identical(truncation, sdkOmittedValue)
+            ? this.truncation
+            : truncation as TruncationEnum?,
+        instructions: identical(instructions, sdkOmittedValue)
+            ? this.instructions
+            : instructions as String?,
+        personality: identical(personality, sdkOmittedValue)
+            ? this.personality
+            : personality as String?,
+        conversation: identical(conversation, sdkOmittedValue)
+            ? this.conversation
+            : conversation as ConversationParam?,
+        toolChoice: identical(toolChoice, sdkOmittedValue)
+            ? this.toolChoice
+            : toolChoice as ToolChoiceParam?,
+        parallelToolCalls: identical(
+          parallelToolCalls,
+          sdkOmittedValue,
+        )
+            ? this.parallelToolCalls
+            : parallelToolCalls as bool?,
+        clear: clear,
+      );
 
-  factory TokenCountsBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TokenCountsBody(
-    model: json['model'] as String?,
-    input: json['input'] != null ? TokenCountsBodyInput.fromJson(json['input']) : null,
-    previousResponseId: json['previous_response_id'] as String?,
-    tools: (json['tools'] as List?)?.map((e) => Tool.fromJson(e)).toList(),
-    text: json['text'] != null ? ResponseTextParam.fromJson(json['text'] as Map<String, dynamic>) : null,
-    reasoning: json['reasoning'] != null ? Reasoning.fromJson(json['reasoning'] as Map<String, dynamic>) : null,
-    truncation: json['truncation'] != null ? TruncationEnum.fromJson(json['truncation'] as String) : null,
-    instructions: json['instructions'] as String?,
-    personality: json['personality'] as String?,
-    conversation: json['conversation'] != null ? ConversationParam.fromJson(json['conversation']) : null,
-    toolChoice: json['tool_choice'] != null ? ToolChoiceParam.fromJson(json['tool_choice']) : null,
-    parallelToolCalls: json['parallel_tool_calls'] as bool?,
-  ), json);
+  factory TokenCountsBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      TokenCountsBody(
+        model: json['model'] as String?,
+        input: json['input'] != null
+            ? TokenCountsBodyInput.fromJson(json['input'])
+            : null,
+        previousResponseId: json['previous_response_id'] as String?,
+        tools: (json['tools'] as List?)?.map((e) => Tool.fromJson(e)).toList(),
+        text: json['text'] != null
+            ? ResponseTextParam.fromJson(json['text'] as Map<String, dynamic>)
+            : null,
+        reasoning: json['reasoning'] != null
+            ? Reasoning.fromJson(json['reasoning'] as Map<String, dynamic>)
+            : null,
+        truncation: json['truncation'] != null
+            ? TruncationEnum.fromJson(json['truncation'] as String)
+            : null,
+        instructions: json['instructions'] as String?,
+        personality: json['personality'] as String?,
+        conversation: json['conversation'] != null
+            ? ConversationParam.fromJson(json['conversation'])
+            : null,
+        toolChoice: json['tool_choice'] != null
+            ? ToolChoiceParam.fromJson(json['tool_choice'])
+            : null,
+        parallelToolCalls: json['parallel_tool_calls'] as bool?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(
-      clear,
-      const {
-        'model',
-        'input',
-        'previous_response_id',
-        'tools',
-        'text',
-        'reasoning',
-        'instructions',
-        'conversation',
-        'tool_choice',
-        'parallel_tool_calls',
-      },
-    ),
-    if (model case final value?) 'model': value,
-    if (input case final value?) 'input': value.toJson(),
-    if (previousResponseId case final value?) 'previous_response_id': value,
-    if (tools case final value?) 'tools': value.map((item) => item.toJson()).toList(),
-    if (text case final value?) 'text': value.toJson(),
-    if (reasoning case final value?) 'reasoning': value.toJson(),
-    if (truncation case final value?) 'truncation': value.toJson(),
-    if (instructions case final value?) 'instructions': value,
-    if (personality case final value?) 'personality': value,
-    if (conversation case final value?) 'conversation': value.toJson(),
-    if (toolChoice case final value?) 'tool_choice': value.toJson(),
-    if (parallelToolCalls case final value?) 'parallel_tool_calls': value,
-  };
+        ...sdkClearedFields(
+          clear,
+          const {
+            'model',
+            'input',
+            'previous_response_id',
+            'tools',
+            'text',
+            'reasoning',
+            'instructions',
+            'conversation',
+            'tool_choice',
+            'parallel_tool_calls',
+          },
+        ),
+        if (model case final value?) 'model': value,
+        if (input case final value?) 'input': value.toJson(),
+        if (previousResponseId case final value?) 'previous_response_id': value,
+        if (tools case final value?)
+          'tools': value.map((item) => item.toJson()).toList(),
+        if (text case final value?) 'text': value.toJson(),
+        if (reasoning case final value?) 'reasoning': value.toJson(),
+        if (truncation case final value?) 'truncation': value.toJson(),
+        if (instructions case final value?) 'instructions': value,
+        if (personality case final value?) 'personality': value,
+        if (conversation case final value?) 'conversation': value.toJson(),
+        if (toolChoice case final value?) 'tool_choice': value.toJson(),
+        if (parallelToolCalls case final value?) 'parallel_tool_calls': value,
+      };
 }
 
 sealed class TokenCountsBodyInput extends SdkUnion {
   const TokenCountsBodyInput();
   factory TokenCountsBodyInput.fromJson(Object? json) {
-    if (json is String) { return TokenCountsBodyInputString(json); }
-    if (json is List) { return TokenCountsBodyInputList(json.map((item) => InputItem.fromJson(item)).toList()); }
+    if (json is String) {
+      return TokenCountsBodyInputString(json);
+    }
+    if (json is List) {
+      return TokenCountsBodyInputList(
+          json.map((item) => InputItem.fromJson(item)).toList());
+    }
     throw FormatException("No variant matched for TokenCountsBodyInput");
   }
 }
@@ -163,45 +219,61 @@ sealed class TokenCountsBodyInput extends SdkUnion {
 final class TokenCountsBodyInputString extends TokenCountsBodyInput {
   final String value;
   const TokenCountsBodyInputString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class TokenCountsBodyInputList extends TokenCountsBodyInput {
   final List<InputItem> value;
   const TokenCountsBodyInputList(this.value);
-  @override Object? toJson() => value.map((item) => item.toJson()).toList();
+  @override
+  Object? toJson() => value.map((item) => item.toJson()).toList();
 }
 
 /// Typed representation of the `TokenCountsResource` API schema.
 class TokenCountsResource implements SdkJsonModel {
   /// Required enumerated value serialized in the `object` wire field.
   final TokenCountsResourceObject object;
+
   /// Required `integer` value serialized in the `input_tokens` wire field.
   final int inputTokens;
 
   const TokenCountsResource({required this.object, required this.inputTokens});
 
-  TokenCountsResource Function({TokenCountsResourceObject object, int inputTokens}) get copyWith => _copyWith;
+  TokenCountsResource Function(
+      {TokenCountsResourceObject object,
+      int inputTokens}) get copyWith => _copyWith;
 
   TokenCountsResource _copyWith({
     Object? object = sdkOmittedValue,
     Object? inputTokens = sdkOmittedValue,
-  }) => TokenCountsResource(
-    object: identical(object, sdkOmittedValue) ? this.object : object as TokenCountsResourceObject,
-    inputTokens: identical(inputTokens, sdkOmittedValue) ? this.inputTokens : inputTokens as int,
-  );
+  }) =>
+      TokenCountsResource(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as TokenCountsResourceObject,
+        inputTokens: identical(inputTokens, sdkOmittedValue)
+            ? this.inputTokens
+            : inputTokens as int,
+      );
 
-  factory TokenCountsResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TokenCountsResource(
-    object: sdkRequired<TokenCountsResourceObject>(
-      json['object'] != null ? TokenCountsResourceObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    inputTokens: sdkRequired<int>((json['input_tokens'] as num?)?.toInt(), 'input_tokens'),
-  ), json);
+  factory TokenCountsResource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          TokenCountsResource(
+            object: sdkRequired<TokenCountsResourceObject>(
+              json['object'] != null
+                  ? TokenCountsResourceObject.fromJson(json['object'] as String)
+                  : null,
+              'object',
+            ),
+            inputTokens: sdkRequired<int>(
+                (json['input_tokens'] as num?)?.toInt(), 'input_tokens'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'input_tokens': inputTokens,
-  };
+        'object': object.toJson(),
+        'input_tokens': inputTokens,
+      };
 }

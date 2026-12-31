@@ -5,45 +5,51 @@ part of 'chat.dart';
 
 // chat domain models
 final class GetChatCompletionMessagesOrder {
-
   final String value;
 
   const GetChatCompletionMessagesOrder._(this.value);
 
-  factory GetChatCompletionMessagesOrder.fromJson(String value) => GetChatCompletionMessagesOrder._(value);
+  factory GetChatCompletionMessagesOrder.fromJson(String value) =>
+      GetChatCompletionMessagesOrder._(value);
 
   static const asc = GetChatCompletionMessagesOrder._('asc');
   static const desc = GetChatCompletionMessagesOrder._('desc');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is GetChatCompletionMessagesOrder && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is GetChatCompletionMessagesOrder && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class ListChatCompletionsOrder {
-
   final String value;
 
   const ListChatCompletionsOrder._(this.value);
 
-  factory ListChatCompletionsOrder.fromJson(String value) => ListChatCompletionsOrder._(value);
+  factory ListChatCompletionsOrder.fromJson(String value) =>
+      ListChatCompletionsOrder._(value);
 
   static const asc = ListChatCompletionsOrder._('asc');
   static const desc = ListChatCompletionsOrder._('desc');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ListChatCompletionsOrder && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ListChatCompletionsOrder && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 // ModelIdsShared = String
@@ -53,7 +59,9 @@ final class ListChatCompletionsOrder {
 sealed class ServiceTier extends SdkUnion {
   const ServiceTier();
   factory ServiceTier.fromJson(Object? json) {
-    try { return ServiceTierPresetModel(ServiceTierPreset.fromJson(json as String)); } catch (_) {}
+    try {
+      return ServiceTierPresetModel(ServiceTierPreset.fromJson(json as String));
+    } catch (_) {}
     throw FormatException("No variant matched for ServiceTier");
   }
 }
@@ -61,5 +69,6 @@ sealed class ServiceTier extends SdkUnion {
 final class ServiceTierPresetModel extends ServiceTier {
   final ServiceTierPreset value;
   const ServiceTierPresetModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

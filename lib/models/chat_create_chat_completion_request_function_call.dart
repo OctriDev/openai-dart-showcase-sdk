@@ -9,26 +9,31 @@ sealed class CreateChatCompletionRequestFunctionCall extends SdkUnion {
   factory CreateChatCompletionRequestFunctionCall.fromJson(Object? json) {
     try {
       return CreateChatCompletionRequestFunctionCallPresetModel(
-        CreateChatCompletionRequestFunctionCallPreset.fromJson(json as String)
-      );
+          CreateChatCompletionRequestFunctionCallPreset.fromJson(
+              json as String));
     } catch (_) {}
     try {
       return CreateChatCompletionRequestFunctionCallOption(
-        ChatCompletionFunctionCallOption.fromJson(json as Map<String, dynamic>)
-      );
+          ChatCompletionFunctionCallOption.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    throw FormatException("No variant matched for CreateChatCompletionRequestFunctionCall");
+    throw FormatException(
+        "No variant matched for CreateChatCompletionRequestFunctionCall");
   }
 }
 
-final class CreateChatCompletionRequestFunctionCallPresetModel extends CreateChatCompletionRequestFunctionCall {
+final class CreateChatCompletionRequestFunctionCallPresetModel
+    extends CreateChatCompletionRequestFunctionCall {
   final CreateChatCompletionRequestFunctionCallPreset value;
   const CreateChatCompletionRequestFunctionCallPresetModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateChatCompletionRequestFunctionCallOption extends CreateChatCompletionRequestFunctionCall {
+final class CreateChatCompletionRequestFunctionCallOption
+    extends CreateChatCompletionRequestFunctionCall {
   final ChatCompletionFunctionCallOption value;
   const CreateChatCompletionRequestFunctionCallOption(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

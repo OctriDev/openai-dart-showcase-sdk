@@ -8,12 +8,15 @@ part of 'external_storage.dart';
 class AwsExternalStorageProviderParams implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final AwsExternalStorageProviderParamsType type;
+
   /// Required `string` value serialized in the `bucket` wire field.
   final String bucket;
+
   /// Required `string` value serialized in the `role_arn` wire field.
   final String roleArn;
 
-  const AwsExternalStorageProviderParams({required this.type, required this.bucket, required this.roleArn});
+  const AwsExternalStorageProviderParams(
+      {required this.type, required this.bucket, required this.roleArn});
 
   AwsExternalStorageProviderParams Function({
     AwsExternalStorageProviderParamsType type,
@@ -25,42 +28,60 @@ class AwsExternalStorageProviderParams implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? bucket = sdkOmittedValue,
     Object? roleArn = sdkOmittedValue,
-  }) => AwsExternalStorageProviderParams(
-    type: identical(type, sdkOmittedValue) ? this.type : type as AwsExternalStorageProviderParamsType,
-    bucket: identical(bucket, sdkOmittedValue) ? this.bucket : bucket as String,
-    roleArn: identical(roleArn, sdkOmittedValue) ? this.roleArn : roleArn as String,
-  );
+  }) =>
+      AwsExternalStorageProviderParams(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as AwsExternalStorageProviderParamsType,
+        bucket:
+            identical(bucket, sdkOmittedValue) ? this.bucket : bucket as String,
+        roleArn: identical(roleArn, sdkOmittedValue)
+            ? this.roleArn
+            : roleArn as String,
+      );
 
-  factory AwsExternalStorageProviderParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AwsExternalStorageProviderParams(
-    type: sdkRequired<AwsExternalStorageProviderParamsType>(
-      json['type'] != null ? AwsExternalStorageProviderParamsType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    bucket: sdkRequired<String>(json['bucket'] as String?, 'bucket'),
-    roleArn: sdkRequired<String>(json['role_arn'] as String?, 'role_arn'),
-  ), json);
+  factory AwsExternalStorageProviderParams.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AwsExternalStorageProviderParams(
+            type: sdkRequired<AwsExternalStorageProviderParamsType>(
+              json['type'] != null
+                  ? AwsExternalStorageProviderParamsType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            bucket: sdkRequired<String>(json['bucket'] as String?, 'bucket'),
+            roleArn:
+                sdkRequired<String>(json['role_arn'] as String?, 'role_arn'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'bucket': bucket,
-    'role_arn': roleArn,
-  };
+        'type': type.toJson(),
+        'bucket': bucket,
+        'role_arn': roleArn,
+      };
 }
 
 /// Typed representation of the `AzureExternalStorageProviderParams` API schema.
 class AzureExternalStorageProviderParams implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final AzureExternalStorageProviderParamsType type;
+
   /// Required `string` value serialized in the `tenant_id` wire field.
   final String tenantId;
+
   /// Required `string` value serialized in the `subscription_id` wire field.
   final String subscriptionId;
+
   /// Required `string` value serialized in the `resource_group` wire field.
   final String resourceGroup;
+
   /// Required `string` value serialized in the `account_name` wire field.
   final String accountName;
+
   /// Required `string` value serialized in the `container` wire field.
   final String container;
 
@@ -89,47 +110,73 @@ class AzureExternalStorageProviderParams implements SdkJsonModel {
     Object? resourceGroup = sdkOmittedValue,
     Object? accountName = sdkOmittedValue,
     Object? container = sdkOmittedValue,
-  }) => AzureExternalStorageProviderParams(
-    type: identical(type, sdkOmittedValue) ? this.type : type as AzureExternalStorageProviderParamsType,
-    tenantId: identical(tenantId, sdkOmittedValue) ? this.tenantId : tenantId as String,
-    subscriptionId: identical(subscriptionId, sdkOmittedValue) ? this.subscriptionId : subscriptionId as String,
-    resourceGroup: identical(resourceGroup, sdkOmittedValue) ? this.resourceGroup : resourceGroup as String,
-    accountName: identical(accountName, sdkOmittedValue) ? this.accountName : accountName as String,
-    container: identical(container, sdkOmittedValue) ? this.container : container as String,
-  );
+  }) =>
+      AzureExternalStorageProviderParams(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as AzureExternalStorageProviderParamsType,
+        tenantId: identical(tenantId, sdkOmittedValue)
+            ? this.tenantId
+            : tenantId as String,
+        subscriptionId: identical(subscriptionId, sdkOmittedValue)
+            ? this.subscriptionId
+            : subscriptionId as String,
+        resourceGroup: identical(resourceGroup, sdkOmittedValue)
+            ? this.resourceGroup
+            : resourceGroup as String,
+        accountName: identical(accountName, sdkOmittedValue)
+            ? this.accountName
+            : accountName as String,
+        container: identical(container, sdkOmittedValue)
+            ? this.container
+            : container as String,
+      );
 
-  factory AzureExternalStorageProviderParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AzureExternalStorageProviderParams(
-    type: sdkRequired<AzureExternalStorageProviderParamsType>(
-      json['type'] != null ? AzureExternalStorageProviderParamsType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    tenantId: sdkRequired<String>(json['tenant_id'] as String?, 'tenant_id'),
-    subscriptionId: sdkRequired<String>(json['subscription_id'] as String?, 'subscription_id'),
-    resourceGroup: sdkRequired<String>(json['resource_group'] as String?, 'resource_group'),
-    accountName: sdkRequired<String>(json['account_name'] as String?, 'account_name'),
-    container: sdkRequired<String>(json['container'] as String?, 'container'),
-  ), json);
+  factory AzureExternalStorageProviderParams.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AzureExternalStorageProviderParams(
+            type: sdkRequired<AzureExternalStorageProviderParamsType>(
+              json['type'] != null
+                  ? AzureExternalStorageProviderParamsType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            tenantId:
+                sdkRequired<String>(json['tenant_id'] as String?, 'tenant_id'),
+            subscriptionId: sdkRequired<String>(
+                json['subscription_id'] as String?, 'subscription_id'),
+            resourceGroup: sdkRequired<String>(
+                json['resource_group'] as String?, 'resource_group'),
+            accountName: sdkRequired<String>(
+                json['account_name'] as String?, 'account_name'),
+            container:
+                sdkRequired<String>(json['container'] as String?, 'container'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'tenant_id': tenantId,
-    'subscription_id': subscriptionId,
-    'resource_group': resourceGroup,
-    'account_name': accountName,
-    'container': container,
-  };
+        'type': type.toJson(),
+        'tenant_id': tenantId,
+        'subscription_id': subscriptionId,
+        'resource_group': resourceGroup,
+        'account_name': accountName,
+        'container': container,
+      };
 }
 
 /// Typed representation of the `CreateExternalStorageBody` API schema.
 class CreateExternalStorageBody implements SdkJsonModel {
   /// Required `string` value serialized in the `project_id` wire field.
   final String projectId;
+
   /// Required API value serialized in the `provider` wire field.
   final CreateExternalStorageBodyProvider provider;
 
-  const CreateExternalStorageBody({required this.projectId, required this.provider});
+  const CreateExternalStorageBody(
+      {required this.projectId, required this.provider});
 
   CreateExternalStorageBody Function({
     String projectId,
@@ -139,24 +186,35 @@ class CreateExternalStorageBody implements SdkJsonModel {
   CreateExternalStorageBody _copyWith({
     Object? projectId = sdkOmittedValue,
     Object? provider = sdkOmittedValue,
-  }) => CreateExternalStorageBody(
-    projectId: identical(projectId, sdkOmittedValue) ? this.projectId : projectId as String,
-    provider: identical(provider, sdkOmittedValue) ? this.provider : provider as CreateExternalStorageBodyProvider,
-  );
+  }) =>
+      CreateExternalStorageBody(
+        projectId: identical(projectId, sdkOmittedValue)
+            ? this.projectId
+            : projectId as String,
+        provider: identical(provider, sdkOmittedValue)
+            ? this.provider
+            : provider as CreateExternalStorageBodyProvider,
+      );
 
-  factory CreateExternalStorageBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateExternalStorageBody(
-    projectId: sdkRequired<String>(json['project_id'] as String?, 'project_id'),
-    provider: sdkRequired<CreateExternalStorageBodyProvider>(
-      json['provider'] != null ? CreateExternalStorageBodyProvider.fromJson(json['provider']) : null,
-      'provider',
-    ),
-  ), json);
+  factory CreateExternalStorageBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateExternalStorageBody(
+            projectId: sdkRequired<String>(
+                json['project_id'] as String?, 'project_id'),
+            provider: sdkRequired<CreateExternalStorageBodyProvider>(
+              json['provider'] != null
+                  ? CreateExternalStorageBodyProvider.fromJson(json['provider'])
+                  : null,
+              'provider',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'project_id': projectId,
-    'provider': provider.toJson(),
-  };
+        'project_id': projectId,
+        'provider': provider.toJson(),
+      };
 }
 
 sealed class CreateExternalStorageBodyProvider extends SdkUnion {
@@ -165,97 +223,121 @@ sealed class CreateExternalStorageBodyProvider extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = AwsExternalStorageProviderParams.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return CreateExternalStorageBodyProviderAwsParams(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return CreateExternalStorageBodyProviderAwsParams(value);
+        }
       } catch (_) {}
       try {
         final value = AzureExternalStorageProviderParams.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return CreateExternalStorageBodyProviderAzureParams(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return CreateExternalStorageBodyProviderAzureParams(value);
+        }
       } catch (_) {}
       try {
         final value = GcpExternalStorageProviderParams.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return CreateExternalStorageBodyProviderGcpParams(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return CreateExternalStorageBodyProviderGcpParams(value);
+        }
       } catch (_) {}
       try {
         final value = OciExternalStorageProviderParams.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return CreateExternalStorageBodyProviderOciParams(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return CreateExternalStorageBodyProviderOciParams(value);
+        }
       } catch (_) {}
     }
     try {
       return CreateExternalStorageBodyProviderAwsParams(
-        AwsExternalStorageProviderParams.fromJson(json as Map<String, dynamic>)
-      );
+          AwsExternalStorageProviderParams.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return CreateExternalStorageBodyProviderAzureParams(
-        AzureExternalStorageProviderParams.fromJson(json as Map<String, dynamic>)
-      );
+          AzureExternalStorageProviderParams.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return CreateExternalStorageBodyProviderGcpParams(
-        GcpExternalStorageProviderParams.fromJson(json as Map<String, dynamic>)
-      );
+          GcpExternalStorageProviderParams.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return CreateExternalStorageBodyProviderOciParams(
-        OciExternalStorageProviderParams.fromJson(json as Map<String, dynamic>)
-      );
+          OciExternalStorageProviderParams.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "aws",
-        "azure",
-        "gcp",
-        "oci",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "aws",
+          "azure",
+          "gcp",
+          "oci",
+        }.contains(json["type"])) {
       return UnknownCreateExternalStorageBodyProvider(json);
     }
-    throw FormatException("No variant matched for CreateExternalStorageBodyProvider");
+    throw FormatException(
+        "No variant matched for CreateExternalStorageBodyProvider");
   }
 }
 
-final class CreateExternalStorageBodyProviderAwsParams extends CreateExternalStorageBodyProvider {
+final class CreateExternalStorageBodyProviderAwsParams
+    extends CreateExternalStorageBodyProvider {
   final AwsExternalStorageProviderParams value;
   const CreateExternalStorageBodyProviderAwsParams(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateExternalStorageBodyProviderAzureParams extends CreateExternalStorageBodyProvider {
+final class CreateExternalStorageBodyProviderAzureParams
+    extends CreateExternalStorageBodyProvider {
   final AzureExternalStorageProviderParams value;
   const CreateExternalStorageBodyProviderAzureParams(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateExternalStorageBodyProviderGcpParams extends CreateExternalStorageBodyProvider {
+final class CreateExternalStorageBodyProviderGcpParams
+    extends CreateExternalStorageBodyProvider {
   final GcpExternalStorageProviderParams value;
   const CreateExternalStorageBodyProviderGcpParams(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateExternalStorageBodyProviderOciParams extends CreateExternalStorageBodyProvider {
+final class CreateExternalStorageBodyProviderOciParams
+    extends CreateExternalStorageBodyProvider {
   final OciExternalStorageProviderParams value;
   const CreateExternalStorageBodyProviderOciParams(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [CreateExternalStorageBodyProvider] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownCreateExternalStorageBodyProvider extends CreateExternalStorageBodyProvider {
+final class UnknownCreateExternalStorageBodyProvider
+    extends CreateExternalStorageBodyProvider {
   final Map<String, dynamic> raw;
   const UnknownCreateExternalStorageBodyProvider(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 /// Typed representation of the `GcpExternalStorageProviderParams` API schema.
 class GcpExternalStorageProviderParams implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final GcpExternalStorageProviderParamsType type;
+
   /// Required `string` value serialized in the `bucket` wire field.
   final String bucket;
+
   /// Required `string` value serialized in the `workload_identity_project_number` wire field.
   final String workloadIdentityProjectNumber;
+
   /// Required `string` value serialized in the `workload_identity_pool_id` wire field.
   final String workloadIdentityPoolId;
+
   /// Required `string` value serialized in the `workload_identity_provider_id` wire field.
   final String workloadIdentityProviderId;
 
@@ -281,62 +363,81 @@ class GcpExternalStorageProviderParams implements SdkJsonModel {
     Object? workloadIdentityProjectNumber = sdkOmittedValue,
     Object? workloadIdentityPoolId = sdkOmittedValue,
     Object? workloadIdentityProviderId = sdkOmittedValue,
-  }) => GcpExternalStorageProviderParams(
-    type: identical(type, sdkOmittedValue) ? this.type : type as GcpExternalStorageProviderParamsType,
-    bucket: identical(bucket, sdkOmittedValue) ? this.bucket : bucket as String,
-    workloadIdentityProjectNumber: identical(
-      workloadIdentityProjectNumber,
-      sdkOmittedValue,
-    ) ? this.workloadIdentityProjectNumber : workloadIdentityProjectNumber as String,
-    workloadIdentityPoolId: identical(
-      workloadIdentityPoolId,
-      sdkOmittedValue,
-    ) ? this.workloadIdentityPoolId : workloadIdentityPoolId as String,
-    workloadIdentityProviderId: identical(
-      workloadIdentityProviderId,
-      sdkOmittedValue,
-    ) ? this.workloadIdentityProviderId : workloadIdentityProviderId as String,
-  );
+  }) =>
+      GcpExternalStorageProviderParams(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as GcpExternalStorageProviderParamsType,
+        bucket:
+            identical(bucket, sdkOmittedValue) ? this.bucket : bucket as String,
+        workloadIdentityProjectNumber: identical(
+          workloadIdentityProjectNumber,
+          sdkOmittedValue,
+        )
+            ? this.workloadIdentityProjectNumber
+            : workloadIdentityProjectNumber as String,
+        workloadIdentityPoolId: identical(
+          workloadIdentityPoolId,
+          sdkOmittedValue,
+        )
+            ? this.workloadIdentityPoolId
+            : workloadIdentityPoolId as String,
+        workloadIdentityProviderId: identical(
+          workloadIdentityProviderId,
+          sdkOmittedValue,
+        )
+            ? this.workloadIdentityProviderId
+            : workloadIdentityProviderId as String,
+      );
 
-  factory GcpExternalStorageProviderParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(GcpExternalStorageProviderParams(
-    type: sdkRequired<GcpExternalStorageProviderParamsType>(
-      json['type'] != null ? GcpExternalStorageProviderParamsType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    bucket: sdkRequired<String>(json['bucket'] as String?, 'bucket'),
-    workloadIdentityProjectNumber: sdkRequired<String>(
-      json['workload_identity_project_number'] as String?,
-      'workload_identity_project_number',
-    ),
-    workloadIdentityPoolId: sdkRequired<String>(
-      json['workload_identity_pool_id'] as String?,
-      'workload_identity_pool_id',
-    ),
-    workloadIdentityProviderId: sdkRequired<String>(
-      json['workload_identity_provider_id'] as String?,
-      'workload_identity_provider_id',
-    ),
-  ), json);
+  factory GcpExternalStorageProviderParams.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GcpExternalStorageProviderParams(
+            type: sdkRequired<GcpExternalStorageProviderParamsType>(
+              json['type'] != null
+                  ? GcpExternalStorageProviderParamsType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            bucket: sdkRequired<String>(json['bucket'] as String?, 'bucket'),
+            workloadIdentityProjectNumber: sdkRequired<String>(
+              json['workload_identity_project_number'] as String?,
+              'workload_identity_project_number',
+            ),
+            workloadIdentityPoolId: sdkRequired<String>(
+              json['workload_identity_pool_id'] as String?,
+              'workload_identity_pool_id',
+            ),
+            workloadIdentityProviderId: sdkRequired<String>(
+              json['workload_identity_provider_id'] as String?,
+              'workload_identity_provider_id',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'bucket': bucket,
-    'workload_identity_project_number': workloadIdentityProjectNumber,
-    'workload_identity_pool_id': workloadIdentityPoolId,
-    'workload_identity_provider_id': workloadIdentityProviderId,
-  };
+        'type': type.toJson(),
+        'bucket': bucket,
+        'workload_identity_project_number': workloadIdentityProjectNumber,
+        'workload_identity_pool_id': workloadIdentityPoolId,
+        'workload_identity_provider_id': workloadIdentityProviderId,
+      };
 }
 
 /// Typed representation of the `OciExternalStorageProviderParams` API schema.
 class OciExternalStorageProviderParams implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final OciExternalStorageProviderParamsType type;
+
   /// Required `string` value serialized in the `tenancy_ocid` wire field.
   final String tenancyOcid;
+
   /// Required `string` value serialized in the `region` wire field.
   final String region;
+
   /// Required `string` value serialized in the `bucket` wire field.
   final String bucket;
 
@@ -359,29 +460,43 @@ class OciExternalStorageProviderParams implements SdkJsonModel {
     Object? tenancyOcid = sdkOmittedValue,
     Object? region = sdkOmittedValue,
     Object? bucket = sdkOmittedValue,
-  }) => OciExternalStorageProviderParams(
-    type: identical(type, sdkOmittedValue) ? this.type : type as OciExternalStorageProviderParamsType,
-    tenancyOcid: identical(tenancyOcid, sdkOmittedValue) ? this.tenancyOcid : tenancyOcid as String,
-    region: identical(region, sdkOmittedValue) ? this.region : region as String,
-    bucket: identical(bucket, sdkOmittedValue) ? this.bucket : bucket as String,
-  );
+  }) =>
+      OciExternalStorageProviderParams(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as OciExternalStorageProviderParamsType,
+        tenancyOcid: identical(tenancyOcid, sdkOmittedValue)
+            ? this.tenancyOcid
+            : tenancyOcid as String,
+        region:
+            identical(region, sdkOmittedValue) ? this.region : region as String,
+        bucket:
+            identical(bucket, sdkOmittedValue) ? this.bucket : bucket as String,
+      );
 
-  factory OciExternalStorageProviderParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(OciExternalStorageProviderParams(
-    type: sdkRequired<OciExternalStorageProviderParamsType>(
-      json['type'] != null ? OciExternalStorageProviderParamsType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    tenancyOcid: sdkRequired<String>(json['tenancy_ocid'] as String?, 'tenancy_ocid'),
-    region: sdkRequired<String>(json['region'] as String?, 'region'),
-    bucket: sdkRequired<String>(json['bucket'] as String?, 'bucket'),
-  ), json);
+  factory OciExternalStorageProviderParams.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OciExternalStorageProviderParams(
+            type: sdkRequired<OciExternalStorageProviderParamsType>(
+              json['type'] != null
+                  ? OciExternalStorageProviderParamsType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            tenancyOcid: sdkRequired<String>(
+                json['tenancy_ocid'] as String?, 'tenancy_ocid'),
+            region: sdkRequired<String>(json['region'] as String?, 'region'),
+            bucket: sdkRequired<String>(json['bucket'] as String?, 'bucket'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'tenancy_ocid': tenancyOcid,
-    'region': region,
-    'bucket': bucket,
-  };
+        'type': type.toJson(),
+        'tenancy_ocid': tenancyOcid,
+        'region': region,
+        'bucket': bucket,
+      };
 }

@@ -10,42 +10,58 @@ sealed class LiveSessionCreateRequestTransport extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = LiveWebRTCTransport.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return LiveSessionCreateRequestTransportWebRTC(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return LiveSessionCreateRequestTransportWebRTC(value);
+        }
       } catch (_) {}
       try {
         final value = LiveSIPTransport.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return LiveSessionCreateRequestTransportSIP(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return LiveSessionCreateRequestTransportSIP(value);
+        }
       } catch (_) {}
     }
     try {
-      return LiveSessionCreateRequestTransportWebRTC(LiveWebRTCTransport.fromJson(json as Map<String, dynamic>));
+      return LiveSessionCreateRequestTransportWebRTC(
+          LiveWebRTCTransport.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return LiveSessionCreateRequestTransportSIP(LiveSIPTransport.fromJson(json as Map<String, dynamic>));
+      return LiveSessionCreateRequestTransportSIP(
+          LiveSIPTransport.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"webrtc", "sip"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"webrtc", "sip"}.contains(json["type"])) {
       return UnknownLiveSessionCreateRequestTransport(json);
     }
-    throw FormatException("No variant matched for LiveSessionCreateRequestTransport");
+    throw FormatException(
+        "No variant matched for LiveSessionCreateRequestTransport");
   }
 }
 
-final class LiveSessionCreateRequestTransportWebRTC extends LiveSessionCreateRequestTransport {
+final class LiveSessionCreateRequestTransportWebRTC
+    extends LiveSessionCreateRequestTransport {
   final LiveWebRTCTransport value;
   const LiveSessionCreateRequestTransportWebRTC(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class LiveSessionCreateRequestTransportSIP extends LiveSessionCreateRequestTransport {
+final class LiveSessionCreateRequestTransportSIP
+    extends LiveSessionCreateRequestTransport {
   final LiveSIPTransport value;
   const LiveSessionCreateRequestTransportSIP(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [LiveSessionCreateRequestTransport] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownLiveSessionCreateRequestTransport extends LiveSessionCreateRequestTransport {
+final class UnknownLiveSessionCreateRequestTransport
+    extends LiveSessionCreateRequestTransport {
   final Map<String, dynamic> raw;
   const UnknownLiveSessionCreateRequestTransport(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

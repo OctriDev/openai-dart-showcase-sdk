@@ -10,16 +10,28 @@ sealed class ToolCallCaller extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = DirectToolCallCaller.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ToolCallCallerDirect(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ToolCallCallerDirect(value);
+        }
       } catch (_) {}
       try {
         final value = ProgramToolCallCaller.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ToolCallCallerProgram(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ToolCallCallerProgram(value);
+        }
       } catch (_) {}
     }
-    try { return ToolCallCallerDirect(DirectToolCallCaller.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return ToolCallCallerProgram(ProgramToolCallCaller.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"direct", "program"}.contains(json["type"])) {
+    try {
+      return ToolCallCallerDirect(
+          DirectToolCallCaller.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return ToolCallCallerProgram(
+          ProgramToolCallCaller.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"direct", "program"}.contains(json["type"])) {
       return UnknownToolCallCaller(json);
     }
     throw FormatException("No variant matched for ToolCallCaller");
@@ -29,19 +41,23 @@ sealed class ToolCallCaller extends SdkUnion {
 final class ToolCallCallerDirect extends ToolCallCaller {
   final DirectToolCallCaller value;
   const ToolCallCallerDirect(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ToolCallCallerProgram extends ToolCallCaller {
   final ProgramToolCallCaller value;
   const ToolCallCallerProgram(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [ToolCallCaller] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownToolCallCaller extends ToolCallCaller {
   final Map<String, dynamic> raw;
   const UnknownToolCallCaller(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

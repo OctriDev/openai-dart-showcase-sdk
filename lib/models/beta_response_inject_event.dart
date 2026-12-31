@@ -10,12 +10,15 @@ part of 'beta_response.dart';
 class BetaResponseInjectEvent implements SdkJsonModel {
   /// The event discriminator. Always `response.inject`.
   final BetaResponseInjectEventType type;
+
   /// The ID of the active response that should receive the input.
   final String responseId;
+
   /// Input items to inject into the active response.
   final List<BetaInputItem> input;
 
-  const BetaResponseInjectEvent({required this.type, required this.responseId, required this.input});
+  const BetaResponseInjectEvent(
+      {required this.type, required this.responseId, required this.input});
 
   BetaResponseInjectEvent Function({
     BetaResponseInjectEventType type,
@@ -27,28 +30,43 @@ class BetaResponseInjectEvent implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? responseId = sdkOmittedValue,
     Object? input = sdkOmittedValue,
-  }) => BetaResponseInjectEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaResponseInjectEventType,
-    responseId: identical(responseId, sdkOmittedValue) ? this.responseId : responseId as String,
-    input: identical(input, sdkOmittedValue) ? this.input : input as List<BetaInputItem>,
-  );
+  }) =>
+      BetaResponseInjectEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaResponseInjectEventType,
+        responseId: identical(responseId, sdkOmittedValue)
+            ? this.responseId
+            : responseId as String,
+        input: identical(input, sdkOmittedValue)
+            ? this.input
+            : input as List<BetaInputItem>,
+      );
 
-  factory BetaResponseInjectEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaResponseInjectEvent(
-    type: sdkRequired<BetaResponseInjectEventType>(
-      json['type'] != null ? BetaResponseInjectEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    responseId: sdkRequired<String>(json['response_id'] as String?, 'response_id'),
-    input: sdkRequired<List<BetaInputItem>>(
-      (json['input'] as List?)?.map((e) => BetaInputItem.fromJson(e)).toList(),
-      'input',
-    ),
-  ), json);
+  factory BetaResponseInjectEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponseInjectEvent(
+            type: sdkRequired<BetaResponseInjectEventType>(
+              json['type'] != null
+                  ? BetaResponseInjectEventType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            responseId: sdkRequired<String>(
+                json['response_id'] as String?, 'response_id'),
+            input: sdkRequired<List<BetaInputItem>>(
+              (json['input'] as List?)
+                  ?.map((e) => BetaInputItem.fromJson(e))
+                  .toList(),
+              'input',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'response_id': responseId,
-    'input': input.map((item) => item.toJson()).toList(),
-  };
+        'type': type.toJson(),
+        'response_id': responseId,
+        'input': input.map((item) => item.toJson()).toList(),
+      };
 }

@@ -7,33 +7,43 @@ part of 'live_live_initial.dart';
 sealed class LiveInitialSessionAudioOutputParamVoice extends SdkUnion {
   const LiveInitialSessionAudioOutputParamVoice();
   factory LiveInitialSessionAudioOutputParamVoice.fromJson(Object? json) {
-    if (json is String) { return LiveInitialSessionAudioOutputParamVoiceString(json); }
+    if (json is String) {
+      return LiveInitialSessionAudioOutputParamVoiceString(json);
+    }
     try {
       return LiveInitialSessionAudioOutputParamVoicePresetModel(
-        LiveInitialSessionAudioOutputParamVoicePreset.fromJson(json as String)
-      );
+          LiveInitialSessionAudioOutputParamVoicePreset.fromJson(
+              json as String));
     } catch (_) {}
     try {
-      return LiveInitialSessionAudioOutputParamVoiceCustom(LiveCustomVoiceParam.fromJson(json as Map<String, dynamic>));
+      return LiveInitialSessionAudioOutputParamVoiceCustom(
+          LiveCustomVoiceParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    throw FormatException("No variant matched for LiveInitialSessionAudioOutputParamVoice");
+    throw FormatException(
+        "No variant matched for LiveInitialSessionAudioOutputParamVoice");
   }
 }
 
-final class LiveInitialSessionAudioOutputParamVoiceString extends LiveInitialSessionAudioOutputParamVoice {
+final class LiveInitialSessionAudioOutputParamVoiceString
+    extends LiveInitialSessionAudioOutputParamVoice {
   final String value;
   const LiveInitialSessionAudioOutputParamVoiceString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class LiveInitialSessionAudioOutputParamVoicePresetModel extends LiveInitialSessionAudioOutputParamVoice {
+final class LiveInitialSessionAudioOutputParamVoicePresetModel
+    extends LiveInitialSessionAudioOutputParamVoice {
   final LiveInitialSessionAudioOutputParamVoicePreset value;
   const LiveInitialSessionAudioOutputParamVoicePresetModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class LiveInitialSessionAudioOutputParamVoiceCustom extends LiveInitialSessionAudioOutputParamVoice {
+final class LiveInitialSessionAudioOutputParamVoiceCustom
+    extends LiveInitialSessionAudioOutputParamVoice {
   final LiveCustomVoiceParam value;
   const LiveInitialSessionAudioOutputParamVoiceCustom(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

@@ -8,10 +8,12 @@ part of 'agents_web.dart';
 class WebSearchActionResourceOpenPage implements SdkJsonModel {
   /// The type of the object. Always `open_page`.
   final WebSearchActionResourceOpenPageType type;
+
   /// The URL of the page that was opened.
   final String? url;
 
-  const WebSearchActionResourceOpenPage({required this.type, required this.url});
+  const WebSearchActionResourceOpenPage(
+      {required this.type, required this.url});
 
   WebSearchActionResourceOpenPage Function({
     WebSearchActionResourceOpenPageType type,
@@ -21,23 +23,31 @@ class WebSearchActionResourceOpenPage implements SdkJsonModel {
   WebSearchActionResourceOpenPage _copyWith({
     Object? type = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => WebSearchActionResourceOpenPage(
-    type: identical(type, sdkOmittedValue) ? this.type : type as WebSearchActionResourceOpenPageType,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-  );
+  }) =>
+      WebSearchActionResourceOpenPage(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as WebSearchActionResourceOpenPageType,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+      );
 
   factory WebSearchActionResourceOpenPage.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebSearchActionResourceOpenPage(
-    type: sdkRequired<WebSearchActionResourceOpenPageType>(
-      json['type'] != null ? WebSearchActionResourceOpenPageType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    url: json['url'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          WebSearchActionResourceOpenPage(
+            type: sdkRequired<WebSearchActionResourceOpenPageType>(
+              json['type'] != null
+                  ? WebSearchActionResourceOpenPageType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            url: json['url'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'url': url,
-  };
+        'type': type.toJson(),
+        'url': url,
+      };
 }

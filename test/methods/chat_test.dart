@@ -3,7 +3,8 @@
 
 import 'package:octridev_openai/octridev_openai.dart';
 import 'package:octridev_openai/methods/chat.dart' as chat_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -13,51 +14,68 @@ void main() {
       final example = MethodExample('createChatCompletion');
       final actual = await chat_methods.createChatCompletion(
         config,
-        body: CreateChatCompletionRequest.fromJson((example.argument('body') as Map).cast<String, dynamic>()),
+        body: CreateChatCompletionRequest.fromJson(
+            (example.argument('body') as Map).cast<String, dynamic>()),
       );
       example.expectAnswer(actual);
     });
 
-    test('createChatCompletion answers 400 with its declared error body', () async {
+    test('createChatCompletion answers 400 with its declared error body',
+        () async {
       final example = MethodExample('createChatCompletion', '400');
       await example.expectError(
         400,
         () => chat_methods.createChatCompletion(
           config,
-          body: CreateChatCompletionRequest.fromJson((example.argument('body') as Map).cast<String, dynamic>()),
+          body: CreateChatCompletionRequest.fromJson(
+              (example.argument('body') as Map).cast<String, dynamic>()),
         ),
       );
     });
 
     test('createChatCompletionStream', () async {
-      final example = MethodExample('createChatCompletion', 'createChatCompletionStream');
-      final actual = await chat_methods.createChatCompletionStream(
-        config,
-        body: CreateChatCompletionRequest.fromJson((example.argument('body') as Map).cast<String, dynamic>()),
-      ).first;
+      final example =
+          MethodExample('createChatCompletion', 'createChatCompletionStream');
+      final actual = await chat_methods
+          .createChatCompletionStream(
+            config,
+            body: CreateChatCompletionRequest.fromJson(
+                (example.argument('body') as Map).cast<String, dynamic>()),
+          )
+          .first;
       example.expectAnswer(actual);
     });
 
     test('deleteChatCompletion', () async {
       final example = MethodExample('deleteChatCompletion');
-      final actual = await chat_methods.deleteChatCompletion(config, completionId: 'completion-1');
+      final actual = await chat_methods.deleteChatCompletion(config,
+          completionId: 'completion-1');
       example.expectAnswer(actual);
     });
 
-    test('deleteChatCompletion answers 404 with its declared error body', () async {
+    test('deleteChatCompletion answers 404 with its declared error body',
+        () async {
       final example = MethodExample('deleteChatCompletion', '404');
-      await example.expectError(404, () => chat_methods.deleteChatCompletion(config, completionId: 'completion-1'));
+      await example.expectError(
+          404,
+          () => chat_methods.deleteChatCompletion(config,
+              completionId: 'completion-1'));
     });
 
     test('getChatCompletion', () async {
       final example = MethodExample('getChatCompletion');
-      final actual = await chat_methods.getChatCompletion(config, completionId: 'completion-1');
+      final actual = await chat_methods.getChatCompletion(config,
+          completionId: 'completion-1');
       example.expectAnswer(actual);
     });
 
-    test('getChatCompletion answers 404 with its declared error body', () async {
+    test('getChatCompletion answers 404 with its declared error body',
+        () async {
       final example = MethodExample('getChatCompletion', '404');
-      await example.expectError(404, () => chat_methods.getChatCompletion(config, completionId: 'completion-1'));
+      await example.expectError(
+          404,
+          () => chat_methods.getChatCompletion(config,
+              completionId: 'completion-1'));
     });
 
     test('getChatCompletionMessages', () async {
@@ -72,7 +90,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('getChatCompletionMessages answers 400 with its declared error body', () async {
+    test('getChatCompletionMessages answers 400 with its declared error body',
+        () async {
       final example = MethodExample('getChatCompletionMessages', '400');
       await example.expectError(
         400,
@@ -99,7 +118,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listChatCompletions answers 400 with its declared error body', () async {
+    test('listChatCompletions answers 400 with its declared error body',
+        () async {
       final example = MethodExample('listChatCompletions', '400');
       await example.expectError(
         400,
@@ -124,11 +144,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('updateChatCompletion answers 400 with its declared error body', () async {
+    test('updateChatCompletion answers 400 with its declared error body',
+        () async {
       final example = MethodExample('updateChatCompletion', '400');
       await example.expectError(
         400,
-        () => chat_methods.updateChatCompletion(config, completionId: 'completion-1', metadata: {'key': 'key'}),
+        () => chat_methods.updateChatCompletion(config,
+            completionId: 'completion-1', metadata: {'key': 'key'}),
       );
     });
   });

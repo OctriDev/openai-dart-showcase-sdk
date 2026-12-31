@@ -8,32 +8,42 @@ part of 'responses_beta.dart';
 class BetaSummaryTextContent implements SdkJsonModel {
   /// The type of the object. Always `summary_text`.
   final BetaSummaryTextContentType type;
+
   /// A summary of the reasoning output from the model so far.
   final String text;
 
   const BetaSummaryTextContent({required this.type, required this.text});
 
-  BetaSummaryTextContent Function({BetaSummaryTextContentType type, String text}) get copyWith => _copyWith;
+  BetaSummaryTextContent Function(
+      {BetaSummaryTextContentType type, String text}) get copyWith => _copyWith;
 
   BetaSummaryTextContent _copyWith({
     Object? type = sdkOmittedValue,
     Object? text = sdkOmittedValue,
-  }) => BetaSummaryTextContent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaSummaryTextContentType,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String,
-  );
+  }) =>
+      BetaSummaryTextContent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaSummaryTextContentType,
+        text: identical(text, sdkOmittedValue) ? this.text : text as String,
+      );
 
-  factory BetaSummaryTextContent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaSummaryTextContent(
-    type: sdkRequired<BetaSummaryTextContentType>(
-      json['type'] != null ? BetaSummaryTextContentType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    text: sdkRequired<String>(json['text'] as String?, 'text'),
-  ), json);
+  factory BetaSummaryTextContent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaSummaryTextContent(
+            type: sdkRequired<BetaSummaryTextContentType>(
+              json['type'] != null
+                  ? BetaSummaryTextContentType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            text: sdkRequired<String>(json['text'] as String?, 'text'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'text': text,
-  };
+        'type': type.toJson(),
+        'text': text,
+      };
 }

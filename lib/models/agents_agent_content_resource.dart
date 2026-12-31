@@ -10,25 +10,31 @@ sealed class AgentContentResource extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = OutputTextResource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return AgentContentResourceOutputText(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return AgentContentResourceOutputText(value);
+        }
       } catch (_) {}
       try {
         final value = EncryptedContentResource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return AgentContentResourceEncrypted(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return AgentContentResourceEncrypted(value);
+        }
       } catch (_) {}
     }
     try {
-      return AgentContentResourceOutputText(OutputTextResource.fromJson(json as Map<String, dynamic>));
+      return AgentContentResourceOutputText(
+          OutputTextResource.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return AgentContentResourceEncrypted(EncryptedContentResource.fromJson(json as Map<String, dynamic>));
+      return AgentContentResourceEncrypted(
+          EncryptedContentResource.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "output_text",
-        "encrypted_content",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "output_text",
+          "encrypted_content",
+        }.contains(json["type"])) {
       return UnknownAgentContentResource(json);
     }
     throw FormatException("No variant matched for AgentContentResource");
@@ -38,19 +44,23 @@ sealed class AgentContentResource extends SdkUnion {
 final class AgentContentResourceOutputText extends AgentContentResource {
   final OutputTextResource value;
   const AgentContentResourceOutputText(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class AgentContentResourceEncrypted extends AgentContentResource {
   final EncryptedContentResource value;
   const AgentContentResourceEncrypted(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [AgentContentResource] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownAgentContentResource extends AgentContentResource {
   final Map<String, dynamic> raw;
   const UnknownAgentContentResource(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

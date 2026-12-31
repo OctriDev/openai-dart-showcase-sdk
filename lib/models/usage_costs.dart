@@ -5,32 +5,35 @@ part of 'usage.dart';
 
 // usage domain models
 final class UsageCostsBucketWidth {
-
   final String value;
 
   const UsageCostsBucketWidth._(this.value);
 
-  factory UsageCostsBucketWidth.fromJson(String value) => UsageCostsBucketWidth._(value);
+  factory UsageCostsBucketWidth.fromJson(String value) =>
+      UsageCostsBucketWidth._(value);
 
   static const v1d = UsageCostsBucketWidth._('1d');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UsageCostsBucketWidth && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UsageCostsBucketWidth && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class UsageCostsGroupBy {
-
   final String value;
 
   const UsageCostsGroupBy._(this.value);
 
-  factory UsageCostsGroupBy.fromJson(String value) => UsageCostsGroupBy._(value);
+  factory UsageCostsGroupBy.fromJson(String value) =>
+      UsageCostsGroupBy._(value);
 
   static const projectId = UsageCostsGroupBy._('project_id');
   static const userId = UsageCostsGroupBy._('user_id');
@@ -40,10 +43,13 @@ final class UsageCostsGroupBy {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UsageCostsGroupBy && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UsageCostsGroupBy && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

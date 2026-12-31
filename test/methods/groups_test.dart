@@ -3,7 +3,8 @@
 
 import 'package:octridev_openai/octridev_openai.dart';
 import 'package:octridev_openai/methods/groups.dart' as groups_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -11,24 +12,28 @@ void main() {
   groupMethodTests('groups', (config) {
     test('createGroup', () async {
       final example = MethodExample('createGroup');
-      final actual = await groups_methods.createGroup(config, name: 'Example Name');
+      final actual =
+          await groups_methods.createGroup(config, name: 'Example Name');
       example.expectAnswer(actual);
     });
 
     test('createGroup answers 400 with its declared error body', () async {
       final example = MethodExample('createGroup', '400');
-      await example.expectError(400, () => groups_methods.createGroup(config, name: 'Example Name'));
+      await example.expectError(
+          400, () => groups_methods.createGroup(config, name: 'Example Name'));
     });
 
     test('deleteGroup', () async {
       final example = MethodExample('deleteGroup');
-      final actual = await groups_methods.deleteGroup(config, groupId: 'group-1');
+      final actual =
+          await groups_methods.deleteGroup(config, groupId: 'group-1');
       example.expectAnswer(actual);
     });
 
     test('deleteGroup answers 400 with its declared error body', () async {
       final example = MethodExample('deleteGroup', '400');
-      await example.expectError(400, () => groups_methods.deleteGroup(config, groupId: 'group-1'));
+      await example.expectError(
+          400, () => groups_methods.deleteGroup(config, groupId: 'group-1'));
     });
 
     test('listGroups', () async {
@@ -46,24 +51,28 @@ void main() {
       final example = MethodExample('listGroups', '400');
       await example.expectError(
         400,
-        () => groups_methods.listGroups(config, limit: 100, after: 'after', order: ListGroupsOrder.fromJson('asc')),
+        () => groups_methods.listGroups(config,
+            limit: 100, after: 'after', order: ListGroupsOrder.fromJson('asc')),
       );
     });
 
     test('retrieveGroup', () async {
       final example = MethodExample('retrieveGroup');
-      final actual = await groups_methods.retrieveGroup(config, groupId: 'group-1');
+      final actual =
+          await groups_methods.retrieveGroup(config, groupId: 'group-1');
       example.expectAnswer(actual);
     });
 
     test('retrieveGroup answers 400 with its declared error body', () async {
       final example = MethodExample('retrieveGroup', '400');
-      await example.expectError(400, () => groups_methods.retrieveGroup(config, groupId: 'group-1'));
+      await example.expectError(
+          400, () => groups_methods.retrieveGroup(config, groupId: 'group-1'));
     });
 
     test('updateGroup', () async {
       final example = MethodExample('updateGroup');
-      final actual = await groups_methods.updateGroup(config, groupId: 'group-1', name: 'Example Name');
+      final actual = await groups_methods.updateGroup(config,
+          groupId: 'group-1', name: 'Example Name');
       example.expectAnswer(actual);
     });
 
@@ -71,7 +80,8 @@ void main() {
       final example = MethodExample('updateGroup', '400');
       await example.expectError(
         400,
-        () => groups_methods.updateGroup(config, groupId: 'group-1', name: 'Example Name'),
+        () => groups_methods.updateGroup(config,
+            groupId: 'group-1', name: 'Example Name'),
       );
     });
   });

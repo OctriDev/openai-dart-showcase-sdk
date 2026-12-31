@@ -8,14 +8,19 @@ part of 'responses_response_content.dart';
 class ResponseContentPartAddedEvent implements SdkJsonModel {
   /// The type of the event. Always `response.content_part.added`.
   final ResponseContentPartAddedEventType type;
+
   /// The ID of the output item that the content part was added to.
   final String itemId;
+
   /// The index of the output item that the content part was added to.
   final int outputIndex;
+
   /// The index of the content part that was added.
   final int contentIndex;
+
   /// The content part that was added.
   final OutputContent part;
+
   /// The sequence number of this event.
   final int sequenceNumber;
 
@@ -44,51 +49,80 @@ class ResponseContentPartAddedEvent implements SdkJsonModel {
     Object? contentIndex = sdkOmittedValue,
     Object? part = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
-  }) => ResponseContentPartAddedEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseContentPartAddedEventType,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    contentIndex: identical(contentIndex, sdkOmittedValue) ? this.contentIndex : contentIndex as int,
-    part: identical(part, sdkOmittedValue) ? this.part : part as OutputContent,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-  );
+  }) =>
+      ResponseContentPartAddedEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseContentPartAddedEventType,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        contentIndex: identical(contentIndex, sdkOmittedValue)
+            ? this.contentIndex
+            : contentIndex as int,
+        part: identical(part, sdkOmittedValue)
+            ? this.part
+            : part as OutputContent,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+      );
 
   factory ResponseContentPartAddedEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponseContentPartAddedEvent(
-    type: sdkRequired<ResponseContentPartAddedEventType>(
-      json['type'] != null ? ResponseContentPartAddedEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    contentIndex: sdkRequired<int>((json['content_index'] as num?)?.toInt(), 'content_index'),
-    part: sdkRequired<OutputContent>(json['part'] != null ? OutputContent.fromJson(json['part']) : null, 'part'),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-  ), json);
+      sdkKeepRawJson(
+          ResponseContentPartAddedEvent(
+            type: sdkRequired<ResponseContentPartAddedEventType>(
+              json['type'] != null
+                  ? ResponseContentPartAddedEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            contentIndex: sdkRequired<int>(
+                (json['content_index'] as num?)?.toInt(), 'content_index'),
+            part: sdkRequired<OutputContent>(
+                json['part'] != null
+                    ? OutputContent.fromJson(json['part'])
+                    : null,
+                'part'),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'item_id': itemId,
-    'output_index': outputIndex,
-    'content_index': contentIndex,
-    'part': part.toJson(),
-    'sequence_number': sequenceNumber,
-  };
+        'type': type.toJson(),
+        'item_id': itemId,
+        'output_index': outputIndex,
+        'content_index': contentIndex,
+        'part': part.toJson(),
+        'sequence_number': sequenceNumber,
+      };
 }
 
 /// Emitted when a content part is done.
 class ResponseContentPartDoneEvent implements SdkJsonModel {
   /// The type of the event. Always `response.content_part.done`.
   final ResponseContentPartDoneEventType type;
+
   /// The ID of the output item that the content part was added to.
   final String itemId;
+
   /// The index of the output item that the content part was added to.
   final int outputIndex;
+
   /// The index of the content part that is done.
   final int contentIndex;
+
   /// The sequence number of this event.
   final int sequenceNumber;
+
   /// The content part that is done.
   final OutputContent part;
 
@@ -117,35 +151,59 @@ class ResponseContentPartDoneEvent implements SdkJsonModel {
     Object? contentIndex = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
     Object? part = sdkOmittedValue,
-  }) => ResponseContentPartDoneEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseContentPartDoneEventType,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    contentIndex: identical(contentIndex, sdkOmittedValue) ? this.contentIndex : contentIndex as int,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-    part: identical(part, sdkOmittedValue) ? this.part : part as OutputContent,
-  );
+  }) =>
+      ResponseContentPartDoneEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseContentPartDoneEventType,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        contentIndex: identical(contentIndex, sdkOmittedValue)
+            ? this.contentIndex
+            : contentIndex as int,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+        part: identical(part, sdkOmittedValue)
+            ? this.part
+            : part as OutputContent,
+      );
 
   factory ResponseContentPartDoneEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponseContentPartDoneEvent(
-    type: sdkRequired<ResponseContentPartDoneEventType>(
-      json['type'] != null ? ResponseContentPartDoneEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    contentIndex: sdkRequired<int>((json['content_index'] as num?)?.toInt(), 'content_index'),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-    part: sdkRequired<OutputContent>(json['part'] != null ? OutputContent.fromJson(json['part']) : null, 'part'),
-  ), json);
+      sdkKeepRawJson(
+          ResponseContentPartDoneEvent(
+            type: sdkRequired<ResponseContentPartDoneEventType>(
+              json['type'] != null
+                  ? ResponseContentPartDoneEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            contentIndex: sdkRequired<int>(
+                (json['content_index'] as num?)?.toInt(), 'content_index'),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+            part: sdkRequired<OutputContent>(
+                json['part'] != null
+                    ? OutputContent.fromJson(json['part'])
+                    : null,
+                'part'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'item_id': itemId,
-    'output_index': outputIndex,
-    'content_index': contentIndex,
-    'sequence_number': sequenceNumber,
-    'part': part.toJson(),
-  };
+        'type': type.toJson(),
+        'item_id': itemId,
+        'output_index': outputIndex,
+        'content_index': contentIndex,
+        'sequence_number': sequenceNumber,
+        'part': part.toJson(),
+      };
 }

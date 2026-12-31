@@ -14,18 +14,24 @@ class WaitParam implements SdkJsonModel {
   WaitParam Function({WaitParamType type}) get copyWith => _copyWith;
 
   WaitParam _copyWith({Object? type = sdkOmittedValue}) => WaitParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as WaitParamType,
-  );
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as WaitParamType,
+      );
 
-  factory WaitParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WaitParam(
-    type: sdkRequired<WaitParamType>(
-      json['type'] != null ? WaitParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory WaitParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      WaitParam(
+        type: sdkRequired<WaitParamType>(
+          json['type'] != null
+              ? WaitParamType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

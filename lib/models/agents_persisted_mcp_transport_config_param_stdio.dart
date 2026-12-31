@@ -8,14 +8,19 @@ part of 'agents_persisted.dart';
 class PersistedMcpTransportConfigParamStdio implements SdkJsonModel {
   /// The type of the object. Always `stdio`.
   final PersistedMcpTransportConfigParamStdioType type;
+
   /// The command used to start the MCP server.
   final String command;
+
   /// Arguments passed to the MCP server command.
   final List<String>? args;
+
   /// The working directory used to start the MCP server.
   final String cwd;
+
   /// Environment variable names to inherit from the selected execution environment.
   final List<String>? envVars;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -42,34 +47,50 @@ class PersistedMcpTransportConfigParamStdio implements SdkJsonModel {
     Object? args = sdkOmittedValue,
     Object? cwd = sdkOmittedValue,
     Object? envVars = sdkOmittedValue,
-  }) => PersistedMcpTransportConfigParamStdio(
-    type: identical(type, sdkOmittedValue) ? this.type : type as PersistedMcpTransportConfigParamStdioType,
-    command: identical(command, sdkOmittedValue) ? this.command : command as String,
-    args: identical(args, sdkOmittedValue) ? this.args : args as List<String>?,
-    cwd: identical(cwd, sdkOmittedValue) ? this.cwd : cwd as String,
-    envVars: identical(envVars, sdkOmittedValue) ? this.envVars : envVars as List<String>?,
-    clear: clear,
-  );
+  }) =>
+      PersistedMcpTransportConfigParamStdio(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as PersistedMcpTransportConfigParamStdioType,
+        command: identical(command, sdkOmittedValue)
+            ? this.command
+            : command as String,
+        args: identical(args, sdkOmittedValue)
+            ? this.args
+            : args as List<String>?,
+        cwd: identical(cwd, sdkOmittedValue) ? this.cwd : cwd as String,
+        envVars: identical(envVars, sdkOmittedValue)
+            ? this.envVars
+            : envVars as List<String>?,
+        clear: clear,
+      );
 
-  factory PersistedMcpTransportConfigParamStdio.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PersistedMcpTransportConfigParamStdio(
-    type: sdkRequired<PersistedMcpTransportConfigParamStdioType>(
-      json['type'] != null ? PersistedMcpTransportConfigParamStdioType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    command: sdkRequired<String>(json['command'] as String?, 'command'),
-    args: (json['args'] as List?)?.map((e) => e as String).toList(),
-    cwd: sdkRequired<String>(json['cwd'] as String?, 'cwd'),
-    envVars: (json['env_vars'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory PersistedMcpTransportConfigParamStdio.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PersistedMcpTransportConfigParamStdio(
+            type: sdkRequired<PersistedMcpTransportConfigParamStdioType>(
+              json['type'] != null
+                  ? PersistedMcpTransportConfigParamStdioType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            command: sdkRequired<String>(json['command'] as String?, 'command'),
+            args: (json['args'] as List?)?.map((e) => e as String).toList(),
+            cwd: sdkRequired<String>(json['cwd'] as String?, 'cwd'),
+            envVars:
+                (json['env_vars'] as List?)?.map((e) => e as String).toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'args', 'env_vars'}),
-    'type': type.toJson(),
-    'command': command,
-    if (args case final value?) 'args': value,
-    'cwd': cwd,
-    if (envVars case final value?) 'env_vars': value,
-  };
+        ...sdkClearedFields(clear, const {'args', 'env_vars'}),
+        'type': type.toJson(),
+        'command': command,
+        if (args case final value?) 'args': value,
+        'cwd': cwd,
+        if (envVars case final value?) 'env_vars': value,
+      };
 }

@@ -10,14 +10,19 @@ sealed class CreateVaultCredentialAuthParam extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = CreateVaultCredentialAuthParamMcpOauth.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return CreateVaultCredentialAuthParamMcpOauthModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return CreateVaultCredentialAuthParamMcpOauthModel(value);
+        }
       } catch (_) {}
       try {
         final value = CreateVaultCredentialAuthParamStaticBearer.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return CreateVaultCredentialAuthParamStaticBearerModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return CreateVaultCredentialAuthParamStaticBearerModel(value);
+        }
       } catch (_) {}
       try {
-        final value = CreateVaultCredentialAuthParamEnvironmentVariable.fromJson(json);
+        final value =
+            CreateVaultCredentialAuthParamEnvironmentVariable.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
           return CreateVaultCredentialAuthParamEnvironmentVariableModel(value);
         }
@@ -25,54 +30,64 @@ sealed class CreateVaultCredentialAuthParam extends SdkUnion {
     }
     try {
       return CreateVaultCredentialAuthParamMcpOauthModel(
-        CreateVaultCredentialAuthParamMcpOauth.fromJson(json as Map<String, dynamic>)
-      );
+          CreateVaultCredentialAuthParamMcpOauth.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return CreateVaultCredentialAuthParamStaticBearerModel(
-        CreateVaultCredentialAuthParamStaticBearer.fromJson(json as Map<String, dynamic>)
-      );
+          CreateVaultCredentialAuthParamStaticBearer.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return CreateVaultCredentialAuthParamEnvironmentVariableModel(
-        CreateVaultCredentialAuthParamEnvironmentVariable.fromJson(json as Map<String, dynamic>)
-      );
+          CreateVaultCredentialAuthParamEnvironmentVariable.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "mcp_oauth",
-        "static_bearer",
-        "environment_variable",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "mcp_oauth",
+          "static_bearer",
+          "environment_variable",
+        }.contains(json["type"])) {
       return UnknownCreateVaultCredentialAuthParam(json);
     }
-    throw FormatException("No variant matched for CreateVaultCredentialAuthParam");
+    throw FormatException(
+        "No variant matched for CreateVaultCredentialAuthParam");
   }
 }
 
-final class CreateVaultCredentialAuthParamMcpOauthModel extends CreateVaultCredentialAuthParam {
+final class CreateVaultCredentialAuthParamMcpOauthModel
+    extends CreateVaultCredentialAuthParam {
   final CreateVaultCredentialAuthParamMcpOauth value;
   const CreateVaultCredentialAuthParamMcpOauthModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateVaultCredentialAuthParamStaticBearerModel extends CreateVaultCredentialAuthParam {
+final class CreateVaultCredentialAuthParamStaticBearerModel
+    extends CreateVaultCredentialAuthParam {
   final CreateVaultCredentialAuthParamStaticBearer value;
   const CreateVaultCredentialAuthParamStaticBearerModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateVaultCredentialAuthParamEnvironmentVariableModel extends CreateVaultCredentialAuthParam {
+final class CreateVaultCredentialAuthParamEnvironmentVariableModel
+    extends CreateVaultCredentialAuthParam {
   final CreateVaultCredentialAuthParamEnvironmentVariable value;
   const CreateVaultCredentialAuthParamEnvironmentVariableModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [CreateVaultCredentialAuthParam] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownCreateVaultCredentialAuthParam extends CreateVaultCredentialAuthParam {
+final class UnknownCreateVaultCredentialAuthParam
+    extends CreateVaultCredentialAuthParam {
   final Map<String, dynamic> raw;
   const UnknownCreateVaultCredentialAuthParam(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

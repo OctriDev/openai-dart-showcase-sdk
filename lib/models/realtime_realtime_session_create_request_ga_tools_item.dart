@@ -16,29 +16,36 @@ sealed class RealtimeSessionCreateRequestGAToolsItem extends SdkUnion {
       } catch (_) {}
       try {
         final value = MCPTool.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RealtimeSessionCreateRequestGAToolsItemMCPTool(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RealtimeSessionCreateRequestGAToolsItemMCPTool(value);
+        }
       } catch (_) {}
     }
     try {
       return RealtimeSessionCreateRequestGAToolsItemFunctionTool(
-        RealtimeFunctionTool.fromJson(json as Map<String, dynamic>)
-      );
+          RealtimeFunctionTool.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return RealtimeSessionCreateRequestGAToolsItemMCPTool(MCPTool.fromJson(json as Map<String, dynamic>));
+      return RealtimeSessionCreateRequestGAToolsItemMCPTool(
+          MCPTool.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    throw FormatException("No variant matched for RealtimeSessionCreateRequestGAToolsItem");
+    throw FormatException(
+        "No variant matched for RealtimeSessionCreateRequestGAToolsItem");
   }
 }
 
-final class RealtimeSessionCreateRequestGAToolsItemFunctionTool extends RealtimeSessionCreateRequestGAToolsItem {
+final class RealtimeSessionCreateRequestGAToolsItemFunctionTool
+    extends RealtimeSessionCreateRequestGAToolsItem {
   final RealtimeFunctionTool value;
   const RealtimeSessionCreateRequestGAToolsItemFunctionTool(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RealtimeSessionCreateRequestGAToolsItemMCPTool extends RealtimeSessionCreateRequestGAToolsItem {
+final class RealtimeSessionCreateRequestGAToolsItemMCPTool
+    extends RealtimeSessionCreateRequestGAToolsItem {
   final MCPTool value;
   const RealtimeSessionCreateRequestGAToolsItemMCPTool(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

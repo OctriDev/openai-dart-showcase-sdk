@@ -8,16 +8,22 @@ part of 'inline.dart';
 enum CreateEvalStoredCompletionsDataSourceConfigType {
   storedCompletions;
 
-  static CreateEvalStoredCompletionsDataSourceConfigType fromJson(String value) {
+  static CreateEvalStoredCompletionsDataSourceConfigType fromJson(
+      String value) {
     switch (value) {
-      case 'stored_completions': return CreateEvalStoredCompletionsDataSourceConfigType.storedCompletions;
-      default: throw ArgumentError('Unknown CreateEvalStoredCompletionsDataSourceConfigType: $value');
+      case 'stored_completions':
+        return CreateEvalStoredCompletionsDataSourceConfigType
+            .storedCompletions;
+      default:
+        throw ArgumentError(
+            'Unknown CreateEvalStoredCompletionsDataSourceConfigType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case CreateEvalStoredCompletionsDataSourceConfigType.storedCompletions: return 'stored_completions';
+      case CreateEvalStoredCompletionsDataSourceConfigType.storedCompletions:
+        return 'stored_completions';
     }
   }
 
@@ -33,12 +39,12 @@ enum CreateEvalStoredCompletionsDataSourceConfigType {
 /// - `user_data`: Flexible file type for any purpose
 /// - `evals`: Used for eval data sets
 final class CreateFileRequestPurpose {
-
   final String value;
 
   const CreateFileRequestPurpose._(this.value);
 
-  factory CreateFileRequestPurpose.fromJson(String value) => CreateFileRequestPurpose._(value);
+  factory CreateFileRequestPurpose.fromJson(String value) =>
+      CreateFileRequestPurpose._(value);
 
   static const assistants = CreateFileRequestPurpose._('assistants');
   static const batch = CreateFileRequestPurpose._('batch');
@@ -49,143 +55,164 @@ final class CreateFileRequestPurpose {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CreateFileRequestPurpose && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CreateFileRequestPurpose && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `type` wire field.
 final class CreateFineTuningJobRequestIntegrationsItemTypeWandb {
-
   final String value;
 
   const CreateFineTuningJobRequestIntegrationsItemTypeWandb._(this.value);
 
-  factory CreateFineTuningJobRequestIntegrationsItemTypeWandb.fromJson(String value) =>
-    CreateFineTuningJobRequestIntegrationsItemTypeWandb._(value);
+  factory CreateFineTuningJobRequestIntegrationsItemTypeWandb.fromJson(
+          String value) =>
+      CreateFineTuningJobRequestIntegrationsItemTypeWandb._(value);
 
-  static const wandb = CreateFineTuningJobRequestIntegrationsItemTypeWandb._('wandb');
+  static const wandb =
+      CreateFineTuningJobRequestIntegrationsItemTypeWandb._('wandb');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is CreateFineTuningJobRequestIntegrationsItemTypeWandb && other.value == value;
+      other is CreateFineTuningJobRequestIntegrationsItemTypeWandb &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `batch_size` wire field.
 final class CreateFineTuningJobRequestHyperparametersBatchSizeAuto {
-
   final String value;
 
   const CreateFineTuningJobRequestHyperparametersBatchSizeAuto._(this.value);
 
-  factory CreateFineTuningJobRequestHyperparametersBatchSizeAuto.fromJson(String value) =>
-    CreateFineTuningJobRequestHyperparametersBatchSizeAuto._(value);
+  factory CreateFineTuningJobRequestHyperparametersBatchSizeAuto.fromJson(
+          String value) =>
+      CreateFineTuningJobRequestHyperparametersBatchSizeAuto._(value);
 
-  static const auto = CreateFineTuningJobRequestHyperparametersBatchSizeAuto._('auto');
+  static const auto =
+      CreateFineTuningJobRequestHyperparametersBatchSizeAuto._('auto');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is CreateFineTuningJobRequestHyperparametersBatchSizeAuto && other.value == value;
+      other is CreateFineTuningJobRequestHyperparametersBatchSizeAuto &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `learning_rate_multiplier` wire field.
 final class CreateFineTuningJobRequestHyperparametersLearningRateMultiplierAuto {
-
   final String value;
 
-  const CreateFineTuningJobRequestHyperparametersLearningRateMultiplierAuto._(this.value);
+  const CreateFineTuningJobRequestHyperparametersLearningRateMultiplierAuto._(
+      this.value);
 
-  factory CreateFineTuningJobRequestHyperparametersLearningRateMultiplierAuto.fromJson(String value) =>
-    CreateFineTuningJobRequestHyperparametersLearningRateMultiplierAuto._(value);
+  factory CreateFineTuningJobRequestHyperparametersLearningRateMultiplierAuto.fromJson(
+          String value) =>
+      CreateFineTuningJobRequestHyperparametersLearningRateMultiplierAuto._(
+          value);
 
-  static const auto = CreateFineTuningJobRequestHyperparametersLearningRateMultiplierAuto._('auto');
+  static const auto =
+      CreateFineTuningJobRequestHyperparametersLearningRateMultiplierAuto._(
+          'auto');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is CreateFineTuningJobRequestHyperparametersLearningRateMultiplierAuto && other.value == value;
+      other
+          is CreateFineTuningJobRequestHyperparametersLearningRateMultiplierAuto &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `n_epochs` wire field.
 final class CreateFineTuningJobRequestHyperparametersNEpochsAuto {
-
   final String value;
 
   const CreateFineTuningJobRequestHyperparametersNEpochsAuto._(this.value);
 
-  factory CreateFineTuningJobRequestHyperparametersNEpochsAuto.fromJson(String value) =>
-    CreateFineTuningJobRequestHyperparametersNEpochsAuto._(value);
+  factory CreateFineTuningJobRequestHyperparametersNEpochsAuto.fromJson(
+          String value) =>
+      CreateFineTuningJobRequestHyperparametersNEpochsAuto._(value);
 
-  static const auto = CreateFineTuningJobRequestHyperparametersNEpochsAuto._('auto');
+  static const auto =
+      CreateFineTuningJobRequestHyperparametersNEpochsAuto._('auto');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is CreateFineTuningJobRequestHyperparametersNEpochsAuto && other.value == value;
+      other is CreateFineTuningJobRequestHyperparametersNEpochsAuto &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `background` wire field.
 final class CreateImageEditRequestBackgroundPreset {
-
   final String value;
 
   const CreateImageEditRequestBackgroundPreset._(this.value);
 
   factory CreateImageEditRequestBackgroundPreset.fromJson(String value) =>
-    CreateImageEditRequestBackgroundPreset._(value);
+      CreateImageEditRequestBackgroundPreset._(value);
 
-  static const transparent = CreateImageEditRequestBackgroundPreset._('transparent');
+  static const transparent =
+      CreateImageEditRequestBackgroundPreset._('transparent');
   static const opaque = CreateImageEditRequestBackgroundPreset._('opaque');
   static const auto = CreateImageEditRequestBackgroundPreset._('auto');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CreateImageEditRequestBackgroundPreset && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CreateImageEditRequestBackgroundPreset && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `output_format` wire field.
 final class CreateImageEditRequestOutputFormatPreset {
-
   final String value;
 
   const CreateImageEditRequestOutputFormatPreset._(this.value);
 
   factory CreateImageEditRequestOutputFormatPreset.fromJson(String value) =>
-    CreateImageEditRequestOutputFormatPreset._(value);
+      CreateImageEditRequestOutputFormatPreset._(value);
 
   static const png = CreateImageEditRequestOutputFormatPreset._('png');
   static const jpeg = CreateImageEditRequestOutputFormatPreset._('jpeg');
@@ -193,22 +220,25 @@ final class CreateImageEditRequestOutputFormatPreset {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CreateImageEditRequestOutputFormatPreset && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CreateImageEditRequestOutputFormatPreset && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `quality` wire field.
 final class CreateImageEditRequestQualityPreset {
-
   final String value;
 
   const CreateImageEditRequestQualityPreset._(this.value);
 
-  factory CreateImageEditRequestQualityPreset.fromJson(String value) => CreateImageEditRequestQualityPreset._(value);
+  factory CreateImageEditRequestQualityPreset.fromJson(String value) =>
+      CreateImageEditRequestQualityPreset._(value);
 
   static const low = CreateImageEditRequestQualityPreset._('low');
   static const medium = CreateImageEditRequestQualityPreset._('medium');
@@ -220,78 +250,91 @@ final class CreateImageEditRequestQualityPreset {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CreateImageEditRequestQualityPreset && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CreateImageEditRequestQualityPreset && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Legacy response format parameter for retired image models. Unsupported for GPT image models, which always return
 /// base64-encoded images.
 final class CreateImageEditRequestResponseFormat {
-
   final String value;
 
   const CreateImageEditRequestResponseFormat._(this.value);
 
-  factory CreateImageEditRequestResponseFormat.fromJson(String value) => CreateImageEditRequestResponseFormat._(value);
+  factory CreateImageEditRequestResponseFormat.fromJson(String value) =>
+      CreateImageEditRequestResponseFormat._(value);
 
   static const url = CreateImageEditRequestResponseFormat._('url');
   static const b64Json = CreateImageEditRequestResponseFormat._('b64_json');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CreateImageEditRequestResponseFormat && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CreateImageEditRequestResponseFormat && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `background` wire field.
 final class CreateImageRequestBackgroundPreset {
-
   final String value;
 
   const CreateImageRequestBackgroundPreset._(this.value);
 
-  factory CreateImageRequestBackgroundPreset.fromJson(String value) => CreateImageRequestBackgroundPreset._(value);
+  factory CreateImageRequestBackgroundPreset.fromJson(String value) =>
+      CreateImageRequestBackgroundPreset._(value);
 
-  static const transparent = CreateImageRequestBackgroundPreset._('transparent');
+  static const transparent =
+      CreateImageRequestBackgroundPreset._('transparent');
   static const opaque = CreateImageRequestBackgroundPreset._('opaque');
   static const auto = CreateImageRequestBackgroundPreset._('auto');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CreateImageRequestBackgroundPreset && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CreateImageRequestBackgroundPreset && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `moderation` wire field.
 final class CreateImageRequestModerationPreset {
-
   final String value;
 
   const CreateImageRequestModerationPreset._(this.value);
 
-  factory CreateImageRequestModerationPreset.fromJson(String value) => CreateImageRequestModerationPreset._(value);
+  factory CreateImageRequestModerationPreset.fromJson(String value) =>
+      CreateImageRequestModerationPreset._(value);
 
   static const low = CreateImageRequestModerationPreset._('low');
   static const auto = CreateImageRequestModerationPreset._('auto');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CreateImageRequestModerationPreset && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CreateImageRequestModerationPreset && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

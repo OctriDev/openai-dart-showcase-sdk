@@ -8,12 +8,16 @@ part of 'realtime_realtime_beta_server.dart';
 class RealtimeBetaServerEventErrorError implements SdkJsonModel {
   /// The type of error (e.g., "invalid_request_error", "server_error").
   final String type;
+
   /// Optional `string` value serialized in the `code` wire field.
   final String? code;
+
   /// A human-readable error message.
   final String message;
+
   /// Optional `string` value serialized in the `param` wire field.
   final String? param;
+
   /// Optional `string` value serialized in the `event_id` wire field.
   final String? eventId;
 
@@ -39,31 +43,40 @@ class RealtimeBetaServerEventErrorError implements SdkJsonModel {
     Object? message = sdkOmittedValue,
     Object? param = sdkOmittedValue,
     Object? eventId = sdkOmittedValue,
-  }) => RealtimeBetaServerEventErrorError(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String,
-    code: identical(code, sdkOmittedValue) ? this.code : code as String?,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    param: identical(param, sdkOmittedValue) ? this.param : param as String?,
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String?,
-  );
+  }) =>
+      RealtimeBetaServerEventErrorError(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String,
+        code: identical(code, sdkOmittedValue) ? this.code : code as String?,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        param:
+            identical(param, sdkOmittedValue) ? this.param : param as String?,
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String?,
+      );
 
-  factory RealtimeBetaServerEventErrorError.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeBetaServerEventErrorError(
-    type: sdkRequired<String>(json['type'] as String?, 'type'),
-    code: json['code'] as String?,
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    param: json['param'] as String?,
-    eventId: json['event_id'] as String?,
-  ), json);
+  factory RealtimeBetaServerEventErrorError.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeBetaServerEventErrorError(
+            type: sdkRequired<String>(json['type'] as String?, 'type'),
+            code: json['code'] as String?,
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+            param: json['param'] as String?,
+            eventId: json['event_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type,
-    if (code case final value?) 'code': value,
-    'message': message,
-    if (param case final value?) 'param': value,
-    if (eventId case final value?) 'event_id': value,
-  };
+        'type': type,
+        if (code case final value?) 'code': value,
+        'message': message,
+        if (param case final value?) 'param': value,
+        if (eventId case final value?) 'event_id': value,
+      };
 }
 
 /// Returned when an error occurs, which could be a client problem or a server
@@ -72,12 +85,15 @@ class RealtimeBetaServerEventErrorError implements SdkJsonModel {
 class RealtimeBetaServerEventError implements SdkJsonModel {
   /// The unique ID of the server event.
   final String eventId;
+
   /// The event type, must be `error`.
   final RealtimeBetaServerEventErrorType type;
+
   /// Details of the error.
   final RealtimeBetaServerEventErrorError error;
 
-  const RealtimeBetaServerEventError({required this.eventId, required this.type, required this.error});
+  const RealtimeBetaServerEventError(
+      {required this.eventId, required this.type, required this.error});
 
   RealtimeBetaServerEventError Function({
     String eventId,
@@ -89,29 +105,45 @@ class RealtimeBetaServerEventError implements SdkJsonModel {
     Object? eventId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? error = sdkOmittedValue,
-  }) => RealtimeBetaServerEventError(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RealtimeBetaServerEventErrorType,
-    error: identical(error, sdkOmittedValue) ? this.error : error as RealtimeBetaServerEventErrorError,
-  );
+  }) =>
+      RealtimeBetaServerEventError(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RealtimeBetaServerEventErrorType,
+        error: identical(error, sdkOmittedValue)
+            ? this.error
+            : error as RealtimeBetaServerEventErrorError,
+      );
 
   factory RealtimeBetaServerEventError.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeBetaServerEventError(
-    eventId: sdkRequired<String>(json['event_id'] as String?, 'event_id'),
-    type: sdkRequired<RealtimeBetaServerEventErrorType>(
-      json['type'] != null ? RealtimeBetaServerEventErrorType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    error: sdkRequired<RealtimeBetaServerEventErrorError>(
-      json['error'] != null ? RealtimeBetaServerEventErrorError.fromJson(json['error'] as Map<String, dynamic>) : null,
-      'error',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          RealtimeBetaServerEventError(
+            eventId:
+                sdkRequired<String>(json['event_id'] as String?, 'event_id'),
+            type: sdkRequired<RealtimeBetaServerEventErrorType>(
+              json['type'] != null
+                  ? RealtimeBetaServerEventErrorType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            error: sdkRequired<RealtimeBetaServerEventErrorError>(
+              json['error'] != null
+                  ? RealtimeBetaServerEventErrorError.fromJson(
+                      json['error'] as Map<String, dynamic>)
+                  : null,
+              'error',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event_id': eventId,
-    'type': type.toJson(),
-    'error': error.toJson(),
-  };
+        'event_id': eventId,
+        'type': type.toJson(),
+        'error': error.toJson(),
+      };
 }

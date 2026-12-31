@@ -8,16 +8,22 @@ part of 'responses_beta_program.dart';
 class BetaProgramItemParam implements SdkJsonModel {
   /// Optional API value serialized in the `agent` wire field.
   final BetaAgentTagParam? agent;
+
   /// The unique ID of this program item.
   final String id;
+
   /// The item type. Always `program`.
   final BetaProgramItemParamType type;
+
   /// The stable call ID of the program item.
   final String callId;
+
   /// The JavaScript source executed by programmatic tool calling.
   final String code;
+
   /// Opaque program replay fingerprint that must be round-tripped.
   final String fingerprint;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -47,36 +53,53 @@ class BetaProgramItemParam implements SdkJsonModel {
     Object? callId = sdkOmittedValue,
     Object? code = sdkOmittedValue,
     Object? fingerprint = sdkOmittedValue,
-  }) => BetaProgramItemParam(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as BetaAgentTagParam?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaProgramItemParamType,
-    callId: identical(callId, sdkOmittedValue) ? this.callId : callId as String,
-    code: identical(code, sdkOmittedValue) ? this.code : code as String,
-    fingerprint: identical(fingerprint, sdkOmittedValue) ? this.fingerprint : fingerprint as String,
-    clear: clear,
-  );
+  }) =>
+      BetaProgramItemParam(
+        agent: identical(agent, sdkOmittedValue)
+            ? this.agent
+            : agent as BetaAgentTagParam?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaProgramItemParamType,
+        callId:
+            identical(callId, sdkOmittedValue) ? this.callId : callId as String,
+        code: identical(code, sdkOmittedValue) ? this.code : code as String,
+        fingerprint: identical(fingerprint, sdkOmittedValue)
+            ? this.fingerprint
+            : fingerprint as String,
+        clear: clear,
+      );
 
-  factory BetaProgramItemParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaProgramItemParam(
-    agent: json['agent'] != null ? BetaAgentTagParam.fromJson(json['agent'] as Map<String, dynamic>) : null,
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    type: sdkRequired<BetaProgramItemParamType>(
-      json['type'] != null ? BetaProgramItemParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    callId: sdkRequired<String>(json['call_id'] as String?, 'call_id'),
-    code: sdkRequired<String>(json['code'] as String?, 'code'),
-    fingerprint: sdkRequired<String>(json['fingerprint'] as String?, 'fingerprint'),
-  ), json);
+  factory BetaProgramItemParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaProgramItemParam(
+            agent: json['agent'] != null
+                ? BetaAgentTagParam.fromJson(
+                    json['agent'] as Map<String, dynamic>)
+                : null,
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            type: sdkRequired<BetaProgramItemParamType>(
+              json['type'] != null
+                  ? BetaProgramItemParamType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            callId: sdkRequired<String>(json['call_id'] as String?, 'call_id'),
+            code: sdkRequired<String>(json['code'] as String?, 'code'),
+            fingerprint: sdkRequired<String>(
+                json['fingerprint'] as String?, 'fingerprint'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'agent'}),
-    if (agent case final value?) 'agent': value.toJson(),
-    'id': id,
-    'type': type.toJson(),
-    'call_id': callId,
-    'code': code,
-    'fingerprint': fingerprint,
-  };
+        ...sdkClearedFields(clear, const {'agent'}),
+        if (agent case final value?) 'agent': value.toJson(),
+        'id': id,
+        'type': type.toJson(),
+        'call_id': callId,
+        'code': code,
+        'fingerprint': fingerprint,
+      };
 }

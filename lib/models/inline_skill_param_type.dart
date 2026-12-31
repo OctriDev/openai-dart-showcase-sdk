@@ -10,14 +10,17 @@ enum InlineSkillParamType {
 
   static InlineSkillParamType fromJson(String value) {
     switch (value) {
-      case 'inline': return InlineSkillParamType.inline;
-      default: throw ArgumentError('Unknown InlineSkillParamType: $value');
+      case 'inline':
+        return InlineSkillParamType.inline;
+      default:
+        throw ArgumentError('Unknown InlineSkillParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case InlineSkillParamType.inline: return 'inline';
+      case InlineSkillParamType.inline:
+        return 'inline';
     }
   }
 
@@ -27,67 +30,77 @@ enum InlineSkillParamType {
 
 /// The media type of the inline skill payload. Must be `application/zip`.
 final class InlineSkillSourceParamMediaType {
-
   final String value;
 
   const InlineSkillSourceParamMediaType._(this.value);
 
-  factory InlineSkillSourceParamMediaType.fromJson(String value) => InlineSkillSourceParamMediaType._(value);
+  factory InlineSkillSourceParamMediaType.fromJson(String value) =>
+      InlineSkillSourceParamMediaType._(value);
 
-  static const applicationZip = InlineSkillSourceParamMediaType._('application/zip');
+  static const applicationZip =
+      InlineSkillSourceParamMediaType._('application/zip');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is InlineSkillSourceParamMediaType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is InlineSkillSourceParamMediaType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the inline skill source. Must be `base64`.
 final class InlineSkillSourceParamType {
-
   final String value;
 
   const InlineSkillSourceParamType._(this.value);
 
-  factory InlineSkillSourceParamType.fromJson(String value) => InlineSkillSourceParamType._(value);
+  factory InlineSkillSourceParamType.fromJson(String value) =>
+      InlineSkillSourceParamType._(value);
 
   static const base64 = InlineSkillSourceParamType._('base64');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is InlineSkillSourceParamType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is InlineSkillSourceParamType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The format of the audio data. Currently supported formats are `mp3` and
 /// `wav`.
 final class InputAudioInputAudioFormat {
-
   final String value;
 
   const InputAudioInputAudioFormat._(this.value);
 
-  factory InputAudioInputAudioFormat.fromJson(String value) => InputAudioInputAudioFormat._(value);
+  factory InputAudioInputAudioFormat.fromJson(String value) =>
+      InputAudioInputAudioFormat._(value);
 
   static const mp3 = InputAudioInputAudioFormat._('mp3');
   static const wav = InputAudioInputAudioFormat._('wav');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is InputAudioInputAudioFormat && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is InputAudioInputAudioFormat && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the input item. Always `input_audio`.
@@ -96,14 +109,17 @@ enum InputAudioType {
 
   static InputAudioType fromJson(String value) {
     switch (value) {
-      case 'input_audio': return InputAudioType.inputAudio;
-      default: throw ArgumentError('Unknown InputAudioType: $value');
+      case 'input_audio':
+        return InputAudioType.inputAudio;
+      default:
+        throw ArgumentError('Unknown InputAudioType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case InputAudioType.inputAudio: return 'input_audio';
+      case InputAudioType.inputAudio:
+        return 'input_audio';
     }
   }
 
@@ -117,14 +133,17 @@ enum InputContentParamInputImageType {
 
   static InputContentParamInputImageType fromJson(String value) {
     switch (value) {
-      case 'input_image': return InputContentParamInputImageType.inputImage;
-      default: throw ArgumentError('Unknown InputContentParamInputImageType: $value');
+      case 'input_image':
+        return InputContentParamInputImageType.inputImage;
+      default:
+        throw ArgumentError('Unknown InputContentParamInputImageType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case InputContentParamInputImageType.inputImage: return 'input_image';
+      case InputContentParamInputImageType.inputImage:
+        return 'input_image';
     }
   }
 
@@ -138,14 +157,17 @@ enum InputContentParamInputTextType {
 
   static InputContentParamInputTextType fromJson(String value) {
     switch (value) {
-      case 'input_text': return InputContentParamInputTextType.inputText;
-      default: throw ArgumentError('Unknown InputContentParamInputTextType: $value');
+      case 'input_text':
+        return InputContentParamInputTextType.inputText;
+      default:
+        throw ArgumentError('Unknown InputContentParamInputTextType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case InputContentParamInputTextType.inputText: return 'input_text';
+      case InputContentParamInputTextType.inputText:
+        return 'input_text';
     }
   }
 
@@ -159,14 +181,18 @@ enum InputContentResourceInputImageType {
 
   static InputContentResourceInputImageType fromJson(String value) {
     switch (value) {
-      case 'input_image': return InputContentResourceInputImageType.inputImage;
-      default: throw ArgumentError('Unknown InputContentResourceInputImageType: $value');
+      case 'input_image':
+        return InputContentResourceInputImageType.inputImage;
+      default:
+        throw ArgumentError(
+            'Unknown InputContentResourceInputImageType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case InputContentResourceInputImageType.inputImage: return 'input_image';
+      case InputContentResourceInputImageType.inputImage:
+        return 'input_image';
     }
   }
 
@@ -180,14 +206,18 @@ enum InputContentResourceInputTextType {
 
   static InputContentResourceInputTextType fromJson(String value) {
     switch (value) {
-      case 'input_text': return InputContentResourceInputTextType.inputText;
-      default: throw ArgumentError('Unknown InputContentResourceInputTextType: $value');
+      case 'input_text':
+        return InputContentResourceInputTextType.inputText;
+      default:
+        throw ArgumentError(
+            'Unknown InputContentResourceInputTextType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case InputContentResourceInputTextType.inputText: return 'input_text';
+      case InputContentResourceInputTextType.inputText:
+        return 'input_text';
     }
   }
 
@@ -201,14 +231,17 @@ enum InputFileContentType {
 
   static InputFileContentType fromJson(String value) {
     switch (value) {
-      case 'input_file': return InputFileContentType.inputFile;
-      default: throw ArgumentError('Unknown InputFileContentType: $value');
+      case 'input_file':
+        return InputFileContentType.inputFile;
+      default:
+        throw ArgumentError('Unknown InputFileContentType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case InputFileContentType.inputFile: return 'input_file';
+      case InputFileContentType.inputFile:
+        return 'input_file';
     }
   }
 
@@ -222,14 +255,17 @@ enum InputFileContentParamType {
 
   static InputFileContentParamType fromJson(String value) {
     switch (value) {
-      case 'input_file': return InputFileContentParamType.inputFile;
-      default: throw ArgumentError('Unknown InputFileContentParamType: $value');
+      case 'input_file':
+        return InputFileContentParamType.inputFile;
+      default:
+        throw ArgumentError('Unknown InputFileContentParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case InputFileContentParamType.inputFile: return 'input_file';
+      case InputFileContentParamType.inputFile:
+        return 'input_file';
     }
   }
 
@@ -243,14 +279,17 @@ enum InputImageContentType {
 
   static InputImageContentType fromJson(String value) {
     switch (value) {
-      case 'input_image': return InputImageContentType.inputImage;
-      default: throw ArgumentError('Unknown InputImageContentType: $value');
+      case 'input_image':
+        return InputImageContentType.inputImage;
+      default:
+        throw ArgumentError('Unknown InputImageContentType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case InputImageContentType.inputImage: return 'input_image';
+      case InputImageContentType.inputImage:
+        return 'input_image';
     }
   }
 
@@ -264,14 +303,18 @@ enum InputImageContentParamAutoParamType {
 
   static InputImageContentParamAutoParamType fromJson(String value) {
     switch (value) {
-      case 'input_image': return InputImageContentParamAutoParamType.inputImage;
-      default: throw ArgumentError('Unknown InputImageContentParamAutoParamType: $value');
+      case 'input_image':
+        return InputImageContentParamAutoParamType.inputImage;
+      default:
+        throw ArgumentError(
+            'Unknown InputImageContentParamAutoParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case InputImageContentParamAutoParamType.inputImage: return 'input_image';
+      case InputImageContentParamAutoParamType.inputImage:
+        return 'input_image';
     }
   }
 

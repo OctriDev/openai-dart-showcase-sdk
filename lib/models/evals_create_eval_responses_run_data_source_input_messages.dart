@@ -5,12 +5,17 @@ part of 'evals_create.dart';
 
 // evals_create domain models
 /// Optional object value serialized in the `input_messages` wire field.
-class CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplate implements SdkJsonModel {
+class CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplate
+    implements SdkJsonModel {
   /// The type of input messages. Always `template`.
-  final CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateType type;
+  final CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateType
+      type;
+
   /// A list of chat messages forming the prompt or context. May include variable references to the `item` namespace, ie
   /// {{item.name}}.
-  final List<CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItem> template;
+  final List<
+          CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItem>
+      template;
 
   const CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplate({
     required this.type,
@@ -19,52 +24,70 @@ class CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplate impleme
 
   CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplate Function({
     CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateType type,
-    List<CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItem> template,
+    List<CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItem>
+        template,
   }) get copyWith => _copyWith;
 
   CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplate _copyWith({
     Object? type = sdkOmittedValue,
     Object? template = sdkOmittedValue,
-  }) => CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplate(
-    type: identical(
-      type,
-      sdkOmittedValue,
-    ) ? this.type : type as CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateType,
-    template: identical(
-      template,
-      sdkOmittedValue,
-    )
-      ? this.template
-      : template as List<CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItem>,
-  );
+  }) =>
+      CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplate(
+        type: identical(
+          type,
+          sdkOmittedValue,
+        )
+            ? this.type
+            : type
+                as CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateType,
+        template: identical(
+          template,
+          sdkOmittedValue,
+        )
+            ? this.template
+            : template as List<
+                CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItem>,
+      );
 
-  factory CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplate.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplate(
-    type: sdkRequired<CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateType>(
-      json['type'] != null
-        ? CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    template: sdkRequired<List<CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItem>>(
-      (json['template'] as List?)?.map(
-        (e) => CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItem.fromJson(e)
-      ).toList(),
-      'template',
-    ),
-  ), json);
+  factory CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplate.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplate(
+            type: sdkRequired<
+                CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateType>(
+              json['type'] != null
+                  ? CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            template: sdkRequired<
+                List<
+                    CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItem>>(
+              (json['template'] as List?)
+                  ?.map((e) =>
+                      CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItem
+                          .fromJson(e))
+                  .toList(),
+              'template',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'template': template.map((item) => item.toJson()).toList(),
-  };
+        'type': type.toJson(),
+        'template': template.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// Optional object value serialized in the `input_messages` wire field.
-class CreateEvalResponsesRunDataSourceInputMessagesInputMessagesItemReference implements SdkJsonModel {
+class CreateEvalResponsesRunDataSourceInputMessagesInputMessagesItemReference
+    implements SdkJsonModel {
   /// The type of input messages. Always `item_reference`.
-  final CreateEvalResponsesRunDataSourceInputMessagesInputMessagesItemReferenceType type;
+  final CreateEvalResponsesRunDataSourceInputMessagesInputMessagesItemReferenceType
+      type;
+
   /// A reference to a variable in the `item` namespace. Ie, "item.name"
   final String itemReference;
 
@@ -73,38 +96,53 @@ class CreateEvalResponsesRunDataSourceInputMessagesInputMessagesItemReference im
     required this.itemReference,
   });
 
-  CreateEvalResponsesRunDataSourceInputMessagesInputMessagesItemReference Function({
-    CreateEvalResponsesRunDataSourceInputMessagesInputMessagesItemReferenceType type,
+  CreateEvalResponsesRunDataSourceInputMessagesInputMessagesItemReference
+      Function({
+    CreateEvalResponsesRunDataSourceInputMessagesInputMessagesItemReferenceType
+        type,
     String itemReference,
   }) get copyWith => _copyWith;
 
-  CreateEvalResponsesRunDataSourceInputMessagesInputMessagesItemReference _copyWith({
+  CreateEvalResponsesRunDataSourceInputMessagesInputMessagesItemReference
+      _copyWith({
     Object? type = sdkOmittedValue,
     Object? itemReference = sdkOmittedValue,
-  }) => CreateEvalResponsesRunDataSourceInputMessagesInputMessagesItemReference(
-    type: identical(
-      type,
-      sdkOmittedValue,
-    ) ? this.type : type as CreateEvalResponsesRunDataSourceInputMessagesInputMessagesItemReferenceType,
-    itemReference: identical(itemReference, sdkOmittedValue) ? this.itemReference : itemReference as String,
-  );
+  }) =>
+          CreateEvalResponsesRunDataSourceInputMessagesInputMessagesItemReference(
+            type: identical(
+              type,
+              sdkOmittedValue,
+            )
+                ? this.type
+                : type
+                    as CreateEvalResponsesRunDataSourceInputMessagesInputMessagesItemReferenceType,
+            itemReference: identical(itemReference, sdkOmittedValue)
+                ? this.itemReference
+                : itemReference as String,
+          );
 
-  factory CreateEvalResponsesRunDataSourceInputMessagesInputMessagesItemReference.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateEvalResponsesRunDataSourceInputMessagesInputMessagesItemReference(
-    type: sdkRequired<CreateEvalResponsesRunDataSourceInputMessagesInputMessagesItemReferenceType>(
-      json['type'] != null
-        ? CreateEvalResponsesRunDataSourceInputMessagesInputMessagesItemReferenceType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    itemReference: sdkRequired<String>(json['item_reference'] as String?, 'item_reference'),
-  ), json);
+  factory CreateEvalResponsesRunDataSourceInputMessagesInputMessagesItemReference.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateEvalResponsesRunDataSourceInputMessagesInputMessagesItemReference(
+            type: sdkRequired<
+                CreateEvalResponsesRunDataSourceInputMessagesInputMessagesItemReferenceType>(
+              json['type'] != null
+                  ? CreateEvalResponsesRunDataSourceInputMessagesInputMessagesItemReferenceType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            itemReference: sdkRequired<String>(
+                json['item_reference'] as String?, 'item_reference'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'item_reference': itemReference,
-  };
+        'type': type.toJson(),
+        'item_reference': itemReference,
+      };
 }
 
 sealed class CreateEvalResponsesRunDataSourceInputMessages extends SdkUnion {
@@ -112,42 +150,52 @@ sealed class CreateEvalResponsesRunDataSourceInputMessages extends SdkUnion {
   factory CreateEvalResponsesRunDataSourceInputMessages.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       try {
-        final value = CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplate.fromJson(json);
+        final value =
+            CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplate
+                .fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
           return CreateEvalResponsesRunDataSourceInputMessagesTemplate(value);
         }
       } catch (_) {}
       try {
-        final value = CreateEvalResponsesRunDataSourceInputMessagesInputMessagesItemReference.fromJson(json);
+        final value =
+            CreateEvalResponsesRunDataSourceInputMessagesInputMessagesItemReference
+                .fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return CreateEvalResponsesRunDataSourceInputMessagesItemReference(value);
+          return CreateEvalResponsesRunDataSourceInputMessagesItemReference(
+              value);
         }
       } catch (_) {}
     }
     try {
       return CreateEvalResponsesRunDataSourceInputMessagesTemplate(
-        CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplate.fromJson(json as Map<String, dynamic>)
-      );
+          CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplate
+              .fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return CreateEvalResponsesRunDataSourceInputMessagesItemReference(
-        CreateEvalResponsesRunDataSourceInputMessagesInputMessagesItemReference.fromJson(json as Map<String, dynamic>)
-      );
+          CreateEvalResponsesRunDataSourceInputMessagesInputMessagesItemReference
+              .fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    throw FormatException("No variant matched for CreateEvalResponsesRunDataSourceInputMessages");
+    throw FormatException(
+        "No variant matched for CreateEvalResponsesRunDataSourceInputMessages");
   }
 }
 
 final class CreateEvalResponsesRunDataSourceInputMessagesTemplate
-  extends CreateEvalResponsesRunDataSourceInputMessages {
-  final CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplate value;
+    extends CreateEvalResponsesRunDataSourceInputMessages {
+  final CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplate
+      value;
   const CreateEvalResponsesRunDataSourceInputMessagesTemplate(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class CreateEvalResponsesRunDataSourceInputMessagesItemReference
-  extends CreateEvalResponsesRunDataSourceInputMessages {
-  final CreateEvalResponsesRunDataSourceInputMessagesInputMessagesItemReference value;
+    extends CreateEvalResponsesRunDataSourceInputMessages {
+  final CreateEvalResponsesRunDataSourceInputMessagesInputMessagesItemReference
+      value;
   const CreateEvalResponsesRunDataSourceInputMessagesItemReference(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

@@ -6,107 +6,125 @@ part of 'inline.dart';
 // Inline operation models
 /// Always `safety.deactivation_issued`.
 final class WebhookSafetyDeactivationIssuedType {
-
   final String value;
 
   const WebhookSafetyDeactivationIssuedType._(this.value);
 
-  factory WebhookSafetyDeactivationIssuedType.fromJson(String value) => WebhookSafetyDeactivationIssuedType._(value);
+  factory WebhookSafetyDeactivationIssuedType.fromJson(String value) =>
+      WebhookSafetyDeactivationIssuedType._(value);
 
-  static const safetyDeactivationIssued = WebhookSafetyDeactivationIssuedType._('safety.deactivation_issued');
+  static const safetyDeactivationIssued =
+      WebhookSafetyDeactivationIssuedType._('safety.deactivation_issued');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookSafetyDeactivationIssuedType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookSafetyDeactivationIssuedType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Always `event`.
 final class WebhookSafetyOrgAlertCreatedObject {
-
   final String value;
 
   const WebhookSafetyOrgAlertCreatedObject._(this.value);
 
-  factory WebhookSafetyOrgAlertCreatedObject.fromJson(String value) => WebhookSafetyOrgAlertCreatedObject._(value);
+  factory WebhookSafetyOrgAlertCreatedObject.fromJson(String value) =>
+      WebhookSafetyOrgAlertCreatedObject._(value);
 
   static const event = WebhookSafetyOrgAlertCreatedObject._('event');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookSafetyOrgAlertCreatedObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookSafetyOrgAlertCreatedObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Always `safety.org_alert.created`.
 final class WebhookSafetyOrgAlertCreatedType {
-
   final String value;
 
   const WebhookSafetyOrgAlertCreatedType._(this.value);
 
-  factory WebhookSafetyOrgAlertCreatedType.fromJson(String value) => WebhookSafetyOrgAlertCreatedType._(value);
+  factory WebhookSafetyOrgAlertCreatedType.fromJson(String value) =>
+      WebhookSafetyOrgAlertCreatedType._(value);
 
-  static const safetyOrgAlertCreated = WebhookSafetyOrgAlertCreatedType._('safety.org_alert.created');
+  static const safetyOrgAlertCreated =
+      WebhookSafetyOrgAlertCreatedType._('safety.org_alert.created');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookSafetyOrgAlertCreatedType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookSafetyOrgAlertCreatedType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Always `event`.
 final class WebhookSafetyWarningIssuedObject {
-
   final String value;
 
   const WebhookSafetyWarningIssuedObject._(this.value);
 
-  factory WebhookSafetyWarningIssuedObject.fromJson(String value) => WebhookSafetyWarningIssuedObject._(value);
+  factory WebhookSafetyWarningIssuedObject.fromJson(String value) =>
+      WebhookSafetyWarningIssuedObject._(value);
 
   static const event = WebhookSafetyWarningIssuedObject._('event');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookSafetyWarningIssuedObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookSafetyWarningIssuedObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Always `safety.warning_issued`.
 final class WebhookSafetyWarningIssuedType {
-
   final String value;
 
   const WebhookSafetyWarningIssuedType._(this.value);
 
-  factory WebhookSafetyWarningIssuedType.fromJson(String value) => WebhookSafetyWarningIssuedType._(value);
+  factory WebhookSafetyWarningIssuedType.fromJson(String value) =>
+      WebhookSafetyWarningIssuedType._(value);
 
-  static const safetyWarningIssued = WebhookSafetyWarningIssuedType._('safety.warning_issued');
+  static const safetyWarningIssued =
+      WebhookSafetyWarningIssuedType._('safety.warning_issued');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookSafetyWarningIssuedType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookSafetyWarningIssuedType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The action type.
@@ -115,14 +133,17 @@ enum WebSearchActionFindType {
 
   static WebSearchActionFindType fromJson(String value) {
     switch (value) {
-      case 'find_in_page': return WebSearchActionFindType.findInPage;
-      default: throw ArgumentError('Unknown WebSearchActionFindType: $value');
+      case 'find_in_page':
+        return WebSearchActionFindType.findInPage;
+      default:
+        throw ArgumentError('Unknown WebSearchActionFindType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case WebSearchActionFindType.findInPage: return 'find_in_page';
+      case WebSearchActionFindType.findInPage:
+        return 'find_in_page';
     }
   }
 
@@ -136,14 +157,17 @@ enum WebSearchActionOpenPageType {
 
   static WebSearchActionOpenPageType fromJson(String value) {
     switch (value) {
-      case 'open_page': return WebSearchActionOpenPageType.openPage;
-      default: throw ArgumentError('Unknown WebSearchActionOpenPageType: $value');
+      case 'open_page':
+        return WebSearchActionOpenPageType.openPage;
+      default:
+        throw ArgumentError('Unknown WebSearchActionOpenPageType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case WebSearchActionOpenPageType.openPage: return 'open_page';
+      case WebSearchActionOpenPageType.openPage:
+        return 'open_page';
     }
   }
 
@@ -157,14 +181,18 @@ enum WebSearchActionResourceFindInPageType {
 
   static WebSearchActionResourceFindInPageType fromJson(String value) {
     switch (value) {
-      case 'find_in_page': return WebSearchActionResourceFindInPageType.findInPage;
-      default: throw ArgumentError('Unknown WebSearchActionResourceFindInPageType: $value');
+      case 'find_in_page':
+        return WebSearchActionResourceFindInPageType.findInPage;
+      default:
+        throw ArgumentError(
+            'Unknown WebSearchActionResourceFindInPageType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case WebSearchActionResourceFindInPageType.findInPage: return 'find_in_page';
+      case WebSearchActionResourceFindInPageType.findInPage:
+        return 'find_in_page';
     }
   }
 
@@ -178,14 +206,18 @@ enum WebSearchActionResourceOpenPageType {
 
   static WebSearchActionResourceOpenPageType fromJson(String value) {
     switch (value) {
-      case 'open_page': return WebSearchActionResourceOpenPageType.openPage;
-      default: throw ArgumentError('Unknown WebSearchActionResourceOpenPageType: $value');
+      case 'open_page':
+        return WebSearchActionResourceOpenPageType.openPage;
+      default:
+        throw ArgumentError(
+            'Unknown WebSearchActionResourceOpenPageType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case WebSearchActionResourceOpenPageType.openPage: return 'open_page';
+      case WebSearchActionResourceOpenPageType.openPage:
+        return 'open_page';
     }
   }
 
@@ -199,14 +231,17 @@ enum WebSearchActionResourceOtherType {
 
   static WebSearchActionResourceOtherType fromJson(String value) {
     switch (value) {
-      case 'other': return WebSearchActionResourceOtherType.other;
-      default: throw ArgumentError('Unknown WebSearchActionResourceOtherType: $value');
+      case 'other':
+        return WebSearchActionResourceOtherType.other;
+      default:
+        throw ArgumentError('Unknown WebSearchActionResourceOtherType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case WebSearchActionResourceOtherType.other: return 'other';
+      case WebSearchActionResourceOtherType.other:
+        return 'other';
     }
   }
 
@@ -220,14 +255,18 @@ enum WebSearchActionResourceSearchType {
 
   static WebSearchActionResourceSearchType fromJson(String value) {
     switch (value) {
-      case 'search': return WebSearchActionResourceSearchType.search;
-      default: throw ArgumentError('Unknown WebSearchActionResourceSearchType: $value');
+      case 'search':
+        return WebSearchActionResourceSearchType.search;
+      default:
+        throw ArgumentError(
+            'Unknown WebSearchActionResourceSearchType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case WebSearchActionResourceSearchType.search: return 'search';
+      case WebSearchActionResourceSearchType.search:
+        return 'search';
     }
   }
 
@@ -237,23 +276,26 @@ enum WebSearchActionResourceSearchType {
 
 /// The type of source. Always `url`.
 final class WebSearchActionSearchSourcesItemType {
-
   final String value;
 
   const WebSearchActionSearchSourcesItemType._(this.value);
 
-  factory WebSearchActionSearchSourcesItemType.fromJson(String value) => WebSearchActionSearchSourcesItemType._(value);
+  factory WebSearchActionSearchSourcesItemType.fromJson(String value) =>
+      WebSearchActionSearchSourcesItemType._(value);
 
   static const url = WebSearchActionSearchSourcesItemType._('url');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebSearchActionSearchSourcesItemType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebSearchActionSearchSourcesItemType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The action type.
@@ -262,14 +304,17 @@ enum WebSearchActionSearchType {
 
   static WebSearchActionSearchType fromJson(String value) {
     switch (value) {
-      case 'search': return WebSearchActionSearchType.search;
-      default: throw ArgumentError('Unknown WebSearchActionSearchType: $value');
+      case 'search':
+        return WebSearchActionSearchType.search;
+      default:
+        throw ArgumentError('Unknown WebSearchActionSearchType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case WebSearchActionSearchType.search: return 'search';
+      case WebSearchActionSearchType.search:
+        return 'search';
     }
   }
 

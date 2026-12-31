@@ -5,22 +5,30 @@ part of 'responses_responses.dart';
 
 // responses_responses domain models
 /// Emitted when a reasoning summary part is completed.
-class ResponsesServerEventResponseReasoningSummaryPartWsDone implements SdkJsonModel {
+class ResponsesServerEventResponseReasoningSummaryPartWsDone
+    implements SdkJsonModel {
   /// The type of the event. Always `response.reasoning_summary_part.done`.
   final ResponseReasoningSummaryPartDoneEventType type;
+
   /// The ID of the item this summary part is associated with.
   final String itemId;
+
   /// The index of the output item this summary part is associated with.
   final int outputIndex;
+
   /// The index of the summary part within the reasoning summary.
   final int summaryIndex;
+
   /// The completion status of the summary part. Omitted when the part completed
   /// normally and set to `incomplete` when generation was interrupted.
   final ResponseReasoningSummaryPartDoneEventStatus? status;
+
   /// The sequence number of this event.
   final int sequenceNumber;
+
   /// The completed summary part.
   final ResponseReasoningSummaryPartDoneEventPart part;
+
   /// The WebSocket lane that emitted this event. This field is present
   /// when the originating `response.create` event supplied a
   /// `stream_id`.
@@ -57,61 +65,99 @@ class ResponsesServerEventResponseReasoningSummaryPartWsDone implements SdkJsonM
     Object? sequenceNumber = sdkOmittedValue,
     Object? part = sdkOmittedValue,
     Object? streamId = sdkOmittedValue,
-  }) => ResponsesServerEventResponseReasoningSummaryPartWsDone(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseReasoningSummaryPartDoneEventType,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    summaryIndex: identical(summaryIndex, sdkOmittedValue) ? this.summaryIndex : summaryIndex as int,
-    status: identical(status, sdkOmittedValue) ? this.status : status as ResponseReasoningSummaryPartDoneEventStatus?,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-    part: identical(part, sdkOmittedValue) ? this.part : part as ResponseReasoningSummaryPartDoneEventPart,
-    streamId: identical(streamId, sdkOmittedValue) ? this.streamId : streamId as String?,
-  );
+  }) =>
+      ResponsesServerEventResponseReasoningSummaryPartWsDone(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseReasoningSummaryPartDoneEventType,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        summaryIndex: identical(summaryIndex, sdkOmittedValue)
+            ? this.summaryIndex
+            : summaryIndex as int,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as ResponseReasoningSummaryPartDoneEventStatus?,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+        part: identical(part, sdkOmittedValue)
+            ? this.part
+            : part as ResponseReasoningSummaryPartDoneEventPart,
+        streamId: identical(streamId, sdkOmittedValue)
+            ? this.streamId
+            : streamId as String?,
+      );
 
-  factory ResponsesServerEventResponseReasoningSummaryPartWsDone.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponsesServerEventResponseReasoningSummaryPartWsDone(
-    type: sdkRequired<ResponseReasoningSummaryPartDoneEventType>(
-      json['type'] != null ? ResponseReasoningSummaryPartDoneEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    summaryIndex: sdkRequired<int>((json['summary_index'] as num?)?.toInt(), 'summary_index'),
-    status: json['status'] != null
-      ? ResponseReasoningSummaryPartDoneEventStatus.fromJson(json['status'] as String)
-      : null,
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-    part: sdkRequired<ResponseReasoningSummaryPartDoneEventPart>(json['part'] != null ? ResponseReasoningSummaryPartDoneEventPart.fromJson(json['part'] as Map<String, dynamic>) : null, 'part'),
-    streamId: json['stream_id'] as String?,
-  ), json);
+  factory ResponsesServerEventResponseReasoningSummaryPartWsDone.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponsesServerEventResponseReasoningSummaryPartWsDone(
+            type: sdkRequired<ResponseReasoningSummaryPartDoneEventType>(
+              json['type'] != null
+                  ? ResponseReasoningSummaryPartDoneEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            summaryIndex: sdkRequired<int>(
+                (json['summary_index'] as num?)?.toInt(), 'summary_index'),
+            status: json['status'] != null
+                ? ResponseReasoningSummaryPartDoneEventStatus.fromJson(
+                    json['status'] as String)
+                : null,
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+            part: sdkRequired<ResponseReasoningSummaryPartDoneEventPart>(
+                json['part'] != null
+                    ? ResponseReasoningSummaryPartDoneEventPart.fromJson(
+                        json['part'] as Map<String, dynamic>)
+                    : null,
+                'part'),
+            streamId: json['stream_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'item_id': itemId,
-    'output_index': outputIndex,
-    'summary_index': summaryIndex,
-    if (status case final value?) 'status': value.toJson(),
-    'sequence_number': sequenceNumber,
-    'part': part.toJson(),
-    if (streamId case final value?) 'stream_id': value,
-  };
+        'type': type.toJson(),
+        'item_id': itemId,
+        'output_index': outputIndex,
+        'summary_index': summaryIndex,
+        if (status case final value?) 'status': value.toJson(),
+        'sequence_number': sequenceNumber,
+        'part': part.toJson(),
+        if (streamId case final value?) 'stream_id': value,
+      };
 }
 
 /// Emitted when a delta is added to a reasoning summary text.
-class ResponsesServerEventResponseReasoningSummaryTextWsDelta implements SdkJsonModel {
+class ResponsesServerEventResponseReasoningSummaryTextWsDelta
+    implements SdkJsonModel {
   /// The type of the event. Always `response.reasoning_summary_text.delta`.
   final ResponseReasoningSummaryTextDeltaEventType type;
+
   /// The ID of the item this summary text delta is associated with.
   final String itemId;
+
   /// The index of the output item this summary text delta is associated with.
   final int outputIndex;
+
   /// The index of the summary part within the reasoning summary.
   final int summaryIndex;
+
   /// The text delta that was added to the summary.
   final String delta;
+
   /// The sequence number of this event.
   final int sequenceNumber;
+
   /// The WebSocket lane that emitted this event. This field is present
   /// when the originating `response.create` event supplied a
   /// `stream_id`.
@@ -145,56 +191,84 @@ class ResponsesServerEventResponseReasoningSummaryTextWsDelta implements SdkJson
     Object? delta = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
     Object? streamId = sdkOmittedValue,
-  }) => ResponsesServerEventResponseReasoningSummaryTextWsDelta(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseReasoningSummaryTextDeltaEventType,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    summaryIndex: identical(summaryIndex, sdkOmittedValue) ? this.summaryIndex : summaryIndex as int,
-    delta: identical(delta, sdkOmittedValue) ? this.delta : delta as String,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-    streamId: identical(streamId, sdkOmittedValue) ? this.streamId : streamId as String?,
-  );
+  }) =>
+      ResponsesServerEventResponseReasoningSummaryTextWsDelta(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseReasoningSummaryTextDeltaEventType,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        summaryIndex: identical(summaryIndex, sdkOmittedValue)
+            ? this.summaryIndex
+            : summaryIndex as int,
+        delta: identical(delta, sdkOmittedValue) ? this.delta : delta as String,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+        streamId: identical(streamId, sdkOmittedValue)
+            ? this.streamId
+            : streamId as String?,
+      );
 
-  factory ResponsesServerEventResponseReasoningSummaryTextWsDelta.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponsesServerEventResponseReasoningSummaryTextWsDelta(
-    type: sdkRequired<ResponseReasoningSummaryTextDeltaEventType>(
-      json['type'] != null ? ResponseReasoningSummaryTextDeltaEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    summaryIndex: sdkRequired<int>((json['summary_index'] as num?)?.toInt(), 'summary_index'),
-    delta: sdkRequired<String>(json['delta'] as String?, 'delta'),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-    streamId: json['stream_id'] as String?,
-  ), json);
+  factory ResponsesServerEventResponseReasoningSummaryTextWsDelta.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponsesServerEventResponseReasoningSummaryTextWsDelta(
+            type: sdkRequired<ResponseReasoningSummaryTextDeltaEventType>(
+              json['type'] != null
+                  ? ResponseReasoningSummaryTextDeltaEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            summaryIndex: sdkRequired<int>(
+                (json['summary_index'] as num?)?.toInt(), 'summary_index'),
+            delta: sdkRequired<String>(json['delta'] as String?, 'delta'),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+            streamId: json['stream_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'item_id': itemId,
-    'output_index': outputIndex,
-    'summary_index': summaryIndex,
-    'delta': delta,
-    'sequence_number': sequenceNumber,
-    if (streamId case final value?) 'stream_id': value,
-  };
+        'type': type.toJson(),
+        'item_id': itemId,
+        'output_index': outputIndex,
+        'summary_index': summaryIndex,
+        'delta': delta,
+        'sequence_number': sequenceNumber,
+        if (streamId case final value?) 'stream_id': value,
+      };
 }
 
 /// Emitted when a reasoning summary text is completed.
-class ResponsesServerEventResponseReasoningSummaryTextWsDone implements SdkJsonModel {
+class ResponsesServerEventResponseReasoningSummaryTextWsDone
+    implements SdkJsonModel {
   /// The type of the event. Always `response.reasoning_summary_text.done`.
   final ResponseReasoningSummaryTextDoneEventType type;
+
   /// The ID of the item this summary text is associated with.
   final String itemId;
+
   /// The index of the output item this summary text is associated with.
   final int outputIndex;
+
   /// The index of the summary part within the reasoning summary.
   final int summaryIndex;
+
   /// The full text of the completed reasoning summary.
   final String text;
+
   /// The sequence number of this event.
   final int sequenceNumber;
+
   /// The WebSocket lane that emitted this event. This field is present
   /// when the originating `response.create` event supplied a
   /// `stream_id`.
@@ -228,56 +302,83 @@ class ResponsesServerEventResponseReasoningSummaryTextWsDone implements SdkJsonM
     Object? text = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
     Object? streamId = sdkOmittedValue,
-  }) => ResponsesServerEventResponseReasoningSummaryTextWsDone(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseReasoningSummaryTextDoneEventType,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    summaryIndex: identical(summaryIndex, sdkOmittedValue) ? this.summaryIndex : summaryIndex as int,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-    streamId: identical(streamId, sdkOmittedValue) ? this.streamId : streamId as String?,
-  );
+  }) =>
+      ResponsesServerEventResponseReasoningSummaryTextWsDone(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseReasoningSummaryTextDoneEventType,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        summaryIndex: identical(summaryIndex, sdkOmittedValue)
+            ? this.summaryIndex
+            : summaryIndex as int,
+        text: identical(text, sdkOmittedValue) ? this.text : text as String,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+        streamId: identical(streamId, sdkOmittedValue)
+            ? this.streamId
+            : streamId as String?,
+      );
 
-  factory ResponsesServerEventResponseReasoningSummaryTextWsDone.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponsesServerEventResponseReasoningSummaryTextWsDone(
-    type: sdkRequired<ResponseReasoningSummaryTextDoneEventType>(
-      json['type'] != null ? ResponseReasoningSummaryTextDoneEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    summaryIndex: sdkRequired<int>((json['summary_index'] as num?)?.toInt(), 'summary_index'),
-    text: sdkRequired<String>(json['text'] as String?, 'text'),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-    streamId: json['stream_id'] as String?,
-  ), json);
+  factory ResponsesServerEventResponseReasoningSummaryTextWsDone.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponsesServerEventResponseReasoningSummaryTextWsDone(
+            type: sdkRequired<ResponseReasoningSummaryTextDoneEventType>(
+              json['type'] != null
+                  ? ResponseReasoningSummaryTextDoneEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            summaryIndex: sdkRequired<int>(
+                (json['summary_index'] as num?)?.toInt(), 'summary_index'),
+            text: sdkRequired<String>(json['text'] as String?, 'text'),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+            streamId: json['stream_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'item_id': itemId,
-    'output_index': outputIndex,
-    'summary_index': summaryIndex,
-    'text': text,
-    'sequence_number': sequenceNumber,
-    if (streamId case final value?) 'stream_id': value,
-  };
+        'type': type.toJson(),
+        'item_id': itemId,
+        'output_index': outputIndex,
+        'summary_index': summaryIndex,
+        'text': text,
+        'sequence_number': sequenceNumber,
+        if (streamId case final value?) 'stream_id': value,
+      };
 }
 
 /// Emitted when a delta is added to a reasoning text.
 class ResponsesServerEventResponseReasoningTextWsDelta implements SdkJsonModel {
   /// The type of the event. Always `response.reasoning_text.delta`.
   final ResponseReasoningTextDeltaEventType type;
+
   /// The ID of the item this reasoning text delta is associated with.
   final String itemId;
+
   /// The index of the output item this reasoning text delta is associated with.
   final int outputIndex;
+
   /// The index of the reasoning content part this delta is associated with.
   final int contentIndex;
+
   /// The text delta that was added to the reasoning content.
   final String delta;
+
   /// The sequence number of this event.
   final int sequenceNumber;
+
   /// The WebSocket lane that emitted this event. This field is present
   /// when the originating `response.create` event supplied a
   /// `stream_id`.
@@ -311,56 +412,83 @@ class ResponsesServerEventResponseReasoningTextWsDelta implements SdkJsonModel {
     Object? delta = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
     Object? streamId = sdkOmittedValue,
-  }) => ResponsesServerEventResponseReasoningTextWsDelta(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseReasoningTextDeltaEventType,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    contentIndex: identical(contentIndex, sdkOmittedValue) ? this.contentIndex : contentIndex as int,
-    delta: identical(delta, sdkOmittedValue) ? this.delta : delta as String,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-    streamId: identical(streamId, sdkOmittedValue) ? this.streamId : streamId as String?,
-  );
+  }) =>
+      ResponsesServerEventResponseReasoningTextWsDelta(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseReasoningTextDeltaEventType,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        contentIndex: identical(contentIndex, sdkOmittedValue)
+            ? this.contentIndex
+            : contentIndex as int,
+        delta: identical(delta, sdkOmittedValue) ? this.delta : delta as String,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+        streamId: identical(streamId, sdkOmittedValue)
+            ? this.streamId
+            : streamId as String?,
+      );
 
-  factory ResponsesServerEventResponseReasoningTextWsDelta.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponsesServerEventResponseReasoningTextWsDelta(
-    type: sdkRequired<ResponseReasoningTextDeltaEventType>(
-      json['type'] != null ? ResponseReasoningTextDeltaEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    contentIndex: sdkRequired<int>((json['content_index'] as num?)?.toInt(), 'content_index'),
-    delta: sdkRequired<String>(json['delta'] as String?, 'delta'),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-    streamId: json['stream_id'] as String?,
-  ), json);
+  factory ResponsesServerEventResponseReasoningTextWsDelta.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponsesServerEventResponseReasoningTextWsDelta(
+            type: sdkRequired<ResponseReasoningTextDeltaEventType>(
+              json['type'] != null
+                  ? ResponseReasoningTextDeltaEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            contentIndex: sdkRequired<int>(
+                (json['content_index'] as num?)?.toInt(), 'content_index'),
+            delta: sdkRequired<String>(json['delta'] as String?, 'delta'),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+            streamId: json['stream_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'item_id': itemId,
-    'output_index': outputIndex,
-    'content_index': contentIndex,
-    'delta': delta,
-    'sequence_number': sequenceNumber,
-    if (streamId case final value?) 'stream_id': value,
-  };
+        'type': type.toJson(),
+        'item_id': itemId,
+        'output_index': outputIndex,
+        'content_index': contentIndex,
+        'delta': delta,
+        'sequence_number': sequenceNumber,
+        if (streamId case final value?) 'stream_id': value,
+      };
 }
 
 /// Emitted when a reasoning text is completed.
 class ResponsesServerEventResponseReasoningTextWsDone implements SdkJsonModel {
   /// The type of the event. Always `response.reasoning_text.done`.
   final ResponseReasoningTextDoneEventType type;
+
   /// The ID of the item this reasoning text is associated with.
   final String itemId;
+
   /// The index of the output item this reasoning text is associated with.
   final int outputIndex;
+
   /// The index of the reasoning content part.
   final int contentIndex;
+
   /// The full text of the completed reasoning content.
   final String text;
+
   /// The sequence number of this event.
   final int sequenceNumber;
+
   /// The WebSocket lane that emitted this event. This field is present
   /// when the originating `response.create` event supplied a
   /// `stream_id`.
@@ -394,38 +522,59 @@ class ResponsesServerEventResponseReasoningTextWsDone implements SdkJsonModel {
     Object? text = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
     Object? streamId = sdkOmittedValue,
-  }) => ResponsesServerEventResponseReasoningTextWsDone(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseReasoningTextDoneEventType,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    contentIndex: identical(contentIndex, sdkOmittedValue) ? this.contentIndex : contentIndex as int,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-    streamId: identical(streamId, sdkOmittedValue) ? this.streamId : streamId as String?,
-  );
+  }) =>
+      ResponsesServerEventResponseReasoningTextWsDone(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseReasoningTextDoneEventType,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        contentIndex: identical(contentIndex, sdkOmittedValue)
+            ? this.contentIndex
+            : contentIndex as int,
+        text: identical(text, sdkOmittedValue) ? this.text : text as String,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+        streamId: identical(streamId, sdkOmittedValue)
+            ? this.streamId
+            : streamId as String?,
+      );
 
-  factory ResponsesServerEventResponseReasoningTextWsDone.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponsesServerEventResponseReasoningTextWsDone(
-    type: sdkRequired<ResponseReasoningTextDoneEventType>(
-      json['type'] != null ? ResponseReasoningTextDoneEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    contentIndex: sdkRequired<int>((json['content_index'] as num?)?.toInt(), 'content_index'),
-    text: sdkRequired<String>(json['text'] as String?, 'text'),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-    streamId: json['stream_id'] as String?,
-  ), json);
+  factory ResponsesServerEventResponseReasoningTextWsDone.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponsesServerEventResponseReasoningTextWsDone(
+            type: sdkRequired<ResponseReasoningTextDoneEventType>(
+              json['type'] != null
+                  ? ResponseReasoningTextDoneEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            contentIndex: sdkRequired<int>(
+                (json['content_index'] as num?)?.toInt(), 'content_index'),
+            text: sdkRequired<String>(json['text'] as String?, 'text'),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+            streamId: json['stream_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'item_id': itemId,
-    'output_index': outputIndex,
-    'content_index': contentIndex,
-    'text': text,
-    'sequence_number': sequenceNumber,
-    if (streamId case final value?) 'stream_id': value,
-  };
+        'type': type.toJson(),
+        'item_id': itemId,
+        'output_index': outputIndex,
+        'content_index': contentIndex,
+        'text': text,
+        'sequence_number': sequenceNumber,
+        if (streamId case final value?) 'stream_id': value,
+      };
 }

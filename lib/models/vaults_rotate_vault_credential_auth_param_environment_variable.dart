@@ -6,14 +6,17 @@ part of 'vaults_rotate.dart';
 // vaults_rotate domain models
 /// Replace the secret for an OpenAI-hosted environment credential. The environment variable name and networking
 /// configuration remain unchanged.
-class RotateVaultCredentialAuthParamEnvironmentVariable implements SdkJsonModel {
+class RotateVaultCredentialAuthParamEnvironmentVariable
+    implements SdkJsonModel {
   /// The type of the object. Always `environment_variable`.
   final RotateVaultCredentialAuthParamEnvironmentVariableType type;
+
   /// The write-only replacement secret. Never returned in credential resources or supplied directly to sandbox code.
   /// Must be nonempty and must not contain carriage returns, newlines, or NUL bytes.
   final String secretValue;
 
-  const RotateVaultCredentialAuthParamEnvironmentVariable({required this.type, required this.secretValue});
+  const RotateVaultCredentialAuthParamEnvironmentVariable(
+      {required this.type, required this.secretValue});
 
   RotateVaultCredentialAuthParamEnvironmentVariable Function({
     RotateVaultCredentialAuthParamEnvironmentVariableType type,
@@ -23,25 +26,36 @@ class RotateVaultCredentialAuthParamEnvironmentVariable implements SdkJsonModel 
   RotateVaultCredentialAuthParamEnvironmentVariable _copyWith({
     Object? type = sdkOmittedValue,
     Object? secretValue = sdkOmittedValue,
-  }) => RotateVaultCredentialAuthParamEnvironmentVariable(
-    type: identical(type, sdkOmittedValue) ? this.type : type as RotateVaultCredentialAuthParamEnvironmentVariableType,
-    secretValue: identical(secretValue, sdkOmittedValue) ? this.secretValue : secretValue as String,
-  );
+  }) =>
+      RotateVaultCredentialAuthParamEnvironmentVariable(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RotateVaultCredentialAuthParamEnvironmentVariableType,
+        secretValue: identical(secretValue, sdkOmittedValue)
+            ? this.secretValue
+            : secretValue as String,
+      );
 
-  factory RotateVaultCredentialAuthParamEnvironmentVariable.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RotateVaultCredentialAuthParamEnvironmentVariable(
-    type: sdkRequired<RotateVaultCredentialAuthParamEnvironmentVariableType>(
-      json['type'] != null
-        ? RotateVaultCredentialAuthParamEnvironmentVariableType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    secretValue: sdkRequired<String>(json['secret_value'] as String?, 'secret_value'),
-  ), json);
+  factory RotateVaultCredentialAuthParamEnvironmentVariable.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RotateVaultCredentialAuthParamEnvironmentVariable(
+            type: sdkRequired<
+                RotateVaultCredentialAuthParamEnvironmentVariableType>(
+              json['type'] != null
+                  ? RotateVaultCredentialAuthParamEnvironmentVariableType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            secretValue: sdkRequired<String>(
+                json['secret_value'] as String?, 'secret_value'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'secret_value': secretValue,
-  };
+        'type': type.toJson(),
+        'secret_value': secretValue,
+      };
 }

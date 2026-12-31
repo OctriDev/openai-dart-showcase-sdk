@@ -10,14 +10,18 @@ enum LiveSessionAudioFormatPCMUParamType {
 
   static LiveSessionAudioFormatPCMUParamType fromJson(String value) {
     switch (value) {
-      case 'audio/pcmu': return LiveSessionAudioFormatPCMUParamType.audioPcmu;
-      default: throw ArgumentError('Unknown LiveSessionAudioFormatPCMUParamType: $value');
+      case 'audio/pcmu':
+        return LiveSessionAudioFormatPCMUParamType.audioPcmu;
+      default:
+        throw ArgumentError(
+            'Unknown LiveSessionAudioFormatPCMUParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveSessionAudioFormatPCMUParamType.audioPcmu: return 'audio/pcmu';
+      case LiveSessionAudioFormatPCMUParamType.audioPcmu:
+        return 'audio/pcmu';
     }
   }
 
@@ -29,12 +33,12 @@ enum LiveSessionAudioFormatPCMUParamType {
 /// duration limit, `content` for a safety filter, `remote_hangup` for a graceful remote disconnect, or
 /// `connection_lost` for an unexpected primary or upstream disconnection.
 final class LiveSessionClosedReason {
-
   final String value;
 
   const LiveSessionClosedReason._(this.value);
 
-  factory LiveSessionClosedReason.fromJson(String value) => LiveSessionClosedReason._(value);
+  factory LiveSessionClosedReason.fromJson(String value) =>
+      LiveSessionClosedReason._(value);
 
   static const closeRequested = LiveSessionClosedReason._('close_requested');
   static const expired = LiveSessionClosedReason._('expired');
@@ -44,12 +48,15 @@ final class LiveSessionClosedReason {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is LiveSessionClosedReason && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is LiveSessionClosedReason && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The event type, always `session.closed`.
@@ -58,14 +65,17 @@ enum LiveSessionClosedType {
 
   static LiveSessionClosedType fromJson(String value) {
     switch (value) {
-      case 'session.closed': return LiveSessionClosedType.sessionClosed;
-      default: throw ArgumentError('Unknown LiveSessionClosedType: $value');
+      case 'session.closed':
+        return LiveSessionClosedType.sessionClosed;
+      default:
+        throw ArgumentError('Unknown LiveSessionClosedType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveSessionClosedType.sessionClosed: return 'session.closed';
+      case LiveSessionClosedType.sessionClosed:
+        return 'session.closed';
     }
   }
 
@@ -79,14 +89,17 @@ enum LiveSessionCloseParamType {
 
   static LiveSessionCloseParamType fromJson(String value) {
     switch (value) {
-      case 'session.close': return LiveSessionCloseParamType.sessionClose;
-      default: throw ArgumentError('Unknown LiveSessionCloseParamType: $value');
+      case 'session.close':
+        return LiveSessionCloseParamType.sessionClose;
+      default:
+        throw ArgumentError('Unknown LiveSessionCloseParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveSessionCloseParamType.sessionClose: return 'session.close';
+      case LiveSessionCloseParamType.sessionClose:
+        return 'session.close';
     }
   }
 
@@ -100,14 +113,18 @@ enum LiveSessionCreateResponseTransportSipType {
 
   static LiveSessionCreateResponseTransportSipType fromJson(String value) {
     switch (value) {
-      case 'sip': return LiveSessionCreateResponseTransportSipType.sip;
-      default: throw ArgumentError('Unknown LiveSessionCreateResponseTransportSipType: $value');
+      case 'sip':
+        return LiveSessionCreateResponseTransportSipType.sip;
+      default:
+        throw ArgumentError(
+            'Unknown LiveSessionCreateResponseTransportSipType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveSessionCreateResponseTransportSipType.sip: return 'sip';
+      case LiveSessionCreateResponseTransportSipType.sip:
+        return 'sip';
     }
   }
 
@@ -118,23 +135,26 @@ enum LiveSessionCreateResponseTransportSipType {
 /// The status of the session snapshot. Always `active`, including the final snapshot in session.closed; use the event
 /// type to determine that the session has closed.
 final class LiveSessionResourceParamStatus {
-
   final String value;
 
   const LiveSessionResourceParamStatus._(this.value);
 
-  factory LiveSessionResourceParamStatus.fromJson(String value) => LiveSessionResourceParamStatus._(value);
+  factory LiveSessionResourceParamStatus.fromJson(String value) =>
+      LiveSessionResourceParamStatus._(value);
 
   static const active = LiveSessionResourceParamStatus._('active');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is LiveSessionResourceParamStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is LiveSessionResourceParamStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The event type, always `session.started`.
@@ -143,14 +163,17 @@ enum LiveSessionStartedType {
 
   static LiveSessionStartedType fromJson(String value) {
     switch (value) {
-      case 'session.started': return LiveSessionStartedType.sessionStarted;
-      default: throw ArgumentError('Unknown LiveSessionStartedType: $value');
+      case 'session.started':
+        return LiveSessionStartedType.sessionStarted;
+      default:
+        throw ArgumentError('Unknown LiveSessionStartedType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveSessionStartedType.sessionStarted: return 'session.started';
+      case LiveSessionStartedType.sessionStarted:
+        return 'session.started';
     }
   }
 
@@ -164,14 +187,17 @@ enum LiveSessionStartEventType {
 
   static LiveSessionStartEventType fromJson(String value) {
     switch (value) {
-      case 'session.start': return LiveSessionStartEventType.sessionStart;
-      default: throw ArgumentError('Unknown LiveSessionStartEventType: $value');
+      case 'session.start':
+        return LiveSessionStartEventType.sessionStart;
+      default:
+        throw ArgumentError('Unknown LiveSessionStartEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveSessionStartEventType.sessionStart: return 'session.start';
+      case LiveSessionStartEventType.sessionStart:
+        return 'session.start';
     }
   }
 
@@ -185,14 +211,17 @@ enum LiveSessionUpdatedType {
 
   static LiveSessionUpdatedType fromJson(String value) {
     switch (value) {
-      case 'session.updated': return LiveSessionUpdatedType.sessionUpdated;
-      default: throw ArgumentError('Unknown LiveSessionUpdatedType: $value');
+      case 'session.updated':
+        return LiveSessionUpdatedType.sessionUpdated;
+      default:
+        throw ArgumentError('Unknown LiveSessionUpdatedType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveSessionUpdatedType.sessionUpdated: return 'session.updated';
+      case LiveSessionUpdatedType.sessionUpdated:
+        return 'session.updated';
     }
   }
 
@@ -206,14 +235,17 @@ enum LiveSessionUpdateParamType {
 
   static LiveSessionUpdateParamType fromJson(String value) {
     switch (value) {
-      case 'session.update': return LiveSessionUpdateParamType.sessionUpdate;
-      default: throw ArgumentError('Unknown LiveSessionUpdateParamType: $value');
+      case 'session.update':
+        return LiveSessionUpdateParamType.sessionUpdate;
+      default:
+        throw ArgumentError('Unknown LiveSessionUpdateParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveSessionUpdateParamType.sessionUpdate: return 'session.update';
+      case LiveSessionUpdateParamType.sessionUpdate:
+        return 'session.update';
     }
   }
 
@@ -227,14 +259,17 @@ enum LiveSessionUsageUpdatedType {
 
   static LiveSessionUsageUpdatedType fromJson(String value) {
     switch (value) {
-      case 'session.usage.updated': return LiveSessionUsageUpdatedType.sessionUsageUpdated;
-      default: throw ArgumentError('Unknown LiveSessionUsageUpdatedType: $value');
+      case 'session.usage.updated':
+        return LiveSessionUsageUpdatedType.sessionUsageUpdated;
+      default:
+        throw ArgumentError('Unknown LiveSessionUsageUpdatedType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveSessionUsageUpdatedType.sessionUsageUpdated: return 'session.usage.updated';
+      case LiveSessionUsageUpdatedType.sessionUsageUpdated:
+        return 'session.usage.updated';
     }
   }
 
@@ -248,14 +283,17 @@ enum LiveSIPTransportType {
 
   static LiveSIPTransportType fromJson(String value) {
     switch (value) {
-      case 'sip': return LiveSIPTransportType.sip;
-      default: throw ArgumentError('Unknown LiveSIPTransportType: $value');
+      case 'sip':
+        return LiveSIPTransportType.sip;
+      default:
+        throw ArgumentError('Unknown LiveSIPTransportType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveSIPTransportType.sip: return 'sip';
+      case LiveSIPTransportType.sip:
+        return 'sip';
     }
   }
 
@@ -269,14 +307,17 @@ enum LiveSIPTransportRequestType {
 
   static LiveSIPTransportRequestType fromJson(String value) {
     switch (value) {
-      case 'sip': return LiveSIPTransportRequestType.sip;
-      default: throw ArgumentError('Unknown LiveSIPTransportRequestType: $value');
+      case 'sip':
+        return LiveSIPTransportRequestType.sip;
+      default:
+        throw ArgumentError('Unknown LiveSIPTransportRequestType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveSIPTransportRequestType.sip: return 'sip';
+      case LiveSIPTransportRequestType.sip:
+        return 'sip';
     }
   }
 

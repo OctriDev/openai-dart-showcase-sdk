@@ -8,12 +8,15 @@ part of 'responses_beta_output.dart';
 class BetaOutputTextContentParam implements SdkJsonModel {
   /// The content type. Always `output_text`.
   final BetaOutputTextContentParamType type;
+
   /// The text content.
   final String text;
+
   /// Citations associated with the text content.
   final List<BetaOutputTextContentParamAnnotationsItem>? annotations;
 
-  const BetaOutputTextContentParam({required this.type, required this.text, this.annotations});
+  const BetaOutputTextContentParam(
+      {required this.type, required this.text, this.annotations});
 
   BetaOutputTextContentParam Function({
     BetaOutputTextContentParamType type,
@@ -25,30 +28,43 @@ class BetaOutputTextContentParam implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? text = sdkOmittedValue,
     Object? annotations = sdkOmittedValue,
-  }) => BetaOutputTextContentParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaOutputTextContentParamType,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String,
-    annotations: identical(
-      annotations,
-      sdkOmittedValue,
-    ) ? this.annotations : annotations as List<BetaOutputTextContentParamAnnotationsItem>?,
-  );
+  }) =>
+      BetaOutputTextContentParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaOutputTextContentParamType,
+        text: identical(text, sdkOmittedValue) ? this.text : text as String,
+        annotations: identical(
+          annotations,
+          sdkOmittedValue,
+        )
+            ? this.annotations
+            : annotations as List<BetaOutputTextContentParamAnnotationsItem>?,
+      );
 
-  factory BetaOutputTextContentParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaOutputTextContentParam(
-    type: sdkRequired<BetaOutputTextContentParamType>(
-      json['type'] != null ? BetaOutputTextContentParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    text: sdkRequired<String>(json['text'] as String?, 'text'),
-    annotations: (json['annotations'] as List?)?.map(
-      (e) => BetaOutputTextContentParamAnnotationsItem.fromJson(e)
-    ).toList(),
-  ), json);
+  factory BetaOutputTextContentParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaOutputTextContentParam(
+            type: sdkRequired<BetaOutputTextContentParamType>(
+              json['type'] != null
+                  ? BetaOutputTextContentParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            text: sdkRequired<String>(json['text'] as String?, 'text'),
+            annotations: (json['annotations'] as List?)
+                ?.map((e) =>
+                    BetaOutputTextContentParamAnnotationsItem.fromJson(e))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'text': text,
-    if (annotations case final value?) 'annotations': value.map((item) => item.toJson()).toList(),
-  };
+        'type': type.toJson(),
+        'text': text,
+        if (annotations case final value?)
+          'annotations': value.map((item) => item.toJson()).toList(),
+      };
 }

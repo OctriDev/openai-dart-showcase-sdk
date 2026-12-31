@@ -8,12 +8,16 @@ part of 'responses_beta_response.dart';
 class BetaResponseCompactionCompactingStreamingEvent implements SdkJsonModel {
   /// The type of the event, always `response.compaction.compacting`.
   final BetaResponseCompactionCompactingStreamingEventType type;
+
   /// The sequence number of the event that was emitted.
   final int sequenceNumber;
+
   /// The agent that owns this multi-agent streaming event.
   final BetaAgentTag? agent;
+
   /// The index of the compaction output item.
   final int outputIndex;
+
   /// The ID of the compaction output item.
   final String itemId;
 
@@ -39,32 +43,53 @@ class BetaResponseCompactionCompactingStreamingEvent implements SdkJsonModel {
     Object? agent = sdkOmittedValue,
     Object? outputIndex = sdkOmittedValue,
     Object? itemId = sdkOmittedValue,
-  }) => BetaResponseCompactionCompactingStreamingEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaResponseCompactionCompactingStreamingEventType,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as BetaAgentTag?,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-  );
+  }) =>
+      BetaResponseCompactionCompactingStreamingEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaResponseCompactionCompactingStreamingEventType,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+        agent: identical(agent, sdkOmittedValue)
+            ? this.agent
+            : agent as BetaAgentTag?,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+      );
 
-  factory BetaResponseCompactionCompactingStreamingEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaResponseCompactionCompactingStreamingEvent(
-    type: sdkRequired<BetaResponseCompactionCompactingStreamingEventType>(
-      json['type'] != null ? BetaResponseCompactionCompactingStreamingEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-    agent: json['agent'] != null ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>) : null,
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-  ), json);
+  factory BetaResponseCompactionCompactingStreamingEvent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponseCompactionCompactingStreamingEvent(
+            type:
+                sdkRequired<BetaResponseCompactionCompactingStreamingEventType>(
+              json['type'] != null
+                  ? BetaResponseCompactionCompactingStreamingEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+            agent: json['agent'] != null
+                ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>)
+                : null,
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'sequence_number': sequenceNumber,
-    if (agent case final value?) 'agent': value.toJson(),
-    'output_index': outputIndex,
-    'item_id': itemId,
-  };
+        'type': type.toJson(),
+        'sequence_number': sequenceNumber,
+        if (agent case final value?) 'agent': value.toJson(),
+        'output_index': outputIndex,
+        'item_id': itemId,
+      };
 }

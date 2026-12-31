@@ -14,16 +14,20 @@ class ResponsePromptCacheOptionsParam implements SdkJsonModel {
   /// The minimum lifetime applied to every implicit and explicit cache breakpoint written by the request. Defaults to
   /// `30m`, which is currently the only supported value. The backend may retain cache entries for longer.
   final PromptCacheTTLEnum? ttl;
+
   /// Controls whether OpenAI automatically creates an implicit cache breakpoint. Defaults to `implicit`. With
   /// `implicit`, OpenAI creates one implicit breakpoint and writes up to the latest three explicit breakpoints in the
   /// request. With `explicit`, OpenAI does not create an implicit breakpoint and writes up to the latest four explicit
   /// breakpoints. If there are no explicit breakpoints, the request does not use prompt caching.
   final PromptCacheModeEnum? mode;
+
   /// Prepares the prompt cache without generating output. Defaults to `false`. When set to `true`, overrides the
   /// `generate` field to `false`.
   final bool? prewarm;
+
   /// Optional `string` value serialized in the `comparison_response_id` wire field.
   final String? comparisonResponseId;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -47,31 +51,47 @@ class ResponsePromptCacheOptionsParam implements SdkJsonModel {
     Object? mode = sdkOmittedValue,
     Object? prewarm = sdkOmittedValue,
     Object? comparisonResponseId = sdkOmittedValue,
-  }) => ResponsePromptCacheOptionsParam(
-    ttl: identical(ttl, sdkOmittedValue) ? this.ttl : ttl as PromptCacheTTLEnum?,
-    mode: identical(mode, sdkOmittedValue) ? this.mode : mode as PromptCacheModeEnum?,
-    prewarm: identical(prewarm, sdkOmittedValue) ? this.prewarm : prewarm as bool?,
-    comparisonResponseId: identical(
-      comparisonResponseId,
-      sdkOmittedValue,
-    ) ? this.comparisonResponseId : comparisonResponseId as String?,
-    clear: clear,
-  );
+  }) =>
+      ResponsePromptCacheOptionsParam(
+        ttl: identical(ttl, sdkOmittedValue)
+            ? this.ttl
+            : ttl as PromptCacheTTLEnum?,
+        mode: identical(mode, sdkOmittedValue)
+            ? this.mode
+            : mode as PromptCacheModeEnum?,
+        prewarm: identical(prewarm, sdkOmittedValue)
+            ? this.prewarm
+            : prewarm as bool?,
+        comparisonResponseId: identical(
+          comparisonResponseId,
+          sdkOmittedValue,
+        )
+            ? this.comparisonResponseId
+            : comparisonResponseId as String?,
+        clear: clear,
+      );
 
   factory ResponsePromptCacheOptionsParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponsePromptCacheOptionsParam(
-    ttl: json['ttl'] != null ? PromptCacheTTLEnum.fromJson(json['ttl'] as String) : null,
-    mode: json['mode'] != null ? PromptCacheModeEnum.fromJson(json['mode'] as String) : null,
-    prewarm: json['prewarm'] as bool?,
-    comparisonResponseId: json['comparison_response_id'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          ResponsePromptCacheOptionsParam(
+            ttl: json['ttl'] != null
+                ? PromptCacheTTLEnum.fromJson(json['ttl'] as String)
+                : null,
+            mode: json['mode'] != null
+                ? PromptCacheModeEnum.fromJson(json['mode'] as String)
+                : null,
+            prewarm: json['prewarm'] as bool?,
+            comparisonResponseId: json['comparison_response_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'comparison_response_id'}),
-    if (ttl case final value?) 'ttl': value.toJson(),
-    if (mode case final value?) 'mode': value.toJson(),
-    if (prewarm case final value?) 'prewarm': value,
-    if (comparisonResponseId case final value?) 'comparison_response_id': value,
-  };
+        ...sdkClearedFields(clear, const {'comparison_response_id'}),
+        if (ttl case final value?) 'ttl': value.toJson(),
+        if (mode case final value?) 'mode': value.toJson(),
+        if (prewarm case final value?) 'prewarm': value,
+        if (comparisonResponseId case final value?)
+          'comparison_response_id': value,
+      };
 }

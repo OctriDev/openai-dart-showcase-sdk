@@ -8,6 +8,7 @@ part of 'realtime_realtime.dart';
 class RealtimeAudioFormatsPCMAudioFormat implements SdkJsonModel {
   /// The audio format. Always `audio/pcm`.
   final RealtimeAudioFormatsPCMAudioFormatType? type;
+
   /// The sample rate of the audio. Always `24000`.
   final RealtimeAudioFormatsPCMAudioFormatRate? rate;
 
@@ -21,22 +22,36 @@ class RealtimeAudioFormatsPCMAudioFormat implements SdkJsonModel {
   RealtimeAudioFormatsPCMAudioFormat _copyWith({
     Object? type = sdkOmittedValue,
     Object? rate = sdkOmittedValue,
-  }) => RealtimeAudioFormatsPCMAudioFormat(
-    type: identical(type, sdkOmittedValue) ? this.type : type as RealtimeAudioFormatsPCMAudioFormatType?,
-    rate: identical(rate, sdkOmittedValue) ? this.rate : rate as RealtimeAudioFormatsPCMAudioFormatRate?,
-  );
+  }) =>
+      RealtimeAudioFormatsPCMAudioFormat(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RealtimeAudioFormatsPCMAudioFormatType?,
+        rate: identical(rate, sdkOmittedValue)
+            ? this.rate
+            : rate as RealtimeAudioFormatsPCMAudioFormatRate?,
+      );
 
-  factory RealtimeAudioFormatsPCMAudioFormat.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeAudioFormatsPCMAudioFormat(
-    type: json['type'] != null ? RealtimeAudioFormatsPCMAudioFormatType.fromJson(json['type'] as String) : null,
-    rate: json['rate'] != null ? RealtimeAudioFormatsPCMAudioFormatRate.fromJson((json['rate'] as num).toInt()) : null,
-  ), json);
+  factory RealtimeAudioFormatsPCMAudioFormat.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeAudioFormatsPCMAudioFormat(
+            type: json['type'] != null
+                ? RealtimeAudioFormatsPCMAudioFormatType.fromJson(
+                    json['type'] as String)
+                : null,
+            rate: json['rate'] != null
+                ? RealtimeAudioFormatsPCMAudioFormatRate.fromJson(
+                    (json['rate'] as num).toInt())
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (rate case final value?) 'rate': value.toJson(),
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (rate case final value?) 'rate': value.toJson(),
+      };
 }
 
 /// The G.711 μ-law format.
@@ -46,25 +61,33 @@ class RealtimeAudioFormatsPCMUAudioFormat implements SdkJsonModel {
 
   const RealtimeAudioFormatsPCMUAudioFormat({this.type});
 
-  RealtimeAudioFormatsPCMUAudioFormat Function({
-    RealtimeAudioFormatsPCMUAudioFormatType? type
-  }) get copyWith => _copyWith;
+  RealtimeAudioFormatsPCMUAudioFormat Function(
+          {RealtimeAudioFormatsPCMUAudioFormatType? type})
+      get copyWith => _copyWith;
 
   RealtimeAudioFormatsPCMUAudioFormat _copyWith(
-    {Object? type = sdkOmittedValue}
-  ) => RealtimeAudioFormatsPCMUAudioFormat(
-    type: identical(type, sdkOmittedValue) ? this.type : type as RealtimeAudioFormatsPCMUAudioFormatType?,
-  );
+          {Object? type = sdkOmittedValue}) =>
+      RealtimeAudioFormatsPCMUAudioFormat(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RealtimeAudioFormatsPCMUAudioFormatType?,
+      );
 
-  factory RealtimeAudioFormatsPCMUAudioFormat.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeAudioFormatsPCMUAudioFormat(
-    type: json['type'] != null ? RealtimeAudioFormatsPCMUAudioFormatType.fromJson(json['type'] as String) : null,
-  ), json);
+  factory RealtimeAudioFormatsPCMUAudioFormat.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeAudioFormatsPCMUAudioFormat(
+            type: json['type'] != null
+                ? RealtimeAudioFormatsPCMUAudioFormatType.fromJson(
+                    json['type'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-  };
+        if (type case final value?) 'type': value.toJson(),
+      };
 }
 
 /// The G.711 A-law format.
@@ -74,25 +97,33 @@ class RealtimeAudioFormatsPCMAAudioFormat implements SdkJsonModel {
 
   const RealtimeAudioFormatsPCMAAudioFormat({this.type});
 
-  RealtimeAudioFormatsPCMAAudioFormat Function({
-    RealtimeAudioFormatsPCMAAudioFormatType? type
-  }) get copyWith => _copyWith;
+  RealtimeAudioFormatsPCMAAudioFormat Function(
+          {RealtimeAudioFormatsPCMAAudioFormatType? type})
+      get copyWith => _copyWith;
 
   RealtimeAudioFormatsPCMAAudioFormat _copyWith(
-    {Object? type = sdkOmittedValue}
-  ) => RealtimeAudioFormatsPCMAAudioFormat(
-    type: identical(type, sdkOmittedValue) ? this.type : type as RealtimeAudioFormatsPCMAAudioFormatType?,
-  );
+          {Object? type = sdkOmittedValue}) =>
+      RealtimeAudioFormatsPCMAAudioFormat(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RealtimeAudioFormatsPCMAAudioFormatType?,
+      );
 
-  factory RealtimeAudioFormatsPCMAAudioFormat.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeAudioFormatsPCMAAudioFormat(
-    type: json['type'] != null ? RealtimeAudioFormatsPCMAAudioFormatType.fromJson(json['type'] as String) : null,
-  ), json);
+  factory RealtimeAudioFormatsPCMAAudioFormat.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeAudioFormatsPCMAAudioFormat(
+            type: json['type'] != null
+                ? RealtimeAudioFormatsPCMAAudioFormatType.fromJson(
+                    json['type'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-  };
+        if (type case final value?) 'type': value.toJson(),
+      };
 }
 
 sealed class RealtimeAudioFormats extends SdkUnion {
@@ -101,25 +132,37 @@ sealed class RealtimeAudioFormats extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = RealtimeAudioFormatsPCMAudioFormat.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RealtimeAudioFormatsPCMFormat(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RealtimeAudioFormatsPCMFormat(value);
+        }
       } catch (_) {}
       try {
         final value = RealtimeAudioFormatsPCMUAudioFormat.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RealtimeAudioFormatsPCMUFormat(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RealtimeAudioFormatsPCMUFormat(value);
+        }
       } catch (_) {}
       try {
         final value = RealtimeAudioFormatsPCMAAudioFormat.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RealtimeAudioFormatsPCMAFormat(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RealtimeAudioFormatsPCMAFormat(value);
+        }
       } catch (_) {}
     }
     try {
-      return RealtimeAudioFormatsPCMFormat(RealtimeAudioFormatsPCMAudioFormat.fromJson(json as Map<String, dynamic>));
+      return RealtimeAudioFormatsPCMFormat(
+          RealtimeAudioFormatsPCMAudioFormat.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return RealtimeAudioFormatsPCMUFormat(RealtimeAudioFormatsPCMUAudioFormat.fromJson(json as Map<String, dynamic>));
+      return RealtimeAudioFormatsPCMUFormat(
+          RealtimeAudioFormatsPCMUAudioFormat.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return RealtimeAudioFormatsPCMAFormat(RealtimeAudioFormatsPCMAAudioFormat.fromJson(json as Map<String, dynamic>));
+      return RealtimeAudioFormatsPCMAFormat(
+          RealtimeAudioFormatsPCMAAudioFormat.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     throw FormatException("No variant matched for RealtimeAudioFormats");
   }
@@ -128,17 +171,20 @@ sealed class RealtimeAudioFormats extends SdkUnion {
 final class RealtimeAudioFormatsPCMFormat extends RealtimeAudioFormats {
   final RealtimeAudioFormatsPCMAudioFormat value;
   const RealtimeAudioFormatsPCMFormat(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RealtimeAudioFormatsPCMUFormat extends RealtimeAudioFormats {
   final RealtimeAudioFormatsPCMUAudioFormat value;
   const RealtimeAudioFormatsPCMUFormat(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RealtimeAudioFormatsPCMAFormat extends RealtimeAudioFormats {
   final RealtimeAudioFormatsPCMAAudioFormat value;
   const RealtimeAudioFormatsPCMAFormat(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

@@ -12,31 +12,40 @@ class RealtimeReasoning implements SdkJsonModel {
 
   const RealtimeReasoning({this.effort});
 
-  RealtimeReasoning Function({RealtimeReasoningEffort? effort}) get copyWith => _copyWith;
+  RealtimeReasoning Function({RealtimeReasoningEffort? effort}) get copyWith =>
+      _copyWith;
 
-  RealtimeReasoning _copyWith({Object? effort = sdkOmittedValue}) => RealtimeReasoning(
-    effort: identical(effort, sdkOmittedValue) ? this.effort : effort as RealtimeReasoningEffort?,
-  );
+  RealtimeReasoning _copyWith({Object? effort = sdkOmittedValue}) =>
+      RealtimeReasoning(
+        effort: identical(effort, sdkOmittedValue)
+            ? this.effort
+            : effort as RealtimeReasoningEffort?,
+      );
 
-  factory RealtimeReasoning.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RealtimeReasoning(
-    effort: json['effort'] != null ? RealtimeReasoningEffort.fromJson(json['effort'] as String) : null,
-  ), json);
+  factory RealtimeReasoning.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeReasoning(
+            effort: json['effort'] != null
+                ? RealtimeReasoningEffort.fromJson(json['effort'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (effort case final value?) 'effort': value.toJson(),
-  };
+        if (effort case final value?) 'effort': value.toJson(),
+      };
 }
 
 /// Constrains effort on reasoning for reasoning-capable Realtime models such as
 /// `gpt-realtime-2`.
 final class RealtimeReasoningEffort {
-
   final String value;
 
   const RealtimeReasoningEffort._(this.value);
 
-  factory RealtimeReasoningEffort.fromJson(String value) => RealtimeReasoningEffort._(value);
+  factory RealtimeReasoningEffort.fromJson(String value) =>
+      RealtimeReasoningEffort._(value);
 
   static const minimal = RealtimeReasoningEffort._('minimal');
   static const low = RealtimeReasoningEffort._('low');
@@ -46,10 +55,13 @@ final class RealtimeReasoningEffort {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is RealtimeReasoningEffort && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is RealtimeReasoningEffort && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

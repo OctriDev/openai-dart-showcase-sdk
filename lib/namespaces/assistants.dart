@@ -6,6 +6,7 @@ part of '../open_ai.dart';
 class AssistantsNamespace {
   final ClientConfig _config;
   AssistantsNamespace(ClientConfig config) : _config = config;
+
   /// Lists assistant configurations available to the authenticated user. Use `after` or `before` to navigate the list,
   /// and `limit` and `order` to control page size and sorting. This operation is closing down and will be removed on a
   /// date not specified here.
@@ -99,7 +100,8 @@ class AssistantsNamespace {
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
   Future<AssistantObject> get(
       {required String assistantId, RequestOptions? requestOptions}) async {
-    return assistants_methods.getAssistant(_config, assistantId: assistantId, requestOptions: requestOptions);
+    return assistants_methods.getAssistant(_config,
+        assistantId: assistantId, requestOptions: requestOptions);
   }
 
   /// Updates an assistant's model, instructions, tools, or other configuration. Supply only the fields you want to
@@ -150,7 +152,8 @@ class AssistantsNamespace {
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
   Future<DeleteAssistantResponse> delete(
       {required String assistantId, RequestOptions? requestOptions}) async {
-    return assistants_methods.deleteAssistant(_config, assistantId: assistantId, requestOptions: requestOptions);
+    return assistants_methods.deleteAssistant(_config,
+        assistantId: assistantId, requestOptions: requestOptions);
   }
 
   /// Creates a thread that can contain messages and resources for assistant tools. Provide `messages` to seed the
@@ -267,7 +270,8 @@ class AssistantsNamespace {
   /// Retrieves a thread.
   Future<ThreadObject> getThread(
       {required String threadId, RequestOptions? requestOptions}) async {
-    return assistants_methods.getThread(_config, threadId: threadId, requestOptions: requestOptions);
+    return assistants_methods.getThread(_config,
+        threadId: threadId, requestOptions: requestOptions);
   }
 
   /// Updates the configurable details of a thread. Supply `metadata` to attach structured key-value pairs, or
@@ -294,7 +298,8 @@ class AssistantsNamespace {
   /// Delete a thread.
   Future<DeleteThreadResponse> deleteThread(
       {required String threadId, RequestOptions? requestOptions}) async {
-    return assistants_methods.deleteThread(_config, threadId: threadId, requestOptions: requestOptions);
+    return assistants_methods.deleteThread(_config,
+        threadId: threadId, requestOptions: requestOptions);
   }
 
   /// Lists messages belonging to a thread. Use `run_id` to filter by the run that generated the messages and `order` to
@@ -575,7 +580,8 @@ class AssistantsNamespace {
       {required String threadId,
       required String runId,
       RequestOptions? requestOptions}) async {
-    return assistants_methods.getRun(_config, threadId: threadId, runId: runId, requestOptions: requestOptions);
+    return assistants_methods.getRun(_config,
+        threadId: threadId, runId: runId, requestOptions: requestOptions);
   }
 
   /// Updates the metadata attached to a run. Send the key-value pairs you want associated with the run; the metadata
@@ -604,7 +610,8 @@ class AssistantsNamespace {
       {required String threadId,
       required String runId,
       RequestOptions? requestOptions}) async {
-    return assistants_methods.cancelRun(_config, threadId: threadId, runId: runId, requestOptions: requestOptions);
+    return assistants_methods.cancelRun(_config,
+        threadId: threadId, runId: runId, requestOptions: requestOptions);
   }
 
   /// Lists the steps belonging to a run on a thread. Use cursor parameters to page through the steps, and set `order`
@@ -722,5 +729,4 @@ class AssistantsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

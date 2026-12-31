@@ -8,29 +8,38 @@ part of 'certificates.dart';
 class UploadCertificateRequest implements SdkJsonModel {
   /// An optional name for the certificate
   final String? name;
+
   /// The certificate content in PEM format
   final String certificate;
 
   const UploadCertificateRequest({this.name, required this.certificate});
 
-  UploadCertificateRequest Function({String? name, String certificate}) get copyWith => _copyWith;
+  UploadCertificateRequest Function({String? name, String certificate})
+      get copyWith => _copyWith;
 
   UploadCertificateRequest _copyWith({
     Object? name = sdkOmittedValue,
     Object? certificate = sdkOmittedValue,
-  }) => UploadCertificateRequest(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    certificate: identical(certificate, sdkOmittedValue) ? this.certificate : certificate as String,
-  );
+  }) =>
+      UploadCertificateRequest(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        certificate: identical(certificate, sdkOmittedValue)
+            ? this.certificate
+            : certificate as String,
+      );
 
-  factory UploadCertificateRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(UploadCertificateRequest(
-    name: json['name'] as String?,
-    certificate: sdkRequired<String>(json['certificate'] as String?, 'certificate'),
-  ), json);
+  factory UploadCertificateRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UploadCertificateRequest(
+            name: json['name'] as String?,
+            certificate: sdkRequired<String>(
+                json['certificate'] as String?, 'certificate'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    'certificate': certificate,
-  };
+        if (name case final value?) 'name': value,
+        'certificate': certificate,
+      };
 }

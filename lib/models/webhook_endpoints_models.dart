@@ -8,12 +8,15 @@ part of 'webhook_endpoints.dart';
 class DeletedWebhookEndpointResource implements SdkJsonModel {
   /// The ID of the deleted webhook endpoint.
   final String id;
+
   /// The object type, which is always webhook_endpoint.deleted.
   final DeletedWebhookEndpointResourceObject object;
+
   /// Whether the endpoint was deleted.
   final bool deleted;
 
-  const DeletedWebhookEndpointResource({required this.id, required this.object, required this.deleted});
+  const DeletedWebhookEndpointResource(
+      {required this.id, required this.object, required this.deleted});
 
   DeletedWebhookEndpointResource Function({
     String id,
@@ -25,40 +28,53 @@ class DeletedWebhookEndpointResource implements SdkJsonModel {
     Object? id = sdkOmittedValue,
     Object? object = sdkOmittedValue,
     Object? deleted = sdkOmittedValue,
-  }) => DeletedWebhookEndpointResource(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    object: identical(object, sdkOmittedValue) ? this.object : object as DeletedWebhookEndpointResourceObject,
-    deleted: identical(deleted, sdkOmittedValue) ? this.deleted : deleted as bool,
-  );
+  }) =>
+      DeletedWebhookEndpointResource(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as DeletedWebhookEndpointResourceObject,
+        deleted: identical(deleted, sdkOmittedValue)
+            ? this.deleted
+            : deleted as bool,
+      );
 
   factory DeletedWebhookEndpointResource.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DeletedWebhookEndpointResource(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    object: sdkRequired<DeletedWebhookEndpointResourceObject>(
-      json['object'] != null ? DeletedWebhookEndpointResourceObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    deleted: sdkRequired<bool>(json['deleted'] as bool?, 'deleted'),
-  ), json);
+      sdkKeepRawJson(
+          DeletedWebhookEndpointResource(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            object: sdkRequired<DeletedWebhookEndpointResourceObject>(
+              json['object'] != null
+                  ? DeletedWebhookEndpointResourceObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            deleted: sdkRequired<bool>(json['deleted'] as bool?, 'deleted'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'object': object.toJson(),
-    'deleted': deleted,
-  };
+        'id': id,
+        'object': object.toJson(),
+        'deleted': deleted,
+      };
 }
 
 /// Typed representation of the `PublicCreateEndpointBody` API schema.
 class PublicCreateEndpointBody implements SdkJsonModel {
   /// A human-readable name for the webhook endpoint.
   final String name;
+
   /// The HTTPS URL that receives webhook deliveries.
   final String url;
+
   /// The event types that trigger deliveries to this endpoint.
   final List<ProjectEventTypeEnum> eventTypes;
 
-  const PublicCreateEndpointBody({required this.name, required this.url, required this.eventTypes});
+  const PublicCreateEndpointBody(
+      {required this.name, required this.url, required this.eventTypes});
 
   PublicCreateEndpointBody Function({
     String name,
@@ -70,35 +86,45 @@ class PublicCreateEndpointBody implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? url = sdkOmittedValue,
     Object? eventTypes = sdkOmittedValue,
-  }) => PublicCreateEndpointBody(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    eventTypes: identical(eventTypes, sdkOmittedValue) ? this.eventTypes : eventTypes as List<ProjectEventTypeEnum>,
-  );
+  }) =>
+      PublicCreateEndpointBody(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        eventTypes: identical(eventTypes, sdkOmittedValue)
+            ? this.eventTypes
+            : eventTypes as List<ProjectEventTypeEnum>,
+      );
 
-  factory PublicCreateEndpointBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PublicCreateEndpointBody(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    eventTypes: sdkRequired<List<ProjectEventTypeEnum>>(
-      (json['event_types'] as List?)?.map((e) => ProjectEventTypeEnum.fromJson(e as String)).toList(),
-      'event_types',
-    ),
-  ), json);
+  factory PublicCreateEndpointBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PublicCreateEndpointBody(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            eventTypes: sdkRequired<List<ProjectEventTypeEnum>>(
+              (json['event_types'] as List?)
+                  ?.map((e) => ProjectEventTypeEnum.fromJson(e as String))
+                  .toList(),
+              'event_types',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'url': url,
-    'event_types': eventTypes.map((item) => item.toJson()).toList(),
-  };
+        'name': name,
+        'url': url,
+        'event_types': eventTypes.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// Typed representation of the `PublicUpdateEndpointBody` API schema.
 class PublicUpdateEndpointBody implements SdkJsonModel {
   /// A new human-readable name for the webhook endpoint.
   final String? name;
+
   /// A new HTTPS URL that receives webhook deliveries.
   final String? url;
+
   /// The complete set of event types that should trigger deliveries.
   final List<ProjectEventTypeEnum>? eventTypes;
 
@@ -114,43 +140,59 @@ class PublicUpdateEndpointBody implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? url = sdkOmittedValue,
     Object? eventTypes = sdkOmittedValue,
-  }) => PublicUpdateEndpointBody(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    eventTypes: identical(eventTypes, sdkOmittedValue) ? this.eventTypes : eventTypes as List<ProjectEventTypeEnum>?,
-  );
+  }) =>
+      PublicUpdateEndpointBody(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        eventTypes: identical(eventTypes, sdkOmittedValue)
+            ? this.eventTypes
+            : eventTypes as List<ProjectEventTypeEnum>?,
+      );
 
-  factory PublicUpdateEndpointBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PublicUpdateEndpointBody(
-    name: json['name'] as String?,
-    url: json['url'] as String?,
-    eventTypes: (json['event_types'] as List?)?.map((e) => ProjectEventTypeEnum.fromJson(e as String)).toList(),
-  ), json);
+  factory PublicUpdateEndpointBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PublicUpdateEndpointBody(
+            name: json['name'] as String?,
+            url: json['url'] as String?,
+            eventTypes: (json['event_types'] as List?)
+                ?.map((e) => ProjectEventTypeEnum.fromJson(e as String))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (url case final value?) 'url': value,
-    if (eventTypes case final value?) 'event_types': value.map((item) => item.toJson()).toList(),
-  };
+        if (name case final value?) 'name': value,
+        if (url case final value?) 'url': value,
+        if (eventTypes case final value?)
+          'event_types': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// Typed representation of the `WebhookEndpointBody` API schema.
 class WebhookEndpointBody implements SdkJsonModel {
   /// The unique ID of the webhook endpoint.
   final String id;
+
   /// The object type, which is always webhook_endpoint.
   final WebhookEndpointBodyObject object;
+
   /// The Unix timestamp when the endpoint was created.
   final int createdAt;
+
   /// The Unix timestamp of the last endpoint configuration or signing-secret change. Initialized at creation; tests and
   /// unchanged updates do not advance it.
   final int? updatedAt;
+
   /// The human-readable name of the endpoint.
   final String name;
+
   /// The HTTPS URL that receives webhook deliveries.
   final String url;
+
   /// The event types that trigger deliveries to this endpoint.
   final List<String> eventTypes;
+
   /// Required `string` value serialized in the `signing_secret_hint` wire field.
   final String? signingSecretHint;
 
@@ -185,60 +227,81 @@ class WebhookEndpointBody implements SdkJsonModel {
     Object? url = sdkOmittedValue,
     Object? eventTypes = sdkOmittedValue,
     Object? signingSecretHint = sdkOmittedValue,
-  }) => WebhookEndpointBody(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    object: identical(object, sdkOmittedValue) ? this.object : object as WebhookEndpointBodyObject,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as int?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    eventTypes: identical(eventTypes, sdkOmittedValue) ? this.eventTypes : eventTypes as List<String>,
-    signingSecretHint: identical(
-      signingSecretHint,
-      sdkOmittedValue,
-    ) ? this.signingSecretHint : signingSecretHint as String?,
-  );
+  }) =>
+      WebhookEndpointBody(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as WebhookEndpointBodyObject,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as int?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        eventTypes: identical(eventTypes, sdkOmittedValue)
+            ? this.eventTypes
+            : eventTypes as List<String>,
+        signingSecretHint: identical(
+          signingSecretHint,
+          sdkOmittedValue,
+        )
+            ? this.signingSecretHint
+            : signingSecretHint as String?,
+      );
 
-  factory WebhookEndpointBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhookEndpointBody(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    object: sdkRequired<WebhookEndpointBodyObject>(
-      json['object'] != null ? WebhookEndpointBodyObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    createdAt: sdkRequired<int>((json['created_at'] as num?)?.toInt(), 'created_at'),
-    updatedAt: (json['updated_at'] as num?)?.toInt(),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    eventTypes: sdkRequired<List<String>>(
-      (json['event_types'] as List?)?.map((e) => e as String).toList(),
-      'event_types',
-    ),
-    signingSecretHint: json['signing_secret_hint'] as String?,
-  ), json);
+  factory WebhookEndpointBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookEndpointBody(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            object: sdkRequired<WebhookEndpointBodyObject>(
+              json['object'] != null
+                  ? WebhookEndpointBodyObject.fromJson(json['object'] as String)
+                  : null,
+              'object',
+            ),
+            createdAt: sdkRequired<int>(
+                (json['created_at'] as num?)?.toInt(), 'created_at'),
+            updatedAt: (json['updated_at'] as num?)?.toInt(),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            eventTypes: sdkRequired<List<String>>(
+              (json['event_types'] as List?)?.map((e) => e as String).toList(),
+              'event_types',
+            ),
+            signingSecretHint: json['signing_secret_hint'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'object': object.toJson(),
-    'created_at': createdAt,
-    if (updatedAt case final value?) 'updated_at': value,
-    'name': name,
-    'url': url,
-    'event_types': eventTypes,
-    'signing_secret_hint': signingSecretHint,
-  };
+        'id': id,
+        'object': object.toJson(),
+        'created_at': createdAt,
+        if (updatedAt case final value?) 'updated_at': value,
+        'name': name,
+        'url': url,
+        'event_types': eventTypes,
+        'signing_secret_hint': signingSecretHint,
+      };
 }
 
 /// Typed representation of the `WebhookEndpointListResource` API schema.
 class WebhookEndpointListResource implements SdkJsonModel {
   /// The object type, which is always list.
   final WebhookEndpointListResourceObject object;
+
   /// The webhook endpoints in this page.
   final List<WebhookEndpointBody> data;
+
   /// Required `string` value serialized in the `first_id` wire field.
   final String? firstId;
+
   /// Required `string` value serialized in the `last_id` wire field.
   final String? lastId;
+
   /// Whether more webhook endpoints are available.
   final bool hasMore;
 
@@ -264,34 +327,54 @@ class WebhookEndpointListResource implements SdkJsonModel {
     Object? firstId = sdkOmittedValue,
     Object? lastId = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
-  }) => WebhookEndpointListResource(
-    object: identical(object, sdkOmittedValue) ? this.object : object as WebhookEndpointListResourceObject,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<WebhookEndpointBody>,
-    firstId: identical(firstId, sdkOmittedValue) ? this.firstId : firstId as String?,
-    lastId: identical(lastId, sdkOmittedValue) ? this.lastId : lastId as String?,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool,
-  );
+  }) =>
+      WebhookEndpointListResource(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as WebhookEndpointListResourceObject,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<WebhookEndpointBody>,
+        firstId: identical(firstId, sdkOmittedValue)
+            ? this.firstId
+            : firstId as String?,
+        lastId: identical(lastId, sdkOmittedValue)
+            ? this.lastId
+            : lastId as String?,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool,
+      );
 
-  factory WebhookEndpointListResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhookEndpointListResource(
-    object: sdkRequired<WebhookEndpointListResourceObject>(
-      json['object'] != null ? WebhookEndpointListResourceObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    data: sdkRequired<List<WebhookEndpointBody>>(
-      (json['data'] as List?)?.map((e) => WebhookEndpointBody.fromJson(e as Map<String, dynamic>)).toList(),
-      'data',
-    ),
-    firstId: json['first_id'] as String?,
-    lastId: json['last_id'] as String?,
-    hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
-  ), json);
+  factory WebhookEndpointListResource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookEndpointListResource(
+            object: sdkRequired<WebhookEndpointListResourceObject>(
+              json['object'] != null
+                  ? WebhookEndpointListResourceObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            data: sdkRequired<List<WebhookEndpointBody>>(
+              (json['data'] as List?)
+                  ?.map((e) =>
+                      WebhookEndpointBody.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'data',
+            ),
+            firstId: json['first_id'] as String?,
+            lastId: json['last_id'] as String?,
+            hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'data': data.map((item) => item.toJson()).toList(),
-    'first_id': firstId,
-    'last_id': lastId,
-    'has_more': hasMore,
-  };
+        'object': object.toJson(),
+        'data': data.map((item) => item.toJson()).toList(),
+        'first_id': firstId,
+        'last_id': lastId,
+        'has_more': hasMore,
+      };
 }

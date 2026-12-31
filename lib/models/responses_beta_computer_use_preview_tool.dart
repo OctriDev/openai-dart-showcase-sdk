@@ -9,10 +9,13 @@ part of 'responses_beta_computer.dart';
 class BetaComputerUsePreviewTool implements SdkJsonModel {
   /// The type of the computer use tool. Always `computer_use_preview`.
   final BetaComputerUsePreviewToolType type;
+
   /// The type of computer environment to control.
   final BetaComputerEnvironment environment;
+
   /// The width of the computer display.
   final int displayWidth;
+
   /// The height of the computer display.
   final int displayHeight;
 
@@ -35,31 +38,51 @@ class BetaComputerUsePreviewTool implements SdkJsonModel {
     Object? environment = sdkOmittedValue,
     Object? displayWidth = sdkOmittedValue,
     Object? displayHeight = sdkOmittedValue,
-  }) => BetaComputerUsePreviewTool(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaComputerUsePreviewToolType,
-    environment: identical(environment, sdkOmittedValue) ? this.environment : environment as BetaComputerEnvironment,
-    displayWidth: identical(displayWidth, sdkOmittedValue) ? this.displayWidth : displayWidth as int,
-    displayHeight: identical(displayHeight, sdkOmittedValue) ? this.displayHeight : displayHeight as int,
-  );
+  }) =>
+      BetaComputerUsePreviewTool(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaComputerUsePreviewToolType,
+        environment: identical(environment, sdkOmittedValue)
+            ? this.environment
+            : environment as BetaComputerEnvironment,
+        displayWidth: identical(displayWidth, sdkOmittedValue)
+            ? this.displayWidth
+            : displayWidth as int,
+        displayHeight: identical(displayHeight, sdkOmittedValue)
+            ? this.displayHeight
+            : displayHeight as int,
+      );
 
-  factory BetaComputerUsePreviewTool.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaComputerUsePreviewTool(
-    type: sdkRequired<BetaComputerUsePreviewToolType>(
-      json['type'] != null ? BetaComputerUsePreviewToolType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    environment: sdkRequired<BetaComputerEnvironment>(
-      json['environment'] != null ? BetaComputerEnvironment.fromJson(json['environment'] as String) : null,
-      'environment',
-    ),
-    displayWidth: sdkRequired<int>((json['display_width'] as num?)?.toInt(), 'display_width'),
-    displayHeight: sdkRequired<int>((json['display_height'] as num?)?.toInt(), 'display_height'),
-  ), json);
+  factory BetaComputerUsePreviewTool.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaComputerUsePreviewTool(
+            type: sdkRequired<BetaComputerUsePreviewToolType>(
+              json['type'] != null
+                  ? BetaComputerUsePreviewToolType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            environment: sdkRequired<BetaComputerEnvironment>(
+              json['environment'] != null
+                  ? BetaComputerEnvironment.fromJson(
+                      json['environment'] as String)
+                  : null,
+              'environment',
+            ),
+            displayWidth: sdkRequired<int>(
+                (json['display_width'] as num?)?.toInt(), 'display_width'),
+            displayHeight: sdkRequired<int>(
+                (json['display_height'] as num?)?.toInt(), 'display_height'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'environment': environment.toJson(),
-    'display_width': displayWidth,
-    'display_height': displayHeight,
-  };
+        'type': type.toJson(),
+        'environment': environment.toJson(),
+        'display_width': displayWidth,
+        'display_height': displayHeight,
+      };
 }

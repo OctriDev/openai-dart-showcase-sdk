@@ -11,21 +11,26 @@ class PublicAssignOrganizationGroupRoleBody implements SdkJsonModel {
 
   const PublicAssignOrganizationGroupRoleBody({required this.roleId});
 
-  PublicAssignOrganizationGroupRoleBody Function({String roleId}) get copyWith => _copyWith;
+  PublicAssignOrganizationGroupRoleBody Function({String roleId})
+      get copyWith => _copyWith;
 
   PublicAssignOrganizationGroupRoleBody _copyWith(
-    {Object? roleId = sdkOmittedValue}
-  ) => PublicAssignOrganizationGroupRoleBody(
-    roleId: identical(roleId, sdkOmittedValue) ? this.roleId : roleId as String,
-  );
+          {Object? roleId = sdkOmittedValue}) =>
+      PublicAssignOrganizationGroupRoleBody(
+        roleId:
+            identical(roleId, sdkOmittedValue) ? this.roleId : roleId as String,
+      );
 
-  factory PublicAssignOrganizationGroupRoleBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PublicAssignOrganizationGroupRoleBody(
-    roleId: sdkRequired<String>(json['role_id'] as String?, 'role_id'),
-  ), json);
+  factory PublicAssignOrganizationGroupRoleBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PublicAssignOrganizationGroupRoleBody(
+            roleId: sdkRequired<String>(json['role_id'] as String?, 'role_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'role_id': roleId,
-  };
+        'role_id': roleId,
+      };
 }

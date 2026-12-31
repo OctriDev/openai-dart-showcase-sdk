@@ -7,15 +7,20 @@ part of 'realtime_realtime.dart';
 sealed class RealtimeTurnDetectionServerVADIdleTimeoutMs extends SdkUnion {
   const RealtimeTurnDetectionServerVADIdleTimeoutMs();
   factory RealtimeTurnDetectionServerVADIdleTimeoutMs.fromJson(Object? json) {
-    if (json is num) { return RealtimeTurnDetectionServerVADIdleTimeoutMsInt(json.toInt()); }
-    throw FormatException("No variant matched for RealtimeTurnDetectionServerVADIdleTimeoutMs");
+    if (json is num) {
+      return RealtimeTurnDetectionServerVADIdleTimeoutMsInt(json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for RealtimeTurnDetectionServerVADIdleTimeoutMs");
   }
 }
 
-final class RealtimeTurnDetectionServerVADIdleTimeoutMsInt extends RealtimeTurnDetectionServerVADIdleTimeoutMs {
+final class RealtimeTurnDetectionServerVADIdleTimeoutMsInt
+    extends RealtimeTurnDetectionServerVADIdleTimeoutMs {
   final int value;
   const RealtimeTurnDetectionServerVADIdleTimeoutMsInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Server-side voice activity detection (VAD) which flips on when user speech is detected and off after a period of
@@ -23,30 +28,37 @@ final class RealtimeTurnDetectionServerVADIdleTimeoutMsInt extends RealtimeTurnD
 class RealtimeTurnDetectionServerVAD implements SdkJsonModel {
   /// Type of turn detection, `server_vad` to turn on simple Server VAD.
   final RealtimeTurnDetectionServerVADType type;
+
   /// Used only for `server_vad` mode. Activation threshold for VAD (0.0 to 1.0), this defaults to 0.5. A
   /// higher threshold will require louder audio to activate the model, and
   /// thus might perform better in noisy environments.
   final double? threshold;
+
   /// Used only for `server_vad` mode. Amount of audio to include before the VAD detected speech (in
   /// milliseconds). Defaults to 300ms.
   final int? prefixPaddingMs;
+
   /// Used only for `server_vad` mode. Duration of silence to detect speech stop (in milliseconds). Defaults
   /// to 500ms. With shorter values the model will respond more quickly,
   /// but may jump in on short pauses from the user.
   final int? silenceDurationMs;
+
   /// Whether or not to automatically generate a response when a VAD stop event occurs. If `interrupt_response` is set
   /// to `false` this may fail to create a response if the model is already responding.
   /// If both `create_response` and `interrupt_response` are set to `false`, the model will never respond automatically
   /// but VAD events will still be emitted.
   final bool? createResponse;
+
   /// Whether or not to automatically interrupt (cancel) any ongoing response with output to the default
   /// conversation (i.e. `conversation` of `auto`) when a VAD start event occurs. If `true` then the response will be
   /// cancelled, otherwise it will continue until complete.
   /// If both `create_response` and `interrupt_response` are set to `false`, the model will never respond automatically
   /// but VAD events will still be emitted.
   final bool? interruptResponse;
+
   /// Optional API value serialized in the `idle_timeout_ms` wire field.
   final int? idleTimeoutMs;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -79,60 +91,83 @@ class RealtimeTurnDetectionServerVAD implements SdkJsonModel {
     Object? createResponse = sdkOmittedValue,
     Object? interruptResponse = sdkOmittedValue,
     Object? idleTimeoutMs = sdkOmittedValue,
-  }) => RealtimeTurnDetectionServerVAD(
-    type: identical(type, sdkOmittedValue) ? this.type : type as RealtimeTurnDetectionServerVADType,
-    threshold: identical(threshold, sdkOmittedValue) ? this.threshold : threshold as double?,
-    prefixPaddingMs: identical(prefixPaddingMs, sdkOmittedValue) ? this.prefixPaddingMs : prefixPaddingMs as int?,
-    silenceDurationMs: identical(
-      silenceDurationMs,
-      sdkOmittedValue,
-    ) ? this.silenceDurationMs : silenceDurationMs as int?,
-    createResponse: identical(createResponse, sdkOmittedValue) ? this.createResponse : createResponse as bool?,
-    interruptResponse: identical(
-      interruptResponse,
-      sdkOmittedValue,
-    ) ? this.interruptResponse : interruptResponse as bool?,
-    idleTimeoutMs: identical(idleTimeoutMs, sdkOmittedValue) ? this.idleTimeoutMs : idleTimeoutMs as int?,
-    clear: clear,
-  );
+  }) =>
+      RealtimeTurnDetectionServerVAD(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RealtimeTurnDetectionServerVADType,
+        threshold: identical(threshold, sdkOmittedValue)
+            ? this.threshold
+            : threshold as double?,
+        prefixPaddingMs: identical(prefixPaddingMs, sdkOmittedValue)
+            ? this.prefixPaddingMs
+            : prefixPaddingMs as int?,
+        silenceDurationMs: identical(
+          silenceDurationMs,
+          sdkOmittedValue,
+        )
+            ? this.silenceDurationMs
+            : silenceDurationMs as int?,
+        createResponse: identical(createResponse, sdkOmittedValue)
+            ? this.createResponse
+            : createResponse as bool?,
+        interruptResponse: identical(
+          interruptResponse,
+          sdkOmittedValue,
+        )
+            ? this.interruptResponse
+            : interruptResponse as bool?,
+        idleTimeoutMs: identical(idleTimeoutMs, sdkOmittedValue)
+            ? this.idleTimeoutMs
+            : idleTimeoutMs as int?,
+        clear: clear,
+      );
 
   factory RealtimeTurnDetectionServerVAD.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeTurnDetectionServerVAD(
-    type: sdkRequired<RealtimeTurnDetectionServerVADType>(
-      json['type'] != null ? RealtimeTurnDetectionServerVADType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    threshold: (json['threshold'] as num?)?.toDouble(),
-    prefixPaddingMs: (json['prefix_padding_ms'] as num?)?.toInt(),
-    silenceDurationMs: (json['silence_duration_ms'] as num?)?.toInt(),
-    createResponse: json['create_response'] as bool?,
-    interruptResponse: json['interrupt_response'] as bool?,
-    idleTimeoutMs: (json['idle_timeout_ms'] as num?)?.toInt(),
-  ), json);
+      sdkKeepRawJson(
+          RealtimeTurnDetectionServerVAD(
+            type: sdkRequired<RealtimeTurnDetectionServerVADType>(
+              json['type'] != null
+                  ? RealtimeTurnDetectionServerVADType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            threshold: (json['threshold'] as num?)?.toDouble(),
+            prefixPaddingMs: (json['prefix_padding_ms'] as num?)?.toInt(),
+            silenceDurationMs: (json['silence_duration_ms'] as num?)?.toInt(),
+            createResponse: json['create_response'] as bool?,
+            interruptResponse: json['interrupt_response'] as bool?,
+            idleTimeoutMs: (json['idle_timeout_ms'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'idle_timeout_ms'}),
-    'type': type.toJson(),
-    if (threshold case final value?) 'threshold': value,
-    if (prefixPaddingMs case final value?) 'prefix_padding_ms': value,
-    if (silenceDurationMs case final value?) 'silence_duration_ms': value,
-    if (createResponse case final value?) 'create_response': value,
-    if (interruptResponse case final value?) 'interrupt_response': value,
-    if (idleTimeoutMs case final value?) 'idle_timeout_ms': value,
-  };
+        ...sdkClearedFields(clear, const {'idle_timeout_ms'}),
+        'type': type.toJson(),
+        if (threshold case final value?) 'threshold': value,
+        if (prefixPaddingMs case final value?) 'prefix_padding_ms': value,
+        if (silenceDurationMs case final value?) 'silence_duration_ms': value,
+        if (createResponse case final value?) 'create_response': value,
+        if (interruptResponse case final value?) 'interrupt_response': value,
+        if (idleTimeoutMs case final value?) 'idle_timeout_ms': value,
+      };
 }
 
 /// Server-side semantic turn detection which uses a model to determine when the user has finished speaking.
 class RealtimeTurnDetectionSemanticVAD implements SdkJsonModel {
   /// Type of turn detection, `semantic_vad` to turn on Semantic VAD.
   final RealtimeTurnDetectionSemanticVADType type;
+
   /// Used only for `semantic_vad` mode. The eagerness of the model to respond. `low` will wait longer for the user to
   /// continue speaking, `high` will respond more quickly. `auto` is the default and is equivalent to `medium`. `low`,
   /// `medium`, and `high` have max timeouts of 8s, 4s, and 2s respectively.
   final RealtimeTurnDetectionSemanticVADEagerness? eagerness;
+
   /// Whether or not to automatically generate a response when a VAD stop event occurs.
   final bool? createResponse;
+
   /// Whether or not to automatically interrupt any ongoing response with output to the default
   /// conversation (i.e. `conversation` of `auto`) when a VAD start event occurs.
   final bool? interruptResponse;
@@ -156,39 +191,55 @@ class RealtimeTurnDetectionSemanticVAD implements SdkJsonModel {
     Object? eagerness = sdkOmittedValue,
     Object? createResponse = sdkOmittedValue,
     Object? interruptResponse = sdkOmittedValue,
-  }) => RealtimeTurnDetectionSemanticVAD(
-    type: identical(type, sdkOmittedValue) ? this.type : type as RealtimeTurnDetectionSemanticVADType,
-    eagerness: identical(
-      eagerness,
-      sdkOmittedValue,
-    ) ? this.eagerness : eagerness as RealtimeTurnDetectionSemanticVADEagerness?,
-    createResponse: identical(createResponse, sdkOmittedValue) ? this.createResponse : createResponse as bool?,
-    interruptResponse: identical(
-      interruptResponse,
-      sdkOmittedValue,
-    ) ? this.interruptResponse : interruptResponse as bool?,
-  );
+  }) =>
+      RealtimeTurnDetectionSemanticVAD(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RealtimeTurnDetectionSemanticVADType,
+        eagerness: identical(
+          eagerness,
+          sdkOmittedValue,
+        )
+            ? this.eagerness
+            : eagerness as RealtimeTurnDetectionSemanticVADEagerness?,
+        createResponse: identical(createResponse, sdkOmittedValue)
+            ? this.createResponse
+            : createResponse as bool?,
+        interruptResponse: identical(
+          interruptResponse,
+          sdkOmittedValue,
+        )
+            ? this.interruptResponse
+            : interruptResponse as bool?,
+      );
 
-  factory RealtimeTurnDetectionSemanticVAD.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeTurnDetectionSemanticVAD(
-    type: sdkRequired<RealtimeTurnDetectionSemanticVADType>(
-      json['type'] != null ? RealtimeTurnDetectionSemanticVADType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    eagerness: json['eagerness'] != null
-      ? RealtimeTurnDetectionSemanticVADEagerness.fromJson(json['eagerness'] as String)
-      : null,
-    createResponse: json['create_response'] as bool?,
-    interruptResponse: json['interrupt_response'] as bool?,
-  ), json);
+  factory RealtimeTurnDetectionSemanticVAD.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeTurnDetectionSemanticVAD(
+            type: sdkRequired<RealtimeTurnDetectionSemanticVADType>(
+              json['type'] != null
+                  ? RealtimeTurnDetectionSemanticVADType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            eagerness: json['eagerness'] != null
+                ? RealtimeTurnDetectionSemanticVADEagerness.fromJson(
+                    json['eagerness'] as String)
+                : null,
+            createResponse: json['create_response'] as bool?,
+            interruptResponse: json['interrupt_response'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (eagerness case final value?) 'eagerness': value.toJson(),
-    if (createResponse case final value?) 'create_response': value,
-    if (interruptResponse case final value?) 'interrupt_response': value,
-  };
+        'type': type.toJson(),
+        if (eagerness case final value?) 'eagerness': value.toJson(),
+        if (createResponse case final value?) 'create_response': value,
+        if (interruptResponse case final value?) 'interrupt_response': value,
+      };
 }
 
 sealed class RealtimeTurnDetection extends SdkUnion {
@@ -197,27 +248,33 @@ sealed class RealtimeTurnDetection extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = RealtimeTurnDetectionServerVAD.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RealtimeTurnDetectionServerVADModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RealtimeTurnDetectionServerVADModel(value);
+        }
       } catch (_) {}
       try {
         final value = RealtimeTurnDetectionSemanticVAD.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RealtimeTurnDetectionSemanticVADModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RealtimeTurnDetectionSemanticVADModel(value);
+        }
       } catch (_) {}
     }
     try {
-      return RealtimeTurnDetectionServerVADModel(RealtimeTurnDetectionServerVAD.fromJson(json as Map<String, dynamic>));
+      return RealtimeTurnDetectionServerVADModel(
+          RealtimeTurnDetectionServerVAD.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return RealtimeTurnDetectionSemanticVADModel(
-        RealtimeTurnDetectionSemanticVAD.fromJson(json as Map<String, dynamic>)
-      );
+          RealtimeTurnDetectionSemanticVAD.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "server_vad",
-        "semantic_vad",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "server_vad",
+          "semantic_vad",
+        }.contains(json["type"])) {
       return UnknownRealtimeTurnDetection(json);
     }
     throw FormatException("No variant matched for RealtimeTurnDetection");
@@ -227,19 +284,24 @@ sealed class RealtimeTurnDetection extends SdkUnion {
 final class RealtimeTurnDetectionServerVADModel extends RealtimeTurnDetection {
   final RealtimeTurnDetectionServerVAD value;
   const RealtimeTurnDetectionServerVADModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RealtimeTurnDetectionSemanticVADModel extends RealtimeTurnDetection {
+final class RealtimeTurnDetectionSemanticVADModel
+    extends RealtimeTurnDetection {
   final RealtimeTurnDetectionSemanticVAD value;
   const RealtimeTurnDetectionSemanticVADModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [RealtimeTurnDetection] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownRealtimeTurnDetection extends RealtimeTurnDetection {
   final Map<String, dynamic> raw;
   const UnknownRealtimeTurnDetection(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

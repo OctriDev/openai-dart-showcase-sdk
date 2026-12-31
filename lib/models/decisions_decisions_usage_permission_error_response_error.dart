@@ -7,24 +7,30 @@ part of 'decisions_decisions.dart';
 sealed class DecisionsUsagePermissionErrorResponseError extends SdkUnion {
   const DecisionsUsagePermissionErrorResponseError();
   factory DecisionsUsagePermissionErrorResponseError.fromJson(Object? json) {
-    if (json is String) { return DecisionsUsagePermissionErrorResponseErrorString(json); }
+    if (json is String) {
+      return DecisionsUsagePermissionErrorResponseErrorString(json);
+    }
     try {
       return DecisionsUsagePermissionErrorResponseErrorDetails(
-        DecisionsUsageErrorDetails.fromJson(json as Map<String, dynamic>)
-      );
+          DecisionsUsageErrorDetails.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    throw FormatException("No variant matched for DecisionsUsagePermissionErrorResponseError");
+    throw FormatException(
+        "No variant matched for DecisionsUsagePermissionErrorResponseError");
   }
 }
 
-final class DecisionsUsagePermissionErrorResponseErrorDetails extends DecisionsUsagePermissionErrorResponseError {
+final class DecisionsUsagePermissionErrorResponseErrorDetails
+    extends DecisionsUsagePermissionErrorResponseError {
   final DecisionsUsageErrorDetails value;
   const DecisionsUsagePermissionErrorResponseErrorDetails(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class DecisionsUsagePermissionErrorResponseErrorString extends DecisionsUsagePermissionErrorResponseError {
+final class DecisionsUsagePermissionErrorResponseErrorString
+    extends DecisionsUsagePermissionErrorResponseError {
   final String value;
   const DecisionsUsagePermissionErrorResponseErrorString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

@@ -6,12 +6,12 @@ part of 'inline.dart';
 // Inline operation models
 /// Optional enumerated value serialized in the `quality` wire field.
 final class EditImageBodyJsonParamQualityPreset {
-
   final String value;
 
   const EditImageBodyJsonParamQualityPreset._(this.value);
 
-  factory EditImageBodyJsonParamQualityPreset.fromJson(String value) => EditImageBodyJsonParamQualityPreset._(value);
+  factory EditImageBodyJsonParamQualityPreset.fromJson(String value) =>
+      EditImageBodyJsonParamQualityPreset._(value);
 
   static const low = EditImageBodyJsonParamQualityPreset._('low');
   static const medium = EditImageBodyJsonParamQualityPreset._('medium');
@@ -22,17 +22,19 @@ final class EditImageBodyJsonParamQualityPreset {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is EditImageBodyJsonParamQualityPreset && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is EditImageBodyJsonParamQualityPreset && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The object type, which is always "embedding".
 final class EmbeddingObject {
-
   final String value;
 
   const EmbeddingObject._(this.value);
@@ -43,12 +45,15 @@ final class EmbeddingObject {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is EmbeddingObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is EmbeddingObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The content type. Always `encrypted_content`.
@@ -57,14 +62,17 @@ enum EncryptedContentResourceType {
 
   static EncryptedContentResourceType fromJson(String value) {
     switch (value) {
-      case 'encrypted_content': return EncryptedContentResourceType.encryptedContent;
-      default: throw ArgumentError('Unknown EncryptedContentResourceType: $value');
+      case 'encrypted_content':
+        return EncryptedContentResourceType.encryptedContent;
+      default:
+        throw ArgumentError('Unknown EncryptedContentResourceType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case EncryptedContentResourceType.encryptedContent: return 'encrypted_content';
+      case EncryptedContentResourceType.encryptedContent:
+        return 'encrypted_content';
     }
   }
 
@@ -74,23 +82,27 @@ enum EncryptedContentResourceType {
 
 /// The object type. Always `agent.environment.file`.
 final class EnvironmentFileResourceObject {
-
   final String value;
 
   const EnvironmentFileResourceObject._(this.value);
 
-  factory EnvironmentFileResourceObject.fromJson(String value) => EnvironmentFileResourceObject._(value);
+  factory EnvironmentFileResourceObject.fromJson(String value) =>
+      EnvironmentFileResourceObject._(value);
 
-  static const agentEnvironmentFile = EnvironmentFileResourceObject._('agent.environment.file');
+  static const agentEnvironmentFile =
+      EnvironmentFileResourceObject._('agent.environment.file');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is EnvironmentFileResourceObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is EnvironmentFileResourceObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the object. Always `none`.
@@ -99,14 +111,17 @@ enum EnvironmentParamNoneType {
 
   static EnvironmentParamNoneType fromJson(String value) {
     switch (value) {
-      case 'none': return EnvironmentParamNoneType.none;
-      default: throw ArgumentError('Unknown EnvironmentParamNoneType: $value');
+      case 'none':
+        return EnvironmentParamNoneType.none;
+      default:
+        throw ArgumentError('Unknown EnvironmentParamNoneType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case EnvironmentParamNoneType.none: return 'none';
+      case EnvironmentParamNoneType.none:
+        return 'none';
     }
   }
 
@@ -120,14 +135,17 @@ enum EnvironmentParamOpenaiHostedType {
 
   static EnvironmentParamOpenaiHostedType fromJson(String value) {
     switch (value) {
-      case 'openai_hosted': return EnvironmentParamOpenaiHostedType.openaiHosted;
-      default: throw ArgumentError('Unknown EnvironmentParamOpenaiHostedType: $value');
+      case 'openai_hosted':
+        return EnvironmentParamOpenaiHostedType.openaiHosted;
+      default:
+        throw ArgumentError('Unknown EnvironmentParamOpenaiHostedType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case EnvironmentParamOpenaiHostedType.openaiHosted: return 'openai_hosted';
+      case EnvironmentParamOpenaiHostedType.openaiHosted:
+        return 'openai_hosted';
     }
   }
 
@@ -141,14 +159,17 @@ enum EnvironmentParamSelfHostedType {
 
   static EnvironmentParamSelfHostedType fromJson(String value) {
     switch (value) {
-      case 'self_hosted': return EnvironmentParamSelfHostedType.selfHosted;
-      default: throw ArgumentError('Unknown EnvironmentParamSelfHostedType: $value');
+      case 'self_hosted':
+        return EnvironmentParamSelfHostedType.selfHosted;
+      default:
+        throw ArgumentError('Unknown EnvironmentParamSelfHostedType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case EnvironmentParamSelfHostedType.selfHosted: return 'self_hosted';
+      case EnvironmentParamSelfHostedType.selfHosted:
+        return 'self_hosted';
     }
   }
 
@@ -162,14 +183,17 @@ enum EnvironmentResourceNoneType {
 
   static EnvironmentResourceNoneType fromJson(String value) {
     switch (value) {
-      case 'none': return EnvironmentResourceNoneType.none;
-      default: throw ArgumentError('Unknown EnvironmentResourceNoneType: $value');
+      case 'none':
+        return EnvironmentResourceNoneType.none;
+      default:
+        throw ArgumentError('Unknown EnvironmentResourceNoneType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case EnvironmentResourceNoneType.none: return 'none';
+      case EnvironmentResourceNoneType.none:
+        return 'none';
     }
   }
 
@@ -183,14 +207,18 @@ enum EnvironmentResourceOpenaiHostedType {
 
   static EnvironmentResourceOpenaiHostedType fromJson(String value) {
     switch (value) {
-      case 'openai_hosted': return EnvironmentResourceOpenaiHostedType.openaiHosted;
-      default: throw ArgumentError('Unknown EnvironmentResourceOpenaiHostedType: $value');
+      case 'openai_hosted':
+        return EnvironmentResourceOpenaiHostedType.openaiHosted;
+      default:
+        throw ArgumentError(
+            'Unknown EnvironmentResourceOpenaiHostedType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case EnvironmentResourceOpenaiHostedType.openaiHosted: return 'openai_hosted';
+      case EnvironmentResourceOpenaiHostedType.openaiHosted:
+        return 'openai_hosted';
     }
   }
 
@@ -204,14 +232,18 @@ enum EnvironmentResourceSelfHostedType {
 
   static EnvironmentResourceSelfHostedType fromJson(String value) {
     switch (value) {
-      case 'self_hosted': return EnvironmentResourceSelfHostedType.selfHosted;
-      default: throw ArgumentError('Unknown EnvironmentResourceSelfHostedType: $value');
+      case 'self_hosted':
+        return EnvironmentResourceSelfHostedType.selfHosted;
+      default:
+        throw ArgumentError(
+            'Unknown EnvironmentResourceSelfHostedType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case EnvironmentResourceSelfHostedType.selfHosted: return 'self_hosted';
+      case EnvironmentResourceSelfHostedType.selfHosted:
+        return 'self_hosted';
     }
   }
 
@@ -221,45 +253,51 @@ enum EnvironmentResourceSelfHostedType {
 
 /// The object type, which is always `list`.
 final class EnvironmentTemplateListResourceObject {
-
   final String value;
 
   const EnvironmentTemplateListResourceObject._(this.value);
 
   factory EnvironmentTemplateListResourceObject.fromJson(String value) =>
-    EnvironmentTemplateListResourceObject._(value);
+      EnvironmentTemplateListResourceObject._(value);
 
   static const list = EnvironmentTemplateListResourceObject._('list');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is EnvironmentTemplateListResourceObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is EnvironmentTemplateListResourceObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The object type. Always `agent.environment.template`.
 final class EnvironmentTemplateResourceObject {
-
   final String value;
 
   const EnvironmentTemplateResourceObject._(this.value);
 
-  factory EnvironmentTemplateResourceObject.fromJson(String value) => EnvironmentTemplateResourceObject._(value);
+  factory EnvironmentTemplateResourceObject.fromJson(String value) =>
+      EnvironmentTemplateResourceObject._(value);
 
-  static const agentEnvironmentTemplate = EnvironmentTemplateResourceObject._('agent.environment.template');
+  static const agentEnvironmentTemplate =
+      EnvironmentTemplateResourceObject._('agent.environment.template');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is EnvironmentTemplateResourceObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is EnvironmentTemplateResourceObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `event` wire field.
@@ -268,14 +306,17 @@ enum ErrorEventEvent {
 
   static ErrorEventEvent fromJson(String value) {
     switch (value) {
-      case 'error': return ErrorEventEvent.error;
-      default: throw ArgumentError('Unknown ErrorEventEvent: $value');
+      case 'error':
+        return ErrorEventEvent.error;
+      default:
+        throw ArgumentError('Unknown ErrorEventEvent: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ErrorEventEvent.error: return 'error';
+      case ErrorEventEvent.error:
+        return 'error';
     }
   }
 

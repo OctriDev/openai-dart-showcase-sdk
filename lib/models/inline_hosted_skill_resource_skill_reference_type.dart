@@ -10,14 +10,18 @@ enum HostedSkillResourceSkillReferenceType {
 
   static HostedSkillResourceSkillReferenceType fromJson(String value) {
     switch (value) {
-      case 'skill_reference': return HostedSkillResourceSkillReferenceType.skillReference;
-      default: throw ArgumentError('Unknown HostedSkillResourceSkillReferenceType: $value');
+      case 'skill_reference':
+        return HostedSkillResourceSkillReferenceType.skillReference;
+      default:
+        throw ArgumentError(
+            'Unknown HostedSkillResourceSkillReferenceType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case HostedSkillResourceSkillReferenceType.skillReference: return 'skill_reference';
+      case HostedSkillResourceSkillReferenceType.skillReference:
+        return 'skill_reference';
     }
   }
 
@@ -31,14 +35,18 @@ enum HostedTemplateFileResourceFileIdType {
 
   static HostedTemplateFileResourceFileIdType fromJson(String value) {
     switch (value) {
-      case 'file_id': return HostedTemplateFileResourceFileIdType.fileId;
-      default: throw ArgumentError('Unknown HostedTemplateFileResourceFileIdType: $value');
+      case 'file_id':
+        return HostedTemplateFileResourceFileIdType.fileId;
+      default:
+        throw ArgumentError(
+            'Unknown HostedTemplateFileResourceFileIdType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case HostedTemplateFileResourceFileIdType.fileId: return 'file_id';
+      case HostedTemplateFileResourceFileIdType.fileId:
+        return 'file_id';
     }
   }
 
@@ -52,14 +60,18 @@ enum HostedTemplateFileResourceInlineType {
 
   static HostedTemplateFileResourceInlineType fromJson(String value) {
     switch (value) {
-      case 'inline': return HostedTemplateFileResourceInlineType.inline;
-      default: throw ArgumentError('Unknown HostedTemplateFileResourceInlineType: $value');
+      case 'inline':
+        return HostedTemplateFileResourceInlineType.inline;
+      default:
+        throw ArgumentError(
+            'Unknown HostedTemplateFileResourceInlineType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case HostedTemplateFileResourceInlineType.inline: return 'inline';
+      case HostedTemplateFileResourceInlineType.inline:
+        return 'inline';
     }
   }
 
@@ -73,14 +85,18 @@ enum HostedTemplateSkillResourceInlineType {
 
   static HostedTemplateSkillResourceInlineType fromJson(String value) {
     switch (value) {
-      case 'inline': return HostedTemplateSkillResourceInlineType.inline;
-      default: throw ArgumentError('Unknown HostedTemplateSkillResourceInlineType: $value');
+      case 'inline':
+        return HostedTemplateSkillResourceInlineType.inline;
+      default:
+        throw ArgumentError(
+            'Unknown HostedTemplateSkillResourceInlineType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case HostedTemplateSkillResourceInlineType.inline: return 'inline';
+      case HostedTemplateSkillResourceInlineType.inline:
+        return 'inline';
     }
   }
 
@@ -94,14 +110,18 @@ enum HostedTemplateSkillResourceSkillReferenceType {
 
   static HostedTemplateSkillResourceSkillReferenceType fromJson(String value) {
     switch (value) {
-      case 'skill_reference': return HostedTemplateSkillResourceSkillReferenceType.skillReference;
-      default: throw ArgumentError('Unknown HostedTemplateSkillResourceSkillReferenceType: $value');
+      case 'skill_reference':
+        return HostedTemplateSkillResourceSkillReferenceType.skillReference;
+      default:
+        throw ArgumentError(
+            'Unknown HostedTemplateSkillResourceSkillReferenceType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case HostedTemplateSkillResourceSkillReferenceType.skillReference: return 'skill_reference';
+      case HostedTemplateSkillResourceSkillReferenceType.skillReference:
+        return 'skill_reference';
     }
   }
 
@@ -115,14 +135,17 @@ enum HTTPErrorType {
 
   static HTTPErrorType fromJson(String value) {
     switch (value) {
-      case 'http_error': return HTTPErrorType.httpError;
-      default: throw ArgumentError('Unknown HTTPErrorType: $value');
+      case 'http_error':
+        return HTTPErrorType.httpError;
+      default:
+        throw ArgumentError('Unknown HTTPErrorType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case HTTPErrorType.httpError: return 'http_error';
+      case HTTPErrorType.httpError:
+        return 'http_error';
     }
   }
 
@@ -132,12 +155,12 @@ enum HTTPErrorType {
 
 /// The background setting for the edited image.
 final class ImageEditCompletedEventBackground {
-
   final String value;
 
   const ImageEditCompletedEventBackground._(this.value);
 
-  factory ImageEditCompletedEventBackground.fromJson(String value) => ImageEditCompletedEventBackground._(value);
+  factory ImageEditCompletedEventBackground.fromJson(String value) =>
+      ImageEditCompletedEventBackground._(value);
 
   static const transparent = ImageEditCompletedEventBackground._('transparent');
   static const opaque = ImageEditCompletedEventBackground._('opaque');
@@ -145,22 +168,25 @@ final class ImageEditCompletedEventBackground {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ImageEditCompletedEventBackground && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ImageEditCompletedEventBackground && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The output format for the edited image.
 final class ImageEditCompletedEventOutputFormat {
-
   final String value;
 
   const ImageEditCompletedEventOutputFormat._(this.value);
 
-  factory ImageEditCompletedEventOutputFormat.fromJson(String value) => ImageEditCompletedEventOutputFormat._(value);
+  factory ImageEditCompletedEventOutputFormat.fromJson(String value) =>
+      ImageEditCompletedEventOutputFormat._(value);
 
   static const png = ImageEditCompletedEventOutputFormat._('png');
   static const webp = ImageEditCompletedEventOutputFormat._('webp');
@@ -168,22 +194,25 @@ final class ImageEditCompletedEventOutputFormat {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ImageEditCompletedEventOutputFormat && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ImageEditCompletedEventOutputFormat && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The quality setting for the edited image.
 final class ImageEditCompletedEventQuality {
-
   final String value;
 
   const ImageEditCompletedEventQuality._(this.value);
 
-  factory ImageEditCompletedEventQuality.fromJson(String value) => ImageEditCompletedEventQuality._(value);
+  factory ImageEditCompletedEventQuality.fromJson(String value) =>
+      ImageEditCompletedEventQuality._(value);
 
   static const low = ImageEditCompletedEventQuality._('low');
   static const medium = ImageEditCompletedEventQuality._('medium');
@@ -194,12 +223,15 @@ final class ImageEditCompletedEventQuality {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ImageEditCompletedEventQuality && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ImageEditCompletedEventQuality && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the event. Always `image_edit.completed`.
@@ -208,14 +240,17 @@ enum ImageEditCompletedEventType {
 
   static ImageEditCompletedEventType fromJson(String value) {
     switch (value) {
-      case 'image_edit.completed': return ImageEditCompletedEventType.imageEditCompleted;
-      default: throw ArgumentError('Unknown ImageEditCompletedEventType: $value');
+      case 'image_edit.completed':
+        return ImageEditCompletedEventType.imageEditCompleted;
+      default:
+        throw ArgumentError('Unknown ImageEditCompletedEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ImageEditCompletedEventType.imageEditCompleted: return 'image_edit.completed';
+      case ImageEditCompletedEventType.imageEditCompleted:
+        return 'image_edit.completed';
     }
   }
 
@@ -225,36 +260,39 @@ enum ImageEditCompletedEventType {
 
 /// The background setting for the requested edited image.
 final class ImageEditPartialImageEventBackground {
-
   final String value;
 
   const ImageEditPartialImageEventBackground._(this.value);
 
-  factory ImageEditPartialImageEventBackground.fromJson(String value) => ImageEditPartialImageEventBackground._(value);
+  factory ImageEditPartialImageEventBackground.fromJson(String value) =>
+      ImageEditPartialImageEventBackground._(value);
 
-  static const transparent = ImageEditPartialImageEventBackground._('transparent');
+  static const transparent =
+      ImageEditPartialImageEventBackground._('transparent');
   static const opaque = ImageEditPartialImageEventBackground._('opaque');
   static const auto = ImageEditPartialImageEventBackground._('auto');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ImageEditPartialImageEventBackground && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ImageEditPartialImageEventBackground && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The output format for the requested edited image.
 final class ImageEditPartialImageEventOutputFormat {
-
   final String value;
 
   const ImageEditPartialImageEventOutputFormat._(this.value);
 
   factory ImageEditPartialImageEventOutputFormat.fromJson(String value) =>
-    ImageEditPartialImageEventOutputFormat._(value);
+      ImageEditPartialImageEventOutputFormat._(value);
 
   static const png = ImageEditPartialImageEventOutputFormat._('png');
   static const webp = ImageEditPartialImageEventOutputFormat._('webp');
@@ -262,10 +300,13 @@ final class ImageEditPartialImageEventOutputFormat {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ImageEditPartialImageEventOutputFormat && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ImageEditPartialImageEventOutputFormat && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

@@ -5,30 +5,38 @@ part of 'assistants_create.dart';
 
 // assistants_create domain models
 /// Optional object value serialized in the `code_interpreter` wire field.
-class CreateThreadAndRunRequestToolResourcesCodeInterpreter implements SdkJsonModel {
+class CreateThreadAndRunRequestToolResourcesCodeInterpreter
+    implements SdkJsonModel {
   /// A list of [file](https://developers.openai.com/api/reference/resources/files) IDs made available to the
   /// `code_interpreter` tool. There can be a maximum of 20 files associated with the tool.
   final List<String>? fileIds;
 
   const CreateThreadAndRunRequestToolResourcesCodeInterpreter({this.fileIds});
 
-  CreateThreadAndRunRequestToolResourcesCodeInterpreter Function({List<String>? fileIds}) get copyWith => _copyWith;
+  CreateThreadAndRunRequestToolResourcesCodeInterpreter Function(
+      {List<String>? fileIds}) get copyWith => _copyWith;
 
   CreateThreadAndRunRequestToolResourcesCodeInterpreter _copyWith(
-    {Object? fileIds = sdkOmittedValue}
-  ) => CreateThreadAndRunRequestToolResourcesCodeInterpreter(
-    fileIds: identical(fileIds, sdkOmittedValue) ? this.fileIds : fileIds as List<String>?,
-  );
+          {Object? fileIds = sdkOmittedValue}) =>
+      CreateThreadAndRunRequestToolResourcesCodeInterpreter(
+        fileIds: identical(fileIds, sdkOmittedValue)
+            ? this.fileIds
+            : fileIds as List<String>?,
+      );
 
-  factory CreateThreadAndRunRequestToolResourcesCodeInterpreter.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateThreadAndRunRequestToolResourcesCodeInterpreter(
-    fileIds: (json['file_ids'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory CreateThreadAndRunRequestToolResourcesCodeInterpreter.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateThreadAndRunRequestToolResourcesCodeInterpreter(
+            fileIds:
+                (json['file_ids'] as List?)?.map((e) => e as String).toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (fileIds case final value?) 'file_ids': value,
-  };
+        if (fileIds case final value?) 'file_ids': value,
+      };
 }
 
 /// Optional object value serialized in the `file_search` wire field.
@@ -39,23 +47,31 @@ class CreateThreadAndRunRequestToolResourcesFileSearch implements SdkJsonModel {
 
   const CreateThreadAndRunRequestToolResourcesFileSearch({this.vectorStoreIds});
 
-  CreateThreadAndRunRequestToolResourcesFileSearch Function({List<String>? vectorStoreIds}) get copyWith => _copyWith;
+  CreateThreadAndRunRequestToolResourcesFileSearch Function(
+      {List<String>? vectorStoreIds}) get copyWith => _copyWith;
 
-  CreateThreadAndRunRequestToolResourcesFileSearch _copyWith({
-    Object? vectorStoreIds = sdkOmittedValue
-  }) => CreateThreadAndRunRequestToolResourcesFileSearch(
-    vectorStoreIds: identical(vectorStoreIds, sdkOmittedValue) ? this.vectorStoreIds : vectorStoreIds as List<String>?,
-  );
+  CreateThreadAndRunRequestToolResourcesFileSearch _copyWith(
+          {Object? vectorStoreIds = sdkOmittedValue}) =>
+      CreateThreadAndRunRequestToolResourcesFileSearch(
+        vectorStoreIds: identical(vectorStoreIds, sdkOmittedValue)
+            ? this.vectorStoreIds
+            : vectorStoreIds as List<String>?,
+      );
 
-  factory CreateThreadAndRunRequestToolResourcesFileSearch.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateThreadAndRunRequestToolResourcesFileSearch(
-    vectorStoreIds: (json['vector_store_ids'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory CreateThreadAndRunRequestToolResourcesFileSearch.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateThreadAndRunRequestToolResourcesFileSearch(
+            vectorStoreIds: (json['vector_store_ids'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (vectorStoreIds case final value?) 'vector_store_ids': value,
-  };
+        if (vectorStoreIds case final value?) 'vector_store_ids': value,
+      };
 }
 
 /// A set of resources that are used by the assistant's tools. The resources are specific to the type of tool. For
@@ -64,10 +80,12 @@ class CreateThreadAndRunRequestToolResourcesFileSearch implements SdkJsonModel {
 class CreateThreadAndRunRequestToolResources implements SdkJsonModel {
   /// Optional object value serialized in the `code_interpreter` wire field.
   final CreateThreadAndRunRequestToolResourcesCodeInterpreter? codeInterpreter;
+
   /// Optional object value serialized in the `file_search` wire field.
   final CreateThreadAndRunRequestToolResourcesFileSearch? fileSearch;
 
-  const CreateThreadAndRunRequestToolResources({this.codeInterpreter, this.fileSearch});
+  const CreateThreadAndRunRequestToolResources(
+      {this.codeInterpreter, this.fileSearch});
 
   CreateThreadAndRunRequestToolResources Function({
     CreateThreadAndRunRequestToolResourcesCodeInterpreter? codeInterpreter,
@@ -77,32 +95,44 @@ class CreateThreadAndRunRequestToolResources implements SdkJsonModel {
   CreateThreadAndRunRequestToolResources _copyWith({
     Object? codeInterpreter = sdkOmittedValue,
     Object? fileSearch = sdkOmittedValue,
-  }) => CreateThreadAndRunRequestToolResources(
-    codeInterpreter: identical(
-      codeInterpreter,
-      sdkOmittedValue,
-    ) ? this.codeInterpreter : codeInterpreter as CreateThreadAndRunRequestToolResourcesCodeInterpreter?,
-    fileSearch: identical(
-      fileSearch,
-      sdkOmittedValue,
-    ) ? this.fileSearch : fileSearch as CreateThreadAndRunRequestToolResourcesFileSearch?,
-  );
+  }) =>
+      CreateThreadAndRunRequestToolResources(
+        codeInterpreter: identical(
+          codeInterpreter,
+          sdkOmittedValue,
+        )
+            ? this.codeInterpreter
+            : codeInterpreter
+                as CreateThreadAndRunRequestToolResourcesCodeInterpreter?,
+        fileSearch: identical(
+          fileSearch,
+          sdkOmittedValue,
+        )
+            ? this.fileSearch
+            : fileSearch as CreateThreadAndRunRequestToolResourcesFileSearch?,
+      );
 
-  factory CreateThreadAndRunRequestToolResources.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateThreadAndRunRequestToolResources(
-    codeInterpreter: json['code_interpreter'] != null ? CreateThreadAndRunRequestToolResourcesCodeInterpreter.fromJson(
-      json['code_interpreter'] as Map<String, dynamic>
-    ) : null,
-    fileSearch: json['file_search'] != null ? CreateThreadAndRunRequestToolResourcesFileSearch.fromJson(
-      json['file_search'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory CreateThreadAndRunRequestToolResources.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateThreadAndRunRequestToolResources(
+            codeInterpreter: json['code_interpreter'] != null
+                ? CreateThreadAndRunRequestToolResourcesCodeInterpreter
+                    .fromJson(json['code_interpreter'] as Map<String, dynamic>)
+                : null,
+            fileSearch: json['file_search'] != null
+                ? CreateThreadAndRunRequestToolResourcesFileSearch.fromJson(
+                    json['file_search'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (codeInterpreter case final value?) 'code_interpreter': value.toJson(),
-    if (fileSearch case final value?) 'file_search': value.toJson(),
-  };
+        if (codeInterpreter case final value?)
+          'code_interpreter': value.toJson(),
+        if (fileSearch case final value?) 'file_search': value.toJson(),
+      };
 }
 
 /// Optional API value serialized in the `truncation_strategy` wire field.
@@ -111,12 +141,15 @@ class CreateThreadAndRunRequestTruncationStrategy implements SdkJsonModel {
   /// be truncated to the n most recent messages in the thread. When set to `auto`, messages in the middle of the thread
   /// will be dropped to fit the context length of the model, `max_prompt_tokens`.
   final TruncationObjectType type;
+
   /// Optional API value serialized in the `last_messages` wire field.
   final int? lastMessages;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const CreateThreadAndRunRequestTruncationStrategy({required this.type, this.lastMessages, this.clear = const {}});
+  const CreateThreadAndRunRequestTruncationStrategy(
+      {required this.type, this.lastMessages, this.clear = const {}});
 
   CreateThreadAndRunRequestTruncationStrategy Function({
     TruncationObjectType type,
@@ -126,84 +159,109 @@ class CreateThreadAndRunRequestTruncationStrategy implements SdkJsonModel {
   CreateThreadAndRunRequestTruncationStrategy _copyWith({
     Object? type = sdkOmittedValue,
     Object? lastMessages = sdkOmittedValue,
-  }) => CreateThreadAndRunRequestTruncationStrategy(
-    type: identical(type, sdkOmittedValue) ? this.type : type as TruncationObjectType,
-    lastMessages: identical(lastMessages, sdkOmittedValue) ? this.lastMessages : lastMessages as int?,
-    clear: clear,
-  );
+  }) =>
+      CreateThreadAndRunRequestTruncationStrategy(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as TruncationObjectType,
+        lastMessages: identical(lastMessages, sdkOmittedValue)
+            ? this.lastMessages
+            : lastMessages as int?,
+        clear: clear,
+      );
 
-  factory CreateThreadAndRunRequestTruncationStrategy.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateThreadAndRunRequestTruncationStrategy(
-    type: sdkRequired<TruncationObjectType>(
-      json['type'] != null ? TruncationObjectType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    lastMessages: (json['last_messages'] as num?)?.toInt(),
-  ), json);
+  factory CreateThreadAndRunRequestTruncationStrategy.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateThreadAndRunRequestTruncationStrategy(
+            type: sdkRequired<TruncationObjectType>(
+              json['type'] != null
+                  ? TruncationObjectType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            lastMessages: (json['last_messages'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'last_messages'}),
-    'type': type.toJson(),
-    if (lastMessages case final value?) 'last_messages': value,
-  };
+        ...sdkClearedFields(clear, const {'last_messages'}),
+        'type': type.toJson(),
+        if (lastMessages case final value?) 'last_messages': value,
+      };
 }
 
 /// Typed representation of the `CreateThreadAndRunRequest` API schema.
 class CreateThreadAndRunRequest implements SdkJsonModel {
   /// The ID of the [assistant](https://developers.openai.com/api/docs/assistants/migration) to use to execute this run.
   final String assistantId;
+
   /// Options to create a new thread. If no thread is provided when running a
   /// request, an empty thread will be created.
   final CreateThreadRequest? thread;
+
   /// The ID of the [Model](https://developers.openai.com/api/reference/resources/models) to be used to execute this
   /// run. If a value is provided here, it will override the model associated with the assistant. If not, the model
   /// associated with the assistant will be used.
   final String? model;
+
   /// Override the default system message of the assistant. This is useful for modifying the behavior on a per-run
   /// basis.
   final String? instructions;
+
   /// Override the tools the assistant can use for this run. This is useful for modifying the behavior on a per-run
   /// basis.
   final List<CreateThreadAndRunRequestToolsItem>? tools;
+
   /// A set of resources that are used by the assistant's tools. The resources are specific to the type of tool. For
   /// example, the `code_interpreter` tool requires a list of file IDs, while the `file_search` tool requires a list of
   /// vector store IDs.
   final CreateThreadAndRunRequestToolResources? toolResources;
+
   /// Set of 16 key-value pairs that can be attached to an object. This can be
   /// useful for storing additional information about the object in a structured
   /// format, and querying for objects via API or the dashboard.
   /// Keys are strings with a maximum length of 64 characters. Values are strings
   /// with a maximum length of 512 characters.
   final Map<String, dynamic>? metadata;
+
   /// What sampling temperature to use, between 0 and 2. Higher values like 0.8 will make the output more random, while
   /// lower values like 0.2 will make it more focused and deterministic.
   final double? temperature;
+
   /// An alternative to sampling with temperature, called nucleus sampling, where the model considers the results of the
   /// tokens with top_p probability mass. So 0.1 means only the tokens comprising the top 10% probability mass are
   /// considered.
   /// We generally recommend altering this or temperature but not both.
   final double? topP;
+
   /// If `true`, returns a stream of events that happen during the Run as server-sent events, terminating when the Run
   /// enters a terminal state with a `data: [DONE]` message.
   final bool? stream;
+
   /// The maximum number of prompt tokens that may be used over the course of the run. The run will make a best effort
   /// to use only the number of prompt tokens specified, across multiple turns of the run. If the run exceeds the number
   /// of prompt tokens specified, the run will end with status `incomplete`. See `incomplete_details` for more info.
   final int? maxPromptTokens;
+
   /// The maximum number of completion tokens that may be used over the course of the run. The run will make a best
   /// effort to use only the number of completion tokens specified, across multiple turns of the run. If the run exceeds
   /// the number of completion tokens specified, the run will end with status `incomplete`. See `incomplete_details` for
   /// more info.
   final int? maxCompletionTokens;
+
   /// Optional API value serialized in the `truncation_strategy` wire field.
   final TruncationObject? truncationStrategy;
+
   /// Optional API value serialized in the `tool_choice` wire field.
   final AssistantsApiToolChoiceOption? toolChoice;
+
   /// Whether to enable [parallel function
   /// calling](https://developers.openai.com/api/docs/guides/function-calling#parallel-function-calling) during tool
   /// use.
   final bool? parallelToolCalls;
+
   /// Specifies the format that the model must output. Compatible with
   /// [GPT-4o](https://developers.openai.com/api/docs/models/gpt-4o), [GPT-4
   /// Turbo](https://developers.openai.com/api/docs/models/gpt-4-turbo), and all GPT-3.5 Turbo models since
@@ -219,6 +277,7 @@ class CreateThreadAndRunRequest implements SdkJsonModel {
   /// be partially cut off if `finish_reason="length"`, which indicates the generation exceeded `max_tokens` or the
   /// conversation exceeded the max context length.
   final AssistantsApiResponseFormatOption? responseFormat;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -278,101 +337,150 @@ class CreateThreadAndRunRequest implements SdkJsonModel {
     Object? toolChoice = sdkOmittedValue,
     Object? parallelToolCalls = sdkOmittedValue,
     Object? responseFormat = sdkOmittedValue,
-  }) => CreateThreadAndRunRequest(
-    assistantId: identical(assistantId, sdkOmittedValue) ? this.assistantId : assistantId as String,
-    thread: identical(thread, sdkOmittedValue) ? this.thread : thread as CreateThreadRequest?,
-    model: identical(model, sdkOmittedValue) ? this.model : model as String?,
-    instructions: identical(instructions, sdkOmittedValue) ? this.instructions : instructions as String?,
-    tools: identical(tools, sdkOmittedValue) ? this.tools : tools as List<CreateThreadAndRunRequestToolsItem>?,
-    toolResources: identical(
-      toolResources,
-      sdkOmittedValue,
-    ) ? this.toolResources : toolResources as CreateThreadAndRunRequestToolResources?,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as Map<String, dynamic>?,
-    temperature: identical(temperature, sdkOmittedValue) ? this.temperature : temperature as double?,
-    topP: identical(topP, sdkOmittedValue) ? this.topP : topP as double?,
-    stream: identical(stream, sdkOmittedValue) ? this.stream : stream as bool?,
-    maxPromptTokens: identical(maxPromptTokens, sdkOmittedValue) ? this.maxPromptTokens : maxPromptTokens as int?,
-    maxCompletionTokens: identical(
-      maxCompletionTokens,
-      sdkOmittedValue,
-    ) ? this.maxCompletionTokens : maxCompletionTokens as int?,
-    truncationStrategy: identical(
-      truncationStrategy,
-      sdkOmittedValue,
-    ) ? this.truncationStrategy : truncationStrategy as TruncationObject?,
-    toolChoice: identical(toolChoice, sdkOmittedValue) ? this.toolChoice : toolChoice as AssistantsApiToolChoiceOption?,
-    parallelToolCalls: identical(
-      parallelToolCalls,
-      sdkOmittedValue,
-    ) ? this.parallelToolCalls : parallelToolCalls as bool?,
-    responseFormat: identical(
-      responseFormat,
-      sdkOmittedValue,
-    ) ? this.responseFormat : responseFormat as AssistantsApiResponseFormatOption?,
-    clear: clear,
-  );
+  }) =>
+      CreateThreadAndRunRequest(
+        assistantId: identical(assistantId, sdkOmittedValue)
+            ? this.assistantId
+            : assistantId as String,
+        thread: identical(thread, sdkOmittedValue)
+            ? this.thread
+            : thread as CreateThreadRequest?,
+        model:
+            identical(model, sdkOmittedValue) ? this.model : model as String?,
+        instructions: identical(instructions, sdkOmittedValue)
+            ? this.instructions
+            : instructions as String?,
+        tools: identical(tools, sdkOmittedValue)
+            ? this.tools
+            : tools as List<CreateThreadAndRunRequestToolsItem>?,
+        toolResources: identical(
+          toolResources,
+          sdkOmittedValue,
+        )
+            ? this.toolResources
+            : toolResources as CreateThreadAndRunRequestToolResources?,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as Map<String, dynamic>?,
+        temperature: identical(temperature, sdkOmittedValue)
+            ? this.temperature
+            : temperature as double?,
+        topP: identical(topP, sdkOmittedValue) ? this.topP : topP as double?,
+        stream:
+            identical(stream, sdkOmittedValue) ? this.stream : stream as bool?,
+        maxPromptTokens: identical(maxPromptTokens, sdkOmittedValue)
+            ? this.maxPromptTokens
+            : maxPromptTokens as int?,
+        maxCompletionTokens: identical(
+          maxCompletionTokens,
+          sdkOmittedValue,
+        )
+            ? this.maxCompletionTokens
+            : maxCompletionTokens as int?,
+        truncationStrategy: identical(
+          truncationStrategy,
+          sdkOmittedValue,
+        )
+            ? this.truncationStrategy
+            : truncationStrategy as TruncationObject?,
+        toolChoice: identical(toolChoice, sdkOmittedValue)
+            ? this.toolChoice
+            : toolChoice as AssistantsApiToolChoiceOption?,
+        parallelToolCalls: identical(
+          parallelToolCalls,
+          sdkOmittedValue,
+        )
+            ? this.parallelToolCalls
+            : parallelToolCalls as bool?,
+        responseFormat: identical(
+          responseFormat,
+          sdkOmittedValue,
+        )
+            ? this.responseFormat
+            : responseFormat as AssistantsApiResponseFormatOption?,
+        clear: clear,
+      );
 
-  factory CreateThreadAndRunRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateThreadAndRunRequest(
-    assistantId: sdkRequired<String>(json['assistant_id'] as String?, 'assistant_id'),
-    thread: json['thread'] != null ? CreateThreadRequest.fromJson(json['thread'] as Map<String, dynamic>) : null,
-    model: json['model'] as String?,
-    instructions: json['instructions'] as String?,
-    tools: (json['tools'] as List?)?.map((e) => CreateThreadAndRunRequestToolsItem.fromJson(e)).toList(),
-    toolResources: json['tool_resources'] != null ? CreateThreadAndRunRequestToolResources.fromJson(
-      json['tool_resources'] as Map<String, dynamic>
-    ) : null,
-    metadata: json['metadata'] == null ? null : json['metadata'] as Map<String, dynamic>,
-    temperature: (json['temperature'] as num?)?.toDouble(),
-    topP: (json['top_p'] as num?)?.toDouble(),
-    stream: json['stream'] as bool?,
-    maxPromptTokens: (json['max_prompt_tokens'] as num?)?.toInt(),
-    maxCompletionTokens: (json['max_completion_tokens'] as num?)?.toInt(),
-    truncationStrategy: json['truncation_strategy'] != null ? TruncationObject.fromJson(
-      json['truncation_strategy'] as Map<String, dynamic>
-    ) : null,
-    toolChoice: json['tool_choice'] != null ? AssistantsApiToolChoiceOption.fromJson(json['tool_choice']) : null,
-    parallelToolCalls: json['parallel_tool_calls'] as bool?,
-    responseFormat: json['response_format'] != null
-      ? AssistantsApiResponseFormatOption.fromJson(json['response_format'])
-      : null,
-  ), json);
+  factory CreateThreadAndRunRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateThreadAndRunRequest(
+            assistantId: sdkRequired<String>(
+                json['assistant_id'] as String?, 'assistant_id'),
+            thread: json['thread'] != null
+                ? CreateThreadRequest.fromJson(
+                    json['thread'] as Map<String, dynamic>)
+                : null,
+            model: json['model'] as String?,
+            instructions: json['instructions'] as String?,
+            tools: (json['tools'] as List?)
+                ?.map((e) => CreateThreadAndRunRequestToolsItem.fromJson(e))
+                .toList(),
+            toolResources: json['tool_resources'] != null
+                ? CreateThreadAndRunRequestToolResources.fromJson(
+                    json['tool_resources'] as Map<String, dynamic>)
+                : null,
+            metadata: json['metadata'] == null
+                ? null
+                : json['metadata'] as Map<String, dynamic>,
+            temperature: (json['temperature'] as num?)?.toDouble(),
+            topP: (json['top_p'] as num?)?.toDouble(),
+            stream: json['stream'] as bool?,
+            maxPromptTokens: (json['max_prompt_tokens'] as num?)?.toInt(),
+            maxCompletionTokens:
+                (json['max_completion_tokens'] as num?)?.toInt(),
+            truncationStrategy: json['truncation_strategy'] != null
+                ? TruncationObject.fromJson(
+                    json['truncation_strategy'] as Map<String, dynamic>)
+                : null,
+            toolChoice: json['tool_choice'] != null
+                ? AssistantsApiToolChoiceOption.fromJson(json['tool_choice'])
+                : null,
+            parallelToolCalls: json['parallel_tool_calls'] as bool?,
+            responseFormat: json['response_format'] != null
+                ? AssistantsApiResponseFormatOption.fromJson(
+                    json['response_format'])
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(
-      clear,
-      const {
-        'model',
-        'instructions',
-        'tools',
-        'tool_resources',
-        'metadata',
-        'temperature',
-        'top_p',
-        'stream',
-        'max_prompt_tokens',
-        'max_completion_tokens',
-        'response_format',
-      },
-    ),
-    'assistant_id': assistantId,
-    if (thread case final value?) 'thread': value.toJson(),
-    if (model case final value?) 'model': value,
-    if (instructions case final value?) 'instructions': value,
-    if (tools case final value?) 'tools': value.map((item) => item.toJson()).toList(),
-    if (toolResources case final value?) 'tool_resources': value.toJson(),
-    if (metadata case final value?) 'metadata': value,
-    if (temperature case final value?) 'temperature': value,
-    if (topP case final value?) 'top_p': value,
-    if (stream case final value?) 'stream': value,
-    if (maxPromptTokens case final value?) 'max_prompt_tokens': value,
-    if (maxCompletionTokens case final value?) 'max_completion_tokens': value,
-    if (truncationStrategy case final value?) 'truncation_strategy': value.toJson(),
-    if (toolChoice case final value?) 'tool_choice': value.toJson(),
-    if (parallelToolCalls case final value?) 'parallel_tool_calls': value,
-    if (responseFormat case final value?) 'response_format': value.toJson(),
-  };
+        ...sdkClearedFields(
+          clear,
+          const {
+            'model',
+            'instructions',
+            'tools',
+            'tool_resources',
+            'metadata',
+            'temperature',
+            'top_p',
+            'stream',
+            'max_prompt_tokens',
+            'max_completion_tokens',
+            'response_format',
+          },
+        ),
+        'assistant_id': assistantId,
+        if (thread case final value?) 'thread': value.toJson(),
+        if (model case final value?) 'model': value,
+        if (instructions case final value?) 'instructions': value,
+        if (tools case final value?)
+          'tools': value.map((item) => item.toJson()).toList(),
+        if (toolResources case final value?) 'tool_resources': value.toJson(),
+        if (metadata case final value?) 'metadata': value,
+        if (temperature case final value?) 'temperature': value,
+        if (topP case final value?) 'top_p': value,
+        if (stream case final value?) 'stream': value,
+        if (maxPromptTokens case final value?) 'max_prompt_tokens': value,
+        if (maxCompletionTokens case final value?)
+          'max_completion_tokens': value,
+        if (truncationStrategy case final value?)
+          'truncation_strategy': value.toJson(),
+        if (toolChoice case final value?) 'tool_choice': value.toJson(),
+        if (parallelToolCalls case final value?) 'parallel_tool_calls': value,
+        if (responseFormat case final value?) 'response_format': value.toJson(),
+      };
 }
 
 sealed class CreateThreadAndRunRequestToolsItem extends SdkUnion {
@@ -381,7 +489,9 @@ sealed class CreateThreadAndRunRequestToolsItem extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = AssistantToolsCode.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return CreateThreadAndRunRequestToolsItemAssistantCode(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return CreateThreadAndRunRequestToolsItemAssistantCode(value);
+        }
       } catch (_) {}
       try {
         final value = AssistantToolsFileSearch.fromJson(json);
@@ -397,53 +507,62 @@ sealed class CreateThreadAndRunRequestToolsItem extends SdkUnion {
       } catch (_) {}
     }
     try {
-      return CreateThreadAndRunRequestToolsItemAssistantCode(AssistantToolsCode.fromJson(json as Map<String, dynamic>));
+      return CreateThreadAndRunRequestToolsItemAssistantCode(
+          AssistantToolsCode.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return CreateThreadAndRunRequestToolsItemAssistantFileSearch(
-        AssistantToolsFileSearch.fromJson(json as Map<String, dynamic>)
-      );
+          AssistantToolsFileSearch.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return CreateThreadAndRunRequestToolsItemAssistantFunction(
-        AssistantToolsFunction.fromJson(json as Map<String, dynamic>)
-      );
+          AssistantToolsFunction.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "code_interpreter",
-        "file_search",
-        "function",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "code_interpreter",
+          "file_search",
+          "function",
+        }.contains(json["type"])) {
       return UnknownCreateThreadAndRunRequestToolsItem(json);
     }
-    throw FormatException("No variant matched for CreateThreadAndRunRequestToolsItem");
+    throw FormatException(
+        "No variant matched for CreateThreadAndRunRequestToolsItem");
   }
 }
 
-final class CreateThreadAndRunRequestToolsItemAssistantCode extends CreateThreadAndRunRequestToolsItem {
+final class CreateThreadAndRunRequestToolsItemAssistantCode
+    extends CreateThreadAndRunRequestToolsItem {
   final AssistantToolsCode value;
   const CreateThreadAndRunRequestToolsItemAssistantCode(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateThreadAndRunRequestToolsItemAssistantFileSearch extends CreateThreadAndRunRequestToolsItem {
+final class CreateThreadAndRunRequestToolsItemAssistantFileSearch
+    extends CreateThreadAndRunRequestToolsItem {
   final AssistantToolsFileSearch value;
   const CreateThreadAndRunRequestToolsItemAssistantFileSearch(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateThreadAndRunRequestToolsItemAssistantFunction extends CreateThreadAndRunRequestToolsItem {
+final class CreateThreadAndRunRequestToolsItemAssistantFunction
+    extends CreateThreadAndRunRequestToolsItem {
   final AssistantToolsFunction value;
   const CreateThreadAndRunRequestToolsItemAssistantFunction(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [CreateThreadAndRunRequestToolsItem] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownCreateThreadAndRunRequestToolsItem extends CreateThreadAndRunRequestToolsItem {
+final class UnknownCreateThreadAndRunRequestToolsItem
+    extends CreateThreadAndRunRequestToolsItem {
   final Map<String, dynamic> raw;
   const UnknownCreateThreadAndRunRequestToolsItem(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

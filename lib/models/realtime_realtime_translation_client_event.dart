@@ -9,70 +9,87 @@ sealed class RealtimeTranslationClientEvent extends SdkUnion {
   factory RealtimeTranslationClientEvent.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       try {
-        final value = RealtimeTranslationClientEventSessionUpdate.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RealtimeTranslationClientEventSessionUpdateModel(value); }
+        final value =
+            RealtimeTranslationClientEventSessionUpdate.fromJson(json);
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RealtimeTranslationClientEventSessionUpdateModel(value);
+        }
       } catch (_) {}
       try {
-        final value = RealtimeTranslationClientEventInputAudioBufferAppend.fromJson(json);
+        final value =
+            RealtimeTranslationClientEventInputAudioBufferAppend.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return RealtimeTranslationClientEventInputAudioBufferAppendModel(value);
+          return RealtimeTranslationClientEventInputAudioBufferAppendModel(
+              value);
         }
       } catch (_) {}
       try {
         final value = RealtimeTranslationClientEventSessionClose.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RealtimeTranslationClientEventSessionCloseModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RealtimeTranslationClientEventSessionCloseModel(value);
+        }
       } catch (_) {}
     }
     try {
       return RealtimeTranslationClientEventSessionUpdateModel(
-        RealtimeTranslationClientEventSessionUpdate.fromJson(json as Map<String, dynamic>)
-      );
+          RealtimeTranslationClientEventSessionUpdate.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return RealtimeTranslationClientEventInputAudioBufferAppendModel(
-        RealtimeTranslationClientEventInputAudioBufferAppend.fromJson(json as Map<String, dynamic>)
-      );
+          RealtimeTranslationClientEventInputAudioBufferAppend.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return RealtimeTranslationClientEventSessionCloseModel(
-        RealtimeTranslationClientEventSessionClose.fromJson(json as Map<String, dynamic>)
-      );
+          RealtimeTranslationClientEventSessionClose.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "session.update",
-        "session.input_audio_buffer.append",
-        "session.close",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "session.update",
+          "session.input_audio_buffer.append",
+          "session.close",
+        }.contains(json["type"])) {
       return UnknownRealtimeTranslationClientEvent(json);
     }
-    throw FormatException("No variant matched for RealtimeTranslationClientEvent");
+    throw FormatException(
+        "No variant matched for RealtimeTranslationClientEvent");
   }
 }
 
-final class RealtimeTranslationClientEventSessionUpdateModel extends RealtimeTranslationClientEvent {
+final class RealtimeTranslationClientEventSessionUpdateModel
+    extends RealtimeTranslationClientEvent {
   final RealtimeTranslationClientEventSessionUpdate value;
   const RealtimeTranslationClientEventSessionUpdateModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RealtimeTranslationClientEventInputAudioBufferAppendModel extends RealtimeTranslationClientEvent {
+final class RealtimeTranslationClientEventInputAudioBufferAppendModel
+    extends RealtimeTranslationClientEvent {
   final RealtimeTranslationClientEventInputAudioBufferAppend value;
   const RealtimeTranslationClientEventInputAudioBufferAppendModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RealtimeTranslationClientEventSessionCloseModel extends RealtimeTranslationClientEvent {
+final class RealtimeTranslationClientEventSessionCloseModel
+    extends RealtimeTranslationClientEvent {
   final RealtimeTranslationClientEventSessionClose value;
   const RealtimeTranslationClientEventSessionCloseModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [RealtimeTranslationClientEvent] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownRealtimeTranslationClientEvent extends RealtimeTranslationClientEvent {
+final class UnknownRealtimeTranslationClientEvent
+    extends RealtimeTranslationClientEvent {
   final Map<String, dynamic> raw;
   const UnknownRealtimeTranslationClientEvent(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

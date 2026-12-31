@@ -8,6 +8,7 @@ part of 'projects.dart';
 class ProjectUserUpdateRequest implements SdkJsonModel {
   /// `owner` or `member`
   final String? role;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -15,18 +16,22 @@ class ProjectUserUpdateRequest implements SdkJsonModel {
 
   ProjectUserUpdateRequest Function({String? role}) get copyWith => _copyWith;
 
-  ProjectUserUpdateRequest _copyWith({Object? role = sdkOmittedValue}) => ProjectUserUpdateRequest(
-    role: identical(role, sdkOmittedValue) ? this.role : role as String?,
-    clear: clear,
-  );
+  ProjectUserUpdateRequest _copyWith({Object? role = sdkOmittedValue}) =>
+      ProjectUserUpdateRequest(
+        role: identical(role, sdkOmittedValue) ? this.role : role as String?,
+        clear: clear,
+      );
 
-  factory ProjectUserUpdateRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ProjectUserUpdateRequest(
-    role: json['role'] as String?,
-  ), json);
+  factory ProjectUserUpdateRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ProjectUserUpdateRequest(
+            role: json['role'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'role'}),
-    if (role case final value?) 'role': value,
-  };
+        ...sdkClearedFields(clear, const {'role'}),
+        if (role case final value?) 'role': value,
+      };
 }

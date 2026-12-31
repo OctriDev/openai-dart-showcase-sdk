@@ -15,51 +15,61 @@ sealed class RealtimeClientEventSessionUpdateSession extends SdkUnion {
         }
       } catch (_) {}
       try {
-        final value = RealtimeTranscriptionSessionCreateRequestGA.fromJson(json);
+        final value =
+            RealtimeTranscriptionSessionCreateRequestGA.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return RealtimeClientEventSessionUpdateSessionTranscriptionCreateRequestGA(value);
+          return RealtimeClientEventSessionUpdateSessionTranscriptionCreateRequestGA(
+              value);
         }
       } catch (_) {}
     }
     try {
       return RealtimeClientEventSessionUpdateSessionCreateRequestGA(
-        RealtimeSessionCreateRequestGA.fromJson(json as Map<String, dynamic>)
-      );
+          RealtimeSessionCreateRequestGA.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return RealtimeClientEventSessionUpdateSessionTranscriptionCreateRequestGA(
-        RealtimeTranscriptionSessionCreateRequestGA.fromJson(json as Map<String, dynamic>)
-      );
+          RealtimeTranscriptionSessionCreateRequestGA.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "realtime",
-        "transcription",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "realtime",
+          "transcription",
+        }.contains(json["type"])) {
       return UnknownRealtimeClientEventSessionUpdateSession(json);
     }
-    throw FormatException("No variant matched for RealtimeClientEventSessionUpdateSession");
+    throw FormatException(
+        "No variant matched for RealtimeClientEventSessionUpdateSession");
   }
 }
 
-final class RealtimeClientEventSessionUpdateSessionCreateRequestGA extends RealtimeClientEventSessionUpdateSession {
+final class RealtimeClientEventSessionUpdateSessionCreateRequestGA
+    extends RealtimeClientEventSessionUpdateSession {
   final RealtimeSessionCreateRequestGA value;
   const RealtimeClientEventSessionUpdateSessionCreateRequestGA(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RealtimeClientEventSessionUpdateSessionTranscriptionCreateRequestGA
-  extends RealtimeClientEventSessionUpdateSession {
+    extends RealtimeClientEventSessionUpdateSession {
   final RealtimeTranscriptionSessionCreateRequestGA value;
-  const RealtimeClientEventSessionUpdateSessionTranscriptionCreateRequestGA(this.value);
-  @override Object? toJson() => value.toJson();
+  const RealtimeClientEventSessionUpdateSessionTranscriptionCreateRequestGA(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [RealtimeClientEventSessionUpdateSession] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownRealtimeClientEventSessionUpdateSession extends RealtimeClientEventSessionUpdateSession {
+final class UnknownRealtimeClientEventSessionUpdateSession
+    extends RealtimeClientEventSessionUpdateSession {
   final Map<String, dynamic> raw;
   const UnknownRealtimeClientEventSessionUpdateSession(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

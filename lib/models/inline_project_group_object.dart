@@ -6,250 +6,287 @@ part of 'inline.dart';
 // Inline operation models
 /// Always `project.group`.
 final class ProjectGroupObject {
-
   final String value;
 
   const ProjectGroupObject._(this.value);
 
-  factory ProjectGroupObject.fromJson(String value) => ProjectGroupObject._(value);
+  factory ProjectGroupObject.fromJson(String value) =>
+      ProjectGroupObject._(value);
 
   static const projectGroup = ProjectGroupObject._('project.group');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ProjectGroupObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ProjectGroupObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Always `project.group.deleted`.
 final class ProjectGroupDeletedResourceObject {
-
   final String value;
 
   const ProjectGroupDeletedResourceObject._(this.value);
 
-  factory ProjectGroupDeletedResourceObject.fromJson(String value) => ProjectGroupDeletedResourceObject._(value);
+  factory ProjectGroupDeletedResourceObject.fromJson(String value) =>
+      ProjectGroupDeletedResourceObject._(value);
 
-  static const projectGroupDeleted = ProjectGroupDeletedResourceObject._('project.group.deleted');
+  static const projectGroupDeleted =
+      ProjectGroupDeletedResourceObject._('project.group.deleted');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ProjectGroupDeletedResourceObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ProjectGroupDeletedResourceObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Always `list`.
 final class ProjectGroupListResourceObject {
-
   final String value;
 
   const ProjectGroupListResourceObject._(this.value);
 
-  factory ProjectGroupListResourceObject.fromJson(String value) => ProjectGroupListResourceObject._(value);
+  factory ProjectGroupListResourceObject.fromJson(String value) =>
+      ProjectGroupListResourceObject._(value);
 
   static const list = ProjectGroupListResourceObject._('list');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ProjectGroupListResourceObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ProjectGroupListResourceObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `object` wire field.
 final class ProjectListResponseObject {
-
   final String value;
 
   const ProjectListResponseObject._(this.value);
 
-  factory ProjectListResponseObject.fromJson(String value) => ProjectListResponseObject._(value);
+  factory ProjectListResponseObject.fromJson(String value) =>
+      ProjectListResponseObject._(value);
 
   static const list = ProjectListResponseObject._('list');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ProjectListResponseObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ProjectListResponseObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Whether the project uses an allowlist or a denylist.
 final class ProjectModelPermissionsMode {
-
   final String value;
 
   const ProjectModelPermissionsMode._(this.value);
 
-  factory ProjectModelPermissionsMode.fromJson(String value) => ProjectModelPermissionsMode._(value);
+  factory ProjectModelPermissionsMode.fromJson(String value) =>
+      ProjectModelPermissionsMode._(value);
 
   static const allowList = ProjectModelPermissionsMode._('allow_list');
   static const denyList = ProjectModelPermissionsMode._('deny_list');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ProjectModelPermissionsMode && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ProjectModelPermissionsMode && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The object type, which is always `project.model_permissions`.
 final class ProjectModelPermissionsObject {
-
   final String value;
 
   const ProjectModelPermissionsObject._(this.value);
 
-  factory ProjectModelPermissionsObject.fromJson(String value) => ProjectModelPermissionsObject._(value);
+  factory ProjectModelPermissionsObject.fromJson(String value) =>
+      ProjectModelPermissionsObject._(value);
 
-  static const projectModelPermissions = ProjectModelPermissionsObject._('project.model_permissions');
+  static const projectModelPermissions =
+      ProjectModelPermissionsObject._('project.model_permissions');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ProjectModelPermissionsObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ProjectModelPermissionsObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The object type, which is always `project.model_permissions.deleted`.
 final class ProjectModelPermissionsDeleteResponseObject {
-
   final String value;
 
   const ProjectModelPermissionsDeleteResponseObject._(this.value);
 
   factory ProjectModelPermissionsDeleteResponseObject.fromJson(String value) =>
-    ProjectModelPermissionsDeleteResponseObject._(value);
+      ProjectModelPermissionsDeleteResponseObject._(value);
 
   static const projectModelPermissionsDeleted =
-    ProjectModelPermissionsDeleteResponseObject._('project.model_permissions.deleted');
+      ProjectModelPermissionsDeleteResponseObject._(
+          'project.model_permissions.deleted');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is ProjectModelPermissionsDeleteResponseObject && other.value == value;
+  bool operator ==(Object other) =>
+      other is ProjectModelPermissionsDeleteResponseObject &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The model permissions mode to apply.
 final class ProjectModelPermissionsUpdateRequestMode {
-
   final String value;
 
   const ProjectModelPermissionsUpdateRequestMode._(this.value);
 
   factory ProjectModelPermissionsUpdateRequestMode.fromJson(String value) =>
-    ProjectModelPermissionsUpdateRequestMode._(value);
+      ProjectModelPermissionsUpdateRequestMode._(value);
 
-  static const allowList = ProjectModelPermissionsUpdateRequestMode._('allow_list');
-  static const denyList = ProjectModelPermissionsUpdateRequestMode._('deny_list');
+  static const allowList =
+      ProjectModelPermissionsUpdateRequestMode._('allow_list');
+  static const denyList =
+      ProjectModelPermissionsUpdateRequestMode._('deny_list');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ProjectModelPermissionsUpdateRequestMode && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ProjectModelPermissionsUpdateRequestMode && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The object type, which is always `project.rate_limit`
 final class ProjectRateLimitObject {
-
   final String value;
 
   const ProjectRateLimitObject._(this.value);
 
-  factory ProjectRateLimitObject.fromJson(String value) => ProjectRateLimitObject._(value);
+  factory ProjectRateLimitObject.fromJson(String value) =>
+      ProjectRateLimitObject._(value);
 
-  static const projectRateLimit = ProjectRateLimitObject._('project.rate_limit');
+  static const projectRateLimit =
+      ProjectRateLimitObject._('project.rate_limit');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ProjectRateLimitObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ProjectRateLimitObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `object` wire field.
 final class ProjectRateLimitListResponseObject {
-
   final String value;
 
   const ProjectRateLimitListResponseObject._(this.value);
 
-  factory ProjectRateLimitListResponseObject.fromJson(String value) => ProjectRateLimitListResponseObject._(value);
+  factory ProjectRateLimitListResponseObject.fromJson(String value) =>
+      ProjectRateLimitListResponseObject._(value);
 
   static const list = ProjectRateLimitListResponseObject._('list');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ProjectRateLimitListResponseObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ProjectRateLimitListResponseObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The object type, which is always `organization.project.service_account`
 final class ProjectServiceAccountObject {
-
   final String value;
 
   const ProjectServiceAccountObject._(this.value);
 
-  factory ProjectServiceAccountObject.fromJson(String value) => ProjectServiceAccountObject._(value);
+  factory ProjectServiceAccountObject.fromJson(String value) =>
+      ProjectServiceAccountObject._(value);
 
   static const organizationProjectServiceAccount =
-    ProjectServiceAccountObject._('organization.project.service_account');
+      ProjectServiceAccountObject._('organization.project.service_account');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ProjectServiceAccountObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ProjectServiceAccountObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// `owner`, `member`, or `none`
 final class ProjectServiceAccountRole {
-
   final String value;
 
   const ProjectServiceAccountRole._(this.value);
 
-  factory ProjectServiceAccountRole.fromJson(String value) => ProjectServiceAccountRole._(value);
+  factory ProjectServiceAccountRole.fromJson(String value) =>
+      ProjectServiceAccountRole._(value);
 
   static const owner = ProjectServiceAccountRole._('owner');
   static const member = ProjectServiceAccountRole._('member');
@@ -257,33 +294,39 @@ final class ProjectServiceAccountRole {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ProjectServiceAccountRole && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ProjectServiceAccountRole && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The object type, which is always `organization.project.service_account.api_key`
 final class ProjectServiceAccountApiKeyObject {
-
   final String value;
 
   const ProjectServiceAccountApiKeyObject._(this.value);
 
-  factory ProjectServiceAccountApiKeyObject.fromJson(String value) => ProjectServiceAccountApiKeyObject._(value);
+  factory ProjectServiceAccountApiKeyObject.fromJson(String value) =>
+      ProjectServiceAccountApiKeyObject._(value);
 
-  static const organizationProjectServiceAccountApiKey = ProjectServiceAccountApiKeyObject._(
-    'organization.project.service_account.api_key'
-  );
+  static const organizationProjectServiceAccountApiKey =
+      ProjectServiceAccountApiKeyObject._(
+          'organization.project.service_account.api_key');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ProjectServiceAccountApiKeyObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ProjectServiceAccountApiKeyObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

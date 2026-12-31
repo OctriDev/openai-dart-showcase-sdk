@@ -8,12 +8,16 @@ part of 'evals_eval.dart';
 class EvalGraderPython implements SdkJsonModel {
   /// The object type, which is always `python`.
   final GraderPythonType type;
+
   /// The name of the grader.
   final String name;
+
   /// The source code of the python script.
   final String source;
+
   /// The image tag to use for the python script.
   final String? imageTag;
+
   /// The threshold for the score.
   final double? passThreshold;
 
@@ -39,31 +43,44 @@ class EvalGraderPython implements SdkJsonModel {
     Object? source = sdkOmittedValue,
     Object? imageTag = sdkOmittedValue,
     Object? passThreshold = sdkOmittedValue,
-  }) => EvalGraderPython(
-    type: identical(type, sdkOmittedValue) ? this.type : type as GraderPythonType,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    source: identical(source, sdkOmittedValue) ? this.source : source as String,
-    imageTag: identical(imageTag, sdkOmittedValue) ? this.imageTag : imageTag as String?,
-    passThreshold: identical(passThreshold, sdkOmittedValue) ? this.passThreshold : passThreshold as double?,
-  );
+  }) =>
+      EvalGraderPython(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as GraderPythonType,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        source:
+            identical(source, sdkOmittedValue) ? this.source : source as String,
+        imageTag: identical(imageTag, sdkOmittedValue)
+            ? this.imageTag
+            : imageTag as String?,
+        passThreshold: identical(passThreshold, sdkOmittedValue)
+            ? this.passThreshold
+            : passThreshold as double?,
+      );
 
-  factory EvalGraderPython.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(EvalGraderPython(
-    type: sdkRequired<GraderPythonType>(
-      json['type'] != null ? GraderPythonType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    source: sdkRequired<String>(json['source'] as String?, 'source'),
-    imageTag: json['image_tag'] as String?,
-    passThreshold: (json['pass_threshold'] as num?)?.toDouble(),
-  ), json);
+  factory EvalGraderPython.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          EvalGraderPython(
+            type: sdkRequired<GraderPythonType>(
+              json['type'] != null
+                  ? GraderPythonType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            source: sdkRequired<String>(json['source'] as String?, 'source'),
+            imageTag: json['image_tag'] as String?,
+            passThreshold: (json['pass_threshold'] as num?)?.toDouble(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'name': name,
-    'source': source,
-    if (imageTag case final value?) 'image_tag': value,
-    if (passThreshold case final value?) 'pass_threshold': value,
-  };
+        'type': type.toJson(),
+        'name': name,
+        'source': source,
+        if (imageTag case final value?) 'image_tag': value,
+        if (passThreshold case final value?) 'pass_threshold': value,
+      };
 }

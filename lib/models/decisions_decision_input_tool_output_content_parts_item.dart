@@ -10,47 +10,61 @@ sealed class DecisionInputToolOutputContentPartsItem extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = DecisionInputText.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return DecisionInputToolOutputContentPartsItemText(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return DecisionInputToolOutputContentPartsItemText(value);
+        }
       } catch (_) {}
       try {
         final value = DecisionInputImage.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return DecisionInputToolOutputContentPartsItemImage(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return DecisionInputToolOutputContentPartsItemImage(value);
+        }
       } catch (_) {}
     }
     try {
-      return DecisionInputToolOutputContentPartsItemText(DecisionInputText.fromJson(json as Map<String, dynamic>));
+      return DecisionInputToolOutputContentPartsItemText(
+          DecisionInputText.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return DecisionInputToolOutputContentPartsItemImage(DecisionInputImage.fromJson(json as Map<String, dynamic>));
+      return DecisionInputToolOutputContentPartsItemImage(
+          DecisionInputImage.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "input_text",
-        "input_image",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "input_text",
+          "input_image",
+        }.contains(json["type"])) {
       return UnknownDecisionInputToolOutputContentPartsItem(json);
     }
-    throw FormatException("No variant matched for DecisionInputToolOutputContentPartsItem");
+    throw FormatException(
+        "No variant matched for DecisionInputToolOutputContentPartsItem");
   }
 }
 
-final class DecisionInputToolOutputContentPartsItemText extends DecisionInputToolOutputContentPartsItem {
+final class DecisionInputToolOutputContentPartsItemText
+    extends DecisionInputToolOutputContentPartsItem {
   final DecisionInputText value;
   const DecisionInputToolOutputContentPartsItemText(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class DecisionInputToolOutputContentPartsItemImage extends DecisionInputToolOutputContentPartsItem {
+final class DecisionInputToolOutputContentPartsItemImage
+    extends DecisionInputToolOutputContentPartsItem {
   final DecisionInputImage value;
   const DecisionInputToolOutputContentPartsItemImage(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [DecisionInputToolOutputContentPartsItem] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownDecisionInputToolOutputContentPartsItem extends DecisionInputToolOutputContentPartsItem {
+final class UnknownDecisionInputToolOutputContentPartsItem
+    extends DecisionInputToolOutputContentPartsItem {
   final Map<String, dynamic> raw;
   const UnknownDecisionInputToolOutputContentPartsItem(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

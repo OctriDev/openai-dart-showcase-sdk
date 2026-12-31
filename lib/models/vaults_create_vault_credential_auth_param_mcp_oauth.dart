@@ -8,14 +8,19 @@ part of 'vaults_create.dart';
 class CreateVaultCredentialAuthParamMcpOauth implements SdkJsonModel {
   /// The type of the object. Always `mcp_oauth`.
   final CreateVaultCredentialAuthParamMcpOauthType type;
+
   /// The HTTPS MCP server URL authorized by this credential.
   final String mcpServerUrl;
+
   /// A write-only OAuth access token; never returned by credential resources.
   final String accessToken;
+
   /// When the OAuth access token expires, as an RFC 3339 timestamp, if known.
   final String? expiresAt;
+
   /// Optional refresh configuration for an HTTPS OAuth token endpoint.
   final CreateMcpOauthRefreshParam? refresh;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -42,36 +47,56 @@ class CreateVaultCredentialAuthParamMcpOauth implements SdkJsonModel {
     Object? accessToken = sdkOmittedValue,
     Object? expiresAt = sdkOmittedValue,
     Object? refresh = sdkOmittedValue,
-  }) => CreateVaultCredentialAuthParamMcpOauth(
-    type: identical(type, sdkOmittedValue) ? this.type : type as CreateVaultCredentialAuthParamMcpOauthType,
-    mcpServerUrl: identical(mcpServerUrl, sdkOmittedValue) ? this.mcpServerUrl : mcpServerUrl as String,
-    accessToken: identical(accessToken, sdkOmittedValue) ? this.accessToken : accessToken as String,
-    expiresAt: identical(expiresAt, sdkOmittedValue) ? this.expiresAt : expiresAt as String?,
-    refresh: identical(refresh, sdkOmittedValue) ? this.refresh : refresh as CreateMcpOauthRefreshParam?,
-    clear: clear,
-  );
+  }) =>
+      CreateVaultCredentialAuthParamMcpOauth(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as CreateVaultCredentialAuthParamMcpOauthType,
+        mcpServerUrl: identical(mcpServerUrl, sdkOmittedValue)
+            ? this.mcpServerUrl
+            : mcpServerUrl as String,
+        accessToken: identical(accessToken, sdkOmittedValue)
+            ? this.accessToken
+            : accessToken as String,
+        expiresAt: identical(expiresAt, sdkOmittedValue)
+            ? this.expiresAt
+            : expiresAt as String?,
+        refresh: identical(refresh, sdkOmittedValue)
+            ? this.refresh
+            : refresh as CreateMcpOauthRefreshParam?,
+        clear: clear,
+      );
 
-  factory CreateVaultCredentialAuthParamMcpOauth.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateVaultCredentialAuthParamMcpOauth(
-    type: sdkRequired<CreateVaultCredentialAuthParamMcpOauthType>(
-      json['type'] != null ? CreateVaultCredentialAuthParamMcpOauthType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    mcpServerUrl: sdkRequired<String>(json['mcp_server_url'] as String?, 'mcp_server_url'),
-    accessToken: sdkRequired<String>(json['access_token'] as String?, 'access_token'),
-    expiresAt: json['expires_at'] as String?,
-    refresh: json['refresh'] != null
-      ? CreateMcpOauthRefreshParam.fromJson(json['refresh'] as Map<String, dynamic>)
-      : null,
-  ), json);
+  factory CreateVaultCredentialAuthParamMcpOauth.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateVaultCredentialAuthParamMcpOauth(
+            type: sdkRequired<CreateVaultCredentialAuthParamMcpOauthType>(
+              json['type'] != null
+                  ? CreateVaultCredentialAuthParamMcpOauthType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            mcpServerUrl: sdkRequired<String>(
+                json['mcp_server_url'] as String?, 'mcp_server_url'),
+            accessToken: sdkRequired<String>(
+                json['access_token'] as String?, 'access_token'),
+            expiresAt: json['expires_at'] as String?,
+            refresh: json['refresh'] != null
+                ? CreateMcpOauthRefreshParam.fromJson(
+                    json['refresh'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'expires_at', 'refresh'}),
-    'type': type.toJson(),
-    'mcp_server_url': mcpServerUrl,
-    'access_token': accessToken,
-    if (expiresAt case final value?) 'expires_at': value,
-    if (refresh case final value?) 'refresh': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'expires_at', 'refresh'}),
+        'type': type.toJson(),
+        'mcp_server_url': mcpServerUrl,
+        'access_token': accessToken,
+        if (expiresAt case final value?) 'expires_at': value,
+        if (refresh case final value?) 'refresh': value.toJson(),
+      };
 }

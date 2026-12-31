@@ -8,10 +8,13 @@ part of 'agents_environment.dart';
 class EnvironmentFileListResource implements SdkJsonModel {
   /// The object type. Always `page`.
   final EnvironmentFilePageObjectResource object;
+
   /// Files available on the current page.
   final List<EnvironmentFileResource> data;
+
   /// The opaque cursor to use when requesting the next page, if any.
   final String? next;
+
   /// Whether more files follow this page.
   final bool hasMore;
 
@@ -34,52 +37,71 @@ class EnvironmentFileListResource implements SdkJsonModel {
     Object? data = sdkOmittedValue,
     Object? next = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
-  }) => EnvironmentFileListResource(
-    object: identical(object, sdkOmittedValue) ? this.object : object as EnvironmentFilePageObjectResource,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<EnvironmentFileResource>,
-    next: identical(next, sdkOmittedValue) ? this.next : next as String?,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool,
-  );
+  }) =>
+      EnvironmentFileListResource(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as EnvironmentFilePageObjectResource,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<EnvironmentFileResource>,
+        next: identical(next, sdkOmittedValue) ? this.next : next as String?,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool,
+      );
 
-  factory EnvironmentFileListResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(EnvironmentFileListResource(
-    object: sdkRequired<EnvironmentFilePageObjectResource>(
-      json['object'] != null ? EnvironmentFilePageObjectResource.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    data: sdkRequired<List<EnvironmentFileResource>>(
-      (json['data'] as List?)?.map((e) => EnvironmentFileResource.fromJson(e as Map<String, dynamic>)).toList(),
-      'data',
-    ),
-    next: json['next'] as String?,
-    hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
-  ), json);
+  factory EnvironmentFileListResource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          EnvironmentFileListResource(
+            object: sdkRequired<EnvironmentFilePageObjectResource>(
+              json['object'] != null
+                  ? EnvironmentFilePageObjectResource.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            data: sdkRequired<List<EnvironmentFileResource>>(
+              (json['data'] as List?)
+                  ?.map((e) => EnvironmentFileResource.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'data',
+            ),
+            next: json['next'] as String?,
+            hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'data': data.map((item) => item.toJson()).toList(),
-    'next': next,
-    'has_more': hasMore,
-  };
+        'object': object.toJson(),
+        'data': data.map((item) => item.toJson()).toList(),
+        'next': next,
+        'has_more': hasMore,
+      };
 }
 
 /// The object type for a page of files in an execution environment.
 final class EnvironmentFilePageObjectResource {
-
   final String value;
 
   const EnvironmentFilePageObjectResource._(this.value);
 
-  factory EnvironmentFilePageObjectResource.fromJson(String value) => EnvironmentFilePageObjectResource._(value);
+  factory EnvironmentFilePageObjectResource.fromJson(String value) =>
+      EnvironmentFilePageObjectResource._(value);
 
   static const page = EnvironmentFilePageObjectResource._('page');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is EnvironmentFilePageObjectResource && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is EnvironmentFilePageObjectResource && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

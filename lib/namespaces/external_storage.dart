@@ -6,6 +6,7 @@ part of '../open_ai.dart';
 class ExternalStorageNamespace {
   final ClientConfig _config;
   ExternalStorageNamespace(ClientConfig config) : _config = config;
+
   /// Lists the organization's customer-managed external storage configurations. Use `project_id` to scope the results
   /// to a project, and `after` and `limit` to navigate the list. Set `order` to control the sort direction.
   ///
@@ -108,5 +109,4 @@ class ExternalStorageNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

@@ -4,255 +4,290 @@
 part of 'live_live_responses.dart';
 
 // live_live_responses domain models
-sealed class LiveResponsesDelegationSettingsInputParamToolChoiceChoice extends SdkUnion {
+sealed class LiveResponsesDelegationSettingsInputParamToolChoiceChoice
+    extends SdkUnion {
   const LiveResponsesDelegationSettingsInputParamToolChoiceChoice();
-  factory LiveResponsesDelegationSettingsInputParamToolChoiceChoice.fromJson(Object? json) {
+  factory LiveResponsesDelegationSettingsInputParamToolChoiceChoice.fromJson(
+      Object? json) {
     if (json is Map<String, dynamic>) {
       try {
         final value = LiveFunctionToolChoiceParam.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return LiveResponsesDelegationSettingsInputParamToolChoiceChoiceFunction(value);
+          return LiveResponsesDelegationSettingsInputParamToolChoiceChoiceFunction(
+              value);
         }
       } catch (_) {}
       try {
         final value = LiveMCPToolChoiceParam.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return LiveResponsesDelegationSettingsInputParamToolChoiceChoiceMCP(value);
+          return LiveResponsesDelegationSettingsInputParamToolChoiceChoiceMCP(
+              value);
         }
       } catch (_) {}
       try {
         final value = LiveSpecificFileSearchParam.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return LiveResponsesDelegationSettingsInputParamToolChoiceChoiceSpecificFileSearch(value);
+          return LiveResponsesDelegationSettingsInputParamToolChoiceChoiceSpecificFileSearch(
+              value);
         }
       } catch (_) {}
       try {
         final value = LiveSpecificWebSearchParam.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return LiveResponsesDelegationSettingsInputParamToolChoiceChoiceSpecificWebSearch(value);
+          return LiveResponsesDelegationSettingsInputParamToolChoiceChoiceSpecificWebSearch(
+              value);
         }
       } catch (_) {}
       try {
         final value = LiveSpecificWebSearchPreviewParam.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return LiveResponsesDelegationSettingsInputParamToolChoiceChoiceSpecificWebSearchPreview(value);
+          return LiveResponsesDelegationSettingsInputParamToolChoiceChoiceSpecificWebSearchPreview(
+              value);
         }
       } catch (_) {}
       try {
         final value = LiveSpecificImageGenParam.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return LiveResponsesDelegationSettingsInputParamToolChoiceChoiceSpecificImageGen(value);
+          return LiveResponsesDelegationSettingsInputParamToolChoiceChoiceSpecificImageGen(
+              value);
         }
       } catch (_) {}
       try {
         final value = LiveSpecificComputerParam.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return LiveResponsesDelegationSettingsInputParamToolChoiceChoiceSpecificComputer(value);
+          return LiveResponsesDelegationSettingsInputParamToolChoiceChoiceSpecificComputer(
+              value);
         }
       } catch (_) {}
       try {
         final value = LiveSpecificCodeInterpreterParam.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return LiveResponsesDelegationSettingsInputParamToolChoiceChoiceSpecificCodeInterpreter(value);
+          return LiveResponsesDelegationSettingsInputParamToolChoiceChoiceSpecificCodeInterpreter(
+              value);
         }
       } catch (_) {}
       try {
         final value = LiveSpecificProgrammaticToolCallingParam.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return LiveResponsesDelegationSettingsInputParamToolChoiceChoiceSpecificProgrammaticCalling(value);
+          return LiveResponsesDelegationSettingsInputParamToolChoiceChoiceSpecificProgrammaticCalling(
+              value);
         }
       } catch (_) {}
       try {
         final value = LiveSpecificFunctionShellParam.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return LiveResponsesDelegationSettingsInputParamToolChoiceChoiceSpecificFunctionShell(value);
+          return LiveResponsesDelegationSettingsInputParamToolChoiceChoiceSpecificFunctionShell(
+              value);
         }
       } catch (_) {}
       try {
         final value = LiveSpecificCustomToolParam.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return LiveResponsesDelegationSettingsInputParamToolChoiceChoiceSpecificCustom(value);
+          return LiveResponsesDelegationSettingsInputParamToolChoiceChoiceSpecificCustom(
+              value);
         }
       } catch (_) {}
       try {
         final value = LiveSpecificApplyPatchParam.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return LiveResponsesDelegationSettingsInputParamToolChoiceChoiceSpecificApplyPatch(value);
+          return LiveResponsesDelegationSettingsInputParamToolChoiceChoiceSpecificApplyPatch(
+              value);
         }
       } catch (_) {}
     }
     try {
       return LiveResponsesDelegationSettingsInputParamToolChoiceChoiceFunction(
-        LiveFunctionToolChoiceParam.fromJson(json as Map<String, dynamic>)
-      );
+          LiveFunctionToolChoiceParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return LiveResponsesDelegationSettingsInputParamToolChoiceChoiceMCP(
-        LiveMCPToolChoiceParam.fromJson(json as Map<String, dynamic>)
-      );
+          LiveMCPToolChoiceParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return LiveResponsesDelegationSettingsInputParamToolChoiceChoiceSpecificFileSearch(
-        LiveSpecificFileSearchParam.fromJson(json as Map<String, dynamic>)
-      );
+          LiveSpecificFileSearchParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return LiveResponsesDelegationSettingsInputParamToolChoiceChoiceSpecificWebSearch(
-        LiveSpecificWebSearchParam.fromJson(json as Map<String, dynamic>)
-      );
+          LiveSpecificWebSearchParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return LiveResponsesDelegationSettingsInputParamToolChoiceChoiceSpecificWebSearchPreview(
-        LiveSpecificWebSearchPreviewParam.fromJson(json as Map<String, dynamic>)
-      );
+          LiveSpecificWebSearchPreviewParam.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return LiveResponsesDelegationSettingsInputParamToolChoiceChoiceSpecificImageGen(
-        LiveSpecificImageGenParam.fromJson(json as Map<String, dynamic>)
-      );
+          LiveSpecificImageGenParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return LiveResponsesDelegationSettingsInputParamToolChoiceChoiceSpecificComputer(
-        LiveSpecificComputerParam.fromJson(json as Map<String, dynamic>)
-      );
+          LiveSpecificComputerParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return LiveResponsesDelegationSettingsInputParamToolChoiceChoiceSpecificCodeInterpreter(
-        LiveSpecificCodeInterpreterParam.fromJson(json as Map<String, dynamic>)
-      );
+          LiveSpecificCodeInterpreterParam.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return LiveResponsesDelegationSettingsInputParamToolChoiceChoiceSpecificProgrammaticCalling(
-        LiveSpecificProgrammaticToolCallingParam.fromJson(json as Map<String, dynamic>)
-      );
+          LiveSpecificProgrammaticToolCallingParam.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return LiveResponsesDelegationSettingsInputParamToolChoiceChoiceSpecificFunctionShell(
-        LiveSpecificFunctionShellParam.fromJson(json as Map<String, dynamic>)
-      );
+          LiveSpecificFunctionShellParam.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return LiveResponsesDelegationSettingsInputParamToolChoiceChoiceSpecificCustom(
-        LiveSpecificCustomToolParam.fromJson(json as Map<String, dynamic>)
-      );
+          LiveSpecificCustomToolParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return LiveResponsesDelegationSettingsInputParamToolChoiceChoiceSpecificApplyPatch(
-        LiveSpecificApplyPatchParam.fromJson(json as Map<String, dynamic>)
-      );
+          LiveSpecificApplyPatchParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "function",
-        "mcp",
-        "file_search",
-        "web_search",
-        "web_search_preview",
-        "image_generation",
-        "computer",
-        "code_interpreter",
-        "programmatic_tool_calling",
-        "shell",
-        "custom",
-        "apply_patch",
-      }.contains(json["type"])
-    ) {
-      return UnknownLiveResponsesDelegationSettingsInputParamToolChoiceChoice(json);
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "function",
+          "mcp",
+          "file_search",
+          "web_search",
+          "web_search_preview",
+          "image_generation",
+          "computer",
+          "code_interpreter",
+          "programmatic_tool_calling",
+          "shell",
+          "custom",
+          "apply_patch",
+        }.contains(json["type"])) {
+      return UnknownLiveResponsesDelegationSettingsInputParamToolChoiceChoice(
+          json);
     }
-    throw FormatException("No variant matched for LiveResponsesDelegationSettingsInputParamToolChoiceChoice");
+    throw FormatException(
+        "No variant matched for LiveResponsesDelegationSettingsInputParamToolChoiceChoice");
   }
 }
 
 final class LiveResponsesDelegationSettingsInputParamToolChoiceChoiceFunction
-  extends LiveResponsesDelegationSettingsInputParamToolChoiceChoice {
+    extends LiveResponsesDelegationSettingsInputParamToolChoiceChoice {
   final LiveFunctionToolChoiceParam value;
-  const LiveResponsesDelegationSettingsInputParamToolChoiceChoiceFunction(this.value);
-  @override Object? toJson() => value.toJson();
+  const LiveResponsesDelegationSettingsInputParamToolChoiceChoiceFunction(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class LiveResponsesDelegationSettingsInputParamToolChoiceChoiceMCP
-  extends LiveResponsesDelegationSettingsInputParamToolChoiceChoice {
+    extends LiveResponsesDelegationSettingsInputParamToolChoiceChoice {
   final LiveMCPToolChoiceParam value;
-  const LiveResponsesDelegationSettingsInputParamToolChoiceChoiceMCP(this.value);
-  @override Object? toJson() => value.toJson();
+  const LiveResponsesDelegationSettingsInputParamToolChoiceChoiceMCP(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class LiveResponsesDelegationSettingsInputParamToolChoiceChoiceSpecificFileSearch
-  extends LiveResponsesDelegationSettingsInputParamToolChoiceChoice {
+    extends LiveResponsesDelegationSettingsInputParamToolChoiceChoice {
   final LiveSpecificFileSearchParam value;
-  const LiveResponsesDelegationSettingsInputParamToolChoiceChoiceSpecificFileSearch(this.value);
-  @override Object? toJson() => value.toJson();
+  const LiveResponsesDelegationSettingsInputParamToolChoiceChoiceSpecificFileSearch(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class LiveResponsesDelegationSettingsInputParamToolChoiceChoiceSpecificWebSearch
-  extends LiveResponsesDelegationSettingsInputParamToolChoiceChoice {
+    extends LiveResponsesDelegationSettingsInputParamToolChoiceChoice {
   final LiveSpecificWebSearchParam value;
-  const LiveResponsesDelegationSettingsInputParamToolChoiceChoiceSpecificWebSearch(this.value);
-  @override Object? toJson() => value.toJson();
+  const LiveResponsesDelegationSettingsInputParamToolChoiceChoiceSpecificWebSearch(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class LiveResponsesDelegationSettingsInputParamToolChoiceChoiceSpecificWebSearchPreview
-  extends LiveResponsesDelegationSettingsInputParamToolChoiceChoice {
+    extends LiveResponsesDelegationSettingsInputParamToolChoiceChoice {
   final LiveSpecificWebSearchPreviewParam value;
-  const LiveResponsesDelegationSettingsInputParamToolChoiceChoiceSpecificWebSearchPreview(this.value);
-  @override Object? toJson() => value.toJson();
+  const LiveResponsesDelegationSettingsInputParamToolChoiceChoiceSpecificWebSearchPreview(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class LiveResponsesDelegationSettingsInputParamToolChoiceChoiceSpecificImageGen
-  extends LiveResponsesDelegationSettingsInputParamToolChoiceChoice {
+    extends LiveResponsesDelegationSettingsInputParamToolChoiceChoice {
   final LiveSpecificImageGenParam value;
-  const LiveResponsesDelegationSettingsInputParamToolChoiceChoiceSpecificImageGen(this.value);
-  @override Object? toJson() => value.toJson();
+  const LiveResponsesDelegationSettingsInputParamToolChoiceChoiceSpecificImageGen(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class LiveResponsesDelegationSettingsInputParamToolChoiceChoiceSpecificComputer
-  extends LiveResponsesDelegationSettingsInputParamToolChoiceChoice {
+    extends LiveResponsesDelegationSettingsInputParamToolChoiceChoice {
   final LiveSpecificComputerParam value;
-  const LiveResponsesDelegationSettingsInputParamToolChoiceChoiceSpecificComputer(this.value);
-  @override Object? toJson() => value.toJson();
+  const LiveResponsesDelegationSettingsInputParamToolChoiceChoiceSpecificComputer(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class LiveResponsesDelegationSettingsInputParamToolChoiceChoiceSpecificCodeInterpreter
-  extends LiveResponsesDelegationSettingsInputParamToolChoiceChoice {
+    extends LiveResponsesDelegationSettingsInputParamToolChoiceChoice {
   final LiveSpecificCodeInterpreterParam value;
-  const LiveResponsesDelegationSettingsInputParamToolChoiceChoiceSpecificCodeInterpreter(this.value);
-  @override Object? toJson() => value.toJson();
+  const LiveResponsesDelegationSettingsInputParamToolChoiceChoiceSpecificCodeInterpreter(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class LiveResponsesDelegationSettingsInputParamToolChoiceChoiceSpecificProgrammaticCalling
-  extends LiveResponsesDelegationSettingsInputParamToolChoiceChoice {
+    extends LiveResponsesDelegationSettingsInputParamToolChoiceChoice {
   final LiveSpecificProgrammaticToolCallingParam value;
-  const LiveResponsesDelegationSettingsInputParamToolChoiceChoiceSpecificProgrammaticCalling(this.value);
-  @override Object? toJson() => value.toJson();
+  const LiveResponsesDelegationSettingsInputParamToolChoiceChoiceSpecificProgrammaticCalling(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class LiveResponsesDelegationSettingsInputParamToolChoiceChoiceSpecificFunctionShell
-  extends LiveResponsesDelegationSettingsInputParamToolChoiceChoice {
+    extends LiveResponsesDelegationSettingsInputParamToolChoiceChoice {
   final LiveSpecificFunctionShellParam value;
-  const LiveResponsesDelegationSettingsInputParamToolChoiceChoiceSpecificFunctionShell(this.value);
-  @override Object? toJson() => value.toJson();
+  const LiveResponsesDelegationSettingsInputParamToolChoiceChoiceSpecificFunctionShell(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class LiveResponsesDelegationSettingsInputParamToolChoiceChoiceSpecificCustom
-  extends LiveResponsesDelegationSettingsInputParamToolChoiceChoice {
+    extends LiveResponsesDelegationSettingsInputParamToolChoiceChoice {
   final LiveSpecificCustomToolParam value;
-  const LiveResponsesDelegationSettingsInputParamToolChoiceChoiceSpecificCustom(this.value);
-  @override Object? toJson() => value.toJson();
+  const LiveResponsesDelegationSettingsInputParamToolChoiceChoiceSpecificCustom(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class LiveResponsesDelegationSettingsInputParamToolChoiceChoiceSpecificApplyPatch
-  extends LiveResponsesDelegationSettingsInputParamToolChoiceChoice {
+    extends LiveResponsesDelegationSettingsInputParamToolChoiceChoice {
   final LiveSpecificApplyPatchParam value;
-  const LiveResponsesDelegationSettingsInputParamToolChoiceChoiceSpecificApplyPatch(this.value);
-  @override Object? toJson() => value.toJson();
+  const LiveResponsesDelegationSettingsInputParamToolChoiceChoiceSpecificApplyPatch(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [LiveResponsesDelegationSettingsInputParamToolChoiceChoice] whose `type` names no branch this SDK knows, kept as
 /// received.
 final class UnknownLiveResponsesDelegationSettingsInputParamToolChoiceChoice
-  extends LiveResponsesDelegationSettingsInputParamToolChoiceChoice {
+    extends LiveResponsesDelegationSettingsInputParamToolChoiceChoice {
   final Map<String, dynamic> raw;
-  const UnknownLiveResponsesDelegationSettingsInputParamToolChoiceChoice(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  const UnknownLiveResponsesDelegationSettingsInputParamToolChoiceChoice(
+      this.raw);
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

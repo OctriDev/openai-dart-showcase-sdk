@@ -11,23 +11,32 @@ class BetaAccessProgramsBody implements SdkJsonModel {
 
   const BetaAccessProgramsBody({required this.cyber});
 
-  BetaAccessProgramsBody Function({BetaCyberAccessProgramEnum cyber}) get copyWith => _copyWith;
+  BetaAccessProgramsBody Function({BetaCyberAccessProgramEnum cyber})
+      get copyWith => _copyWith;
 
-  BetaAccessProgramsBody _copyWith({Object? cyber = sdkOmittedValue}) => BetaAccessProgramsBody(
-    cyber: identical(cyber, sdkOmittedValue) ? this.cyber : cyber as BetaCyberAccessProgramEnum,
-  );
+  BetaAccessProgramsBody _copyWith({Object? cyber = sdkOmittedValue}) =>
+      BetaAccessProgramsBody(
+        cyber: identical(cyber, sdkOmittedValue)
+            ? this.cyber
+            : cyber as BetaCyberAccessProgramEnum,
+      );
 
-  factory BetaAccessProgramsBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaAccessProgramsBody(
-    cyber: sdkRequired<BetaCyberAccessProgramEnum>(
-      json['cyber'] != null ? BetaCyberAccessProgramEnum.fromJson(json['cyber'] as String) : null,
-      'cyber',
-    ),
-  ), json);
+  factory BetaAccessProgramsBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaAccessProgramsBody(
+            cyber: sdkRequired<BetaCyberAccessProgramEnum>(
+              json['cyber'] != null
+                  ? BetaCyberAccessProgramEnum.fromJson(json['cyber'] as String)
+                  : null,
+              'cyber',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'cyber': cyber.toJson(),
-  };
+        'cyber': cyber.toJson(),
+      };
 }
 
 /// Domain-specific access programs to use for this request.
@@ -43,18 +52,27 @@ class BetaAccessProgramsParam implements SdkJsonModel {
 
   const BetaAccessProgramsParam({this.cyber});
 
-  BetaAccessProgramsParam Function({BetaCyberAccessProgramEnum? cyber}) get copyWith => _copyWith;
+  BetaAccessProgramsParam Function({BetaCyberAccessProgramEnum? cyber})
+      get copyWith => _copyWith;
 
-  BetaAccessProgramsParam _copyWith({Object? cyber = sdkOmittedValue}) => BetaAccessProgramsParam(
-    cyber: identical(cyber, sdkOmittedValue) ? this.cyber : cyber as BetaCyberAccessProgramEnum?,
-  );
+  BetaAccessProgramsParam _copyWith({Object? cyber = sdkOmittedValue}) =>
+      BetaAccessProgramsParam(
+        cyber: identical(cyber, sdkOmittedValue)
+            ? this.cyber
+            : cyber as BetaCyberAccessProgramEnum?,
+      );
 
-  factory BetaAccessProgramsParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaAccessProgramsParam(
-    cyber: json['cyber'] != null ? BetaCyberAccessProgramEnum.fromJson(json['cyber'] as String) : null,
-  ), json);
+  factory BetaAccessProgramsParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaAccessProgramsParam(
+            cyber: json['cyber'] != null
+                ? BetaCyberAccessProgramEnum.fromJson(json['cyber'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (cyber case final value?) 'cyber': value.toJson(),
-  };
+        if (cyber case final value?) 'cyber': value.toJson(),
+      };
 }

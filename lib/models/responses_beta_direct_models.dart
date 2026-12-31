@@ -11,23 +11,33 @@ class BetaDirectToolCallCaller implements SdkJsonModel {
 
   const BetaDirectToolCallCaller({required this.type});
 
-  BetaDirectToolCallCaller Function({BetaDirectToolCallCallerType type}) get copyWith => _copyWith;
+  BetaDirectToolCallCaller Function({BetaDirectToolCallCallerType type})
+      get copyWith => _copyWith;
 
-  BetaDirectToolCallCaller _copyWith({Object? type = sdkOmittedValue}) => BetaDirectToolCallCaller(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaDirectToolCallCallerType,
-  );
+  BetaDirectToolCallCaller _copyWith({Object? type = sdkOmittedValue}) =>
+      BetaDirectToolCallCaller(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaDirectToolCallCallerType,
+      );
 
-  factory BetaDirectToolCallCaller.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaDirectToolCallCaller(
-    type: sdkRequired<BetaDirectToolCallCallerType>(
-      json['type'] != null ? BetaDirectToolCallCallerType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaDirectToolCallCaller.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaDirectToolCallCaller(
+            type: sdkRequired<BetaDirectToolCallCallerType>(
+              json['type'] != null
+                  ? BetaDirectToolCallCallerType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }
 
 /// Typed representation of the `BetaDirectToolCallCallerParam` API schema.
@@ -37,22 +47,31 @@ class BetaDirectToolCallCallerParam implements SdkJsonModel {
 
   const BetaDirectToolCallCallerParam({required this.type});
 
-  BetaDirectToolCallCallerParam Function({BetaDirectToolCallCallerParamType type}) get copyWith => _copyWith;
+  BetaDirectToolCallCallerParam Function(
+      {BetaDirectToolCallCallerParamType type}) get copyWith => _copyWith;
 
-  BetaDirectToolCallCallerParam _copyWith({Object? type = sdkOmittedValue}) => BetaDirectToolCallCallerParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaDirectToolCallCallerParamType,
-  );
+  BetaDirectToolCallCallerParam _copyWith({Object? type = sdkOmittedValue}) =>
+      BetaDirectToolCallCallerParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaDirectToolCallCallerParamType,
+      );
 
   factory BetaDirectToolCallCallerParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaDirectToolCallCallerParam(
-    type: sdkRequired<BetaDirectToolCallCallerParamType>(
-      json['type'] != null ? BetaDirectToolCallCallerParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          BetaDirectToolCallCallerParam(
+            type: sdkRequired<BetaDirectToolCallCallerParamType>(
+              json['type'] != null
+                  ? BetaDirectToolCallCallerParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

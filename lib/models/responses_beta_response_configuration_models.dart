@@ -12,23 +12,31 @@ class BetaResponseConfigurationUpdateReasoning implements SdkJsonModel {
 
   const BetaResponseConfigurationUpdateReasoning({this.effort});
 
-  BetaResponseConfigurationUpdateReasoning Function({BetaReasoningEffort? effort}) get copyWith => _copyWith;
+  BetaResponseConfigurationUpdateReasoning Function(
+      {BetaReasoningEffort? effort}) get copyWith => _copyWith;
 
   BetaResponseConfigurationUpdateReasoning _copyWith(
-    {Object? effort = sdkOmittedValue}
-  ) => BetaResponseConfigurationUpdateReasoning(
-    effort: identical(effort, sdkOmittedValue) ? this.effort : effort as BetaReasoningEffort?,
-  );
+          {Object? effort = sdkOmittedValue}) =>
+      BetaResponseConfigurationUpdateReasoning(
+        effort: identical(effort, sdkOmittedValue)
+            ? this.effort
+            : effort as BetaReasoningEffort?,
+      );
 
-  factory BetaResponseConfigurationUpdateReasoning.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaResponseConfigurationUpdateReasoning(
-    effort: json['effort'] != null ? BetaReasoningEffort.fromJson(json['effort']) : null,
-  ), json);
+  factory BetaResponseConfigurationUpdateReasoning.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponseConfigurationUpdateReasoning(
+            effort: json['effort'] != null
+                ? BetaReasoningEffort.fromJson(json['effort'])
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (effort case final value?) 'effort': value.toJson(),
-  };
+        if (effort case final value?) 'effort': value.toJson(),
+      };
 }
 
 /// A configuration update that applies to subsequent responses until it is
@@ -36,14 +44,18 @@ class BetaResponseConfigurationUpdateReasoning implements SdkJsonModel {
 class BetaResponseConfigurationUpdate implements SdkJsonModel {
   /// The agent that produced this item.
   final BetaAgentTag? agent;
+
   /// The unique ID of the configuration update item.
   final String id;
+
   /// The item type. Always `configuration_update`.
   final BetaResponseConfigurationUpdateType type;
+
   /// The reasoning configuration applied by this update.
   final BetaResponseConfigurationUpdateReasoning? reasoning;
 
-  const BetaResponseConfigurationUpdate({this.agent, required this.id, required this.type, this.reasoning});
+  const BetaResponseConfigurationUpdate(
+      {this.agent, required this.id, required this.type, this.reasoning});
 
   BetaResponseConfigurationUpdate Function({
     BetaAgentTag? agent,
@@ -57,67 +69,93 @@ class BetaResponseConfigurationUpdate implements SdkJsonModel {
     Object? id = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? reasoning = sdkOmittedValue,
-  }) => BetaResponseConfigurationUpdate(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as BetaAgentTag?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaResponseConfigurationUpdateType,
-    reasoning: identical(
-      reasoning,
-      sdkOmittedValue,
-    ) ? this.reasoning : reasoning as BetaResponseConfigurationUpdateReasoning?,
-  );
+  }) =>
+      BetaResponseConfigurationUpdate(
+        agent: identical(agent, sdkOmittedValue)
+            ? this.agent
+            : agent as BetaAgentTag?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaResponseConfigurationUpdateType,
+        reasoning: identical(
+          reasoning,
+          sdkOmittedValue,
+        )
+            ? this.reasoning
+            : reasoning as BetaResponseConfigurationUpdateReasoning?,
+      );
 
   factory BetaResponseConfigurationUpdate.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaResponseConfigurationUpdate(
-    agent: json['agent'] != null ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>) : null,
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    type: sdkRequired<BetaResponseConfigurationUpdateType>(
-      json['type'] != null ? BetaResponseConfigurationUpdateType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    reasoning: json['reasoning'] != null ? BetaResponseConfigurationUpdateReasoning.fromJson(
-      json['reasoning'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+      sdkKeepRawJson(
+          BetaResponseConfigurationUpdate(
+            agent: json['agent'] != null
+                ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>)
+                : null,
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            type: sdkRequired<BetaResponseConfigurationUpdateType>(
+              json['type'] != null
+                  ? BetaResponseConfigurationUpdateType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            reasoning: json['reasoning'] != null
+                ? BetaResponseConfigurationUpdateReasoning.fromJson(
+                    json['reasoning'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (agent case final value?) 'agent': value.toJson(),
-    'id': id,
-    'type': type.toJson(),
-    if (reasoning case final value?) 'reasoning': value.toJson(),
-  };
+        if (agent case final value?) 'agent': value.toJson(),
+        'id': id,
+        'type': type.toJson(),
+        if (reasoning case final value?) 'reasoning': value.toJson(),
+      };
 }
 
 /// Updates to reasoning configuration. Only effort is supported.
-class BetaResponseConfigurationUpdateItemParamReasoning implements SdkJsonModel {
+class BetaResponseConfigurationUpdateItemParamReasoning
+    implements SdkJsonModel {
   /// The reasoning effort to use for subsequent responses until another
   /// configuration update replaces it.
   final BetaReasoningEffort? effort;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const BetaResponseConfigurationUpdateItemParamReasoning({this.effort, this.clear = const {}});
+  const BetaResponseConfigurationUpdateItemParamReasoning(
+      {this.effort, this.clear = const {}});
 
-  BetaResponseConfigurationUpdateItemParamReasoning Function({BetaReasoningEffort? effort}) get copyWith => _copyWith;
+  BetaResponseConfigurationUpdateItemParamReasoning Function(
+      {BetaReasoningEffort? effort}) get copyWith => _copyWith;
 
   BetaResponseConfigurationUpdateItemParamReasoning _copyWith(
-    {Object? effort = sdkOmittedValue}
-  ) => BetaResponseConfigurationUpdateItemParamReasoning(
-    effort: identical(effort, sdkOmittedValue) ? this.effort : effort as BetaReasoningEffort?,
-    clear: clear,
-  );
+          {Object? effort = sdkOmittedValue}) =>
+      BetaResponseConfigurationUpdateItemParamReasoning(
+        effort: identical(effort, sdkOmittedValue)
+            ? this.effort
+            : effort as BetaReasoningEffort?,
+        clear: clear,
+      );
 
-  factory BetaResponseConfigurationUpdateItemParamReasoning.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaResponseConfigurationUpdateItemParamReasoning(
-    effort: json['effort'] != null ? BetaReasoningEffort.fromJson(json['effort']) : null,
-  ), json);
+  factory BetaResponseConfigurationUpdateItemParamReasoning.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponseConfigurationUpdateItemParamReasoning(
+            effort: json['effort'] != null
+                ? BetaReasoningEffort.fromJson(json['effort'])
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'effort'}),
-    if (effort case final value?) 'effort': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'effort'}),
+        if (effort case final value?) 'effort': value.toJson(),
+      };
 }
 
 /// An update to the conversation's response configuration. The configuration
@@ -126,12 +164,16 @@ class BetaResponseConfigurationUpdateItemParamReasoning implements SdkJsonModel 
 class BetaResponseConfigurationUpdateItemParam implements SdkJsonModel {
   /// Optional API value serialized in the `agent` wire field.
   final BetaAgentTagParam? agent;
+
   /// Optional `string` value serialized in the `id` wire field.
   final String? id;
+
   /// The item type. Always `configuration_update`.
   final BetaResponseConfigurationUpdateItemParamType type;
+
   /// Updates to reasoning configuration. Only effort is supported.
   final BetaResponseConfigurationUpdateItemParamReasoning? reasoning;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -155,36 +197,53 @@ class BetaResponseConfigurationUpdateItemParam implements SdkJsonModel {
     Object? id = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? reasoning = sdkOmittedValue,
-  }) => BetaResponseConfigurationUpdateItemParam(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as BetaAgentTagParam?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaResponseConfigurationUpdateItemParamType,
-    reasoning: identical(
-      reasoning,
-      sdkOmittedValue,
-    ) ? this.reasoning : reasoning as BetaResponseConfigurationUpdateItemParamReasoning?,
-    clear: clear,
-  );
+  }) =>
+      BetaResponseConfigurationUpdateItemParam(
+        agent: identical(agent, sdkOmittedValue)
+            ? this.agent
+            : agent as BetaAgentTagParam?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaResponseConfigurationUpdateItemParamType,
+        reasoning: identical(
+          reasoning,
+          sdkOmittedValue,
+        )
+            ? this.reasoning
+            : reasoning as BetaResponseConfigurationUpdateItemParamReasoning?,
+        clear: clear,
+      );
 
-  factory BetaResponseConfigurationUpdateItemParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaResponseConfigurationUpdateItemParam(
-    agent: json['agent'] != null ? BetaAgentTagParam.fromJson(json['agent'] as Map<String, dynamic>) : null,
-    id: json['id'] as String?,
-    type: sdkRequired<BetaResponseConfigurationUpdateItemParamType>(
-      json['type'] != null ? BetaResponseConfigurationUpdateItemParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    reasoning: json['reasoning'] != null ? BetaResponseConfigurationUpdateItemParamReasoning.fromJson(
-      json['reasoning'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory BetaResponseConfigurationUpdateItemParam.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponseConfigurationUpdateItemParam(
+            agent: json['agent'] != null
+                ? BetaAgentTagParam.fromJson(
+                    json['agent'] as Map<String, dynamic>)
+                : null,
+            id: json['id'] as String?,
+            type: sdkRequired<BetaResponseConfigurationUpdateItemParamType>(
+              json['type'] != null
+                  ? BetaResponseConfigurationUpdateItemParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            reasoning: json['reasoning'] != null
+                ? BetaResponseConfigurationUpdateItemParamReasoning.fromJson(
+                    json['reasoning'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'agent', 'id'}),
-    if (agent case final value?) 'agent': value.toJson(),
-    if (id case final value?) 'id': value,
-    'type': type.toJson(),
-    if (reasoning case final value?) 'reasoning': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'agent', 'id'}),
+        if (agent case final value?) 'agent': value.toJson(),
+        if (id case final value?) 'id': value,
+        'type': type.toJson(),
+        if (reasoning case final value?) 'reasoning': value.toJson(),
+      };
 }

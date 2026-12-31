@@ -8,32 +8,45 @@ part of 'live_live_decision.dart';
 class LiveDecisionChoiceParam implements SdkJsonModel {
   /// Required API value serialized in the `value` wire field.
   final LiveDecisionChoiceParamValue value;
+
   /// Optional `string` value serialized in the `description` wire field.
   final String? description;
 
   const LiveDecisionChoiceParam({required this.value, this.description});
 
-  LiveDecisionChoiceParam Function({LiveDecisionChoiceParamValue value, String? description}) get copyWith => _copyWith;
+  LiveDecisionChoiceParam Function(
+      {LiveDecisionChoiceParamValue value,
+      String? description}) get copyWith => _copyWith;
 
   LiveDecisionChoiceParam _copyWith({
     Object? value = sdkOmittedValue,
     Object? description = sdkOmittedValue,
-  }) => LiveDecisionChoiceParam(
-    value: identical(value, sdkOmittedValue) ? this.value : value as LiveDecisionChoiceParamValue,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-  );
+  }) =>
+      LiveDecisionChoiceParam(
+        value: identical(value, sdkOmittedValue)
+            ? this.value
+            : value as LiveDecisionChoiceParamValue,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+      );
 
-  factory LiveDecisionChoiceParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveDecisionChoiceParam(
-    value: sdkRequired<LiveDecisionChoiceParamValue>(
-      json['value'] != null ? LiveDecisionChoiceParamValue.fromJson(json['value']) : null,
-      'value',
-    ),
-    description: json['description'] as String?,
-  ), json);
+  factory LiveDecisionChoiceParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveDecisionChoiceParam(
+            value: sdkRequired<LiveDecisionChoiceParamValue>(
+              json['value'] != null
+                  ? LiveDecisionChoiceParamValue.fromJson(json['value'])
+                  : null,
+              'value',
+            ),
+            description: json['description'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'value': value.toJson(),
-    if (description case final value?) 'description': value,
-  };
+        'value': value.toJson(),
+        if (description case final value?) 'description': value,
+      };
 }

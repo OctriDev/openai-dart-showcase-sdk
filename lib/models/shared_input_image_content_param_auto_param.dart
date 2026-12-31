@@ -7,29 +7,39 @@ part of 'shared_input.dart';
 sealed class InputImageContentParamAutoParamImageUrl extends SdkUnion {
   const InputImageContentParamAutoParamImageUrl();
   factory InputImageContentParamAutoParamImageUrl.fromJson(Object? json) {
-    if (json is String) { return InputImageContentParamAutoParamImageUrlString(json); }
-    throw FormatException("No variant matched for InputImageContentParamAutoParamImageUrl");
+    if (json is String) {
+      return InputImageContentParamAutoParamImageUrlString(json);
+    }
+    throw FormatException(
+        "No variant matched for InputImageContentParamAutoParamImageUrl");
   }
 }
 
-final class InputImageContentParamAutoParamImageUrlString extends InputImageContentParamAutoParamImageUrl {
+final class InputImageContentParamAutoParamImageUrlString
+    extends InputImageContentParamAutoParamImageUrl {
   final String value;
   const InputImageContentParamAutoParamImageUrlString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// An image input to the model. Learn about [image inputs](https://developers.openai.com/api/docs/guides/images-vision)
 class InputImageContentParamAutoParam implements SdkJsonModel {
   /// The type of the input item. Always `input_image`.
   final InputImageContentParamAutoParamType type;
+
   /// Optional API value serialized in the `image_url` wire field.
   final String? imageUrl;
+
   /// Optional `string` value serialized in the `file_id` wire field.
   final String? fileId;
+
   /// Optional API value serialized in the `detail` wire field.
   final DetailEnum? detail;
+
   /// Optional API value serialized in the `prompt_cache_breakpoint` wire field.
   final PromptCacheBreakpointParam? promptCacheBreakpoint;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -56,39 +66,64 @@ class InputImageContentParamAutoParam implements SdkJsonModel {
     Object? fileId = sdkOmittedValue,
     Object? detail = sdkOmittedValue,
     Object? promptCacheBreakpoint = sdkOmittedValue,
-  }) => InputImageContentParamAutoParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as InputImageContentParamAutoParamType,
-    imageUrl: identical(imageUrl, sdkOmittedValue) ? this.imageUrl : imageUrl as String?,
-    fileId: identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String?,
-    detail: identical(detail, sdkOmittedValue) ? this.detail : detail as DetailEnum?,
-    promptCacheBreakpoint: identical(
-      promptCacheBreakpoint,
-      sdkOmittedValue,
-    ) ? this.promptCacheBreakpoint : promptCacheBreakpoint as PromptCacheBreakpointParam?,
-    clear: clear,
-  );
+  }) =>
+      InputImageContentParamAutoParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as InputImageContentParamAutoParamType,
+        imageUrl: identical(imageUrl, sdkOmittedValue)
+            ? this.imageUrl
+            : imageUrl as String?,
+        fileId: identical(fileId, sdkOmittedValue)
+            ? this.fileId
+            : fileId as String?,
+        detail: identical(detail, sdkOmittedValue)
+            ? this.detail
+            : detail as DetailEnum?,
+        promptCacheBreakpoint: identical(
+          promptCacheBreakpoint,
+          sdkOmittedValue,
+        )
+            ? this.promptCacheBreakpoint
+            : promptCacheBreakpoint as PromptCacheBreakpointParam?,
+        clear: clear,
+      );
 
   factory InputImageContentParamAutoParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(InputImageContentParamAutoParam(
-    type: sdkRequired<InputImageContentParamAutoParamType>(
-      json['type'] != null ? InputImageContentParamAutoParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    imageUrl: json['image_url'] as String?,
-    fileId: json['file_id'] as String?,
-    detail: json['detail'] != null ? DetailEnum.fromJson(json['detail'] as String) : null,
-    promptCacheBreakpoint: json['prompt_cache_breakpoint'] != null ? PromptCacheBreakpointParam.fromJson(
-      json['prompt_cache_breakpoint'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+      sdkKeepRawJson(
+          InputImageContentParamAutoParam(
+            type: sdkRequired<InputImageContentParamAutoParamType>(
+              json['type'] != null
+                  ? InputImageContentParamAutoParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            imageUrl: json['image_url'] as String?,
+            fileId: json['file_id'] as String?,
+            detail: json['detail'] != null
+                ? DetailEnum.fromJson(json['detail'] as String)
+                : null,
+            promptCacheBreakpoint: json['prompt_cache_breakpoint'] != null
+                ? PromptCacheBreakpointParam.fromJson(
+                    json['prompt_cache_breakpoint'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'image_url', 'file_id', 'detail', 'prompt_cache_breakpoint'}),
-    'type': type.toJson(),
-    if (imageUrl case final value?) 'image_url': value,
-    if (fileId case final value?) 'file_id': value,
-    if (detail case final value?) 'detail': value.toJson(),
-    if (promptCacheBreakpoint case final value?) 'prompt_cache_breakpoint': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {
+          'image_url',
+          'file_id',
+          'detail',
+          'prompt_cache_breakpoint'
+        }),
+        'type': type.toJson(),
+        if (imageUrl case final value?) 'image_url': value,
+        if (fileId case final value?) 'file_id': value,
+        if (detail case final value?) 'detail': value.toJson(),
+        if (promptCacheBreakpoint case final value?)
+          'prompt_cache_breakpoint': value.toJson(),
+      };
 }

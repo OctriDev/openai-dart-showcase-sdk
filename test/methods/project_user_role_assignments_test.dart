@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_openai/octridev_openai.dart';
-import 'package:octridev_openai/methods/project_user_role_assignments.dart' as project_user_role_assignments_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_openai/methods/project_user_role_assignments.dart'
+    as project_user_role_assignments_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -11,7 +13,8 @@ void main() {
   groupMethodTests('project_user_role_assignments', (config) {
     test('assignProjectUserRole', () async {
       final example = MethodExample('assignProjectUserRole');
-      final actual = await project_user_role_assignments_methods.assignProjectUserRole(
+      final actual =
+          await project_user_role_assignments_methods.assignProjectUserRole(
         config,
         projectId: 'project-1',
         userId: 'user-1',
@@ -20,7 +23,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('assignProjectUserRole answers 400 with its declared error body', () async {
+    test('assignProjectUserRole answers 400 with its declared error body',
+        () async {
       final example = MethodExample('assignProjectUserRole', '400');
       await example.expectError(
         400,
@@ -35,7 +39,8 @@ void main() {
 
     test('listProjectUserRoleAssignments', () async {
       final example = MethodExample('listProjectUserRoleAssignments');
-      final actual = await project_user_role_assignments_methods.listProjectUserRoleAssignments(
+      final actual = await project_user_role_assignments_methods
+          .listProjectUserRoleAssignments(
         config,
         projectId: 'project-1',
         userId: 'user-1',
@@ -46,11 +51,14 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listProjectUserRoleAssignments answers 400 with its declared error body', () async {
+    test(
+        'listProjectUserRoleAssignments answers 400 with its declared error body',
+        () async {
       final example = MethodExample('listProjectUserRoleAssignments', '400');
       await example.expectError(
         400,
-        () => project_user_role_assignments_methods.listProjectUserRoleAssignments(
+        () => project_user_role_assignments_methods
+            .listProjectUserRoleAssignments(
           config,
           projectId: 'project-1',
           userId: 'user-1',
@@ -63,7 +71,8 @@ void main() {
 
     test('retrieveProjectUserRole', () async {
       final example = MethodExample('retrieveProjectUserRole');
-      final actual = await project_user_role_assignments_methods.retrieveProjectUserRole(
+      final actual =
+          await project_user_role_assignments_methods.retrieveProjectUserRole(
         config,
         projectId: 'project-1',
         userId: 'user-1',
@@ -72,7 +81,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('retrieveProjectUserRole answers 400 with its declared error body', () async {
+    test('retrieveProjectUserRole answers 400 with its declared error body',
+        () async {
       final example = MethodExample('retrieveProjectUserRole', '400');
       await example.expectError(
         400,
@@ -87,7 +97,8 @@ void main() {
 
     test('unassignProjectUserRole', () async {
       final example = MethodExample('unassignProjectUserRole');
-      final actual = await project_user_role_assignments_methods.unassignProjectUserRole(
+      final actual =
+          await project_user_role_assignments_methods.unassignProjectUserRole(
         config,
         projectId: 'project-1',
         userId: 'user-1',
@@ -96,7 +107,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('unassignProjectUserRole answers 400 with its declared error body', () async {
+    test('unassignProjectUserRole answers 400 with its declared error body',
+        () async {
       final example = MethodExample('unassignProjectUserRole', '400');
       await example.expectError(
         400,

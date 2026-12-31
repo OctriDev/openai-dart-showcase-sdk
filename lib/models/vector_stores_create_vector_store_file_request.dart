@@ -11,14 +11,17 @@ class CreateVectorStoreFileRequest implements SdkJsonModel {
   /// [`file_batches`](https://developers.openai.com/api/reference/resources/vector_stores/subresources/file_batches/methods/create)
   /// to minimize per-vector-store write requests.
   final String fileId;
+
   /// The chunking strategy used to chunk the file(s). If not set, will use the `auto` strategy.
   final ChunkingStrategyRequestParam? chunkingStrategy;
+
   /// Set of 16 key-value pairs that can be attached to an object. This can be
   /// useful for storing additional information about the object in a structured
   /// format, and querying for objects via API or the dashboard. Keys are strings
   /// with a maximum length of 64 characters. Values are strings with a maximum
   /// length of 512 characters, booleans, or numbers.
   final Map<String, dynamic>? attributes;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -39,30 +42,42 @@ class CreateVectorStoreFileRequest implements SdkJsonModel {
     Object? fileId = sdkOmittedValue,
     Object? chunkingStrategy = sdkOmittedValue,
     Object? attributes = sdkOmittedValue,
-  }) => CreateVectorStoreFileRequest(
-    fileId: identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String,
-    chunkingStrategy: identical(
-      chunkingStrategy,
-      sdkOmittedValue,
-    ) ? this.chunkingStrategy : chunkingStrategy as ChunkingStrategyRequestParam?,
-    attributes: identical(attributes, sdkOmittedValue) ? this.attributes : attributes as Map<String, dynamic>?,
-    clear: clear,
-  );
+  }) =>
+      CreateVectorStoreFileRequest(
+        fileId:
+            identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String,
+        chunkingStrategy: identical(
+          chunkingStrategy,
+          sdkOmittedValue,
+        )
+            ? this.chunkingStrategy
+            : chunkingStrategy as ChunkingStrategyRequestParam?,
+        attributes: identical(attributes, sdkOmittedValue)
+            ? this.attributes
+            : attributes as Map<String, dynamic>?,
+        clear: clear,
+      );
 
   factory CreateVectorStoreFileRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateVectorStoreFileRequest(
-    fileId: sdkRequired<String>(json['file_id'] as String?, 'file_id'),
-    chunkingStrategy: json['chunking_strategy'] != null
-      ? ChunkingStrategyRequestParam.fromJson(json['chunking_strategy'])
-      : null,
-    attributes: json['attributes'] == null ? null : json['attributes'] as Map<String, dynamic>,
-  ), json);
+      sdkKeepRawJson(
+          CreateVectorStoreFileRequest(
+            fileId: sdkRequired<String>(json['file_id'] as String?, 'file_id'),
+            chunkingStrategy: json['chunking_strategy'] != null
+                ? ChunkingStrategyRequestParam.fromJson(
+                    json['chunking_strategy'])
+                : null,
+            attributes: json['attributes'] == null
+                ? null
+                : json['attributes'] as Map<String, dynamic>,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'attributes'}),
-    'file_id': fileId,
-    if (chunkingStrategy case final value?) 'chunking_strategy': value.toJson(),
-    if (attributes case final value?) 'attributes': value,
-  };
+        ...sdkClearedFields(clear, const {'attributes'}),
+        'file_id': fileId,
+        if (chunkingStrategy case final value?)
+          'chunking_strategy': value.toJson(),
+        if (attributes case final value?) 'attributes': value,
+      };
 }

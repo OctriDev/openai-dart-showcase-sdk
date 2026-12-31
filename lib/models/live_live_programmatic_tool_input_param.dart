@@ -11,22 +11,31 @@ class LiveProgrammaticToolInputParam implements SdkJsonModel {
 
   const LiveProgrammaticToolInputParam({required this.type});
 
-  LiveProgrammaticToolInputParam Function({LiveProgrammaticToolInputParamType type}) get copyWith => _copyWith;
+  LiveProgrammaticToolInputParam Function(
+      {LiveProgrammaticToolInputParamType type}) get copyWith => _copyWith;
 
-  LiveProgrammaticToolInputParam _copyWith({Object? type = sdkOmittedValue}) => LiveProgrammaticToolInputParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveProgrammaticToolInputParamType,
-  );
+  LiveProgrammaticToolInputParam _copyWith({Object? type = sdkOmittedValue}) =>
+      LiveProgrammaticToolInputParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveProgrammaticToolInputParamType,
+      );
 
   factory LiveProgrammaticToolInputParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(LiveProgrammaticToolInputParam(
-    type: sdkRequired<LiveProgrammaticToolInputParamType>(
-      json['type'] != null ? LiveProgrammaticToolInputParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          LiveProgrammaticToolInputParam(
+            type: sdkRequired<LiveProgrammaticToolInputParamType>(
+              json['type'] != null
+                  ? LiveProgrammaticToolInputParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

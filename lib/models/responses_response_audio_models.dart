@@ -8,12 +8,15 @@ part of 'responses_response_audio.dart';
 class ResponseAudioDeltaEvent implements SdkJsonModel {
   /// The type of the event. Always `response.audio.delta`.
   final ResponseAudioDeltaEventType type;
+
   /// A sequence number for this chunk of the stream response.
   final int sequenceNumber;
+
   /// A chunk of Base64 encoded response audio bytes.
   final String delta;
 
-  const ResponseAudioDeltaEvent({required this.type, required this.sequenceNumber, required this.delta});
+  const ResponseAudioDeltaEvent(
+      {required this.type, required this.sequenceNumber, required this.delta});
 
   ResponseAudioDeltaEvent Function({
     ResponseAudioDeltaEventType type,
@@ -25,73 +28,102 @@ class ResponseAudioDeltaEvent implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
     Object? delta = sdkOmittedValue,
-  }) => ResponseAudioDeltaEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseAudioDeltaEventType,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-    delta: identical(delta, sdkOmittedValue) ? this.delta : delta as String,
-  );
+  }) =>
+      ResponseAudioDeltaEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseAudioDeltaEventType,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+        delta: identical(delta, sdkOmittedValue) ? this.delta : delta as String,
+      );
 
-  factory ResponseAudioDeltaEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ResponseAudioDeltaEvent(
-    type: sdkRequired<ResponseAudioDeltaEventType>(
-      json['type'] != null ? ResponseAudioDeltaEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-    delta: sdkRequired<String>(json['delta'] as String?, 'delta'),
-  ), json);
+  factory ResponseAudioDeltaEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseAudioDeltaEvent(
+            type: sdkRequired<ResponseAudioDeltaEventType>(
+              json['type'] != null
+                  ? ResponseAudioDeltaEventType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+            delta: sdkRequired<String>(json['delta'] as String?, 'delta'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'sequence_number': sequenceNumber,
-    'delta': delta,
-  };
+        'type': type.toJson(),
+        'sequence_number': sequenceNumber,
+        'delta': delta,
+      };
 }
 
 /// Emitted when the audio response is complete.
 class ResponseAudioDoneEvent implements SdkJsonModel {
   /// The type of the event. Always `response.audio.done`.
   final ResponseAudioDoneEventType type;
+
   /// The sequence number of the delta.
   final int sequenceNumber;
 
-  const ResponseAudioDoneEvent({required this.type, required this.sequenceNumber});
+  const ResponseAudioDoneEvent(
+      {required this.type, required this.sequenceNumber});
 
-  ResponseAudioDoneEvent Function({ResponseAudioDoneEventType type, int sequenceNumber}) get copyWith => _copyWith;
+  ResponseAudioDoneEvent Function(
+      {ResponseAudioDoneEventType type,
+      int sequenceNumber}) get copyWith => _copyWith;
 
   ResponseAudioDoneEvent _copyWith({
     Object? type = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
-  }) => ResponseAudioDoneEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseAudioDoneEventType,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-  );
+  }) =>
+      ResponseAudioDoneEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseAudioDoneEventType,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+      );
 
-  factory ResponseAudioDoneEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ResponseAudioDoneEvent(
-    type: sdkRequired<ResponseAudioDoneEventType>(
-      json['type'] != null ? ResponseAudioDoneEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-  ), json);
+  factory ResponseAudioDoneEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseAudioDoneEvent(
+            type: sdkRequired<ResponseAudioDoneEventType>(
+              json['type'] != null
+                  ? ResponseAudioDoneEventType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'sequence_number': sequenceNumber,
-  };
+        'type': type.toJson(),
+        'sequence_number': sequenceNumber,
+      };
 }
 
 /// Emitted when there is a partial transcript of audio.
 class ResponseAudioTranscriptDeltaEvent implements SdkJsonModel {
   /// The type of the event. Always `response.audio.transcript.delta`.
   final ResponseAudioTranscriptDeltaEventType type;
+
   /// The partial transcript of the audio response.
   final String delta;
+
   /// The sequence number of this event.
   final int sequenceNumber;
 
-  const ResponseAudioTranscriptDeltaEvent({required this.type, required this.delta, required this.sequenceNumber});
+  const ResponseAudioTranscriptDeltaEvent(
+      {required this.type, required this.delta, required this.sequenceNumber});
 
   ResponseAudioTranscriptDeltaEvent Function({
     ResponseAudioTranscriptDeltaEventType type,
@@ -103,38 +135,52 @@ class ResponseAudioTranscriptDeltaEvent implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? delta = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
-  }) => ResponseAudioTranscriptDeltaEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseAudioTranscriptDeltaEventType,
-    delta: identical(delta, sdkOmittedValue) ? this.delta : delta as String,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-  );
+  }) =>
+      ResponseAudioTranscriptDeltaEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseAudioTranscriptDeltaEventType,
+        delta: identical(delta, sdkOmittedValue) ? this.delta : delta as String,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+      );
 
-  factory ResponseAudioTranscriptDeltaEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponseAudioTranscriptDeltaEvent(
-    type: sdkRequired<ResponseAudioTranscriptDeltaEventType>(
-      json['type'] != null ? ResponseAudioTranscriptDeltaEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    delta: sdkRequired<String>(json['delta'] as String?, 'delta'),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-  ), json);
+  factory ResponseAudioTranscriptDeltaEvent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseAudioTranscriptDeltaEvent(
+            type: sdkRequired<ResponseAudioTranscriptDeltaEventType>(
+              json['type'] != null
+                  ? ResponseAudioTranscriptDeltaEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            delta: sdkRequired<String>(json['delta'] as String?, 'delta'),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'delta': delta,
-    'sequence_number': sequenceNumber,
-  };
+        'type': type.toJson(),
+        'delta': delta,
+        'sequence_number': sequenceNumber,
+      };
 }
 
 /// Emitted when the full audio transcript is completed.
 class ResponseAudioTranscriptDoneEvent implements SdkJsonModel {
   /// The type of the event. Always `response.audio.transcript.done`.
   final ResponseAudioTranscriptDoneEventType type;
+
   /// The sequence number of this event.
   final int sequenceNumber;
 
-  const ResponseAudioTranscriptDoneEvent({required this.type, required this.sequenceNumber});
+  const ResponseAudioTranscriptDoneEvent(
+      {required this.type, required this.sequenceNumber});
 
   ResponseAudioTranscriptDoneEvent Function({
     ResponseAudioTranscriptDoneEventType type,
@@ -144,23 +190,35 @@ class ResponseAudioTranscriptDoneEvent implements SdkJsonModel {
   ResponseAudioTranscriptDoneEvent _copyWith({
     Object? type = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
-  }) => ResponseAudioTranscriptDoneEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseAudioTranscriptDoneEventType,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-  );
+  }) =>
+      ResponseAudioTranscriptDoneEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseAudioTranscriptDoneEventType,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+      );
 
-  factory ResponseAudioTranscriptDoneEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponseAudioTranscriptDoneEvent(
-    type: sdkRequired<ResponseAudioTranscriptDoneEventType>(
-      json['type'] != null ? ResponseAudioTranscriptDoneEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-  ), json);
+  factory ResponseAudioTranscriptDoneEvent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseAudioTranscriptDoneEvent(
+            type: sdkRequired<ResponseAudioTranscriptDoneEventType>(
+              json['type'] != null
+                  ? ResponseAudioTranscriptDoneEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'sequence_number': sequenceNumber,
-  };
+        'type': type.toJson(),
+        'sequence_number': sequenceNumber,
+      };
 }

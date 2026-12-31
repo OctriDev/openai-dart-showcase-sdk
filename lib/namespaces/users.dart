@@ -6,6 +6,7 @@ part of '../open_ai.dart';
 class UsersNamespace {
   final ClientConfig _config;
   UsersNamespace(ClientConfig config) : _config = config;
+
   /// Lists users in the organization. Use `emails` to filter the list by email address and `limit` and `after` to
   /// control the page of results. The response includes pagination fields to help you retrieve additional users.
   ///
@@ -15,14 +16,22 @@ class UsersNamespace {
       String? after,
       List<String>? emails,
       RequestOptions? requestOptions}) async {
-    return users_methods.listUsers(_config, limit: limit, after: after, emails: emails, requestOptions: requestOptions);
+    return users_methods.listUsers(_config,
+        limit: limit,
+        after: after,
+        emails: emails,
+        requestOptions: requestOptions);
   }
 
   /// Lists users in the organization. Use `emails` to filter the list by email address and `limit` and `after` to
   /// control the page of results. The response includes pagination fields to help you retrieve additional users.
   ///
   /// Lists all of the users in the organization.
-  Stream<User> listPaginated({int? limit, String? after, List<String>? emails, RequestOptions? requestOptions}) async* {
+  Stream<User> listPaginated(
+      {int? limit,
+      String? after,
+      List<String>? emails,
+      RequestOptions? requestOptions}) async* {
     yield* users_methods.listUsersPaginated(
       _config,
       limit: limit,
@@ -38,7 +47,8 @@ class UsersNamespace {
   /// Retrieves a user by their identifier.
   Future<User> retrieve(
       {required String userId, RequestOptions? requestOptions}) async {
-    return users_methods.retrieveUser(_config, userId: userId, requestOptions: requestOptions);
+    return users_methods.retrieveUser(_config,
+        userId: userId, requestOptions: requestOptions);
   }
 
   /// Updates a user's role or metadata in the organization. Supply the body fields you want to change, such as `role`,
@@ -69,7 +79,7 @@ class UsersNamespace {
   /// Deletes a user from the organization.
   Future<UserDeleteResponse> delete(
       {required String userId, RequestOptions? requestOptions}) async {
-    return users_methods.deleteUser(_config, userId: userId, requestOptions: requestOptions);
+    return users_methods.deleteUser(_config,
+        userId: userId, requestOptions: requestOptions);
   }
-
 }

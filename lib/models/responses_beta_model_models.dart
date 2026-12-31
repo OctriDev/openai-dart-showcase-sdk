@@ -8,82 +8,108 @@ part of 'responses_beta_model.dart';
 /// capabilities, performance characteristics, and price points. Refer to the [model
 /// guide](https://developers.openai.com/api/docs/models) to browse and compare available models.
 final class BetaModelIdsCompaction {
-
   final String value;
 
   const BetaModelIdsCompaction._(this.value);
 
-  factory BetaModelIdsCompaction.fromJson(String value) => BetaModelIdsCompaction._(value);
+  factory BetaModelIdsCompaction.fromJson(String value) =>
+      BetaModelIdsCompaction._(value);
 
   static const o1Pro = BetaModelIdsCompaction._('o1-pro');
   static const o1Pro20250319 = BetaModelIdsCompaction._('o1-pro-2025-03-19');
   static const o3Pro = BetaModelIdsCompaction._('o3-pro');
   static const o3Pro20250610 = BetaModelIdsCompaction._('o3-pro-2025-06-10');
   static const o3DeepResearch = BetaModelIdsCompaction._('o3-deep-research');
-  static const o3DeepResearch20250626 = BetaModelIdsCompaction._('o3-deep-research-2025-06-26');
-  static const o4MiniDeepResearch = BetaModelIdsCompaction._('o4-mini-deep-research');
-  static const o4MiniDeepResearch20250626 = BetaModelIdsCompaction._('o4-mini-deep-research-2025-06-26');
-  static const computerUsePreview = BetaModelIdsCompaction._('computer-use-preview');
-  static const computerUsePreview20250311 = BetaModelIdsCompaction._('computer-use-preview-2025-03-11');
+  static const o3DeepResearch20250626 =
+      BetaModelIdsCompaction._('o3-deep-research-2025-06-26');
+  static const o4MiniDeepResearch =
+      BetaModelIdsCompaction._('o4-mini-deep-research');
+  static const o4MiniDeepResearch20250626 =
+      BetaModelIdsCompaction._('o4-mini-deep-research-2025-06-26');
+  static const computerUsePreview =
+      BetaModelIdsCompaction._('computer-use-preview');
+  static const computerUsePreview20250311 =
+      BetaModelIdsCompaction._('computer-use-preview-2025-03-11');
   static const gpt55Pro = BetaModelIdsCompaction._('gpt-5.5-pro');
-  static const gpt55Pro20260423 = BetaModelIdsCompaction._('gpt-5.5-pro-2026-04-23');
+  static const gpt55Pro20260423 =
+      BetaModelIdsCompaction._('gpt-5.5-pro-2026-04-23');
   static const gpt5Codex = BetaModelIdsCompaction._('gpt-5-codex');
   static const gpt5Pro = BetaModelIdsCompaction._('gpt-5-pro');
-  static const gpt5Pro20251006 = BetaModelIdsCompaction._('gpt-5-pro-2025-10-06');
+  static const gpt5Pro20251006 =
+      BetaModelIdsCompaction._('gpt-5-pro-2025-10-06');
   static const gpt51CodexMax = BetaModelIdsCompaction._('gpt-5.1-codex-max');
-  static const gptDaybreakBlueLatest = BetaModelIdsCompaction._('gpt-daybreak-blue-latest');
-  static const gptDaybreakRedLatest = BetaModelIdsCompaction._('gpt-daybreak-red-latest');
+  static const gptDaybreakBlueLatest =
+      BetaModelIdsCompaction._('gpt-daybreak-blue-latest');
+  static const gptDaybreakRedLatest =
+      BetaModelIdsCompaction._('gpt-daybreak-red-latest');
   static const gpt56Cyber = BetaModelIdsCompaction._('gpt-5.6-cyber');
-  static const gptRosalindResearch = BetaModelIdsCompaction._('gpt-rosalind-research');
+  static const gptRosalindResearch =
+      BetaModelIdsCompaction._('gpt-rosalind-research');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaModelIdsCompaction && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaModelIdsCompaction && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Typed representation of the `BetaModelIdsResponses` API schema.
 final class BetaModelIdsResponses {
-
   final String value;
 
   const BetaModelIdsResponses._(this.value);
 
-  factory BetaModelIdsResponses.fromJson(String value) => BetaModelIdsResponses._(value);
+  factory BetaModelIdsResponses.fromJson(String value) =>
+      BetaModelIdsResponses._(value);
 
   static const o1Pro = BetaModelIdsResponses._('o1-pro');
   static const o1Pro20250319 = BetaModelIdsResponses._('o1-pro-2025-03-19');
   static const o3Pro = BetaModelIdsResponses._('o3-pro');
   static const o3Pro20250610 = BetaModelIdsResponses._('o3-pro-2025-06-10');
   static const o3DeepResearch = BetaModelIdsResponses._('o3-deep-research');
-  static const o3DeepResearch20250626 = BetaModelIdsResponses._('o3-deep-research-2025-06-26');
-  static const o4MiniDeepResearch = BetaModelIdsResponses._('o4-mini-deep-research');
-  static const o4MiniDeepResearch20250626 = BetaModelIdsResponses._('o4-mini-deep-research-2025-06-26');
-  static const computerUsePreview = BetaModelIdsResponses._('computer-use-preview');
-  static const computerUsePreview20250311 = BetaModelIdsResponses._('computer-use-preview-2025-03-11');
+  static const o3DeepResearch20250626 =
+      BetaModelIdsResponses._('o3-deep-research-2025-06-26');
+  static const o4MiniDeepResearch =
+      BetaModelIdsResponses._('o4-mini-deep-research');
+  static const o4MiniDeepResearch20250626 =
+      BetaModelIdsResponses._('o4-mini-deep-research-2025-06-26');
+  static const computerUsePreview =
+      BetaModelIdsResponses._('computer-use-preview');
+  static const computerUsePreview20250311 =
+      BetaModelIdsResponses._('computer-use-preview-2025-03-11');
   static const gpt55Pro = BetaModelIdsResponses._('gpt-5.5-pro');
-  static const gpt55Pro20260423 = BetaModelIdsResponses._('gpt-5.5-pro-2026-04-23');
+  static const gpt55Pro20260423 =
+      BetaModelIdsResponses._('gpt-5.5-pro-2026-04-23');
   static const gpt5Codex = BetaModelIdsResponses._('gpt-5-codex');
   static const gpt5Pro = BetaModelIdsResponses._('gpt-5-pro');
-  static const gpt5Pro20251006 = BetaModelIdsResponses._('gpt-5-pro-2025-10-06');
+  static const gpt5Pro20251006 =
+      BetaModelIdsResponses._('gpt-5-pro-2025-10-06');
   static const gpt51CodexMax = BetaModelIdsResponses._('gpt-5.1-codex-max');
-  static const gptDaybreakBlueLatest = BetaModelIdsResponses._('gpt-daybreak-blue-latest');
-  static const gptDaybreakRedLatest = BetaModelIdsResponses._('gpt-daybreak-red-latest');
+  static const gptDaybreakBlueLatest =
+      BetaModelIdsResponses._('gpt-daybreak-blue-latest');
+  static const gptDaybreakRedLatest =
+      BetaModelIdsResponses._('gpt-daybreak-red-latest');
   static const gpt56Cyber = BetaModelIdsResponses._('gpt-5.6-cyber');
-  static const gptRosalindResearch = BetaModelIdsResponses._('gpt-rosalind-research');
+  static const gptRosalindResearch =
+      BetaModelIdsResponses._('gpt-rosalind-research');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaModelIdsResponses && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaModelIdsResponses && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Typed representation of the `BetaModelResponseProperties` API schema.
@@ -94,24 +120,33 @@ class BetaModelResponseProperties implements SdkJsonModel {
   /// Keys are strings with a maximum length of 64 characters. Values are strings
   /// with a maximum length of 512 characters.
   final Map<String, dynamic>? metadata;
+
   /// Optional API value serialized in the `top_logprobs` wire field.
   final int? topLogprobs;
+
   /// Optional API value serialized in the `temperature` wire field.
   final double? temperature;
+
   /// Optional API value serialized in the `top_p` wire field.
   final double? topP;
+
   /// This field is being replaced by `safety_identifier` and `prompt_cache_key`. Use `prompt_cache_key` instead to
   /// maintain caching optimizations.
   /// A stable identifier for your end-users.
   /// Used to boost cache hit rates by better bucketing similar requests and to help OpenAI detect and prevent abuse.
   /// [Learn more](https://developers.openai.com/api/docs/guides/safety-best-practices#implement-safety-identifiers).
   final String? user;
+
   /// Optional API value serialized in the `safety_identifier` wire field.
   final String? safetyIdentifier;
+
   /// Optional `string` value serialized in the `prompt_cache_key` wire field.
   final String? promptCacheKey;
+
   /// Optional API value serialized in the `prompt_cache_retention` wire field.
-  final BetaModelResponsePropertiesPromptCacheRetentionPreset? promptCacheRetention;
+  final BetaModelResponsePropertiesPromptCacheRetentionPreset?
+      promptCacheRetention;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -147,60 +182,80 @@ class BetaModelResponseProperties implements SdkJsonModel {
     Object? safetyIdentifier = sdkOmittedValue,
     Object? promptCacheKey = sdkOmittedValue,
     Object? promptCacheRetention = sdkOmittedValue,
-  }) => BetaModelResponseProperties(
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as Map<String, dynamic>?,
-    topLogprobs: identical(topLogprobs, sdkOmittedValue) ? this.topLogprobs : topLogprobs as int?,
-    temperature: identical(temperature, sdkOmittedValue) ? this.temperature : temperature as double?,
-    topP: identical(topP, sdkOmittedValue) ? this.topP : topP as double?,
-    user: identical(user, sdkOmittedValue) ? this.user : user as String?,
-    safetyIdentifier: identical(
-      safetyIdentifier,
-      sdkOmittedValue,
-    ) ? this.safetyIdentifier : safetyIdentifier as String?,
-    promptCacheKey: identical(promptCacheKey, sdkOmittedValue) ? this.promptCacheKey : promptCacheKey as String?,
-    promptCacheRetention: identical(
-      promptCacheRetention,
-      sdkOmittedValue,
-    ) ? this.promptCacheRetention : promptCacheRetention as BetaModelResponsePropertiesPromptCacheRetentionPreset?,
-    clear: clear,
-  );
+  }) =>
+      BetaModelResponseProperties(
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as Map<String, dynamic>?,
+        topLogprobs: identical(topLogprobs, sdkOmittedValue)
+            ? this.topLogprobs
+            : topLogprobs as int?,
+        temperature: identical(temperature, sdkOmittedValue)
+            ? this.temperature
+            : temperature as double?,
+        topP: identical(topP, sdkOmittedValue) ? this.topP : topP as double?,
+        user: identical(user, sdkOmittedValue) ? this.user : user as String?,
+        safetyIdentifier: identical(
+          safetyIdentifier,
+          sdkOmittedValue,
+        )
+            ? this.safetyIdentifier
+            : safetyIdentifier as String?,
+        promptCacheKey: identical(promptCacheKey, sdkOmittedValue)
+            ? this.promptCacheKey
+            : promptCacheKey as String?,
+        promptCacheRetention: identical(
+          promptCacheRetention,
+          sdkOmittedValue,
+        )
+            ? this.promptCacheRetention
+            : promptCacheRetention
+                as BetaModelResponsePropertiesPromptCacheRetentionPreset?,
+        clear: clear,
+      );
 
-  factory BetaModelResponseProperties.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaModelResponseProperties(
-    metadata: json['metadata'] == null ? null : json['metadata'] as Map<String, dynamic>,
-    topLogprobs: (json['top_logprobs'] as num?)?.toInt(),
-    temperature: (json['temperature'] as num?)?.toDouble(),
-    topP: (json['top_p'] as num?)?.toDouble(),
-    user: json['user'] as String?,
-    safetyIdentifier: json['safety_identifier'] as String?,
-    promptCacheKey: json['prompt_cache_key'] as String?,
-    promptCacheRetention: json['prompt_cache_retention'] != null
-      ? BetaModelResponsePropertiesPromptCacheRetentionPreset.fromJson(
-      json['prompt_cache_retention'] as String
-    ) : null,
-  ), json);
+  factory BetaModelResponseProperties.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaModelResponseProperties(
+            metadata: json['metadata'] == null
+                ? null
+                : json['metadata'] as Map<String, dynamic>,
+            topLogprobs: (json['top_logprobs'] as num?)?.toInt(),
+            temperature: (json['temperature'] as num?)?.toDouble(),
+            topP: (json['top_p'] as num?)?.toDouble(),
+            user: json['user'] as String?,
+            safetyIdentifier: json['safety_identifier'] as String?,
+            promptCacheKey: json['prompt_cache_key'] as String?,
+            promptCacheRetention: json['prompt_cache_retention'] != null
+                ? BetaModelResponsePropertiesPromptCacheRetentionPreset
+                    .fromJson(json['prompt_cache_retention'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(
-      clear,
-      const {
-        'metadata',
-        'top_logprobs',
-        'temperature',
-        'top_p',
-        'user',
-        'safety_identifier',
-        'prompt_cache_key',
-        'prompt_cache_retention',
-      },
-    ),
-    if (metadata case final value?) 'metadata': value,
-    if (topLogprobs case final value?) 'top_logprobs': value,
-    if (temperature case final value?) 'temperature': value,
-    if (topP case final value?) 'top_p': value,
-    if (user case final value?) 'user': value,
-    if (safetyIdentifier case final value?) 'safety_identifier': value,
-    if (promptCacheKey case final value?) 'prompt_cache_key': value,
-    if (promptCacheRetention case final value?) 'prompt_cache_retention': value.toJson(),
-  };
+        ...sdkClearedFields(
+          clear,
+          const {
+            'metadata',
+            'top_logprobs',
+            'temperature',
+            'top_p',
+            'user',
+            'safety_identifier',
+            'prompt_cache_key',
+            'prompt_cache_retention',
+          },
+        ),
+        if (metadata case final value?) 'metadata': value,
+        if (topLogprobs case final value?) 'top_logprobs': value,
+        if (temperature case final value?) 'temperature': value,
+        if (topP case final value?) 'top_p': value,
+        if (user case final value?) 'user': value,
+        if (safetyIdentifier case final value?) 'safety_identifier': value,
+        if (promptCacheKey case final value?) 'prompt_cache_key': value,
+        if (promptCacheRetention case final value?)
+          'prompt_cache_retention': value.toJson(),
+      };
 }

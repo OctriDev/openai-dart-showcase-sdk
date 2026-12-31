@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_openai/octridev_openai.dart';
-import 'package:octridev_openai/methods/external_storage.dart' as external_storage_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_openai/methods/external_storage.dart'
+    as external_storage_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -23,7 +25,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('createExternalStorage answers 400 with its declared error body', () async {
+    test('createExternalStorage answers 400 with its declared error body',
+        () async {
       final example = MethodExample('createExternalStorage', '400');
       await example.expectError(
         400,
@@ -41,15 +44,18 @@ void main() {
 
     test('deleteExternalStorage', () async {
       final example = MethodExample('deleteExternalStorage');
-      final actual = await external_storage_methods.deleteExternalStorage(config, externalStorageId: 'extstorage_123');
+      final actual = await external_storage_methods
+          .deleteExternalStorage(config, externalStorageId: 'extstorage_123');
       example.expectAnswer(actual);
     });
 
-    test('deleteExternalStorage answers 400 with its declared error body', () async {
+    test('deleteExternalStorage answers 400 with its declared error body',
+        () async {
       final example = MethodExample('deleteExternalStorage', '400');
       await example.expectError(
         400,
-        () => external_storage_methods.deleteExternalStorage(config, externalStorageId: 'extstorage_123'),
+        () => external_storage_methods.deleteExternalStorage(config,
+            externalStorageId: 'extstorage_123'),
       );
     });
 
@@ -65,7 +71,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listExternalStorage answers 400 with its declared error body', () async {
+    test('listExternalStorage answers 400 with its declared error body',
+        () async {
       final example = MethodExample('listExternalStorage', '400');
       await example.expectError(
         400,
@@ -88,11 +95,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('retrieveExternalStorage answers 400 with its declared error body', () async {
+    test('retrieveExternalStorage answers 400 with its declared error body',
+        () async {
       final example = MethodExample('retrieveExternalStorage', '400');
       await example.expectError(
         400,
-        () => external_storage_methods.retrieveExternalStorage(config, externalStorageId: 'extstorage_123'),
+        () => external_storage_methods.retrieveExternalStorage(config,
+            externalStorageId: 'extstorage_123'),
       );
     });
 
@@ -105,11 +114,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('validateExternalStorage answers 400 with its declared error body', () async {
+    test('validateExternalStorage answers 400 with its declared error body',
+        () async {
       final example = MethodExample('validateExternalStorage', '400');
       await example.expectError(
         400,
-        () => external_storage_methods.validateExternalStorage(config, externalStorageId: 'extstorage_123'),
+        () => external_storage_methods.validateExternalStorage(config,
+            externalStorageId: 'extstorage_123'),
       );
     });
   });

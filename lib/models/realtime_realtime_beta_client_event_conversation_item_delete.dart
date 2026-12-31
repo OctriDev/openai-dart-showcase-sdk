@@ -11,12 +11,15 @@ part of 'realtime_realtime_beta_client.dart';
 class RealtimeBetaClientEventConversationItemDelete implements SdkJsonModel {
   /// Optional client-generated ID used to identify this event.
   final String? eventId;
+
   /// The event type, must be `conversation.item.delete`.
   final RealtimeBetaClientEventConversationItemDeleteType type;
+
   /// The ID of the item to delete.
   final String itemId;
 
-  const RealtimeBetaClientEventConversationItemDelete({this.eventId, required this.type, required this.itemId});
+  const RealtimeBetaClientEventConversationItemDelete(
+      {this.eventId, required this.type, required this.itemId});
 
   RealtimeBetaClientEventConversationItemDelete Function({
     String? eventId,
@@ -28,26 +31,39 @@ class RealtimeBetaClientEventConversationItemDelete implements SdkJsonModel {
     Object? eventId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? itemId = sdkOmittedValue,
-  }) => RealtimeBetaClientEventConversationItemDelete(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RealtimeBetaClientEventConversationItemDeleteType,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-  );
+  }) =>
+      RealtimeBetaClientEventConversationItemDelete(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RealtimeBetaClientEventConversationItemDeleteType,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+      );
 
-  factory RealtimeBetaClientEventConversationItemDelete.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeBetaClientEventConversationItemDelete(
-    eventId: json['event_id'] as String?,
-    type: sdkRequired<RealtimeBetaClientEventConversationItemDeleteType>(
-      json['type'] != null ? RealtimeBetaClientEventConversationItemDeleteType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-  ), json);
+  factory RealtimeBetaClientEventConversationItemDelete.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeBetaClientEventConversationItemDelete(
+            eventId: json['event_id'] as String?,
+            type:
+                sdkRequired<RealtimeBetaClientEventConversationItemDeleteType>(
+              json['type'] != null
+                  ? RealtimeBetaClientEventConversationItemDeleteType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (eventId case final value?) 'event_id': value,
-    'type': type.toJson(),
-    'item_id': itemId,
-  };
+        if (eventId case final value?) 'event_id': value,
+        'type': type.toJson(),
+        'item_id': itemId,
+      };
 }

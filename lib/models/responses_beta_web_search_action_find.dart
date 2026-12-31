@@ -7,29 +7,40 @@ part of 'responses_beta_web.dart';
 sealed class BetaWebSearchActionFindUrl extends SdkUnion {
   const BetaWebSearchActionFindUrl();
   factory BetaWebSearchActionFindUrl.fromJson(Object? json) {
-    if (json is String) { return BetaWebSearchActionFindUrlString(json); }
+    if (json is String) {
+      return BetaWebSearchActionFindUrlString(json);
+    }
     throw FormatException("No variant matched for BetaWebSearchActionFindUrl");
   }
 }
 
-final class BetaWebSearchActionFindUrlString extends BetaWebSearchActionFindUrl {
+final class BetaWebSearchActionFindUrlString
+    extends BetaWebSearchActionFindUrl {
   final String value;
   const BetaWebSearchActionFindUrlString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Action type "find_in_page": Searches for a pattern within a loaded page.
 class BetaWebSearchActionFind implements SdkJsonModel {
   /// The action type.
   final BetaWebSearchActionFindType type;
+
   /// The URL of the page searched for the pattern, when available.
   final String? url;
+
   /// The pattern or text to search for within the page.
   final String pattern;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const BetaWebSearchActionFind({required this.type, this.url, required this.pattern, this.clear = const {}});
+  const BetaWebSearchActionFind(
+      {required this.type,
+      this.url,
+      required this.pattern,
+      this.clear = const {}});
 
   BetaWebSearchActionFind Function({
     BetaWebSearchActionFindType type,
@@ -41,27 +52,37 @@ class BetaWebSearchActionFind implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? url = sdkOmittedValue,
     Object? pattern = sdkOmittedValue,
-  }) => BetaWebSearchActionFind(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaWebSearchActionFindType,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    pattern: identical(pattern, sdkOmittedValue) ? this.pattern : pattern as String,
-    clear: clear,
-  );
+  }) =>
+      BetaWebSearchActionFind(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaWebSearchActionFindType,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        pattern: identical(pattern, sdkOmittedValue)
+            ? this.pattern
+            : pattern as String,
+        clear: clear,
+      );
 
-  factory BetaWebSearchActionFind.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaWebSearchActionFind(
-    type: sdkRequired<BetaWebSearchActionFindType>(
-      json['type'] != null ? BetaWebSearchActionFindType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    url: json['url'] as String?,
-    pattern: sdkRequired<String>(json['pattern'] as String?, 'pattern'),
-  ), json);
+  factory BetaWebSearchActionFind.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaWebSearchActionFind(
+            type: sdkRequired<BetaWebSearchActionFindType>(
+              json['type'] != null
+                  ? BetaWebSearchActionFindType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            url: json['url'] as String?,
+            pattern: sdkRequired<String>(json['pattern'] as String?, 'pattern'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'url'}),
-    'type': type.toJson(),
-    if (url case final value?) 'url': value,
-    'pattern': pattern,
-  };
+        ...sdkClearedFields(clear, const {'url'}),
+        'type': type.toJson(),
+        if (url case final value?) 'url': value,
+        'pattern': pattern,
+      };
 }

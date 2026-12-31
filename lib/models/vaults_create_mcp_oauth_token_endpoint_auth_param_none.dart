@@ -11,26 +11,34 @@ class CreateMcpOauthTokenEndpointAuthParamNone implements SdkJsonModel {
 
   const CreateMcpOauthTokenEndpointAuthParamNone({required this.type});
 
-  CreateMcpOauthTokenEndpointAuthParamNone Function({
-    CreateMcpOauthTokenEndpointAuthParamNoneType type
-  }) get copyWith => _copyWith;
+  CreateMcpOauthTokenEndpointAuthParamNone Function(
+          {CreateMcpOauthTokenEndpointAuthParamNoneType type})
+      get copyWith => _copyWith;
 
   CreateMcpOauthTokenEndpointAuthParamNone _copyWith(
-    {Object? type = sdkOmittedValue}
-  ) => CreateMcpOauthTokenEndpointAuthParamNone(
-    type: identical(type, sdkOmittedValue) ? this.type : type as CreateMcpOauthTokenEndpointAuthParamNoneType,
-  );
+          {Object? type = sdkOmittedValue}) =>
+      CreateMcpOauthTokenEndpointAuthParamNone(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as CreateMcpOauthTokenEndpointAuthParamNoneType,
+      );
 
-  factory CreateMcpOauthTokenEndpointAuthParamNone.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateMcpOauthTokenEndpointAuthParamNone(
-    type: sdkRequired<CreateMcpOauthTokenEndpointAuthParamNoneType>(
-      json['type'] != null ? CreateMcpOauthTokenEndpointAuthParamNoneType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory CreateMcpOauthTokenEndpointAuthParamNone.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateMcpOauthTokenEndpointAuthParamNone(
+            type: sdkRequired<CreateMcpOauthTokenEndpointAuthParamNoneType>(
+              json['type'] != null
+                  ? CreateMcpOauthTokenEndpointAuthParamNoneType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

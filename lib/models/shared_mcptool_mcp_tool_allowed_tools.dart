@@ -7,8 +7,14 @@ part of 'shared_mcptool.dart';
 sealed class MCPToolAllowedTools extends SdkUnion {
   const MCPToolAllowedTools();
   factory MCPToolAllowedTools.fromJson(Object? json) {
-    if (json is List) { return MCPToolAllowedToolsList(json.map((item) => item as String).toList()); }
-    try { return MCPToolAllowedToolsFilter(MCPToolFilter.fromJson(json as Map<String, dynamic>)); } catch (_) {}
+    if (json is List) {
+      return MCPToolAllowedToolsList(
+          json.map((item) => item as String).toList());
+    }
+    try {
+      return MCPToolAllowedToolsFilter(
+          MCPToolFilter.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
     throw FormatException("No variant matched for MCPToolAllowedTools");
   }
 }
@@ -16,11 +22,13 @@ sealed class MCPToolAllowedTools extends SdkUnion {
 final class MCPToolAllowedToolsList extends MCPToolAllowedTools {
   final List<String> value;
   const MCPToolAllowedToolsList(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class MCPToolAllowedToolsFilter extends MCPToolAllowedTools {
   final MCPToolFilter value;
   const MCPToolAllowedToolsFilter(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

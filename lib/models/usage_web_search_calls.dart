@@ -5,12 +5,12 @@ part of 'usage.dart';
 
 // usage domain models
 final class UsageWebSearchCallsBucketWidth {
-
   final String value;
 
   const UsageWebSearchCallsBucketWidth._(this.value);
 
-  factory UsageWebSearchCallsBucketWidth.fromJson(String value) => UsageWebSearchCallsBucketWidth._(value);
+  factory UsageWebSearchCallsBucketWidth.fromJson(String value) =>
+      UsageWebSearchCallsBucketWidth._(value);
 
   static const v1m = UsageWebSearchCallsBucketWidth._('1m');
   static const v1h = UsageWebSearchCallsBucketWidth._('1h');
@@ -18,21 +18,24 @@ final class UsageWebSearchCallsBucketWidth {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UsageWebSearchCallsBucketWidth && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UsageWebSearchCallsBucketWidth && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class UsageWebSearchCallsContextLevel {
-
   final String value;
 
   const UsageWebSearchCallsContextLevel._(this.value);
 
-  factory UsageWebSearchCallsContextLevel.fromJson(String value) => UsageWebSearchCallsContextLevel._(value);
+  factory UsageWebSearchCallsContextLevel.fromJson(String value) =>
+      UsageWebSearchCallsContextLevel._(value);
 
   static const low = UsageWebSearchCallsContextLevel._('low');
   static const medium = UsageWebSearchCallsContextLevel._('medium');
@@ -40,21 +43,24 @@ final class UsageWebSearchCallsContextLevel {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UsageWebSearchCallsContextLevel && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UsageWebSearchCallsContextLevel && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class UsageWebSearchCallsGroupBy {
-
   final String value;
 
   const UsageWebSearchCallsGroupBy._(this.value);
 
-  factory UsageWebSearchCallsGroupBy.fromJson(String value) => UsageWebSearchCallsGroupBy._(value);
+  factory UsageWebSearchCallsGroupBy.fromJson(String value) =>
+      UsageWebSearchCallsGroupBy._(value);
 
   static const projectId = UsageWebSearchCallsGroupBy._('project_id');
   static const userId = UsageWebSearchCallsGroupBy._('user_id');
@@ -65,10 +71,13 @@ final class UsageWebSearchCallsGroupBy {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UsageWebSearchCallsGroupBy && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UsageWebSearchCallsGroupBy && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

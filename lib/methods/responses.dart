@@ -25,17 +25,17 @@ Future<Response> createResponse(ClientConfig config,
           config: config,
           body: body,
           operationId: 'createResponse',
-          fromJsonRaw: (value) => Response.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Response.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '503': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Creates a model response from text, image, or file input and can produce text or JSON output. Provide `input` and
 /// `model`, and configure `tools` and `tool_choice` when you want the model to use custom code or built-in tools. Set
@@ -50,10 +50,8 @@ Future<Response> createResponse(ClientConfig config,
 /// search](https://developers.openai.com/api/docs/guides/tools-web-search) or [file
 /// search](https://developers.openai.com/api/docs/guides/tools-file-search) to use your own data as input for the
 /// model's response.
-Stream<ResponseStreamEvent> createResponseStream(
-  ClientConfig config,
-  {required CreateResponse body, RequestOptions? requestOptions}
-) async* {
+Stream<ResponseStreamEvent> createResponseStream(ClientConfig config,
+    {required CreateResponse body, RequestOptions? requestOptions}) async* {
   await for (final event in sdkStream(
     'POST',
     '/responses',
@@ -72,9 +70,11 @@ Stream<ResponseStreamEvent> createResponseStream(
     },
   )) {
     if (event.data == '[DONE]') return;
-    yield sdkEventValue(event, () => sdkDecode(() => ResponseStreamEvent.fromJson(event.data)));
+    yield sdkEventValue(
+        event, () => sdkDecode(() => ResponseStreamEvent.fromJson(event.data)));
   }
 }
+
 /// Retrieves a model response by its identifier. Use `include` to request additional response data, or set `stream` to
 /// receive server-sent events. When streaming, use `starting_after` to resume from an event sequence number.
 ///
@@ -115,15 +115,17 @@ Future<Response> getResponse(ClientConfig config,
             'include_obfuscation': includeObfuscation
           },
           operationId: 'getResponse',
-          fromJsonRaw: (value) => Response.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Response.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Retrieves a model response by its identifier. Use `include` to request additional response data, or set `stream` to
 /// receive server-sent events. When streaming, use `starting_after` to resume from an event sequence number.
@@ -149,25 +151,23 @@ Future<Response> getResponse(ClientConfig config,
 ///   `include_obfuscation` to false to optimize for bandwidth if you trust the
 ///   network links between your application and the OpenAI API.
 Stream<ResponseStreamEvent> getResponseStream(
-  ClientConfig config,
-  {
-    required String responseId,
-    List<IncludeEnum>? include,
-    bool? stream,
-    int? startingAfter,
-    bool? includeObfuscation,
-    RequestOptions? requestOptions,
-  }
-) async* {
+  ClientConfig config, {
+  required String responseId,
+  List<IncludeEnum>? include,
+  bool? stream,
+  int? startingAfter,
+  bool? includeObfuscation,
+  RequestOptions? requestOptions,
+}) async* {
   await for (final event in sdkStream(
     'GET',
     '/responses/${SdkUtils.pathSegment('response_id', responseId)}',
     query: {
-    'include': include,
-    'stream': stream,
-    'starting_after': startingAfter,
-    'include_obfuscation': includeObfuscation,
-  },
+      'include': include,
+      'stream': stream,
+      'starting_after': startingAfter,
+      'include_obfuscation': includeObfuscation,
+    },
     config: config,
     operationId: 'getResponseStream',
     streamFormat: 'sse',
@@ -180,9 +180,11 @@ Stream<ResponseStreamEvent> getResponseStream(
     },
   )) {
     if (event.data == '[DONE]') return;
-    yield sdkEventValue(event, () => sdkDecode(() => ResponseStreamEvent.fromJson(event.data)));
+    yield sdkEventValue(
+        event, () => sdkDecode(() => ResponseStreamEvent.fromJson(event.data)));
   }
 }
+
 /// Deletes a model response by its identifier. Use this operation when you no longer need to retain the response. The
 /// successful result confirms deletion and includes the response identifier.
 ///
@@ -195,15 +197,15 @@ Future<DeleteResponseResponse> deleteResponse(ClientConfig config,
           '/responses/${SdkUtils.pathSegment('response_id', responseId)}',
           config: config,
           operationId: 'deleteResponse',
-          fromJsonRaw: (value) => DeleteResponseResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DeleteResponseResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Cancels a model response that is running in the background. Use this operation when you need to stop background
 /// generation before it completes. Only responses created with `background` set to `true` can be cancelled.
@@ -218,15 +220,15 @@ Future<Response> cancelResponse(ClientConfig config,
           '/responses/${SdkUtils.pathSegment('response_id', responseId)}/cancel',
           config: config,
           operationId: 'cancelResponse',
-          fromJsonRaw: (value) => Response.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Response.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Lists the input items used to generate a model response. Use `limit` to set the page size and `order` to choose the
 /// item order. Use `after` with an item identifier to continue through the results; check `has_more` to determine
@@ -250,9 +252,10 @@ Future<ResponseItemList> listInputItems(ClientConfig config,
     String? after,
     List<IncludeEnum>? include,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ResponseItemList>('GET',
+  return (await sdkRequest<ResponseItemList>(
+          'GET',
           '/responses/${SdkUtils.pathSegment('response_id', responseId)}'
-'/input_items',
+              '/input_items',
           config: config,
           query: {
             'limit': limit,
@@ -261,16 +264,17 @@ Future<ResponseItemList> listInputItems(ClientConfig config,
             'include': include
           },
           operationId: 'listInputItems',
-          fromJsonRaw: (value) => ResponseItemList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ResponseItemList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Lists the input items used to generate a model response. Use `limit` to set the page size and `order` to choose the
 /// item order. Use `after` with an item identifier to continue through the results; check `has_more` to determine
@@ -288,43 +292,37 @@ Future<ResponseItemList> listInputItems(ClientConfig config,
 /// [include] Additional fields to include in the response. See the `include`
 ///   parameter for Response creation above for more information.
 Stream<ItemResource> listInputItemsPaginated(
-  ClientConfig config,
-  {
-    required String responseId,
-    int? limit,
-    ListInputItemsOrder? order,
-    String? after,
-    List<IncludeEnum>? include,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in listInputItemsPages(
-      config,
-      responseId: responseId,
-      limit: limit,
-      order: order,
-      after: after,
-      include: include,
-      requestOptions: requestOptions,
-    )
-  ) {
+  ClientConfig config, {
+  required String responseId,
+  int? limit,
+  ListInputItemsOrder? order,
+  String? after,
+  List<IncludeEnum>? include,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in listInputItemsPages(
+    config,
+    responseId: responseId,
+    limit: limit,
+    order: order,
+    after: after,
+    include: include,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listInputItemsPaginated], each with the answer it came in.
 Stream<SdkPage<ResponseItemList, ItemResource>> listInputItemsPages(
-  ClientConfig config,
-  {
-    required String responseId,
-    int? limit,
-    ListInputItemsOrder? order,
-    String? after,
-    List<IncludeEnum>? include,
-    RequestOptions? requestOptions,
-  }
-) async* {
+  ClientConfig config, {
+  required String responseId,
+  int? limit,
+  ListInputItemsOrder? order,
+  String? after,
+  List<IncludeEnum>? include,
+  RequestOptions? requestOptions,
+}) async* {
   var sdkCursor = after;
   while (true) {
     final sdkPage = await listInputItems(
@@ -345,7 +343,6 @@ Stream<SdkPage<ResponseItemList, ItemResource>> listInputItemsPages(
     sdkCursor = sdkNext;
   }
 }
-
 
 /// Counts the input tokens for a response request. Provide the model and any input or conversation context to count,
 /// and use `input_tokens` in the result to inspect the count. Do not combine `previous_response_id` with
@@ -410,15 +407,17 @@ Future<TokenCountsResource> countResponsesInputTokens(ClientConfig config,
             'parallel_tool_calls': SdkUtils.optional(parallelToolCalls)
           },
           operationId: 'countResponsesInputTokens',
-          fromJsonRaw: (value) => TokenCountsResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              TokenCountsResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Compacts conversation input and returns a compacted response object with output items and token usage. Provide the
 /// required `model` and any input or conversation context to compact. Do not combine `previous_response_id` with
@@ -471,16 +470,19 @@ Future<CompactResource> compactResponses(ClientConfig config,
             'service_tier': SdkUtils.optional(serviceTier)
           },
           operationId: 'compactResponses',
-          fromJsonRaw: (value) => CompactResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CompactResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Creates a model response from text, image, or file input, with optional tools and output configuration. Use `input`,
 /// `model`, and `tools` to control what the model processes and how it generates the response. Set `background` to true
@@ -506,17 +508,19 @@ Future<BetaResponse> betaCreateResponse(ClientConfig config,
           body: body,
           extraHeaders: SdkUtils.serializeHeaders({'openai-beta': openaiBeta}),
           operationId: 'betaCreateResponse',
-          fromJsonRaw: (value) => BetaResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              BetaResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '503': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Creates a model response from text, image, or file input, with optional tools and output configuration. Use `input`,
 /// `model`, and `tools` to control what the model processes and how it generates the response. Set `background` to true
@@ -533,10 +537,10 @@ Future<BetaResponse> betaCreateResponse(ClientConfig config,
 /// model's response.
 ///
 /// [openaiBeta] Optional beta features to enable for this request.
-Stream<BetaResponseStreamEvent> betaCreateResponseStream(
-  ClientConfig config,
-  {required BetaCreateResponse body, List<BetaCreateResponseOpenaiBeta>? openaiBeta, RequestOptions? requestOptions}
-) async* {
+Stream<BetaResponseStreamEvent> betaCreateResponseStream(ClientConfig config,
+    {required BetaCreateResponse body,
+    List<BetaCreateResponseOpenaiBeta>? openaiBeta,
+    RequestOptions? requestOptions}) async* {
   await for (final event in sdkStream(
     'POST',
     '/responses?beta=true',
@@ -549,16 +553,20 @@ Stream<BetaResponseStreamEvent> betaCreateResponseStream(
     chunkDomain: 'bytes',
     options: requestOptions,
     errors: {
-      '400': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-      '404': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+      '400': (value) =>
+          BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+      '404': (value) =>
+          BetaErrorResponse.fromJson(value as Map<String, dynamic>),
       '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
       '503': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
     },
   )) {
     if (event.data == '[DONE]') return;
-    yield sdkEventValue(event, () => sdkDecode(() => BetaResponseStreamEvent.fromJson(event.data)));
+    yield sdkEventValue(event,
+        () => sdkDecode(() => BetaResponseStreamEvent.fromJson(event.data)));
   }
 }
+
 /// Retrieves a model response by its identifier. Use `include` to request additional response data, or set `stream` to
 /// receive response events as server-sent events. Use `starting_after` to begin streaming after a particular event
 /// sequence number.
@@ -592,9 +600,10 @@ Future<BetaResponse> betaGetResponse(ClientConfig config,
     bool? includeObfuscation,
     List<BetaGetResponseOpenaiBeta>? openaiBeta,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<BetaResponse>('GET',
+  return (await sdkRequest<BetaResponse>(
+          'GET',
           '/responses'
-'/${SdkUtils.pathSegment('response_id', responseId)}?beta=true',
+              '/${SdkUtils.pathSegment('response_id', responseId)}?beta=true',
           config: config,
           query: {
             'include': include,
@@ -604,15 +613,17 @@ Future<BetaResponse> betaGetResponse(ClientConfig config,
           },
           extraHeaders: SdkUtils.serializeHeaders({'openai-beta': openaiBeta}),
           operationId: 'betaGetResponse',
-          fromJsonRaw: (value) => BetaResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              BetaResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Retrieves a model response by its identifier. Use `include` to request additional response data, or set `stream` to
 /// receive response events as server-sent events. Use `starting_after` to begin streaming after a particular event
@@ -640,27 +651,25 @@ Future<BetaResponse> betaGetResponse(ClientConfig config,
 ///   network links between your application and the OpenAI API.
 /// [openaiBeta] Optional beta features to enable for this request.
 Stream<BetaResponseStreamEvent> betaGetResponseStream(
-  ClientConfig config,
-  {
-    required String responseId,
-    List<BetaIncludeEnum>? include,
-    bool? stream,
-    int? startingAfter,
-    bool? includeObfuscation,
-    List<BetaGetResponseOpenaiBeta>? openaiBeta,
-    RequestOptions? requestOptions,
-  }
-) async* {
+  ClientConfig config, {
+  required String responseId,
+  List<BetaIncludeEnum>? include,
+  bool? stream,
+  int? startingAfter,
+  bool? includeObfuscation,
+  List<BetaGetResponseOpenaiBeta>? openaiBeta,
+  RequestOptions? requestOptions,
+}) async* {
   await for (final event in sdkStream(
     'GET',
     '/responses'
-'/${SdkUtils.pathSegment('response_id', responseId)}?beta=true',
+        '/${SdkUtils.pathSegment('response_id', responseId)}?beta=true',
     query: {
-    'include': include,
-    'stream': stream,
-    'starting_after': startingAfter,
-    'include_obfuscation': includeObfuscation,
-  },
+      'include': include,
+      'stream': stream,
+      'starting_after': startingAfter,
+      'include_obfuscation': includeObfuscation,
+    },
     config: config,
     extraHeaders: SdkUtils.serializeHeaders({'openai-beta': openaiBeta}),
     operationId: 'betaGetResponseStream',
@@ -669,14 +678,17 @@ Stream<BetaResponseStreamEvent> betaGetResponseStream(
     chunkDomain: 'bytes',
     options: requestOptions,
     errors: {
-      '404': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+      '404': (value) =>
+          BetaErrorResponse.fromJson(value as Map<String, dynamic>),
       '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
     },
   )) {
     if (event.data == '[DONE]') return;
-    yield sdkEventValue(event, () => sdkDecode(() => BetaResponseStreamEvent.fromJson(event.data)));
+    yield sdkEventValue(event,
+        () => sdkDecode(() => BetaResponseStreamEvent.fromJson(event.data)));
   }
 }
+
 /// Deletes a model response by its identifier. Use this operation when you no longer need the response to remain
 /// available. The response identifies the deleted object and indicates that deletion occurred.
 ///
@@ -688,21 +700,23 @@ Future<BetaDeleteResponseResponse> betaDeleteResponse(ClientConfig config,
     {required String responseId,
     List<BetaDeleteResponseOpenaiBeta>? openaiBeta,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<BetaDeleteResponseResponse>('DELETE',
+  return (await sdkRequest<BetaDeleteResponseResponse>(
+          'DELETE',
           '/responses'
-'/${SdkUtils.pathSegment('response_id', responseId)}?beta=true',
+              '/${SdkUtils.pathSegment('response_id', responseId)}?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({'openai-beta': openaiBeta}),
           operationId: 'betaDeleteResponse',
-          fromJsonRaw: (value) => BetaDeleteResponseResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => BetaDeleteResponseResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Cancels a background model response by its identifier. Use this operation only for responses created with
 /// `background` set to true; responses created without background processing cannot be cancelled. The response includes
@@ -717,21 +731,23 @@ Future<BetaResponse> betaCancelResponse(ClientConfig config,
     {required String responseId,
     List<BetaCancelResponseOpenaiBeta>? openaiBeta,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<BetaResponse>('POST',
+  return (await sdkRequest<BetaResponse>(
+          'POST',
           '/responses/${SdkUtils.pathSegment('response_id', responseId)}'
-'/cancel?beta=true',
+              '/cancel?beta=true',
           config: config,
           extraHeaders: SdkUtils.serializeHeaders({'openai-beta': openaiBeta}),
           operationId: 'betaCancelResponse',
-          fromJsonRaw: (value) => BetaResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              BetaResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) =>
+            BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Compacts a conversation and returns a compacted response object. Provide the required `model` and conversation
 /// content through `input` or `previous_response_id` to produce a compacted representation. Use the result to manage
@@ -788,16 +804,19 @@ Future<BetaCompactResource> betaResponsesCompact(ClientConfig config,
           },
           extraHeaders: SdkUtils.serializeHeaders({'openai-beta': openaiBeta}),
           operationId: 'betaResponsesCompact',
-          fromJsonRaw: (value) => BetaCompactResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              BetaCompactResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Lists the input items used to generate a model response. Use `limit` to control the number of returned items and
 /// `order` to choose their sequence. Pass `after` with an item ID from a previous page to continue through the list.
@@ -822,9 +841,10 @@ Future<BetaResponseItemList> betaListInputItems(ClientConfig config,
     List<BetaIncludeEnum>? include,
     List<BetaListInputItemsOpenaiBeta>? openaiBeta,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<BetaResponseItemList>('GET',
+  return (await sdkRequest<BetaResponseItemList>(
+          'GET',
           '/responses/${SdkUtils.pathSegment('response_id', responseId)}'
-'/input_items?beta=true',
+              '/input_items?beta=true',
           config: config,
           query: {
             'limit': limit,
@@ -834,16 +854,17 @@ Future<BetaResponseItemList> betaListInputItems(ClientConfig config,
           },
           extraHeaders: SdkUtils.serializeHeaders({'openai-beta': openaiBeta}),
           operationId: 'betaListInputItems',
-          fromJsonRaw: (value) => BetaResponseItemList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              BetaResponseItemList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Lists the input items used to generate a model response. Use `limit` to control the number of returned items and
 /// `order` to choose their sequence. Pass `after` with an item ID from a previous page to continue through the list.
@@ -861,46 +882,40 @@ Future<BetaResponseItemList> betaListInputItems(ClientConfig config,
 ///   parameter for Response creation above for more information.
 /// [openaiBeta] Optional beta features to enable for this request.
 Stream<BetaItemResource> betaListInputItemsPaginated(
-  ClientConfig config,
-  {
-    required String responseId,
-    int? limit,
-    BetaListInputItemsOrder? order,
-    String? after,
-    List<BetaIncludeEnum>? include,
-    List<BetaListInputItemsOpenaiBeta>? openaiBeta,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in betaListInputItemsPages(
-      config,
-      responseId: responseId,
-      limit: limit,
-      order: order,
-      after: after,
-      include: include,
-      openaiBeta: openaiBeta,
-      requestOptions: requestOptions,
-    )
-  ) {
+  ClientConfig config, {
+  required String responseId,
+  int? limit,
+  BetaListInputItemsOrder? order,
+  String? after,
+  List<BetaIncludeEnum>? include,
+  List<BetaListInputItemsOpenaiBeta>? openaiBeta,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in betaListInputItemsPages(
+    config,
+    responseId: responseId,
+    limit: limit,
+    order: order,
+    after: after,
+    include: include,
+    openaiBeta: openaiBeta,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [betaListInputItemsPaginated], each with the answer it came in.
 Stream<SdkPage<BetaResponseItemList, BetaItemResource>> betaListInputItemsPages(
-  ClientConfig config,
-  {
-    required String responseId,
-    int? limit,
-    BetaListInputItemsOrder? order,
-    String? after,
-    List<BetaIncludeEnum>? include,
-    List<BetaListInputItemsOpenaiBeta>? openaiBeta,
-    RequestOptions? requestOptions,
-  }
-) async* {
+  ClientConfig config, {
+  required String responseId,
+  int? limit,
+  BetaListInputItemsOrder? order,
+  String? after,
+  List<BetaIncludeEnum>? include,
+  List<BetaListInputItemsOpenaiBeta>? openaiBeta,
+  RequestOptions? requestOptions,
+}) async* {
   var sdkCursor = after;
   while (true) {
     final sdkPage = await betaListInputItems(
@@ -922,7 +937,6 @@ Stream<SdkPage<BetaResponseItemList, BetaItemResource>> betaListInputItemsPages(
     sdkCursor = sdkNext;
   }
 }
-
 
 /// Counts the input tokens for a prospective model request. Supply the model and any input, tool, text, reasoning, or
 /// conversation settings whose token contribution you want counted. Use the returned count to assess the request's
@@ -956,22 +970,22 @@ Stream<SdkPage<BetaResponseItemList, BetaItemResource>> betaListInputItemsPages(
 /// [toolChoice] Optional API value serialized in the `tool_choice` wire field.
 /// [parallelToolCalls] Optional `boolean` value serialized in the
 ///   `parallel_tool_calls` wire field.
-Future<BetaTokenCountsResource>
-    betaResponsesCountInputTokens(ClientConfig config,
-        {List<BetaResponsesCountInputTokensOpenaiBeta>? openaiBeta,
-        String? model,
-        BetaTokenCountsBodyInput? input,
-        String? previousResponseId,
-        List<BetaTool>? tools,
-        BetaResponseTextParam? text,
-        BetaReasoning? reasoning,
-        BetaTruncationEnum? truncation,
-        String? instructions,
-        String? personality,
-        BetaConversationParam? conversation,
-        BetaToolChoiceParam? toolChoice,
-        bool? parallelToolCalls,
-        RequestOptions? requestOptions}) async {
+Future<BetaTokenCountsResource> betaResponsesCountInputTokens(
+    ClientConfig config,
+    {List<BetaResponsesCountInputTokensOpenaiBeta>? openaiBeta,
+    String? model,
+    BetaTokenCountsBodyInput? input,
+    String? previousResponseId,
+    List<BetaTool>? tools,
+    BetaResponseTextParam? text,
+    BetaReasoning? reasoning,
+    BetaTruncationEnum? truncation,
+    String? instructions,
+    String? personality,
+    BetaConversationParam? conversation,
+    BetaToolChoiceParam? toolChoice,
+    bool? parallelToolCalls,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<BetaTokenCountsResource>(
           'POST', '/responses/input_tokens?beta=true',
           config: config,
@@ -991,11 +1005,14 @@ Future<BetaTokenCountsResource>
           },
           extraHeaders: SdkUtils.serializeHeaders({'openai-beta': openaiBeta}),
           operationId: 'betaResponsesCountInputTokens',
-          fromJsonRaw: (value) => BetaTokenCountsResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              BetaTokenCountsResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BetaErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BetaErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }

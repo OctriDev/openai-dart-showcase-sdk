@@ -31,8 +31,10 @@ part of 'beta_response.dart';
 class BetaResponseSteerEvent implements SdkJsonModel {
   /// The event discriminator. Always `response.steer`.
   final BetaResponseSteerEventType type;
+
   /// The ID of the response to steer on this WebSocket connection.
   final String previousResponseId;
+
   /// Input to queue for a continuation of the response. Uses the same string or
   /// input-item shape as `response.create.input`, with a non-empty array when
   /// supplying input items.
@@ -43,7 +45,10 @@ class BetaResponseSteerEvent implements SdkJsonModel {
   /// supported for steering.
   final BetaResponseSteerInput input;
 
-  const BetaResponseSteerEvent({required this.type, required this.previousResponseId, required this.input});
+  const BetaResponseSteerEvent(
+      {required this.type,
+      required this.previousResponseId,
+      required this.input});
 
   BetaResponseSteerEvent Function({
     BetaResponseSteerEventType type,
@@ -55,31 +60,47 @@ class BetaResponseSteerEvent implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? previousResponseId = sdkOmittedValue,
     Object? input = sdkOmittedValue,
-  }) => BetaResponseSteerEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaResponseSteerEventType,
-    previousResponseId: identical(
-      previousResponseId,
-      sdkOmittedValue,
-    ) ? this.previousResponseId : previousResponseId as String,
-    input: identical(input, sdkOmittedValue) ? this.input : input as BetaResponseSteerInput,
-  );
+  }) =>
+      BetaResponseSteerEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaResponseSteerEventType,
+        previousResponseId: identical(
+          previousResponseId,
+          sdkOmittedValue,
+        )
+            ? this.previousResponseId
+            : previousResponseId as String,
+        input: identical(input, sdkOmittedValue)
+            ? this.input
+            : input as BetaResponseSteerInput,
+      );
 
-  factory BetaResponseSteerEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaResponseSteerEvent(
-    type: sdkRequired<BetaResponseSteerEventType>(
-      json['type'] != null ? BetaResponseSteerEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    previousResponseId: sdkRequired<String>(json['previous_response_id'] as String?, 'previous_response_id'),
-    input: sdkRequired<BetaResponseSteerInput>(
-      json['input'] != null ? BetaResponseSteerInput.fromJson(json['input']) : null,
-      'input',
-    ),
-  ), json);
+  factory BetaResponseSteerEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponseSteerEvent(
+            type: sdkRequired<BetaResponseSteerEventType>(
+              json['type'] != null
+                  ? BetaResponseSteerEventType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            previousResponseId: sdkRequired<String>(
+                json['previous_response_id'] as String?,
+                'previous_response_id'),
+            input: sdkRequired<BetaResponseSteerInput>(
+              json['input'] != null
+                  ? BetaResponseSteerInput.fromJson(json['input'])
+                  : null,
+              'input',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'previous_response_id': previousResponseId,
-    'input': input.toJson(),
-  };
+        'type': type.toJson(),
+        'previous_response_id': previousResponseId,
+        'input': input.toJson(),
+      };
 }

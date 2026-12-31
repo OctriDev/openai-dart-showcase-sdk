@@ -8,29 +8,37 @@ part of 'live_live_decision.dart';
 class LiveDecisionScoreLevelParam implements SdkJsonModel {
   /// Required `string` value serialized in the `label` wire field.
   final String label;
+
   /// Optional `string` value serialized in the `description` wire field.
   final String? description;
 
   const LiveDecisionScoreLevelParam({required this.label, this.description});
 
-  LiveDecisionScoreLevelParam Function({String label, String? description}) get copyWith => _copyWith;
+  LiveDecisionScoreLevelParam Function({String label, String? description})
+      get copyWith => _copyWith;
 
   LiveDecisionScoreLevelParam _copyWith({
     Object? label = sdkOmittedValue,
     Object? description = sdkOmittedValue,
-  }) => LiveDecisionScoreLevelParam(
-    label: identical(label, sdkOmittedValue) ? this.label : label as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-  );
+  }) =>
+      LiveDecisionScoreLevelParam(
+        label: identical(label, sdkOmittedValue) ? this.label : label as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+      );
 
-  factory LiveDecisionScoreLevelParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveDecisionScoreLevelParam(
-    label: sdkRequired<String>(json['label'] as String?, 'label'),
-    description: json['description'] as String?,
-  ), json);
+  factory LiveDecisionScoreLevelParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveDecisionScoreLevelParam(
+            label: sdkRequired<String>(json['label'] as String?, 'label'),
+            description: json['description'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'label': label,
-    if (description case final value?) 'description': value,
-  };
+        'label': label,
+        if (description case final value?) 'description': value,
+      };
 }

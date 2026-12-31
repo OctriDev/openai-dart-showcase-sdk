@@ -4,29 +4,37 @@
 part of 'fine_tuning_fine.dart';
 
 // fine_tuning_fine domain models
-sealed class FineTuningJobHyperparametersLearningRateMultiplier extends SdkUnion {
+sealed class FineTuningJobHyperparametersLearningRateMultiplier
+    extends SdkUnion {
   const FineTuningJobHyperparametersLearningRateMultiplier();
-  factory FineTuningJobHyperparametersLearningRateMultiplier.fromJson(Object? json) {
-    if (json is num) { return FineTuningJobHyperparametersLearningRateMultiplierDouble(json.toDouble()); }
+  factory FineTuningJobHyperparametersLearningRateMultiplier.fromJson(
+      Object? json) {
+    if (json is num) {
+      return FineTuningJobHyperparametersLearningRateMultiplierDouble(
+          json.toDouble());
+    }
     try {
       return FineTuningJobHyperparametersLearningRateMultiplierAutoModel(
-        FineTuningJobHyperparametersLearningRateMultiplierAuto.fromJson(json as String)
-      );
+          FineTuningJobHyperparametersLearningRateMultiplierAuto.fromJson(
+              json as String));
     } catch (_) {}
-    throw FormatException("No variant matched for FineTuningJobHyperparametersLearningRateMultiplier");
+    throw FormatException(
+        "No variant matched for FineTuningJobHyperparametersLearningRateMultiplier");
   }
 }
 
 final class FineTuningJobHyperparametersLearningRateMultiplierAutoModel
-  extends FineTuningJobHyperparametersLearningRateMultiplier {
+    extends FineTuningJobHyperparametersLearningRateMultiplier {
   final FineTuningJobHyperparametersLearningRateMultiplierAuto value;
   const FineTuningJobHyperparametersLearningRateMultiplierAutoModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class FineTuningJobHyperparametersLearningRateMultiplierDouble
-  extends FineTuningJobHyperparametersLearningRateMultiplier {
+    extends FineTuningJobHyperparametersLearningRateMultiplier {
   final double value;
   const FineTuningJobHyperparametersLearningRateMultiplierDouble(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

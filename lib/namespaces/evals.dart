@@ -6,6 +6,7 @@ part of '../open_ai.dart';
 class EvalsNamespace {
   final ClientConfig _config;
   EvalsNamespace(ClientConfig config) : _config = config;
+
   /// Lists evaluations for a project. Use `after` to continue from a previous result and set `order` and `order_by` to
   /// control how evaluations are sorted.
   ///
@@ -79,7 +80,8 @@ class EvalsNamespace {
   /// Get an evaluation by ID.
   Future<Eval> get(
       {required String evalId, RequestOptions? requestOptions}) async {
-    return evals_methods.getEval(_config, evalId: evalId, requestOptions: requestOptions);
+    return evals_methods.getEval(_config,
+        evalId: evalId, requestOptions: requestOptions);
   }
 
   /// Updates an evaluation's name or metadata. Supply either or both fields to change the corresponding evaluation
@@ -106,7 +108,8 @@ class EvalsNamespace {
   /// Delete an evaluation.
   Future<DeleteEvalResponse> delete(
       {required String evalId, RequestOptions? requestOptions}) async {
-    return evals_methods.deleteEval(_config, evalId: evalId, requestOptions: requestOptions);
+    return evals_methods.deleteEval(_config,
+        evalId: evalId, requestOptions: requestOptions);
   }
 
   /// Lists runs for a specified evaluation, with optional cursor pagination, ordering, and status filtering. Use
@@ -186,7 +189,8 @@ class EvalsNamespace {
       {required String evalId,
       required String runId,
       RequestOptions? requestOptions}) async {
-    return evals_methods.getEvalRun(_config, evalId: evalId, runId: runId, requestOptions: requestOptions);
+    return evals_methods.getEvalRun(_config,
+        evalId: evalId, runId: runId, requestOptions: requestOptions);
   }
 
   /// Deletes a run from an evaluation. Use this endpoint to remove a finished run; a run cannot be deleted while it is
@@ -197,7 +201,8 @@ class EvalsNamespace {
       {required String evalId,
       required String runId,
       RequestOptions? requestOptions}) async {
-    return evals_methods.deleteEvalRun(_config, evalId: evalId, runId: runId, requestOptions: requestOptions);
+    return evals_methods.deleteEvalRun(_config,
+        evalId: evalId, runId: runId, requestOptions: requestOptions);
   }
 
   /// Cancels an ongoing evaluation run. Use this endpoint to stop a run that is still in progress; the response
@@ -208,7 +213,8 @@ class EvalsNamespace {
       {required String evalId,
       required String runId,
       RequestOptions? requestOptions}) async {
-    return evals_methods.cancelEvalRun(_config, evalId: evalId, runId: runId, requestOptions: requestOptions);
+    return evals_methods.cancelEvalRun(_config,
+        evalId: evalId, runId: runId, requestOptions: requestOptions);
   }
 
   /// Lists output items for a specific evaluation run, with optional cursor pagination, status filtering, and timestamp
@@ -279,5 +285,4 @@ class EvalsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

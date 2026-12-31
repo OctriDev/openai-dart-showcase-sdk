@@ -8,16 +8,22 @@ part of 'shared_tool.dart';
 class ToolSearchOutput implements SdkJsonModel {
   /// The type of the item. Always `tool_search_output`.
   final ToolSearchOutputType type;
+
   /// The unique ID of the tool search output item.
   final String id;
+
   /// Required `string` value serialized in the `call_id` wire field.
   final String? callId;
+
   /// Whether tool search was executed by the server or by the client.
   final ToolSearchExecutionType execution;
+
   /// The loaded tool definitions returned by tool search.
   final List<Tool> tools;
+
   /// The status of the tool search output item that was recorded.
   final FunctionCallOutputStatusEnum status;
+
   /// The identifier of the actor that created the item.
   final String? createdBy;
 
@@ -49,43 +55,69 @@ class ToolSearchOutput implements SdkJsonModel {
     Object? tools = sdkOmittedValue,
     Object? status = sdkOmittedValue,
     Object? createdBy = sdkOmittedValue,
-  }) => ToolSearchOutput(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ToolSearchOutputType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    callId: identical(callId, sdkOmittedValue) ? this.callId : callId as String?,
-    execution: identical(execution, sdkOmittedValue) ? this.execution : execution as ToolSearchExecutionType,
-    tools: identical(tools, sdkOmittedValue) ? this.tools : tools as List<Tool>,
-    status: identical(status, sdkOmittedValue) ? this.status : status as FunctionCallOutputStatusEnum,
-    createdBy: identical(createdBy, sdkOmittedValue) ? this.createdBy : createdBy as String?,
-  );
+  }) =>
+      ToolSearchOutput(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ToolSearchOutputType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        callId: identical(callId, sdkOmittedValue)
+            ? this.callId
+            : callId as String?,
+        execution: identical(execution, sdkOmittedValue)
+            ? this.execution
+            : execution as ToolSearchExecutionType,
+        tools: identical(tools, sdkOmittedValue)
+            ? this.tools
+            : tools as List<Tool>,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as FunctionCallOutputStatusEnum,
+        createdBy: identical(createdBy, sdkOmittedValue)
+            ? this.createdBy
+            : createdBy as String?,
+      );
 
-  factory ToolSearchOutput.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ToolSearchOutput(
-    type: sdkRequired<ToolSearchOutputType>(
-      json['type'] != null ? ToolSearchOutputType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    callId: json['call_id'] as String?,
-    execution: sdkRequired<ToolSearchExecutionType>(
-      json['execution'] != null ? ToolSearchExecutionType.fromJson(json['execution'] as String) : null,
-      'execution',
-    ),
-    tools: sdkRequired<List<Tool>>((json['tools'] as List?)?.map((e) => Tool.fromJson(e)).toList(), 'tools'),
-    status: sdkRequired<FunctionCallOutputStatusEnum>(
-      json['status'] != null ? FunctionCallOutputStatusEnum.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    createdBy: json['created_by'] as String?,
-  ), json);
+  factory ToolSearchOutput.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ToolSearchOutput(
+            type: sdkRequired<ToolSearchOutputType>(
+              json['type'] != null
+                  ? ToolSearchOutputType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            callId: json['call_id'] as String?,
+            execution: sdkRequired<ToolSearchExecutionType>(
+              json['execution'] != null
+                  ? ToolSearchExecutionType.fromJson(
+                      json['execution'] as String)
+                  : null,
+              'execution',
+            ),
+            tools: sdkRequired<List<Tool>>(
+                (json['tools'] as List?)?.map((e) => Tool.fromJson(e)).toList(),
+                'tools'),
+            status: sdkRequired<FunctionCallOutputStatusEnum>(
+              json['status'] != null
+                  ? FunctionCallOutputStatusEnum.fromJson(
+                      json['status'] as String)
+                  : null,
+              'status',
+            ),
+            createdBy: json['created_by'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'call_id': callId,
-    'execution': execution.toJson(),
-    'tools': tools.map((item) => item.toJson()).toList(),
-    'status': status.toJson(),
-    if (createdBy case final value?) 'created_by': value,
-  };
+        'type': type.toJson(),
+        'id': id,
+        'call_id': callId,
+        'execution': execution.toJson(),
+        'tools': tools.map((item) => item.toJson()).toList(),
+        'status': status.toJson(),
+        if (createdBy case final value?) 'created_by': value,
+      };
 }

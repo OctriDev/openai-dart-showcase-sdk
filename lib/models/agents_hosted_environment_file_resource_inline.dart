@@ -8,10 +8,13 @@ part of 'agents_hosted.dart';
 class HostedEnvironmentFileResourceInline implements SdkJsonModel {
   /// The type of the object. Always `inline`.
   final HostedEnvironmentFileResourceInlineType type;
+
   /// The session-scoped ID of the file in the execution environment.
   final String id;
+
   /// The file's absolute path inside the environment.
   final String path;
+
   /// The decoded file size in bytes.
   final int sizeBytes;
 
@@ -34,29 +37,41 @@ class HostedEnvironmentFileResourceInline implements SdkJsonModel {
     Object? id = sdkOmittedValue,
     Object? path = sdkOmittedValue,
     Object? sizeBytes = sdkOmittedValue,
-  }) => HostedEnvironmentFileResourceInline(
-    type: identical(type, sdkOmittedValue) ? this.type : type as HostedEnvironmentFileResourceInlineType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    path: identical(path, sdkOmittedValue) ? this.path : path as String,
-    sizeBytes: identical(sizeBytes, sdkOmittedValue) ? this.sizeBytes : sizeBytes as int,
-  );
+  }) =>
+      HostedEnvironmentFileResourceInline(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as HostedEnvironmentFileResourceInlineType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        path: identical(path, sdkOmittedValue) ? this.path : path as String,
+        sizeBytes: identical(sizeBytes, sdkOmittedValue)
+            ? this.sizeBytes
+            : sizeBytes as int,
+      );
 
-  factory HostedEnvironmentFileResourceInline.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(HostedEnvironmentFileResourceInline(
-    type: sdkRequired<HostedEnvironmentFileResourceInlineType>(
-      json['type'] != null ? HostedEnvironmentFileResourceInlineType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    path: sdkRequired<String>(json['path'] as String?, 'path'),
-    sizeBytes: sdkRequired<int>((json['size_bytes'] as num?)?.toInt(), 'size_bytes'),
-  ), json);
+  factory HostedEnvironmentFileResourceInline.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          HostedEnvironmentFileResourceInline(
+            type: sdkRequired<HostedEnvironmentFileResourceInlineType>(
+              json['type'] != null
+                  ? HostedEnvironmentFileResourceInlineType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            path: sdkRequired<String>(json['path'] as String?, 'path'),
+            sizeBytes: sdkRequired<int>(
+                (json['size_bytes'] as num?)?.toInt(), 'size_bytes'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'path': path,
-    'size_bytes': sizeBytes,
-  };
+        'type': type.toJson(),
+        'id': id,
+        'path': path,
+        'size_bytes': sizeBytes,
+      };
 }

@@ -8,32 +8,44 @@ part of 'responses_beta.dart';
 class BetaRefusalContent implements SdkJsonModel {
   /// The type of the refusal. Always `refusal`.
   final BetaRefusalContentType type;
+
   /// The refusal explanation from the model.
   final String refusal;
 
   const BetaRefusalContent({required this.type, required this.refusal});
 
-  BetaRefusalContent Function({BetaRefusalContentType type, String refusal}) get copyWith => _copyWith;
+  BetaRefusalContent Function({BetaRefusalContentType type, String refusal})
+      get copyWith => _copyWith;
 
   BetaRefusalContent _copyWith({
     Object? type = sdkOmittedValue,
     Object? refusal = sdkOmittedValue,
-  }) => BetaRefusalContent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaRefusalContentType,
-    refusal: identical(refusal, sdkOmittedValue) ? this.refusal : refusal as String,
-  );
+  }) =>
+      BetaRefusalContent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaRefusalContentType,
+        refusal: identical(refusal, sdkOmittedValue)
+            ? this.refusal
+            : refusal as String,
+      );
 
-  factory BetaRefusalContent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaRefusalContent(
-    type: sdkRequired<BetaRefusalContentType>(
-      json['type'] != null ? BetaRefusalContentType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    refusal: sdkRequired<String>(json['refusal'] as String?, 'refusal'),
-  ), json);
+  factory BetaRefusalContent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaRefusalContent(
+            type: sdkRequired<BetaRefusalContentType>(
+              json['type'] != null
+                  ? BetaRefusalContentType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            refusal: sdkRequired<String>(json['refusal'] as String?, 'refusal'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'refusal': refusal,
-  };
+        'type': type.toJson(),
+        'refusal': refusal,
+      };
 }

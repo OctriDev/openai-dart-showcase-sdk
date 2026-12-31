@@ -9,44 +9,57 @@ part of 'shared_image.dart';
 class ImageGenToolInputImageMask implements SdkJsonModel {
   /// Base64-encoded mask image.
   final String? imageUrl;
+
   /// File ID for the mask image.
   final String? fileId;
 
   const ImageGenToolInputImageMask({this.imageUrl, this.fileId});
 
-  ImageGenToolInputImageMask Function({String? imageUrl, String? fileId}) get copyWith => _copyWith;
+  ImageGenToolInputImageMask Function({String? imageUrl, String? fileId})
+      get copyWith => _copyWith;
 
   ImageGenToolInputImageMask _copyWith({
     Object? imageUrl = sdkOmittedValue,
     Object? fileId = sdkOmittedValue,
-  }) => ImageGenToolInputImageMask(
-    imageUrl: identical(imageUrl, sdkOmittedValue) ? this.imageUrl : imageUrl as String?,
-    fileId: identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String?,
-  );
+  }) =>
+      ImageGenToolInputImageMask(
+        imageUrl: identical(imageUrl, sdkOmittedValue)
+            ? this.imageUrl
+            : imageUrl as String?,
+        fileId: identical(fileId, sdkOmittedValue)
+            ? this.fileId
+            : fileId as String?,
+      );
 
-  factory ImageGenToolInputImageMask.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ImageGenToolInputImageMask(
-    imageUrl: json['image_url'] as String?,
-    fileId: json['file_id'] as String?,
-  ), json);
+  factory ImageGenToolInputImageMask.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ImageGenToolInputImageMask(
+            imageUrl: json['image_url'] as String?,
+            fileId: json['file_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (imageUrl case final value?) 'image_url': value,
-    if (fileId case final value?) 'file_id': value,
-  };
+        if (imageUrl case final value?) 'image_url': value,
+        if (fileId case final value?) 'file_id': value,
+      };
 }
 
 /// A tool that generates images using the GPT image models.
 class ImageGenTool implements SdkJsonModel {
   /// The type of the image generation tool. Always `image_generation`.
   final ImageGenToolType type;
+
   /// Optional `string` value serialized in the `model` wire field.
   final String? model;
+
   /// The quality of the generated image. The GPT image models support `low`,
   /// `medium`, and `high`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`,
   /// including their `2026-09-08` snapshots, also support `xhigh` and `max`.
   /// Default: `auto`.
   final ImageGenToolQuality? quality;
+
   /// The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
   /// `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary
   /// resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be
@@ -55,13 +68,17 @@ class ImageGenTool implements SdkJsonModel {
   /// model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported
   /// by the GPT image models; `auto` is supported for models that allow automatic sizing.
   final String? size;
+
   /// The output format of the generated image. One of `png`, `webp`, or
   /// `jpeg`. Default: `png`.
   final ImageGenToolOutputFormat? outputFormat;
+
   /// Compression level for the output image. Default: 100.
   final int? outputCompression;
+
   /// Moderation level for the generated image. Default: `auto`.
   final ImageGenToolModeration? moderation;
+
   /// Set the background of the generated image. One of `transparent`, `opaque`,
   /// or `auto`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including
   /// their `2026-09-08` snapshots, support `opaque` and `transparent`
@@ -70,15 +87,20 @@ class ImageGenTool implements SdkJsonModel {
   /// preview. When using `transparent`, set the output format to `png` or `webp`.
   /// Default: `auto`.
   final ImageGenToolBackground? background;
+
   /// Optional API value serialized in the `input_fidelity` wire field.
   final InputFidelity? inputFidelity;
+
   /// Optional mask for inpainting. Contains `image_url`
   /// (string, optional) and `file_id` (string, optional).
   final ImageGenToolInputImageMask? inputImageMask;
+
   /// Number of partial images to generate in streaming mode, from 0 (default value) to 3.
   final int? partialImages;
+
   /// Whether to generate a new image or edit an existing image. Default: `auto`.
   final ImageGenActionEnum? action;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -126,67 +148,105 @@ class ImageGenTool implements SdkJsonModel {
     Object? inputImageMask = sdkOmittedValue,
     Object? partialImages = sdkOmittedValue,
     Object? action = sdkOmittedValue,
-  }) => ImageGenTool(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ImageGenToolType,
-    model: identical(model, sdkOmittedValue) ? this.model : model as String?,
-    quality: identical(quality, sdkOmittedValue) ? this.quality : quality as ImageGenToolQuality?,
-    size: identical(size, sdkOmittedValue) ? this.size : size as String?,
-    outputFormat: identical(
-      outputFormat,
-      sdkOmittedValue,
-    ) ? this.outputFormat : outputFormat as ImageGenToolOutputFormat?,
-    outputCompression: identical(
-      outputCompression,
-      sdkOmittedValue,
-    ) ? this.outputCompression : outputCompression as int?,
-    moderation: identical(moderation, sdkOmittedValue) ? this.moderation : moderation as ImageGenToolModeration?,
-    background: identical(background, sdkOmittedValue) ? this.background : background as ImageGenToolBackground?,
-    inputFidelity: identical(inputFidelity, sdkOmittedValue) ? this.inputFidelity : inputFidelity as InputFidelity?,
-    inputImageMask: identical(
-      inputImageMask,
-      sdkOmittedValue,
-    ) ? this.inputImageMask : inputImageMask as ImageGenToolInputImageMask?,
-    partialImages: identical(partialImages, sdkOmittedValue) ? this.partialImages : partialImages as int?,
-    action: identical(action, sdkOmittedValue) ? this.action : action as ImageGenActionEnum?,
-    clear: clear,
-  );
+  }) =>
+      ImageGenTool(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ImageGenToolType,
+        model:
+            identical(model, sdkOmittedValue) ? this.model : model as String?,
+        quality: identical(quality, sdkOmittedValue)
+            ? this.quality
+            : quality as ImageGenToolQuality?,
+        size: identical(size, sdkOmittedValue) ? this.size : size as String?,
+        outputFormat: identical(
+          outputFormat,
+          sdkOmittedValue,
+        )
+            ? this.outputFormat
+            : outputFormat as ImageGenToolOutputFormat?,
+        outputCompression: identical(
+          outputCompression,
+          sdkOmittedValue,
+        )
+            ? this.outputCompression
+            : outputCompression as int?,
+        moderation: identical(moderation, sdkOmittedValue)
+            ? this.moderation
+            : moderation as ImageGenToolModeration?,
+        background: identical(background, sdkOmittedValue)
+            ? this.background
+            : background as ImageGenToolBackground?,
+        inputFidelity: identical(inputFidelity, sdkOmittedValue)
+            ? this.inputFidelity
+            : inputFidelity as InputFidelity?,
+        inputImageMask: identical(
+          inputImageMask,
+          sdkOmittedValue,
+        )
+            ? this.inputImageMask
+            : inputImageMask as ImageGenToolInputImageMask?,
+        partialImages: identical(partialImages, sdkOmittedValue)
+            ? this.partialImages
+            : partialImages as int?,
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as ImageGenActionEnum?,
+        clear: clear,
+      );
 
-  factory ImageGenTool.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ImageGenTool(
-    type: sdkRequired<ImageGenToolType>(
-      json['type'] != null ? ImageGenToolType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    model: json['model'] as String?,
-    quality: json['quality'] != null ? ImageGenToolQuality.fromJson(json['quality'] as String) : null,
-    size: json['size'] as String?,
-    outputFormat: json['output_format'] != null
-      ? ImageGenToolOutputFormat.fromJson(json['output_format'] as String)
-      : null,
-    outputCompression: (json['output_compression'] as num?)?.toInt(),
-    moderation: json['moderation'] != null ? ImageGenToolModeration.fromJson(json['moderation'] as String) : null,
-    background: json['background'] != null ? ImageGenToolBackground.fromJson(json['background'] as String) : null,
-    inputFidelity: json['input_fidelity'] != null ? InputFidelity.fromJson(json['input_fidelity'] as String) : null,
-    inputImageMask: json['input_image_mask'] != null ? ImageGenToolInputImageMask.fromJson(
-      json['input_image_mask'] as Map<String, dynamic>
-    ) : null,
-    partialImages: (json['partial_images'] as num?)?.toInt(),
-    action: json['action'] != null ? ImageGenActionEnum.fromJson(json['action'] as String) : null,
-  ), json);
+  factory ImageGenTool.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ImageGenTool(
+        type: sdkRequired<ImageGenToolType>(
+          json['type'] != null
+              ? ImageGenToolType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+        model: json['model'] as String?,
+        quality: json['quality'] != null
+            ? ImageGenToolQuality.fromJson(json['quality'] as String)
+            : null,
+        size: json['size'] as String?,
+        outputFormat: json['output_format'] != null
+            ? ImageGenToolOutputFormat.fromJson(json['output_format'] as String)
+            : null,
+        outputCompression: (json['output_compression'] as num?)?.toInt(),
+        moderation: json['moderation'] != null
+            ? ImageGenToolModeration.fromJson(json['moderation'] as String)
+            : null,
+        background: json['background'] != null
+            ? ImageGenToolBackground.fromJson(json['background'] as String)
+            : null,
+        inputFidelity: json['input_fidelity'] != null
+            ? InputFidelity.fromJson(json['input_fidelity'] as String)
+            : null,
+        inputImageMask: json['input_image_mask'] != null
+            ? ImageGenToolInputImageMask.fromJson(
+                json['input_image_mask'] as Map<String, dynamic>)
+            : null,
+        partialImages: (json['partial_images'] as num?)?.toInt(),
+        action: json['action'] != null
+            ? ImageGenActionEnum.fromJson(json['action'] as String)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'input_fidelity'}),
-    'type': type.toJson(),
-    if (model case final value?) 'model': value,
-    if (quality case final value?) 'quality': value.toJson(),
-    if (size case final value?) 'size': value,
-    if (outputFormat case final value?) 'output_format': value.toJson(),
-    if (outputCompression case final value?) 'output_compression': value,
-    if (moderation case final value?) 'moderation': value.toJson(),
-    if (background case final value?) 'background': value.toJson(),
-    if (inputFidelity case final value?) 'input_fidelity': value.toJson(),
-    if (inputImageMask case final value?) 'input_image_mask': value.toJson(),
-    if (partialImages case final value?) 'partial_images': value,
-    if (action case final value?) 'action': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'input_fidelity'}),
+        'type': type.toJson(),
+        if (model case final value?) 'model': value,
+        if (quality case final value?) 'quality': value.toJson(),
+        if (size case final value?) 'size': value,
+        if (outputFormat case final value?) 'output_format': value.toJson(),
+        if (outputCompression case final value?) 'output_compression': value,
+        if (moderation case final value?) 'moderation': value.toJson(),
+        if (background case final value?) 'background': value.toJson(),
+        if (inputFidelity case final value?) 'input_fidelity': value.toJson(),
+        if (inputImageMask case final value?)
+          'input_image_mask': value.toJson(),
+        if (partialImages case final value?) 'partial_images': value,
+        if (action case final value?) 'action': value.toJson(),
+      };
 }

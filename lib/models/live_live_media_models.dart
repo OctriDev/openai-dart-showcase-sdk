@@ -12,22 +12,30 @@ class LiveMediaSessionAudioParam implements SdkJsonModel {
 
   const LiveMediaSessionAudioParam({this.output});
 
-  LiveMediaSessionAudioParam Function({LiveInitialSessionAudioOutputParam? output}) get copyWith => _copyWith;
+  LiveMediaSessionAudioParam Function(
+      {LiveInitialSessionAudioOutputParam? output}) get copyWith => _copyWith;
 
-  LiveMediaSessionAudioParam _copyWith({Object? output = sdkOmittedValue}) => LiveMediaSessionAudioParam(
-    output: identical(output, sdkOmittedValue) ? this.output : output as LiveInitialSessionAudioOutputParam?,
-  );
+  LiveMediaSessionAudioParam _copyWith({Object? output = sdkOmittedValue}) =>
+      LiveMediaSessionAudioParam(
+        output: identical(output, sdkOmittedValue)
+            ? this.output
+            : output as LiveInitialSessionAudioOutputParam?,
+      );
 
-  factory LiveMediaSessionAudioParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveMediaSessionAudioParam(
-    output: json['output'] != null
-      ? LiveInitialSessionAudioOutputParam.fromJson(json['output'] as Map<String, dynamic>)
-      : null,
-  ), json);
+  factory LiveMediaSessionAudioParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveMediaSessionAudioParam(
+            output: json['output'] != null
+                ? LiveInitialSessionAudioOutputParam.fromJson(
+                    json['output'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (output case final value?) 'output': value.toJson(),
-  };
+        if (output case final value?) 'output': value.toJson(),
+      };
 }
 
 /// Startup configuration for a Live media session. Follow the [Live prompting
@@ -37,24 +45,32 @@ class LiveMediaSessionCreateParams implements SdkJsonModel {
   /// The Live model. Required in the session configuration for every transport; do not pass it as a URL query
   /// parameter.
   final String model;
+
   /// Optional `string` value serialized in the `instructions` wire field.
   final String? instructions;
+
   /// Startup audio configuration. WebRTC and SIP negotiate their audio format on the media transport.
   final LiveMediaSessionAudioParam? audio;
+
   /// Who handles tasks delegated by the Live model. Omitted or null selects your application; use `responses` or
   /// `decisions` to delegate to the corresponding API.
   final Delegation? delegation;
+
   /// At most one Decisions trigger per transcript event type. Triggers run independently of delegation. On update, omit
   /// triggers to keep the current configuration, send a list to replace it, or send an empty list to disable triggers.
   final List<LiveDecisionTriggerInputParam>? triggers;
+
   /// Whether to store the session for later forking and recording download. Defaults to false for new sessions.
   final bool? store;
+
   /// Ordered text-only history supplied before startup. Supports developer, user, and assistant messages with one text
   /// part each; at most 128 messages and a configured rendered-token limit (8,192 by default).
   final List<LiveInitialItem>? input;
+
   /// Startup-only capabilities for an untrusted frontend attached to a unified WebRTC session. Trusted sideband
   /// connections are unaffected.
   final LiveClientConfigParam? client;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -90,44 +106,72 @@ class LiveMediaSessionCreateParams implements SdkJsonModel {
     Object? store = sdkOmittedValue,
     Object? input = sdkOmittedValue,
     Object? client = sdkOmittedValue,
-  }) => LiveMediaSessionCreateParams(
-    model: identical(model, sdkOmittedValue) ? this.model : model as String,
-    instructions: identical(instructions, sdkOmittedValue) ? this.instructions : instructions as String?,
-    audio: identical(audio, sdkOmittedValue) ? this.audio : audio as LiveMediaSessionAudioParam?,
-    delegation: identical(delegation, sdkOmittedValue) ? this.delegation : delegation as Delegation?,
-    triggers: identical(triggers, sdkOmittedValue) ? this.triggers : triggers as List<LiveDecisionTriggerInputParam>?,
-    store: identical(store, sdkOmittedValue) ? this.store : store as bool?,
-    input: identical(input, sdkOmittedValue) ? this.input : input as List<LiveInitialItem>?,
-    client: identical(client, sdkOmittedValue) ? this.client : client as LiveClientConfigParam?,
-    clear: clear,
-  );
+  }) =>
+      LiveMediaSessionCreateParams(
+        model: identical(model, sdkOmittedValue) ? this.model : model as String,
+        instructions: identical(instructions, sdkOmittedValue)
+            ? this.instructions
+            : instructions as String?,
+        audio: identical(audio, sdkOmittedValue)
+            ? this.audio
+            : audio as LiveMediaSessionAudioParam?,
+        delegation: identical(delegation, sdkOmittedValue)
+            ? this.delegation
+            : delegation as Delegation?,
+        triggers: identical(triggers, sdkOmittedValue)
+            ? this.triggers
+            : triggers as List<LiveDecisionTriggerInputParam>?,
+        store: identical(store, sdkOmittedValue) ? this.store : store as bool?,
+        input: identical(input, sdkOmittedValue)
+            ? this.input
+            : input as List<LiveInitialItem>?,
+        client: identical(client, sdkOmittedValue)
+            ? this.client
+            : client as LiveClientConfigParam?,
+        clear: clear,
+      );
 
   factory LiveMediaSessionCreateParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(LiveMediaSessionCreateParams(
-    model: sdkRequired<String>(json['model'] as String?, 'model'),
-    instructions: json['instructions'] as String?,
-    audio: json['audio'] != null ? LiveMediaSessionAudioParam.fromJson(json['audio'] as Map<String, dynamic>) : null,
-    delegation: json['delegation'] != null ? Delegation.fromJson(json['delegation']) : null,
-    triggers: (json['triggers'] as List?)?.map(
-      (e) => LiveDecisionTriggerInputParam.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    store: json['store'] as bool?,
-    input: (json['input'] as List?)?.map((e) => LiveInitialItem.fromJson(e)).toList(),
-    client: json['client'] != null ? LiveClientConfigParam.fromJson(json['client'] as Map<String, dynamic>) : null,
-  ), json);
+      sdkKeepRawJson(
+          LiveMediaSessionCreateParams(
+            model: sdkRequired<String>(json['model'] as String?, 'model'),
+            instructions: json['instructions'] as String?,
+            audio: json['audio'] != null
+                ? LiveMediaSessionAudioParam.fromJson(
+                    json['audio'] as Map<String, dynamic>)
+                : null,
+            delegation: json['delegation'] != null
+                ? Delegation.fromJson(json['delegation'])
+                : null,
+            triggers: (json['triggers'] as List?)
+                ?.map((e) => LiveDecisionTriggerInputParam.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            store: json['store'] as bool?,
+            input: (json['input'] as List?)
+                ?.map((e) => LiveInitialItem.fromJson(e))
+                .toList(),
+            client: json['client'] != null
+                ? LiveClientConfigParam.fromJson(
+                    json['client'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'instructions', 'delegation'}),
-    'model': model,
-    if (instructions case final value?) 'instructions': value,
-    if (audio case final value?) 'audio': value.toJson(),
-    if (delegation case final value?) 'delegation': value.toJson(),
-    if (triggers case final value?) 'triggers': value.map((item) => item.toJson()).toList(),
-    if (store case final value?) 'store': value,
-    if (input case final value?) 'input': value.map((item) => item.toJson()).toList(),
-    if (client case final value?) 'client': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'instructions', 'delegation'}),
+        'model': model,
+        if (instructions case final value?) 'instructions': value,
+        if (audio case final value?) 'audio': value.toJson(),
+        if (delegation case final value?) 'delegation': value.toJson(),
+        if (triggers case final value?)
+          'triggers': value.map((item) => item.toJson()).toList(),
+        if (store case final value?) 'store': value,
+        if (input case final value?)
+          'input': value.map((item) => item.toJson()).toList(),
+        if (client case final value?) 'client': value.toJson(),
+      };
 }
 
 /// Optional overrides for a stored Live session. Omitted settings are inherited. The model, voice, frontend
@@ -136,8 +180,10 @@ class LiveMediaSessionCreateParams implements SdkJsonModel {
 class LiveMediaSessionForkParams implements SdkJsonModel {
   /// Whether to store the forked session. Omission inherits the stored session's setting.
   final bool? store;
+
   /// Update the Responses backend for an existing Live session without changing delegation ownership.
   final LiveResponsesDelegationUpdateParam? delegation;
+
   /// Startup-only capabilities for an untrusted frontend attached to a unified WebRTC session. Trusted sideband
   /// connections are unaffected.
   final LiveClientConfigParam? client;
@@ -154,27 +200,39 @@ class LiveMediaSessionForkParams implements SdkJsonModel {
     Object? store = sdkOmittedValue,
     Object? delegation = sdkOmittedValue,
     Object? client = sdkOmittedValue,
-  }) => LiveMediaSessionForkParams(
-    store: identical(store, sdkOmittedValue) ? this.store : store as bool?,
-    delegation: identical(
-      delegation,
-      sdkOmittedValue,
-    ) ? this.delegation : delegation as LiveResponsesDelegationUpdateParam?,
-    client: identical(client, sdkOmittedValue) ? this.client : client as LiveClientConfigParam?,
-  );
+  }) =>
+      LiveMediaSessionForkParams(
+        store: identical(store, sdkOmittedValue) ? this.store : store as bool?,
+        delegation: identical(
+          delegation,
+          sdkOmittedValue,
+        )
+            ? this.delegation
+            : delegation as LiveResponsesDelegationUpdateParam?,
+        client: identical(client, sdkOmittedValue)
+            ? this.client
+            : client as LiveClientConfigParam?,
+      );
 
-  factory LiveMediaSessionForkParams.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveMediaSessionForkParams(
-    store: json['store'] as bool?,
-    delegation: json['delegation'] != null ? LiveResponsesDelegationUpdateParam.fromJson(
-      json['delegation'] as Map<String, dynamic>
-    ) : null,
-    client: json['client'] != null ? LiveClientConfigParam.fromJson(json['client'] as Map<String, dynamic>) : null,
-  ), json);
+  factory LiveMediaSessionForkParams.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveMediaSessionForkParams(
+            store: json['store'] as bool?,
+            delegation: json['delegation'] != null
+                ? LiveResponsesDelegationUpdateParam.fromJson(
+                    json['delegation'] as Map<String, dynamic>)
+                : null,
+            client: json['client'] != null
+                ? LiveClientConfigParam.fromJson(
+                    json['client'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (store case final value?) 'store': value,
-    if (delegation case final value?) 'delegation': value.toJson(),
-    if (client case final value?) 'client': value.toJson(),
-  };
+        if (store case final value?) 'store': value,
+        if (delegation case final value?) 'delegation': value.toJson(),
+        if (client case final value?) 'client': value.toJson(),
+      };
 }

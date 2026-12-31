@@ -10,63 +10,108 @@ sealed class ComputerAction extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = ClickParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ComputerActionClickParam(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ComputerActionClickParam(value);
+        }
       } catch (_) {}
       try {
         final value = DoubleClickAction.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ComputerActionDoubleClick(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ComputerActionDoubleClick(value);
+        }
       } catch (_) {}
       try {
         final value = DragParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ComputerActionDragParam(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ComputerActionDragParam(value);
+        }
       } catch (_) {}
       try {
         final value = KeyPressAction.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ComputerActionKeyPress(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ComputerActionKeyPress(value);
+        }
       } catch (_) {}
       try {
         final value = MoveParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ComputerActionMoveParam(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ComputerActionMoveParam(value);
+        }
       } catch (_) {}
       try {
         final value = ScreenshotParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ComputerActionScreenshotParam(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ComputerActionScreenshotParam(value);
+        }
       } catch (_) {}
       try {
         final value = ScrollParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ComputerActionScrollParam(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ComputerActionScrollParam(value);
+        }
       } catch (_) {}
       try {
         final value = TypeParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ComputerActionTypeParam(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ComputerActionTypeParam(value);
+        }
       } catch (_) {}
       try {
         final value = WaitParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ComputerActionWaitParam(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ComputerActionWaitParam(value);
+        }
       } catch (_) {}
     }
-    try { return ComputerActionClickParam(ClickParam.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return ComputerActionDoubleClick(DoubleClickAction.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return ComputerActionDragParam(DragParam.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return ComputerActionKeyPress(KeyPressAction.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return ComputerActionMoveParam(MoveParam.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return ComputerActionScreenshotParam(ScreenshotParam.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return ComputerActionScrollParam(ScrollParam.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return ComputerActionTypeParam(TypeParam.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return ComputerActionWaitParam(WaitParam.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "click",
-        "double_click",
-        "drag",
-        "keypress",
-        "move",
-        "screenshot",
-        "scroll",
-        "type",
-        "wait",
-      }.contains(json["type"])
-    ) {
+    try {
+      return ComputerActionClickParam(
+          ClickParam.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return ComputerActionDoubleClick(
+          DoubleClickAction.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return ComputerActionDragParam(
+          DragParam.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return ComputerActionKeyPress(
+          KeyPressAction.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return ComputerActionMoveParam(
+          MoveParam.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return ComputerActionScreenshotParam(
+          ScreenshotParam.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return ComputerActionScrollParam(
+          ScrollParam.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return ComputerActionTypeParam(
+          TypeParam.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return ComputerActionWaitParam(
+          WaitParam.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "click",
+          "double_click",
+          "drag",
+          "keypress",
+          "move",
+          "screenshot",
+          "scroll",
+          "type",
+          "wait",
+        }.contains(json["type"])) {
       return UnknownComputerAction(json);
     }
     throw FormatException("No variant matched for ComputerAction");
@@ -76,61 +121,72 @@ sealed class ComputerAction extends SdkUnion {
 final class ComputerActionClickParam extends ComputerAction {
   final ClickParam value;
   const ComputerActionClickParam(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ComputerActionDoubleClick extends ComputerAction {
   final DoubleClickAction value;
   const ComputerActionDoubleClick(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ComputerActionDragParam extends ComputerAction {
   final DragParam value;
   const ComputerActionDragParam(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ComputerActionKeyPress extends ComputerAction {
   final KeyPressAction value;
   const ComputerActionKeyPress(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ComputerActionMoveParam extends ComputerAction {
   final MoveParam value;
   const ComputerActionMoveParam(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ComputerActionScreenshotParam extends ComputerAction {
   final ScreenshotParam value;
   const ComputerActionScreenshotParam(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ComputerActionScrollParam extends ComputerAction {
   final ScrollParam value;
   const ComputerActionScrollParam(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ComputerActionTypeParam extends ComputerAction {
   final TypeParam value;
   const ComputerActionTypeParam(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ComputerActionWaitParam extends ComputerAction {
   final WaitParam value;
   const ComputerActionWaitParam(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [ComputerAction] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownComputerAction extends ComputerAction {
   final Map<String, dynamic> raw;
   const UnknownComputerAction(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

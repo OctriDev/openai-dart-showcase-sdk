@@ -8,10 +8,12 @@ part of 'shared_function.dart';
 class FunctionShellCallOutputExitOutcome implements SdkJsonModel {
   /// The outcome type. Always `exit`.
   final FunctionShellCallOutputExitOutcomeType type;
+
   /// Exit code from the shell process.
   final int exitCode;
 
-  const FunctionShellCallOutputExitOutcome({required this.type, required this.exitCode});
+  const FunctionShellCallOutputExitOutcome(
+      {required this.type, required this.exitCode});
 
   FunctionShellCallOutputExitOutcome Function({
     FunctionShellCallOutputExitOutcomeType type,
@@ -21,23 +23,35 @@ class FunctionShellCallOutputExitOutcome implements SdkJsonModel {
   FunctionShellCallOutputExitOutcome _copyWith({
     Object? type = sdkOmittedValue,
     Object? exitCode = sdkOmittedValue,
-  }) => FunctionShellCallOutputExitOutcome(
-    type: identical(type, sdkOmittedValue) ? this.type : type as FunctionShellCallOutputExitOutcomeType,
-    exitCode: identical(exitCode, sdkOmittedValue) ? this.exitCode : exitCode as int,
-  );
+  }) =>
+      FunctionShellCallOutputExitOutcome(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as FunctionShellCallOutputExitOutcomeType,
+        exitCode: identical(exitCode, sdkOmittedValue)
+            ? this.exitCode
+            : exitCode as int,
+      );
 
-  factory FunctionShellCallOutputExitOutcome.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(FunctionShellCallOutputExitOutcome(
-    type: sdkRequired<FunctionShellCallOutputExitOutcomeType>(
-      json['type'] != null ? FunctionShellCallOutputExitOutcomeType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    exitCode: sdkRequired<int>((json['exit_code'] as num?)?.toInt(), 'exit_code'),
-  ), json);
+  factory FunctionShellCallOutputExitOutcome.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          FunctionShellCallOutputExitOutcome(
+            type: sdkRequired<FunctionShellCallOutputExitOutcomeType>(
+              json['type'] != null
+                  ? FunctionShellCallOutputExitOutcomeType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            exitCode: sdkRequired<int>(
+                (json['exit_code'] as num?)?.toInt(), 'exit_code'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'exit_code': exitCode,
-  };
+        'type': type.toJson(),
+        'exit_code': exitCode,
+      };
 }

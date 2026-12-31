@@ -8,10 +8,13 @@ part of 'responses_responses.dart';
 class ResponsesServerEventResponseWsCreated implements SdkJsonModel {
   /// The type of the event. Always `response.created`.
   final ResponseCreatedEventType type;
+
   /// The response that was created.
   final Response response;
+
   /// The sequence number for this event.
   final int sequenceNumber;
+
   /// The WebSocket lane that emitted this event. This field is present
   /// when the originating `response.create` event supplied a
   /// `stream_id`.
@@ -36,46 +39,68 @@ class ResponsesServerEventResponseWsCreated implements SdkJsonModel {
     Object? response = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
     Object? streamId = sdkOmittedValue,
-  }) => ResponsesServerEventResponseWsCreated(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseCreatedEventType,
-    response: identical(response, sdkOmittedValue) ? this.response : response as Response,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-    streamId: identical(streamId, sdkOmittedValue) ? this.streamId : streamId as String?,
-  );
+  }) =>
+      ResponsesServerEventResponseWsCreated(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseCreatedEventType,
+        response: identical(response, sdkOmittedValue)
+            ? this.response
+            : response as Response,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+        streamId: identical(streamId, sdkOmittedValue)
+            ? this.streamId
+            : streamId as String?,
+      );
 
-  factory ResponsesServerEventResponseWsCreated.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponsesServerEventResponseWsCreated(
-    type: sdkRequired<ResponseCreatedEventType>(
-      json['type'] != null ? ResponseCreatedEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    response: sdkRequired<Response>(
-      json['response'] != null ? Response.fromJson(json['response'] as Map<String, dynamic>) : null,
-      'response',
-    ),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-    streamId: json['stream_id'] as String?,
-  ), json);
+  factory ResponsesServerEventResponseWsCreated.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponsesServerEventResponseWsCreated(
+            type: sdkRequired<ResponseCreatedEventType>(
+              json['type'] != null
+                  ? ResponseCreatedEventType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            response: sdkRequired<Response>(
+              json['response'] != null
+                  ? Response.fromJson(json['response'] as Map<String, dynamic>)
+                  : null,
+              'response',
+            ),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+            streamId: json['stream_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'response': response.toJson(),
-    'sequence_number': sequenceNumber,
-    if (streamId case final value?) 'stream_id': value,
-  };
+        'type': type.toJson(),
+        'response': response.toJson(),
+        'sequence_number': sequenceNumber,
+        if (streamId case final value?) 'stream_id': value,
+      };
 }
 
 /// Emitted when a file search call is completed (results found).
-class ResponsesServerEventResponseFileSearchCallWsCompleted implements SdkJsonModel {
+class ResponsesServerEventResponseFileSearchCallWsCompleted
+    implements SdkJsonModel {
   /// The type of the event. Always `response.file_search_call.completed`.
   final ResponseFileSearchCallCompletedEventType type;
+
   /// The index of the output item that the file search call is initiated.
   final int outputIndex;
+
   /// The ID of the output item that the file search call is initiated.
   final String itemId;
+
   /// The sequence number of this event.
   final int sequenceNumber;
+
   /// The WebSocket lane that emitted this event. This field is present
   /// when the originating `response.create` event supplied a
   /// `stream_id`.
@@ -103,46 +128,69 @@ class ResponsesServerEventResponseFileSearchCallWsCompleted implements SdkJsonMo
     Object? itemId = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
     Object? streamId = sdkOmittedValue,
-  }) => ResponsesServerEventResponseFileSearchCallWsCompleted(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseFileSearchCallCompletedEventType,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-    streamId: identical(streamId, sdkOmittedValue) ? this.streamId : streamId as String?,
-  );
+  }) =>
+      ResponsesServerEventResponseFileSearchCallWsCompleted(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseFileSearchCallCompletedEventType,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+        streamId: identical(streamId, sdkOmittedValue)
+            ? this.streamId
+            : streamId as String?,
+      );
 
-  factory ResponsesServerEventResponseFileSearchCallWsCompleted.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponsesServerEventResponseFileSearchCallWsCompleted(
-    type: sdkRequired<ResponseFileSearchCallCompletedEventType>(
-      json['type'] != null ? ResponseFileSearchCallCompletedEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-    streamId: json['stream_id'] as String?,
-  ), json);
+  factory ResponsesServerEventResponseFileSearchCallWsCompleted.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponsesServerEventResponseFileSearchCallWsCompleted(
+            type: sdkRequired<ResponseFileSearchCallCompletedEventType>(
+              json['type'] != null
+                  ? ResponseFileSearchCallCompletedEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+            streamId: json['stream_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'output_index': outputIndex,
-    'item_id': itemId,
-    'sequence_number': sequenceNumber,
-    if (streamId case final value?) 'stream_id': value,
-  };
+        'type': type.toJson(),
+        'output_index': outputIndex,
+        'item_id': itemId,
+        'sequence_number': sequenceNumber,
+        if (streamId case final value?) 'stream_id': value,
+      };
 }
 
 /// Emitted when a file search call is initiated.
-class ResponsesServerEventResponseFileSearchCallInWsProgress implements SdkJsonModel {
+class ResponsesServerEventResponseFileSearchCallInWsProgress
+    implements SdkJsonModel {
   /// The type of the event. Always `response.file_search_call.in_progress`.
   final ResponseFileSearchCallInProgressEventType type;
+
   /// The index of the output item that the file search call is initiated.
   final int outputIndex;
+
   /// The ID of the output item that the file search call is initiated.
   final String itemId;
+
   /// The sequence number of this event.
   final int sequenceNumber;
+
   /// The WebSocket lane that emitted this event. This field is present
   /// when the originating `response.create` event supplied a
   /// `stream_id`.
@@ -170,46 +218,69 @@ class ResponsesServerEventResponseFileSearchCallInWsProgress implements SdkJsonM
     Object? itemId = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
     Object? streamId = sdkOmittedValue,
-  }) => ResponsesServerEventResponseFileSearchCallInWsProgress(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseFileSearchCallInProgressEventType,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-    streamId: identical(streamId, sdkOmittedValue) ? this.streamId : streamId as String?,
-  );
+  }) =>
+      ResponsesServerEventResponseFileSearchCallInWsProgress(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseFileSearchCallInProgressEventType,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+        streamId: identical(streamId, sdkOmittedValue)
+            ? this.streamId
+            : streamId as String?,
+      );
 
-  factory ResponsesServerEventResponseFileSearchCallInWsProgress.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponsesServerEventResponseFileSearchCallInWsProgress(
-    type: sdkRequired<ResponseFileSearchCallInProgressEventType>(
-      json['type'] != null ? ResponseFileSearchCallInProgressEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-    streamId: json['stream_id'] as String?,
-  ), json);
+  factory ResponsesServerEventResponseFileSearchCallInWsProgress.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponsesServerEventResponseFileSearchCallInWsProgress(
+            type: sdkRequired<ResponseFileSearchCallInProgressEventType>(
+              json['type'] != null
+                  ? ResponseFileSearchCallInProgressEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+            streamId: json['stream_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'output_index': outputIndex,
-    'item_id': itemId,
-    'sequence_number': sequenceNumber,
-    if (streamId case final value?) 'stream_id': value,
-  };
+        'type': type.toJson(),
+        'output_index': outputIndex,
+        'item_id': itemId,
+        'sequence_number': sequenceNumber,
+        if (streamId case final value?) 'stream_id': value,
+      };
 }
 
 /// Emitted when a file search is currently searching.
-class ResponsesServerEventResponseFileSearchCallWsSearching implements SdkJsonModel {
+class ResponsesServerEventResponseFileSearchCallWsSearching
+    implements SdkJsonModel {
   /// The type of the event. Always `response.file_search_call.searching`.
   final ResponseFileSearchCallSearchingEventType type;
+
   /// The index of the output item that the file search call is searching.
   final int outputIndex;
+
   /// The ID of the output item that the file search call is initiated.
   final String itemId;
+
   /// The sequence number of this event.
   final int sequenceNumber;
+
   /// The WebSocket lane that emitted this event. This field is present
   /// when the originating `response.create` event supplied a
   /// `stream_id`.
@@ -237,48 +308,72 @@ class ResponsesServerEventResponseFileSearchCallWsSearching implements SdkJsonMo
     Object? itemId = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
     Object? streamId = sdkOmittedValue,
-  }) => ResponsesServerEventResponseFileSearchCallWsSearching(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseFileSearchCallSearchingEventType,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-    streamId: identical(streamId, sdkOmittedValue) ? this.streamId : streamId as String?,
-  );
+  }) =>
+      ResponsesServerEventResponseFileSearchCallWsSearching(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseFileSearchCallSearchingEventType,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+        streamId: identical(streamId, sdkOmittedValue)
+            ? this.streamId
+            : streamId as String?,
+      );
 
-  factory ResponsesServerEventResponseFileSearchCallWsSearching.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponsesServerEventResponseFileSearchCallWsSearching(
-    type: sdkRequired<ResponseFileSearchCallSearchingEventType>(
-      json['type'] != null ? ResponseFileSearchCallSearchingEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-    streamId: json['stream_id'] as String?,
-  ), json);
+  factory ResponsesServerEventResponseFileSearchCallWsSearching.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponsesServerEventResponseFileSearchCallWsSearching(
+            type: sdkRequired<ResponseFileSearchCallSearchingEventType>(
+              json['type'] != null
+                  ? ResponseFileSearchCallSearchingEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+            streamId: json['stream_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'output_index': outputIndex,
-    'item_id': itemId,
-    'sequence_number': sequenceNumber,
-    if (streamId case final value?) 'stream_id': value,
-  };
+        'type': type.toJson(),
+        'output_index': outputIndex,
+        'item_id': itemId,
+        'sequence_number': sequenceNumber,
+        if (streamId case final value?) 'stream_id': value,
+      };
 }
 
 /// Emitted when there is a partial function-call arguments delta.
-class ResponsesServerEventResponseFunctionCallArgumentsWsDelta implements SdkJsonModel {
+class ResponsesServerEventResponseFunctionCallArgumentsWsDelta
+    implements SdkJsonModel {
   /// The type of the event. Always `response.function_call_arguments.delta`.
   final ResponseFunctionCallArgumentsDeltaEventType type;
+
   /// The ID of the output item that the function-call arguments delta is added to.
   final String itemId;
+
   /// The index of the output item that the function-call arguments delta is added to.
   final int outputIndex;
+
   /// The sequence number of this event.
   final int sequenceNumber;
+
   /// The function-call arguments delta that is added.
   final String delta;
+
   /// The WebSocket lane that emitted this event. This field is present
   /// when the originating `response.create` event supplied a
   /// `stream_id`.
@@ -309,51 +404,75 @@ class ResponsesServerEventResponseFunctionCallArgumentsWsDelta implements SdkJso
     Object? sequenceNumber = sdkOmittedValue,
     Object? delta = sdkOmittedValue,
     Object? streamId = sdkOmittedValue,
-  }) => ResponsesServerEventResponseFunctionCallArgumentsWsDelta(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseFunctionCallArgumentsDeltaEventType,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-    delta: identical(delta, sdkOmittedValue) ? this.delta : delta as String,
-    streamId: identical(streamId, sdkOmittedValue) ? this.streamId : streamId as String?,
-  );
+  }) =>
+      ResponsesServerEventResponseFunctionCallArgumentsWsDelta(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseFunctionCallArgumentsDeltaEventType,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+        delta: identical(delta, sdkOmittedValue) ? this.delta : delta as String,
+        streamId: identical(streamId, sdkOmittedValue)
+            ? this.streamId
+            : streamId as String?,
+      );
 
-  factory ResponsesServerEventResponseFunctionCallArgumentsWsDelta.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponsesServerEventResponseFunctionCallArgumentsWsDelta(
-    type: sdkRequired<ResponseFunctionCallArgumentsDeltaEventType>(
-      json['type'] != null ? ResponseFunctionCallArgumentsDeltaEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-    delta: sdkRequired<String>(json['delta'] as String?, 'delta'),
-    streamId: json['stream_id'] as String?,
-  ), json);
+  factory ResponsesServerEventResponseFunctionCallArgumentsWsDelta.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponsesServerEventResponseFunctionCallArgumentsWsDelta(
+            type: sdkRequired<ResponseFunctionCallArgumentsDeltaEventType>(
+              json['type'] != null
+                  ? ResponseFunctionCallArgumentsDeltaEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+            delta: sdkRequired<String>(json['delta'] as String?, 'delta'),
+            streamId: json['stream_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'item_id': itemId,
-    'output_index': outputIndex,
-    'sequence_number': sequenceNumber,
-    'delta': delta,
-    if (streamId case final value?) 'stream_id': value,
-  };
+        'type': type.toJson(),
+        'item_id': itemId,
+        'output_index': outputIndex,
+        'sequence_number': sequenceNumber,
+        'delta': delta,
+        if (streamId case final value?) 'stream_id': value,
+      };
 }
 
 /// Emitted when function-call arguments are finalized.
-class ResponsesServerEventResponseFunctionCallArgumentsWsDone implements SdkJsonModel {
+class ResponsesServerEventResponseFunctionCallArgumentsWsDone
+    implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final ResponseFunctionCallArgumentsDoneEventType type;
+
   /// The ID of the item.
   final String itemId;
+
   /// The index of the output item.
   final int outputIndex;
+
   /// The sequence number of this event.
   final int sequenceNumber;
+
   /// The function-call arguments.
   final String arguments;
+
   /// The WebSocket lane that emitted this event. This field is present
   /// when the originating `response.create` event supplied a
   /// `stream_id`.
@@ -384,35 +503,56 @@ class ResponsesServerEventResponseFunctionCallArgumentsWsDone implements SdkJson
     Object? sequenceNumber = sdkOmittedValue,
     Object? arguments = sdkOmittedValue,
     Object? streamId = sdkOmittedValue,
-  }) => ResponsesServerEventResponseFunctionCallArgumentsWsDone(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseFunctionCallArgumentsDoneEventType,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-    arguments: identical(arguments, sdkOmittedValue) ? this.arguments : arguments as String,
-    streamId: identical(streamId, sdkOmittedValue) ? this.streamId : streamId as String?,
-  );
+  }) =>
+      ResponsesServerEventResponseFunctionCallArgumentsWsDone(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseFunctionCallArgumentsDoneEventType,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+        arguments: identical(arguments, sdkOmittedValue)
+            ? this.arguments
+            : arguments as String,
+        streamId: identical(streamId, sdkOmittedValue)
+            ? this.streamId
+            : streamId as String?,
+      );
 
-  factory ResponsesServerEventResponseFunctionCallArgumentsWsDone.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponsesServerEventResponseFunctionCallArgumentsWsDone(
-    type: sdkRequired<ResponseFunctionCallArgumentsDoneEventType>(
-      json['type'] != null ? ResponseFunctionCallArgumentsDoneEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-    arguments: sdkRequired<String>(json['arguments'] as String?, 'arguments'),
-    streamId: json['stream_id'] as String?,
-  ), json);
+  factory ResponsesServerEventResponseFunctionCallArgumentsWsDone.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponsesServerEventResponseFunctionCallArgumentsWsDone(
+            type: sdkRequired<ResponseFunctionCallArgumentsDoneEventType>(
+              json['type'] != null
+                  ? ResponseFunctionCallArgumentsDoneEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+            arguments:
+                sdkRequired<String>(json['arguments'] as String?, 'arguments'),
+            streamId: json['stream_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'item_id': itemId,
-    'output_index': outputIndex,
-    'sequence_number': sequenceNumber,
-    'arguments': arguments,
-    if (streamId case final value?) 'stream_id': value,
-  };
+        'type': type.toJson(),
+        'item_id': itemId,
+        'output_index': outputIndex,
+        'sequence_number': sequenceNumber,
+        'arguments': arguments,
+        if (streamId case final value?) 'stream_id': value,
+      };
 }

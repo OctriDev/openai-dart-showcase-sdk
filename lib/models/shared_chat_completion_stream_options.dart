@@ -14,6 +14,7 @@ class ChatCompletionStreamOptions implements SdkJsonModel {
   /// value. **NOTE:** If the stream is interrupted, you may not receive the
   /// final usage chunk which contains the total token usage for the request.
   final bool? includeUsage;
+
   /// When true, stream obfuscation will be enabled. Stream obfuscation adds
   /// random characters to an `obfuscation` field on streaming delta events to
   /// normalize payload sizes as a mitigation to certain side-channel attacks.
@@ -23,29 +24,39 @@ class ChatCompletionStreamOptions implements SdkJsonModel {
   /// your application and the OpenAI API.
   final bool? includeObfuscation;
 
-  const ChatCompletionStreamOptions({this.includeUsage, this.includeObfuscation});
+  const ChatCompletionStreamOptions(
+      {this.includeUsage, this.includeObfuscation});
 
-  ChatCompletionStreamOptions Function({bool? includeUsage, bool? includeObfuscation}) get copyWith => _copyWith;
+  ChatCompletionStreamOptions Function(
+      {bool? includeUsage, bool? includeObfuscation}) get copyWith => _copyWith;
 
   ChatCompletionStreamOptions _copyWith({
     Object? includeUsage = sdkOmittedValue,
     Object? includeObfuscation = sdkOmittedValue,
-  }) => ChatCompletionStreamOptions(
-    includeUsage: identical(includeUsage, sdkOmittedValue) ? this.includeUsage : includeUsage as bool?,
-    includeObfuscation: identical(
-      includeObfuscation,
-      sdkOmittedValue,
-    ) ? this.includeObfuscation : includeObfuscation as bool?,
-  );
+  }) =>
+      ChatCompletionStreamOptions(
+        includeUsage: identical(includeUsage, sdkOmittedValue)
+            ? this.includeUsage
+            : includeUsage as bool?,
+        includeObfuscation: identical(
+          includeObfuscation,
+          sdkOmittedValue,
+        )
+            ? this.includeObfuscation
+            : includeObfuscation as bool?,
+      );
 
-  factory ChatCompletionStreamOptions.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ChatCompletionStreamOptions(
-    includeUsage: json['include_usage'] as bool?,
-    includeObfuscation: json['include_obfuscation'] as bool?,
-  ), json);
+  factory ChatCompletionStreamOptions.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ChatCompletionStreamOptions(
+            includeUsage: json['include_usage'] as bool?,
+            includeObfuscation: json['include_obfuscation'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (includeUsage case final value?) 'include_usage': value,
-    if (includeObfuscation case final value?) 'include_obfuscation': value,
-  };
+        if (includeUsage case final value?) 'include_usage': value,
+        if (includeObfuscation case final value?) 'include_obfuscation': value,
+      };
 }

@@ -8,12 +8,16 @@ part of 'responses_response_function.dart';
 class ResponseFunctionCallArgumentsDeltaEvent implements SdkJsonModel {
   /// The type of the event. Always `response.function_call_arguments.delta`.
   final ResponseFunctionCallArgumentsDeltaEventType type;
+
   /// The ID of the output item that the function-call arguments delta is added to.
   final String itemId;
+
   /// The index of the output item that the function-call arguments delta is added to.
   final int outputIndex;
+
   /// The sequence number of this event.
   final int sequenceNumber;
+
   /// The function-call arguments delta that is added.
   final String delta;
 
@@ -39,46 +43,66 @@ class ResponseFunctionCallArgumentsDeltaEvent implements SdkJsonModel {
     Object? outputIndex = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
     Object? delta = sdkOmittedValue,
-  }) => ResponseFunctionCallArgumentsDeltaEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseFunctionCallArgumentsDeltaEventType,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-    delta: identical(delta, sdkOmittedValue) ? this.delta : delta as String,
-  );
+  }) =>
+      ResponseFunctionCallArgumentsDeltaEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseFunctionCallArgumentsDeltaEventType,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+        delta: identical(delta, sdkOmittedValue) ? this.delta : delta as String,
+      );
 
-  factory ResponseFunctionCallArgumentsDeltaEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponseFunctionCallArgumentsDeltaEvent(
-    type: sdkRequired<ResponseFunctionCallArgumentsDeltaEventType>(
-      json['type'] != null ? ResponseFunctionCallArgumentsDeltaEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-    delta: sdkRequired<String>(json['delta'] as String?, 'delta'),
-  ), json);
+  factory ResponseFunctionCallArgumentsDeltaEvent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseFunctionCallArgumentsDeltaEvent(
+            type: sdkRequired<ResponseFunctionCallArgumentsDeltaEventType>(
+              json['type'] != null
+                  ? ResponseFunctionCallArgumentsDeltaEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+            delta: sdkRequired<String>(json['delta'] as String?, 'delta'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'item_id': itemId,
-    'output_index': outputIndex,
-    'sequence_number': sequenceNumber,
-    'delta': delta,
-  };
+        'type': type.toJson(),
+        'item_id': itemId,
+        'output_index': outputIndex,
+        'sequence_number': sequenceNumber,
+        'delta': delta,
+      };
 }
 
 /// Emitted when function-call arguments are finalized.
 class ResponseFunctionCallArgumentsDoneEvent implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final ResponseFunctionCallArgumentsDoneEventType type;
+
   /// The ID of the item.
   final String itemId;
+
   /// The index of the output item.
   final int outputIndex;
+
   /// The sequence number of this event.
   final int sequenceNumber;
+
   /// The function-call arguments.
   final String arguments;
 
@@ -104,32 +128,51 @@ class ResponseFunctionCallArgumentsDoneEvent implements SdkJsonModel {
     Object? outputIndex = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
     Object? arguments = sdkOmittedValue,
-  }) => ResponseFunctionCallArgumentsDoneEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseFunctionCallArgumentsDoneEventType,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-    arguments: identical(arguments, sdkOmittedValue) ? this.arguments : arguments as String,
-  );
+  }) =>
+      ResponseFunctionCallArgumentsDoneEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseFunctionCallArgumentsDoneEventType,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+        arguments: identical(arguments, sdkOmittedValue)
+            ? this.arguments
+            : arguments as String,
+      );
 
-  factory ResponseFunctionCallArgumentsDoneEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponseFunctionCallArgumentsDoneEvent(
-    type: sdkRequired<ResponseFunctionCallArgumentsDoneEventType>(
-      json['type'] != null ? ResponseFunctionCallArgumentsDoneEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-    arguments: sdkRequired<String>(json['arguments'] as String?, 'arguments'),
-  ), json);
+  factory ResponseFunctionCallArgumentsDoneEvent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseFunctionCallArgumentsDoneEvent(
+            type: sdkRequired<ResponseFunctionCallArgumentsDoneEventType>(
+              json['type'] != null
+                  ? ResponseFunctionCallArgumentsDoneEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+            arguments:
+                sdkRequired<String>(json['arguments'] as String?, 'arguments'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'item_id': itemId,
-    'output_index': outputIndex,
-    'sequence_number': sequenceNumber,
-    'arguments': arguments,
-  };
+        'type': type.toJson(),
+        'item_id': itemId,
+        'output_index': outputIndex,
+        'sequence_number': sequenceNumber,
+        'arguments': arguments,
+      };
 }

@@ -7,27 +7,35 @@ part of 'live_live_decision.dart';
 sealed class LiveDecisionItemCreateParamEventId extends SdkUnion {
   const LiveDecisionItemCreateParamEventId();
   factory LiveDecisionItemCreateParamEventId.fromJson(Object? json) {
-    if (json is String) { return LiveDecisionItemCreateParamEventIdString(json); }
-    throw FormatException("No variant matched for LiveDecisionItemCreateParamEventId");
+    if (json is String) {
+      return LiveDecisionItemCreateParamEventIdString(json);
+    }
+    throw FormatException(
+        "No variant matched for LiveDecisionItemCreateParamEventId");
   }
 }
 
-final class LiveDecisionItemCreateParamEventIdString extends LiveDecisionItemCreateParamEventId {
+final class LiveDecisionItemCreateParamEventIdString
+    extends LiveDecisionItemCreateParamEventId {
   final String value;
   const LiveDecisionItemCreateParamEventIdString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Append an input item for future decisions without starting an evaluation or changing Live voice context.
 class LiveDecisionItemCreateParam implements SdkJsonModel {
   /// Optional API value serialized in the `event_id` wire field.
   final String? eventId;
+
   /// Required enumerated value serialized in the `type` wire field.
   final LiveDecisionItemCreateParamType type;
+
   /// Required object value serialized in the `item` wire field.
   final LiveDecisionInputItemParam item;
 
-  const LiveDecisionItemCreateParam({this.eventId, required this.type, required this.item});
+  const LiveDecisionItemCreateParam(
+      {this.eventId, required this.type, required this.item});
 
   LiveDecisionItemCreateParam Function({
     String? eventId,
@@ -39,28 +47,44 @@ class LiveDecisionItemCreateParam implements SdkJsonModel {
     Object? eventId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? item = sdkOmittedValue,
-  }) => LiveDecisionItemCreateParam(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveDecisionItemCreateParamType,
-    item: identical(item, sdkOmittedValue) ? this.item : item as LiveDecisionInputItemParam,
-  );
+  }) =>
+      LiveDecisionItemCreateParam(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveDecisionItemCreateParamType,
+        item: identical(item, sdkOmittedValue)
+            ? this.item
+            : item as LiveDecisionInputItemParam,
+      );
 
-  factory LiveDecisionItemCreateParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveDecisionItemCreateParam(
-    eventId: json['event_id'] as String?,
-    type: sdkRequired<LiveDecisionItemCreateParamType>(
-      json['type'] != null ? LiveDecisionItemCreateParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    item: sdkRequired<LiveDecisionInputItemParam>(
-      json['item'] != null ? LiveDecisionInputItemParam.fromJson(json['item'] as Map<String, dynamic>) : null,
-      'item',
-    ),
-  ), json);
+  factory LiveDecisionItemCreateParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveDecisionItemCreateParam(
+            eventId: json['event_id'] as String?,
+            type: sdkRequired<LiveDecisionItemCreateParamType>(
+              json['type'] != null
+                  ? LiveDecisionItemCreateParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            item: sdkRequired<LiveDecisionInputItemParam>(
+              json['item'] != null
+                  ? LiveDecisionInputItemParam.fromJson(
+                      json['item'] as Map<String, dynamic>)
+                  : null,
+              'item',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (eventId case final value?) 'event_id': value,
-    'type': type.toJson(),
-    'item': item.toJson(),
-  };
+        if (eventId case final value?) 'event_id': value,
+        'type': type.toJson(),
+        'item': item.toJson(),
+      };
 }

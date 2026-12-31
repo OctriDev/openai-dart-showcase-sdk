@@ -8,31 +8,42 @@ part of 'live_live_web.dart';
 class LiveWebRTCTransport implements SdkJsonModel {
   /// The transport used for the Live session. Always `webrtc`.
   final LiveWebRTCTransportType type;
+
   /// Session Description Protocol message for the WebRTC connection.
   final String sdp;
 
   const LiveWebRTCTransport({required this.type, required this.sdp});
 
-  LiveWebRTCTransport Function({LiveWebRTCTransportType type, String sdp}) get copyWith => _copyWith;
+  LiveWebRTCTransport Function({LiveWebRTCTransportType type, String sdp})
+      get copyWith => _copyWith;
 
-  LiveWebRTCTransport _copyWith({Object? type = sdkOmittedValue, Object? sdp = sdkOmittedValue}) => LiveWebRTCTransport(
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveWebRTCTransportType,
-    sdp: identical(sdp, sdkOmittedValue) ? this.sdp : sdp as String,
-  );
+  LiveWebRTCTransport _copyWith(
+          {Object? type = sdkOmittedValue, Object? sdp = sdkOmittedValue}) =>
+      LiveWebRTCTransport(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveWebRTCTransportType,
+        sdp: identical(sdp, sdkOmittedValue) ? this.sdp : sdp as String,
+      );
 
-  factory LiveWebRTCTransport.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveWebRTCTransport(
-    type: sdkRequired<LiveWebRTCTransportType>(
-      json['type'] != null ? LiveWebRTCTransportType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    sdp: sdkRequired<String>(json['sdp'] as String?, 'sdp'),
-  ), json);
+  factory LiveWebRTCTransport.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveWebRTCTransport(
+            type: sdkRequired<LiveWebRTCTransportType>(
+              json['type'] != null
+                  ? LiveWebRTCTransportType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            sdp: sdkRequired<String>(json['sdp'] as String?, 'sdp'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'sdp': sdp,
-  };
+        'type': type.toJson(),
+        'sdp': sdp,
+      };
 }
 
 /// A web search tool available to the Live session’s Responses backend.
@@ -42,21 +53,31 @@ class LiveWebSearchToolInputParam implements SdkJsonModel {
 
   const LiveWebSearchToolInputParam({required this.type});
 
-  LiveWebSearchToolInputParam Function({LiveWebSearchToolInputParamType type}) get copyWith => _copyWith;
+  LiveWebSearchToolInputParam Function({LiveWebSearchToolInputParamType type})
+      get copyWith => _copyWith;
 
-  LiveWebSearchToolInputParam _copyWith({Object? type = sdkOmittedValue}) => LiveWebSearchToolInputParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveWebSearchToolInputParamType,
-  );
+  LiveWebSearchToolInputParam _copyWith({Object? type = sdkOmittedValue}) =>
+      LiveWebSearchToolInputParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveWebSearchToolInputParamType,
+      );
 
-  factory LiveWebSearchToolInputParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveWebSearchToolInputParam(
-    type: sdkRequired<LiveWebSearchToolInputParamType>(
-      json['type'] != null ? LiveWebSearchToolInputParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory LiveWebSearchToolInputParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveWebSearchToolInputParam(
+            type: sdkRequired<LiveWebSearchToolInputParamType>(
+              json['type'] != null
+                  ? LiveWebSearchToolInputParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

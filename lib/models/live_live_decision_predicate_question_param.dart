@@ -8,12 +8,15 @@ part of 'live_live_decision.dart';
 class LiveDecisionPredicateQuestionParam implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final LiveDecisionPredicateQuestionParamType type;
+
   /// Optional `string` value serialized in the `name` wire field.
   final String? name;
+
   /// Required `string` value serialized in the `instructions` wire field.
   final String instructions;
 
-  const LiveDecisionPredicateQuestionParam({required this.type, this.name, required this.instructions});
+  const LiveDecisionPredicateQuestionParam(
+      {required this.type, this.name, required this.instructions});
 
   LiveDecisionPredicateQuestionParam Function({
     LiveDecisionPredicateQuestionParamType type,
@@ -25,26 +28,38 @@ class LiveDecisionPredicateQuestionParam implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? instructions = sdkOmittedValue,
-  }) => LiveDecisionPredicateQuestionParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveDecisionPredicateQuestionParamType,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    instructions: identical(instructions, sdkOmittedValue) ? this.instructions : instructions as String,
-  );
+  }) =>
+      LiveDecisionPredicateQuestionParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveDecisionPredicateQuestionParamType,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        instructions: identical(instructions, sdkOmittedValue)
+            ? this.instructions
+            : instructions as String,
+      );
 
-  factory LiveDecisionPredicateQuestionParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(LiveDecisionPredicateQuestionParam(
-    type: sdkRequired<LiveDecisionPredicateQuestionParamType>(
-      json['type'] != null ? LiveDecisionPredicateQuestionParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    name: json['name'] as String?,
-    instructions: sdkRequired<String>(json['instructions'] as String?, 'instructions'),
-  ), json);
+  factory LiveDecisionPredicateQuestionParam.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveDecisionPredicateQuestionParam(
+            type: sdkRequired<LiveDecisionPredicateQuestionParamType>(
+              json['type'] != null
+                  ? LiveDecisionPredicateQuestionParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            name: json['name'] as String?,
+            instructions: sdkRequired<String>(
+                json['instructions'] as String?, 'instructions'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (name case final value?) 'name': value,
-    'instructions': instructions,
-  };
+        'type': type.toJson(),
+        if (name case final value?) 'name': value,
+        'instructions': instructions,
+      };
 }

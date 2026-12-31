@@ -11,23 +11,32 @@ class SpecificApplyPatchParam implements SdkJsonModel {
 
   const SpecificApplyPatchParam({required this.type});
 
-  SpecificApplyPatchParam Function({SpecificApplyPatchParamType type}) get copyWith => _copyWith;
+  SpecificApplyPatchParam Function({SpecificApplyPatchParamType type})
+      get copyWith => _copyWith;
 
-  SpecificApplyPatchParam _copyWith({Object? type = sdkOmittedValue}) => SpecificApplyPatchParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as SpecificApplyPatchParamType,
-  );
+  SpecificApplyPatchParam _copyWith({Object? type = sdkOmittedValue}) =>
+      SpecificApplyPatchParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as SpecificApplyPatchParamType,
+      );
 
-  factory SpecificApplyPatchParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SpecificApplyPatchParam(
-    type: sdkRequired<SpecificApplyPatchParamType>(
-      json['type'] != null ? SpecificApplyPatchParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory SpecificApplyPatchParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SpecificApplyPatchParam(
+            type: sdkRequired<SpecificApplyPatchParamType>(
+              json['type'] != null
+                  ? SpecificApplyPatchParamType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }
 
 /// Forces the model to call the shell tool when a tool call is required.
@@ -37,23 +46,33 @@ class SpecificFunctionShellParam implements SdkJsonModel {
 
   const SpecificFunctionShellParam({required this.type});
 
-  SpecificFunctionShellParam Function({SpecificFunctionShellParamType type}) get copyWith => _copyWith;
+  SpecificFunctionShellParam Function({SpecificFunctionShellParamType type})
+      get copyWith => _copyWith;
 
-  SpecificFunctionShellParam _copyWith({Object? type = sdkOmittedValue}) => SpecificFunctionShellParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as SpecificFunctionShellParamType,
-  );
+  SpecificFunctionShellParam _copyWith({Object? type = sdkOmittedValue}) =>
+      SpecificFunctionShellParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as SpecificFunctionShellParamType,
+      );
 
-  factory SpecificFunctionShellParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SpecificFunctionShellParam(
-    type: sdkRequired<SpecificFunctionShellParamType>(
-      json['type'] != null ? SpecificFunctionShellParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory SpecificFunctionShellParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SpecificFunctionShellParam(
+            type: sdkRequired<SpecificFunctionShellParamType>(
+              json['type'] != null
+                  ? SpecificFunctionShellParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }
 
 /// Typed representation of the `SpecificProgrammaticToolCallingParam` API schema.
@@ -63,26 +82,34 @@ class SpecificProgrammaticToolCallingParam implements SdkJsonModel {
 
   const SpecificProgrammaticToolCallingParam({required this.type});
 
-  SpecificProgrammaticToolCallingParam Function({
-    SpecificProgrammaticToolCallingParamType type
-  }) get copyWith => _copyWith;
+  SpecificProgrammaticToolCallingParam Function(
+          {SpecificProgrammaticToolCallingParamType type})
+      get copyWith => _copyWith;
 
   SpecificProgrammaticToolCallingParam _copyWith(
-    {Object? type = sdkOmittedValue}
-  ) => SpecificProgrammaticToolCallingParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as SpecificProgrammaticToolCallingParamType,
-  );
+          {Object? type = sdkOmittedValue}) =>
+      SpecificProgrammaticToolCallingParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as SpecificProgrammaticToolCallingParamType,
+      );
 
-  factory SpecificProgrammaticToolCallingParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SpecificProgrammaticToolCallingParam(
-    type: sdkRequired<SpecificProgrammaticToolCallingParamType>(
-      json['type'] != null ? SpecificProgrammaticToolCallingParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory SpecificProgrammaticToolCallingParam.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SpecificProgrammaticToolCallingParam(
+            type: sdkRequired<SpecificProgrammaticToolCallingParamType>(
+              json['type'] != null
+                  ? SpecificProgrammaticToolCallingParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

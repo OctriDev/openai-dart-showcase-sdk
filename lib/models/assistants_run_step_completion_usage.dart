@@ -8,35 +8,57 @@ part of 'assistants_run.dart';
 class RunStepCompletionUsage implements SdkJsonModel {
   /// Number of completion tokens used over the course of the run step.
   final int completionTokens;
+
   /// Number of prompt tokens used over the course of the run step.
   final int promptTokens;
+
   /// Total number of tokens used (prompt + completion).
   final int totalTokens;
 
-  const RunStepCompletionUsage({required this.completionTokens, required this.promptTokens, required this.totalTokens});
+  const RunStepCompletionUsage(
+      {required this.completionTokens,
+      required this.promptTokens,
+      required this.totalTokens});
 
-  RunStepCompletionUsage Function({int completionTokens, int promptTokens, int totalTokens}) get copyWith => _copyWith;
+  RunStepCompletionUsage Function(
+      {int completionTokens,
+      int promptTokens,
+      int totalTokens}) get copyWith => _copyWith;
 
   RunStepCompletionUsage _copyWith({
     Object? completionTokens = sdkOmittedValue,
     Object? promptTokens = sdkOmittedValue,
     Object? totalTokens = sdkOmittedValue,
-  }) => RunStepCompletionUsage(
-    completionTokens: identical(completionTokens, sdkOmittedValue) ? this.completionTokens : completionTokens as int,
-    promptTokens: identical(promptTokens, sdkOmittedValue) ? this.promptTokens : promptTokens as int,
-    totalTokens: identical(totalTokens, sdkOmittedValue) ? this.totalTokens : totalTokens as int,
-  );
+  }) =>
+      RunStepCompletionUsage(
+        completionTokens: identical(completionTokens, sdkOmittedValue)
+            ? this.completionTokens
+            : completionTokens as int,
+        promptTokens: identical(promptTokens, sdkOmittedValue)
+            ? this.promptTokens
+            : promptTokens as int,
+        totalTokens: identical(totalTokens, sdkOmittedValue)
+            ? this.totalTokens
+            : totalTokens as int,
+      );
 
-  factory RunStepCompletionUsage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RunStepCompletionUsage(
-    completionTokens: sdkRequired<int>((json['completion_tokens'] as num?)?.toInt(), 'completion_tokens'),
-    promptTokens: sdkRequired<int>((json['prompt_tokens'] as num?)?.toInt(), 'prompt_tokens'),
-    totalTokens: sdkRequired<int>((json['total_tokens'] as num?)?.toInt(), 'total_tokens'),
-  ), json);
+  factory RunStepCompletionUsage.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RunStepCompletionUsage(
+            completionTokens: sdkRequired<int>(
+                (json['completion_tokens'] as num?)?.toInt(),
+                'completion_tokens'),
+            promptTokens: sdkRequired<int>(
+                (json['prompt_tokens'] as num?)?.toInt(), 'prompt_tokens'),
+            totalTokens: sdkRequired<int>(
+                (json['total_tokens'] as num?)?.toInt(), 'total_tokens'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'completion_tokens': completionTokens,
-    'prompt_tokens': promptTokens,
-    'total_tokens': totalTokens,
-  };
+        'completion_tokens': completionTokens,
+        'prompt_tokens': promptTokens,
+        'total_tokens': totalTokens,
+      };
 }

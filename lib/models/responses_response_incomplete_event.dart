@@ -11,12 +11,17 @@ part of 'responses_response.dart';
 class ResponseIncompleteEvent implements SdkJsonModel {
   /// The type of the event. Always `response.incomplete`.
   final ResponseIncompleteEventType type;
+
   /// The response that was incomplete.
   final Response response;
+
   /// The sequence number of this event.
   final int sequenceNumber;
 
-  const ResponseIncompleteEvent({required this.type, required this.response, required this.sequenceNumber});
+  const ResponseIncompleteEvent(
+      {required this.type,
+      required this.response,
+      required this.sequenceNumber});
 
   ResponseIncompleteEvent Function({
     ResponseIncompleteEventType type,
@@ -28,28 +33,43 @@ class ResponseIncompleteEvent implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? response = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
-  }) => ResponseIncompleteEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseIncompleteEventType,
-    response: identical(response, sdkOmittedValue) ? this.response : response as Response,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-  );
+  }) =>
+      ResponseIncompleteEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseIncompleteEventType,
+        response: identical(response, sdkOmittedValue)
+            ? this.response
+            : response as Response,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+      );
 
-  factory ResponseIncompleteEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ResponseIncompleteEvent(
-    type: sdkRequired<ResponseIncompleteEventType>(
-      json['type'] != null ? ResponseIncompleteEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    response: sdkRequired<Response>(
-      json['response'] != null ? Response.fromJson(json['response'] as Map<String, dynamic>) : null,
-      'response',
-    ),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-  ), json);
+  factory ResponseIncompleteEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseIncompleteEvent(
+            type: sdkRequired<ResponseIncompleteEventType>(
+              json['type'] != null
+                  ? ResponseIncompleteEventType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            response: sdkRequired<Response>(
+              json['response'] != null
+                  ? Response.fromJson(json['response'] as Map<String, dynamic>)
+                  : null,
+              'response',
+            ),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'response': response.toJson(),
-    'sequence_number': sequenceNumber,
-  };
+        'type': type.toJson(),
+        'response': response.toJson(),
+        'sequence_number': sequenceNumber,
+      };
 }

@@ -8,14 +8,18 @@ part of 'live_live_decision.dart';
 class LiveDecisionStoredInputItemParam implements SdkJsonModel {
   /// The ID of the stored Decision input item.
   final String id;
+
   /// Optional enumerated value serialized in the `type` wire field.
   final LiveDecisionStoredInputItemParamType? type;
+
   /// The message role. Always `user`.
   final LiveDecisionStoredInputItemParamRole role;
+
   /// Required API value serialized in the `content` wire field.
   final LiveDecisionStoredInputItemParamContent content;
 
-  const LiveDecisionStoredInputItemParam({required this.id, this.type, required this.role, required this.content});
+  const LiveDecisionStoredInputItemParam(
+      {required this.id, this.type, required this.role, required this.content});
 
   LiveDecisionStoredInputItemParam Function({
     String id,
@@ -29,32 +33,51 @@ class LiveDecisionStoredInputItemParam implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? role = sdkOmittedValue,
     Object? content = sdkOmittedValue,
-  }) => LiveDecisionStoredInputItemParam(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveDecisionStoredInputItemParamType?,
-    role: identical(role, sdkOmittedValue) ? this.role : role as LiveDecisionStoredInputItemParamRole,
-    content: identical(content, sdkOmittedValue) ? this.content : content as LiveDecisionStoredInputItemParamContent,
-  );
+  }) =>
+      LiveDecisionStoredInputItemParam(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveDecisionStoredInputItemParamType?,
+        role: identical(role, sdkOmittedValue)
+            ? this.role
+            : role as LiveDecisionStoredInputItemParamRole,
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as LiveDecisionStoredInputItemParamContent,
+      );
 
-  factory LiveDecisionStoredInputItemParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(LiveDecisionStoredInputItemParam(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    type: json['type'] != null ? LiveDecisionStoredInputItemParamType.fromJson(json['type'] as String) : null,
-    role: sdkRequired<LiveDecisionStoredInputItemParamRole>(
-      json['role'] != null ? LiveDecisionStoredInputItemParamRole.fromJson(json['role'] as String) : null,
-      'role',
-    ),
-    content: sdkRequired<LiveDecisionStoredInputItemParamContent>(
-      json['content'] != null ? LiveDecisionStoredInputItemParamContent.fromJson(json['content']) : null,
-      'content',
-    ),
-  ), json);
+  factory LiveDecisionStoredInputItemParam.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveDecisionStoredInputItemParam(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            type: json['type'] != null
+                ? LiveDecisionStoredInputItemParamType.fromJson(
+                    json['type'] as String)
+                : null,
+            role: sdkRequired<LiveDecisionStoredInputItemParamRole>(
+              json['role'] != null
+                  ? LiveDecisionStoredInputItemParamRole.fromJson(
+                      json['role'] as String)
+                  : null,
+              'role',
+            ),
+            content: sdkRequired<LiveDecisionStoredInputItemParamContent>(
+              json['content'] != null
+                  ? LiveDecisionStoredInputItemParamContent.fromJson(
+                      json['content'])
+                  : null,
+              'content',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    if (type case final value?) 'type': value.toJson(),
-    'role': role.toJson(),
-    'content': content.toJson(),
-  };
+        'id': id,
+        if (type case final value?) 'type': value.toJson(),
+        'role': role.toJson(),
+        'content': content.toJson(),
+      };
 }

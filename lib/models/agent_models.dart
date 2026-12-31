@@ -13,16 +13,20 @@ class AgentEnvironmentEvent implements SdkJsonModel {
 
   AgentEnvironmentEvent Function({String id}) get copyWith => _copyWith;
 
-  AgentEnvironmentEvent _copyWith({Object? id = sdkOmittedValue}) => AgentEnvironmentEvent(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-  );
+  AgentEnvironmentEvent _copyWith({Object? id = sdkOmittedValue}) =>
+      AgentEnvironmentEvent(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+      );
 
-  factory AgentEnvironmentEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AgentEnvironmentEvent(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-  ), json);
+  factory AgentEnvironmentEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentEnvironmentEvent(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-  };
+        'id': id,
+      };
 }

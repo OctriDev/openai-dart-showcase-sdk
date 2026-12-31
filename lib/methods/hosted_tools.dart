@@ -12,25 +12,29 @@ import '../types.dart';
 /// Returns hosted tool permissions for a project.
 ///
 /// [projectId] The ID of the project.
-Future<ProjectHostedToolPermissions> retrieveProjectHostedToolPermissions(ClientConfig config,
-    {required String projectId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ProjectHostedToolPermissions>('GET',
+Future<ProjectHostedToolPermissions> retrieveProjectHostedToolPermissions(
+    ClientConfig config,
+    {required String projectId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ProjectHostedToolPermissions>(
+          'GET',
           '/organization/projects'
-'/${SdkUtils.pathSegment('project_id', projectId)}'
-'/hosted_tool_permissions',
+              '/${SdkUtils.pathSegment('project_id', projectId)}'
+              '/hosted_tool_permissions',
           config: config,
           operationId: 'retrieveProjectHostedToolPermissions',
-          fromJsonRaw: (value) => ProjectHostedToolPermissions.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ProjectHostedToolPermissions.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '403': (value) =>
+            PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Updates the hosted tool permissions for a project. Supply settings for the tools you want to change using
 /// `file_search`, `web_search`, `image_generation`, `mcp`, or `code_interpreter`. The response returns the project's
@@ -44,19 +48,20 @@ Future<ProjectHostedToolPermissions> retrieveProjectHostedToolPermissions(Client
 /// [imageGeneration] The image generation permission update.
 /// [mcp] The MCP permission update.
 /// [codeInterpreter] The code interpreter permission update.
-Future<ProjectHostedToolPermissions>
-    updateProjectHostedToolPermissions(ClientConfig config,
-        {required String projectId,
-        HostedToolPermissionUpdate? fileSearch,
-        HostedToolPermissionUpdate? webSearch,
-        HostedToolPermissionUpdate? imageGeneration,
-        HostedToolPermissionUpdate? mcp,
-        HostedToolPermissionUpdate? codeInterpreter,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ProjectHostedToolPermissions>('POST',
+Future<ProjectHostedToolPermissions> updateProjectHostedToolPermissions(
+    ClientConfig config,
+    {required String projectId,
+    HostedToolPermissionUpdate? fileSearch,
+    HostedToolPermissionUpdate? webSearch,
+    HostedToolPermissionUpdate? imageGeneration,
+    HostedToolPermissionUpdate? mcp,
+    HostedToolPermissionUpdate? codeInterpreter,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ProjectHostedToolPermissions>(
+          'POST',
           '/organization/projects'
-'/${SdkUtils.pathSegment('project_id', projectId)}'
-'/hosted_tool_permissions',
+              '/${SdkUtils.pathSegment('project_id', projectId)}'
+              '/hosted_tool_permissions',
           config: config,
           body: {
             'file_search': SdkUtils.optional(fileSearch),
@@ -66,14 +71,20 @@ Future<ProjectHostedToolPermissions>
             'code_interpreter': SdkUtils.optional(codeInterpreter)
           },
           operationId: 'updateProjectHostedToolPermissions',
-          fromJsonRaw: (value) => ProjectHostedToolPermissions.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ProjectHostedToolPermissions.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }

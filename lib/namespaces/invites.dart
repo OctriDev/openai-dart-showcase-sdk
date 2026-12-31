@@ -6,6 +6,7 @@ part of '../open_ai.dart';
 class InvitesNamespace {
   final ClientConfig _config;
   InvitesNamespace(ClientConfig config) : _config = config;
+
   /// Lists organization invites and their status, role, and project access details. Use `limit` to control the number
   /// of results and `after` to continue from an invite ID. The response includes `has_more` and cursor IDs to help you
   /// paginate.
@@ -13,7 +14,8 @@ class InvitesNamespace {
   /// Returns a list of invites in the organization.
   Future<InviteListResponse> list(
       {int? limit, String? after, RequestOptions? requestOptions}) async {
-    return invites_methods.listInvites(_config, limit: limit, after: after, requestOptions: requestOptions);
+    return invites_methods.listInvites(_config,
+        limit: limit, after: after, requestOptions: requestOptions);
   }
 
   /// Lists organization invites and their status, role, and project access details. Use `limit` to control the number
@@ -21,8 +23,10 @@ class InvitesNamespace {
   /// paginate.
   ///
   /// Returns a list of invites in the organization.
-  Stream<Invite> listPaginated({int? limit, String? after, RequestOptions? requestOptions}) async* {
-    yield* invites_methods.listInvitesPaginated(_config, limit: limit, after: after, requestOptions: requestOptions);
+  Stream<Invite> listPaginated(
+      {int? limit, String? after, RequestOptions? requestOptions}) async* {
+    yield* invites_methods.listInvitesPaginated(_config,
+        limit: limit, after: after, requestOptions: requestOptions);
   }
 
   /// Create an invite for a user to the organization. The invite must be accepted by the user before they have access
@@ -47,13 +51,14 @@ class InvitesNamespace {
   /// Retrieves an invite.
   Future<Invite> retrieve(
       {required String inviteId, RequestOptions? requestOptions}) async {
-    return invites_methods.retrieveInvite(_config, inviteId: inviteId, requestOptions: requestOptions);
+    return invites_methods.retrieveInvite(_config,
+        inviteId: inviteId, requestOptions: requestOptions);
   }
 
   /// Delete an invite. If the invite has already been accepted, it cannot be deleted.
   Future<InviteDeleteResponse> delete(
       {required String inviteId, RequestOptions? requestOptions}) async {
-    return invites_methods.deleteInvite(_config, inviteId: inviteId, requestOptions: requestOptions);
+    return invites_methods.deleteInvite(_config,
+        inviteId: inviteId, requestOptions: requestOptions);
   }
-
 }

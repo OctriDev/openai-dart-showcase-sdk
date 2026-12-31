@@ -8,75 +8,106 @@ part of 'decisions_choice.dart';
 class ChoiceOptionParam implements SdkJsonModel {
   /// Choice values are typed: a string and a boolean with the same text are distinct.
   final ChoiceValueParam value;
+
   /// Optional `string` value serialized in the `description` wire field.
   final String? description;
 
   const ChoiceOptionParam({required this.value, this.description});
 
-  ChoiceOptionParam Function({ChoiceValueParam value, String? description}) get copyWith => _copyWith;
+  ChoiceOptionParam Function({ChoiceValueParam value, String? description})
+      get copyWith => _copyWith;
 
   ChoiceOptionParam _copyWith({
     Object? value = sdkOmittedValue,
     Object? description = sdkOmittedValue,
-  }) => ChoiceOptionParam(
-    value: identical(value, sdkOmittedValue) ? this.value : value as ChoiceValueParam,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-  );
+  }) =>
+      ChoiceOptionParam(
+        value: identical(value, sdkOmittedValue)
+            ? this.value
+            : value as ChoiceValueParam,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+      );
 
-  factory ChoiceOptionParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ChoiceOptionParam(
-    value: sdkRequired<ChoiceValueParam>(
-      json['value'] != null ? ChoiceValueParam.fromJson(json['value']) : null,
-      'value',
-    ),
-    description: json['description'] as String?,
-  ), json);
+  factory ChoiceOptionParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ChoiceOptionParam(
+            value: sdkRequired<ChoiceValueParam>(
+              json['value'] != null
+                  ? ChoiceValueParam.fromJson(json['value'])
+                  : null,
+              'value',
+            ),
+            description: json['description'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'value': value.toJson(),
-    if (description case final value?) 'description': value,
-  };
+        'value': value.toJson(),
+        if (description case final value?) 'description': value,
+      };
 }
 
 /// Typed representation of the `ChoiceProbabilityResource` API schema.
 class ChoiceProbabilityResource implements SdkJsonModel {
   /// Choice values are typed: a string and a boolean with the same text are distinct.
   final ChoiceValueResource value;
+
   /// Required `number` value serialized in the `probability` wire field.
   final double probability;
 
-  const ChoiceProbabilityResource({required this.value, required this.probability});
+  const ChoiceProbabilityResource(
+      {required this.value, required this.probability});
 
-  ChoiceProbabilityResource Function({ChoiceValueResource value, double probability}) get copyWith => _copyWith;
+  ChoiceProbabilityResource Function(
+      {ChoiceValueResource value,
+      double probability}) get copyWith => _copyWith;
 
   ChoiceProbabilityResource _copyWith({
     Object? value = sdkOmittedValue,
     Object? probability = sdkOmittedValue,
-  }) => ChoiceProbabilityResource(
-    value: identical(value, sdkOmittedValue) ? this.value : value as ChoiceValueResource,
-    probability: identical(probability, sdkOmittedValue) ? this.probability : probability as double,
-  );
+  }) =>
+      ChoiceProbabilityResource(
+        value: identical(value, sdkOmittedValue)
+            ? this.value
+            : value as ChoiceValueResource,
+        probability: identical(probability, sdkOmittedValue)
+            ? this.probability
+            : probability as double,
+      );
 
-  factory ChoiceProbabilityResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ChoiceProbabilityResource(
-    value: sdkRequired<ChoiceValueResource>(
-      json['value'] != null ? ChoiceValueResource.fromJson(json['value']) : null,
-      'value',
-    ),
-    probability: sdkRequired<double>((json['probability'] as num?)?.toDouble(), 'probability'),
-  ), json);
+  factory ChoiceProbabilityResource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ChoiceProbabilityResource(
+            value: sdkRequired<ChoiceValueResource>(
+              json['value'] != null
+                  ? ChoiceValueResource.fromJson(json['value'])
+                  : null,
+              'value',
+            ),
+            probability: sdkRequired<double>(
+                (json['probability'] as num?)?.toDouble(), 'probability'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'value': value.toJson(),
-    'probability': probability,
-  };
+        'value': value.toJson(),
+        'probability': probability,
+      };
 }
 
 sealed class ChoiceValueParam extends SdkUnion {
   const ChoiceValueParam();
   factory ChoiceValueParam.fromJson(Object? json) {
-    if (json is String) { return ChoiceValueParamString(json); }
-    if (json is bool) { return ChoiceValueParamBool(json); }
+    if (json is String) {
+      return ChoiceValueParamString(json);
+    }
+    if (json is bool) {
+      return ChoiceValueParamBool(json);
+    }
     throw FormatException("No variant matched for ChoiceValueParam");
   }
 }
@@ -84,20 +115,26 @@ sealed class ChoiceValueParam extends SdkUnion {
 final class ChoiceValueParamString extends ChoiceValueParam {
   final String value;
   const ChoiceValueParamString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class ChoiceValueParamBool extends ChoiceValueParam {
   final bool value;
   const ChoiceValueParamBool(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class ChoiceValueResource extends SdkUnion {
   const ChoiceValueResource();
   factory ChoiceValueResource.fromJson(Object? json) {
-    if (json is String) { return ChoiceValueResourceString(json); }
-    if (json is bool) { return ChoiceValueResourceBool(json); }
+    if (json is String) {
+      return ChoiceValueResourceString(json);
+    }
+    if (json is bool) {
+      return ChoiceValueResourceBool(json);
+    }
     throw FormatException("No variant matched for ChoiceValueResource");
   }
 }
@@ -105,11 +142,13 @@ sealed class ChoiceValueResource extends SdkUnion {
 final class ChoiceValueResourceString extends ChoiceValueResource {
   final String value;
   const ChoiceValueResourceString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class ChoiceValueResourceBool extends ChoiceValueResource {
   final bool value;
   const ChoiceValueResourceBool(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

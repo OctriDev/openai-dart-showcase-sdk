@@ -8,12 +8,16 @@ part of 'shared_group.dart';
 class Group implements SdkJsonModel {
   /// Always `group`.
   final GroupObject object;
+
   /// Identifier for the group.
   final String id;
+
   /// Display name of the group.
   final String name;
+
   /// Unix timestamp (in seconds) when the group was created.
   final int createdAt;
+
   /// Whether the group is managed through SCIM.
   final bool scimManaged;
 
@@ -39,74 +43,107 @@ class Group implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? scimManaged = sdkOmittedValue,
-  }) => Group(
-    object: identical(object, sdkOmittedValue) ? this.object : object as GroupObject,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int,
-    scimManaged: identical(scimManaged, sdkOmittedValue) ? this.scimManaged : scimManaged as bool,
-  );
+  }) =>
+      Group(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as GroupObject,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int,
+        scimManaged: identical(scimManaged, sdkOmittedValue)
+            ? this.scimManaged
+            : scimManaged as bool,
+      );
 
-  factory Group.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Group(
-    object: sdkRequired<GroupObject>(
-      json['object'] != null ? GroupObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    createdAt: sdkRequired<int>((json['created_at'] as num?)?.toInt(), 'created_at'),
-    scimManaged: sdkRequired<bool>(json['scim_managed'] as bool?, 'scim_managed'),
-  ), json);
+  factory Group.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Group(
+        object: sdkRequired<GroupObject>(
+          json['object'] != null
+              ? GroupObject.fromJson(json['object'] as String)
+              : null,
+          'object',
+        ),
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        createdAt: sdkRequired<int>(
+            (json['created_at'] as num?)?.toInt(), 'created_at'),
+        scimManaged:
+            sdkRequired<bool>(json['scim_managed'] as bool?, 'scim_managed'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'id': id,
-    'name': name,
-    'created_at': createdAt,
-    'scim_managed': scimManaged,
-  };
+        'object': object.toJson(),
+        'id': id,
+        'name': name,
+        'created_at': createdAt,
+        'scim_managed': scimManaged,
+      };
 }
 
 /// Role assignment linking a group to a role.
 class GroupRoleAssignment implements SdkJsonModel {
   /// Always `group.role`.
   final GroupRoleAssignmentObject object;
+
   /// Summary information about a group returned in role assignment responses.
   final Group group;
+
   /// Details about a role that can be assigned through the public Roles API.
   final Role role;
 
-  const GroupRoleAssignment({required this.object, required this.group, required this.role});
+  const GroupRoleAssignment(
+      {required this.object, required this.group, required this.role});
 
-  GroupRoleAssignment Function({GroupRoleAssignmentObject object, Group group, Role role}) get copyWith => _copyWith;
+  GroupRoleAssignment Function(
+      {GroupRoleAssignmentObject object,
+      Group group,
+      Role role}) get copyWith => _copyWith;
 
   GroupRoleAssignment _copyWith({
     Object? object = sdkOmittedValue,
     Object? group = sdkOmittedValue,
     Object? role = sdkOmittedValue,
-  }) => GroupRoleAssignment(
-    object: identical(object, sdkOmittedValue) ? this.object : object as GroupRoleAssignmentObject,
-    group: identical(group, sdkOmittedValue) ? this.group : group as Group,
-    role: identical(role, sdkOmittedValue) ? this.role : role as Role,
-  );
+  }) =>
+      GroupRoleAssignment(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as GroupRoleAssignmentObject,
+        group: identical(group, sdkOmittedValue) ? this.group : group as Group,
+        role: identical(role, sdkOmittedValue) ? this.role : role as Role,
+      );
 
-  factory GroupRoleAssignment.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GroupRoleAssignment(
-    object: sdkRequired<GroupRoleAssignmentObject>(
-      json['object'] != null ? GroupRoleAssignmentObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    group: sdkRequired<Group>(
-      json['group'] != null ? Group.fromJson(json['group'] as Map<String, dynamic>) : null,
-      'group',
-    ),
-    role: sdkRequired<Role>(json['role'] != null ? Role.fromJson(json['role'] as Map<String, dynamic>) : null, 'role'),
-  ), json);
+  factory GroupRoleAssignment.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GroupRoleAssignment(
+            object: sdkRequired<GroupRoleAssignmentObject>(
+              json['object'] != null
+                  ? GroupRoleAssignmentObject.fromJson(json['object'] as String)
+                  : null,
+              'object',
+            ),
+            group: sdkRequired<Group>(
+              json['group'] != null
+                  ? Group.fromJson(json['group'] as Map<String, dynamic>)
+                  : null,
+              'group',
+            ),
+            role: sdkRequired<Role>(
+                json['role'] != null
+                    ? Role.fromJson(json['role'] as Map<String, dynamic>)
+                    : null,
+                'role'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'group': group.toJson(),
-    'role': role.toJson(),
-  };
+        'object': object.toJson(),
+        'group': group.toJson(),
+        'role': role.toJson(),
+      };
 }

@@ -8,12 +8,15 @@ part of 'agents_hosted.dart';
 class HostedTemplateFileResourceFileId implements SdkJsonModel {
   /// The type of the object. Always `file_id`.
   final HostedTemplateFileResourceFileIdType type;
+
   /// The ID of the uploaded file.
   final String fileId;
+
   /// The file's absolute path inside the environment.
   final String path;
 
-  const HostedTemplateFileResourceFileId({required this.type, required this.fileId, required this.path});
+  const HostedTemplateFileResourceFileId(
+      {required this.type, required this.fileId, required this.path});
 
   HostedTemplateFileResourceFileId Function({
     HostedTemplateFileResourceFileIdType type,
@@ -25,26 +28,36 @@ class HostedTemplateFileResourceFileId implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? fileId = sdkOmittedValue,
     Object? path = sdkOmittedValue,
-  }) => HostedTemplateFileResourceFileId(
-    type: identical(type, sdkOmittedValue) ? this.type : type as HostedTemplateFileResourceFileIdType,
-    fileId: identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String,
-    path: identical(path, sdkOmittedValue) ? this.path : path as String,
-  );
+  }) =>
+      HostedTemplateFileResourceFileId(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as HostedTemplateFileResourceFileIdType,
+        fileId:
+            identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String,
+        path: identical(path, sdkOmittedValue) ? this.path : path as String,
+      );
 
-  factory HostedTemplateFileResourceFileId.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(HostedTemplateFileResourceFileId(
-    type: sdkRequired<HostedTemplateFileResourceFileIdType>(
-      json['type'] != null ? HostedTemplateFileResourceFileIdType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    fileId: sdkRequired<String>(json['file_id'] as String?, 'file_id'),
-    path: sdkRequired<String>(json['path'] as String?, 'path'),
-  ), json);
+  factory HostedTemplateFileResourceFileId.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          HostedTemplateFileResourceFileId(
+            type: sdkRequired<HostedTemplateFileResourceFileIdType>(
+              json['type'] != null
+                  ? HostedTemplateFileResourceFileIdType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            fileId: sdkRequired<String>(json['file_id'] as String?, 'file_id'),
+            path: sdkRequired<String>(json['path'] as String?, 'path'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'file_id': fileId,
-    'path': path,
-  };
+        'type': type.toJson(),
+        'file_id': fileId,
+        'path': path,
+      };
 }

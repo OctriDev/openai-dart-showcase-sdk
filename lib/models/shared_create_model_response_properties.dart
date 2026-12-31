@@ -12,27 +12,35 @@ class CreateModelResponseProperties implements SdkJsonModel {
   /// Keys are strings with a maximum length of 64 characters. Values are strings
   /// with a maximum length of 512 characters.
   final Map<String, dynamic>? metadata;
+
   /// An integer between 0 and 20 specifying the maximum number of most likely
   /// tokens to return at each token position, each with an associated log
   /// probability. In some cases, the number of returned tokens may be fewer than
   /// requested.
   final int? topLogprobs;
+
   /// Optional API value serialized in the `temperature` wire field.
   final double? temperature;
+
   /// Optional API value serialized in the `top_p` wire field.
   final double? topP;
+
   /// This field is being replaced by `safety_identifier` and `prompt_cache_key`. Use `prompt_cache_key` instead to
   /// maintain caching optimizations.
   /// A stable identifier for your end-users.
   /// Used to boost cache hit rates by better bucketing similar requests and to help OpenAI detect and prevent abuse.
   /// [Learn more](https://developers.openai.com/api/docs/guides/safety-best-practices#implement-safety-identifiers).
   final String? user;
+
   /// Optional API value serialized in the `safety_identifier` wire field.
   final String? safetyIdentifier;
+
   /// Optional `string` value serialized in the `prompt_cache_key` wire field.
   final String? promptCacheKey;
+
   /// Optional API value serialized in the `prompt_cache_retention` wire field.
   final ModelResponsePropertiesPromptCacheRetentionPreset? promptCacheRetention;
+
   /// Options for prompt caching. Supported for `gpt-5.6` and later models. By default, OpenAI automatically chooses one
   /// implicit cache breakpoint. You can add explicit breakpoints to content blocks with `prompt_cache_breakpoint`. Each
   /// request can write up to four breakpoints. For cache matching, OpenAI considers up to the latest 80 breakpoints in
@@ -40,6 +48,7 @@ class CreateModelResponseProperties implements SdkJsonModel {
   /// breakpoint. The `ttl` defaults to `30m`, which is currently the only supported value. See the [prompt caching
   /// guide](https://developers.openai.com/api/docs/guides/prompt-caching) for current details.
   final PromptCacheOptionsParam? promptCacheOptions;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -78,68 +87,91 @@ class CreateModelResponseProperties implements SdkJsonModel {
     Object? promptCacheKey = sdkOmittedValue,
     Object? promptCacheRetention = sdkOmittedValue,
     Object? promptCacheOptions = sdkOmittedValue,
-  }) => CreateModelResponseProperties(
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as Map<String, dynamic>?,
-    topLogprobs: identical(topLogprobs, sdkOmittedValue) ? this.topLogprobs : topLogprobs as int?,
-    temperature: identical(temperature, sdkOmittedValue) ? this.temperature : temperature as double?,
-    topP: identical(topP, sdkOmittedValue) ? this.topP : topP as double?,
-    user: identical(user, sdkOmittedValue) ? this.user : user as String?,
-    safetyIdentifier: identical(
-      safetyIdentifier,
-      sdkOmittedValue,
-    ) ? this.safetyIdentifier : safetyIdentifier as String?,
-    promptCacheKey: identical(promptCacheKey, sdkOmittedValue) ? this.promptCacheKey : promptCacheKey as String?,
-    promptCacheRetention: identical(
-      promptCacheRetention,
-      sdkOmittedValue,
-    ) ? this.promptCacheRetention : promptCacheRetention as ModelResponsePropertiesPromptCacheRetentionPreset?,
-    promptCacheOptions: identical(
-      promptCacheOptions,
-      sdkOmittedValue,
-    ) ? this.promptCacheOptions : promptCacheOptions as PromptCacheOptionsParam?,
-    clear: clear,
-  );
+  }) =>
+      CreateModelResponseProperties(
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as Map<String, dynamic>?,
+        topLogprobs: identical(topLogprobs, sdkOmittedValue)
+            ? this.topLogprobs
+            : topLogprobs as int?,
+        temperature: identical(temperature, sdkOmittedValue)
+            ? this.temperature
+            : temperature as double?,
+        topP: identical(topP, sdkOmittedValue) ? this.topP : topP as double?,
+        user: identical(user, sdkOmittedValue) ? this.user : user as String?,
+        safetyIdentifier: identical(
+          safetyIdentifier,
+          sdkOmittedValue,
+        )
+            ? this.safetyIdentifier
+            : safetyIdentifier as String?,
+        promptCacheKey: identical(promptCacheKey, sdkOmittedValue)
+            ? this.promptCacheKey
+            : promptCacheKey as String?,
+        promptCacheRetention: identical(
+          promptCacheRetention,
+          sdkOmittedValue,
+        )
+            ? this.promptCacheRetention
+            : promptCacheRetention
+                as ModelResponsePropertiesPromptCacheRetentionPreset?,
+        promptCacheOptions: identical(
+          promptCacheOptions,
+          sdkOmittedValue,
+        )
+            ? this.promptCacheOptions
+            : promptCacheOptions as PromptCacheOptionsParam?,
+        clear: clear,
+      );
 
   factory CreateModelResponseProperties.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateModelResponseProperties(
-    metadata: json['metadata'] == null ? null : json['metadata'] as Map<String, dynamic>,
-    topLogprobs: (json['top_logprobs'] as num?)?.toInt(),
-    temperature: (json['temperature'] as num?)?.toDouble(),
-    topP: (json['top_p'] as num?)?.toDouble(),
-    user: json['user'] as String?,
-    safetyIdentifier: json['safety_identifier'] as String?,
-    promptCacheKey: json['prompt_cache_key'] as String?,
-    promptCacheRetention: json['prompt_cache_retention'] != null
-      ? ModelResponsePropertiesPromptCacheRetentionPreset.fromJson(
-      json['prompt_cache_retention'] as String
-    ) : null,
-    promptCacheOptions: json['prompt_cache_options'] != null ? PromptCacheOptionsParam.fromJson(
-      json['prompt_cache_options'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+      sdkKeepRawJson(
+          CreateModelResponseProperties(
+            metadata: json['metadata'] == null
+                ? null
+                : json['metadata'] as Map<String, dynamic>,
+            topLogprobs: (json['top_logprobs'] as num?)?.toInt(),
+            temperature: (json['temperature'] as num?)?.toDouble(),
+            topP: (json['top_p'] as num?)?.toDouble(),
+            user: json['user'] as String?,
+            safetyIdentifier: json['safety_identifier'] as String?,
+            promptCacheKey: json['prompt_cache_key'] as String?,
+            promptCacheRetention: json['prompt_cache_retention'] != null
+                ? ModelResponsePropertiesPromptCacheRetentionPreset.fromJson(
+                    json['prompt_cache_retention'] as String)
+                : null,
+            promptCacheOptions: json['prompt_cache_options'] != null
+                ? PromptCacheOptionsParam.fromJson(
+                    json['prompt_cache_options'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(
-      clear,
-      const {
-        'metadata',
-        'temperature',
-        'top_p',
-        'user',
-        'safety_identifier',
-        'prompt_cache_key',
-        'prompt_cache_retention',
-      },
-    ),
-    if (metadata case final value?) 'metadata': value,
-    if (topLogprobs case final value?) 'top_logprobs': value,
-    if (temperature case final value?) 'temperature': value,
-    if (topP case final value?) 'top_p': value,
-    if (user case final value?) 'user': value,
-    if (safetyIdentifier case final value?) 'safety_identifier': value,
-    if (promptCacheKey case final value?) 'prompt_cache_key': value,
-    if (promptCacheRetention case final value?) 'prompt_cache_retention': value.toJson(),
-    if (promptCacheOptions case final value?) 'prompt_cache_options': value.toJson(),
-  };
+        ...sdkClearedFields(
+          clear,
+          const {
+            'metadata',
+            'temperature',
+            'top_p',
+            'user',
+            'safety_identifier',
+            'prompt_cache_key',
+            'prompt_cache_retention',
+          },
+        ),
+        if (metadata case final value?) 'metadata': value,
+        if (topLogprobs case final value?) 'top_logprobs': value,
+        if (temperature case final value?) 'temperature': value,
+        if (topP case final value?) 'top_p': value,
+        if (user case final value?) 'user': value,
+        if (safetyIdentifier case final value?) 'safety_identifier': value,
+        if (promptCacheKey case final value?) 'prompt_cache_key': value,
+        if (promptCacheRetention case final value?)
+          'prompt_cache_retention': value.toJson(),
+        if (promptCacheOptions case final value?)
+          'prompt_cache_options': value.toJson(),
+      };
 }

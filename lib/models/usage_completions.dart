@@ -5,12 +5,12 @@ part of 'usage.dart';
 
 // usage domain models
 final class UsageCompletionsBucketWidth {
-
   final String value;
 
   const UsageCompletionsBucketWidth._(this.value);
 
-  factory UsageCompletionsBucketWidth.fromJson(String value) => UsageCompletionsBucketWidth._(value);
+  factory UsageCompletionsBucketWidth.fromJson(String value) =>
+      UsageCompletionsBucketWidth._(value);
 
   static const v1m = UsageCompletionsBucketWidth._('1m');
   static const v1h = UsageCompletionsBucketWidth._('1h');
@@ -18,21 +18,24 @@ final class UsageCompletionsBucketWidth {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UsageCompletionsBucketWidth && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UsageCompletionsBucketWidth && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class UsageCompletionsGroupBy {
-
   final String value;
 
   const UsageCompletionsGroupBy._(this.value);
 
-  factory UsageCompletionsGroupBy.fromJson(String value) => UsageCompletionsGroupBy._(value);
+  factory UsageCompletionsGroupBy.fromJson(String value) =>
+      UsageCompletionsGroupBy._(value);
 
   static const projectId = UsageCompletionsGroupBy._('project_id');
   static const userId = UsageCompletionsGroupBy._('user_id');
@@ -44,10 +47,13 @@ final class UsageCompletionsGroupBy {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UsageCompletionsGroupBy && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UsageCompletionsGroupBy && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

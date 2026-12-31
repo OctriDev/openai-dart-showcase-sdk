@@ -10,14 +10,17 @@ enum LiveInputAudioAppendEventType {
 
   static LiveInputAudioAppendEventType fromJson(String value) {
     switch (value) {
-      case 'session.input_audio.append': return LiveInputAudioAppendEventType.sessionInputAudioAppend;
-      default: throw ArgumentError('Unknown LiveInputAudioAppendEventType: $value');
+      case 'session.input_audio.append':
+        return LiveInputAudioAppendEventType.sessionInputAudioAppend;
+      default:
+        throw ArgumentError('Unknown LiveInputAudioAppendEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveInputAudioAppendEventType.sessionInputAudioAppend: return 'session.input_audio.append';
+      case LiveInputAudioAppendEventType.sessionInputAudioAppend:
+        return 'session.input_audio.append';
     }
   }
 
@@ -31,14 +34,17 @@ enum LiveInputAudioMutedType {
 
   static LiveInputAudioMutedType fromJson(String value) {
     switch (value) {
-      case 'session.input_audio.muted': return LiveInputAudioMutedType.sessionInputAudioMuted;
-      default: throw ArgumentError('Unknown LiveInputAudioMutedType: $value');
+      case 'session.input_audio.muted':
+        return LiveInputAudioMutedType.sessionInputAudioMuted;
+      default:
+        throw ArgumentError('Unknown LiveInputAudioMutedType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveInputAudioMutedType.sessionInputAudioMuted: return 'session.input_audio.muted';
+      case LiveInputAudioMutedType.sessionInputAudioMuted:
+        return 'session.input_audio.muted';
     }
   }
 
@@ -52,14 +58,17 @@ enum LiveInputAudioMuteParamType {
 
   static LiveInputAudioMuteParamType fromJson(String value) {
     switch (value) {
-      case 'session.input_audio.mute': return LiveInputAudioMuteParamType.sessionInputAudioMute;
-      default: throw ArgumentError('Unknown LiveInputAudioMuteParamType: $value');
+      case 'session.input_audio.mute':
+        return LiveInputAudioMuteParamType.sessionInputAudioMute;
+      default:
+        throw ArgumentError('Unknown LiveInputAudioMuteParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveInputAudioMuteParamType.sessionInputAudioMute: return 'session.input_audio.mute';
+      case LiveInputAudioMuteParamType.sessionInputAudioMute:
+        return 'session.input_audio.mute';
     }
   }
 
@@ -73,14 +82,17 @@ enum LiveInputAudioUnmutedType {
 
   static LiveInputAudioUnmutedType fromJson(String value) {
     switch (value) {
-      case 'session.input_audio.unmuted': return LiveInputAudioUnmutedType.sessionInputAudioUnmuted;
-      default: throw ArgumentError('Unknown LiveInputAudioUnmutedType: $value');
+      case 'session.input_audio.unmuted':
+        return LiveInputAudioUnmutedType.sessionInputAudioUnmuted;
+      default:
+        throw ArgumentError('Unknown LiveInputAudioUnmutedType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveInputAudioUnmutedType.sessionInputAudioUnmuted: return 'session.input_audio.unmuted';
+      case LiveInputAudioUnmutedType.sessionInputAudioUnmuted:
+        return 'session.input_audio.unmuted';
     }
   }
 
@@ -94,14 +106,17 @@ enum LiveInputAudioUnmuteParamType {
 
   static LiveInputAudioUnmuteParamType fromJson(String value) {
     switch (value) {
-      case 'session.input_audio.unmute': return LiveInputAudioUnmuteParamType.sessionInputAudioUnmute;
-      default: throw ArgumentError('Unknown LiveInputAudioUnmuteParamType: $value');
+      case 'session.input_audio.unmute':
+        return LiveInputAudioUnmuteParamType.sessionInputAudioUnmute;
+      default:
+        throw ArgumentError('Unknown LiveInputAudioUnmuteParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveInputAudioUnmuteParamType.sessionInputAudioUnmute: return 'session.input_audio.unmute';
+      case LiveInputAudioUnmuteParamType.sessionInputAudioUnmute:
+        return 'session.input_audio.unmute';
     }
   }
 
@@ -115,14 +130,17 @@ enum LiveInputTranscriptDeltaType {
 
   static LiveInputTranscriptDeltaType fromJson(String value) {
     switch (value) {
-      case 'session.input_transcript.delta': return LiveInputTranscriptDeltaType.sessionInputTranscriptDelta;
-      default: throw ArgumentError('Unknown LiveInputTranscriptDeltaType: $value');
+      case 'session.input_transcript.delta':
+        return LiveInputTranscriptDeltaType.sessionInputTranscriptDelta;
+      default:
+        throw ArgumentError('Unknown LiveInputTranscriptDeltaType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveInputTranscriptDeltaType.sessionInputTranscriptDelta: return 'session.input_transcript.delta';
+      case LiveInputTranscriptDeltaType.sessionInputTranscriptDelta:
+        return 'session.input_transcript.delta';
     }
   }
 
@@ -136,14 +154,17 @@ enum LiveInstructionsAppendedType {
 
   static LiveInstructionsAppendedType fromJson(String value) {
     switch (value) {
-      case 'session.instructions.appended': return LiveInstructionsAppendedType.sessionInstructionsAppended;
-      default: throw ArgumentError('Unknown LiveInstructionsAppendedType: $value');
+      case 'session.instructions.appended':
+        return LiveInstructionsAppendedType.sessionInstructionsAppended;
+      default:
+        throw ArgumentError('Unknown LiveInstructionsAppendedType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveInstructionsAppendedType.sessionInstructionsAppended: return 'session.instructions.appended';
+      case LiveInstructionsAppendedType.sessionInstructionsAppended:
+        return 'session.instructions.appended';
     }
   }
 
@@ -157,14 +178,17 @@ enum LiveInstructionsAppendParamType {
 
   static LiveInstructionsAppendParamType fromJson(String value) {
     switch (value) {
-      case 'session.instructions.append': return LiveInstructionsAppendParamType.sessionInstructionsAppend;
-      default: throw ArgumentError('Unknown LiveInstructionsAppendParamType: $value');
+      case 'session.instructions.append':
+        return LiveInstructionsAppendParamType.sessionInstructionsAppend;
+      default:
+        throw ArgumentError('Unknown LiveInstructionsAppendParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveInstructionsAppendParamType.sessionInstructionsAppend: return 'session.instructions.append';
+      case LiveInstructionsAppendParamType.sessionInstructionsAppend:
+        return 'session.instructions.append';
     }
   }
 
@@ -178,14 +202,17 @@ enum LiveLocalEnvironmentParamType {
 
   static LiveLocalEnvironmentParamType fromJson(String value) {
     switch (value) {
-      case 'local': return LiveLocalEnvironmentParamType.local;
-      default: throw ArgumentError('Unknown LiveLocalEnvironmentParamType: $value');
+      case 'local':
+        return LiveLocalEnvironmentParamType.local;
+      default:
+        throw ArgumentError('Unknown LiveLocalEnvironmentParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveLocalEnvironmentParamType.local: return 'local';
+      case LiveLocalEnvironmentParamType.local:
+        return 'local';
     }
   }
 
@@ -199,14 +226,17 @@ enum LiveMCPToolChoiceParamType {
 
   static LiveMCPToolChoiceParamType fromJson(String value) {
     switch (value) {
-      case 'mcp': return LiveMCPToolChoiceParamType.mcp;
-      default: throw ArgumentError('Unknown LiveMCPToolChoiceParamType: $value');
+      case 'mcp':
+        return LiveMCPToolChoiceParamType.mcp;
+      default:
+        throw ArgumentError('Unknown LiveMCPToolChoiceParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveMCPToolChoiceParamType.mcp: return 'mcp';
+      case LiveMCPToolChoiceParamType.mcp:
+        return 'mcp';
     }
   }
 
@@ -220,14 +250,17 @@ enum LiveMCPToolInputParamType {
 
   static LiveMCPToolInputParamType fromJson(String value) {
     switch (value) {
-      case 'mcp': return LiveMCPToolInputParamType.mcp;
-      default: throw ArgumentError('Unknown LiveMCPToolInputParamType: $value');
+      case 'mcp':
+        return LiveMCPToolInputParamType.mcp;
+      default:
+        throw ArgumentError('Unknown LiveMCPToolInputParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveMCPToolInputParamType.mcp: return 'mcp';
+      case LiveMCPToolInputParamType.mcp:
+        return 'mcp';
     }
   }
 
@@ -241,14 +274,17 @@ enum LiveNamespaceToolInputParamType {
 
   static LiveNamespaceToolInputParamType fromJson(String value) {
     switch (value) {
-      case 'namespace': return LiveNamespaceToolInputParamType.namespace;
-      default: throw ArgumentError('Unknown LiveNamespaceToolInputParamType: $value');
+      case 'namespace':
+        return LiveNamespaceToolInputParamType.namespace;
+      default:
+        throw ArgumentError('Unknown LiveNamespaceToolInputParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveNamespaceToolInputParamType.namespace: return 'namespace';
+      case LiveNamespaceToolInputParamType.namespace:
+        return 'namespace';
     }
   }
 
@@ -262,14 +298,17 @@ enum LiveOutputAudioDeltaType {
 
   static LiveOutputAudioDeltaType fromJson(String value) {
     switch (value) {
-      case 'session.output_audio.delta': return LiveOutputAudioDeltaType.sessionOutputAudioDelta;
-      default: throw ArgumentError('Unknown LiveOutputAudioDeltaType: $value');
+      case 'session.output_audio.delta':
+        return LiveOutputAudioDeltaType.sessionOutputAudioDelta;
+      default:
+        throw ArgumentError('Unknown LiveOutputAudioDeltaType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveOutputAudioDeltaType.sessionOutputAudioDelta: return 'session.output_audio.delta';
+      case LiveOutputAudioDeltaType.sessionOutputAudioDelta:
+        return 'session.output_audio.delta';
     }
   }
 

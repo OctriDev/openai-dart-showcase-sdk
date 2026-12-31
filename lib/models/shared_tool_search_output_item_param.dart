@@ -7,31 +7,42 @@ part of 'shared_tool.dart';
 sealed class ToolSearchOutputItemParamCallId extends SdkUnion {
   const ToolSearchOutputItemParamCallId();
   factory ToolSearchOutputItemParamCallId.fromJson(Object? json) {
-    if (json is String) { return ToolSearchOutputItemParamCallIdString(json); }
-    throw FormatException("No variant matched for ToolSearchOutputItemParamCallId");
+    if (json is String) {
+      return ToolSearchOutputItemParamCallIdString(json);
+    }
+    throw FormatException(
+        "No variant matched for ToolSearchOutputItemParamCallId");
   }
 }
 
-final class ToolSearchOutputItemParamCallIdString extends ToolSearchOutputItemParamCallId {
+final class ToolSearchOutputItemParamCallIdString
+    extends ToolSearchOutputItemParamCallId {
   final String value;
   const ToolSearchOutputItemParamCallIdString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Typed representation of the `ToolSearchOutputItemParam` API schema.
 class ToolSearchOutputItemParam implements SdkJsonModel {
   /// Optional `string` value serialized in the `id` wire field.
   final String? id;
+
   /// Optional API value serialized in the `call_id` wire field.
   final String? callId;
+
   /// The item type. Always `tool_search_output`.
   final ToolSearchOutputItemParamType type;
+
   /// Whether tool search was executed by the server or by the client.
   final ToolSearchExecutionType? execution;
+
   /// The loaded tool definitions returned by the tool search output.
   final List<ToolSearchOutputTool> tools;
+
   /// Optional API value serialized in the `status` wire field.
   final FunctionCallItemStatus? status;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -61,39 +72,62 @@ class ToolSearchOutputItemParam implements SdkJsonModel {
     Object? execution = sdkOmittedValue,
     Object? tools = sdkOmittedValue,
     Object? status = sdkOmittedValue,
-  }) => ToolSearchOutputItemParam(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    callId: identical(callId, sdkOmittedValue) ? this.callId : callId as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as ToolSearchOutputItemParamType,
-    execution: identical(execution, sdkOmittedValue) ? this.execution : execution as ToolSearchExecutionType?,
-    tools: identical(tools, sdkOmittedValue) ? this.tools : tools as List<ToolSearchOutputTool>,
-    status: identical(status, sdkOmittedValue) ? this.status : status as FunctionCallItemStatus?,
-    clear: clear,
-  );
+  }) =>
+      ToolSearchOutputItemParam(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        callId: identical(callId, sdkOmittedValue)
+            ? this.callId
+            : callId as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ToolSearchOutputItemParamType,
+        execution: identical(execution, sdkOmittedValue)
+            ? this.execution
+            : execution as ToolSearchExecutionType?,
+        tools: identical(tools, sdkOmittedValue)
+            ? this.tools
+            : tools as List<ToolSearchOutputTool>,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as FunctionCallItemStatus?,
+        clear: clear,
+      );
 
-  factory ToolSearchOutputItemParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ToolSearchOutputItemParam(
-    id: json['id'] as String?,
-    callId: json['call_id'] as String?,
-    type: sdkRequired<ToolSearchOutputItemParamType>(
-      json['type'] != null ? ToolSearchOutputItemParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    execution: json['execution'] != null ? ToolSearchExecutionType.fromJson(json['execution'] as String) : null,
-    tools: sdkRequired<List<ToolSearchOutputTool>>(
-      (json['tools'] as List?)?.map((e) => ToolSearchOutputTool.fromJson(e)).toList(),
-      'tools',
-    ),
-    status: json['status'] != null ? FunctionCallItemStatus.fromJson(json['status'] as String) : null,
-  ), json);
+  factory ToolSearchOutputItemParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ToolSearchOutputItemParam(
+            id: json['id'] as String?,
+            callId: json['call_id'] as String?,
+            type: sdkRequired<ToolSearchOutputItemParamType>(
+              json['type'] != null
+                  ? ToolSearchOutputItemParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            execution: json['execution'] != null
+                ? ToolSearchExecutionType.fromJson(json['execution'] as String)
+                : null,
+            tools: sdkRequired<List<ToolSearchOutputTool>>(
+              (json['tools'] as List?)
+                  ?.map((e) => ToolSearchOutputTool.fromJson(e))
+                  .toList(),
+              'tools',
+            ),
+            status: json['status'] != null
+                ? FunctionCallItemStatus.fromJson(json['status'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'id', 'call_id', 'status'}),
-    if (id case final value?) 'id': value,
-    if (callId case final value?) 'call_id': value,
-    'type': type.toJson(),
-    if (execution case final value?) 'execution': value.toJson(),
-    'tools': tools.map((item) => item.toJson()).toList(),
-    if (status case final value?) 'status': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'id', 'call_id', 'status'}),
+        if (id case final value?) 'id': value,
+        if (callId case final value?) 'call_id': value,
+        'type': type.toJson(),
+        if (execution case final value?) 'execution': value.toJson(),
+        'tools': tools.map((item) => item.toJson()).toList(),
+        if (status case final value?) 'status': value.toJson(),
+      };
 }

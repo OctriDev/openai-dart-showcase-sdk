@@ -10,44 +10,60 @@ sealed class ChunkingStrategyRequestParam extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = AutoChunkingStrategyRequestParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ChunkingStrategyRequestParamAuto(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ChunkingStrategyRequestParamAuto(value);
+        }
       } catch (_) {}
       try {
         final value = StaticChunkingStrategyRequestParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ChunkingStrategyRequestParamStatic(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ChunkingStrategyRequestParamStatic(value);
+        }
       } catch (_) {}
     }
     try {
-      return ChunkingStrategyRequestParamAuto(AutoChunkingStrategyRequestParam.fromJson(json as Map<String, dynamic>));
+      return ChunkingStrategyRequestParamAuto(
+          AutoChunkingStrategyRequestParam.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ChunkingStrategyRequestParamStatic(
-        StaticChunkingStrategyRequestParam.fromJson(json as Map<String, dynamic>)
-      );
+          StaticChunkingStrategyRequestParam.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"auto", "static"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"auto", "static"}.contains(json["type"])) {
       return UnknownChunkingStrategyRequestParam(json);
     }
-    throw FormatException("No variant matched for ChunkingStrategyRequestParam");
+    throw FormatException(
+        "No variant matched for ChunkingStrategyRequestParam");
   }
 }
 
-final class ChunkingStrategyRequestParamAuto extends ChunkingStrategyRequestParam {
+final class ChunkingStrategyRequestParamAuto
+    extends ChunkingStrategyRequestParam {
   final AutoChunkingStrategyRequestParam value;
   const ChunkingStrategyRequestParamAuto(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ChunkingStrategyRequestParamStatic extends ChunkingStrategyRequestParam {
+final class ChunkingStrategyRequestParamStatic
+    extends ChunkingStrategyRequestParam {
   final StaticChunkingStrategyRequestParam value;
   const ChunkingStrategyRequestParamStatic(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [ChunkingStrategyRequestParam] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownChunkingStrategyRequestParam extends ChunkingStrategyRequestParam {
+final class UnknownChunkingStrategyRequestParam
+    extends ChunkingStrategyRequestParam {
   final Map<String, dynamic> raw;
   const UnknownChunkingStrategyRequestParam(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

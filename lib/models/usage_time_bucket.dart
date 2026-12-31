@@ -8,14 +8,21 @@ part of 'usage.dart';
 class UsageTimeBucket implements SdkJsonModel {
   /// Required enumerated value serialized in the `object` wire field.
   final UsageTimeBucketObject object;
+
   /// Required `integer` value serialized in the `start_time` wire field.
   final int startTime;
+
   /// Required `integer` value serialized in the `end_time` wire field.
   final int endTime;
+
   /// Required array value serialized in the `results` wire field.
   final List<UsageTimeBucketResultsItem> results;
 
-  const UsageTimeBucket({required this.object, required this.startTime, required this.endTime, required this.results});
+  const UsageTimeBucket(
+      {required this.object,
+      required this.startTime,
+      required this.endTime,
+      required this.results});
 
   UsageTimeBucket Function({
     UsageTimeBucketObject object,
@@ -29,31 +36,47 @@ class UsageTimeBucket implements SdkJsonModel {
     Object? startTime = sdkOmittedValue,
     Object? endTime = sdkOmittedValue,
     Object? results = sdkOmittedValue,
-  }) => UsageTimeBucket(
-    object: identical(object, sdkOmittedValue) ? this.object : object as UsageTimeBucketObject,
-    startTime: identical(startTime, sdkOmittedValue) ? this.startTime : startTime as int,
-    endTime: identical(endTime, sdkOmittedValue) ? this.endTime : endTime as int,
-    results: identical(results, sdkOmittedValue) ? this.results : results as List<UsageTimeBucketResultsItem>,
-  );
+  }) =>
+      UsageTimeBucket(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as UsageTimeBucketObject,
+        startTime: identical(startTime, sdkOmittedValue)
+            ? this.startTime
+            : startTime as int,
+        endTime:
+            identical(endTime, sdkOmittedValue) ? this.endTime : endTime as int,
+        results: identical(results, sdkOmittedValue)
+            ? this.results
+            : results as List<UsageTimeBucketResultsItem>,
+      );
 
-  factory UsageTimeBucket.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(UsageTimeBucket(
-    object: sdkRequired<UsageTimeBucketObject>(
-      json['object'] != null ? UsageTimeBucketObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    startTime: sdkRequired<int>((json['start_time'] as num?)?.toInt(), 'start_time'),
-    endTime: sdkRequired<int>((json['end_time'] as num?)?.toInt(), 'end_time'),
-    results: sdkRequired<List<UsageTimeBucketResultsItem>>(
-      (json['results'] as List?)?.map((e) => UsageTimeBucketResultsItem.fromJson(e)).toList(),
-      'results',
-    ),
-  ), json);
+  factory UsageTimeBucket.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      UsageTimeBucket(
+        object: sdkRequired<UsageTimeBucketObject>(
+          json['object'] != null
+              ? UsageTimeBucketObject.fromJson(json['object'] as String)
+              : null,
+          'object',
+        ),
+        startTime: sdkRequired<int>(
+            (json['start_time'] as num?)?.toInt(), 'start_time'),
+        endTime:
+            sdkRequired<int>((json['end_time'] as num?)?.toInt(), 'end_time'),
+        results: sdkRequired<List<UsageTimeBucketResultsItem>>(
+          (json['results'] as List?)
+              ?.map((e) => UsageTimeBucketResultsItem.fromJson(e))
+              .toList(),
+          'results',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'start_time': startTime,
-    'end_time': endTime,
-    'results': results.map((item) => item.toJson()).toList(),
-  };
+        'object': object.toJson(),
+        'start_time': startTime,
+        'end_time': endTime,
+        'results': results.map((item) => item.toJson()).toList(),
+      };
 }

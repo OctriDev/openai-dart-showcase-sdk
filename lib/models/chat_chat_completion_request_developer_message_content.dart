@@ -7,24 +7,32 @@ part of 'chat_chat_completion_request.dart';
 sealed class ChatCompletionRequestDeveloperMessageContent extends SdkUnion {
   const ChatCompletionRequestDeveloperMessageContent();
   factory ChatCompletionRequestDeveloperMessageContent.fromJson(Object? json) {
-    if (json is String) { return ChatCompletionRequestDeveloperMessageContentString(json); }
-    if (json is List) {
-      return ChatCompletionRequestDeveloperMessageContentList(
-        json.map((item) => ChatCompletionRequestMessageContentPartText.fromJson(item as Map<String, dynamic>)).toList()
-      );
+    if (json is String) {
+      return ChatCompletionRequestDeveloperMessageContentString(json);
     }
-    throw FormatException("No variant matched for ChatCompletionRequestDeveloperMessageContent");
+    if (json is List) {
+      return ChatCompletionRequestDeveloperMessageContentList(json
+          .map((item) => ChatCompletionRequestMessageContentPartText.fromJson(
+              item as Map<String, dynamic>))
+          .toList());
+    }
+    throw FormatException(
+        "No variant matched for ChatCompletionRequestDeveloperMessageContent");
   }
 }
 
-final class ChatCompletionRequestDeveloperMessageContentString extends ChatCompletionRequestDeveloperMessageContent {
+final class ChatCompletionRequestDeveloperMessageContentString
+    extends ChatCompletionRequestDeveloperMessageContent {
   final String value;
   const ChatCompletionRequestDeveloperMessageContentString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class ChatCompletionRequestDeveloperMessageContentList extends ChatCompletionRequestDeveloperMessageContent {
+final class ChatCompletionRequestDeveloperMessageContentList
+    extends ChatCompletionRequestDeveloperMessageContent {
   final List<ChatCompletionRequestMessageContentPartText> value;
   const ChatCompletionRequestDeveloperMessageContentList(this.value);
-  @override Object? toJson() => value.map((item) => item.toJson()).toList();
+  @override
+  Object? toJson() => value.map((item) => item.toJson()).toList();
 }

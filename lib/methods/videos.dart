@@ -19,18 +19,18 @@ Future<VideoResource> createVideo(ClientConfig config,
           body: SdkUtils.optional(body?.value),
           contentType: contentType ?? (body?.mediaType ?? 'application/json'),
           operationId: 'createVideo',
-          fromJsonRaw: (value) => VideoResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              VideoResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '503': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// List recently generated videos for the current project.
 ///
@@ -53,16 +53,17 @@ Future<VideoListResource> listVideos(ClientConfig config,
           config: config,
           query: {'limit': limit, 'order': order, 'after': after},
           operationId: 'listVideos',
-          fromJsonRaw: (value) => VideoListResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              VideoListResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// List recently generated videos for the current project.
 ///
@@ -72,22 +73,27 @@ Future<VideoListResource> listVideos(ClientConfig config,
 /// [after] Identifier for the last item from the previous pagination request
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-Stream<VideoResource> listVideosPaginated(
-  ClientConfig config,
-  {int? limit, OrderEnum? order, String? after, RequestOptions? requestOptions}
-) async* {
-  await for (
-    final sdkPage in listVideosPages(config, limit: limit, order: order, after: after, requestOptions: requestOptions)
-  ) {
+Stream<VideoResource> listVideosPaginated(ClientConfig config,
+    {int? limit,
+    OrderEnum? order,
+    String? after,
+    RequestOptions? requestOptions}) async* {
+  await for (final sdkPage in listVideosPages(config,
+      limit: limit,
+      order: order,
+      after: after,
+      requestOptions: requestOptions)) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listVideosPaginated], each with the answer it came in.
 Stream<SdkPage<VideoListResource, VideoResource>> listVideosPages(
-  ClientConfig config,
-  {int? limit, OrderEnum? order, String? after, RequestOptions? requestOptions}
-) async* {
+    ClientConfig config,
+    {int? limit,
+    OrderEnum? order,
+    String? after,
+    RequestOptions? requestOptions}) async* {
   var sdkCursor = after;
   while (true) {
     final sdkPage = await listVideos(
@@ -106,7 +112,6 @@ Stream<SdkPage<VideoListResource, VideoResource>> listVideosPages(
     sdkCursor = sdkNext;
   }
 }
-
 
 /// Creates a character from an uploaded video. Send the video in `video` and provide a `name` of 1 to 80 characters.
 /// This operation is closing down and will be removed on a date not specified in the API definition.
@@ -128,17 +133,21 @@ Future<VideoCharacterResource> createVideoCharacter(ClientConfig config,
           body: {'video': video, 'name': name},
           contentType: 'multipart/form-data',
           operationId: 'createVideoCharacter',
-          fromJsonRaw: (value) => VideoCharacterResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              VideoCharacterResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '504': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Retrieves metadata for a video character. Use `character_id` to identify the character whose details you need. This
 /// operation is closing down and will be removed on a date not specified in the API definition.
@@ -150,20 +159,21 @@ Future<VideoCharacterResource> createVideoCharacter(ClientConfig config,
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
 Future<VideoCharacterResource> getVideoCharacter(ClientConfig config,
     {required String characterId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<VideoCharacterResource>('GET',
+  return (await sdkRequest<VideoCharacterResource>(
+          'GET',
           '/videos/characters'
-'/${SdkUtils.pathSegment('character_id', characterId)}',
+              '/${SdkUtils.pathSegment('character_id', characterId)}',
           config: config,
           operationId: 'getVideoCharacter',
-          fromJsonRaw: (value) => VideoCharacterResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              VideoCharacterResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Create a new video generation job by editing a source video or existing generated video.
 ///
@@ -177,18 +187,18 @@ Future<VideoResource> createVideoEdit(ClientConfig config,
           body: SdkUtils.optional(body?.value),
           contentType: contentType ?? (body?.mediaType ?? 'application/json'),
           operationId: 'createVideoEdit',
-          fromJsonRaw: (value) => VideoResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              VideoResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '503': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Creates an extension of a completed video and returns a video generation job. Provide the source video, an updated
 /// `prompt`, and `seconds` set to an accepted duration. This operation is closing down and will be removed on a date
@@ -206,18 +216,18 @@ Future<VideoResource> createVideoExtend(ClientConfig config,
           body: SdkUtils.optional(body?.value),
           contentType: contentType ?? (body?.mediaType ?? 'application/json'),
           operationId: 'createVideoExtend',
-          fromJsonRaw: (value) => VideoResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              VideoResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '503': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Retrieves the latest metadata for a generated video. Use `video_id` to identify the video job and check its current
 /// status, progress, and other job details.
@@ -233,15 +243,15 @@ Future<VideoResource> getVideo(ClientConfig config,
           'GET', '/videos/${SdkUtils.pathSegment('video_id', videoId)}',
           config: config,
           operationId: 'getVideo',
-          fromJsonRaw: (value) => VideoResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              VideoResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Permanently delete a completed or failed video and its stored assets.
 ///
@@ -254,16 +264,16 @@ Future<DeletedVideoResource> deleteVideo(ClientConfig config,
           'DELETE', '/videos/${SdkUtils.pathSegment('video_id', videoId)}',
           config: config,
           operationId: 'deleteVideo',
-          fromJsonRaw: (value) => DeletedVideoResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DeletedVideoResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Download the generated video bytes or a derived preview asset. Streams the rendered video content for the specified
 /// video job.
@@ -284,13 +294,15 @@ Future<List<int>> retrieveVideoContent(ClientConfig config,
           operationId: 'retrieveVideoContent',
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Create a remix of a completed video using a refreshed prompt.
 ///
@@ -311,14 +323,20 @@ Future<VideoResource> createVideoRemix(ClientConfig config,
           body: {'prompt': prompt},
           contentType: contentType ?? 'application/json',
           operationId: 'createVideoRemix',
-          fromJsonRaw: (value) => VideoResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              VideoResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }

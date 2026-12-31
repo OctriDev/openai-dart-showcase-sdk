@@ -8,13 +8,17 @@ part of 'agents_session.dart';
 class SessionTraceListResource implements SdkJsonModel {
   /// The object type, which is always `list`.
   final SessionTraceListResourceObject object;
+
   /// The resources returned in this page, in the requested sort order.
   final List<SessionTurnTraceResource> data;
+
   /// The ID of the first resource in `data`, or `null` if the page is empty.
   final String? firstId;
+
   /// The ID of the last resource in `data`, or `null` if the page is empty. Pass this as `after` with the same order
   /// and filters.
   final String? lastId;
+
   /// Whether there are more resources to retrieve after this page.
   final bool hasMore;
 
@@ -40,34 +44,54 @@ class SessionTraceListResource implements SdkJsonModel {
     Object? firstId = sdkOmittedValue,
     Object? lastId = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
-  }) => SessionTraceListResource(
-    object: identical(object, sdkOmittedValue) ? this.object : object as SessionTraceListResourceObject,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<SessionTurnTraceResource>,
-    firstId: identical(firstId, sdkOmittedValue) ? this.firstId : firstId as String?,
-    lastId: identical(lastId, sdkOmittedValue) ? this.lastId : lastId as String?,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool,
-  );
+  }) =>
+      SessionTraceListResource(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as SessionTraceListResourceObject,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<SessionTurnTraceResource>,
+        firstId: identical(firstId, sdkOmittedValue)
+            ? this.firstId
+            : firstId as String?,
+        lastId: identical(lastId, sdkOmittedValue)
+            ? this.lastId
+            : lastId as String?,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool,
+      );
 
-  factory SessionTraceListResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SessionTraceListResource(
-    object: sdkRequired<SessionTraceListResourceObject>(
-      json['object'] != null ? SessionTraceListResourceObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    data: sdkRequired<List<SessionTurnTraceResource>>(
-      (json['data'] as List?)?.map((e) => SessionTurnTraceResource.fromJson(e as Map<String, dynamic>)).toList(),
-      'data',
-    ),
-    firstId: json['first_id'] as String?,
-    lastId: json['last_id'] as String?,
-    hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
-  ), json);
+  factory SessionTraceListResource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SessionTraceListResource(
+            object: sdkRequired<SessionTraceListResourceObject>(
+              json['object'] != null
+                  ? SessionTraceListResourceObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            data: sdkRequired<List<SessionTurnTraceResource>>(
+              (json['data'] as List?)
+                  ?.map((e) => SessionTurnTraceResource.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'data',
+            ),
+            firstId: json['first_id'] as String?,
+            lastId: json['last_id'] as String?,
+            hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'data': data.map((item) => item.toJson()).toList(),
-    'first_id': firstId,
-    'last_id': lastId,
-    'has_more': hasMore,
-  };
+        'object': object.toJson(),
+        'data': data.map((item) => item.toJson()).toList(),
+        'first_id': firstId,
+        'last_id': lastId,
+        'has_more': hasMore,
+      };
 }

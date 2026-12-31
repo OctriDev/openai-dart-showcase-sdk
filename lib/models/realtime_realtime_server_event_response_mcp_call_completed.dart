@@ -8,10 +8,13 @@ part of 'realtime_realtime_server_event.dart';
 class RealtimeServerEventResponseMCPCallCompleted implements SdkJsonModel {
   /// The unique ID of the server event.
   final String eventId;
+
   /// The event type, must be `response.mcp_call.completed`.
   final RealtimeServerEventResponseMCPCallCompletedType type;
+
   /// The index of the output item in the response.
   final int outputIndex;
+
   /// The ID of the MCP tool call item.
   final String itemId;
 
@@ -34,29 +37,45 @@ class RealtimeServerEventResponseMCPCallCompleted implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? outputIndex = sdkOmittedValue,
     Object? itemId = sdkOmittedValue,
-  }) => RealtimeServerEventResponseMCPCallCompleted(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RealtimeServerEventResponseMCPCallCompletedType,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-  );
+  }) =>
+      RealtimeServerEventResponseMCPCallCompleted(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RealtimeServerEventResponseMCPCallCompletedType,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+      );
 
-  factory RealtimeServerEventResponseMCPCallCompleted.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeServerEventResponseMCPCallCompleted(
-    eventId: sdkRequired<String>(json['event_id'] as String?, 'event_id'),
-    type: sdkRequired<RealtimeServerEventResponseMCPCallCompletedType>(
-      json['type'] != null ? RealtimeServerEventResponseMCPCallCompletedType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-  ), json);
+  factory RealtimeServerEventResponseMCPCallCompleted.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeServerEventResponseMCPCallCompleted(
+            eventId:
+                sdkRequired<String>(json['event_id'] as String?, 'event_id'),
+            type: sdkRequired<RealtimeServerEventResponseMCPCallCompletedType>(
+              json['type'] != null
+                  ? RealtimeServerEventResponseMCPCallCompletedType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event_id': eventId,
-    'type': type.toJson(),
-    'output_index': outputIndex,
-    'item_id': itemId,
-  };
+        'event_id': eventId,
+        'type': type.toJson(),
+        'output_index': outputIndex,
+        'item_id': itemId,
+      };
 }

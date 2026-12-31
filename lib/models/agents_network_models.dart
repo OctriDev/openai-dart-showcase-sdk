@@ -6,12 +6,12 @@ part of 'agents_network.dart';
 // agents_network domain models
 /// The network access mode for an OpenAI-hosted environment.
 final class NetworkAccessParam {
-
   final String value;
 
   const NetworkAccessParam._(this.value);
 
-  factory NetworkAccessParam.fromJson(String value) => NetworkAccessParam._(value);
+  factory NetworkAccessParam.fromJson(String value) =>
+      NetworkAccessParam._(value);
 
   static const enabled = NetworkAccessParam._('enabled');
   static const disabled = NetworkAccessParam._('disabled');
@@ -19,22 +19,25 @@ final class NetworkAccessParam {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is NetworkAccessParam && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is NetworkAccessParam && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The network access mode for an OpenAI-hosted environment.
 final class NetworkAccessResource {
-
   final String value;
 
   const NetworkAccessResource._(this.value);
 
-  factory NetworkAccessResource.fromJson(String value) => NetworkAccessResource._(value);
+  factory NetworkAccessResource.fromJson(String value) =>
+      NetworkAccessResource._(value);
 
   static const enabled = NetworkAccessResource._('enabled');
   static const disabled = NetworkAccessResource._('disabled');
@@ -42,27 +45,37 @@ final class NetworkAccessResource {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is NetworkAccessResource && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is NetworkAccessResource && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Network access for an OpenAI-hosted environment.
 class NetworkPolicyParam implements SdkJsonModel {
   /// The environment's network access mode.
   final NetworkAccessParam access;
+
   /// Domains the environment may access when network access is restricted.
   final List<String>? allowedDomains;
+
   /// Domains blocked for both executor and browser when access is restricted. A nonempty list requires `access:
   /// restricted` and cannot be combined with nonempty `allowed_domains`. Wildcard domains are not supported.
   final List<String>? blockedDomains;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const NetworkPolicyParam({required this.access, this.allowedDomains, this.blockedDomains, this.clear = const {}});
+  const NetworkPolicyParam(
+      {required this.access,
+      this.allowedDomains,
+      this.blockedDomains,
+      this.clear = const {}});
 
   NetworkPolicyParam Function({
     NetworkAccessParam access,
@@ -74,64 +87,97 @@ class NetworkPolicyParam implements SdkJsonModel {
     Object? access = sdkOmittedValue,
     Object? allowedDomains = sdkOmittedValue,
     Object? blockedDomains = sdkOmittedValue,
-  }) => NetworkPolicyParam(
-    access: identical(access, sdkOmittedValue) ? this.access : access as NetworkAccessParam,
-    allowedDomains: identical(allowedDomains, sdkOmittedValue) ? this.allowedDomains : allowedDomains as List<String>?,
-    blockedDomains: identical(blockedDomains, sdkOmittedValue) ? this.blockedDomains : blockedDomains as List<String>?,
-    clear: clear,
-  );
+  }) =>
+      NetworkPolicyParam(
+        access: identical(access, sdkOmittedValue)
+            ? this.access
+            : access as NetworkAccessParam,
+        allowedDomains: identical(allowedDomains, sdkOmittedValue)
+            ? this.allowedDomains
+            : allowedDomains as List<String>?,
+        blockedDomains: identical(blockedDomains, sdkOmittedValue)
+            ? this.blockedDomains
+            : blockedDomains as List<String>?,
+        clear: clear,
+      );
 
-  factory NetworkPolicyParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(NetworkPolicyParam(
-    access: sdkRequired<NetworkAccessParam>(
-      json['access'] != null ? NetworkAccessParam.fromJson(json['access'] as String) : null,
-      'access',
-    ),
-    allowedDomains: (json['allowed_domains'] as List?)?.map((e) => e as String).toList(),
-    blockedDomains: (json['blocked_domains'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory NetworkPolicyParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          NetworkPolicyParam(
+            access: sdkRequired<NetworkAccessParam>(
+              json['access'] != null
+                  ? NetworkAccessParam.fromJson(json['access'] as String)
+                  : null,
+              'access',
+            ),
+            allowedDomains: (json['allowed_domains'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            blockedDomains: (json['blocked_domains'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'allowed_domains', 'blocked_domains'}),
-    'access': access.toJson(),
-    if (allowedDomains case final value?) 'allowed_domains': value,
-    if (blockedDomains case final value?) 'blocked_domains': value,
-  };
+        ...sdkClearedFields(
+            clear, const {'allowed_domains', 'blocked_domains'}),
+        'access': access.toJson(),
+        if (allowedDomains case final value?) 'allowed_domains': value,
+        if (blockedDomains case final value?) 'blocked_domains': value,
+      };
 }
 
 /// Network access for an OpenAI-hosted environment.
 class NetworkPolicyResource implements SdkJsonModel {
   /// The environment's network access mode.
   final NetworkAccessResource access;
+
   /// Domains the environment may access when network access is restricted.
   final List<String> allowedDomains;
 
-  const NetworkPolicyResource({required this.access, required this.allowedDomains});
+  const NetworkPolicyResource(
+      {required this.access, required this.allowedDomains});
 
-  NetworkPolicyResource Function({NetworkAccessResource access, List<String> allowedDomains}) get copyWith => _copyWith;
+  NetworkPolicyResource Function(
+      {NetworkAccessResource access,
+      List<String> allowedDomains}) get copyWith => _copyWith;
 
   NetworkPolicyResource _copyWith({
     Object? access = sdkOmittedValue,
     Object? allowedDomains = sdkOmittedValue,
-  }) => NetworkPolicyResource(
-    access: identical(access, sdkOmittedValue) ? this.access : access as NetworkAccessResource,
-    allowedDomains: identical(allowedDomains, sdkOmittedValue) ? this.allowedDomains : allowedDomains as List<String>,
-  );
+  }) =>
+      NetworkPolicyResource(
+        access: identical(access, sdkOmittedValue)
+            ? this.access
+            : access as NetworkAccessResource,
+        allowedDomains: identical(allowedDomains, sdkOmittedValue)
+            ? this.allowedDomains
+            : allowedDomains as List<String>,
+      );
 
-  factory NetworkPolicyResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(NetworkPolicyResource(
-    access: sdkRequired<NetworkAccessResource>(
-      json['access'] != null ? NetworkAccessResource.fromJson(json['access'] as String) : null,
-      'access',
-    ),
-    allowedDomains: sdkRequired<List<String>>(
-      (json['allowed_domains'] as List?)?.map((e) => e as String).toList(),
-      'allowed_domains',
-    ),
-  ), json);
+  factory NetworkPolicyResource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          NetworkPolicyResource(
+            access: sdkRequired<NetworkAccessResource>(
+              json['access'] != null
+                  ? NetworkAccessResource.fromJson(json['access'] as String)
+                  : null,
+              'access',
+            ),
+            allowedDomains: sdkRequired<List<String>>(
+              (json['allowed_domains'] as List?)
+                  ?.map((e) => e as String)
+                  .toList(),
+              'allowed_domains',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'access': access.toJson(),
-    'allowed_domains': allowedDomains,
-  };
+        'access': access.toJson(),
+        'allowed_domains': allowedDomains,
+      };
 }

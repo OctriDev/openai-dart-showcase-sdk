@@ -23,61 +23,70 @@ sealed class BetaOutputTextContentParamAnnotationsItem extends SdkUnion {
       try {
         final value = BetaContainerFileCitationParam.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaOutputTextContentParamAnnotationsItemContainerFileCitation(value);
+          return BetaOutputTextContentParamAnnotationsItemContainerFileCitation(
+              value);
         }
       } catch (_) {}
     }
     try {
       return BetaOutputTextContentParamAnnotationsItemFileCitation(
-        BetaFileCitationParam.fromJson(json as Map<String, dynamic>)
-      );
+          BetaFileCitationParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaOutputTextContentParamAnnotationsItemUrlCitation(
-        BetaUrlCitationParam.fromJson(json as Map<String, dynamic>)
-      );
+          BetaUrlCitationParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaOutputTextContentParamAnnotationsItemContainerFileCitation(
-        BetaContainerFileCitationParam.fromJson(json as Map<String, dynamic>)
-      );
+          BetaContainerFileCitationParam.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "file_citation",
-        "url_citation",
-        "container_file_citation",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "file_citation",
+          "url_citation",
+          "container_file_citation",
+        }.contains(json["type"])) {
       return UnknownBetaOutputTextContentParamAnnotationsItem(json);
     }
-    throw FormatException("No variant matched for BetaOutputTextContentParamAnnotationsItem");
+    throw FormatException(
+        "No variant matched for BetaOutputTextContentParamAnnotationsItem");
   }
 }
 
-final class BetaOutputTextContentParamAnnotationsItemFileCitation extends BetaOutputTextContentParamAnnotationsItem {
+final class BetaOutputTextContentParamAnnotationsItemFileCitation
+    extends BetaOutputTextContentParamAnnotationsItem {
   final BetaFileCitationParam value;
   const BetaOutputTextContentParamAnnotationsItemFileCitation(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaOutputTextContentParamAnnotationsItemUrlCitation extends BetaOutputTextContentParamAnnotationsItem {
+final class BetaOutputTextContentParamAnnotationsItemUrlCitation
+    extends BetaOutputTextContentParamAnnotationsItem {
   final BetaUrlCitationParam value;
   const BetaOutputTextContentParamAnnotationsItemUrlCitation(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaOutputTextContentParamAnnotationsItemContainerFileCitation
-  extends BetaOutputTextContentParamAnnotationsItem {
+    extends BetaOutputTextContentParamAnnotationsItem {
   final BetaContainerFileCitationParam value;
-  const BetaOutputTextContentParamAnnotationsItemContainerFileCitation(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaOutputTextContentParamAnnotationsItemContainerFileCitation(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaOutputTextContentParamAnnotationsItem] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaOutputTextContentParamAnnotationsItem extends BetaOutputTextContentParamAnnotationsItem {
+final class UnknownBetaOutputTextContentParamAnnotationsItem
+    extends BetaOutputTextContentParamAnnotationsItem {
   final Map<String, dynamic> raw;
   const UnknownBetaOutputTextContentParamAnnotationsItem(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

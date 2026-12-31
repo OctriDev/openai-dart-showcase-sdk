@@ -9,13 +9,15 @@ sealed class MessageContentTextObjectTextAnnotationsItem extends SdkUnion {
   factory MessageContentTextObjectTextAnnotationsItem.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       try {
-        final value = MessageContentTextAnnotationsFileCitationObject.fromJson(json);
+        final value =
+            MessageContentTextAnnotationsFileCitationObject.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
           return MessageContentTextObjectTextAnnotationsItemFileCitation(value);
         }
       } catch (_) {}
       try {
-        final value = MessageContentTextAnnotationsFilePathObject.fromJson(json);
+        final value =
+            MessageContentTextAnnotationsFilePathObject.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
           return MessageContentTextObjectTextAnnotationsItemFilePath(value);
         }
@@ -23,43 +25,50 @@ sealed class MessageContentTextObjectTextAnnotationsItem extends SdkUnion {
     }
     try {
       return MessageContentTextObjectTextAnnotationsItemFileCitation(
-        MessageContentTextAnnotationsFileCitationObject.fromJson(json as Map<String, dynamic>)
-      );
+          MessageContentTextAnnotationsFileCitationObject.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return MessageContentTextObjectTextAnnotationsItemFilePath(
-        MessageContentTextAnnotationsFilePathObject.fromJson(json as Map<String, dynamic>)
-      );
+          MessageContentTextAnnotationsFilePathObject.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "file_citation",
-        "file_path",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "file_citation",
+          "file_path",
+        }.contains(json["type"])) {
       return UnknownMessageContentTextObjectTextAnnotationsItem(json);
     }
-    throw FormatException("No variant matched for MessageContentTextObjectTextAnnotationsItem");
+    throw FormatException(
+        "No variant matched for MessageContentTextObjectTextAnnotationsItem");
   }
 }
 
 final class MessageContentTextObjectTextAnnotationsItemFileCitation
-  extends MessageContentTextObjectTextAnnotationsItem {
+    extends MessageContentTextObjectTextAnnotationsItem {
   final MessageContentTextAnnotationsFileCitationObject value;
   const MessageContentTextObjectTextAnnotationsItemFileCitation(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class MessageContentTextObjectTextAnnotationsItemFilePath extends MessageContentTextObjectTextAnnotationsItem {
+final class MessageContentTextObjectTextAnnotationsItemFilePath
+    extends MessageContentTextObjectTextAnnotationsItem {
   final MessageContentTextAnnotationsFilePathObject value;
   const MessageContentTextObjectTextAnnotationsItemFilePath(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [MessageContentTextObjectTextAnnotationsItem] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownMessageContentTextObjectTextAnnotationsItem extends MessageContentTextObjectTextAnnotationsItem {
+final class UnknownMessageContentTextObjectTextAnnotationsItem
+    extends MessageContentTextObjectTextAnnotationsItem {
   final Map<String, dynamic> raw;
   const UnknownMessageContentTextObjectTextAnnotationsItem(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

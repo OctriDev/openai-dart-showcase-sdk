@@ -7,19 +7,26 @@ part of 'realtime_realtime_beta_server.dart';
 /// Returned when the model-generated transcription of audio output is done
 /// streaming. Also emitted when a Response is interrupted, incomplete, or
 /// cancelled.
-class RealtimeBetaServerEventResponseAudioTranscriptDone implements SdkJsonModel {
+class RealtimeBetaServerEventResponseAudioTranscriptDone
+    implements SdkJsonModel {
   /// The unique ID of the server event.
   final String eventId;
+
   /// The event type, must be `response.output_audio_transcript.done`.
   final RealtimeBetaServerEventResponseAudioTranscriptDoneType type;
+
   /// The ID of the response.
   final String responseId;
+
   /// The ID of the item.
   final String itemId;
+
   /// The index of the output item in the response.
   final int outputIndex;
+
   /// The index of the content part in the item's content array.
   final int contentIndex;
+
   /// The final transcript of the audio.
   final String transcript;
 
@@ -51,40 +58,64 @@ class RealtimeBetaServerEventResponseAudioTranscriptDone implements SdkJsonModel
     Object? outputIndex = sdkOmittedValue,
     Object? contentIndex = sdkOmittedValue,
     Object? transcript = sdkOmittedValue,
-  }) => RealtimeBetaServerEventResponseAudioTranscriptDone(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RealtimeBetaServerEventResponseAudioTranscriptDoneType,
-    responseId: identical(responseId, sdkOmittedValue) ? this.responseId : responseId as String,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    contentIndex: identical(contentIndex, sdkOmittedValue) ? this.contentIndex : contentIndex as int,
-    transcript: identical(transcript, sdkOmittedValue) ? this.transcript : transcript as String,
-  );
+  }) =>
+      RealtimeBetaServerEventResponseAudioTranscriptDone(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RealtimeBetaServerEventResponseAudioTranscriptDoneType,
+        responseId: identical(responseId, sdkOmittedValue)
+            ? this.responseId
+            : responseId as String,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        contentIndex: identical(contentIndex, sdkOmittedValue)
+            ? this.contentIndex
+            : contentIndex as int,
+        transcript: identical(transcript, sdkOmittedValue)
+            ? this.transcript
+            : transcript as String,
+      );
 
-  factory RealtimeBetaServerEventResponseAudioTranscriptDone.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeBetaServerEventResponseAudioTranscriptDone(
-    eventId: sdkRequired<String>(json['event_id'] as String?, 'event_id'),
-    type: sdkRequired<RealtimeBetaServerEventResponseAudioTranscriptDoneType>(
-      json['type'] != null
-        ? RealtimeBetaServerEventResponseAudioTranscriptDoneType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    responseId: sdkRequired<String>(json['response_id'] as String?, 'response_id'),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    contentIndex: sdkRequired<int>((json['content_index'] as num?)?.toInt(), 'content_index'),
-    transcript: sdkRequired<String>(json['transcript'] as String?, 'transcript'),
-  ), json);
+  factory RealtimeBetaServerEventResponseAudioTranscriptDone.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeBetaServerEventResponseAudioTranscriptDone(
+            eventId:
+                sdkRequired<String>(json['event_id'] as String?, 'event_id'),
+            type: sdkRequired<
+                RealtimeBetaServerEventResponseAudioTranscriptDoneType>(
+              json['type'] != null
+                  ? RealtimeBetaServerEventResponseAudioTranscriptDoneType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            responseId: sdkRequired<String>(
+                json['response_id'] as String?, 'response_id'),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            contentIndex: sdkRequired<int>(
+                (json['content_index'] as num?)?.toInt(), 'content_index'),
+            transcript: sdkRequired<String>(
+                json['transcript'] as String?, 'transcript'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event_id': eventId,
-    'type': type.toJson(),
-    'response_id': responseId,
-    'item_id': itemId,
-    'output_index': outputIndex,
-    'content_index': contentIndex,
-    'transcript': transcript,
-  };
+        'event_id': eventId,
+        'type': type.toJson(),
+        'response_id': responseId,
+        'item_id': itemId,
+        'output_index': outputIndex,
+        'content_index': contentIndex,
+        'transcript': transcript,
+      };
 }

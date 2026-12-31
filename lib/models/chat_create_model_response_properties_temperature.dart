@@ -7,43 +7,57 @@ part of 'chat_create.dart';
 sealed class ModelResponsePropertiesTemperature extends SdkUnion {
   const ModelResponsePropertiesTemperature();
   factory ModelResponsePropertiesTemperature.fromJson(Object? json) {
-    if (json is num) { return ModelResponsePropertiesTemperatureDouble(json.toDouble()); }
-    throw FormatException("No variant matched for ModelResponsePropertiesTemperature");
+    if (json is num) {
+      return ModelResponsePropertiesTemperatureDouble(json.toDouble());
+    }
+    throw FormatException(
+        "No variant matched for ModelResponsePropertiesTemperature");
   }
 }
 
-final class ModelResponsePropertiesTemperatureDouble extends ModelResponsePropertiesTemperature {
+final class ModelResponsePropertiesTemperatureDouble
+    extends ModelResponsePropertiesTemperature {
   final double value;
   const ModelResponsePropertiesTemperatureDouble(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class ModelResponsePropertiesTopP extends SdkUnion {
   const ModelResponsePropertiesTopP();
   factory ModelResponsePropertiesTopP.fromJson(Object? json) {
-    if (json is num) { return ModelResponsePropertiesTopPDouble(json.toDouble()); }
+    if (json is num) {
+      return ModelResponsePropertiesTopPDouble(json.toDouble());
+    }
     throw FormatException("No variant matched for ModelResponsePropertiesTopP");
   }
 }
 
-final class ModelResponsePropertiesTopPDouble extends ModelResponsePropertiesTopP {
+final class ModelResponsePropertiesTopPDouble
+    extends ModelResponsePropertiesTopP {
   final double value;
   const ModelResponsePropertiesTopPDouble(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class ModelResponsePropertiesSafetyIdentifier extends SdkUnion {
   const ModelResponsePropertiesSafetyIdentifier();
   factory ModelResponsePropertiesSafetyIdentifier.fromJson(Object? json) {
-    if (json is String) { return ModelResponsePropertiesSafetyIdentifierString(json); }
-    throw FormatException("No variant matched for ModelResponsePropertiesSafetyIdentifier");
+    if (json is String) {
+      return ModelResponsePropertiesSafetyIdentifierString(json);
+    }
+    throw FormatException(
+        "No variant matched for ModelResponsePropertiesSafetyIdentifier");
   }
 }
 
-final class ModelResponsePropertiesSafetyIdentifierString extends ModelResponsePropertiesSafetyIdentifier {
+final class ModelResponsePropertiesSafetyIdentifierString
+    extends ModelResponsePropertiesSafetyIdentifier {
   final String value;
   const ModelResponsePropertiesSafetyIdentifierString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class ModelResponsePropertiesPromptCacheRetention extends SdkUnion {
@@ -51,27 +65,33 @@ sealed class ModelResponsePropertiesPromptCacheRetention extends SdkUnion {
   factory ModelResponsePropertiesPromptCacheRetention.fromJson(Object? json) {
     try {
       return ModelResponsePropertiesPromptCacheRetentionPresetModel(
-        ModelResponsePropertiesPromptCacheRetentionPreset.fromJson(json as String)
-      );
+          ModelResponsePropertiesPromptCacheRetentionPreset.fromJson(
+              json as String));
     } catch (_) {}
-    throw FormatException("No variant matched for ModelResponsePropertiesPromptCacheRetention");
+    throw FormatException(
+        "No variant matched for ModelResponsePropertiesPromptCacheRetention");
   }
 }
 
-final class ModelResponsePropertiesPromptCacheRetentionPresetModel extends ModelResponsePropertiesPromptCacheRetention {
+final class ModelResponsePropertiesPromptCacheRetentionPresetModel
+    extends ModelResponsePropertiesPromptCacheRetention {
   final ModelResponsePropertiesPromptCacheRetentionPreset value;
   const ModelResponsePropertiesPromptCacheRetentionPresetModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// Approximate location parameters for the search.
-class CreateChatCompletionRequestWebSearchOptionsUserLocation implements SdkJsonModel {
+class CreateChatCompletionRequestWebSearchOptionsUserLocation
+    implements SdkJsonModel {
   /// The type of location approximation. Always `approximate`.
   final CreateChatCompletionRequestWebSearchOptionsUserLocationType type;
+
   /// Approximate location parameters for the search.
   final WebSearchLocation approximate;
 
-  const CreateChatCompletionRequestWebSearchOptionsUserLocation({required this.type, required this.approximate});
+  const CreateChatCompletionRequestWebSearchOptionsUserLocation(
+      {required this.type, required this.approximate});
 
   CreateChatCompletionRequestWebSearchOptionsUserLocation Function({
     CreateChatCompletionRequestWebSearchOptionsUserLocationType type,
@@ -81,33 +101,47 @@ class CreateChatCompletionRequestWebSearchOptionsUserLocation implements SdkJson
   CreateChatCompletionRequestWebSearchOptionsUserLocation _copyWith({
     Object? type = sdkOmittedValue,
     Object? approximate = sdkOmittedValue,
-  }) => CreateChatCompletionRequestWebSearchOptionsUserLocation(
-    type: identical(
-      type,
-      sdkOmittedValue,
-    ) ? this.type : type as CreateChatCompletionRequestWebSearchOptionsUserLocationType,
-    approximate: identical(approximate, sdkOmittedValue) ? this.approximate : approximate as WebSearchLocation,
-  );
+  }) =>
+      CreateChatCompletionRequestWebSearchOptionsUserLocation(
+        type: identical(
+          type,
+          sdkOmittedValue,
+        )
+            ? this.type
+            : type
+                as CreateChatCompletionRequestWebSearchOptionsUserLocationType,
+        approximate: identical(approximate, sdkOmittedValue)
+            ? this.approximate
+            : approximate as WebSearchLocation,
+      );
 
-  factory CreateChatCompletionRequestWebSearchOptionsUserLocation.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateChatCompletionRequestWebSearchOptionsUserLocation(
-    type: sdkRequired<CreateChatCompletionRequestWebSearchOptionsUserLocationType>(
-      json['type'] != null
-        ? CreateChatCompletionRequestWebSearchOptionsUserLocationType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    approximate: sdkRequired<WebSearchLocation>(
-      json['approximate'] != null ? WebSearchLocation.fromJson(json['approximate'] as Map<String, dynamic>) : null,
-      'approximate',
-    ),
-  ), json);
+  factory CreateChatCompletionRequestWebSearchOptionsUserLocation.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateChatCompletionRequestWebSearchOptionsUserLocation(
+            type: sdkRequired<
+                CreateChatCompletionRequestWebSearchOptionsUserLocationType>(
+              json['type'] != null
+                  ? CreateChatCompletionRequestWebSearchOptionsUserLocationType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            approximate: sdkRequired<WebSearchLocation>(
+              json['approximate'] != null
+                  ? WebSearchLocation.fromJson(
+                      json['approximate'] as Map<String, dynamic>)
+                  : null,
+              'approximate',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'approximate': approximate.toJson(),
-  };
+        'type': type.toJson(),
+        'approximate': approximate.toJson(),
+      };
 }
 
 /// This tool searches the web for relevant results to use in a response.
@@ -115,13 +149,16 @@ class CreateChatCompletionRequestWebSearchOptionsUserLocation implements SdkJson
 class CreateChatCompletionRequestWebSearchOptions implements SdkJsonModel {
   /// Approximate location parameters for the search.
   final CreateChatCompletionRequestWebSearchOptionsUserLocation? userLocation;
+
   /// High level guidance for the amount of context window space to use for the
   /// search. One of `low`, `medium`, or `high`. `medium` is the default.
   final WebSearchContextSize? searchContextSize;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const CreateChatCompletionRequestWebSearchOptions({this.userLocation, this.searchContextSize, this.clear = const {}});
+  const CreateChatCompletionRequestWebSearchOptions(
+      {this.userLocation, this.searchContextSize, this.clear = const {}});
 
   CreateChatCompletionRequestWebSearchOptions Function({
     CreateChatCompletionRequestWebSearchOptionsUserLocation? userLocation,
@@ -131,34 +168,46 @@ class CreateChatCompletionRequestWebSearchOptions implements SdkJsonModel {
   CreateChatCompletionRequestWebSearchOptions _copyWith({
     Object? userLocation = sdkOmittedValue,
     Object? searchContextSize = sdkOmittedValue,
-  }) => CreateChatCompletionRequestWebSearchOptions(
-    userLocation: identical(
-      userLocation,
-      sdkOmittedValue,
-    ) ? this.userLocation : userLocation as CreateChatCompletionRequestWebSearchOptionsUserLocation?,
-    searchContextSize: identical(
-      searchContextSize,
-      sdkOmittedValue,
-    ) ? this.searchContextSize : searchContextSize as WebSearchContextSize?,
-    clear: clear,
-  );
+  }) =>
+      CreateChatCompletionRequestWebSearchOptions(
+        userLocation: identical(
+          userLocation,
+          sdkOmittedValue,
+        )
+            ? this.userLocation
+            : userLocation
+                as CreateChatCompletionRequestWebSearchOptionsUserLocation?,
+        searchContextSize: identical(
+          searchContextSize,
+          sdkOmittedValue,
+        )
+            ? this.searchContextSize
+            : searchContextSize as WebSearchContextSize?,
+        clear: clear,
+      );
 
-  factory CreateChatCompletionRequestWebSearchOptions.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateChatCompletionRequestWebSearchOptions(
-    userLocation: json['user_location'] != null ? CreateChatCompletionRequestWebSearchOptionsUserLocation.fromJson(
-      json['user_location'] as Map<String, dynamic>
-    ) : null,
-    searchContextSize: json['search_context_size'] != null
-      ? WebSearchContextSize.fromJson(json['search_context_size'] as String)
-      : null,
-  ), json);
+  factory CreateChatCompletionRequestWebSearchOptions.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateChatCompletionRequestWebSearchOptions(
+            userLocation: json['user_location'] != null
+                ? CreateChatCompletionRequestWebSearchOptionsUserLocation
+                    .fromJson(json['user_location'] as Map<String, dynamic>)
+                : null,
+            searchContextSize: json['search_context_size'] != null
+                ? WebSearchContextSize.fromJson(
+                    json['search_context_size'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'user_location'}),
-    if (userLocation case final value?) 'user_location': value.toJson(),
-    if (searchContextSize case final value?) 'search_context_size': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'user_location'}),
+        if (userLocation case final value?) 'user_location': value.toJson(),
+        if (searchContextSize case final value?)
+          'search_context_size': value.toJson(),
+      };
 }
 
 /// Parameters for audio output. Required when audio output is requested with
@@ -170,11 +219,13 @@ class CreateChatCompletionRequestAudio implements SdkJsonModel {
   /// custom voice object with an `id`, for example `{ "id": "voice_1234" }`.
   /// Custom voices must be created from audio samples.
   final VoiceIdsOrCustomVoice voice;
+
   /// Specifies the output audio format. Must be one of `wav`, `mp3`, `flac`,
   /// `opus`, or `pcm16`.
   final CreateChatCompletionRequestAudioFormat format;
 
-  const CreateChatCompletionRequestAudio({required this.voice, required this.format});
+  const CreateChatCompletionRequestAudio(
+      {required this.voice, required this.format});
 
   CreateChatCompletionRequestAudio Function({
     VoiceIdsOrCustomVoice voice,
@@ -184,26 +235,39 @@ class CreateChatCompletionRequestAudio implements SdkJsonModel {
   CreateChatCompletionRequestAudio _copyWith({
     Object? voice = sdkOmittedValue,
     Object? format = sdkOmittedValue,
-  }) => CreateChatCompletionRequestAudio(
-    voice: identical(voice, sdkOmittedValue) ? this.voice : voice as VoiceIdsOrCustomVoice,
-    format: identical(format, sdkOmittedValue) ? this.format : format as CreateChatCompletionRequestAudioFormat,
-  );
+  }) =>
+      CreateChatCompletionRequestAudio(
+        voice: identical(voice, sdkOmittedValue)
+            ? this.voice
+            : voice as VoiceIdsOrCustomVoice,
+        format: identical(format, sdkOmittedValue)
+            ? this.format
+            : format as CreateChatCompletionRequestAudioFormat,
+      );
 
-  factory CreateChatCompletionRequestAudio.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateChatCompletionRequestAudio(
-    voice: sdkRequired<VoiceIdsOrCustomVoice>(
-      json['voice'] != null ? VoiceIdsOrCustomVoice.fromJson(json['voice']) : null,
-      'voice',
-    ),
-    format: sdkRequired<CreateChatCompletionRequestAudioFormat>(
-      json['format'] != null ? CreateChatCompletionRequestAudioFormat.fromJson(json['format'] as String) : null,
-      'format',
-    ),
-  ), json);
+  factory CreateChatCompletionRequestAudio.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateChatCompletionRequestAudio(
+            voice: sdkRequired<VoiceIdsOrCustomVoice>(
+              json['voice'] != null
+                  ? VoiceIdsOrCustomVoice.fromJson(json['voice'])
+                  : null,
+              'voice',
+            ),
+            format: sdkRequired<CreateChatCompletionRequestAudioFormat>(
+              json['format'] != null
+                  ? CreateChatCompletionRequestAudioFormat.fromJson(
+                      json['format'] as String)
+                  : null,
+              'format',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'voice': voice.toJson(),
-    'format': format.toJson(),
-  };
+        'voice': voice.toJson(),
+        'format': format.toJson(),
+      };
 }

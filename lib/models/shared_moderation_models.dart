@@ -11,50 +11,61 @@ class ModerationConfigParam implements SdkJsonModel {
 
   const ModerationConfigParam({required this.mode});
 
-  ModerationConfigParam Function({ModerationMode mode}) get copyWith => _copyWith;
+  ModerationConfigParam Function({ModerationMode mode}) get copyWith =>
+      _copyWith;
 
-  ModerationConfigParam _copyWith({Object? mode = sdkOmittedValue}) => ModerationConfigParam(
-    mode: identical(mode, sdkOmittedValue) ? this.mode : mode as ModerationMode,
-  );
+  ModerationConfigParam _copyWith({Object? mode = sdkOmittedValue}) =>
+      ModerationConfigParam(
+        mode: identical(mode, sdkOmittedValue)
+            ? this.mode
+            : mode as ModerationMode,
+      );
 
-  factory ModerationConfigParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ModerationConfigParam(
-    mode: sdkRequired<ModerationMode>(
-      json['mode'] != null ? ModerationMode.fromJson(json['mode'] as String) : null,
-      'mode',
-    ),
-  ), json);
+  factory ModerationConfigParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ModerationConfigParam(
+            mode: sdkRequired<ModerationMode>(
+              json['mode'] != null
+                  ? ModerationMode.fromJson(json['mode'] as String)
+                  : null,
+              'mode',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'mode': mode.toJson(),
-  };
+        'mode': mode.toJson(),
+      };
 }
 
 /// Typed representation of the `ModerationInputType` API schema.
 final class ModerationInputType {
-
   final String value;
 
   const ModerationInputType._(this.value);
 
-  factory ModerationInputType.fromJson(String value) => ModerationInputType._(value);
+  factory ModerationInputType.fromJson(String value) =>
+      ModerationInputType._(value);
 
   static const text = ModerationInputType._('text');
   static const image = ModerationInputType._('image');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ModerationInputType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ModerationInputType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Typed representation of the `ModerationMode` API schema.
 final class ModerationMode {
-
   final String value;
 
   const ModerationMode._(this.value);
@@ -66,52 +77,71 @@ final class ModerationMode {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ModerationMode && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ModerationMode && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Configuration for running moderation on the input and output of this response.
 class ModerationParam implements SdkJsonModel {
   /// The moderation model to use for moderated completions, e.g. 'omni-moderation-latest'.
   final String model;
+
   /// Optional API value serialized in the `policy` wire field.
   final ModerationPolicyParam? policy;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const ModerationParam({required this.model, this.policy, this.clear = const {}});
+  const ModerationParam(
+      {required this.model, this.policy, this.clear = const {}});
 
-  ModerationParam Function({String model, ModerationPolicyParam? policy}) get copyWith => _copyWith;
+  ModerationParam Function({String model, ModerationPolicyParam? policy})
+      get copyWith => _copyWith;
 
-  ModerationParam _copyWith({Object? model = sdkOmittedValue, Object? policy = sdkOmittedValue}) => ModerationParam(
-    model: identical(model, sdkOmittedValue) ? this.model : model as String,
-    policy: identical(policy, sdkOmittedValue) ? this.policy : policy as ModerationPolicyParam?,
-    clear: clear,
-  );
+  ModerationParam _copyWith(
+          {Object? model = sdkOmittedValue,
+          Object? policy = sdkOmittedValue}) =>
+      ModerationParam(
+        model: identical(model, sdkOmittedValue) ? this.model : model as String,
+        policy: identical(policy, sdkOmittedValue)
+            ? this.policy
+            : policy as ModerationPolicyParam?,
+        clear: clear,
+      );
 
-  factory ModerationParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ModerationParam(
-    model: sdkRequired<String>(json['model'] as String?, 'model'),
-    policy: json['policy'] != null ? ModerationPolicyParam.fromJson(json['policy'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ModerationParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ModerationParam(
+        model: sdkRequired<String>(json['model'] as String?, 'model'),
+        policy: json['policy'] != null
+            ? ModerationPolicyParam.fromJson(
+                json['policy'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'policy'}),
-    'model': model,
-    if (policy case final value?) 'policy': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'policy'}),
+        'model': model,
+        if (policy case final value?) 'policy': value.toJson(),
+      };
 }
 
 /// The policy to apply to moderated response input and output.
 class ModerationPolicyParam implements SdkJsonModel {
   /// Optional API value serialized in the `input` wire field.
   final ModerationConfigParam? input;
+
   /// Optional API value serialized in the `output` wire field.
   final ModerationConfigParam? output;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -125,37 +155,56 @@ class ModerationPolicyParam implements SdkJsonModel {
   ModerationPolicyParam _copyWith({
     Object? input = sdkOmittedValue,
     Object? output = sdkOmittedValue,
-  }) => ModerationPolicyParam(
-    input: identical(input, sdkOmittedValue) ? this.input : input as ModerationConfigParam?,
-    output: identical(output, sdkOmittedValue) ? this.output : output as ModerationConfigParam?,
-    clear: clear,
-  );
+  }) =>
+      ModerationPolicyParam(
+        input: identical(input, sdkOmittedValue)
+            ? this.input
+            : input as ModerationConfigParam?,
+        output: identical(output, sdkOmittedValue)
+            ? this.output
+            : output as ModerationConfigParam?,
+        clear: clear,
+      );
 
-  factory ModerationPolicyParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ModerationPolicyParam(
-    input: json['input'] != null ? ModerationConfigParam.fromJson(json['input'] as Map<String, dynamic>) : null,
-    output: json['output'] != null ? ModerationConfigParam.fromJson(json['output'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ModerationPolicyParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ModerationPolicyParam(
+            input: json['input'] != null
+                ? ModerationConfigParam.fromJson(
+                    json['input'] as Map<String, dynamic>)
+                : null,
+            output: json['output'] != null
+                ? ModerationConfigParam.fromJson(
+                    json['output'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'input', 'output'}),
-    if (input case final value?) 'input': value.toJson(),
-    if (output case final value?) 'output': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'input', 'output'}),
+        if (input case final value?) 'input': value.toJson(),
+        if (output case final value?) 'output': value.toJson(),
+      };
 }
 
 /// A moderation result produced for the response input or output.
 class ModerationResultBody implements SdkJsonModel {
   /// The object type, which was always `moderation_result` for successful moderation results.
   final ModerationResultBodyType type;
+
   /// The moderation model that produced this result.
   final String model;
+
   /// A boolean indicating whether the content was flagged by any category.
   final bool flagged;
+
   /// A dictionary of moderation categories to booleans, True if the input is flagged under this category.
   final Map<String, bool> categories;
+
   /// A dictionary of moderation categories to scores.
   final Map<String, double> categoryScores;
+
   /// Which modalities of input are reflected by the score for each category.
   final Map<String, List<ModerationInputType>> categoryAppliedInputTypes;
 
@@ -184,62 +233,86 @@ class ModerationResultBody implements SdkJsonModel {
     Object? categories = sdkOmittedValue,
     Object? categoryScores = sdkOmittedValue,
     Object? categoryAppliedInputTypes = sdkOmittedValue,
-  }) => ModerationResultBody(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ModerationResultBodyType,
-    model: identical(model, sdkOmittedValue) ? this.model : model as String,
-    flagged: identical(flagged, sdkOmittedValue) ? this.flagged : flagged as bool,
-    categories: identical(categories, sdkOmittedValue) ? this.categories : categories as Map<String, bool>,
-    categoryScores: identical(
-      categoryScores,
-      sdkOmittedValue,
-    ) ? this.categoryScores : categoryScores as Map<String, double>,
-    categoryAppliedInputTypes: identical(
-      categoryAppliedInputTypes,
-      sdkOmittedValue,
-    ) ? this.categoryAppliedInputTypes : categoryAppliedInputTypes as Map<String, List<ModerationInputType>>,
-  );
-
-  factory ModerationResultBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ModerationResultBody(
-    type: sdkRequired<ModerationResultBodyType>(
-      json['type'] != null ? ModerationResultBodyType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    model: sdkRequired<String>(json['model'] as String?, 'model'),
-    flagged: sdkRequired<bool>(json['flagged'] as bool?, 'flagged'),
-    categories: sdkRequired<Map<String, bool>>(
-      json['categories'] == null ? null : Map<String, dynamic>.from(json['categories'] as Map).map(
-        (key, value) => MapEntry(key, value as bool)
-      ),
-      'categories',
-    ),
-    categoryScores: sdkRequired<Map<String, double>>(
-      json['category_scores'] == null ? null : Map<String, dynamic>.from(json['category_scores'] as Map).map(
-        (key, value) => MapEntry(key, (value as num).toDouble())
-      ),
-      'category_scores',
-    ),
-    categoryAppliedInputTypes: sdkRequired<Map<String, List<ModerationInputType>>>(
-      json['category_applied_input_types'] == null ? null : Map<String, dynamic>.from(
-        json['category_applied_input_types'] as Map
-      ).map(
-        (key, value) => MapEntry(
-          key,
-          (value as List).map((item) => ModerationInputType.fromJson(item as String)).toList(),
+  }) =>
+      ModerationResultBody(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ModerationResultBodyType,
+        model: identical(model, sdkOmittedValue) ? this.model : model as String,
+        flagged: identical(flagged, sdkOmittedValue)
+            ? this.flagged
+            : flagged as bool,
+        categories: identical(categories, sdkOmittedValue)
+            ? this.categories
+            : categories as Map<String, bool>,
+        categoryScores: identical(
+          categoryScores,
+          sdkOmittedValue,
         )
-      ),
-      'category_applied_input_types',
-    ),
-  ), json);
+            ? this.categoryScores
+            : categoryScores as Map<String, double>,
+        categoryAppliedInputTypes: identical(
+          categoryAppliedInputTypes,
+          sdkOmittedValue,
+        )
+            ? this.categoryAppliedInputTypes
+            : categoryAppliedInputTypes
+                as Map<String, List<ModerationInputType>>,
+      );
+
+  factory ModerationResultBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ModerationResultBody(
+            type: sdkRequired<ModerationResultBodyType>(
+              json['type'] != null
+                  ? ModerationResultBodyType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            model: sdkRequired<String>(json['model'] as String?, 'model'),
+            flagged: sdkRequired<bool>(json['flagged'] as bool?, 'flagged'),
+            categories: sdkRequired<Map<String, bool>>(
+              json['categories'] == null
+                  ? null
+                  : Map<String, dynamic>.from(json['categories'] as Map)
+                      .map((key, value) => MapEntry(key, value as bool)),
+              'categories',
+            ),
+            categoryScores: sdkRequired<Map<String, double>>(
+              json['category_scores'] == null
+                  ? null
+                  : Map<String, dynamic>.from(json['category_scores'] as Map)
+                      .map((key, value) =>
+                          MapEntry(key, (value as num).toDouble())),
+              'category_scores',
+            ),
+            categoryAppliedInputTypes:
+                sdkRequired<Map<String, List<ModerationInputType>>>(
+              json['category_applied_input_types'] == null
+                  ? null
+                  : Map<String, dynamic>.from(
+                          json['category_applied_input_types'] as Map)
+                      .map((key, value) => MapEntry(
+                            key,
+                            (value as List)
+                                .map((item) => ModerationInputType.fromJson(
+                                    item as String))
+                                .toList(),
+                          )),
+              'category_applied_input_types',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'model': model,
-    'flagged': flagged,
-    'categories': categories,
-    'category_scores': categoryScores,
-    'category_applied_input_types': categoryAppliedInputTypes.map(
-      (key, value) => MapEntry(key, value.map((item) => item.toJson()).toList())
-    ),
-  };
+        'type': type.toJson(),
+        'model': model,
+        'flagged': flagged,
+        'categories': categories,
+        'category_scores': categoryScores,
+        'category_applied_input_types': categoryAppliedInputTypes.map(
+            (key, value) =>
+                MapEntry(key, value.map((item) => item.toJson()).toList())),
+      };
 }

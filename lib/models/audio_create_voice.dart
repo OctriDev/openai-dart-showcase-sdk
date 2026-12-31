@@ -8,12 +8,15 @@ part of 'audio.dart';
 class CreateVoiceFromConsentRequest implements SdkJsonModel {
   /// The voice creation method. Defaults to `audio_sample` when omitted.
   final CreateVoiceFromConsentRequestType? type;
+
   /// The name of the new voice.
   final String name;
+
   /// The sample audio recording file. Maximum size is 10 MiB.
   /// Supported MIME types:
   /// `audio/mpeg`, `audio/wav`, `audio/x-wav`, `audio/ogg`, `audio/aac`, `audio/flac`, `audio/webm`, `audio/mp4`.
   final List<int> audioSample;
+
   /// The consent recording ID (for example, `cons_1234`).
   final String consent;
 
@@ -36,40 +39,57 @@ class CreateVoiceFromConsentRequest implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? audioSample = sdkOmittedValue,
     Object? consent = sdkOmittedValue,
-  }) => CreateVoiceFromConsentRequest(
-    type: identical(type, sdkOmittedValue) ? this.type : type as CreateVoiceFromConsentRequestType?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    audioSample: identical(audioSample, sdkOmittedValue) ? this.audioSample : audioSample as List<int>,
-    consent: identical(consent, sdkOmittedValue) ? this.consent : consent as String,
-  );
+  }) =>
+      CreateVoiceFromConsentRequest(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as CreateVoiceFromConsentRequestType?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        audioSample: identical(audioSample, sdkOmittedValue)
+            ? this.audioSample
+            : audioSample as List<int>,
+        consent: identical(consent, sdkOmittedValue)
+            ? this.consent
+            : consent as String,
+      );
 
   factory CreateVoiceFromConsentRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateVoiceFromConsentRequest(
-    type: json['type'] != null ? CreateVoiceFromConsentRequestType.fromJson(json['type'] as String) : null,
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    audioSample: sdkRequired<List<int>>(
-      json['audio_sample'] != null ? base64Decode(json['audio_sample'] as String) : null,
-      'audio_sample',
-    ),
-    consent: sdkRequired<String>(json['consent'] as String?, 'consent'),
-  ), json);
+      sdkKeepRawJson(
+          CreateVoiceFromConsentRequest(
+            type: json['type'] != null
+                ? CreateVoiceFromConsentRequestType.fromJson(
+                    json['type'] as String)
+                : null,
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            audioSample: sdkRequired<List<int>>(
+              json['audio_sample'] != null
+                  ? base64Decode(json['audio_sample'] as String)
+                  : null,
+              'audio_sample',
+            ),
+            consent: sdkRequired<String>(json['consent'] as String?, 'consent'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    'name': name,
-    'audio_sample': base64Encode(audioSample),
-    'consent': consent,
-  };
+        if (type case final value?) 'type': value.toJson(),
+        'name': name,
+        'audio_sample': base64Encode(audioSample),
+        'consent': consent,
+      };
 }
 
 sealed class CreateVoiceRequest extends SdkUnion {
   const CreateVoiceRequest();
   factory CreateVoiceRequest.fromJson(Object? json) {
     try {
-      return CreateVoiceRequestFromConsent(CreateVoiceFromConsentRequest.fromJson(json as Map<String, dynamic>));
+      return CreateVoiceRequestFromConsent(
+          CreateVoiceFromConsentRequest.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"audio_sample"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"audio_sample"}.contains(json["type"])) {
       return UnknownCreateVoiceRequest(json);
     }
     throw FormatException("No variant matched for CreateVoiceRequest");
@@ -79,27 +99,34 @@ sealed class CreateVoiceRequest extends SdkUnion {
 final class CreateVoiceRequestFromConsent extends CreateVoiceRequest {
   final CreateVoiceFromConsentRequest value;
   const CreateVoiceRequestFromConsent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [CreateVoiceRequest] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownCreateVoiceRequest extends CreateVoiceRequest {
   final Map<String, dynamic> raw;
   const UnknownCreateVoiceRequest(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 /// A custom voice that can be used for audio output.
 class VoiceResource implements SdkJsonModel {
   /// The object type, which is always `audio.voice`.
   final VoiceResourceObject object;
+
   /// The voice identifier, which can be referenced in API endpoints.
   final String id;
+
   /// How the voice was created.
   final VoiceResourceType type;
+
   /// The name of the voice.
   final String name;
+
   /// The Unix timestamp (in seconds) for when the voice was created.
   final int createdAt;
 
@@ -125,34 +152,48 @@ class VoiceResource implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
-  }) => VoiceResource(
-    object: identical(object, sdkOmittedValue) ? this.object : object as VoiceResourceObject,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as VoiceResourceType,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int,
-  );
+  }) =>
+      VoiceResource(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as VoiceResourceObject,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as VoiceResourceType,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int,
+      );
 
-  factory VoiceResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(VoiceResource(
-    object: sdkRequired<VoiceResourceObject>(
-      json['object'] != null ? VoiceResourceObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    type: sdkRequired<VoiceResourceType>(
-      json['type'] != null ? VoiceResourceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    createdAt: sdkRequired<int>((json['created_at'] as num?)?.toInt(), 'created_at'),
-  ), json);
+  factory VoiceResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      VoiceResource(
+        object: sdkRequired<VoiceResourceObject>(
+          json['object'] != null
+              ? VoiceResourceObject.fromJson(json['object'] as String)
+              : null,
+          'object',
+        ),
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        type: sdkRequired<VoiceResourceType>(
+          json['type'] != null
+              ? VoiceResourceType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        createdAt: sdkRequired<int>(
+            (json['created_at'] as num?)?.toInt(), 'created_at'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'id': id,
-    'type': type.toJson(),
-    'name': name,
-    'created_at': createdAt,
-  };
+        'object': object.toJson(),
+        'id': id,
+        'type': type.toJson(),
+        'name': name,
+        'created_at': createdAt,
+      };
 }

@@ -8,41 +8,57 @@ part of 'projects.dart';
 class ProjectUpdateRequest implements SdkJsonModel {
   /// The updated name of the project, this name appears in reports.
   final String? name;
+
   /// External key ID to associate with the project.
   final String? externalKeyId;
+
   /// Geography for the project.
   /// Deprecated: use `residency` when creating a project to configure data residency. This field is retained for
   /// backward compatibility.
   final String? geography;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const ProjectUpdateRequest({this.name, this.externalKeyId, this.geography, this.clear = const {}});
+  const ProjectUpdateRequest(
+      {this.name, this.externalKeyId, this.geography, this.clear = const {}});
 
-  ProjectUpdateRequest Function({String? name, String? externalKeyId, String? geography}) get copyWith => _copyWith;
+  ProjectUpdateRequest Function(
+      {String? name,
+      String? externalKeyId,
+      String? geography}) get copyWith => _copyWith;
 
   ProjectUpdateRequest _copyWith({
     Object? name = sdkOmittedValue,
     Object? externalKeyId = sdkOmittedValue,
     Object? geography = sdkOmittedValue,
-  }) => ProjectUpdateRequest(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    externalKeyId: identical(externalKeyId, sdkOmittedValue) ? this.externalKeyId : externalKeyId as String?,
-    geography: identical(geography, sdkOmittedValue) ? this.geography : geography as String?,
-    clear: clear,
-  );
+  }) =>
+      ProjectUpdateRequest(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        externalKeyId: identical(externalKeyId, sdkOmittedValue)
+            ? this.externalKeyId
+            : externalKeyId as String?,
+        geography: identical(geography, sdkOmittedValue)
+            ? this.geography
+            : geography as String?,
+        clear: clear,
+      );
 
-  factory ProjectUpdateRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ProjectUpdateRequest(
-    name: json['name'] as String?,
-    externalKeyId: json['external_key_id'] as String?,
-    geography: json['geography'] as String?,
-  ), json);
+  factory ProjectUpdateRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ProjectUpdateRequest(
+            name: json['name'] as String?,
+            externalKeyId: json['external_key_id'] as String?,
+            geography: json['geography'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'name', 'external_key_id', 'geography'}),
-    if (name case final value?) 'name': value,
-    if (externalKeyId case final value?) 'external_key_id': value,
-    if (geography case final value?) 'geography': value,
-  };
+        ...sdkClearedFields(
+            clear, const {'name', 'external_key_id', 'geography'}),
+        if (name case final value?) 'name': value,
+        if (externalKeyId case final value?) 'external_key_id': value,
+        if (geography case final value?) 'geography': value,
+      };
 }

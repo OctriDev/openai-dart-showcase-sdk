@@ -6,6 +6,7 @@ part of '../open_ai.dart';
 class ProjectsNamespace {
   final ClientConfig _config;
   ProjectsNamespace(ClientConfig config) : _config = config;
+
   /// Lists projects in the organization. Use `include_archived` to include archived projects and `limit` and `after` to
   /// control and continue through the results. The response includes a `has_more` flag and cursor IDs for pagination.
   ///
@@ -66,7 +67,8 @@ class ProjectsNamespace {
   /// Retrieves a project.
   Future<Project> retrieve(
       {required String projectId, RequestOptions? requestOptions}) async {
-    return projects_methods.retrieveProject(_config, projectId: projectId, requestOptions: requestOptions);
+    return projects_methods.retrieveProject(_config,
+        projectId: projectId, requestOptions: requestOptions);
   }
 
   /// Updates a project in the organization. Supply any of `name`, `external_key_id`, or `geography` to change the
@@ -192,7 +194,8 @@ class ProjectsNamespace {
   /// Archives a project in the organization. Archived projects cannot be used or updated.
   Future<Project> archive(
       {required String projectId, RequestOptions? requestOptions}) async {
-    return projects_methods.archiveProject(_config, projectId: projectId, requestOptions: requestOptions);
+    return projects_methods.archiveProject(_config,
+        projectId: projectId, requestOptions: requestOptions);
   }
 
   /// Retrieves the model permission policy for a project. Use `project_id` to identify the project whose model access
@@ -535,5 +538,4 @@ class ProjectsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

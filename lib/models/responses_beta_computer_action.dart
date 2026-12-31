@@ -10,67 +10,108 @@ sealed class BetaComputerAction extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = BetaClickParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaComputerActionClickParam(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaComputerActionClickParam(value);
+        }
       } catch (_) {}
       try {
         final value = BetaDoubleClickAction.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaComputerActionDoubleClick(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaComputerActionDoubleClick(value);
+        }
       } catch (_) {}
       try {
         final value = BetaDragParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaComputerActionDragParam(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaComputerActionDragParam(value);
+        }
       } catch (_) {}
       try {
         final value = BetaKeyPressAction.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaComputerActionKeyPress(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaComputerActionKeyPress(value);
+        }
       } catch (_) {}
       try {
         final value = BetaMoveParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaComputerActionMoveParam(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaComputerActionMoveParam(value);
+        }
       } catch (_) {}
       try {
         final value = BetaScreenshotParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaComputerActionScreenshotParam(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaComputerActionScreenshotParam(value);
+        }
       } catch (_) {}
       try {
         final value = BetaScrollParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaComputerActionScrollParam(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaComputerActionScrollParam(value);
+        }
       } catch (_) {}
       try {
         final value = BetaTypeParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaComputerActionTypeParam(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaComputerActionTypeParam(value);
+        }
       } catch (_) {}
       try {
         final value = BetaWaitParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaComputerActionWaitParam(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaComputerActionWaitParam(value);
+        }
       } catch (_) {}
     }
-    try { return BetaComputerActionClickParam(BetaClickParam.fromJson(json as Map<String, dynamic>)); } catch (_) {}
     try {
-      return BetaComputerActionDoubleClick(BetaDoubleClickAction.fromJson(json as Map<String, dynamic>));
+      return BetaComputerActionClickParam(
+          BetaClickParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    try { return BetaComputerActionDragParam(BetaDragParam.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return BetaComputerActionKeyPress(BetaKeyPressAction.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return BetaComputerActionMoveParam(BetaMoveParam.fromJson(json as Map<String, dynamic>)); } catch (_) {}
     try {
-      return BetaComputerActionScreenshotParam(BetaScreenshotParam.fromJson(json as Map<String, dynamic>));
+      return BetaComputerActionDoubleClick(
+          BetaDoubleClickAction.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    try { return BetaComputerActionScrollParam(BetaScrollParam.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return BetaComputerActionTypeParam(BetaTypeParam.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return BetaComputerActionWaitParam(BetaWaitParam.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "click",
-        "double_click",
-        "drag",
-        "keypress",
-        "move",
-        "screenshot",
-        "scroll",
-        "type",
-        "wait",
-      }.contains(json["type"])
-    ) {
+    try {
+      return BetaComputerActionDragParam(
+          BetaDragParam.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return BetaComputerActionKeyPress(
+          BetaKeyPressAction.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return BetaComputerActionMoveParam(
+          BetaMoveParam.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return BetaComputerActionScreenshotParam(
+          BetaScreenshotParam.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return BetaComputerActionScrollParam(
+          BetaScrollParam.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return BetaComputerActionTypeParam(
+          BetaTypeParam.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return BetaComputerActionWaitParam(
+          BetaWaitParam.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "click",
+          "double_click",
+          "drag",
+          "keypress",
+          "move",
+          "screenshot",
+          "scroll",
+          "type",
+          "wait",
+        }.contains(json["type"])) {
       return UnknownBetaComputerAction(json);
     }
     throw FormatException("No variant matched for BetaComputerAction");
@@ -80,61 +121,72 @@ sealed class BetaComputerAction extends SdkUnion {
 final class BetaComputerActionClickParam extends BetaComputerAction {
   final BetaClickParam value;
   const BetaComputerActionClickParam(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaComputerActionDoubleClick extends BetaComputerAction {
   final BetaDoubleClickAction value;
   const BetaComputerActionDoubleClick(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaComputerActionDragParam extends BetaComputerAction {
   final BetaDragParam value;
   const BetaComputerActionDragParam(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaComputerActionKeyPress extends BetaComputerAction {
   final BetaKeyPressAction value;
   const BetaComputerActionKeyPress(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaComputerActionMoveParam extends BetaComputerAction {
   final BetaMoveParam value;
   const BetaComputerActionMoveParam(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaComputerActionScreenshotParam extends BetaComputerAction {
   final BetaScreenshotParam value;
   const BetaComputerActionScreenshotParam(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaComputerActionScrollParam extends BetaComputerAction {
   final BetaScrollParam value;
   const BetaComputerActionScrollParam(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaComputerActionTypeParam extends BetaComputerAction {
   final BetaTypeParam value;
   const BetaComputerActionTypeParam(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaComputerActionWaitParam extends BetaComputerAction {
   final BetaWaitParam value;
   const BetaComputerActionWaitParam(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaComputerAction] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownBetaComputerAction extends BetaComputerAction {
   final Map<String, dynamic> raw;
   const UnknownBetaComputerAction(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

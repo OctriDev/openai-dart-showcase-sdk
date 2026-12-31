@@ -8,24 +8,32 @@ part of 'agents_create.dart';
 class CreateAgentSessionParams implements SdkJsonModel {
   /// Optional spending limit in USD cents. Omission or null creates an unlimited session.
   final SessionSpendControlParam? spendControl;
+
   /// Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters. Omission or null defaults to
   /// an empty map.
   final Map<String, String>? metadata;
+
   /// Agent configuration. With `agent_id`, supplied fields override the saved agent for this session. Without
   /// `agent_id`, `model` is required.
   final SessionAgentConfigParam? agent;
+
   /// The ID of a saved reusable agent. Omit `agent` to use its configuration unchanged.
   final String? agentId;
+
   /// An inline execution environment or a reference to an environment template.
   final EnvironmentParam environment;
+
   /// The IDs of vaults made available to the session.
   final List<String>? vaultIds;
+
   /// Initial input to submit when the session is created. A string is shorthand for a single user message. Required
   /// when `environment.type` is `none`, or when `stream` is `true` for an environment that is not `self_hosted`;
   /// optional for self-hosted and non-streaming execution environments.
   final CreateSessionInputParam? input;
+
   /// Whether to stream session events as server-sent events. Defaults to `false`.
   final bool? stream;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -61,61 +69,94 @@ class CreateAgentSessionParams implements SdkJsonModel {
     Object? vaultIds = sdkOmittedValue,
     Object? input = sdkOmittedValue,
     Object? stream = sdkOmittedValue,
-  }) => CreateAgentSessionParams(
-    spendControl: identical(
-      spendControl,
-      sdkOmittedValue,
-    ) ? this.spendControl : spendControl as SessionSpendControlParam?,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as Map<String, String>?,
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as SessionAgentConfigParam?,
-    agentId: identical(agentId, sdkOmittedValue) ? this.agentId : agentId as String?,
-    environment: identical(environment, sdkOmittedValue) ? this.environment : environment as EnvironmentParam,
-    vaultIds: identical(vaultIds, sdkOmittedValue) ? this.vaultIds : vaultIds as List<String>?,
-    input: identical(input, sdkOmittedValue) ? this.input : input as CreateSessionInputParam?,
-    stream: identical(stream, sdkOmittedValue) ? this.stream : stream as bool?,
-    clear: clear,
-  );
+  }) =>
+      CreateAgentSessionParams(
+        spendControl: identical(
+          spendControl,
+          sdkOmittedValue,
+        )
+            ? this.spendControl
+            : spendControl as SessionSpendControlParam?,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as Map<String, String>?,
+        agent: identical(agent, sdkOmittedValue)
+            ? this.agent
+            : agent as SessionAgentConfigParam?,
+        agentId: identical(agentId, sdkOmittedValue)
+            ? this.agentId
+            : agentId as String?,
+        environment: identical(environment, sdkOmittedValue)
+            ? this.environment
+            : environment as EnvironmentParam,
+        vaultIds: identical(vaultIds, sdkOmittedValue)
+            ? this.vaultIds
+            : vaultIds as List<String>?,
+        input: identical(input, sdkOmittedValue)
+            ? this.input
+            : input as CreateSessionInputParam?,
+        stream:
+            identical(stream, sdkOmittedValue) ? this.stream : stream as bool?,
+        clear: clear,
+      );
 
-  factory CreateAgentSessionParams.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateAgentSessionParams(
-    spendControl: json['spend_control'] != null ? SessionSpendControlParam.fromJson(
-      json['spend_control'] as Map<String, dynamic>
-    ) : null,
-    metadata: json['metadata'] == null ? null : Map<String, dynamic>.from(json['metadata'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-    agent: json['agent'] != null ? SessionAgentConfigParam.fromJson(json['agent'] as Map<String, dynamic>) : null,
-    agentId: json['agent_id'] as String?,
-    environment: sdkRequired<EnvironmentParam>(
-      json['environment'] != null ? EnvironmentParam.fromJson(json['environment']) : null,
-      'environment',
-    ),
-    vaultIds: (json['vault_ids'] as List?)?.map((e) => e as String).toList(),
-    input: json['input'] != null ? CreateSessionInputParam.fromJson(json['input']) : null,
-    stream: json['stream'] as bool?,
-  ), json);
+  factory CreateAgentSessionParams.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateAgentSessionParams(
+            spendControl: json['spend_control'] != null
+                ? SessionSpendControlParam.fromJson(
+                    json['spend_control'] as Map<String, dynamic>)
+                : null,
+            metadata: json['metadata'] == null
+                ? null
+                : Map<String, dynamic>.from(json['metadata'] as Map)
+                    .map((key, value) => MapEntry(key, value as String)),
+            agent: json['agent'] != null
+                ? SessionAgentConfigParam.fromJson(
+                    json['agent'] as Map<String, dynamic>)
+                : null,
+            agentId: json['agent_id'] as String?,
+            environment: sdkRequired<EnvironmentParam>(
+              json['environment'] != null
+                  ? EnvironmentParam.fromJson(json['environment'])
+                  : null,
+              'environment',
+            ),
+            vaultIds:
+                (json['vault_ids'] as List?)?.map((e) => e as String).toList(),
+            input: json['input'] != null
+                ? CreateSessionInputParam.fromJson(json['input'])
+                : null,
+            stream: json['stream'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'spend_control', 'metadata', 'vault_ids', 'input'}),
-    if (spendControl case final value?) 'spend_control': value.toJson(),
-    if (metadata case final value?) 'metadata': value,
-    if (agent case final value?) 'agent': value.toJson(),
-    if (agentId case final value?) 'agent_id': value,
-    'environment': environment.toJson(),
-    if (vaultIds case final value?) 'vault_ids': value,
-    if (input case final value?) 'input': value.toJson(),
-    if (stream case final value?) 'stream': value,
-  };
+        ...sdkClearedFields(
+            clear, const {'spend_control', 'metadata', 'vault_ids', 'input'}),
+        if (spendControl case final value?) 'spend_control': value.toJson(),
+        if (metadata case final value?) 'metadata': value,
+        if (agent case final value?) 'agent': value.toJson(),
+        if (agentId case final value?) 'agent_id': value,
+        'environment': environment.toJson(),
+        if (vaultIds case final value?) 'vault_ids': value,
+        if (input case final value?) 'input': value.toJson(),
+        if (stream case final value?) 'stream': value,
+      };
 }
 
 sealed class CreateSessionInputParam extends SdkUnion {
   const CreateSessionInputParam();
   factory CreateSessionInputParam.fromJson(Object? json) {
-    if (json is String) { return CreateSessionInputParamString(json); }
+    if (json is String) {
+      return CreateSessionInputParamString(json);
+    }
     if (json is List) {
-      return CreateSessionInputParamList(
-        json.map((item) => InputMessageParam.fromJson(item as Map<String, dynamic>)).toList()
-      );
+      return CreateSessionInputParamList(json
+          .map((item) =>
+              InputMessageParam.fromJson(item as Map<String, dynamic>))
+          .toList());
     }
     throw FormatException("No variant matched for CreateSessionInputParam");
   }
@@ -124,11 +165,13 @@ sealed class CreateSessionInputParam extends SdkUnion {
 final class CreateSessionInputParamString extends CreateSessionInputParam {
   final String value;
   const CreateSessionInputParamString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class CreateSessionInputParamList extends CreateSessionInputParam {
   final List<InputMessageParam> value;
   const CreateSessionInputParamList(this.value);
-  @override Object? toJson() => value.map((item) => item.toJson()).toList();
+  @override
+  Object? toJson() => value.map((item) => item.toJson()).toList();
 }

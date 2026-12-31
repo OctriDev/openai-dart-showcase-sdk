@@ -6,12 +6,12 @@ part of 'inline.dart';
 // Inline operation models
 /// The log level of the event.
 final class FineTuningJobEventLevel {
-
   final String value;
 
   const FineTuningJobEventLevel._(this.value);
 
-  factory FineTuningJobEventLevel.fromJson(String value) => FineTuningJobEventLevel._(value);
+  factory FineTuningJobEventLevel.fromJson(String value) =>
+      FineTuningJobEventLevel._(value);
 
   static const info = FineTuningJobEventLevel._('info');
   static const warn = FineTuningJobEventLevel._('warn');
@@ -19,124 +19,141 @@ final class FineTuningJobEventLevel {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is FineTuningJobEventLevel && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is FineTuningJobEventLevel && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The object type, which is always "fine_tuning.job.event".
 final class FineTuningJobEventObject {
-
   final String value;
 
   const FineTuningJobEventObject._(this.value);
 
-  factory FineTuningJobEventObject.fromJson(String value) => FineTuningJobEventObject._(value);
+  factory FineTuningJobEventObject.fromJson(String value) =>
+      FineTuningJobEventObject._(value);
 
-  static const fineTuningJobEvent = FineTuningJobEventObject._('fine_tuning.job.event');
+  static const fineTuningJobEvent =
+      FineTuningJobEventObject._('fine_tuning.job.event');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is FineTuningJobEventObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is FineTuningJobEventObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of event.
 final class FineTuningJobEventType {
-
   final String value;
 
   const FineTuningJobEventType._(this.value);
 
-  factory FineTuningJobEventType.fromJson(String value) => FineTuningJobEventType._(value);
+  factory FineTuningJobEventType.fromJson(String value) =>
+      FineTuningJobEventType._(value);
 
   static const message = FineTuningJobEventType._('message');
   static const metrics = FineTuningJobEventType._('metrics');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is FineTuningJobEventType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is FineTuningJobEventType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `batch_size` wire field.
 final class FineTuningJobHyperparametersBatchSizeAuto {
-
   final String value;
 
   const FineTuningJobHyperparametersBatchSizeAuto._(this.value);
 
   factory FineTuningJobHyperparametersBatchSizeAuto.fromJson(String value) =>
-    FineTuningJobHyperparametersBatchSizeAuto._(value);
+      FineTuningJobHyperparametersBatchSizeAuto._(value);
 
   static const auto = FineTuningJobHyperparametersBatchSizeAuto._('auto');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is FineTuningJobHyperparametersBatchSizeAuto && other.value == value;
+  bool operator ==(Object other) =>
+      other is FineTuningJobHyperparametersBatchSizeAuto &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `learning_rate_multiplier` wire field.
 final class FineTuningJobHyperparametersLearningRateMultiplierAuto {
-
   final String value;
 
   const FineTuningJobHyperparametersLearningRateMultiplierAuto._(this.value);
 
-  factory FineTuningJobHyperparametersLearningRateMultiplierAuto.fromJson(String value) =>
-    FineTuningJobHyperparametersLearningRateMultiplierAuto._(value);
+  factory FineTuningJobHyperparametersLearningRateMultiplierAuto.fromJson(
+          String value) =>
+      FineTuningJobHyperparametersLearningRateMultiplierAuto._(value);
 
-  static const auto = FineTuningJobHyperparametersLearningRateMultiplierAuto._('auto');
+  static const auto =
+      FineTuningJobHyperparametersLearningRateMultiplierAuto._('auto');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is FineTuningJobHyperparametersLearningRateMultiplierAuto && other.value == value;
+      other is FineTuningJobHyperparametersLearningRateMultiplierAuto &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `n_epochs` wire field.
 final class FineTuningJobHyperparametersNEpochsAuto {
-
   final String value;
 
   const FineTuningJobHyperparametersNEpochsAuto._(this.value);
 
   factory FineTuningJobHyperparametersNEpochsAuto.fromJson(String value) =>
-    FineTuningJobHyperparametersNEpochsAuto._(value);
+      FineTuningJobHyperparametersNEpochsAuto._(value);
 
   static const auto = FineTuningJobHyperparametersNEpochsAuto._('auto');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is FineTuningJobHyperparametersNEpochsAuto && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is FineTuningJobHyperparametersNEpochsAuto && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The item type. Always `function_call`.
@@ -145,14 +162,17 @@ enum FunctionCallItemResourceType {
 
   static FunctionCallItemResourceType fromJson(String value) {
     switch (value) {
-      case 'function_call': return FunctionCallItemResourceType.functionCall;
-      default: throw ArgumentError('Unknown FunctionCallItemResourceType: $value');
+      case 'function_call':
+        return FunctionCallItemResourceType.functionCall;
+      default:
+        throw ArgumentError('Unknown FunctionCallItemResourceType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case FunctionCallItemResourceType.functionCall: return 'function_call';
+      case FunctionCallItemResourceType.functionCall:
+        return 'function_call';
     }
   }
 
@@ -166,14 +186,17 @@ enum FunctionCallOutputItemParamType {
 
   static FunctionCallOutputItemParamType fromJson(String value) {
     switch (value) {
-      case 'function_call_output': return FunctionCallOutputItemParamType.functionCallOutput;
-      default: throw ArgumentError('Unknown FunctionCallOutputItemParamType: $value');
+      case 'function_call_output':
+        return FunctionCallOutputItemParamType.functionCallOutput;
+      default:
+        throw ArgumentError('Unknown FunctionCallOutputItemParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case FunctionCallOutputItemParamType.functionCallOutput: return 'function_call_output';
+      case FunctionCallOutputItemParamType.functionCallOutput:
+        return 'function_call_output';
     }
   }
 
@@ -187,14 +210,18 @@ enum FunctionCallOutputItemResourceType {
 
   static FunctionCallOutputItemResourceType fromJson(String value) {
     switch (value) {
-      case 'function_call_output': return FunctionCallOutputItemResourceType.functionCallOutput;
-      default: throw ArgumentError('Unknown FunctionCallOutputItemResourceType: $value');
+      case 'function_call_output':
+        return FunctionCallOutputItemResourceType.functionCallOutput;
+      default:
+        throw ArgumentError(
+            'Unknown FunctionCallOutputItemResourceType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case FunctionCallOutputItemResourceType.functionCallOutput: return 'function_call_output';
+      case FunctionCallOutputItemResourceType.functionCallOutput:
+        return 'function_call_output';
     }
   }
 
@@ -208,14 +235,17 @@ enum FunctionShellCallType {
 
   static FunctionShellCallType fromJson(String value) {
     switch (value) {
-      case 'shell_call': return FunctionShellCallType.shellCall;
-      default: throw ArgumentError('Unknown FunctionShellCallType: $value');
+      case 'shell_call':
+        return FunctionShellCallType.shellCall;
+      default:
+        throw ArgumentError('Unknown FunctionShellCallType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case FunctionShellCallType.shellCall: return 'shell_call';
+      case FunctionShellCallType.shellCall:
+        return 'shell_call';
     }
   }
 
@@ -229,14 +259,17 @@ enum FunctionShellCallItemParamType {
 
   static FunctionShellCallItemParamType fromJson(String value) {
     switch (value) {
-      case 'shell_call': return FunctionShellCallItemParamType.shellCall;
-      default: throw ArgumentError('Unknown FunctionShellCallItemParamType: $value');
+      case 'shell_call':
+        return FunctionShellCallItemParamType.shellCall;
+      default:
+        throw ArgumentError('Unknown FunctionShellCallItemParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case FunctionShellCallItemParamType.shellCall: return 'shell_call';
+      case FunctionShellCallItemParamType.shellCall:
+        return 'shell_call';
     }
   }
 
@@ -250,14 +283,17 @@ enum FunctionShellCallOutputType {
 
   static FunctionShellCallOutputType fromJson(String value) {
     switch (value) {
-      case 'shell_call_output': return FunctionShellCallOutputType.shellCallOutput;
-      default: throw ArgumentError('Unknown FunctionShellCallOutputType: $value');
+      case 'shell_call_output':
+        return FunctionShellCallOutputType.shellCallOutput;
+      default:
+        throw ArgumentError('Unknown FunctionShellCallOutputType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case FunctionShellCallOutputType.shellCallOutput: return 'shell_call_output';
+      case FunctionShellCallOutputType.shellCallOutput:
+        return 'shell_call_output';
     }
   }
 
@@ -271,14 +307,18 @@ enum FunctionShellCallOutputExitOutcomeType {
 
   static FunctionShellCallOutputExitOutcomeType fromJson(String value) {
     switch (value) {
-      case 'exit': return FunctionShellCallOutputExitOutcomeType.exit;
-      default: throw ArgumentError('Unknown FunctionShellCallOutputExitOutcomeType: $value');
+      case 'exit':
+        return FunctionShellCallOutputExitOutcomeType.exit;
+      default:
+        throw ArgumentError(
+            'Unknown FunctionShellCallOutputExitOutcomeType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case FunctionShellCallOutputExitOutcomeType.exit: return 'exit';
+      case FunctionShellCallOutputExitOutcomeType.exit:
+        return 'exit';
     }
   }
 

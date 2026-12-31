@@ -22,40 +22,38 @@ Future<WebhookEndpointListResource> listWebhookEndpoints(ClientConfig config,
           config: config,
           query: {'limit': limit, 'after': after},
           operationId: 'listWebhookEndpoints',
-          fromJsonRaw: (value) => WebhookEndpointListResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => WebhookEndpointListResource.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Returns webhook endpoints for the authenticated project in newest-first order.
 ///
 /// [limit] Maximum number of webhook endpoints to return. Defaults to 20.
 /// [after] ID of the last webhook endpoint from the previous page.
-Stream<WebhookEndpointBody> listWebhookEndpointsPaginated(
-  ClientConfig config,
-  {int? limit, String? after, RequestOptions? requestOptions}
-) async* {
-  await for (
-    final sdkPage in listWebhookEndpointsPages(config, limit: limit, after: after, requestOptions: requestOptions)
-  ) {
+Stream<WebhookEndpointBody> listWebhookEndpointsPaginated(ClientConfig config,
+    {int? limit, String? after, RequestOptions? requestOptions}) async* {
+  await for (final sdkPage in listWebhookEndpointsPages(config,
+      limit: limit, after: after, requestOptions: requestOptions)) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listWebhookEndpointsPaginated], each with the answer it came in.
-Stream<SdkPage<WebhookEndpointListResource, WebhookEndpointBody>> listWebhookEndpointsPages(
-  ClientConfig config,
-  {int? limit, String? after, RequestOptions? requestOptions}
-) async* {
+Stream<SdkPage<WebhookEndpointListResource, WebhookEndpointBody>>
+    listWebhookEndpointsPages(ClientConfig config,
+        {int? limit, String? after, RequestOptions? requestOptions}) async* {
   var sdkCursor = after;
   while (true) {
-    final sdkPage = await listWebhookEndpoints(config, limit: limit, after: sdkCursor, requestOptions: requestOptions);
+    final sdkPage = await listWebhookEndpoints(config,
+        limit: limit, after: sdkCursor, requestOptions: requestOptions);
     final sdkItems = sdkPage.data;
     if (sdkItems.isEmpty) return;
     final sdkNext = sdkPage.lastId;
@@ -66,18 +64,17 @@ Stream<SdkPage<WebhookEndpointListResource, WebhookEndpointBody>> listWebhookEnd
   }
 }
 
-
 /// Creates a webhook endpoint for the authenticated project.
 ///
 /// [name] A human-readable name for the webhook endpoint.
 /// [url] The HTTPS URL that receives webhook deliveries.
 /// [eventTypes] The event types that trigger deliveries to this endpoint.
-Future<WebhookEndpointWithSecretResource>
-    createWebhookEndpoint(ClientConfig config,
-        {required String name,
-        required String url,
-        required List<ProjectEventTypeEnum> eventTypes,
-        RequestOptions? requestOptions}) async {
+Future<WebhookEndpointWithSecretResource> createWebhookEndpoint(
+    ClientConfig config,
+    {required String name,
+    required String url,
+    required List<ProjectEventTypeEnum> eventTypes,
+    RequestOptions? requestOptions}) async {
   validateLength('name', name, min: 1, max: 256);
   validateLength('url', url, max: 2048);
   sdkValidatePattern('url', url, '^https://');
@@ -88,32 +85,36 @@ Future<WebhookEndpointWithSecretResource>
           config: config,
           body: {'name': name, 'url': url, 'event_types': eventTypes},
           operationId: 'createWebhookEndpoint',
-          fromJsonRaw: (value) => WebhookEndpointWithSecretResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => WebhookEndpointWithSecretResource.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
-
 
 /// Retrieves a webhook endpoint for the authenticated project.
 ///
 /// [webhookEndpointId] The ID of the webhook endpoint to retrieve.
 Future<WebhookEndpointBody> retrieveWebhookEndpoint(ClientConfig config,
     {required String webhookEndpointId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<WebhookEndpointBody>('GET',
+  return (await sdkRequest<WebhookEndpointBody>(
+          'GET',
           '/webhook_endpoints'
-'/${SdkUtils.pathSegment('webhook_endpoint_id', webhookEndpointId)}',
+              '/${SdkUtils.pathSegment('webhook_endpoint_id', webhookEndpointId)}',
           config: config,
           operationId: 'retrieveWebhookEndpoint',
-          fromJsonRaw: (value) => WebhookEndpointBody.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              WebhookEndpointBody.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Updates a webhook endpoint for the authenticated project.
 ///
@@ -138,9 +139,10 @@ Future<WebhookEndpointBody> updateWebhookEndpoint(ClientConfig config,
     validateItems('event_types', eventTypes, min: 1);
   }
 
-  return (await sdkRequest<WebhookEndpointBody>('POST',
+  return (await sdkRequest<WebhookEndpointBody>(
+          'POST',
           '/webhook_endpoints'
-'/${SdkUtils.pathSegment('webhook_endpoint_id', webhookEndpointId)}',
+              '/${SdkUtils.pathSegment('webhook_endpoint_id', webhookEndpointId)}',
           config: config,
           body: {
             'name': SdkUtils.optional(name),
@@ -148,35 +150,40 @@ Future<WebhookEndpointBody> updateWebhookEndpoint(ClientConfig config,
             'event_types': SdkUtils.optional(eventTypes)
           },
           operationId: 'updateWebhookEndpoint',
-          fromJsonRaw: (value) => WebhookEndpointBody.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              WebhookEndpointBody.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Deletes a webhook endpoint for the authenticated project.
 ///
 /// [webhookEndpointId] The ID of the webhook endpoint to delete.
-Future<DeletedWebhookEndpointResource> deleteWebhookEndpoint(ClientConfig config,
-    {required String webhookEndpointId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<DeletedWebhookEndpointResource>('DELETE',
+Future<DeletedWebhookEndpointResource> deleteWebhookEndpoint(
+    ClientConfig config,
+    {required String webhookEndpointId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<DeletedWebhookEndpointResource>(
+          'DELETE',
           '/webhook_endpoints'
-'/${SdkUtils.pathSegment('webhook_endpoint_id', webhookEndpointId)}',
+              '/${SdkUtils.pathSegment('webhook_endpoint_id', webhookEndpointId)}',
           config: config,
           operationId: 'deleteWebhookEndpoint',
-          fromJsonRaw: (value) => DeletedWebhookEndpointResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => DeletedWebhookEndpointResource.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Rotates the signing secret for a webhook endpoint in the authenticated project.
 ///
@@ -185,52 +192,61 @@ Future<DeletedWebhookEndpointResource> deleteWebhookEndpoint(ClientConfig config
 /// [keepOldSecretActiveFor24Hours] Whether to keep the previous signing secret
 ///   valid for 24 hours after rotation. Defaults to false, which invalidates the
 ///   previous secret immediately.
-Future<WebhookEndpointWithSecretResource>
-    rotateWebhookEndpointSigningSecret(ClientConfig config,
-        {required String webhookEndpointId,
-        bool? keepOldSecretActiveFor24Hours,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<WebhookEndpointWithSecretResource>('POST',
+Future<WebhookEndpointWithSecretResource> rotateWebhookEndpointSigningSecret(
+    ClientConfig config,
+    {required String webhookEndpointId,
+    bool? keepOldSecretActiveFor24Hours,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<WebhookEndpointWithSecretResource>(
+          'POST',
           '/webhook_endpoints'
-'/${SdkUtils.pathSegment('webhook_endpoint_id', webhookEndpointId)}'
-'/rotate_secret',
+              '/${SdkUtils.pathSegment('webhook_endpoint_id', webhookEndpointId)}'
+              '/rotate_secret',
           config: config,
           body: {
-            'keep_old_secret_active_for_24_hours': SdkUtils.optional(keepOldSecretActiveFor24Hours)
+            'keep_old_secret_active_for_24_hours':
+                SdkUtils.optional(keepOldSecretActiveFor24Hours)
           },
           operationId: 'rotateWebhookEndpointSigningSecret',
-          fromJsonRaw: (value) => WebhookEndpointWithSecretResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => WebhookEndpointWithSecretResource.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Sends a sample event to a webhook endpoint for the authenticated project.
 ///
 /// [webhookEndpointId] The ID of the webhook endpoint to test.
 /// [eventType] The event type to send as a sample delivery.
-Future<WebhookEndpointTestResultResource>
-    testWebhookEndpoint(ClientConfig config,
-        {required String webhookEndpointId,
-        required ProjectEventTypeEnum eventType,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<WebhookEndpointTestResultResource>('POST',
+Future<WebhookEndpointTestResultResource> testWebhookEndpoint(
+    ClientConfig config,
+    {required String webhookEndpointId,
+    required ProjectEventTypeEnum eventType,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<WebhookEndpointTestResultResource>(
+          'POST',
           '/webhook_endpoints'
-'/${SdkUtils.pathSegment('webhook_endpoint_id', webhookEndpointId)}'
-'/test',
+              '/${SdkUtils.pathSegment('webhook_endpoint_id', webhookEndpointId)}'
+              '/test',
           config: config,
           body: {'event_type': eventType},
           operationId: 'testWebhookEndpoint',
-          fromJsonRaw: (value) => WebhookEndpointTestResultResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => WebhookEndpointTestResultResource.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }

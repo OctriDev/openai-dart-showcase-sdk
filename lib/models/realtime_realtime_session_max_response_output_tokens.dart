@@ -7,24 +7,30 @@ part of 'realtime_realtime_session.dart';
 sealed class RealtimeSessionMaxResponseOutputTokens extends SdkUnion {
   const RealtimeSessionMaxResponseOutputTokens();
   factory RealtimeSessionMaxResponseOutputTokens.fromJson(Object? json) {
-    if (json is num) { return RealtimeSessionMaxResponseOutputTokensInt(json.toInt()); }
+    if (json is num) {
+      return RealtimeSessionMaxResponseOutputTokensInt(json.toInt());
+    }
     try {
       return RealtimeSessionMaxResponseOutputTokensInfModel(
-        RealtimeSessionMaxResponseOutputTokensInf.fromJson(json as String)
-      );
+          RealtimeSessionMaxResponseOutputTokensInf.fromJson(json as String));
     } catch (_) {}
-    throw FormatException("No variant matched for RealtimeSessionMaxResponseOutputTokens");
+    throw FormatException(
+        "No variant matched for RealtimeSessionMaxResponseOutputTokens");
   }
 }
 
-final class RealtimeSessionMaxResponseOutputTokensInt extends RealtimeSessionMaxResponseOutputTokens {
+final class RealtimeSessionMaxResponseOutputTokensInt
+    extends RealtimeSessionMaxResponseOutputTokens {
   final int value;
   const RealtimeSessionMaxResponseOutputTokensInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class RealtimeSessionMaxResponseOutputTokensInfModel extends RealtimeSessionMaxResponseOutputTokens {
+final class RealtimeSessionMaxResponseOutputTokensInfModel
+    extends RealtimeSessionMaxResponseOutputTokens {
   final RealtimeSessionMaxResponseOutputTokensInf value;
   const RealtimeSessionMaxResponseOutputTokensInfModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

@@ -11,23 +11,32 @@ class FineTuneDPOMethod implements SdkJsonModel {
 
   const FineTuneDPOMethod({this.hyperparameters});
 
-  FineTuneDPOMethod Function({FineTuneDPOHyperparameters? hyperparameters}) get copyWith => _copyWith;
+  FineTuneDPOMethod Function({FineTuneDPOHyperparameters? hyperparameters})
+      get copyWith => _copyWith;
 
-  FineTuneDPOMethod _copyWith({Object? hyperparameters = sdkOmittedValue}) => FineTuneDPOMethod(
-    hyperparameters: identical(
-      hyperparameters,
-      sdkOmittedValue,
-    ) ? this.hyperparameters : hyperparameters as FineTuneDPOHyperparameters?,
-  );
+  FineTuneDPOMethod _copyWith({Object? hyperparameters = sdkOmittedValue}) =>
+      FineTuneDPOMethod(
+        hyperparameters: identical(
+          hyperparameters,
+          sdkOmittedValue,
+        )
+            ? this.hyperparameters
+            : hyperparameters as FineTuneDPOHyperparameters?,
+      );
 
-  factory FineTuneDPOMethod.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(FineTuneDPOMethod(
-    hyperparameters: json['hyperparameters'] != null ? FineTuneDPOHyperparameters.fromJson(
-      json['hyperparameters'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory FineTuneDPOMethod.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          FineTuneDPOMethod(
+            hyperparameters: json['hyperparameters'] != null
+                ? FineTuneDPOHyperparameters.fromJson(
+                    json['hyperparameters'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (hyperparameters case final value?) 'hyperparameters': value.toJson(),
-  };
+        if (hyperparameters case final value?)
+          'hyperparameters': value.toJson(),
+      };
 }

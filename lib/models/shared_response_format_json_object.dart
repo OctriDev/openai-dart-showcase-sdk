@@ -14,21 +14,31 @@ class ResponseFormatJsonObject implements SdkJsonModel {
 
   const ResponseFormatJsonObject({required this.type});
 
-  ResponseFormatJsonObject Function({ResponseFormatJsonObjectType type}) get copyWith => _copyWith;
+  ResponseFormatJsonObject Function({ResponseFormatJsonObjectType type})
+      get copyWith => _copyWith;
 
-  ResponseFormatJsonObject _copyWith({Object? type = sdkOmittedValue}) => ResponseFormatJsonObject(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseFormatJsonObjectType,
-  );
+  ResponseFormatJsonObject _copyWith({Object? type = sdkOmittedValue}) =>
+      ResponseFormatJsonObject(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseFormatJsonObjectType,
+      );
 
-  factory ResponseFormatJsonObject.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ResponseFormatJsonObject(
-    type: sdkRequired<ResponseFormatJsonObjectType>(
-      json['type'] != null ? ResponseFormatJsonObjectType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory ResponseFormatJsonObject.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseFormatJsonObject(
+            type: sdkRequired<ResponseFormatJsonObjectType>(
+              json['type'] != null
+                  ? ResponseFormatJsonObjectType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

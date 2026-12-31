@@ -5,7 +5,8 @@ import 'dart:convert';
 
 import 'package:octridev_openai/octridev_openai.dart';
 import 'package:octridev_openai/methods/uploads.dart' as uploads_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -16,7 +17,8 @@ void main() {
       final actual = await uploads_methods.addUploadPart(
         config,
         uploadId: 'upload_abc123',
-        data: SdkUploadFile(utf8.encode(example.argument('data') as String), filename: 'mock.bin'),
+        data: SdkUploadFile(utf8.encode(example.argument('data') as String),
+            filename: 'mock.bin'),
       );
       example.expectAnswer(actual);
     });
@@ -28,20 +30,25 @@ void main() {
         () => uploads_methods.addUploadPart(
           config,
           uploadId: 'upload_abc123',
-          data: SdkUploadFile(utf8.encode(example.argument('data') as String), filename: 'mock.bin'),
+          data: SdkUploadFile(utf8.encode(example.argument('data') as String),
+              filename: 'mock.bin'),
         ),
       );
     });
 
     test('cancelUpload', () async {
       final example = MethodExample('cancelUpload');
-      final actual = await uploads_methods.cancelUpload(config, uploadId: 'upload_abc123');
+      final actual =
+          await uploads_methods.cancelUpload(config, uploadId: 'upload_abc123');
       example.expectAnswer(actual);
     });
 
     test('cancelUpload answers 400 with its declared error body', () async {
       final example = MethodExample('cancelUpload', '400');
-      await example.expectError(400, () => uploads_methods.cancelUpload(config, uploadId: 'upload_abc123'));
+      await example.expectError(
+          400,
+          () =>
+              uploads_methods.cancelUpload(config, uploadId: 'upload_abc123'));
     });
 
     test('completeUpload', () async {
@@ -59,7 +66,8 @@ void main() {
       final example = MethodExample('completeUpload', '400');
       await example.expectError(
         400,
-        () => uploads_methods.completeUpload(config, uploadId: 'upload_abc123', partIds: ['part_ids'], md5: 'md5'),
+        () => uploads_methods.completeUpload(config,
+            uploadId: 'upload_abc123', partIds: ['part_ids'], md5: 'md5'),
       );
     });
 
@@ -71,7 +79,8 @@ void main() {
         purpose: CreateUploadRequestPurpose.fromJson('assistants'),
         bytes: 1,
         mimeType: 'mime_type',
-        expiresAfter: FileExpirationAfter.fromJson({'anchor': 'created_at', 'seconds': 3600}),
+        expiresAfter: FileExpirationAfter.fromJson(
+            {'anchor': 'created_at', 'seconds': 3600}),
       );
       example.expectAnswer(actual);
     });
@@ -86,7 +95,8 @@ void main() {
           purpose: CreateUploadRequestPurpose.fromJson('assistants'),
           bytes: 1,
           mimeType: 'mime_type',
-          expiresAfter: FileExpirationAfter.fromJson({'anchor': 'created_at', 'seconds': 3600}),
+          expiresAfter: FileExpirationAfter.fromJson(
+              {'anchor': 'created_at', 'seconds': 3600}),
         ),
       );
     });

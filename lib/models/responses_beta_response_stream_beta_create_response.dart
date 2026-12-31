@@ -17,21 +17,29 @@ class BetaResponseStreamOptions implements SdkJsonModel {
 
   const BetaResponseStreamOptions({this.includeObfuscation});
 
-  BetaResponseStreamOptions Function({bool? includeObfuscation}) get copyWith => _copyWith;
+  BetaResponseStreamOptions Function({bool? includeObfuscation}) get copyWith =>
+      _copyWith;
 
-  BetaResponseStreamOptions _copyWith({Object? includeObfuscation = sdkOmittedValue}) => BetaResponseStreamOptions(
-    includeObfuscation: identical(
-      includeObfuscation,
-      sdkOmittedValue,
-    ) ? this.includeObfuscation : includeObfuscation as bool?,
-  );
+  BetaResponseStreamOptions _copyWith(
+          {Object? includeObfuscation = sdkOmittedValue}) =>
+      BetaResponseStreamOptions(
+        includeObfuscation: identical(
+          includeObfuscation,
+          sdkOmittedValue,
+        )
+            ? this.includeObfuscation
+            : includeObfuscation as bool?,
+      );
 
-  factory BetaResponseStreamOptions.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaResponseStreamOptions(
-    includeObfuscation: json['include_obfuscation'] as bool?,
-  ), json);
+  factory BetaResponseStreamOptions.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponseStreamOptions(
+            includeObfuscation: json['include_obfuscation'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (includeObfuscation case final value?) 'include_obfuscation': value,
-  };
+        if (includeObfuscation case final value?) 'include_obfuscation': value,
+      };
 }

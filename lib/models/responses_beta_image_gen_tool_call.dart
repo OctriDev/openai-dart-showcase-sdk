@@ -8,44 +8,59 @@ sealed class BetaImageGenToolCallQuality extends SdkUnion {
   const BetaImageGenToolCallQuality();
   factory BetaImageGenToolCallQuality.fromJson(Object? json) {
     try {
-      return BetaImageGenToolCallQualityPresetModel(BetaImageGenToolCallQualityPreset.fromJson(json as String));
+      return BetaImageGenToolCallQualityPresetModel(
+          BetaImageGenToolCallQualityPreset.fromJson(json as String));
     } catch (_) {}
     throw FormatException("No variant matched for BetaImageGenToolCallQuality");
   }
 }
 
-final class BetaImageGenToolCallQualityPresetModel extends BetaImageGenToolCallQuality {
+final class BetaImageGenToolCallQualityPresetModel
+    extends BetaImageGenToolCallQuality {
   final BetaImageGenToolCallQualityPreset value;
   const BetaImageGenToolCallQualityPresetModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// An image generation request made by the model.
 class BetaImageGenToolCall implements SdkJsonModel {
   /// Optional API value serialized in the `agent` wire field.
   final BetaAgentTag? agent;
+
   /// The type of the image generation call. Always `image_generation_call`.
   final BetaImageGenToolCallType type;
+
   /// The unique ID of the image generation call.
   final String id;
+
   /// The status of the image generation call.
   final BetaImageGenToolCallStatus status;
+
   /// Required `string` value serialized in the `result` wire field.
   final String? result;
+
   /// Details of a moderation failure, when available.
   final BetaImageGenToolCallError? error;
+
   /// Optional `string` value serialized in the `size` wire field.
   final String? size;
+
   /// Optional API value serialized in the `quality` wire field.
   final BetaImageGenToolCallQualityPreset? quality;
+
   /// Optional API value serialized in the `action` wire field.
   final BetaImageGenActionEnum? action;
+
   /// Optional API value serialized in the `background` wire field.
   final BetaImageBackground? background;
+
   /// Optional API value serialized in the `output_format` wire field.
   final BetaImageOutputFormat? outputFormat;
+
   /// Optional `string` value serialized in the `revised_prompt` wire field.
   final String? revisedPrompt;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -93,62 +108,112 @@ class BetaImageGenToolCall implements SdkJsonModel {
     Object? background = sdkOmittedValue,
     Object? outputFormat = sdkOmittedValue,
     Object? revisedPrompt = sdkOmittedValue,
-  }) => BetaImageGenToolCall(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as BetaAgentTag?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaImageGenToolCallType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    status: identical(status, sdkOmittedValue) ? this.status : status as BetaImageGenToolCallStatus,
-    result: identical(result, sdkOmittedValue) ? this.result : result as String?,
-    error: identical(error, sdkOmittedValue) ? this.error : error as BetaImageGenToolCallError?,
-    size: identical(size, sdkOmittedValue) ? this.size : size as String?,
-    quality: identical(quality, sdkOmittedValue) ? this.quality : quality as BetaImageGenToolCallQualityPreset?,
-    action: identical(action, sdkOmittedValue) ? this.action : action as BetaImageGenActionEnum?,
-    background: identical(background, sdkOmittedValue) ? this.background : background as BetaImageBackground?,
-    outputFormat: identical(outputFormat, sdkOmittedValue) ? this.outputFormat : outputFormat as BetaImageOutputFormat?,
-    revisedPrompt: identical(revisedPrompt, sdkOmittedValue) ? this.revisedPrompt : revisedPrompt as String?,
-    clear: clear,
-  );
+  }) =>
+      BetaImageGenToolCall(
+        agent: identical(agent, sdkOmittedValue)
+            ? this.agent
+            : agent as BetaAgentTag?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaImageGenToolCallType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as BetaImageGenToolCallStatus,
+        result: identical(result, sdkOmittedValue)
+            ? this.result
+            : result as String?,
+        error: identical(error, sdkOmittedValue)
+            ? this.error
+            : error as BetaImageGenToolCallError?,
+        size: identical(size, sdkOmittedValue) ? this.size : size as String?,
+        quality: identical(quality, sdkOmittedValue)
+            ? this.quality
+            : quality as BetaImageGenToolCallQualityPreset?,
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as BetaImageGenActionEnum?,
+        background: identical(background, sdkOmittedValue)
+            ? this.background
+            : background as BetaImageBackground?,
+        outputFormat: identical(outputFormat, sdkOmittedValue)
+            ? this.outputFormat
+            : outputFormat as BetaImageOutputFormat?,
+        revisedPrompt: identical(revisedPrompt, sdkOmittedValue)
+            ? this.revisedPrompt
+            : revisedPrompt as String?,
+        clear: clear,
+      );
 
-  factory BetaImageGenToolCall.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaImageGenToolCall(
-    agent: json['agent'] != null ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>) : null,
-    type: sdkRequired<BetaImageGenToolCallType>(
-      json['type'] != null ? BetaImageGenToolCallType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    status: sdkRequired<BetaImageGenToolCallStatus>(
-      json['status'] != null ? BetaImageGenToolCallStatus.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    result: json['result'] as String?,
-    error: json['error'] != null ? BetaImageGenToolCallError.fromJson(json['error'] as Map<String, dynamic>) : null,
-    size: json['size'] as String?,
-    quality: json['quality'] != null ? BetaImageGenToolCallQualityPreset.fromJson(json['quality'] as String) : null,
-    action: json['action'] != null ? BetaImageGenActionEnum.fromJson(json['action'] as String) : null,
-    background: json['background'] != null ? BetaImageBackground.fromJson(json['background'] as String) : null,
-    outputFormat: json['output_format'] != null
-      ? BetaImageOutputFormat.fromJson(json['output_format'] as String)
-      : null,
-    revisedPrompt: json['revised_prompt'] as String?,
-  ), json);
+  factory BetaImageGenToolCall.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaImageGenToolCall(
+            agent: json['agent'] != null
+                ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>)
+                : null,
+            type: sdkRequired<BetaImageGenToolCallType>(
+              json['type'] != null
+                  ? BetaImageGenToolCallType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            status: sdkRequired<BetaImageGenToolCallStatus>(
+              json['status'] != null
+                  ? BetaImageGenToolCallStatus.fromJson(
+                      json['status'] as String)
+                  : null,
+              'status',
+            ),
+            result: json['result'] as String?,
+            error: json['error'] != null
+                ? BetaImageGenToolCallError.fromJson(
+                    json['error'] as Map<String, dynamic>)
+                : null,
+            size: json['size'] as String?,
+            quality: json['quality'] != null
+                ? BetaImageGenToolCallQualityPreset.fromJson(
+                    json['quality'] as String)
+                : null,
+            action: json['action'] != null
+                ? BetaImageGenActionEnum.fromJson(json['action'] as String)
+                : null,
+            background: json['background'] != null
+                ? BetaImageBackground.fromJson(json['background'] as String)
+                : null,
+            outputFormat: json['output_format'] != null
+                ? BetaImageOutputFormat.fromJson(
+                    json['output_format'] as String)
+                : null,
+            revisedPrompt: json['revised_prompt'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(
-      clear,
-      const {'agent', 'size', 'quality', 'action', 'background', 'output_format', 'revised_prompt'},
-    ),
-    if (agent case final value?) 'agent': value.toJson(),
-    'type': type.toJson(),
-    'id': id,
-    'status': status.toJson(),
-    'result': result,
-    if (error case final value?) 'error': value.toJson(),
-    if (size case final value?) 'size': value,
-    if (quality case final value?) 'quality': value.toJson(),
-    if (action case final value?) 'action': value.toJson(),
-    if (background case final value?) 'background': value.toJson(),
-    if (outputFormat case final value?) 'output_format': value.toJson(),
-    if (revisedPrompt case final value?) 'revised_prompt': value,
-  };
+        ...sdkClearedFields(
+          clear,
+          const {
+            'agent',
+            'size',
+            'quality',
+            'action',
+            'background',
+            'output_format',
+            'revised_prompt'
+          },
+        ),
+        if (agent case final value?) 'agent': value.toJson(),
+        'type': type.toJson(),
+        'id': id,
+        'status': status.toJson(),
+        'result': result,
+        if (error case final value?) 'error': value.toJson(),
+        if (size case final value?) 'size': value,
+        if (quality case final value?) 'quality': value.toJson(),
+        if (action case final value?) 'action': value.toJson(),
+        if (background case final value?) 'background': value.toJson(),
+        if (outputFormat case final value?) 'output_format': value.toJson(),
+        if (revisedPrompt case final value?) 'revised_prompt': value,
+      };
 }

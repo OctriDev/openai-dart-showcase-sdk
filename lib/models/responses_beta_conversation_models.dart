@@ -7,9 +7,12 @@ part of 'responses_beta_conversation.dart';
 sealed class BetaConversationParam extends SdkUnion {
   const BetaConversationParam();
   factory BetaConversationParam.fromJson(Object? json) {
-    if (json is String) { return BetaConversationParamString(json); }
+    if (json is String) {
+      return BetaConversationParamString(json);
+    }
     try {
-      return BetaConversationParamParam2(BetaConversationParam2.fromJson(json as Map<String, dynamic>));
+      return BetaConversationParamParam2(
+          BetaConversationParam2.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     throw FormatException("No variant matched for BetaConversationParam");
   }
@@ -18,13 +21,15 @@ sealed class BetaConversationParam extends SdkUnion {
 final class BetaConversationParamString extends BetaConversationParam {
   final String value;
   const BetaConversationParamString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class BetaConversationParamParam2 extends BetaConversationParam {
   final BetaConversationParam2 value;
   const BetaConversationParamParam2(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// The conversation that this response belongs to.
@@ -36,16 +41,20 @@ class BetaConversationParam2 implements SdkJsonModel {
 
   BetaConversationParam2 Function({String id}) get copyWith => _copyWith;
 
-  BetaConversationParam2 _copyWith({Object? id = sdkOmittedValue}) => BetaConversationParam2(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-  );
+  BetaConversationParam2 _copyWith({Object? id = sdkOmittedValue}) =>
+      BetaConversationParam2(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+      );
 
-  factory BetaConversationParam2.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaConversationParam2(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-  ), json);
+  factory BetaConversationParam2.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaConversationParam2(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-  };
+        'id': id,
+      };
 }

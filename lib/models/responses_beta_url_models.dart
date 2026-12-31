@@ -8,12 +8,16 @@ part of 'responses_beta_url.dart';
 class BetaUrlCitationBody implements SdkJsonModel {
   /// The type of the URL citation. Always `url_citation`.
   final BetaUrlCitationBodyType type;
+
   /// The URL of the web resource.
   final String url;
+
   /// The index of the first character of the URL citation in the message.
   final int startIndex;
+
   /// The index of the last character of the URL citation in the message.
   final int endIndex;
+
   /// The title of the web resource.
   final String title;
 
@@ -39,45 +43,63 @@ class BetaUrlCitationBody implements SdkJsonModel {
     Object? startIndex = sdkOmittedValue,
     Object? endIndex = sdkOmittedValue,
     Object? title = sdkOmittedValue,
-  }) => BetaUrlCitationBody(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaUrlCitationBodyType,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    startIndex: identical(startIndex, sdkOmittedValue) ? this.startIndex : startIndex as int,
-    endIndex: identical(endIndex, sdkOmittedValue) ? this.endIndex : endIndex as int,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String,
-  );
+  }) =>
+      BetaUrlCitationBody(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaUrlCitationBodyType,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        startIndex: identical(startIndex, sdkOmittedValue)
+            ? this.startIndex
+            : startIndex as int,
+        endIndex: identical(endIndex, sdkOmittedValue)
+            ? this.endIndex
+            : endIndex as int,
+        title: identical(title, sdkOmittedValue) ? this.title : title as String,
+      );
 
-  factory BetaUrlCitationBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaUrlCitationBody(
-    type: sdkRequired<BetaUrlCitationBodyType>(
-      json['type'] != null ? BetaUrlCitationBodyType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    startIndex: sdkRequired<int>((json['start_index'] as num?)?.toInt(), 'start_index'),
-    endIndex: sdkRequired<int>((json['end_index'] as num?)?.toInt(), 'end_index'),
-    title: sdkRequired<String>(json['title'] as String?, 'title'),
-  ), json);
+  factory BetaUrlCitationBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaUrlCitationBody(
+            type: sdkRequired<BetaUrlCitationBodyType>(
+              json['type'] != null
+                  ? BetaUrlCitationBodyType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            startIndex: sdkRequired<int>(
+                (json['start_index'] as num?)?.toInt(), 'start_index'),
+            endIndex: sdkRequired<int>(
+                (json['end_index'] as num?)?.toInt(), 'end_index'),
+            title: sdkRequired<String>(json['title'] as String?, 'title'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'url': url,
-    'start_index': startIndex,
-    'end_index': endIndex,
-    'title': title,
-  };
+        'type': type.toJson(),
+        'url': url,
+        'start_index': startIndex,
+        'end_index': endIndex,
+        'title': title,
+      };
 }
 
 /// Typed representation of the `BetaUrlCitationParam` API schema.
 class BetaUrlCitationParam implements SdkJsonModel {
   /// The citation type. Always `url_citation`.
   final BetaUrlCitationParamType type;
+
   /// The index of the first character of the citation in the message.
   final int startIndex;
+
   /// The index of the last character of the citation in the message.
   final int endIndex;
+
   /// The URL of the cited resource.
   final String url;
+
   /// The title of the cited resource.
   final String title;
 
@@ -103,31 +125,45 @@ class BetaUrlCitationParam implements SdkJsonModel {
     Object? endIndex = sdkOmittedValue,
     Object? url = sdkOmittedValue,
     Object? title = sdkOmittedValue,
-  }) => BetaUrlCitationParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaUrlCitationParamType,
-    startIndex: identical(startIndex, sdkOmittedValue) ? this.startIndex : startIndex as int,
-    endIndex: identical(endIndex, sdkOmittedValue) ? this.endIndex : endIndex as int,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String,
-  );
+  }) =>
+      BetaUrlCitationParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaUrlCitationParamType,
+        startIndex: identical(startIndex, sdkOmittedValue)
+            ? this.startIndex
+            : startIndex as int,
+        endIndex: identical(endIndex, sdkOmittedValue)
+            ? this.endIndex
+            : endIndex as int,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        title: identical(title, sdkOmittedValue) ? this.title : title as String,
+      );
 
-  factory BetaUrlCitationParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaUrlCitationParam(
-    type: sdkRequired<BetaUrlCitationParamType>(
-      json['type'] != null ? BetaUrlCitationParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    startIndex: sdkRequired<int>((json['start_index'] as num?)?.toInt(), 'start_index'),
-    endIndex: sdkRequired<int>((json['end_index'] as num?)?.toInt(), 'end_index'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    title: sdkRequired<String>(json['title'] as String?, 'title'),
-  ), json);
+  factory BetaUrlCitationParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaUrlCitationParam(
+            type: sdkRequired<BetaUrlCitationParamType>(
+              json['type'] != null
+                  ? BetaUrlCitationParamType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            startIndex: sdkRequired<int>(
+                (json['start_index'] as num?)?.toInt(), 'start_index'),
+            endIndex: sdkRequired<int>(
+                (json['end_index'] as num?)?.toInt(), 'end_index'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            title: sdkRequired<String>(json['title'] as String?, 'title'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'start_index': startIndex,
-    'end_index': endIndex,
-    'url': url,
-    'title': title,
-  };
+        'type': type.toJson(),
+        'start_index': startIndex,
+        'end_index': endIndex,
+        'url': url,
+        'title': title,
+      };
 }

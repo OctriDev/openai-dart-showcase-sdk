@@ -5,14 +5,17 @@ part of 'chat_chat_completion_request.dart';
 
 // chat_chat_completion_request domain models
 /// Required object value serialized in the `image_url` wire field.
-class ChatCompletionRequestMessageContentPartImageImageUrl implements SdkJsonModel {
+class ChatCompletionRequestMessageContentPartImageImageUrl
+    implements SdkJsonModel {
   /// Either a URL of the image or the base64 encoded image data.
   final String url;
+
   /// Specifies the detail level of the image. Learn more in the [Vision
   /// guide](https://developers.openai.com/api/docs/guides/images-vision#choose-an-image-detail-level).
   final ChatCompletionRequestMessageContentPartImageImageUrlDetail? detail;
 
-  const ChatCompletionRequestMessageContentPartImageImageUrl({required this.url, this.detail});
+  const ChatCompletionRequestMessageContentPartImageImageUrl(
+      {required this.url, this.detail});
 
   ChatCompletionRequestMessageContentPartImageImageUrl Function({
     String url,
@@ -22,35 +25,45 @@ class ChatCompletionRequestMessageContentPartImageImageUrl implements SdkJsonMod
   ChatCompletionRequestMessageContentPartImageImageUrl _copyWith({
     Object? url = sdkOmittedValue,
     Object? detail = sdkOmittedValue,
-  }) => ChatCompletionRequestMessageContentPartImageImageUrl(
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    detail: identical(
-      detail,
-      sdkOmittedValue,
-    ) ? this.detail : detail as ChatCompletionRequestMessageContentPartImageImageUrlDetail?,
-  );
+  }) =>
+      ChatCompletionRequestMessageContentPartImageImageUrl(
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        detail: identical(
+          detail,
+          sdkOmittedValue,
+        )
+            ? this.detail
+            : detail
+                as ChatCompletionRequestMessageContentPartImageImageUrlDetail?,
+      );
 
-  factory ChatCompletionRequestMessageContentPartImageImageUrl.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ChatCompletionRequestMessageContentPartImageImageUrl(
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    detail: json['detail'] != null
-      ? ChatCompletionRequestMessageContentPartImageImageUrlDetail.fromJson(json['detail'] as String)
-      : null,
-  ), json);
+  factory ChatCompletionRequestMessageContentPartImageImageUrl.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ChatCompletionRequestMessageContentPartImageImageUrl(
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            detail: json['detail'] != null
+                ? ChatCompletionRequestMessageContentPartImageImageUrlDetail
+                    .fromJson(json['detail'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'url': url,
-    if (detail case final value?) 'detail': value.toJson(),
-  };
+        'url': url,
+        if (detail case final value?) 'detail': value.toJson(),
+      };
 }
 
 /// Learn about [image inputs](https://developers.openai.com/api/docs/guides/images-vision).
 class ChatCompletionRequestMessageContentPartImage implements SdkJsonModel {
   /// The type of the content part.
   final ChatCompletionRequestMessageContentPartImageType type;
+
   /// Required object value serialized in the `image_url` wire field.
   final ChatCompletionRequestMessageContentPartImageImageUrl imageUrl;
+
   /// Marks the exact end of a reusable prompt prefix. The breakpoint inherits its TTL from the request's
   /// `prompt_cache_options.ttl`; the boundary is not rounded to a token block.
   final PromptCacheBreakpointParam? promptCacheBreakpoint;
@@ -71,39 +84,56 @@ class ChatCompletionRequestMessageContentPartImage implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? imageUrl = sdkOmittedValue,
     Object? promptCacheBreakpoint = sdkOmittedValue,
-  }) => ChatCompletionRequestMessageContentPartImage(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ChatCompletionRequestMessageContentPartImageType,
-    imageUrl: identical(
-      imageUrl,
-      sdkOmittedValue,
-    ) ? this.imageUrl : imageUrl as ChatCompletionRequestMessageContentPartImageImageUrl,
-    promptCacheBreakpoint: identical(
-      promptCacheBreakpoint,
-      sdkOmittedValue,
-    ) ? this.promptCacheBreakpoint : promptCacheBreakpoint as PromptCacheBreakpointParam?,
-  );
+  }) =>
+      ChatCompletionRequestMessageContentPartImage(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ChatCompletionRequestMessageContentPartImageType,
+        imageUrl: identical(
+          imageUrl,
+          sdkOmittedValue,
+        )
+            ? this.imageUrl
+            : imageUrl as ChatCompletionRequestMessageContentPartImageImageUrl,
+        promptCacheBreakpoint: identical(
+          promptCacheBreakpoint,
+          sdkOmittedValue,
+        )
+            ? this.promptCacheBreakpoint
+            : promptCacheBreakpoint as PromptCacheBreakpointParam?,
+      );
 
-  factory ChatCompletionRequestMessageContentPartImage.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ChatCompletionRequestMessageContentPartImage(
-    type: sdkRequired<ChatCompletionRequestMessageContentPartImageType>(
-      json['type'] != null ? ChatCompletionRequestMessageContentPartImageType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    imageUrl: sdkRequired<ChatCompletionRequestMessageContentPartImageImageUrl>(
-      json['image_url'] != null ? ChatCompletionRequestMessageContentPartImageImageUrl.fromJson(
-        json['image_url'] as Map<String, dynamic>
-      ) : null,
-      'image_url',
-    ),
-    promptCacheBreakpoint: json['prompt_cache_breakpoint'] != null ? PromptCacheBreakpointParam.fromJson(
-      json['prompt_cache_breakpoint'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ChatCompletionRequestMessageContentPartImage.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ChatCompletionRequestMessageContentPartImage(
+            type: sdkRequired<ChatCompletionRequestMessageContentPartImageType>(
+              json['type'] != null
+                  ? ChatCompletionRequestMessageContentPartImageType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            imageUrl: sdkRequired<
+                ChatCompletionRequestMessageContentPartImageImageUrl>(
+              json['image_url'] != null
+                  ? ChatCompletionRequestMessageContentPartImageImageUrl
+                      .fromJson(json['image_url'] as Map<String, dynamic>)
+                  : null,
+              'image_url',
+            ),
+            promptCacheBreakpoint: json['prompt_cache_breakpoint'] != null
+                ? PromptCacheBreakpointParam.fromJson(
+                    json['prompt_cache_breakpoint'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'image_url': imageUrl.toJson(),
-    if (promptCacheBreakpoint case final value?) 'prompt_cache_breakpoint': value.toJson(),
-  };
+        'type': type.toJson(),
+        'image_url': imageUrl.toJson(),
+        if (promptCacheBreakpoint case final value?)
+          'prompt_cache_breakpoint': value.toJson(),
+      };
 }

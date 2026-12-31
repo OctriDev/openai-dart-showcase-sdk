@@ -8,38 +8,52 @@ part of 'misc.dart';
 class OutputAudio implements SdkJsonModel {
   /// The type of the output audio. Always `output_audio`.
   final OutputAudioType type;
+
   /// Base64-encoded audio data from the model.
   final String data;
+
   /// The transcript of the audio data from the model.
   final String transcript;
 
-  const OutputAudio({required this.type, required this.data, required this.transcript});
+  const OutputAudio(
+      {required this.type, required this.data, required this.transcript});
 
-  OutputAudio Function({OutputAudioType type, String data, String transcript}) get copyWith => _copyWith;
+  OutputAudio Function({OutputAudioType type, String data, String transcript})
+      get copyWith => _copyWith;
 
   OutputAudio _copyWith({
     Object? type = sdkOmittedValue,
     Object? data = sdkOmittedValue,
     Object? transcript = sdkOmittedValue,
-  }) => OutputAudio(
-    type: identical(type, sdkOmittedValue) ? this.type : type as OutputAudioType,
-    data: identical(data, sdkOmittedValue) ? this.data : data as String,
-    transcript: identical(transcript, sdkOmittedValue) ? this.transcript : transcript as String,
-  );
+  }) =>
+      OutputAudio(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as OutputAudioType,
+        data: identical(data, sdkOmittedValue) ? this.data : data as String,
+        transcript: identical(transcript, sdkOmittedValue)
+            ? this.transcript
+            : transcript as String,
+      );
 
-  factory OutputAudio.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(OutputAudio(
-    type: sdkRequired<OutputAudioType>(
-      json['type'] != null ? OutputAudioType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    data: sdkRequired<String>(json['data'] as String?, 'data'),
-    transcript: sdkRequired<String>(json['transcript'] as String?, 'transcript'),
-  ), json);
+  factory OutputAudio.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      OutputAudio(
+        type: sdkRequired<OutputAudioType>(
+          json['type'] != null
+              ? OutputAudioType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+        data: sdkRequired<String>(json['data'] as String?, 'data'),
+        transcript:
+            sdkRequired<String>(json['transcript'] as String?, 'transcript'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'data': data,
-    'transcript': transcript,
-  };
+        'type': type.toJson(),
+        'data': data,
+        'transcript': transcript,
+      };
 }

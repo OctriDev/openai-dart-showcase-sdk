@@ -7,8 +7,13 @@ part of 'decisions_decision.dart';
 sealed class DecisionInput extends SdkUnion {
   const DecisionInput();
   factory DecisionInput.fromJson(Object? json) {
-    if (json is String) { return DecisionInputString(json); }
-    if (json is List) { return DecisionInputList(json.map((item) => DecisionInputItem.fromJson(item)).toList()); }
+    if (json is String) {
+      return DecisionInputString(json);
+    }
+    if (json is List) {
+      return DecisionInputList(
+          json.map((item) => DecisionInputItem.fromJson(item)).toList());
+    }
     throw FormatException("No variant matched for DecisionInput");
   }
 }
@@ -16,11 +21,13 @@ sealed class DecisionInput extends SdkUnion {
 final class DecisionInputString extends DecisionInput {
   final String value;
   const DecisionInputString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class DecisionInputList extends DecisionInput {
   final List<DecisionInputItem> value;
   const DecisionInputList(this.value);
-  @override Object? toJson() => value.map((item) => item.toJson()).toList();
+  @override
+  Object? toJson() => value.map((item) => item.toJson()).toList();
 }

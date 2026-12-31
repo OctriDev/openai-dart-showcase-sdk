@@ -30,18 +30,21 @@ Future<PublicRoleListResource> listRoles(ClientConfig config,
           config: config,
           query: {'limit': limit, 'after': after, 'order': order},
           operationId: 'listRoles',
-          fromJsonRaw: (value) => PublicRoleListResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PublicRoleListResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Lists roles configured for the organization. Use `limit` to control the number of roles returned and `order` to
 /// choose the sort direction. Continue through the results with the `after` cursor from the previous response's `next`
@@ -53,22 +56,27 @@ Future<PublicRoleListResource> listRoles(ClientConfig config,
 /// [after] Cursor for pagination. Provide the value from the previous
 ///   response's `next` field to continue listing roles.
 /// [order] Sort order for the returned roles.
-Stream<Role> listRolesPaginated(
-  ClientConfig config,
-  {int? limit, String? after, ListRolesOrder? order, RequestOptions? requestOptions}
-) async* {
-  await for (
-    final sdkPage in listRolesPages(config, limit: limit, after: after, order: order, requestOptions: requestOptions)
-  ) {
+Stream<Role> listRolesPaginated(ClientConfig config,
+    {int? limit,
+    String? after,
+    ListRolesOrder? order,
+    RequestOptions? requestOptions}) async* {
+  await for (final sdkPage in listRolesPages(config,
+      limit: limit,
+      after: after,
+      order: order,
+      requestOptions: requestOptions)) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listRolesPaginated], each with the answer it came in.
 Stream<SdkPage<PublicRoleListResource, Role>> listRolesPages(
-  ClientConfig config,
-  {int? limit, String? after, ListRolesOrder? order, RequestOptions? requestOptions}
-) async* {
+    ClientConfig config,
+    {int? limit,
+    String? after,
+    ListRolesOrder? order,
+    RequestOptions? requestOptions}) async* {
   var sdkCursor = after;
   while (true) {
     final sdkPage = await listRoles(
@@ -87,7 +95,6 @@ Stream<SdkPage<PublicRoleListResource, Role>> listRolesPages(
     sdkCursor = sdkNext;
   }
 }
-
 
 /// Creates a custom role for the organization. Provide `role_name` and `permissions`; you can also include an optional
 /// `description`. The response includes the new role's identifier, permissions, and resource type.
@@ -113,14 +120,17 @@ Future<Role> createRole(ClientConfig config,
           fromJsonRaw: (value) => Role.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Retrieves a role configured for the organization. Use `role_id` to identify the role and review its name,
 /// permissions, and resource type.
@@ -137,13 +147,13 @@ Future<Role> retrieveRole(ClientConfig config,
           fromJsonRaw: (value) => Role.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) =>
+            PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Updates an existing organization role. Use `role_id` to identify the role and provide any of `permissions`,
 /// `description`, or `role_name` to change those values. The response contains the updated role details.
@@ -172,14 +182,17 @@ Future<Role> updateRole(ClientConfig config,
           fromJsonRaw: (value) => Role.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Deletes a custom role from the organization. Use `role_id` to identify the role to remove. The response confirms
 /// whether the role was deleted and includes its identifier.
@@ -193,17 +206,18 @@ Future<RoleDeletedResource> deleteRole(ClientConfig config,
           '/organization/roles/${SdkUtils.pathSegment('role_id', roleId)}',
           config: config,
           operationId: 'deleteRole',
-          fromJsonRaw: (value) => RoleDeletedResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              RoleDeletedResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '403': (value) =>
+            PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Lists the roles configured for a project in a paginated response. Use `limit` to set the page size, `after` to
 /// continue from a cursor, and `order` to choose the sort direction.
@@ -230,18 +244,21 @@ Future<PublicRoleListResource> listRolesProjectRoles(ClientConfig config,
           config: config,
           query: {'limit': limit, 'after': after, 'order': order},
           operationId: 'listRolesProjectRoles',
-          fromJsonRaw: (value) => PublicRoleListResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PublicRoleListResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Lists the roles configured for a project in a paginated response. Use `limit` to set the page size, `after` to
 /// continue from a cursor, and `order` to choose the sort direction.
@@ -254,40 +271,34 @@ Future<PublicRoleListResource> listRolesProjectRoles(ClientConfig config,
 ///   response's `next` field to continue listing roles.
 /// [order] Sort order for the returned roles.
 Stream<Role> listRolesProjectRolesPaginated(
-  ClientConfig config,
-  {
-    required String projectId,
-    int? limit,
-    String? after,
-    ListRolesProjectRolesOrder? order,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in listRolesProjectRolesPages(
-      config,
-      projectId: projectId,
-      limit: limit,
-      after: after,
-      order: order,
-      requestOptions: requestOptions,
-    )
-  ) {
+  ClientConfig config, {
+  required String projectId,
+  int? limit,
+  String? after,
+  ListRolesProjectRolesOrder? order,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in listRolesProjectRolesPages(
+    config,
+    projectId: projectId,
+    limit: limit,
+    after: after,
+    order: order,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listRolesProjectRolesPaginated], each with the answer it came in.
 Stream<SdkPage<PublicRoleListResource, Role>> listRolesProjectRolesPages(
-  ClientConfig config,
-  {
-    required String projectId,
-    int? limit,
-    String? after,
-    ListRolesProjectRolesOrder? order,
-    RequestOptions? requestOptions,
-  }
-) async* {
+  ClientConfig config, {
+  required String projectId,
+  int? limit,
+  String? after,
+  ListRolesProjectRolesOrder? order,
+  RequestOptions? requestOptions,
+}) async* {
   var sdkCursor = after;
   while (true) {
     final sdkPage = await listRolesProjectRoles(
@@ -307,7 +318,6 @@ Stream<SdkPage<PublicRoleListResource, Role>> listRolesProjectRolesPages(
     sdkCursor = sdkNext;
   }
 }
-
 
 /// Creates a custom role for a project with a unique name and a set of permissions. Supply `role_name` and
 /// `permissions`; you can also provide a description for the role.
@@ -336,14 +346,17 @@ Future<Role> createRolesProjectRole(ClientConfig config,
           fromJsonRaw: (value) => Role.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Retrieves a project role by its identifier. Use `project_id` and `role_id` to identify the project and role whose
 /// details you need.
@@ -356,21 +369,22 @@ Future<Role> retrieveRolesProjectRole(ClientConfig config,
     {required String projectId,
     required String roleId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Role>('GET',
+  return (await sdkRequest<Role>(
+          'GET',
           '/projects/${SdkUtils.pathSegment('project_id', projectId)}/roles'
-'/${SdkUtils.pathSegment('role_id', roleId)}',
+              '/${SdkUtils.pathSegment('role_id', roleId)}',
           config: config,
           operationId: 'retrieveRolesProjectRole',
           fromJsonRaw: (value) => Role.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) =>
+            PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Updates an existing project role's name, permissions, or description. Provide the fields you want to change; each
 /// body field can be omitted or set to null when it does not need an update.
@@ -389,9 +403,10 @@ Future<Role> updateRolesProjectRole(ClientConfig config,
     String? description,
     String? roleName,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Role>('POST',
+  return (await sdkRequest<Role>(
+          'POST',
           '/projects/${SdkUtils.pathSegment('project_id', projectId)}/roles'
-'/${SdkUtils.pathSegment('role_id', roleId)}',
+              '/${SdkUtils.pathSegment('role_id', roleId)}',
           config: config,
           body: {
             'permissions': SdkUtils.optional(permissions),
@@ -402,14 +417,17 @@ Future<Role> updateRolesProjectRole(ClientConfig config,
           fromJsonRaw: (value) => Role.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Deletes a custom role from a project. Use `project_id` and `role_id` to identify the project role to remove. A 200
 /// response confirms deletion and identifies the deleted role.
@@ -422,18 +440,21 @@ Future<RoleDeletedResource> deleteRolesProjectRole(ClientConfig config,
     {required String projectId,
     required String roleId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<RoleDeletedResource>('DELETE',
+  return (await sdkRequest<RoleDeletedResource>(
+          'DELETE',
           '/projects/${SdkUtils.pathSegment('project_id', projectId)}/roles'
-'/${SdkUtils.pathSegment('role_id', roleId)}',
+              '/${SdkUtils.pathSegment('role_id', roleId)}',
           config: config,
           operationId: 'deleteRolesProjectRole',
-          fromJsonRaw: (value) => RoleDeletedResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              RoleDeletedResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '403': (value) =>
+            PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

@@ -8,10 +8,13 @@ part of 'skills.dart';
 class DeletedSkillVersionResource implements SdkJsonModel {
   /// Required enumerated value serialized in the `object` wire field.
   final DeletedSkillVersionResourceObject object;
+
   /// Required `boolean` value serialized in the `deleted` wire field.
   final bool deleted;
+
   /// Required `string` value serialized in the `id` wire field.
   final String id;
+
   /// The deleted skill version.
   final String version;
 
@@ -34,28 +37,41 @@ class DeletedSkillVersionResource implements SdkJsonModel {
     Object? deleted = sdkOmittedValue,
     Object? id = sdkOmittedValue,
     Object? version = sdkOmittedValue,
-  }) => DeletedSkillVersionResource(
-    object: identical(object, sdkOmittedValue) ? this.object : object as DeletedSkillVersionResourceObject,
-    deleted: identical(deleted, sdkOmittedValue) ? this.deleted : deleted as bool,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    version: identical(version, sdkOmittedValue) ? this.version : version as String,
-  );
+  }) =>
+      DeletedSkillVersionResource(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as DeletedSkillVersionResourceObject,
+        deleted: identical(deleted, sdkOmittedValue)
+            ? this.deleted
+            : deleted as bool,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        version: identical(version, sdkOmittedValue)
+            ? this.version
+            : version as String,
+      );
 
-  factory DeletedSkillVersionResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DeletedSkillVersionResource(
-    object: sdkRequired<DeletedSkillVersionResourceObject>(
-      json['object'] != null ? DeletedSkillVersionResourceObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    deleted: sdkRequired<bool>(json['deleted'] as bool?, 'deleted'),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    version: sdkRequired<String>(json['version'] as String?, 'version'),
-  ), json);
+  factory DeletedSkillVersionResource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DeletedSkillVersionResource(
+            object: sdkRequired<DeletedSkillVersionResourceObject>(
+              json['object'] != null
+                  ? DeletedSkillVersionResourceObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            deleted: sdkRequired<bool>(json['deleted'] as bool?, 'deleted'),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            version: sdkRequired<String>(json['version'] as String?, 'version'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'deleted': deleted,
-    'id': id,
-    'version': version,
-  };
+        'object': object.toJson(),
+        'deleted': deleted,
+        'id': id,
+        'version': version,
+      };
 }

@@ -9,55 +9,71 @@ sealed class ComputerUseApprovalResponseKindResource extends SdkUnion {
   factory ComputerUseApprovalResponseKindResource.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       try {
-        final value = ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource.fromJson(json);
+        final value =
+            ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource
+                .fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmit(value);
+          return ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmit(
+              value);
         }
       } catch (_) {}
       try {
-        final value = ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResource.fromJson(json);
+        final value =
+            ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResource
+                .fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancel(value);
+          return ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancel(
+              value);
         }
       } catch (_) {}
     }
     try {
       return ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmit(
-        ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource.fromJson(json as Map<String, dynamic>)
-      );
+          ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource
+              .fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancel(
-        ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResource.fromJson(json as Map<String, dynamic>)
-      );
+          ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResource
+              .fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["action"] is String && !const {"submit", "cancel"}.contains(json["action"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["action"] is String &&
+        !const {"submit", "cancel"}.contains(json["action"])) {
       return UnknownComputerUseApprovalResponseKindResource(json);
     }
-    throw FormatException("No variant matched for ComputerUseApprovalResponseKindResource");
+    throw FormatException(
+        "No variant matched for ComputerUseApprovalResponseKindResource");
   }
 }
 
 final class ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmit
-  extends ComputerUseApprovalResponseKindResource {
-  final ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource value;
-  const ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmit(this.value);
-  @override Object? toJson() => value.toJson();
+    extends ComputerUseApprovalResponseKindResource {
+  final ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource
+      value;
+  const ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmit(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancel
-  extends ComputerUseApprovalResponseKindResource {
-  final ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResource value;
-  const ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancel(this.value);
-  @override Object? toJson() => value.toJson();
+    extends ComputerUseApprovalResponseKindResource {
+  final ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResource
+      value;
+  const ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancel(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [ComputerUseApprovalResponseKindResource] whose `action` names no branch this SDK knows, kept as received.
-final class UnknownComputerUseApprovalResponseKindResource extends ComputerUseApprovalResponseKindResource {
+final class UnknownComputerUseApprovalResponseKindResource
+    extends ComputerUseApprovalResponseKindResource {
   final Map<String, dynamic> raw;
   const UnknownComputerUseApprovalResponseKindResource(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

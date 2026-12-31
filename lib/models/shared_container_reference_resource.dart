@@ -8,10 +8,12 @@ part of 'shared_container.dart';
 class ContainerReferenceResource implements SdkJsonModel {
   /// The environment type. Always `container_reference`.
   final ContainerReferenceResourceType type;
+
   /// Required `string` value serialized in the `container_id` wire field.
   final String containerId;
 
-  const ContainerReferenceResource({required this.type, required this.containerId});
+  const ContainerReferenceResource(
+      {required this.type, required this.containerId});
 
   ContainerReferenceResource Function({
     ContainerReferenceResourceType type,
@@ -21,22 +23,34 @@ class ContainerReferenceResource implements SdkJsonModel {
   ContainerReferenceResource _copyWith({
     Object? type = sdkOmittedValue,
     Object? containerId = sdkOmittedValue,
-  }) => ContainerReferenceResource(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ContainerReferenceResourceType,
-    containerId: identical(containerId, sdkOmittedValue) ? this.containerId : containerId as String,
-  );
+  }) =>
+      ContainerReferenceResource(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ContainerReferenceResourceType,
+        containerId: identical(containerId, sdkOmittedValue)
+            ? this.containerId
+            : containerId as String,
+      );
 
-  factory ContainerReferenceResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ContainerReferenceResource(
-    type: sdkRequired<ContainerReferenceResourceType>(
-      json['type'] != null ? ContainerReferenceResourceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    containerId: sdkRequired<String>(json['container_id'] as String?, 'container_id'),
-  ), json);
+  factory ContainerReferenceResource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ContainerReferenceResource(
+            type: sdkRequired<ContainerReferenceResourceType>(
+              json['type'] != null
+                  ? ContainerReferenceResourceType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            containerId: sdkRequired<String>(
+                json['container_id'] as String?, 'container_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'container_id': containerId,
-  };
+        'type': type.toJson(),
+        'container_id': containerId,
+      };
 }

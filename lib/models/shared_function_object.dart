@@ -8,20 +8,29 @@ part of 'shared_function.dart';
 class FunctionObject implements SdkJsonModel {
   /// A description of what the function does, used by the model to choose when and how to call the function.
   final String? description;
+
   /// The name of the function to be called. Must be a-z, A-Z, 0-9, or contain underscores and dashes, with a maximum
   /// length of 64.
   final String name;
+
   /// The parameters the functions accepts, described as a JSON Schema object. See the
   /// [guide](https://developers.openai.com/api/docs/guides/function-calling) for examples, and the [JSON Schema
   /// reference](https://json-schema.org/understanding-json-schema/) for documentation about the format.
   /// Omitting `parameters` defines a function with an empty parameter list.
   final Map<String, dynamic>? parameters;
+
   /// Optional `boolean` value serialized in the `strict` wire field.
   final bool? strict;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const FunctionObject({this.description, required this.name, this.parameters, this.strict, this.clear = const {}});
+  const FunctionObject(
+      {this.description,
+      required this.name,
+      this.parameters,
+      this.strict,
+      this.clear = const {}});
 
   FunctionObject Function({
     String? description,
@@ -35,27 +44,37 @@ class FunctionObject implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? parameters = sdkOmittedValue,
     Object? strict = sdkOmittedValue,
-  }) => FunctionObject(
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    parameters: identical(parameters, sdkOmittedValue) ? this.parameters : parameters as Map<String, dynamic>?,
-    strict: identical(strict, sdkOmittedValue) ? this.strict : strict as bool?,
-    clear: clear,
-  );
+  }) =>
+      FunctionObject(
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        parameters: identical(parameters, sdkOmittedValue)
+            ? this.parameters
+            : parameters as Map<String, dynamic>?,
+        strict:
+            identical(strict, sdkOmittedValue) ? this.strict : strict as bool?,
+        clear: clear,
+      );
 
-  factory FunctionObject.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(FunctionObject(
-    description: json['description'] as String?,
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    parameters: json['parameters'] == null ? null : json['parameters'] as Map<String, dynamic>,
-    strict: json['strict'] as bool?,
-  ), json);
+  factory FunctionObject.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      FunctionObject(
+        description: json['description'] as String?,
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        parameters: json['parameters'] == null
+            ? null
+            : json['parameters'] as Map<String, dynamic>,
+        strict: json['strict'] as bool?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'strict'}),
-    if (description case final value?) 'description': value,
-    'name': name,
-    if (parameters case final value?) 'parameters': value,
-    if (strict case final value?) 'strict': value,
-  };
+        ...sdkClearedFields(clear, const {'strict'}),
+        if (description case final value?) 'description': value,
+        'name': name,
+        if (parameters case final value?) 'parameters': value,
+        if (strict case final value?) 'strict': value,
+      };
 }

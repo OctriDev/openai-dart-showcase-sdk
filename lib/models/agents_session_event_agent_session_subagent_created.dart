@@ -8,12 +8,15 @@ part of 'agents_session_event.dart';
 class SessionEventAgentSessionSubagentCreated implements SdkJsonModel {
   /// The type of the object. Always `agent.session.subagent.created`.
   final SessionEventAgentSessionSubagentCreatedType type;
+
   /// The unique ID of the event.
   final String eventId;
+
   /// The subagent that was created.
   final SubagentResource subagent;
 
-  const SessionEventAgentSessionSubagentCreated({required this.type, required this.eventId, required this.subagent});
+  const SessionEventAgentSessionSubagentCreated(
+      {required this.type, required this.eventId, required this.subagent});
 
   SessionEventAgentSessionSubagentCreated Function({
     SessionEventAgentSessionSubagentCreatedType type,
@@ -25,29 +28,46 @@ class SessionEventAgentSessionSubagentCreated implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? eventId = sdkOmittedValue,
     Object? subagent = sdkOmittedValue,
-  }) => SessionEventAgentSessionSubagentCreated(
-    type: identical(type, sdkOmittedValue) ? this.type : type as SessionEventAgentSessionSubagentCreatedType,
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String,
-    subagent: identical(subagent, sdkOmittedValue) ? this.subagent : subagent as SubagentResource,
-  );
+  }) =>
+      SessionEventAgentSessionSubagentCreated(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as SessionEventAgentSessionSubagentCreatedType,
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String,
+        subagent: identical(subagent, sdkOmittedValue)
+            ? this.subagent
+            : subagent as SubagentResource,
+      );
 
-  factory SessionEventAgentSessionSubagentCreated.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SessionEventAgentSessionSubagentCreated(
-    type: sdkRequired<SessionEventAgentSessionSubagentCreatedType>(
-      json['type'] != null ? SessionEventAgentSessionSubagentCreatedType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    eventId: sdkRequired<String>(json['event_id'] as String?, 'event_id'),
-    subagent: sdkRequired<SubagentResource>(
-      json['subagent'] != null ? SubagentResource.fromJson(json['subagent'] as Map<String, dynamic>) : null,
-      'subagent',
-    ),
-  ), json);
+  factory SessionEventAgentSessionSubagentCreated.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SessionEventAgentSessionSubagentCreated(
+            type: sdkRequired<SessionEventAgentSessionSubagentCreatedType>(
+              json['type'] != null
+                  ? SessionEventAgentSessionSubagentCreatedType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            eventId:
+                sdkRequired<String>(json['event_id'] as String?, 'event_id'),
+            subagent: sdkRequired<SubagentResource>(
+              json['subagent'] != null
+                  ? SubagentResource.fromJson(
+                      json['subagent'] as Map<String, dynamic>)
+                  : null,
+              'subagent',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'event_id': eventId,
-    'subagent': subagent.toJson(),
-  };
+        'type': type.toJson(),
+        'event_id': eventId,
+        'subagent': subagent.toJson(),
+      };
 }

@@ -7,9 +7,12 @@ part of 'responses_beta_response.dart';
 sealed class BetaResponseInstructions extends SdkUnion {
   const BetaResponseInstructions();
   factory BetaResponseInstructions.fromJson(Object? json) {
-    if (json is String) { return BetaResponseInstructionsString(json); }
+    if (json is String) {
+      return BetaResponseInstructionsString(json);
+    }
     if (json is List) {
-      return BetaResponseInstructionsList(json.map((item) => BetaInputItem.fromJson(item)).toList());
+      return BetaResponseInstructionsList(
+          json.map((item) => BetaInputItem.fromJson(item)).toList());
     }
     throw FormatException("No variant matched for BetaResponseInstructions");
   }
@@ -18,11 +21,13 @@ sealed class BetaResponseInstructions extends SdkUnion {
 final class BetaResponseInstructionsString extends BetaResponseInstructions {
   final String value;
   const BetaResponseInstructionsString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class BetaResponseInstructionsList extends BetaResponseInstructions {
   final List<BetaInputItem> value;
   const BetaResponseInstructionsList(this.value);
-  @override Object? toJson() => value.map((item) => item.toJson()).toList();
+  @override
+  Object? toJson() => value.map((item) => item.toJson()).toList();
 }

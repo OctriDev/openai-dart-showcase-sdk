@@ -8,10 +8,13 @@ part of 'shared_tool.dart';
 class ToolSearchOutputNamespaceToolParam implements SdkJsonModel {
   /// The type of the tool. Always `namespace`.
   final ToolSearchOutputNamespaceToolParamType type;
+
   /// The namespace name used in tool calls (for example, `crm`).
   final String name;
+
   /// A description of the namespace shown to the model.
   final String description;
+
   /// The function/custom tools loaded inside this namespace.
   final List<ToolSearchOutputNamespaceToolParamToolsItem> tools;
 
@@ -34,32 +37,50 @@ class ToolSearchOutputNamespaceToolParam implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? description = sdkOmittedValue,
     Object? tools = sdkOmittedValue,
-  }) => ToolSearchOutputNamespaceToolParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ToolSearchOutputNamespaceToolParamType,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String,
-    tools: identical(tools, sdkOmittedValue) ? this.tools : tools as List<ToolSearchOutputNamespaceToolParamToolsItem>,
-  );
+  }) =>
+      ToolSearchOutputNamespaceToolParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ToolSearchOutputNamespaceToolParamType,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String,
+        tools: identical(tools, sdkOmittedValue)
+            ? this.tools
+            : tools as List<ToolSearchOutputNamespaceToolParamToolsItem>,
+      );
 
-  factory ToolSearchOutputNamespaceToolParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ToolSearchOutputNamespaceToolParam(
-    type: sdkRequired<ToolSearchOutputNamespaceToolParamType>(
-      json['type'] != null ? ToolSearchOutputNamespaceToolParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    description: sdkRequired<String>(json['description'] as String?, 'description'),
-    tools: sdkRequired<List<ToolSearchOutputNamespaceToolParamToolsItem>>(
-      (json['tools'] as List?)?.map((e) => ToolSearchOutputNamespaceToolParamToolsItem.fromJson(e)).toList(),
-      'tools',
-    ),
-  ), json);
+  factory ToolSearchOutputNamespaceToolParam.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ToolSearchOutputNamespaceToolParam(
+            type: sdkRequired<ToolSearchOutputNamespaceToolParamType>(
+              json['type'] != null
+                  ? ToolSearchOutputNamespaceToolParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            description: sdkRequired<String>(
+                json['description'] as String?, 'description'),
+            tools:
+                sdkRequired<List<ToolSearchOutputNamespaceToolParamToolsItem>>(
+              (json['tools'] as List?)
+                  ?.map((e) =>
+                      ToolSearchOutputNamespaceToolParamToolsItem.fromJson(e))
+                  .toList(),
+              'tools',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'name': name,
-    'description': description,
-    'tools': tools.map((item) => item.toJson()).toList(),
-  };
+        'type': type.toJson(),
+        'name': name,
+        'description': description,
+        'tools': tools.map((item) => item.toJson()).toList(),
+      };
 }

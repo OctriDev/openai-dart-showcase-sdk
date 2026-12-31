@@ -7,46 +7,62 @@ part of 'completions.dart';
 sealed class CreateCompletionRequestPrompt extends SdkUnion {
   const CreateCompletionRequestPrompt();
   factory CreateCompletionRequestPrompt.fromJson(Object? json) {
-    if (json is String) { return CreateCompletionRequestPromptString(json); }
-    if (json is List) {
-      try { return CreateCompletionRequestPromptListString(json.map((item) => item as String).toList()); } catch (_) {}
+    if (json is String) {
+      return CreateCompletionRequestPromptString(json);
     }
     if (json is List) {
       try {
-        return CreateCompletionRequestPromptListint(json.map((item) => (item as num).toInt()).toList());
+        return CreateCompletionRequestPromptListString(
+            json.map((item) => item as String).toList());
       } catch (_) {}
     }
     if (json is List) {
       try {
-        return CreateCompletionRequestPromptListListInt(
-          json.map((item) => (item as List).map((item) => (item as num).toInt()).toList()).toList()
-        );
+        return CreateCompletionRequestPromptListint(
+            json.map((item) => (item as num).toInt()).toList());
       } catch (_) {}
     }
-    throw FormatException("No variant matched for CreateCompletionRequestPrompt");
+    if (json is List) {
+      try {
+        return CreateCompletionRequestPromptListListInt(json
+            .map((item) =>
+                (item as List).map((item) => (item as num).toInt()).toList())
+            .toList());
+      } catch (_) {}
+    }
+    throw FormatException(
+        "No variant matched for CreateCompletionRequestPrompt");
   }
 }
 
-final class CreateCompletionRequestPromptString extends CreateCompletionRequestPrompt {
+final class CreateCompletionRequestPromptString
+    extends CreateCompletionRequestPrompt {
   final String value;
   const CreateCompletionRequestPromptString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class CreateCompletionRequestPromptListString extends CreateCompletionRequestPrompt {
+final class CreateCompletionRequestPromptListString
+    extends CreateCompletionRequestPrompt {
   final List<String> value;
   const CreateCompletionRequestPromptListString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class CreateCompletionRequestPromptListint extends CreateCompletionRequestPrompt {
+final class CreateCompletionRequestPromptListint
+    extends CreateCompletionRequestPrompt {
   final List<int> value;
   const CreateCompletionRequestPromptListint(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class CreateCompletionRequestPromptListListInt extends CreateCompletionRequestPrompt {
+final class CreateCompletionRequestPromptListListInt
+    extends CreateCompletionRequestPrompt {
   final List<List<int>> value;
   const CreateCompletionRequestPromptListListInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

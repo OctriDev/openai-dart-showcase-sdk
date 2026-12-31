@@ -8,35 +8,48 @@ part of 'responses_beta.dart';
 class BetaTopLogProb implements SdkJsonModel {
   /// Required `string` value serialized in the `token` wire field.
   final String token;
+
   /// Required `number` value serialized in the `logprob` wire field.
   final double logprob;
+
   /// Required array value serialized in the `bytes` wire field.
   final List<int> bytes;
 
-  const BetaTopLogProb({required this.token, required this.logprob, required this.bytes});
+  const BetaTopLogProb(
+      {required this.token, required this.logprob, required this.bytes});
 
-  BetaTopLogProb Function({String token, double logprob, List<int> bytes}) get copyWith => _copyWith;
+  BetaTopLogProb Function({String token, double logprob, List<int> bytes})
+      get copyWith => _copyWith;
 
   BetaTopLogProb _copyWith({
     Object? token = sdkOmittedValue,
     Object? logprob = sdkOmittedValue,
     Object? bytes = sdkOmittedValue,
-  }) => BetaTopLogProb(
-    token: identical(token, sdkOmittedValue) ? this.token : token as String,
-    logprob: identical(logprob, sdkOmittedValue) ? this.logprob : logprob as double,
-    bytes: identical(bytes, sdkOmittedValue) ? this.bytes : bytes as List<int>,
-  );
+  }) =>
+      BetaTopLogProb(
+        token: identical(token, sdkOmittedValue) ? this.token : token as String,
+        logprob: identical(logprob, sdkOmittedValue)
+            ? this.logprob
+            : logprob as double,
+        bytes:
+            identical(bytes, sdkOmittedValue) ? this.bytes : bytes as List<int>,
+      );
 
-  factory BetaTopLogProb.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaTopLogProb(
-    token: sdkRequired<String>(json['token'] as String?, 'token'),
-    logprob: sdkRequired<double>((json['logprob'] as num?)?.toDouble(), 'logprob'),
-    bytes: sdkRequired<List<int>>((json['bytes'] as List?)?.map((e) => (e as num).toInt()).toList(), 'bytes'),
-  ), json);
+  factory BetaTopLogProb.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      BetaTopLogProb(
+        token: sdkRequired<String>(json['token'] as String?, 'token'),
+        logprob: sdkRequired<double>(
+            (json['logprob'] as num?)?.toDouble(), 'logprob'),
+        bytes: sdkRequired<List<int>>(
+            (json['bytes'] as List?)?.map((e) => (e as num).toInt()).toList(),
+            'bytes'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'token': token,
-    'logprob': logprob,
-    'bytes': bytes,
-  };
+        'token': token,
+        'logprob': logprob,
+        'bytes': bytes,
+      };
 }

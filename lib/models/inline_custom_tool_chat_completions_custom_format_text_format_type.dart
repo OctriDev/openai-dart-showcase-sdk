@@ -8,16 +8,21 @@ part of 'inline.dart';
 enum CustomToolChatCompletionsCustomFormatTextFormatType {
   text;
 
-  static CustomToolChatCompletionsCustomFormatTextFormatType fromJson(String value) {
+  static CustomToolChatCompletionsCustomFormatTextFormatType fromJson(
+      String value) {
     switch (value) {
-      case 'text': return CustomToolChatCompletionsCustomFormatTextFormatType.text;
-      default: throw ArgumentError('Unknown CustomToolChatCompletionsCustomFormatTextFormatType: $value');
+      case 'text':
+        return CustomToolChatCompletionsCustomFormatTextFormatType.text;
+      default:
+        throw ArgumentError(
+            'Unknown CustomToolChatCompletionsCustomFormatTextFormatType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case CustomToolChatCompletionsCustomFormatTextFormatType.text: return 'text';
+      case CustomToolChatCompletionsCustomFormatTextFormatType.text:
+        return 'text';
     }
   }
 
@@ -27,43 +32,55 @@ enum CustomToolChatCompletionsCustomFormatTextFormatType {
 
 /// The syntax of the grammar definition. One of `lark` or `regex`.
 final class CustomToolChatCompletionsCustomFormatGrammarFormatGrammarSyntax {
-
   final String value;
 
-  const CustomToolChatCompletionsCustomFormatGrammarFormatGrammarSyntax._(this.value);
+  const CustomToolChatCompletionsCustomFormatGrammarFormatGrammarSyntax._(
+      this.value);
 
-  factory CustomToolChatCompletionsCustomFormatGrammarFormatGrammarSyntax.fromJson(String value) =>
-    CustomToolChatCompletionsCustomFormatGrammarFormatGrammarSyntax._(value);
+  factory CustomToolChatCompletionsCustomFormatGrammarFormatGrammarSyntax.fromJson(
+          String value) =>
+      CustomToolChatCompletionsCustomFormatGrammarFormatGrammarSyntax._(value);
 
-  static const lark = CustomToolChatCompletionsCustomFormatGrammarFormatGrammarSyntax._('lark');
-  static const regex = CustomToolChatCompletionsCustomFormatGrammarFormatGrammarSyntax._('regex');
+  static const lark =
+      CustomToolChatCompletionsCustomFormatGrammarFormatGrammarSyntax._('lark');
+  static const regex =
+      CustomToolChatCompletionsCustomFormatGrammarFormatGrammarSyntax._(
+          'regex');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is CustomToolChatCompletionsCustomFormatGrammarFormatGrammarSyntax && other.value == value;
+      other
+          is CustomToolChatCompletionsCustomFormatGrammarFormatGrammarSyntax &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Grammar format. Always `grammar`.
 enum CustomToolChatCompletionsCustomFormatGrammarFormatType {
   grammar;
 
-  static CustomToolChatCompletionsCustomFormatGrammarFormatType fromJson(String value) {
+  static CustomToolChatCompletionsCustomFormatGrammarFormatType fromJson(
+      String value) {
     switch (value) {
-      case 'grammar': return CustomToolChatCompletionsCustomFormatGrammarFormatType.grammar;
-      default: throw ArgumentError('Unknown CustomToolChatCompletionsCustomFormatGrammarFormatType: $value');
+      case 'grammar':
+        return CustomToolChatCompletionsCustomFormatGrammarFormatType.grammar;
+      default:
+        throw ArgumentError(
+            'Unknown CustomToolChatCompletionsCustomFormatGrammarFormatType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case CustomToolChatCompletionsCustomFormatGrammarFormatType.grammar: return 'grammar';
+      case CustomToolChatCompletionsCustomFormatGrammarFormatType.grammar:
+        return 'grammar';
     }
   }
 
@@ -77,14 +94,17 @@ enum CustomToolParamType {
 
   static CustomToolParamType fromJson(String value) {
     switch (value) {
-      case 'custom': return CustomToolParamType.custom;
-      default: throw ArgumentError('Unknown CustomToolParamType: $value');
+      case 'custom':
+        return CustomToolParamType.custom;
+      default:
+        throw ArgumentError('Unknown CustomToolParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case CustomToolParamType.custom: return 'custom';
+      case CustomToolParamType.custom:
+        return 'custom';
     }
   }
 
@@ -98,14 +118,17 @@ enum DecisionInputCustomToolCallType {
 
   static DecisionInputCustomToolCallType fromJson(String value) {
     switch (value) {
-      case 'custom_tool_call': return DecisionInputCustomToolCallType.customToolCall;
-      default: throw ArgumentError('Unknown DecisionInputCustomToolCallType: $value');
+      case 'custom_tool_call':
+        return DecisionInputCustomToolCallType.customToolCall;
+      default:
+        throw ArgumentError('Unknown DecisionInputCustomToolCallType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case DecisionInputCustomToolCallType.customToolCall: return 'custom_tool_call';
+      case DecisionInputCustomToolCallType.customToolCall:
+        return 'custom_tool_call';
     }
   }
 
@@ -119,14 +142,18 @@ enum DecisionInputCustomToolCallOutputType {
 
   static DecisionInputCustomToolCallOutputType fromJson(String value) {
     switch (value) {
-      case 'custom_tool_call_output': return DecisionInputCustomToolCallOutputType.customToolCallOutput;
-      default: throw ArgumentError('Unknown DecisionInputCustomToolCallOutputType: $value');
+      case 'custom_tool_call_output':
+        return DecisionInputCustomToolCallOutputType.customToolCallOutput;
+      default:
+        throw ArgumentError(
+            'Unknown DecisionInputCustomToolCallOutputType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case DecisionInputCustomToolCallOutputType.customToolCallOutput: return 'custom_tool_call_output';
+      case DecisionInputCustomToolCallOutputType.customToolCallOutput:
+        return 'custom_tool_call_output';
     }
   }
 
@@ -140,14 +167,17 @@ enum DecisionInputFunctionCallType {
 
   static DecisionInputFunctionCallType fromJson(String value) {
     switch (value) {
-      case 'function_call': return DecisionInputFunctionCallType.functionCall;
-      default: throw ArgumentError('Unknown DecisionInputFunctionCallType: $value');
+      case 'function_call':
+        return DecisionInputFunctionCallType.functionCall;
+      default:
+        throw ArgumentError('Unknown DecisionInputFunctionCallType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case DecisionInputFunctionCallType.functionCall: return 'function_call';
+      case DecisionInputFunctionCallType.functionCall:
+        return 'function_call';
     }
   }
 
@@ -161,14 +191,18 @@ enum DecisionInputFunctionCallOutputType {
 
   static DecisionInputFunctionCallOutputType fromJson(String value) {
     switch (value) {
-      case 'function_call_output': return DecisionInputFunctionCallOutputType.functionCallOutput;
-      default: throw ArgumentError('Unknown DecisionInputFunctionCallOutputType: $value');
+      case 'function_call_output':
+        return DecisionInputFunctionCallOutputType.functionCallOutput;
+      default:
+        throw ArgumentError(
+            'Unknown DecisionInputFunctionCallOutputType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case DecisionInputFunctionCallOutputType.functionCallOutput: return 'function_call_output';
+      case DecisionInputFunctionCallOutputType.functionCallOutput:
+        return 'function_call_output';
     }
   }
 
@@ -178,25 +212,28 @@ enum DecisionInputFunctionCallOutputType {
 
 /// The breakpoint mode. Always `explicit`.
 final class DecisionInputImagePromptCacheBreakpointMode {
-
   final String value;
 
   const DecisionInputImagePromptCacheBreakpointMode._(this.value);
 
   factory DecisionInputImagePromptCacheBreakpointMode.fromJson(String value) =>
-    DecisionInputImagePromptCacheBreakpointMode._(value);
+      DecisionInputImagePromptCacheBreakpointMode._(value);
 
-  static const explicit = DecisionInputImagePromptCacheBreakpointMode._('explicit');
+  static const explicit =
+      DecisionInputImagePromptCacheBreakpointMode._('explicit');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is DecisionInputImagePromptCacheBreakpointMode && other.value == value;
+  bool operator ==(Object other) =>
+      other is DecisionInputImagePromptCacheBreakpointMode &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `type` wire field.
@@ -205,14 +242,17 @@ enum DecisionInputImageType {
 
   static DecisionInputImageType fromJson(String value) {
     switch (value) {
-      case 'input_image': return DecisionInputImageType.inputImage;
-      default: throw ArgumentError('Unknown DecisionInputImageType: $value');
+      case 'input_image':
+        return DecisionInputImageType.inputImage;
+      default:
+        throw ArgumentError('Unknown DecisionInputImageType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case DecisionInputImageType.inputImage: return 'input_image';
+      case DecisionInputImageType.inputImage:
+        return 'input_image';
     }
   }
 
@@ -222,12 +262,12 @@ enum DecisionInputImageType {
 
 /// Required enumerated value serialized in the `role` wire field.
 final class DecisionInputMessageRole {
-
   final String value;
 
   const DecisionInputMessageRole._(this.value);
 
-  factory DecisionInputMessageRole.fromJson(String value) => DecisionInputMessageRole._(value);
+  factory DecisionInputMessageRole.fromJson(String value) =>
+      DecisionInputMessageRole._(value);
 
   static const user = DecisionInputMessageRole._('user');
   static const developer = DecisionInputMessageRole._('developer');
@@ -236,12 +276,15 @@ final class DecisionInputMessageRole {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is DecisionInputMessageRole && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is DecisionInputMessageRole && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `type` wire field.
@@ -250,14 +293,17 @@ enum DecisionInputMessageType {
 
   static DecisionInputMessageType fromJson(String value) {
     switch (value) {
-      case 'message': return DecisionInputMessageType.message;
-      default: throw ArgumentError('Unknown DecisionInputMessageType: $value');
+      case 'message':
+        return DecisionInputMessageType.message;
+      default:
+        throw ArgumentError('Unknown DecisionInputMessageType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case DecisionInputMessageType.message: return 'message';
+      case DecisionInputMessageType.message:
+        return 'message';
     }
   }
 
@@ -271,14 +317,17 @@ enum DecisionInputOutputTextType {
 
   static DecisionInputOutputTextType fromJson(String value) {
     switch (value) {
-      case 'output_text': return DecisionInputOutputTextType.outputText;
-      default: throw ArgumentError('Unknown DecisionInputOutputTextType: $value');
+      case 'output_text':
+        return DecisionInputOutputTextType.outputText;
+      default:
+        throw ArgumentError('Unknown DecisionInputOutputTextType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case DecisionInputOutputTextType.outputText: return 'output_text';
+      case DecisionInputOutputTextType.outputText:
+        return 'output_text';
     }
   }
 

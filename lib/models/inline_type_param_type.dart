@@ -10,14 +10,17 @@ enum TypeParamType {
 
   static TypeParamType fromJson(String value) {
     switch (value) {
-      case 'type': return TypeParamType.type;
-      default: throw ArgumentError('Unknown TypeParamType: $value');
+      case 'type':
+        return TypeParamType.type;
+      default:
+        throw ArgumentError('Unknown TypeParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case TypeParamType.type: return 'type';
+      case TypeParamType.type:
+        return 'type';
     }
   }
 
@@ -27,174 +30,201 @@ enum TypeParamType {
 
 /// The desired organization data retention type.
 final class UpdateOrganizationDataRetentionBodyRetentionType {
-
   final String value;
 
   const UpdateOrganizationDataRetentionBodyRetentionType._(this.value);
 
-  factory UpdateOrganizationDataRetentionBodyRetentionType.fromJson(String value) =>
-    UpdateOrganizationDataRetentionBodyRetentionType._(value);
+  factory UpdateOrganizationDataRetentionBodyRetentionType.fromJson(
+          String value) =>
+      UpdateOrganizationDataRetentionBodyRetentionType._(value);
 
-  static const zeroDataRetention = UpdateOrganizationDataRetentionBodyRetentionType._('zero_data_retention');
+  static const zeroDataRetention =
+      UpdateOrganizationDataRetentionBodyRetentionType._('zero_data_retention');
   static const modifiedAbuseMonitoring =
-    UpdateOrganizationDataRetentionBodyRetentionType._('modified_abuse_monitoring');
+      UpdateOrganizationDataRetentionBodyRetentionType._(
+          'modified_abuse_monitoring');
   static const enhancedZeroDataRetention =
-    UpdateOrganizationDataRetentionBodyRetentionType._('enhanced_zero_data_retention');
+      UpdateOrganizationDataRetentionBodyRetentionType._(
+          'enhanced_zero_data_retention');
   static const enhancedModifiedAbuseMonitoring =
-    UpdateOrganizationDataRetentionBodyRetentionType._('enhanced_modified_abuse_monitoring');
+      UpdateOrganizationDataRetentionBodyRetentionType._(
+          'enhanced_modified_abuse_monitoring');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is UpdateOrganizationDataRetentionBodyRetentionType && other.value == value;
+  bool operator ==(Object other) =>
+      other is UpdateOrganizationDataRetentionBodyRetentionType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The currency for the threshold amount. Currently, only `USD` is supported.
 final class UpdateOrganizationSpendLimitBodyCurrency {
-
   final String value;
 
   const UpdateOrganizationSpendLimitBodyCurrency._(this.value);
 
   factory UpdateOrganizationSpendLimitBodyCurrency.fromJson(String value) =>
-    UpdateOrganizationSpendLimitBodyCurrency._(value);
+      UpdateOrganizationSpendLimitBodyCurrency._(value);
 
   static const usd = UpdateOrganizationSpendLimitBodyCurrency._('USD');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UpdateOrganizationSpendLimitBodyCurrency && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UpdateOrganizationSpendLimitBodyCurrency && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The time interval for evaluating spend against the threshold. Currently, only `month` is supported.
 final class UpdateOrganizationSpendLimitBodyInterval {
-
   final String value;
 
   const UpdateOrganizationSpendLimitBodyInterval._(this.value);
 
   factory UpdateOrganizationSpendLimitBodyInterval.fromJson(String value) =>
-    UpdateOrganizationSpendLimitBodyInterval._(value);
+      UpdateOrganizationSpendLimitBodyInterval._(value);
 
   static const month = UpdateOrganizationSpendLimitBodyInterval._('month');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UpdateOrganizationSpendLimitBodyInterval && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UpdateOrganizationSpendLimitBodyInterval && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The desired project data retention type.
 final class UpdateProjectDataRetentionBodyRetentionType {
-
   final String value;
 
   const UpdateProjectDataRetentionBodyRetentionType._(this.value);
 
   factory UpdateProjectDataRetentionBodyRetentionType.fromJson(String value) =>
-    UpdateProjectDataRetentionBodyRetentionType._(value);
+      UpdateProjectDataRetentionBodyRetentionType._(value);
 
-  static const organizationDefault = UpdateProjectDataRetentionBodyRetentionType._('organization_default');
+  static const organizationDefault =
+      UpdateProjectDataRetentionBodyRetentionType._('organization_default');
   static const none = UpdateProjectDataRetentionBodyRetentionType._('none');
-  static const zeroDataRetention = UpdateProjectDataRetentionBodyRetentionType._('zero_data_retention');
-  static const modifiedAbuseMonitoring = UpdateProjectDataRetentionBodyRetentionType._('modified_abuse_monitoring');
+  static const zeroDataRetention =
+      UpdateProjectDataRetentionBodyRetentionType._('zero_data_retention');
+  static const modifiedAbuseMonitoring =
+      UpdateProjectDataRetentionBodyRetentionType._(
+          'modified_abuse_monitoring');
   static const enhancedZeroDataRetention =
-    UpdateProjectDataRetentionBodyRetentionType._('enhanced_zero_data_retention');
+      UpdateProjectDataRetentionBodyRetentionType._(
+          'enhanced_zero_data_retention');
   static const enhancedModifiedAbuseMonitoring =
-    UpdateProjectDataRetentionBodyRetentionType._('enhanced_modified_abuse_monitoring');
+      UpdateProjectDataRetentionBodyRetentionType._(
+          'enhanced_modified_abuse_monitoring');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is UpdateProjectDataRetentionBodyRetentionType && other.value == value;
+  bool operator ==(Object other) =>
+      other is UpdateProjectDataRetentionBodyRetentionType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The updated service account role.
 final class UpdateProjectServiceAccountBodyRole {
-
   final String value;
 
   const UpdateProjectServiceAccountBodyRole._(this.value);
 
-  factory UpdateProjectServiceAccountBodyRole.fromJson(String value) => UpdateProjectServiceAccountBodyRole._(value);
+  factory UpdateProjectServiceAccountBodyRole.fromJson(String value) =>
+      UpdateProjectServiceAccountBodyRole._(value);
 
   static const member = UpdateProjectServiceAccountBodyRole._('member');
   static const owner = UpdateProjectServiceAccountBodyRole._('owner');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UpdateProjectServiceAccountBodyRole && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UpdateProjectServiceAccountBodyRole && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The currency for the threshold amount. Currently, only `USD` is supported.
 final class UpdateProjectSpendLimitBodyCurrency {
-
   final String value;
 
   const UpdateProjectSpendLimitBodyCurrency._(this.value);
 
-  factory UpdateProjectSpendLimitBodyCurrency.fromJson(String value) => UpdateProjectSpendLimitBodyCurrency._(value);
+  factory UpdateProjectSpendLimitBodyCurrency.fromJson(String value) =>
+      UpdateProjectSpendLimitBodyCurrency._(value);
 
   static const usd = UpdateProjectSpendLimitBodyCurrency._('USD');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UpdateProjectSpendLimitBodyCurrency && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UpdateProjectSpendLimitBodyCurrency && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The time interval for evaluating spend against the threshold. Currently, only `month` is supported.
 final class UpdateProjectSpendLimitBodyInterval {
-
   final String value;
 
   const UpdateProjectSpendLimitBodyInterval._(this.value);
 
-  factory UpdateProjectSpendLimitBodyInterval.fromJson(String value) => UpdateProjectSpendLimitBodyInterval._(value);
+  factory UpdateProjectSpendLimitBodyInterval.fromJson(String value) =>
+      UpdateProjectSpendLimitBodyInterval._(value);
 
   static const month = UpdateProjectSpendLimitBodyInterval._('month');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UpdateProjectSpendLimitBodyInterval && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UpdateProjectSpendLimitBodyInterval && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The object type, which is always "upload".
 final class UploadObject {
-
   final String value;
 
   const UploadObject._(this.value);
@@ -205,17 +235,19 @@ final class UploadObject {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UploadObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UploadObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The status of the Upload.
 final class UploadStatus {
-
   final String value;
 
   const UploadStatus._(this.value);
@@ -229,17 +261,19 @@ final class UploadStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UploadStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UploadStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The object type, which is always `upload.part`.
 final class UploadPartObject {
-
   final String value;
 
   const UploadPartObject._(this.value);
@@ -250,12 +284,15 @@ final class UploadPartObject {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UploadPartObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UploadPartObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Type discriminator that is always `url` for this annotation.
@@ -264,14 +301,17 @@ enum UrlAnnotationType {
 
   static UrlAnnotationType fromJson(String value) {
     switch (value) {
-      case 'url': return UrlAnnotationType.url;
-      default: throw ArgumentError('Unknown UrlAnnotationType: $value');
+      case 'url':
+        return UrlAnnotationType.url;
+      default:
+        throw ArgumentError('Unknown UrlAnnotationType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case UrlAnnotationType.url: return 'url';
+      case UrlAnnotationType.url:
+        return 'url';
     }
   }
 
@@ -281,21 +321,24 @@ enum UrlAnnotationType {
 
 /// Type discriminator that is always `url`.
 final class UrlAnnotationSourceType {
-
   final String value;
 
   const UrlAnnotationSourceType._(this.value);
 
-  factory UrlAnnotationSourceType.fromJson(String value) => UrlAnnotationSourceType._(value);
+  factory UrlAnnotationSourceType.fromJson(String value) =>
+      UrlAnnotationSourceType._(value);
 
   static const url = UrlAnnotationSourceType._('url');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UrlAnnotationSourceType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UrlAnnotationSourceType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

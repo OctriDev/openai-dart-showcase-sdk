@@ -9,14 +9,18 @@ enum RunStreamEventThreadRunIncompleteEvent {
 
   static RunStreamEventThreadRunIncompleteEvent fromJson(String value) {
     switch (value) {
-      case 'thread.run.incomplete': return RunStreamEventThreadRunIncompleteEvent.threadRunIncomplete;
-      default: throw ArgumentError('Unknown RunStreamEventThreadRunIncompleteEvent: $value');
+      case 'thread.run.incomplete':
+        return RunStreamEventThreadRunIncompleteEvent.threadRunIncomplete;
+      default:
+        throw ArgumentError(
+            'Unknown RunStreamEventThreadRunIncompleteEvent: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RunStreamEventThreadRunIncompleteEvent.threadRunIncomplete: return 'thread.run.incomplete';
+      case RunStreamEventThreadRunIncompleteEvent.threadRunIncomplete:
+        return 'thread.run.incomplete';
     }
   }
 
@@ -29,14 +33,18 @@ enum RunStreamEventThreadRunFailedEvent {
 
   static RunStreamEventThreadRunFailedEvent fromJson(String value) {
     switch (value) {
-      case 'thread.run.failed': return RunStreamEventThreadRunFailedEvent.threadRunFailed;
-      default: throw ArgumentError('Unknown RunStreamEventThreadRunFailedEvent: $value');
+      case 'thread.run.failed':
+        return RunStreamEventThreadRunFailedEvent.threadRunFailed;
+      default:
+        throw ArgumentError(
+            'Unknown RunStreamEventThreadRunFailedEvent: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RunStreamEventThreadRunFailedEvent.threadRunFailed: return 'thread.run.failed';
+      case RunStreamEventThreadRunFailedEvent.threadRunFailed:
+        return 'thread.run.failed';
     }
   }
 
@@ -49,14 +57,18 @@ enum RunStreamEventThreadRunCancellingEvent {
 
   static RunStreamEventThreadRunCancellingEvent fromJson(String value) {
     switch (value) {
-      case 'thread.run.cancelling': return RunStreamEventThreadRunCancellingEvent.threadRunCancelling;
-      default: throw ArgumentError('Unknown RunStreamEventThreadRunCancellingEvent: $value');
+      case 'thread.run.cancelling':
+        return RunStreamEventThreadRunCancellingEvent.threadRunCancelling;
+      default:
+        throw ArgumentError(
+            'Unknown RunStreamEventThreadRunCancellingEvent: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RunStreamEventThreadRunCancellingEvent.threadRunCancelling: return 'thread.run.cancelling';
+      case RunStreamEventThreadRunCancellingEvent.threadRunCancelling:
+        return 'thread.run.cancelling';
     }
   }
 
@@ -69,14 +81,18 @@ enum RunStreamEventThreadRunCancelledEvent {
 
   static RunStreamEventThreadRunCancelledEvent fromJson(String value) {
     switch (value) {
-      case 'thread.run.cancelled': return RunStreamEventThreadRunCancelledEvent.threadRunCancelled;
-      default: throw ArgumentError('Unknown RunStreamEventThreadRunCancelledEvent: $value');
+      case 'thread.run.cancelled':
+        return RunStreamEventThreadRunCancelledEvent.threadRunCancelled;
+      default:
+        throw ArgumentError(
+            'Unknown RunStreamEventThreadRunCancelledEvent: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RunStreamEventThreadRunCancelledEvent.threadRunCancelled: return 'thread.run.cancelled';
+      case RunStreamEventThreadRunCancelledEvent.threadRunCancelled:
+        return 'thread.run.cancelled';
     }
   }
 
@@ -89,14 +105,18 @@ enum RunStreamEventThreadRunExpiredEvent {
 
   static RunStreamEventThreadRunExpiredEvent fromJson(String value) {
     switch (value) {
-      case 'thread.run.expired': return RunStreamEventThreadRunExpiredEvent.threadRunExpired;
-      default: throw ArgumentError('Unknown RunStreamEventThreadRunExpiredEvent: $value');
+      case 'thread.run.expired':
+        return RunStreamEventThreadRunExpiredEvent.threadRunExpired;
+      default:
+        throw ArgumentError(
+            'Unknown RunStreamEventThreadRunExpiredEvent: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RunStreamEventThreadRunExpiredEvent.threadRunExpired: return 'thread.run.expired';
+      case RunStreamEventThreadRunExpiredEvent.threadRunExpired:
+        return 'thread.run.expired';
     }
   }
 
@@ -106,65 +126,74 @@ enum RunStreamEventThreadRunExpiredEvent {
 
 /// The type of tool call the output is required for. For now, this is always `function`.
 final class RunToolCallObjectType {
-
   final String value;
 
   const RunToolCallObjectType._(this.value);
 
-  factory RunToolCallObjectType.fromJson(String value) => RunToolCallObjectType._(value);
+  factory RunToolCallObjectType.fromJson(String value) =>
+      RunToolCallObjectType._(value);
 
   static const function = RunToolCallObjectType._('function');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is RunToolCallObjectType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is RunToolCallObjectType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `object` wire field.
 final class SafetyAlertResourceObject {
-
   final String value;
 
   const SafetyAlertResourceObject._(this.value);
 
-  factory SafetyAlertResourceObject.fromJson(String value) => SafetyAlertResourceObject._(value);
+  factory SafetyAlertResourceObject.fromJson(String value) =>
+      SafetyAlertResourceObject._(value);
 
   static const safetyAlert = SafetyAlertResourceObject._('safety.alert');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SafetyAlertResourceObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SafetyAlertResourceObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `object` wire field.
 final class SafetyCaseResourceObject {
-
   final String value;
 
   const SafetyCaseResourceObject._(this.value);
 
-  factory SafetyCaseResourceObject.fromJson(String value) => SafetyCaseResourceObject._(value);
+  factory SafetyCaseResourceObject.fromJson(String value) =>
+      SafetyCaseResourceObject._(value);
 
   static const safetyCase = SafetyCaseResourceObject._('safety.case');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SafetyCaseResourceObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SafetyCaseResourceObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Specifies the event type. For a screenshot action, this property is always set to `screenshot`.
@@ -173,14 +202,17 @@ enum ScreenshotParamType {
 
   static ScreenshotParamType fromJson(String value) {
     switch (value) {
-      case 'screenshot': return ScreenshotParamType.screenshot;
-      default: throw ArgumentError('Unknown ScreenshotParamType: $value');
+      case 'screenshot':
+        return ScreenshotParamType.screenshot;
+      default:
+        throw ArgumentError('Unknown ScreenshotParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ScreenshotParamType.screenshot: return 'screenshot';
+      case ScreenshotParamType.screenshot:
+        return 'screenshot';
     }
   }
 
@@ -194,14 +226,17 @@ enum ScrollParamType {
 
   static ScrollParamType fromJson(String value) {
     switch (value) {
-      case 'scroll': return ScrollParamType.scroll;
-      default: throw ArgumentError('Unknown ScrollParamType: $value');
+      case 'scroll':
+        return ScrollParamType.scroll;
+      default:
+        throw ArgumentError('Unknown ScrollParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ScrollParamType.scroll: return 'scroll';
+      case ScrollParamType.scroll:
+        return 'scroll';
     }
   }
 
@@ -215,14 +250,18 @@ enum SendSubagentInputCallItemResourceType {
 
   static SendSubagentInputCallItemResourceType fromJson(String value) {
     switch (value) {
-      case 'send_subagent_input_call': return SendSubagentInputCallItemResourceType.sendSubagentInputCall;
-      default: throw ArgumentError('Unknown SendSubagentInputCallItemResourceType: $value');
+      case 'send_subagent_input_call':
+        return SendSubagentInputCallItemResourceType.sendSubagentInputCall;
+      default:
+        throw ArgumentError(
+            'Unknown SendSubagentInputCallItemResourceType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case SendSubagentInputCallItemResourceType.sendSubagentInputCall: return 'send_subagent_input_call';
+      case SendSubagentInputCallItemResourceType.sendSubagentInputCall:
+        return 'send_subagent_input_call';
     }
   }
 
@@ -232,25 +271,28 @@ enum SendSubagentInputCallItemResourceType {
 
 /// The object type, which is always `organization.project.service_account.api_key`
 final class ServiceAccountApiKeyBodyObject {
-
   final String value;
 
   const ServiceAccountApiKeyBodyObject._(this.value);
 
-  factory ServiceAccountApiKeyBodyObject.fromJson(String value) => ServiceAccountApiKeyBodyObject._(value);
+  factory ServiceAccountApiKeyBodyObject.fromJson(String value) =>
+      ServiceAccountApiKeyBodyObject._(value);
 
-  static const organizationProjectServiceAccountApiKey = ServiceAccountApiKeyBodyObject._(
-    'organization.project.service_account.api_key'
-  );
+  static const organizationProjectServiceAccountApiKey =
+      ServiceAccountApiKeyBodyObject._(
+          'organization.project.service_account.api_key');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ServiceAccountApiKeyBodyObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ServiceAccountApiKeyBodyObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Specifies the processing type used for serving the request.
@@ -269,12 +311,12 @@ final class ServiceAccountApiKeyBodyObject {
 ///   processing mode actually used to serve the request. This response value may be different from the value set in the
 ///   parameter.
 final class ServiceTierPreset {
-
   final String value;
 
   const ServiceTierPreset._(this.value);
 
-  factory ServiceTierPreset.fromJson(String value) => ServiceTierPreset._(value);
+  factory ServiceTierPreset.fromJson(String value) =>
+      ServiceTierPreset._(value);
 
   static const auto = ServiceTierPreset._('auto');
   static const default_ = ServiceTierPreset._('default');
@@ -285,10 +327,13 @@ final class ServiceTierPreset {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ServiceTierPreset && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ServiceTierPreset && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

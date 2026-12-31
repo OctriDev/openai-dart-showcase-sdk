@@ -8,16 +8,21 @@ part of 'evals_eval.dart';
 class EvalGraderTextSimilarity implements SdkJsonModel {
   /// The type of grader.
   final GraderTextSimilarityType type;
+
   /// The name of the grader.
   final String name;
+
   /// The text being graded.
   final String input;
+
   /// The text being graded against.
   final String reference;
+
   /// The evaluation metric to use. One of `cosine`, `fuzzy_match`, `bleu`,
   /// `gleu`, `meteor`, `rouge_1`, `rouge_2`, `rouge_3`, `rouge_4`, `rouge_5`,
   /// or `rouge_l`.
   final GraderTextSimilarityEvaluationMetric evaluationMetric;
+
   /// The threshold for the score.
   final double passThreshold;
 
@@ -46,42 +51,59 @@ class EvalGraderTextSimilarity implements SdkJsonModel {
     Object? reference = sdkOmittedValue,
     Object? evaluationMetric = sdkOmittedValue,
     Object? passThreshold = sdkOmittedValue,
-  }) => EvalGraderTextSimilarity(
-    type: identical(type, sdkOmittedValue) ? this.type : type as GraderTextSimilarityType,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    input: identical(input, sdkOmittedValue) ? this.input : input as String,
-    reference: identical(reference, sdkOmittedValue) ? this.reference : reference as String,
-    evaluationMetric: identical(
-      evaluationMetric,
-      sdkOmittedValue,
-    ) ? this.evaluationMetric : evaluationMetric as GraderTextSimilarityEvaluationMetric,
-    passThreshold: identical(passThreshold, sdkOmittedValue) ? this.passThreshold : passThreshold as double,
-  );
+  }) =>
+      EvalGraderTextSimilarity(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as GraderTextSimilarityType,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        input: identical(input, sdkOmittedValue) ? this.input : input as String,
+        reference: identical(reference, sdkOmittedValue)
+            ? this.reference
+            : reference as String,
+        evaluationMetric: identical(
+          evaluationMetric,
+          sdkOmittedValue,
+        )
+            ? this.evaluationMetric
+            : evaluationMetric as GraderTextSimilarityEvaluationMetric,
+        passThreshold: identical(passThreshold, sdkOmittedValue)
+            ? this.passThreshold
+            : passThreshold as double,
+      );
 
-  factory EvalGraderTextSimilarity.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(EvalGraderTextSimilarity(
-    type: sdkRequired<GraderTextSimilarityType>(
-      json['type'] != null ? GraderTextSimilarityType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    input: sdkRequired<String>(json['input'] as String?, 'input'),
-    reference: sdkRequired<String>(json['reference'] as String?, 'reference'),
-    evaluationMetric: sdkRequired<GraderTextSimilarityEvaluationMetric>(
-      json['evaluation_metric'] != null
-        ? GraderTextSimilarityEvaluationMetric.fromJson(json['evaluation_metric'] as String)
-        : null,
-      'evaluation_metric',
-    ),
-    passThreshold: sdkRequired<double>((json['pass_threshold'] as num?)?.toDouble(), 'pass_threshold'),
-  ), json);
+  factory EvalGraderTextSimilarity.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          EvalGraderTextSimilarity(
+            type: sdkRequired<GraderTextSimilarityType>(
+              json['type'] != null
+                  ? GraderTextSimilarityType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            input: sdkRequired<String>(json['input'] as String?, 'input'),
+            reference:
+                sdkRequired<String>(json['reference'] as String?, 'reference'),
+            evaluationMetric: sdkRequired<GraderTextSimilarityEvaluationMetric>(
+              json['evaluation_metric'] != null
+                  ? GraderTextSimilarityEvaluationMetric.fromJson(
+                      json['evaluation_metric'] as String)
+                  : null,
+              'evaluation_metric',
+            ),
+            passThreshold: sdkRequired<double>(
+                (json['pass_threshold'] as num?)?.toDouble(), 'pass_threshold'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'name': name,
-    'input': input,
-    'reference': reference,
-    'evaluation_metric': evaluationMetric.toJson(),
-    'pass_threshold': passThreshold,
-  };
+        'type': type.toJson(),
+        'name': name,
+        'input': input,
+        'reference': reference,
+        'evaluation_metric': evaluationMetric.toJson(),
+        'pass_threshold': passThreshold,
+      };
 }

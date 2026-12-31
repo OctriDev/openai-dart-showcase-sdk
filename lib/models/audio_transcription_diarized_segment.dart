@@ -8,14 +8,19 @@ part of 'audio.dart';
 class TranscriptionDiarizedSegment implements SdkJsonModel {
   /// The type of the segment. Always `transcript.text.segment`.
   final TranscriptionDiarizedSegmentType type;
+
   /// Unique identifier for the segment.
   final String id;
+
   /// Start timestamp of the segment in seconds.
   final double start;
+
   /// End timestamp of the segment in seconds.
   final double end;
+
   /// Transcript text for this segment.
   final String text;
+
   /// Speaker label for this segment. When known speakers are provided, the label matches `known_speaker_names[]`.
   /// Otherwise speakers are labeled sequentially using capital letters (`A`, `B`, ...).
   final String speaker;
@@ -45,35 +50,46 @@ class TranscriptionDiarizedSegment implements SdkJsonModel {
     Object? end = sdkOmittedValue,
     Object? text = sdkOmittedValue,
     Object? speaker = sdkOmittedValue,
-  }) => TranscriptionDiarizedSegment(
-    type: identical(type, sdkOmittedValue) ? this.type : type as TranscriptionDiarizedSegmentType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    start: identical(start, sdkOmittedValue) ? this.start : start as double,
-    end: identical(end, sdkOmittedValue) ? this.end : end as double,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String,
-    speaker: identical(speaker, sdkOmittedValue) ? this.speaker : speaker as String,
-  );
+  }) =>
+      TranscriptionDiarizedSegment(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as TranscriptionDiarizedSegmentType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        start: identical(start, sdkOmittedValue) ? this.start : start as double,
+        end: identical(end, sdkOmittedValue) ? this.end : end as double,
+        text: identical(text, sdkOmittedValue) ? this.text : text as String,
+        speaker: identical(speaker, sdkOmittedValue)
+            ? this.speaker
+            : speaker as String,
+      );
 
   factory TranscriptionDiarizedSegment.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(TranscriptionDiarizedSegment(
-    type: sdkRequired<TranscriptionDiarizedSegmentType>(
-      json['type'] != null ? TranscriptionDiarizedSegmentType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    start: sdkRequired<double>((json['start'] as num?)?.toDouble(), 'start'),
-    end: sdkRequired<double>((json['end'] as num?)?.toDouble(), 'end'),
-    text: sdkRequired<String>(json['text'] as String?, 'text'),
-    speaker: sdkRequired<String>(json['speaker'] as String?, 'speaker'),
-  ), json);
+      sdkKeepRawJson(
+          TranscriptionDiarizedSegment(
+            type: sdkRequired<TranscriptionDiarizedSegmentType>(
+              json['type'] != null
+                  ? TranscriptionDiarizedSegmentType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            start: sdkRequired<double>(
+                (json['start'] as num?)?.toDouble(), 'start'),
+            end: sdkRequired<double>((json['end'] as num?)?.toDouble(), 'end'),
+            text: sdkRequired<String>(json['text'] as String?, 'text'),
+            speaker: sdkRequired<String>(json['speaker'] as String?, 'speaker'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'start': start,
-    'end': end,
-    'text': text,
-    'speaker': speaker,
-  };
+        'type': type.toJson(),
+        'id': id,
+        'start': start,
+        'end': end,
+        'text': text,
+        'speaker': speaker,
+      };
 }

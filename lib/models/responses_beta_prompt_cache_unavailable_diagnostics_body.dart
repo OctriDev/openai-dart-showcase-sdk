@@ -11,26 +11,34 @@ class BetaPromptCacheUnavailableDiagnosticsBody implements SdkJsonModel {
 
   const BetaPromptCacheUnavailableDiagnosticsBody({required this.type});
 
-  BetaPromptCacheUnavailableDiagnosticsBody Function({
-    BetaPromptCacheUnavailableDiagnosticsBodyType type
-  }) get copyWith => _copyWith;
+  BetaPromptCacheUnavailableDiagnosticsBody Function(
+          {BetaPromptCacheUnavailableDiagnosticsBodyType type})
+      get copyWith => _copyWith;
 
   BetaPromptCacheUnavailableDiagnosticsBody _copyWith(
-    {Object? type = sdkOmittedValue}
-  ) => BetaPromptCacheUnavailableDiagnosticsBody(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaPromptCacheUnavailableDiagnosticsBodyType,
-  );
+          {Object? type = sdkOmittedValue}) =>
+      BetaPromptCacheUnavailableDiagnosticsBody(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaPromptCacheUnavailableDiagnosticsBodyType,
+      );
 
-  factory BetaPromptCacheUnavailableDiagnosticsBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaPromptCacheUnavailableDiagnosticsBody(
-    type: sdkRequired<BetaPromptCacheUnavailableDiagnosticsBodyType>(
-      json['type'] != null ? BetaPromptCacheUnavailableDiagnosticsBodyType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaPromptCacheUnavailableDiagnosticsBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaPromptCacheUnavailableDiagnosticsBody(
+            type: sdkRequired<BetaPromptCacheUnavailableDiagnosticsBodyType>(
+              json['type'] != null
+                  ? BetaPromptCacheUnavailableDiagnosticsBodyType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

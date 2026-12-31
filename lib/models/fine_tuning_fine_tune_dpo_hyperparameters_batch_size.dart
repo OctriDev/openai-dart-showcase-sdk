@@ -7,24 +7,30 @@ part of 'fine_tuning_fine.dart';
 sealed class FineTuneDPOHyperparametersBatchSize extends SdkUnion {
   const FineTuneDPOHyperparametersBatchSize();
   factory FineTuneDPOHyperparametersBatchSize.fromJson(Object? json) {
-    if (json is num) { return FineTuneDPOHyperparametersBatchSizeInt(json.toInt()); }
+    if (json is num) {
+      return FineTuneDPOHyperparametersBatchSizeInt(json.toInt());
+    }
     try {
       return FineTuneDPOHyperparametersBatchSizeAutoModel(
-        FineTuneDPOHyperparametersBatchSizeAuto.fromJson(json as String)
-      );
+          FineTuneDPOHyperparametersBatchSizeAuto.fromJson(json as String));
     } catch (_) {}
-    throw FormatException("No variant matched for FineTuneDPOHyperparametersBatchSize");
+    throw FormatException(
+        "No variant matched for FineTuneDPOHyperparametersBatchSize");
   }
 }
 
-final class FineTuneDPOHyperparametersBatchSizeAutoModel extends FineTuneDPOHyperparametersBatchSize {
+final class FineTuneDPOHyperparametersBatchSizeAutoModel
+    extends FineTuneDPOHyperparametersBatchSize {
   final FineTuneDPOHyperparametersBatchSizeAuto value;
   const FineTuneDPOHyperparametersBatchSizeAutoModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class FineTuneDPOHyperparametersBatchSizeInt extends FineTuneDPOHyperparametersBatchSize {
+final class FineTuneDPOHyperparametersBatchSizeInt
+    extends FineTuneDPOHyperparametersBatchSize {
   final int value;
   const FineTuneDPOHyperparametersBatchSizeInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

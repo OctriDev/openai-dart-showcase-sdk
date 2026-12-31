@@ -8,40 +8,50 @@ part of 'shared_computer.dart';
 class ComputerCallSafetyCheckParam implements SdkJsonModel {
   /// The ID of the pending safety check.
   final String id;
+
   /// Optional `string` value serialized in the `code` wire field.
   final String? code;
+
   /// Optional `string` value serialized in the `message` wire field.
   final String? message;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const ComputerCallSafetyCheckParam({required this.id, this.code, this.message, this.clear = const {}});
+  const ComputerCallSafetyCheckParam(
+      {required this.id, this.code, this.message, this.clear = const {}});
 
-  ComputerCallSafetyCheckParam Function({String id, String? code, String? message}) get copyWith => _copyWith;
+  ComputerCallSafetyCheckParam Function(
+      {String id, String? code, String? message}) get copyWith => _copyWith;
 
   ComputerCallSafetyCheckParam _copyWith({
     Object? id = sdkOmittedValue,
     Object? code = sdkOmittedValue,
     Object? message = sdkOmittedValue,
-  }) => ComputerCallSafetyCheckParam(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    code: identical(code, sdkOmittedValue) ? this.code : code as String?,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String?,
-    clear: clear,
-  );
+  }) =>
+      ComputerCallSafetyCheckParam(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        code: identical(code, sdkOmittedValue) ? this.code : code as String?,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String?,
+        clear: clear,
+      );
 
   factory ComputerCallSafetyCheckParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ComputerCallSafetyCheckParam(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    code: json['code'] as String?,
-    message: json['message'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          ComputerCallSafetyCheckParam(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            code: json['code'] as String?,
+            message: json['message'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'code', 'message'}),
-    'id': id,
-    if (code case final value?) 'code': value,
-    if (message case final value?) 'message': value,
-  };
+        ...sdkClearedFields(clear, const {'code', 'message'}),
+        'id': id,
+        if (code case final value?) 'code': value,
+        if (message case final value?) 'message': value,
+      };
 }

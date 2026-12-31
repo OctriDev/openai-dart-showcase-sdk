@@ -5,12 +5,12 @@ part of 'usage.dart';
 
 // usage domain models
 final class UsageImagesBucketWidth {
-
   final String value;
 
   const UsageImagesBucketWidth._(this.value);
 
-  factory UsageImagesBucketWidth.fromJson(String value) => UsageImagesBucketWidth._(value);
+  factory UsageImagesBucketWidth.fromJson(String value) =>
+      UsageImagesBucketWidth._(value);
 
   static const v1m = UsageImagesBucketWidth._('1m');
   static const v1h = UsageImagesBucketWidth._('1h');
@@ -18,21 +18,24 @@ final class UsageImagesBucketWidth {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UsageImagesBucketWidth && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UsageImagesBucketWidth && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class UsageImagesGroupBy {
-
   final String value;
 
   const UsageImagesGroupBy._(this.value);
 
-  factory UsageImagesGroupBy.fromJson(String value) => UsageImagesGroupBy._(value);
+  factory UsageImagesGroupBy.fromJson(String value) =>
+      UsageImagesGroupBy._(value);
 
   static const projectId = UsageImagesGroupBy._('project_id');
   static const userId = UsageImagesGroupBy._('user_id');
@@ -43,16 +46,18 @@ final class UsageImagesGroupBy {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UsageImagesGroupBy && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UsageImagesGroupBy && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class UsageImagesSiz {
-
   final String value;
 
   const UsageImagesSiz._(this.value);
@@ -67,21 +72,24 @@ final class UsageImagesSiz {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UsageImagesSiz && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UsageImagesSiz && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class UsageImagesSource {
-
   final String value;
 
   const UsageImagesSource._(this.value);
 
-  factory UsageImagesSource.fromJson(String value) => UsageImagesSource._(value);
+  factory UsageImagesSource.fromJson(String value) =>
+      UsageImagesSource._(value);
 
   static const imageGeneration = UsageImagesSource._('image.generation');
   static const imageEdit = UsageImagesSource._('image.edit');
@@ -89,10 +97,13 @@ final class UsageImagesSource {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UsageImagesSource && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UsageImagesSource && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

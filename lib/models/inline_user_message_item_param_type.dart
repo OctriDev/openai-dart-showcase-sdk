@@ -10,14 +10,17 @@ enum UserMessageItemParamType {
 
   static UserMessageItemParamType fromJson(String value) {
     switch (value) {
-      case 'message': return UserMessageItemParamType.message;
-      default: throw ArgumentError('Unknown UserMessageItemParamType: $value');
+      case 'message':
+        return UserMessageItemParamType.message;
+      default:
+        throw ArgumentError('Unknown UserMessageItemParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case UserMessageItemParamType.message: return 'message';
+      case UserMessageItemParamType.message:
+        return 'message';
     }
   }
 
@@ -31,14 +34,17 @@ enum UserMessageQuotedTextType {
 
   static UserMessageQuotedTextType fromJson(String value) {
     switch (value) {
-      case 'quoted_text': return UserMessageQuotedTextType.quotedText;
-      default: throw ArgumentError('Unknown UserMessageQuotedTextType: $value');
+      case 'quoted_text':
+        return UserMessageQuotedTextType.quotedText;
+      default:
+        throw ArgumentError('Unknown UserMessageQuotedTextType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case UserMessageQuotedTextType.quotedText: return 'quoted_text';
+      case UserMessageQuotedTextType.quotedText:
+        return 'quoted_text';
     }
   }
 
@@ -48,28 +54,30 @@ enum UserMessageQuotedTextType {
 
 /// Always `user.role`.
 final class UserRoleAssignmentObject {
-
   final String value;
 
   const UserRoleAssignmentObject._(this.value);
 
-  factory UserRoleAssignmentObject.fromJson(String value) => UserRoleAssignmentObject._(value);
+  factory UserRoleAssignmentObject.fromJson(String value) =>
+      UserRoleAssignmentObject._(value);
 
   static const userRole = UserRoleAssignmentObject._('user.role');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UserRoleAssignmentObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UserRoleAssignmentObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Must be set to `server_vad` to enable manual chunking using server side VAD.
 final class VadConfigType {
-
   final String value;
 
   const VadConfigType._(this.value);
@@ -80,28 +88,38 @@ final class VadConfigType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is VadConfigType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is VadConfigType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the object. Always `environment_variable`.
 enum VaultCredentialAuthResourceEnvironmentVariableType {
   environmentVariable;
 
-  static VaultCredentialAuthResourceEnvironmentVariableType fromJson(String value) {
+  static VaultCredentialAuthResourceEnvironmentVariableType fromJson(
+      String value) {
     switch (value) {
-      case 'environment_variable': return VaultCredentialAuthResourceEnvironmentVariableType.environmentVariable;
-      default: throw ArgumentError('Unknown VaultCredentialAuthResourceEnvironmentVariableType: $value');
+      case 'environment_variable':
+        return VaultCredentialAuthResourceEnvironmentVariableType
+            .environmentVariable;
+      default:
+        throw ArgumentError(
+            'Unknown VaultCredentialAuthResourceEnvironmentVariableType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case VaultCredentialAuthResourceEnvironmentVariableType.environmentVariable: return 'environment_variable';
+      case VaultCredentialAuthResourceEnvironmentVariableType
+            .environmentVariable:
+        return 'environment_variable';
     }
   }
 
@@ -115,14 +133,18 @@ enum VaultCredentialAuthResourceMcpOauthType {
 
   static VaultCredentialAuthResourceMcpOauthType fromJson(String value) {
     switch (value) {
-      case 'mcp_oauth': return VaultCredentialAuthResourceMcpOauthType.mcpOauth;
-      default: throw ArgumentError('Unknown VaultCredentialAuthResourceMcpOauthType: $value');
+      case 'mcp_oauth':
+        return VaultCredentialAuthResourceMcpOauthType.mcpOauth;
+      default:
+        throw ArgumentError(
+            'Unknown VaultCredentialAuthResourceMcpOauthType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case VaultCredentialAuthResourceMcpOauthType.mcpOauth: return 'mcp_oauth';
+      case VaultCredentialAuthResourceMcpOauthType.mcpOauth:
+        return 'mcp_oauth';
     }
   }
 
@@ -136,14 +158,18 @@ enum VaultCredentialAuthResourceStaticBearerType {
 
   static VaultCredentialAuthResourceStaticBearerType fromJson(String value) {
     switch (value) {
-      case 'static_bearer': return VaultCredentialAuthResourceStaticBearerType.staticBearer;
-      default: throw ArgumentError('Unknown VaultCredentialAuthResourceStaticBearerType: $value');
+      case 'static_bearer':
+        return VaultCredentialAuthResourceStaticBearerType.staticBearer;
+      default:
+        throw ArgumentError(
+            'Unknown VaultCredentialAuthResourceStaticBearerType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case VaultCredentialAuthResourceStaticBearerType.staticBearer: return 'static_bearer';
+      case VaultCredentialAuthResourceStaticBearerType.staticBearer:
+        return 'static_bearer';
     }
   }
 
@@ -153,23 +179,26 @@ enum VaultCredentialAuthResourceStaticBearerType {
 
 /// The object type, which is always `list`.
 final class VaultCredentialListResourceObject {
-
   final String value;
 
   const VaultCredentialListResourceObject._(this.value);
 
-  factory VaultCredentialListResourceObject.fromJson(String value) => VaultCredentialListResourceObject._(value);
+  factory VaultCredentialListResourceObject.fromJson(String value) =>
+      VaultCredentialListResourceObject._(value);
 
   static const list = VaultCredentialListResourceObject._('list');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is VaultCredentialListResourceObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is VaultCredentialListResourceObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the object. Always `limited`.
@@ -178,14 +207,18 @@ enum VaultCredentialNetworkingParamLimitedType {
 
   static VaultCredentialNetworkingParamLimitedType fromJson(String value) {
     switch (value) {
-      case 'limited': return VaultCredentialNetworkingParamLimitedType.limited;
-      default: throw ArgumentError('Unknown VaultCredentialNetworkingParamLimitedType: $value');
+      case 'limited':
+        return VaultCredentialNetworkingParamLimitedType.limited;
+      default:
+        throw ArgumentError(
+            'Unknown VaultCredentialNetworkingParamLimitedType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case VaultCredentialNetworkingParamLimitedType.limited: return 'limited';
+      case VaultCredentialNetworkingParamLimitedType.limited:
+        return 'limited';
     }
   }
 
@@ -199,14 +232,18 @@ enum VaultCredentialNetworkingParamUnrestrictedType {
 
   static VaultCredentialNetworkingParamUnrestrictedType fromJson(String value) {
     switch (value) {
-      case 'unrestricted': return VaultCredentialNetworkingParamUnrestrictedType.unrestricted;
-      default: throw ArgumentError('Unknown VaultCredentialNetworkingParamUnrestrictedType: $value');
+      case 'unrestricted':
+        return VaultCredentialNetworkingParamUnrestrictedType.unrestricted;
+      default:
+        throw ArgumentError(
+            'Unknown VaultCredentialNetworkingParamUnrestrictedType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case VaultCredentialNetworkingParamUnrestrictedType.unrestricted: return 'unrestricted';
+      case VaultCredentialNetworkingParamUnrestrictedType.unrestricted:
+        return 'unrestricted';
     }
   }
 
@@ -220,14 +257,18 @@ enum VaultCredentialNetworkingResourceLimitedType {
 
   static VaultCredentialNetworkingResourceLimitedType fromJson(String value) {
     switch (value) {
-      case 'limited': return VaultCredentialNetworkingResourceLimitedType.limited;
-      default: throw ArgumentError('Unknown VaultCredentialNetworkingResourceLimitedType: $value');
+      case 'limited':
+        return VaultCredentialNetworkingResourceLimitedType.limited;
+      default:
+        throw ArgumentError(
+            'Unknown VaultCredentialNetworkingResourceLimitedType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case VaultCredentialNetworkingResourceLimitedType.limited: return 'limited';
+      case VaultCredentialNetworkingResourceLimitedType.limited:
+        return 'limited';
     }
   }
 
@@ -239,16 +280,21 @@ enum VaultCredentialNetworkingResourceLimitedType {
 enum VaultCredentialNetworkingResourceUnrestrictedType {
   unrestricted;
 
-  static VaultCredentialNetworkingResourceUnrestrictedType fromJson(String value) {
+  static VaultCredentialNetworkingResourceUnrestrictedType fromJson(
+      String value) {
     switch (value) {
-      case 'unrestricted': return VaultCredentialNetworkingResourceUnrestrictedType.unrestricted;
-      default: throw ArgumentError('Unknown VaultCredentialNetworkingResourceUnrestrictedType: $value');
+      case 'unrestricted':
+        return VaultCredentialNetworkingResourceUnrestrictedType.unrestricted;
+      default:
+        throw ArgumentError(
+            'Unknown VaultCredentialNetworkingResourceUnrestrictedType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case VaultCredentialNetworkingResourceUnrestrictedType.unrestricted: return 'unrestricted';
+      case VaultCredentialNetworkingResourceUnrestrictedType.unrestricted:
+        return 'unrestricted';
     }
   }
 
@@ -258,21 +304,25 @@ enum VaultCredentialNetworkingResourceUnrestrictedType {
 
 /// The object type. Always `vault.credential`.
 final class VaultCredentialResourceObject {
-
   final String value;
 
   const VaultCredentialResourceObject._(this.value);
 
-  factory VaultCredentialResourceObject.fromJson(String value) => VaultCredentialResourceObject._(value);
+  factory VaultCredentialResourceObject.fromJson(String value) =>
+      VaultCredentialResourceObject._(value);
 
-  static const vaultCredential = VaultCredentialResourceObject._('vault.credential');
+  static const vaultCredential =
+      VaultCredentialResourceObject._('vault.credential');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is VaultCredentialResourceObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is VaultCredentialResourceObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

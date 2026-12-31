@@ -9,15 +9,20 @@ part of 'responses_beta_web.dart';
 class BetaWebSearchToolCall implements SdkJsonModel {
   /// The agent that produced this item.
   final BetaAgentTag? agent;
+
   /// The unique ID of the web search tool call.
   final String id;
+
   /// The type of the web search tool call. Always `web_search_call`.
   final BetaWebSearchToolCallType type;
+
   /// The status of the web search tool call.
   final BetaWebSearchCallStatus status;
+
   /// An object describing the specific action taken in this web search call.
   /// Includes details on how the model used the web (search, open_page, find_in_page).
   final BetaWebSearchToolCallAction? action;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -44,36 +49,56 @@ class BetaWebSearchToolCall implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? status = sdkOmittedValue,
     Object? action = sdkOmittedValue,
-  }) => BetaWebSearchToolCall(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as BetaAgentTag?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaWebSearchToolCallType,
-    status: identical(status, sdkOmittedValue) ? this.status : status as BetaWebSearchCallStatus,
-    action: identical(action, sdkOmittedValue) ? this.action : action as BetaWebSearchToolCallAction?,
-    clear: clear,
-  );
+  }) =>
+      BetaWebSearchToolCall(
+        agent: identical(agent, sdkOmittedValue)
+            ? this.agent
+            : agent as BetaAgentTag?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaWebSearchToolCallType,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as BetaWebSearchCallStatus,
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as BetaWebSearchToolCallAction?,
+        clear: clear,
+      );
 
-  factory BetaWebSearchToolCall.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaWebSearchToolCall(
-    agent: json['agent'] != null ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>) : null,
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    type: sdkRequired<BetaWebSearchToolCallType>(
-      json['type'] != null ? BetaWebSearchToolCallType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    status: sdkRequired<BetaWebSearchCallStatus>(
-      json['status'] != null ? BetaWebSearchCallStatus.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    action: json['action'] != null ? BetaWebSearchToolCallAction.fromJson(json['action']) : null,
-  ), json);
+  factory BetaWebSearchToolCall.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaWebSearchToolCall(
+            agent: json['agent'] != null
+                ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>)
+                : null,
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            type: sdkRequired<BetaWebSearchToolCallType>(
+              json['type'] != null
+                  ? BetaWebSearchToolCallType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            status: sdkRequired<BetaWebSearchCallStatus>(
+              json['status'] != null
+                  ? BetaWebSearchCallStatus.fromJson(json['status'] as String)
+                  : null,
+              'status',
+            ),
+            action: json['action'] != null
+                ? BetaWebSearchToolCallAction.fromJson(json['action'])
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'agent'}),
-    if (agent case final value?) 'agent': value.toJson(),
-    'id': id,
-    'type': type.toJson(),
-    'status': status.toJson(),
-    if (action case final value?) 'action': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'agent'}),
+        if (agent case final value?) 'agent': value.toJson(),
+        'id': id,
+        'type': type.toJson(),
+        'status': status.toJson(),
+        if (action case final value?) 'action': value.toJson(),
+      };
 }

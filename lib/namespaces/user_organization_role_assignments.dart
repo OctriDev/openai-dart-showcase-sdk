@@ -5,7 +5,9 @@ part of '../open_ai.dart';
 
 class UserOrganizationRoleAssignmentsNamespace {
   final ClientConfig _config;
-  UserOrganizationRoleAssignmentsNamespace(ClientConfig config) : _config = config;
+  UserOrganizationRoleAssignmentsNamespace(ClientConfig config)
+      : _config = config;
+
   /// Lists the organization roles assigned to a user within the organization.
   Future<RoleListResource> listUserRoleAssignments(
       {required String userId,
@@ -31,7 +33,8 @@ class UserOrganizationRoleAssignmentsNamespace {
     ListUserRoleAssignmentsOrder? order,
     RequestOptions? requestOptions,
   }) async* {
-    yield* user_organization_role_assignments_methods.listUserRoleAssignmentsPaginated(
+    yield* user_organization_role_assignments_methods
+        .listUserRoleAssignmentsPaginated(
       _config,
       userId: userId,
       limit: limit,
@@ -79,5 +82,4 @@ class UserOrganizationRoleAssignmentsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

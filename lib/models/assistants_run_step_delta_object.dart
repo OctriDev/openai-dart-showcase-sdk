@@ -11,37 +11,49 @@ class RunStepDeltaObjectDelta implements SdkJsonModel {
 
   const RunStepDeltaObjectDelta({this.stepDetails});
 
-  RunStepDeltaObjectDelta Function({RunStepDeltaObjectDeltaStepDetails? stepDetails}) get copyWith => _copyWith;
+  RunStepDeltaObjectDelta Function(
+          {RunStepDeltaObjectDeltaStepDetails? stepDetails})
+      get copyWith => _copyWith;
 
-  RunStepDeltaObjectDelta _copyWith({Object? stepDetails = sdkOmittedValue}) => RunStepDeltaObjectDelta(
-    stepDetails: identical(
-      stepDetails,
-      sdkOmittedValue,
-    ) ? this.stepDetails : stepDetails as RunStepDeltaObjectDeltaStepDetails?,
-  );
+  RunStepDeltaObjectDelta _copyWith({Object? stepDetails = sdkOmittedValue}) =>
+      RunStepDeltaObjectDelta(
+        stepDetails: identical(
+          stepDetails,
+          sdkOmittedValue,
+        )
+            ? this.stepDetails
+            : stepDetails as RunStepDeltaObjectDeltaStepDetails?,
+      );
 
-  factory RunStepDeltaObjectDelta.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RunStepDeltaObjectDelta(
-    stepDetails: json['step_details'] != null
-      ? RunStepDeltaObjectDeltaStepDetails.fromJson(json['step_details'])
-      : null,
-  ), json);
+  factory RunStepDeltaObjectDelta.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RunStepDeltaObjectDelta(
+            stepDetails: json['step_details'] != null
+                ? RunStepDeltaObjectDeltaStepDetails.fromJson(
+                    json['step_details'])
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (stepDetails case final value?) 'step_details': value.toJson(),
-  };
+        if (stepDetails case final value?) 'step_details': value.toJson(),
+      };
 }
 
 /// Represents a run step delta i.e. any changed fields on a run step during streaming.
 class RunStepDeltaObject implements SdkJsonModel {
   /// The identifier of the run step, which can be referenced in API endpoints.
   final String id;
+
   /// The object type, which is always `thread.run.step.delta`.
   final RunStepDeltaObjectObject object;
+
   /// The delta containing the fields that have changed on the run step.
   final RunStepDeltaObjectDelta delta;
 
-  const RunStepDeltaObject({required this.id, required this.object, required this.delta});
+  const RunStepDeltaObject(
+      {required this.id, required this.object, required this.delta});
 
   RunStepDeltaObject Function({
     String id,
@@ -53,28 +65,41 @@ class RunStepDeltaObject implements SdkJsonModel {
     Object? id = sdkOmittedValue,
     Object? object = sdkOmittedValue,
     Object? delta = sdkOmittedValue,
-  }) => RunStepDeltaObject(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    object: identical(object, sdkOmittedValue) ? this.object : object as RunStepDeltaObjectObject,
-    delta: identical(delta, sdkOmittedValue) ? this.delta : delta as RunStepDeltaObjectDelta,
-  );
+  }) =>
+      RunStepDeltaObject(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as RunStepDeltaObjectObject,
+        delta: identical(delta, sdkOmittedValue)
+            ? this.delta
+            : delta as RunStepDeltaObjectDelta,
+      );
 
-  factory RunStepDeltaObject.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RunStepDeltaObject(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    object: sdkRequired<RunStepDeltaObjectObject>(
-      json['object'] != null ? RunStepDeltaObjectObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    delta: sdkRequired<RunStepDeltaObjectDelta>(
-      json['delta'] != null ? RunStepDeltaObjectDelta.fromJson(json['delta'] as Map<String, dynamic>) : null,
-      'delta',
-    ),
-  ), json);
+  factory RunStepDeltaObject.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RunStepDeltaObject(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            object: sdkRequired<RunStepDeltaObjectObject>(
+              json['object'] != null
+                  ? RunStepDeltaObjectObject.fromJson(json['object'] as String)
+                  : null,
+              'object',
+            ),
+            delta: sdkRequired<RunStepDeltaObjectDelta>(
+              json['delta'] != null
+                  ? RunStepDeltaObjectDelta.fromJson(
+                      json['delta'] as Map<String, dynamic>)
+                  : null,
+              'delta',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'object': object.toJson(),
-    'delta': delta.toJson(),
-  };
+        'id': id,
+        'object': object.toJson(),
+        'delta': delta.toJson(),
+      };
 }

@@ -8,12 +8,16 @@ part of 'projects.dart';
 class ProjectServiceAccount implements SdkJsonModel {
   /// The object type, which is always `organization.project.service_account`
   final ProjectServiceAccountObject object;
+
   /// The identifier, which can be referenced in API endpoints
   final String id;
+
   /// The name of the service account
   final String name;
+
   /// `owner`, `member`, or `none`
   final ProjectServiceAccountRole role;
+
   /// The Unix timestamp (in seconds) of when the service account was created
   final int createdAt;
 
@@ -39,34 +43,50 @@ class ProjectServiceAccount implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? role = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
-  }) => ProjectServiceAccount(
-    object: identical(object, sdkOmittedValue) ? this.object : object as ProjectServiceAccountObject,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    role: identical(role, sdkOmittedValue) ? this.role : role as ProjectServiceAccountRole,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int,
-  );
+  }) =>
+      ProjectServiceAccount(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as ProjectServiceAccountObject,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        role: identical(role, sdkOmittedValue)
+            ? this.role
+            : role as ProjectServiceAccountRole,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int,
+      );
 
-  factory ProjectServiceAccount.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ProjectServiceAccount(
-    object: sdkRequired<ProjectServiceAccountObject>(
-      json['object'] != null ? ProjectServiceAccountObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    role: sdkRequired<ProjectServiceAccountRole>(
-      json['role'] != null ? ProjectServiceAccountRole.fromJson(json['role'] as String) : null,
-      'role',
-    ),
-    createdAt: sdkRequired<int>((json['created_at'] as num?)?.toInt(), 'created_at'),
-  ), json);
+  factory ProjectServiceAccount.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ProjectServiceAccount(
+            object: sdkRequired<ProjectServiceAccountObject>(
+              json['object'] != null
+                  ? ProjectServiceAccountObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            role: sdkRequired<ProjectServiceAccountRole>(
+              json['role'] != null
+                  ? ProjectServiceAccountRole.fromJson(json['role'] as String)
+                  : null,
+              'role',
+            ),
+            createdAt: sdkRequired<int>(
+                (json['created_at'] as num?)?.toInt(), 'created_at'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'id': id,
-    'name': name,
-    'role': role.toJson(),
-    'created_at': createdAt,
-  };
+        'object': object.toJson(),
+        'id': id,
+        'name': name,
+        'role': role.toJson(),
+        'created_at': createdAt,
+      };
 }

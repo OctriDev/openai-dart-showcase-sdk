@@ -8,20 +8,28 @@ part of 'projects.dart';
 class ProjectRateLimit implements SdkJsonModel {
   /// The object type, which is always `project.rate_limit`
   final ProjectRateLimitObject object;
+
   /// The identifier, which can be referenced in API endpoints.
   final String id;
+
   /// The model this rate limit applies to.
   final String model;
+
   /// The maximum requests per minute.
   final int maxRequestsPer1Minute;
+
   /// The maximum tokens per minute.
   final int maxTokensPer1Minute;
+
   /// The maximum images per minute. Only present for relevant models.
   final int? maxImagesPer1Minute;
+
   /// The maximum audio megabytes per minute. Only present for relevant models.
   final int? maxAudioMegabytesPer1Minute;
+
   /// The maximum requests per day. Only present for relevant models.
   final int? maxRequestsPer1Day;
+
   /// The maximum batch input tokens per day. Only present for relevant models.
   final int? batch1DayMaxInputTokens;
 
@@ -59,67 +67,95 @@ class ProjectRateLimit implements SdkJsonModel {
     Object? maxAudioMegabytesPer1Minute = sdkOmittedValue,
     Object? maxRequestsPer1Day = sdkOmittedValue,
     Object? batch1DayMaxInputTokens = sdkOmittedValue,
-  }) => ProjectRateLimit(
-    object: identical(object, sdkOmittedValue) ? this.object : object as ProjectRateLimitObject,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    model: identical(model, sdkOmittedValue) ? this.model : model as String,
-    maxRequestsPer1Minute: identical(
-      maxRequestsPer1Minute,
-      sdkOmittedValue,
-    ) ? this.maxRequestsPer1Minute : maxRequestsPer1Minute as int,
-    maxTokensPer1Minute: identical(
-      maxTokensPer1Minute,
-      sdkOmittedValue,
-    ) ? this.maxTokensPer1Minute : maxTokensPer1Minute as int,
-    maxImagesPer1Minute: identical(
-      maxImagesPer1Minute,
-      sdkOmittedValue,
-    ) ? this.maxImagesPer1Minute : maxImagesPer1Minute as int?,
-    maxAudioMegabytesPer1Minute: identical(
-      maxAudioMegabytesPer1Minute,
-      sdkOmittedValue,
-    ) ? this.maxAudioMegabytesPer1Minute : maxAudioMegabytesPer1Minute as int?,
-    maxRequestsPer1Day: identical(
-      maxRequestsPer1Day,
-      sdkOmittedValue,
-    ) ? this.maxRequestsPer1Day : maxRequestsPer1Day as int?,
-    batch1DayMaxInputTokens: identical(
-      batch1DayMaxInputTokens,
-      sdkOmittedValue,
-    ) ? this.batch1DayMaxInputTokens : batch1DayMaxInputTokens as int?,
-  );
+  }) =>
+      ProjectRateLimit(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as ProjectRateLimitObject,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        model: identical(model, sdkOmittedValue) ? this.model : model as String,
+        maxRequestsPer1Minute: identical(
+          maxRequestsPer1Minute,
+          sdkOmittedValue,
+        )
+            ? this.maxRequestsPer1Minute
+            : maxRequestsPer1Minute as int,
+        maxTokensPer1Minute: identical(
+          maxTokensPer1Minute,
+          sdkOmittedValue,
+        )
+            ? this.maxTokensPer1Minute
+            : maxTokensPer1Minute as int,
+        maxImagesPer1Minute: identical(
+          maxImagesPer1Minute,
+          sdkOmittedValue,
+        )
+            ? this.maxImagesPer1Minute
+            : maxImagesPer1Minute as int?,
+        maxAudioMegabytesPer1Minute: identical(
+          maxAudioMegabytesPer1Minute,
+          sdkOmittedValue,
+        )
+            ? this.maxAudioMegabytesPer1Minute
+            : maxAudioMegabytesPer1Minute as int?,
+        maxRequestsPer1Day: identical(
+          maxRequestsPer1Day,
+          sdkOmittedValue,
+        )
+            ? this.maxRequestsPer1Day
+            : maxRequestsPer1Day as int?,
+        batch1DayMaxInputTokens: identical(
+          batch1DayMaxInputTokens,
+          sdkOmittedValue,
+        )
+            ? this.batch1DayMaxInputTokens
+            : batch1DayMaxInputTokens as int?,
+      );
 
-  factory ProjectRateLimit.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ProjectRateLimit(
-    object: sdkRequired<ProjectRateLimitObject>(
-      json['object'] != null ? ProjectRateLimitObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    model: sdkRequired<String>(json['model'] as String?, 'model'),
-    maxRequestsPer1Minute: sdkRequired<int>(
-      (json['max_requests_per_1_minute'] as num?)?.toInt(),
-      'max_requests_per_1_minute',
-    ),
-    maxTokensPer1Minute: sdkRequired<int>(
-      (json['max_tokens_per_1_minute'] as num?)?.toInt(),
-      'max_tokens_per_1_minute',
-    ),
-    maxImagesPer1Minute: (json['max_images_per_1_minute'] as num?)?.toInt(),
-    maxAudioMegabytesPer1Minute: (json['max_audio_megabytes_per_1_minute'] as num?)?.toInt(),
-    maxRequestsPer1Day: (json['max_requests_per_1_day'] as num?)?.toInt(),
-    batch1DayMaxInputTokens: (json['batch_1_day_max_input_tokens'] as num?)?.toInt(),
-  ), json);
+  factory ProjectRateLimit.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ProjectRateLimit(
+            object: sdkRequired<ProjectRateLimitObject>(
+              json['object'] != null
+                  ? ProjectRateLimitObject.fromJson(json['object'] as String)
+                  : null,
+              'object',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            model: sdkRequired<String>(json['model'] as String?, 'model'),
+            maxRequestsPer1Minute: sdkRequired<int>(
+              (json['max_requests_per_1_minute'] as num?)?.toInt(),
+              'max_requests_per_1_minute',
+            ),
+            maxTokensPer1Minute: sdkRequired<int>(
+              (json['max_tokens_per_1_minute'] as num?)?.toInt(),
+              'max_tokens_per_1_minute',
+            ),
+            maxImagesPer1Minute:
+                (json['max_images_per_1_minute'] as num?)?.toInt(),
+            maxAudioMegabytesPer1Minute:
+                (json['max_audio_megabytes_per_1_minute'] as num?)?.toInt(),
+            maxRequestsPer1Day:
+                (json['max_requests_per_1_day'] as num?)?.toInt(),
+            batch1DayMaxInputTokens:
+                (json['batch_1_day_max_input_tokens'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'id': id,
-    'model': model,
-    'max_requests_per_1_minute': maxRequestsPer1Minute,
-    'max_tokens_per_1_minute': maxTokensPer1Minute,
-    if (maxImagesPer1Minute case final value?) 'max_images_per_1_minute': value,
-    if (maxAudioMegabytesPer1Minute case final value?) 'max_audio_megabytes_per_1_minute': value,
-    if (maxRequestsPer1Day case final value?) 'max_requests_per_1_day': value,
-    if (batch1DayMaxInputTokens case final value?) 'batch_1_day_max_input_tokens': value,
-  };
+        'object': object.toJson(),
+        'id': id,
+        'model': model,
+        'max_requests_per_1_minute': maxRequestsPer1Minute,
+        'max_tokens_per_1_minute': maxTokensPer1Minute,
+        if (maxImagesPer1Minute case final value?)
+          'max_images_per_1_minute': value,
+        if (maxAudioMegabytesPer1Minute case final value?)
+          'max_audio_megabytes_per_1_minute': value,
+        if (maxRequestsPer1Day case final value?)
+          'max_requests_per_1_day': value,
+        if (batch1DayMaxInputTokens case final value?)
+          'batch_1_day_max_input_tokens': value,
+      };
 }

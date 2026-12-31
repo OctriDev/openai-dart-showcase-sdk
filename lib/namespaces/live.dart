@@ -6,6 +6,7 @@ part of '../open_ai.dart';
 class LiveNamespace {
   final ClientConfig _config;
   LiveNamespace(ClientConfig config) : _config = config;
+
   /// Create a Live WebRTC session or place an outbound SIP call. Start with the [Live prompting
   /// guide](https://developers.openai.com/api/docs/guides/live-prompting) for session configuration and [Telephony and
   /// SIP](https://developers.openai.com/api/docs/guides/voice-sip?api=live#place-an-outbound-call) for trunk setup and
@@ -20,7 +21,8 @@ class LiveNamespace {
       {required LiveMediaSessionCreateParams session,
       required LiveSessionCreateRequestTransportRequest transport,
       RequestOptions? requestOptions}) async {
-    return live_methods.createLive(_config, session: session, transport: transport, requestOptions: requestOptions);
+    return live_methods.createLive(_config,
+        session: session, transport: transport, requestOptions: requestOptions);
   }
 
   /// Accept an incoming SIP call. Supply session with type live, the model, and startup configuration. Before accepting
@@ -61,7 +63,8 @@ class LiveNamespace {
   /// End a SIP call identified by session_id.
   Future<void> hangupSession(
       {required String sessionId, RequestOptions? requestOptions}) async {
-    return live_methods.hangupLiveSession(_config, sessionId: sessionId, requestOptions: requestOptions);
+    return live_methods.hangupLiveSession(_config,
+        sessionId: sessionId, requestOptions: requestOptions);
   }
 
   /// Transfer a SIP call to another destination. Supply a nonblank target_uri for the SIP Refer-To header.
@@ -97,7 +100,7 @@ class LiveNamespace {
   /// Get Live session content
   Future<List<int>> downloadRecording(
       {required String sessionId, RequestOptions? requestOptions}) async {
-    return live_methods.downloadLiveRecording(_config, sessionId: sessionId, requestOptions: requestOptions);
+    return live_methods.downloadLiveRecording(_config,
+        sessionId: sessionId, requestOptions: requestOptions);
   }
-
 }

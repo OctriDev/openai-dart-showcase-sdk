@@ -11,26 +11,34 @@ class BetaFunctionShellCallOutputTimeoutOutcome implements SdkJsonModel {
 
   const BetaFunctionShellCallOutputTimeoutOutcome({required this.type});
 
-  BetaFunctionShellCallOutputTimeoutOutcome Function({
-    BetaFunctionShellCallOutputTimeoutOutcomeType type
-  }) get copyWith => _copyWith;
+  BetaFunctionShellCallOutputTimeoutOutcome Function(
+          {BetaFunctionShellCallOutputTimeoutOutcomeType type})
+      get copyWith => _copyWith;
 
   BetaFunctionShellCallOutputTimeoutOutcome _copyWith(
-    {Object? type = sdkOmittedValue}
-  ) => BetaFunctionShellCallOutputTimeoutOutcome(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaFunctionShellCallOutputTimeoutOutcomeType,
-  );
+          {Object? type = sdkOmittedValue}) =>
+      BetaFunctionShellCallOutputTimeoutOutcome(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaFunctionShellCallOutputTimeoutOutcomeType,
+      );
 
-  factory BetaFunctionShellCallOutputTimeoutOutcome.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaFunctionShellCallOutputTimeoutOutcome(
-    type: sdkRequired<BetaFunctionShellCallOutputTimeoutOutcomeType>(
-      json['type'] != null ? BetaFunctionShellCallOutputTimeoutOutcomeType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaFunctionShellCallOutputTimeoutOutcome.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaFunctionShellCallOutputTimeoutOutcome(
+            type: sdkRequired<BetaFunctionShellCallOutputTimeoutOutcomeType>(
+              json['type'] != null
+                  ? BetaFunctionShellCallOutputTimeoutOutcomeType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

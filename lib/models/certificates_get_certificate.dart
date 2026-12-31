@@ -5,21 +5,24 @@ part of 'certificates.dart';
 
 // certificates domain models
 final class GetCertificateInclude {
-
   final String value;
 
   const GetCertificateInclude._(this.value);
 
-  factory GetCertificateInclude.fromJson(String value) => GetCertificateInclude._(value);
+  factory GetCertificateInclude.fromJson(String value) =>
+      GetCertificateInclude._(value);
 
   static const content = GetCertificateInclude._('content');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is GetCertificateInclude && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is GetCertificateInclude && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

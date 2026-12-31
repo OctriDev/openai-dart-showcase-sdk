@@ -8,43 +8,59 @@ part of 'inline.dart';
 /// models](https://developers.openai.com/api/reference/resources/models/methods/list) API to see all of your available
 /// models, or see our [Model overview](https://developers.openai.com/api/docs/models) for descriptions of them.
 final class ModifyAssistantRequestModel {
-
   final String value;
 
   const ModifyAssistantRequestModel._(this.value);
 
-  factory ModifyAssistantRequestModel.fromJson(String value) => ModifyAssistantRequestModel._(value);
+  factory ModifyAssistantRequestModel.fromJson(String value) =>
+      ModifyAssistantRequestModel._(value);
 
   static const gpt5 = ModifyAssistantRequestModel._('gpt-5');
   static const gpt5Mini = ModifyAssistantRequestModel._('gpt-5-mini');
   static const gpt5Nano = ModifyAssistantRequestModel._('gpt-5-nano');
   static const gpt520250807 = ModifyAssistantRequestModel._('gpt-5-2025-08-07');
-  static const gpt5Mini20250807 = ModifyAssistantRequestModel._('gpt-5-mini-2025-08-07');
-  static const gpt5Nano20250807 = ModifyAssistantRequestModel._('gpt-5-nano-2025-08-07');
+  static const gpt5Mini20250807 =
+      ModifyAssistantRequestModel._('gpt-5-mini-2025-08-07');
+  static const gpt5Nano20250807 =
+      ModifyAssistantRequestModel._('gpt-5-nano-2025-08-07');
   static const gpt41 = ModifyAssistantRequestModel._('gpt-4.1');
   static const gpt41Mini = ModifyAssistantRequestModel._('gpt-4.1-mini');
   static const gpt41Nano = ModifyAssistantRequestModel._('gpt-4.1-nano');
-  static const gpt4120250414 = ModifyAssistantRequestModel._('gpt-4.1-2025-04-14');
-  static const gpt41Mini20250414 = ModifyAssistantRequestModel._('gpt-4.1-mini-2025-04-14');
-  static const gpt41Nano20250414 = ModifyAssistantRequestModel._('gpt-4.1-nano-2025-04-14');
+  static const gpt4120250414 =
+      ModifyAssistantRequestModel._('gpt-4.1-2025-04-14');
+  static const gpt41Mini20250414 =
+      ModifyAssistantRequestModel._('gpt-4.1-mini-2025-04-14');
+  static const gpt41Nano20250414 =
+      ModifyAssistantRequestModel._('gpt-4.1-nano-2025-04-14');
   static const o3Mini = ModifyAssistantRequestModel._('o3-mini');
-  static const o3Mini20250131 = ModifyAssistantRequestModel._('o3-mini-2025-01-31');
+  static const o3Mini20250131 =
+      ModifyAssistantRequestModel._('o3-mini-2025-01-31');
   static const o1 = ModifyAssistantRequestModel._('o1');
   static const o120241217 = ModifyAssistantRequestModel._('o1-2024-12-17');
   static const gpt4o = ModifyAssistantRequestModel._('gpt-4o');
-  static const gpt4o20241120 = ModifyAssistantRequestModel._('gpt-4o-2024-11-20');
-  static const gpt4o20240806 = ModifyAssistantRequestModel._('gpt-4o-2024-08-06');
-  static const gpt4o20240513 = ModifyAssistantRequestModel._('gpt-4o-2024-05-13');
+  static const gpt4o20241120 =
+      ModifyAssistantRequestModel._('gpt-4o-2024-11-20');
+  static const gpt4o20240806 =
+      ModifyAssistantRequestModel._('gpt-4o-2024-08-06');
+  static const gpt4o20240513 =
+      ModifyAssistantRequestModel._('gpt-4o-2024-05-13');
   static const gpt4oMini = ModifyAssistantRequestModel._('gpt-4o-mini');
-  static const gpt4oMini20240718 = ModifyAssistantRequestModel._('gpt-4o-mini-2024-07-18');
+  static const gpt4oMini20240718 =
+      ModifyAssistantRequestModel._('gpt-4o-mini-2024-07-18');
   static const gpt45Preview = ModifyAssistantRequestModel._('gpt-4.5-preview');
-  static const gpt45Preview20250227 = ModifyAssistantRequestModel._('gpt-4.5-preview-2025-02-27');
+  static const gpt45Preview20250227 =
+      ModifyAssistantRequestModel._('gpt-4.5-preview-2025-02-27');
   static const gpt4Turbo = ModifyAssistantRequestModel._('gpt-4-turbo');
-  static const gpt4Turbo20240409 = ModifyAssistantRequestModel._('gpt-4-turbo-2024-04-09');
-  static const gpt40125Preview = ModifyAssistantRequestModel._('gpt-4-0125-preview');
-  static const gpt4TurboPreview = ModifyAssistantRequestModel._('gpt-4-turbo-preview');
-  static const gpt41106Preview = ModifyAssistantRequestModel._('gpt-4-1106-preview');
-  static const gpt4VisionPreview = ModifyAssistantRequestModel._('gpt-4-vision-preview');
+  static const gpt4Turbo20240409 =
+      ModifyAssistantRequestModel._('gpt-4-turbo-2024-04-09');
+  static const gpt40125Preview =
+      ModifyAssistantRequestModel._('gpt-4-0125-preview');
+  static const gpt4TurboPreview =
+      ModifyAssistantRequestModel._('gpt-4-turbo-preview');
+  static const gpt41106Preview =
+      ModifyAssistantRequestModel._('gpt-4-1106-preview');
+  static const gpt4VisionPreview =
+      ModifyAssistantRequestModel._('gpt-4-vision-preview');
   static const gpt4 = ModifyAssistantRequestModel._('gpt-4');
   static const gpt40314 = ModifyAssistantRequestModel._('gpt-4-0314');
   static const gpt40613 = ModifyAssistantRequestModel._('gpt-4-0613');
@@ -52,20 +68,28 @@ final class ModifyAssistantRequestModel {
   static const gpt432k0314 = ModifyAssistantRequestModel._('gpt-4-32k-0314');
   static const gpt432k0613 = ModifyAssistantRequestModel._('gpt-4-32k-0613');
   static const gpt35Turbo = ModifyAssistantRequestModel._('gpt-3.5-turbo');
-  static const gpt35Turbo16k = ModifyAssistantRequestModel._('gpt-3.5-turbo-16k');
-  static const gpt35Turbo0613 = ModifyAssistantRequestModel._('gpt-3.5-turbo-0613');
-  static const gpt35Turbo1106 = ModifyAssistantRequestModel._('gpt-3.5-turbo-1106');
-  static const gpt35Turbo0125 = ModifyAssistantRequestModel._('gpt-3.5-turbo-0125');
-  static const gpt35Turbo16k0613 = ModifyAssistantRequestModel._('gpt-3.5-turbo-16k-0613');
+  static const gpt35Turbo16k =
+      ModifyAssistantRequestModel._('gpt-3.5-turbo-16k');
+  static const gpt35Turbo0613 =
+      ModifyAssistantRequestModel._('gpt-3.5-turbo-0613');
+  static const gpt35Turbo1106 =
+      ModifyAssistantRequestModel._('gpt-3.5-turbo-1106');
+  static const gpt35Turbo0125 =
+      ModifyAssistantRequestModel._('gpt-3.5-turbo-0125');
+  static const gpt35Turbo16k0613 =
+      ModifyAssistantRequestModel._('gpt-3.5-turbo-16k-0613');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ModifyAssistantRequestModel && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ModifyAssistantRequestModel && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Specifies the event type. For a move action, this property is always set to `move`.
@@ -74,14 +98,17 @@ enum MoveParamType {
 
   static MoveParamType fromJson(String value) {
     switch (value) {
-      case 'move': return MoveParamType.move;
-      default: throw ArgumentError('Unknown MoveParamType: $value');
+      case 'move':
+        return MoveParamType.move;
+      default:
+        throw ArgumentError('Unknown MoveParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case MoveParamType.move: return 'move';
+      case MoveParamType.move:
+        return 'move';
     }
   }
 
@@ -95,14 +122,17 @@ enum NamespaceToolParamType {
 
   static NamespaceToolParamType fromJson(String value) {
     switch (value) {
-      case 'namespace': return NamespaceToolParamType.namespace;
-      default: throw ArgumentError('Unknown NamespaceToolParamType: $value');
+      case 'namespace':
+        return NamespaceToolParamType.namespace;
+      default:
+        throw ArgumentError('Unknown NamespaceToolParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case NamespaceToolParamType.namespace: return 'namespace';
+      case NamespaceToolParamType.namespace:
+        return 'namespace';
     }
   }
 
@@ -116,14 +146,18 @@ enum OciExternalStorageProviderParamsType {
 
   static OciExternalStorageProviderParamsType fromJson(String value) {
     switch (value) {
-      case 'oci': return OciExternalStorageProviderParamsType.oci;
-      default: throw ArgumentError('Unknown OciExternalStorageProviderParamsType: $value');
+      case 'oci':
+        return OciExternalStorageProviderParamsType.oci;
+      default:
+        throw ArgumentError(
+            'Unknown OciExternalStorageProviderParamsType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case OciExternalStorageProviderParamsType.oci: return 'oci';
+      case OciExternalStorageProviderParamsType.oci:
+        return 'oci';
     }
   }
 
@@ -137,14 +171,18 @@ enum OciExternalStorageProviderResponseType {
 
   static OciExternalStorageProviderResponseType fromJson(String value) {
     switch (value) {
-      case 'oci': return OciExternalStorageProviderResponseType.oci;
-      default: throw ArgumentError('Unknown OciExternalStorageProviderResponseType: $value');
+      case 'oci':
+        return OciExternalStorageProviderResponseType.oci;
+      default:
+        throw ArgumentError(
+            'Unknown OciExternalStorageProviderResponseType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case OciExternalStorageProviderResponseType.oci: return 'oci';
+      case OciExternalStorageProviderResponseType.oci:
+        return 'oci';
     }
   }
 
@@ -154,7 +192,6 @@ enum OciExternalStorageProviderResponseType {
 
 /// The object type, which is always `file`.
 final class OpenAIFileObject {
-
   final String value;
 
   const OpenAIFileObject._(this.value);
@@ -165,23 +202,26 @@ final class OpenAIFileObject {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is OpenAIFileObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is OpenAIFileObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The intended purpose of the file. Supported values are `assistants`, `assistants_output`, `batch`, `batch_output`,
 /// `fine-tune`, `fine-tune-results`, `vision`, and `user_data`.
 final class OpenAIFilePurpose {
-
   final String value;
 
   const OpenAIFilePurpose._(this.value);
 
-  factory OpenAIFilePurpose.fromJson(String value) => OpenAIFilePurpose._(value);
+  factory OpenAIFilePurpose.fromJson(String value) =>
+      OpenAIFilePurpose._(value);
 
   static const assistants = OpenAIFilePurpose._('assistants');
   static const assistantsOutput = OpenAIFilePurpose._('assistants_output');
@@ -194,17 +234,19 @@ final class OpenAIFilePurpose {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is OpenAIFilePurpose && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is OpenAIFilePurpose && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Deprecated. The current status of the file, which can be either `uploaded`, `processed`, or `error`.
 final class OpenAIFileStatus {
-
   final String value;
 
   const OpenAIFileStatus._(this.value);
@@ -217,79 +259,94 @@ final class OpenAIFileStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is OpenAIFileStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is OpenAIFileStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The object type, which is always `organization.certificate`.
 final class OrganizationCertificateObject {
-
   final String value;
 
   const OrganizationCertificateObject._(this.value);
 
-  factory OrganizationCertificateObject.fromJson(String value) => OrganizationCertificateObject._(value);
+  factory OrganizationCertificateObject.fromJson(String value) =>
+      OrganizationCertificateObject._(value);
 
-  static const organizationCertificate = OrganizationCertificateObject._('organization.certificate');
+  static const organizationCertificate =
+      OrganizationCertificateObject._('organization.certificate');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is OrganizationCertificateObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is OrganizationCertificateObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The organization certificate activation result type.
 final class OrganizationCertificateActivationResponseObject {
-
   final String value;
 
   const OrganizationCertificateActivationResponseObject._(this.value);
 
-  factory OrganizationCertificateActivationResponseObject.fromJson(String value) =>
-    OrganizationCertificateActivationResponseObject._(value);
+  factory OrganizationCertificateActivationResponseObject.fromJson(
+          String value) =>
+      OrganizationCertificateActivationResponseObject._(value);
 
   static const organizationCertificateActivation =
-    OrganizationCertificateActivationResponseObject._('organization.certificate.activation');
+      OrganizationCertificateActivationResponseObject._(
+          'organization.certificate.activation');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is OrganizationCertificateActivationResponseObject && other.value == value;
+  bool operator ==(Object other) =>
+      other is OrganizationCertificateActivationResponseObject &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The organization certificate deactivation result type.
 final class OrganizationCertificateDeactivationResponseObject {
-
   final String value;
 
   const OrganizationCertificateDeactivationResponseObject._(this.value);
 
-  factory OrganizationCertificateDeactivationResponseObject.fromJson(String value) =>
-    OrganizationCertificateDeactivationResponseObject._(value);
+  factory OrganizationCertificateDeactivationResponseObject.fromJson(
+          String value) =>
+      OrganizationCertificateDeactivationResponseObject._(value);
 
   static const organizationCertificateDeactivation =
-    OrganizationCertificateDeactivationResponseObject._('organization.certificate.deactivation');
+      OrganizationCertificateDeactivationResponseObject._(
+          'organization.certificate.deactivation');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is OrganizationCertificateDeactivationResponseObject && other.value == value;
+  bool operator ==(Object other) =>
+      other is OrganizationCertificateDeactivationResponseObject &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

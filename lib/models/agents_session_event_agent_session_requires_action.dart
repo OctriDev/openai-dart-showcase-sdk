@@ -8,12 +8,15 @@ part of 'agents_session_event.dart';
 class SessionEventAgentSessionRequiresAction implements SdkJsonModel {
   /// The type of the object. Always `agent.session.requires_action`.
   final SessionEventAgentSessionRequiresActionType type;
+
   /// The unique ID of the event.
   final String eventId;
+
   /// The session and its current required actions.
   final SessionResource session;
 
-  const SessionEventAgentSessionRequiresAction({required this.type, required this.eventId, required this.session});
+  const SessionEventAgentSessionRequiresAction(
+      {required this.type, required this.eventId, required this.session});
 
   SessionEventAgentSessionRequiresAction Function({
     SessionEventAgentSessionRequiresActionType type,
@@ -25,29 +28,46 @@ class SessionEventAgentSessionRequiresAction implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? eventId = sdkOmittedValue,
     Object? session = sdkOmittedValue,
-  }) => SessionEventAgentSessionRequiresAction(
-    type: identical(type, sdkOmittedValue) ? this.type : type as SessionEventAgentSessionRequiresActionType,
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String,
-    session: identical(session, sdkOmittedValue) ? this.session : session as SessionResource,
-  );
+  }) =>
+      SessionEventAgentSessionRequiresAction(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as SessionEventAgentSessionRequiresActionType,
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String,
+        session: identical(session, sdkOmittedValue)
+            ? this.session
+            : session as SessionResource,
+      );
 
-  factory SessionEventAgentSessionRequiresAction.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SessionEventAgentSessionRequiresAction(
-    type: sdkRequired<SessionEventAgentSessionRequiresActionType>(
-      json['type'] != null ? SessionEventAgentSessionRequiresActionType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    eventId: sdkRequired<String>(json['event_id'] as String?, 'event_id'),
-    session: sdkRequired<SessionResource>(
-      json['session'] != null ? SessionResource.fromJson(json['session'] as Map<String, dynamic>) : null,
-      'session',
-    ),
-  ), json);
+  factory SessionEventAgentSessionRequiresAction.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SessionEventAgentSessionRequiresAction(
+            type: sdkRequired<SessionEventAgentSessionRequiresActionType>(
+              json['type'] != null
+                  ? SessionEventAgentSessionRequiresActionType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            eventId:
+                sdkRequired<String>(json['event_id'] as String?, 'event_id'),
+            session: sdkRequired<SessionResource>(
+              json['session'] != null
+                  ? SessionResource.fromJson(
+                      json['session'] as Map<String, dynamic>)
+                  : null,
+              'session',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'event_id': eventId,
-    'session': session.toJson(),
-  };
+        'type': type.toJson(),
+        'event_id': eventId,
+        'session': session.toJson(),
+      };
 }

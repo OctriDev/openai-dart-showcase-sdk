@@ -6,6 +6,7 @@ part of '../open_ai.dart';
 class DecisionsNamespace {
   final ClientConfig _config;
   DecisionsNamespace(ClientConfig config) : _config = config;
+
   /// Use this endpoint to quickly answer classification or scoring questions about some input. You can ask multiple
   /// questions in one request.
   Future<DecisionResponse> create(
@@ -27,5 +28,4 @@ class DecisionsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

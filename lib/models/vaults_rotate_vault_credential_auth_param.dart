@@ -10,14 +10,19 @@ sealed class RotateVaultCredentialAuthParam extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = RotateVaultCredentialAuthParamMcpOauth.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RotateVaultCredentialAuthParamMcpOauthModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RotateVaultCredentialAuthParamMcpOauthModel(value);
+        }
       } catch (_) {}
       try {
         final value = RotateVaultCredentialAuthParamStaticBearer.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RotateVaultCredentialAuthParamStaticBearerModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RotateVaultCredentialAuthParamStaticBearerModel(value);
+        }
       } catch (_) {}
       try {
-        final value = RotateVaultCredentialAuthParamEnvironmentVariable.fromJson(json);
+        final value =
+            RotateVaultCredentialAuthParamEnvironmentVariable.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
           return RotateVaultCredentialAuthParamEnvironmentVariableModel(value);
         }
@@ -25,54 +30,64 @@ sealed class RotateVaultCredentialAuthParam extends SdkUnion {
     }
     try {
       return RotateVaultCredentialAuthParamMcpOauthModel(
-        RotateVaultCredentialAuthParamMcpOauth.fromJson(json as Map<String, dynamic>)
-      );
+          RotateVaultCredentialAuthParamMcpOauth.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return RotateVaultCredentialAuthParamStaticBearerModel(
-        RotateVaultCredentialAuthParamStaticBearer.fromJson(json as Map<String, dynamic>)
-      );
+          RotateVaultCredentialAuthParamStaticBearer.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return RotateVaultCredentialAuthParamEnvironmentVariableModel(
-        RotateVaultCredentialAuthParamEnvironmentVariable.fromJson(json as Map<String, dynamic>)
-      );
+          RotateVaultCredentialAuthParamEnvironmentVariable.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "mcp_oauth",
-        "static_bearer",
-        "environment_variable",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "mcp_oauth",
+          "static_bearer",
+          "environment_variable",
+        }.contains(json["type"])) {
       return UnknownRotateVaultCredentialAuthParam(json);
     }
-    throw FormatException("No variant matched for RotateVaultCredentialAuthParam");
+    throw FormatException(
+        "No variant matched for RotateVaultCredentialAuthParam");
   }
 }
 
-final class RotateVaultCredentialAuthParamMcpOauthModel extends RotateVaultCredentialAuthParam {
+final class RotateVaultCredentialAuthParamMcpOauthModel
+    extends RotateVaultCredentialAuthParam {
   final RotateVaultCredentialAuthParamMcpOauth value;
   const RotateVaultCredentialAuthParamMcpOauthModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RotateVaultCredentialAuthParamStaticBearerModel extends RotateVaultCredentialAuthParam {
+final class RotateVaultCredentialAuthParamStaticBearerModel
+    extends RotateVaultCredentialAuthParam {
   final RotateVaultCredentialAuthParamStaticBearer value;
   const RotateVaultCredentialAuthParamStaticBearerModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RotateVaultCredentialAuthParamEnvironmentVariableModel extends RotateVaultCredentialAuthParam {
+final class RotateVaultCredentialAuthParamEnvironmentVariableModel
+    extends RotateVaultCredentialAuthParam {
   final RotateVaultCredentialAuthParamEnvironmentVariable value;
   const RotateVaultCredentialAuthParamEnvironmentVariableModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [RotateVaultCredentialAuthParam] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownRotateVaultCredentialAuthParam extends RotateVaultCredentialAuthParam {
+final class UnknownRotateVaultCredentialAuthParam
+    extends RotateVaultCredentialAuthParam {
   final Map<String, dynamic> raw;
   const UnknownRotateVaultCredentialAuthParam(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

@@ -9,22 +9,30 @@ part of 'responses_beta_computer.dart';
 class BetaComputerToolCall implements SdkJsonModel {
   /// The agent that produced this item.
   final BetaAgentTag? agent;
+
   /// The type of the computer call. Always `computer_call`.
   final BetaComputerToolCallType type;
+
   /// The unique ID of the computer call.
   final String id;
+
   /// An identifier used when responding to the tool call with output.
   final String callId;
+
   /// Optional API value serialized in the `action` wire field.
   final BetaComputerAction? action;
+
   /// Flattened batched actions for `computer_use`. Each action includes an
   /// `type` discriminator and action-specific fields.
   final List<BetaComputerAction>? actions;
+
   /// The pending safety checks for the computer call.
   final List<BetaComputerCallSafetyCheckParam> pendingSafetyChecks;
+
   /// The status of the item. One of `in_progress`, `completed`, or
   /// `incomplete`. Populated when items are returned via API.
   final BetaComputerToolCallStatus status;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -60,53 +68,85 @@ class BetaComputerToolCall implements SdkJsonModel {
     Object? actions = sdkOmittedValue,
     Object? pendingSafetyChecks = sdkOmittedValue,
     Object? status = sdkOmittedValue,
-  }) => BetaComputerToolCall(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as BetaAgentTag?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaComputerToolCallType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    callId: identical(callId, sdkOmittedValue) ? this.callId : callId as String,
-    action: identical(action, sdkOmittedValue) ? this.action : action as BetaComputerAction?,
-    actions: identical(actions, sdkOmittedValue) ? this.actions : actions as List<BetaComputerAction>?,
-    pendingSafetyChecks: identical(
-      pendingSafetyChecks,
-      sdkOmittedValue,
-    ) ? this.pendingSafetyChecks : pendingSafetyChecks as List<BetaComputerCallSafetyCheckParam>,
-    status: identical(status, sdkOmittedValue) ? this.status : status as BetaComputerToolCallStatus,
-    clear: clear,
-  );
+  }) =>
+      BetaComputerToolCall(
+        agent: identical(agent, sdkOmittedValue)
+            ? this.agent
+            : agent as BetaAgentTag?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaComputerToolCallType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        callId:
+            identical(callId, sdkOmittedValue) ? this.callId : callId as String,
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as BetaComputerAction?,
+        actions: identical(actions, sdkOmittedValue)
+            ? this.actions
+            : actions as List<BetaComputerAction>?,
+        pendingSafetyChecks: identical(
+          pendingSafetyChecks,
+          sdkOmittedValue,
+        )
+            ? this.pendingSafetyChecks
+            : pendingSafetyChecks as List<BetaComputerCallSafetyCheckParam>,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as BetaComputerToolCallStatus,
+        clear: clear,
+      );
 
-  factory BetaComputerToolCall.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaComputerToolCall(
-    agent: json['agent'] != null ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>) : null,
-    type: sdkRequired<BetaComputerToolCallType>(
-      json['type'] != null ? BetaComputerToolCallType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    callId: sdkRequired<String>(json['call_id'] as String?, 'call_id'),
-    action: json['action'] != null ? BetaComputerAction.fromJson(json['action']) : null,
-    actions: (json['actions'] as List?)?.map((e) => BetaComputerAction.fromJson(e)).toList(),
-    pendingSafetyChecks: sdkRequired<List<BetaComputerCallSafetyCheckParam>>(
-      (json['pending_safety_checks'] as List?)?.map(
-        (e) => BetaComputerCallSafetyCheckParam.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'pending_safety_checks',
-    ),
-    status: sdkRequired<BetaComputerToolCallStatus>(
-      json['status'] != null ? BetaComputerToolCallStatus.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-  ), json);
+  factory BetaComputerToolCall.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaComputerToolCall(
+            agent: json['agent'] != null
+                ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>)
+                : null,
+            type: sdkRequired<BetaComputerToolCallType>(
+              json['type'] != null
+                  ? BetaComputerToolCallType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            callId: sdkRequired<String>(json['call_id'] as String?, 'call_id'),
+            action: json['action'] != null
+                ? BetaComputerAction.fromJson(json['action'])
+                : null,
+            actions: (json['actions'] as List?)
+                ?.map((e) => BetaComputerAction.fromJson(e))
+                .toList(),
+            pendingSafetyChecks:
+                sdkRequired<List<BetaComputerCallSafetyCheckParam>>(
+              (json['pending_safety_checks'] as List?)
+                  ?.map((e) => BetaComputerCallSafetyCheckParam.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'pending_safety_checks',
+            ),
+            status: sdkRequired<BetaComputerToolCallStatus>(
+              json['status'] != null
+                  ? BetaComputerToolCallStatus.fromJson(
+                      json['status'] as String)
+                  : null,
+              'status',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'agent'}),
-    if (agent case final value?) 'agent': value.toJson(),
-    'type': type.toJson(),
-    'id': id,
-    'call_id': callId,
-    if (action case final value?) 'action': value.toJson(),
-    if (actions case final value?) 'actions': value.map((item) => item.toJson()).toList(),
-    'pending_safety_checks': pendingSafetyChecks.map((item) => item.toJson()).toList(),
-    'status': status.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'agent'}),
+        if (agent case final value?) 'agent': value.toJson(),
+        'type': type.toJson(),
+        'id': id,
+        'call_id': callId,
+        if (action case final value?) 'action': value.toJson(),
+        if (actions case final value?)
+          'actions': value.map((item) => item.toJson()).toList(),
+        'pending_safety_checks':
+            pendingSafetyChecks.map((item) => item.toJson()).toList(),
+        'status': status.toJson(),
+      };
 }

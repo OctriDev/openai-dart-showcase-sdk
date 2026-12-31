@@ -5,49 +5,54 @@ part of 'evals_get.dart';
 
 // evals_get domain models
 final class GetEvalRunOutputItemsOrder {
-
   final String value;
 
   const GetEvalRunOutputItemsOrder._(this.value);
 
-  factory GetEvalRunOutputItemsOrder.fromJson(String value) => GetEvalRunOutputItemsOrder._(value);
+  factory GetEvalRunOutputItemsOrder.fromJson(String value) =>
+      GetEvalRunOutputItemsOrder._(value);
 
   static const asc = GetEvalRunOutputItemsOrder._('asc');
   static const desc = GetEvalRunOutputItemsOrder._('desc');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is GetEvalRunOutputItemsOrder && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is GetEvalRunOutputItemsOrder && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class GetEvalRunOutputItemsStatus {
-
   final String value;
 
   const GetEvalRunOutputItemsStatus._(this.value);
 
-  factory GetEvalRunOutputItemsStatus.fromJson(String value) => GetEvalRunOutputItemsStatus._(value);
+  factory GetEvalRunOutputItemsStatus.fromJson(String value) =>
+      GetEvalRunOutputItemsStatus._(value);
 
   static const fail = GetEvalRunOutputItemsStatus._('fail');
   static const pass = GetEvalRunOutputItemsStatus._('pass');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is GetEvalRunOutputItemsStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is GetEvalRunOutputItemsStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class GetEvalRunsOrder {
-
   final String value;
 
   const GetEvalRunsOrder._(this.value);
@@ -59,21 +64,24 @@ final class GetEvalRunsOrder {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is GetEvalRunsOrder && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is GetEvalRunsOrder && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class GetEvalRunsStatus {
-
   final String value;
 
   const GetEvalRunsStatus._(this.value);
 
-  factory GetEvalRunsStatus.fromJson(String value) => GetEvalRunsStatus._(value);
+  factory GetEvalRunsStatus.fromJson(String value) =>
+      GetEvalRunsStatus._(value);
 
   static const queued = GetEvalRunsStatus._('queued');
   static const inProgress = GetEvalRunsStatus._('in_progress');
@@ -83,10 +91,13 @@ final class GetEvalRunsStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is GetEvalRunsStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is GetEvalRunsStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

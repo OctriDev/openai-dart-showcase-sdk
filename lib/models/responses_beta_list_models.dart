@@ -5,42 +5,49 @@ part of 'responses_beta_list.dart';
 
 // responses_beta_list domain models
 final class BetaListInputItemsOpenaiBeta {
-
   final String value;
 
   const BetaListInputItemsOpenaiBeta._(this.value);
 
-  factory BetaListInputItemsOpenaiBeta.fromJson(String value) => BetaListInputItemsOpenaiBeta._(value);
+  factory BetaListInputItemsOpenaiBeta.fromJson(String value) =>
+      BetaListInputItemsOpenaiBeta._(value);
 
-  static const responsesMultiAgentV1 = BetaListInputItemsOpenaiBeta._('responses_multi_agent=v1');
+  static const responsesMultiAgentV1 =
+      BetaListInputItemsOpenaiBeta._('responses_multi_agent=v1');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaListInputItemsOpenaiBeta && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaListInputItemsOpenaiBeta && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class BetaListInputItemsOrder {
-
   final String value;
 
   const BetaListInputItemsOrder._(this.value);
 
-  factory BetaListInputItemsOrder.fromJson(String value) => BetaListInputItemsOrder._(value);
+  factory BetaListInputItemsOrder.fromJson(String value) =>
+      BetaListInputItemsOrder._(value);
 
   static const asc = BetaListInputItemsOrder._('asc');
   static const desc = BetaListInputItemsOrder._('desc');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaListInputItemsOrder && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaListInputItemsOrder && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

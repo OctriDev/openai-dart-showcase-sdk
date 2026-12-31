@@ -7,7 +7,10 @@ part of 'responses_beta.dart';
 sealed class BetaVerbosity extends SdkUnion {
   const BetaVerbosity();
   factory BetaVerbosity.fromJson(Object? json) {
-    try { return BetaVerbosityPresetModel(BetaVerbosityPreset.fromJson(json as String)); } catch (_) {}
+    try {
+      return BetaVerbosityPresetModel(
+          BetaVerbosityPreset.fromJson(json as String));
+    } catch (_) {}
     throw FormatException("No variant matched for BetaVerbosity");
   }
 }
@@ -15,5 +18,6 @@ sealed class BetaVerbosity extends SdkUnion {
 final class BetaVerbosityPresetModel extends BetaVerbosity {
   final BetaVerbosityPreset value;
   const BetaVerbosityPresetModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

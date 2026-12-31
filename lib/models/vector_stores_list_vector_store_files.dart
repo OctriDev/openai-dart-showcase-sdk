@@ -5,12 +5,12 @@ part of 'vector_stores.dart';
 
 // vector_stores domain models
 final class ListVectorStoreFilesFilter {
-
   final String value;
 
   const ListVectorStoreFilesFilter._(this.value);
 
-  factory ListVectorStoreFilesFilter.fromJson(String value) => ListVectorStoreFilesFilter._(value);
+  factory ListVectorStoreFilesFilter.fromJson(String value) =>
+      ListVectorStoreFilesFilter._(value);
 
   static const inProgress = ListVectorStoreFilesFilter._('in_progress');
   static const completed = ListVectorStoreFilesFilter._('completed');
@@ -19,31 +19,37 @@ final class ListVectorStoreFilesFilter {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ListVectorStoreFilesFilter && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ListVectorStoreFilesFilter && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class ListVectorStoreFilesOrder {
-
   final String value;
 
   const ListVectorStoreFilesOrder._(this.value);
 
-  factory ListVectorStoreFilesOrder.fromJson(String value) => ListVectorStoreFilesOrder._(value);
+  factory ListVectorStoreFilesOrder.fromJson(String value) =>
+      ListVectorStoreFilesOrder._(value);
 
   static const asc = ListVectorStoreFilesOrder._('asc');
   static const desc = ListVectorStoreFilesOrder._('desc');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ListVectorStoreFilesOrder && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ListVectorStoreFilesOrder && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

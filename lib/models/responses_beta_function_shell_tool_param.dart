@@ -8,14 +8,21 @@ part of 'responses_beta_function.dart';
 class BetaFunctionShellToolParam implements SdkJsonModel {
   /// The type of the shell tool. Always `shell`.
   final BetaFunctionShellToolParamType type;
+
   /// Optional API value serialized in the `environment` wire field.
   final BetaFunctionShellToolParamEnvironment? environment;
+
   /// The tool invocation context(s).
   final List<BetaCallableToolAllowedCaller>? allowedCallers;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const BetaFunctionShellToolParam({required this.type, this.environment, this.allowedCallers, this.clear = const {}});
+  const BetaFunctionShellToolParam(
+      {required this.type,
+      this.environment,
+      this.allowedCallers,
+      this.clear = const {}});
 
   BetaFunctionShellToolParam Function({
     BetaFunctionShellToolParamType type,
@@ -27,37 +34,53 @@ class BetaFunctionShellToolParam implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? environment = sdkOmittedValue,
     Object? allowedCallers = sdkOmittedValue,
-  }) => BetaFunctionShellToolParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaFunctionShellToolParamType,
-    environment: identical(
-      environment,
-      sdkOmittedValue,
-    ) ? this.environment : environment as BetaFunctionShellToolParamEnvironment?,
-    allowedCallers: identical(
-      allowedCallers,
-      sdkOmittedValue,
-    ) ? this.allowedCallers : allowedCallers as List<BetaCallableToolAllowedCaller>?,
-    clear: clear,
-  );
+  }) =>
+      BetaFunctionShellToolParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaFunctionShellToolParamType,
+        environment: identical(
+          environment,
+          sdkOmittedValue,
+        )
+            ? this.environment
+            : environment as BetaFunctionShellToolParamEnvironment?,
+        allowedCallers: identical(
+          allowedCallers,
+          sdkOmittedValue,
+        )
+            ? this.allowedCallers
+            : allowedCallers as List<BetaCallableToolAllowedCaller>?,
+        clear: clear,
+      );
 
-  factory BetaFunctionShellToolParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaFunctionShellToolParam(
-    type: sdkRequired<BetaFunctionShellToolParamType>(
-      json['type'] != null ? BetaFunctionShellToolParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    environment: json['environment'] != null
-      ? BetaFunctionShellToolParamEnvironment.fromJson(json['environment'])
-      : null,
-    allowedCallers: (json['allowed_callers'] as List?)?.map(
-      (e) => BetaCallableToolAllowedCaller.fromJson(e as String)
-    ).toList(),
-  ), json);
+  factory BetaFunctionShellToolParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaFunctionShellToolParam(
+            type: sdkRequired<BetaFunctionShellToolParamType>(
+              json['type'] != null
+                  ? BetaFunctionShellToolParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            environment: json['environment'] != null
+                ? BetaFunctionShellToolParamEnvironment.fromJson(
+                    json['environment'])
+                : null,
+            allowedCallers: (json['allowed_callers'] as List?)
+                ?.map(
+                    (e) => BetaCallableToolAllowedCaller.fromJson(e as String))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'environment', 'allowed_callers'}),
-    'type': type.toJson(),
-    if (environment case final value?) 'environment': value.toJson(),
-    if (allowedCallers case final value?) 'allowed_callers': value.map((item) => item.toJson()).toList(),
-  };
+        ...sdkClearedFields(clear, const {'environment', 'allowed_callers'}),
+        'type': type.toJson(),
+        if (environment case final value?) 'environment': value.toJson(),
+        if (allowedCallers case final value?)
+          'allowed_callers': value.map((item) => item.toJson()).toList(),
+      };
 }

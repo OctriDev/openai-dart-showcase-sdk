@@ -12,26 +12,35 @@ class VaultCredentialNetworkingResourceUnrestricted implements SdkJsonModel {
 
   const VaultCredentialNetworkingResourceUnrestricted({required this.type});
 
-  VaultCredentialNetworkingResourceUnrestricted Function({
-    VaultCredentialNetworkingResourceUnrestrictedType type
-  }) get copyWith => _copyWith;
+  VaultCredentialNetworkingResourceUnrestricted Function(
+          {VaultCredentialNetworkingResourceUnrestrictedType type})
+      get copyWith => _copyWith;
 
   VaultCredentialNetworkingResourceUnrestricted _copyWith(
-    {Object? type = sdkOmittedValue}
-  ) => VaultCredentialNetworkingResourceUnrestricted(
-    type: identical(type, sdkOmittedValue) ? this.type : type as VaultCredentialNetworkingResourceUnrestrictedType,
-  );
+          {Object? type = sdkOmittedValue}) =>
+      VaultCredentialNetworkingResourceUnrestricted(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as VaultCredentialNetworkingResourceUnrestrictedType,
+      );
 
-  factory VaultCredentialNetworkingResourceUnrestricted.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(VaultCredentialNetworkingResourceUnrestricted(
-    type: sdkRequired<VaultCredentialNetworkingResourceUnrestrictedType>(
-      json['type'] != null ? VaultCredentialNetworkingResourceUnrestrictedType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory VaultCredentialNetworkingResourceUnrestricted.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          VaultCredentialNetworkingResourceUnrestricted(
+            type:
+                sdkRequired<VaultCredentialNetworkingResourceUnrestrictedType>(
+              json['type'] != null
+                  ? VaultCredentialNetworkingResourceUnrestrictedType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

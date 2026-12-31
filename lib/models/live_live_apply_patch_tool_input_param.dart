@@ -11,22 +11,31 @@ class LiveApplyPatchToolInputParam implements SdkJsonModel {
 
   const LiveApplyPatchToolInputParam({required this.type});
 
-  LiveApplyPatchToolInputParam Function({LiveApplyPatchToolInputParamType type}) get copyWith => _copyWith;
+  LiveApplyPatchToolInputParam Function({LiveApplyPatchToolInputParamType type})
+      get copyWith => _copyWith;
 
-  LiveApplyPatchToolInputParam _copyWith({Object? type = sdkOmittedValue}) => LiveApplyPatchToolInputParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveApplyPatchToolInputParamType,
-  );
+  LiveApplyPatchToolInputParam _copyWith({Object? type = sdkOmittedValue}) =>
+      LiveApplyPatchToolInputParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveApplyPatchToolInputParamType,
+      );
 
   factory LiveApplyPatchToolInputParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(LiveApplyPatchToolInputParam(
-    type: sdkRequired<LiveApplyPatchToolInputParamType>(
-      json['type'] != null ? LiveApplyPatchToolInputParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          LiveApplyPatchToolInputParam(
+            type: sdkRequired<LiveApplyPatchToolInputParamType>(
+              json['type'] != null
+                  ? LiveApplyPatchToolInputParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

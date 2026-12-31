@@ -8,14 +8,18 @@ part of 'responses_input.dart';
 class InputMessageResource implements SdkJsonModel {
   /// The type of the message input. Always set to `message`.
   final InputMessageType type;
+
   /// The role of the message input. One of `user`, `system`, or `developer`.
   final InputMessageRole role;
+
   /// The status of item. One of `in_progress`, `completed`, or
   /// `incomplete`. Populated when items are returned via API.
   final InputMessageStatus? status;
+
   /// A list of one or many input items to the model, containing different content
   /// types.
   final List<InputContent> content;
+
   /// The unique ID of the message input.
   final String id;
 
@@ -41,46 +45,71 @@ class InputMessageResource implements SdkJsonModel {
     Object? status = sdkOmittedValue,
     Object? content = sdkOmittedValue,
     Object? id = sdkOmittedValue,
-  }) => InputMessageResource(
-    type: identical(type, sdkOmittedValue) ? this.type : type as InputMessageType,
-    role: identical(role, sdkOmittedValue) ? this.role : role as InputMessageRole,
-    status: identical(status, sdkOmittedValue) ? this.status : status as InputMessageStatus?,
-    content: identical(content, sdkOmittedValue) ? this.content : content as List<InputContent>,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-  );
+  }) =>
+      InputMessageResource(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as InputMessageType,
+        role: identical(role, sdkOmittedValue)
+            ? this.role
+            : role as InputMessageRole,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as InputMessageStatus?,
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as List<InputContent>,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+      );
 
-  factory InputMessageResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(InputMessageResource(
-    type: sdkRequired<InputMessageType>(
-      json['type'] != null ? InputMessageType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    role: sdkRequired<InputMessageRole>(
-      json['role'] != null ? InputMessageRole.fromJson(json['role'] as String) : null,
-      'role',
-    ),
-    status: json['status'] != null ? InputMessageStatus.fromJson(json['status'] as String) : null,
-    content: sdkRequired<List<InputContent>>(
-      (json['content'] as List?)?.map((e) => InputContent.fromJson(e)).toList(),
-      'content',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-  ), json);
+  factory InputMessageResource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          InputMessageResource(
+            type: sdkRequired<InputMessageType>(
+              json['type'] != null
+                  ? InputMessageType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            role: sdkRequired<InputMessageRole>(
+              json['role'] != null
+                  ? InputMessageRole.fromJson(json['role'] as String)
+                  : null,
+              'role',
+            ),
+            status: json['status'] != null
+                ? InputMessageStatus.fromJson(json['status'] as String)
+                : null,
+            content: sdkRequired<List<InputContent>>(
+              (json['content'] as List?)
+                  ?.map((e) => InputContent.fromJson(e))
+                  .toList(),
+              'content',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'role': role.toJson(),
-    if (status case final value?) 'status': value.toJson(),
-    'content': content.map((item) => item.toJson()).toList(),
-    'id': id,
-  };
+        'type': type.toJson(),
+        'role': role.toJson(),
+        if (status case final value?) 'status': value.toJson(),
+        'content': content.map((item) => item.toJson()).toList(),
+        'id': id,
+      };
 }
 
 sealed class InputParam extends SdkUnion {
   const InputParam();
   factory InputParam.fromJson(Object? json) {
-    if (json is String) { return InputParamString(json); }
-    if (json is List) { return InputParamList(json.map((item) => InputItem.fromJson(item)).toList()); }
+    if (json is String) {
+      return InputParamString(json);
+    }
+    if (json is List) {
+      return InputParamList(
+          json.map((item) => InputItem.fromJson(item)).toList());
+    }
     throw FormatException("No variant matched for InputParam");
   }
 }
@@ -88,11 +117,13 @@ sealed class InputParam extends SdkUnion {
 final class InputParamString extends InputParam {
   final String value;
   const InputParamString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class InputParamList extends InputParam {
   final List<InputItem> value;
   const InputParamList(this.value);
-  @override Object? toJson() => value.map((item) => item.toJson()).toList();
+  @override
+  Object? toJson() => value.map((item) => item.toJson()).toList();
 }

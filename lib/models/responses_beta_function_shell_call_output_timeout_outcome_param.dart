@@ -11,26 +11,35 @@ class BetaFunctionShellCallOutputTimeoutOutcomeParam implements SdkJsonModel {
 
   const BetaFunctionShellCallOutputTimeoutOutcomeParam({required this.type});
 
-  BetaFunctionShellCallOutputTimeoutOutcomeParam Function({
-    BetaFunctionShellCallOutputTimeoutOutcomeParamType type
-  }) get copyWith => _copyWith;
+  BetaFunctionShellCallOutputTimeoutOutcomeParam Function(
+          {BetaFunctionShellCallOutputTimeoutOutcomeParamType type})
+      get copyWith => _copyWith;
 
   BetaFunctionShellCallOutputTimeoutOutcomeParam _copyWith(
-    {Object? type = sdkOmittedValue}
-  ) => BetaFunctionShellCallOutputTimeoutOutcomeParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaFunctionShellCallOutputTimeoutOutcomeParamType,
-  );
+          {Object? type = sdkOmittedValue}) =>
+      BetaFunctionShellCallOutputTimeoutOutcomeParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaFunctionShellCallOutputTimeoutOutcomeParamType,
+      );
 
-  factory BetaFunctionShellCallOutputTimeoutOutcomeParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaFunctionShellCallOutputTimeoutOutcomeParam(
-    type: sdkRequired<BetaFunctionShellCallOutputTimeoutOutcomeParamType>(
-      json['type'] != null ? BetaFunctionShellCallOutputTimeoutOutcomeParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaFunctionShellCallOutputTimeoutOutcomeParam.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaFunctionShellCallOutputTimeoutOutcomeParam(
+            type:
+                sdkRequired<BetaFunctionShellCallOutputTimeoutOutcomeParamType>(
+              json['type'] != null
+                  ? BetaFunctionShellCallOutputTimeoutOutcomeParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

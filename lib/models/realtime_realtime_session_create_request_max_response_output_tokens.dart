@@ -4,29 +4,37 @@
 part of 'realtime_realtime_session.dart';
 
 // realtime_realtime_session domain models
-sealed class RealtimeSessionCreateRequestMaxResponseOutputTokens extends SdkUnion {
+sealed class RealtimeSessionCreateRequestMaxResponseOutputTokens
+    extends SdkUnion {
   const RealtimeSessionCreateRequestMaxResponseOutputTokens();
-  factory RealtimeSessionCreateRequestMaxResponseOutputTokens.fromJson(Object? json) {
-    if (json is num) { return RealtimeSessionCreateRequestMaxResponseOutputTokensInt(json.toInt()); }
+  factory RealtimeSessionCreateRequestMaxResponseOutputTokens.fromJson(
+      Object? json) {
+    if (json is num) {
+      return RealtimeSessionCreateRequestMaxResponseOutputTokensInt(
+          json.toInt());
+    }
     try {
       return RealtimeSessionCreateRequestMaxResponseOutputTokensInfModel(
-        RealtimeSessionCreateRequestMaxResponseOutputTokensInf.fromJson(json as String)
-      );
+          RealtimeSessionCreateRequestMaxResponseOutputTokensInf.fromJson(
+              json as String));
     } catch (_) {}
-    throw FormatException("No variant matched for RealtimeSessionCreateRequestMaxResponseOutputTokens");
+    throw FormatException(
+        "No variant matched for RealtimeSessionCreateRequestMaxResponseOutputTokens");
   }
 }
 
 final class RealtimeSessionCreateRequestMaxResponseOutputTokensInt
-  extends RealtimeSessionCreateRequestMaxResponseOutputTokens {
+    extends RealtimeSessionCreateRequestMaxResponseOutputTokens {
   final int value;
   const RealtimeSessionCreateRequestMaxResponseOutputTokensInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class RealtimeSessionCreateRequestMaxResponseOutputTokensInfModel
-  extends RealtimeSessionCreateRequestMaxResponseOutputTokens {
+    extends RealtimeSessionCreateRequestMaxResponseOutputTokens {
   final RealtimeSessionCreateRequestMaxResponseOutputTokensInf value;
   const RealtimeSessionCreateRequestMaxResponseOutputTokensInfModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

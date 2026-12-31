@@ -5,36 +5,43 @@ part of 'spend_alerts.dart';
 
 // spend_alerts domain models
 final class ListOrganizationSpendAlertsOrder {
-
   final String value;
 
   const ListOrganizationSpendAlertsOrder._(this.value);
 
-  factory ListOrganizationSpendAlertsOrder.fromJson(String value) => ListOrganizationSpendAlertsOrder._(value);
+  factory ListOrganizationSpendAlertsOrder.fromJson(String value) =>
+      ListOrganizationSpendAlertsOrder._(value);
 
   static const asc = ListOrganizationSpendAlertsOrder._('asc');
   static const desc = ListOrganizationSpendAlertsOrder._('desc');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ListOrganizationSpendAlertsOrder && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ListOrganizationSpendAlertsOrder && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Paginated list of organization spend alerts.
 class OrganizationSpendAlertListResource implements SdkJsonModel {
   /// Always `list`.
   final OrganizationSpendAlertListResourceObject object;
+
   /// Spend alerts returned in the current page.
   final List<OrganizationSpendAlert> data;
+
   /// The ID of the first spend alert in this page.
   final String? firstId;
+
   /// The ID of the last spend alert in this page.
   final String? lastId;
+
   /// Whether more spend alerts are available when paginating.
   final bool hasMore;
 
@@ -60,35 +67,55 @@ class OrganizationSpendAlertListResource implements SdkJsonModel {
     Object? firstId = sdkOmittedValue,
     Object? lastId = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
-  }) => OrganizationSpendAlertListResource(
-    object: identical(object, sdkOmittedValue) ? this.object : object as OrganizationSpendAlertListResourceObject,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<OrganizationSpendAlert>,
-    firstId: identical(firstId, sdkOmittedValue) ? this.firstId : firstId as String?,
-    lastId: identical(lastId, sdkOmittedValue) ? this.lastId : lastId as String?,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool,
-  );
+  }) =>
+      OrganizationSpendAlertListResource(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as OrganizationSpendAlertListResourceObject,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<OrganizationSpendAlert>,
+        firstId: identical(firstId, sdkOmittedValue)
+            ? this.firstId
+            : firstId as String?,
+        lastId: identical(lastId, sdkOmittedValue)
+            ? this.lastId
+            : lastId as String?,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool,
+      );
 
-  factory OrganizationSpendAlertListResource.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(OrganizationSpendAlertListResource(
-    object: sdkRequired<OrganizationSpendAlertListResourceObject>(
-      json['object'] != null ? OrganizationSpendAlertListResourceObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    data: sdkRequired<List<OrganizationSpendAlert>>(
-      (json['data'] as List?)?.map((e) => OrganizationSpendAlert.fromJson(e as Map<String, dynamic>)).toList(),
-      'data',
-    ),
-    firstId: json['first_id'] as String?,
-    lastId: json['last_id'] as String?,
-    hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
-  ), json);
+  factory OrganizationSpendAlertListResource.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OrganizationSpendAlertListResource(
+            object: sdkRequired<OrganizationSpendAlertListResourceObject>(
+              json['object'] != null
+                  ? OrganizationSpendAlertListResourceObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            data: sdkRequired<List<OrganizationSpendAlert>>(
+              (json['data'] as List?)
+                  ?.map((e) => OrganizationSpendAlert.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'data',
+            ),
+            firstId: json['first_id'] as String?,
+            lastId: json['last_id'] as String?,
+            hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'data': data.map((item) => item.toJson()).toList(),
-    'first_id': firstId,
-    'last_id': lastId,
-    'has_more': hasMore,
-  };
+        'object': object.toJson(),
+        'data': data.map((item) => item.toJson()).toList(),
+        'first_id': firstId,
+        'last_id': lastId,
+        'has_more': hasMore,
+      };
 }

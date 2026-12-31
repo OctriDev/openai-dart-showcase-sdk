@@ -8,14 +8,19 @@ part of 'agents_computer.dart';
 class ComputerUseCallItemResource implements SdkJsonModel {
   /// The item type. Always `computer_use_call`.
   final ComputerUseCallItemResourceType type;
+
   /// The ID of the activity item.
   final String id;
+
   /// The ID of the turn that contains this item.
   final String turnId;
+
   /// A model-generated description of the activity, when available.
   final String? title;
+
   /// The execution status of the activity.
   final FunctionCallStatusResource status;
+
   /// The last screenshot emitted by the model. Null when screenshot inclusion is disabled or the call emitted no
   /// screenshot.
   final ComputerScreenshotResource? output;
@@ -45,37 +50,58 @@ class ComputerUseCallItemResource implements SdkJsonModel {
     Object? title = sdkOmittedValue,
     Object? status = sdkOmittedValue,
     Object? output = sdkOmittedValue,
-  }) => ComputerUseCallItemResource(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ComputerUseCallItemResourceType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    turnId: identical(turnId, sdkOmittedValue) ? this.turnId : turnId as String,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as FunctionCallStatusResource,
-    output: identical(output, sdkOmittedValue) ? this.output : output as ComputerScreenshotResource?,
-  );
+  }) =>
+      ComputerUseCallItemResource(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ComputerUseCallItemResourceType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        turnId:
+            identical(turnId, sdkOmittedValue) ? this.turnId : turnId as String,
+        title:
+            identical(title, sdkOmittedValue) ? this.title : title as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as FunctionCallStatusResource,
+        output: identical(output, sdkOmittedValue)
+            ? this.output
+            : output as ComputerScreenshotResource?,
+      );
 
-  factory ComputerUseCallItemResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ComputerUseCallItemResource(
-    type: sdkRequired<ComputerUseCallItemResourceType>(
-      json['type'] != null ? ComputerUseCallItemResourceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    turnId: sdkRequired<String>(json['turn_id'] as String?, 'turn_id'),
-    title: json['title'] as String?,
-    status: sdkRequired<FunctionCallStatusResource>(
-      json['status'] != null ? FunctionCallStatusResource.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    output: json['output'] != null ? ComputerScreenshotResource.fromJson(json['output'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ComputerUseCallItemResource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ComputerUseCallItemResource(
+            type: sdkRequired<ComputerUseCallItemResourceType>(
+              json['type'] != null
+                  ? ComputerUseCallItemResourceType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            turnId: sdkRequired<String>(json['turn_id'] as String?, 'turn_id'),
+            title: json['title'] as String?,
+            status: sdkRequired<FunctionCallStatusResource>(
+              json['status'] != null
+                  ? FunctionCallStatusResource.fromJson(
+                      json['status'] as String)
+                  : null,
+              'status',
+            ),
+            output: json['output'] != null
+                ? ComputerScreenshotResource.fromJson(
+                    json['output'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'turn_id': turnId,
-    'title': title,
-    'status': status.toJson(),
-    'output': output?.toJson(),
-  };
+        'type': type.toJson(),
+        'id': id,
+        'turn_id': turnId,
+        'title': title,
+        'status': status.toJson(),
+        'output': output?.toJson(),
+      };
 }

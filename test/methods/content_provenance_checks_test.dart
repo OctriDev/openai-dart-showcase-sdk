@@ -4,8 +4,10 @@
 import 'dart:convert';
 
 import 'package:octridev_openai/octridev_openai.dart';
-import 'package:octridev_openai/methods/content_provenance_checks.dart' as content_provenance_checks_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_openai/methods/content_provenance_checks.dart'
+    as content_provenance_checks_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -13,20 +15,25 @@ void main() {
   groupMethodTests('content_provenance_checks', (config) {
     test('createContentProvenanceChecks', () async {
       final example = MethodExample('createContentProvenanceChecks');
-      final actual = await content_provenance_checks_methods.createContentProvenanceChecks(
+      final actual =
+          await content_provenance_checks_methods.createContentProvenanceChecks(
         config,
-        file: SdkUploadFile(utf8.encode(example.argument('file') as String), filename: 'mock.bin'),
+        file: SdkUploadFile(utf8.encode(example.argument('file') as String),
+            filename: 'mock.bin'),
       );
       example.expectAnswer(actual);
     });
 
-    test('createContentProvenanceChecks answers 400 with its declared error body', () async {
+    test(
+        'createContentProvenanceChecks answers 400 with its declared error body',
+        () async {
       final example = MethodExample('createContentProvenanceChecks', '400');
       await example.expectError(
         400,
         () => content_provenance_checks_methods.createContentProvenanceChecks(
           config,
-          file: SdkUploadFile(utf8.encode(example.argument('file') as String), filename: 'mock.bin'),
+          file: SdkUploadFile(utf8.encode(example.argument('file') as String),
+              filename: 'mock.bin'),
         ),
       );
     });

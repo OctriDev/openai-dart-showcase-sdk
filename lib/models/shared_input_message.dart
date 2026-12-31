@@ -10,16 +10,20 @@ part of 'shared_input.dart';
 class InputMessage implements SdkJsonModel {
   /// The type of the message input. Always set to `message`.
   final InputMessageType? type;
+
   /// The role of the message input. One of `user`, `system`, or `developer`.
   final InputMessageRole role;
+
   /// The status of item. One of `in_progress`, `completed`, or
   /// `incomplete`. Populated when items are returned via API.
   final InputMessageStatus? status;
+
   /// A list of one or many input items to the model, containing different content
   /// types.
   final List<InputContent> content;
 
-  const InputMessage({this.type, required this.role, this.status, required this.content});
+  const InputMessage(
+      {this.type, required this.role, this.status, required this.content});
 
   InputMessage Function({
     InputMessageType? type,
@@ -33,31 +37,50 @@ class InputMessage implements SdkJsonModel {
     Object? role = sdkOmittedValue,
     Object? status = sdkOmittedValue,
     Object? content = sdkOmittedValue,
-  }) => InputMessage(
-    type: identical(type, sdkOmittedValue) ? this.type : type as InputMessageType?,
-    role: identical(role, sdkOmittedValue) ? this.role : role as InputMessageRole,
-    status: identical(status, sdkOmittedValue) ? this.status : status as InputMessageStatus?,
-    content: identical(content, sdkOmittedValue) ? this.content : content as List<InputContent>,
-  );
+  }) =>
+      InputMessage(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as InputMessageType?,
+        role: identical(role, sdkOmittedValue)
+            ? this.role
+            : role as InputMessageRole,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as InputMessageStatus?,
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as List<InputContent>,
+      );
 
-  factory InputMessage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(InputMessage(
-    type: json['type'] != null ? InputMessageType.fromJson(json['type'] as String) : null,
-    role: sdkRequired<InputMessageRole>(
-      json['role'] != null ? InputMessageRole.fromJson(json['role'] as String) : null,
-      'role',
-    ),
-    status: json['status'] != null ? InputMessageStatus.fromJson(json['status'] as String) : null,
-    content: sdkRequired<List<InputContent>>(
-      (json['content'] as List?)?.map((e) => InputContent.fromJson(e)).toList(),
-      'content',
-    ),
-  ), json);
+  factory InputMessage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      InputMessage(
+        type: json['type'] != null
+            ? InputMessageType.fromJson(json['type'] as String)
+            : null,
+        role: sdkRequired<InputMessageRole>(
+          json['role'] != null
+              ? InputMessageRole.fromJson(json['role'] as String)
+              : null,
+          'role',
+        ),
+        status: json['status'] != null
+            ? InputMessageStatus.fromJson(json['status'] as String)
+            : null,
+        content: sdkRequired<List<InputContent>>(
+          (json['content'] as List?)
+              ?.map((e) => InputContent.fromJson(e))
+              .toList(),
+          'content',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    'role': role.toJson(),
-    if (status case final value?) 'status': value.toJson(),
-    'content': content.map((item) => item.toJson()).toList(),
-  };
+        if (type case final value?) 'type': value.toJson(),
+        'role': role.toJson(),
+        if (status case final value?) 'status': value.toJson(),
+        'content': content.map((item) => item.toJson()).toList(),
+      };
 }

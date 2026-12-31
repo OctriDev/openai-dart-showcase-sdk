@@ -10,14 +10,18 @@ enum RealtimeServerEventResponseAudioDoneType {
 
   static RealtimeServerEventResponseAudioDoneType fromJson(String value) {
     switch (value) {
-      case 'response.output_audio.done': return RealtimeServerEventResponseAudioDoneType.responseOutputAudioDone;
-      default: throw ArgumentError('Unknown RealtimeServerEventResponseAudioDoneType: $value');
+      case 'response.output_audio.done':
+        return RealtimeServerEventResponseAudioDoneType.responseOutputAudioDone;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeServerEventResponseAudioDoneType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeServerEventResponseAudioDoneType.responseOutputAudioDone: return 'response.output_audio.done';
+      case RealtimeServerEventResponseAudioDoneType.responseOutputAudioDone:
+        return 'response.output_audio.done';
     }
   }
 
@@ -29,16 +33,23 @@ enum RealtimeServerEventResponseAudioDoneType {
 enum RealtimeServerEventResponseAudioTranscriptDeltaType {
   responseOutputAudioTranscriptDelta;
 
-  static RealtimeServerEventResponseAudioTranscriptDeltaType fromJson(String value) {
+  static RealtimeServerEventResponseAudioTranscriptDeltaType fromJson(
+      String value) {
     switch (value) {
-      case 'response.output_audio_transcript.delta': return RealtimeServerEventResponseAudioTranscriptDeltaType.responseOutputAudioTranscriptDelta;
-      default: throw ArgumentError('Unknown RealtimeServerEventResponseAudioTranscriptDeltaType: $value');
+      case 'response.output_audio_transcript.delta':
+        return RealtimeServerEventResponseAudioTranscriptDeltaType
+            .responseOutputAudioTranscriptDelta;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeServerEventResponseAudioTranscriptDeltaType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeServerEventResponseAudioTranscriptDeltaType.responseOutputAudioTranscriptDelta: return 'response.output_audio_transcript.delta';
+      case RealtimeServerEventResponseAudioTranscriptDeltaType
+            .responseOutputAudioTranscriptDelta:
+        return 'response.output_audio_transcript.delta';
     }
   }
 
@@ -50,16 +61,23 @@ enum RealtimeServerEventResponseAudioTranscriptDeltaType {
 enum RealtimeServerEventResponseAudioTranscriptDoneType {
   responseOutputAudioTranscriptDone;
 
-  static RealtimeServerEventResponseAudioTranscriptDoneType fromJson(String value) {
+  static RealtimeServerEventResponseAudioTranscriptDoneType fromJson(
+      String value) {
     switch (value) {
-      case 'response.output_audio_transcript.done': return RealtimeServerEventResponseAudioTranscriptDoneType.responseOutputAudioTranscriptDone;
-      default: throw ArgumentError('Unknown RealtimeServerEventResponseAudioTranscriptDoneType: $value');
+      case 'response.output_audio_transcript.done':
+        return RealtimeServerEventResponseAudioTranscriptDoneType
+            .responseOutputAudioTranscriptDone;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeServerEventResponseAudioTranscriptDoneType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeServerEventResponseAudioTranscriptDoneType.responseOutputAudioTranscriptDone: return 'response.output_audio_transcript.done';
+      case RealtimeServerEventResponseAudioTranscriptDoneType
+            .responseOutputAudioTranscriptDone:
+        return 'response.output_audio_transcript.done';
     }
   }
 
@@ -69,43 +87,54 @@ enum RealtimeServerEventResponseAudioTranscriptDoneType {
 
 /// The content type ("text", "audio").
 final class RealtimeServerEventResponseContentPartAddedPartType {
-
   final String value;
 
   const RealtimeServerEventResponseContentPartAddedPartType._(this.value);
 
-  factory RealtimeServerEventResponseContentPartAddedPartType.fromJson(String value) =>
-    RealtimeServerEventResponseContentPartAddedPartType._(value);
+  factory RealtimeServerEventResponseContentPartAddedPartType.fromJson(
+          String value) =>
+      RealtimeServerEventResponseContentPartAddedPartType._(value);
 
-  static const audio = RealtimeServerEventResponseContentPartAddedPartType._('audio');
-  static const text = RealtimeServerEventResponseContentPartAddedPartType._('text');
+  static const audio =
+      RealtimeServerEventResponseContentPartAddedPartType._('audio');
+  static const text =
+      RealtimeServerEventResponseContentPartAddedPartType._('text');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is RealtimeServerEventResponseContentPartAddedPartType && other.value == value;
+      other is RealtimeServerEventResponseContentPartAddedPartType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The event type, must be `response.content_part.added`.
 enum RealtimeServerEventResponseContentPartAddedType {
   responseContentPartAdded;
 
-  static RealtimeServerEventResponseContentPartAddedType fromJson(String value) {
+  static RealtimeServerEventResponseContentPartAddedType fromJson(
+      String value) {
     switch (value) {
-      case 'response.content_part.added': return RealtimeServerEventResponseContentPartAddedType.responseContentPartAdded;
-      default: throw ArgumentError('Unknown RealtimeServerEventResponseContentPartAddedType: $value');
+      case 'response.content_part.added':
+        return RealtimeServerEventResponseContentPartAddedType
+            .responseContentPartAdded;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeServerEventResponseContentPartAddedType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeServerEventResponseContentPartAddedType.responseContentPartAdded: return 'response.content_part.added';
+      case RealtimeServerEventResponseContentPartAddedType
+            .responseContentPartAdded:
+        return 'response.content_part.added';
     }
   }
 
@@ -115,26 +144,31 @@ enum RealtimeServerEventResponseContentPartAddedType {
 
 /// The content type ("text", "audio").
 final class RealtimeServerEventResponseContentPartDonePartType {
-
   final String value;
 
   const RealtimeServerEventResponseContentPartDonePartType._(this.value);
 
-  factory RealtimeServerEventResponseContentPartDonePartType.fromJson(String value) =>
-    RealtimeServerEventResponseContentPartDonePartType._(value);
+  factory RealtimeServerEventResponseContentPartDonePartType.fromJson(
+          String value) =>
+      RealtimeServerEventResponseContentPartDonePartType._(value);
 
-  static const audio = RealtimeServerEventResponseContentPartDonePartType._('audio');
-  static const text = RealtimeServerEventResponseContentPartDonePartType._('text');
+  static const audio =
+      RealtimeServerEventResponseContentPartDonePartType._('audio');
+  static const text =
+      RealtimeServerEventResponseContentPartDonePartType._('text');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is RealtimeServerEventResponseContentPartDonePartType && other.value == value;
+  bool operator ==(Object other) =>
+      other is RealtimeServerEventResponseContentPartDonePartType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The event type, must be `response.content_part.done`.
@@ -143,14 +177,20 @@ enum RealtimeServerEventResponseContentPartDoneType {
 
   static RealtimeServerEventResponseContentPartDoneType fromJson(String value) {
     switch (value) {
-      case 'response.content_part.done': return RealtimeServerEventResponseContentPartDoneType.responseContentPartDone;
-      default: throw ArgumentError('Unknown RealtimeServerEventResponseContentPartDoneType: $value');
+      case 'response.content_part.done':
+        return RealtimeServerEventResponseContentPartDoneType
+            .responseContentPartDone;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeServerEventResponseContentPartDoneType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeServerEventResponseContentPartDoneType.responseContentPartDone: return 'response.content_part.done';
+      case RealtimeServerEventResponseContentPartDoneType
+            .responseContentPartDone:
+        return 'response.content_part.done';
     }
   }
 
@@ -164,14 +204,18 @@ enum RealtimeServerEventResponseCreatedType {
 
   static RealtimeServerEventResponseCreatedType fromJson(String value) {
     switch (value) {
-      case 'response.created': return RealtimeServerEventResponseCreatedType.responseCreated;
-      default: throw ArgumentError('Unknown RealtimeServerEventResponseCreatedType: $value');
+      case 'response.created':
+        return RealtimeServerEventResponseCreatedType.responseCreated;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeServerEventResponseCreatedType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeServerEventResponseCreatedType.responseCreated: return 'response.created';
+      case RealtimeServerEventResponseCreatedType.responseCreated:
+        return 'response.created';
     }
   }
 
@@ -185,14 +229,18 @@ enum RealtimeServerEventResponseDoneType {
 
   static RealtimeServerEventResponseDoneType fromJson(String value) {
     switch (value) {
-      case 'response.done': return RealtimeServerEventResponseDoneType.responseDone;
-      default: throw ArgumentError('Unknown RealtimeServerEventResponseDoneType: $value');
+      case 'response.done':
+        return RealtimeServerEventResponseDoneType.responseDone;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeServerEventResponseDoneType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeServerEventResponseDoneType.responseDone: return 'response.done';
+      case RealtimeServerEventResponseDoneType.responseDone:
+        return 'response.done';
     }
   }
 
@@ -204,16 +252,23 @@ enum RealtimeServerEventResponseDoneType {
 enum RealtimeServerEventResponseFunctionCallArgumentsDeltaType {
   responseFunctionCallArgumentsDelta;
 
-  static RealtimeServerEventResponseFunctionCallArgumentsDeltaType fromJson(String value) {
+  static RealtimeServerEventResponseFunctionCallArgumentsDeltaType fromJson(
+      String value) {
     switch (value) {
-      case 'response.function_call_arguments.delta': return RealtimeServerEventResponseFunctionCallArgumentsDeltaType.responseFunctionCallArgumentsDelta;
-      default: throw ArgumentError('Unknown RealtimeServerEventResponseFunctionCallArgumentsDeltaType: $value');
+      case 'response.function_call_arguments.delta':
+        return RealtimeServerEventResponseFunctionCallArgumentsDeltaType
+            .responseFunctionCallArgumentsDelta;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeServerEventResponseFunctionCallArgumentsDeltaType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeServerEventResponseFunctionCallArgumentsDeltaType.responseFunctionCallArgumentsDelta: return 'response.function_call_arguments.delta';
+      case RealtimeServerEventResponseFunctionCallArgumentsDeltaType
+            .responseFunctionCallArgumentsDelta:
+        return 'response.function_call_arguments.delta';
     }
   }
 
@@ -225,16 +280,23 @@ enum RealtimeServerEventResponseFunctionCallArgumentsDeltaType {
 enum RealtimeServerEventResponseFunctionCallArgumentsDoneType {
   responseFunctionCallArgumentsDone;
 
-  static RealtimeServerEventResponseFunctionCallArgumentsDoneType fromJson(String value) {
+  static RealtimeServerEventResponseFunctionCallArgumentsDoneType fromJson(
+      String value) {
     switch (value) {
-      case 'response.function_call_arguments.done': return RealtimeServerEventResponseFunctionCallArgumentsDoneType.responseFunctionCallArgumentsDone;
-      default: throw ArgumentError('Unknown RealtimeServerEventResponseFunctionCallArgumentsDoneType: $value');
+      case 'response.function_call_arguments.done':
+        return RealtimeServerEventResponseFunctionCallArgumentsDoneType
+            .responseFunctionCallArgumentsDone;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeServerEventResponseFunctionCallArgumentsDoneType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeServerEventResponseFunctionCallArgumentsDoneType.responseFunctionCallArgumentsDone: return 'response.function_call_arguments.done';
+      case RealtimeServerEventResponseFunctionCallArgumentsDoneType
+            .responseFunctionCallArgumentsDone:
+        return 'response.function_call_arguments.done';
     }
   }
 
@@ -246,16 +308,23 @@ enum RealtimeServerEventResponseFunctionCallArgumentsDoneType {
 enum RealtimeServerEventResponseMCPCallArgumentsDeltaType {
   responseMcpCallArgumentsDelta;
 
-  static RealtimeServerEventResponseMCPCallArgumentsDeltaType fromJson(String value) {
+  static RealtimeServerEventResponseMCPCallArgumentsDeltaType fromJson(
+      String value) {
     switch (value) {
-      case 'response.mcp_call_arguments.delta': return RealtimeServerEventResponseMCPCallArgumentsDeltaType.responseMcpCallArgumentsDelta;
-      default: throw ArgumentError('Unknown RealtimeServerEventResponseMCPCallArgumentsDeltaType: $value');
+      case 'response.mcp_call_arguments.delta':
+        return RealtimeServerEventResponseMCPCallArgumentsDeltaType
+            .responseMcpCallArgumentsDelta;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeServerEventResponseMCPCallArgumentsDeltaType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeServerEventResponseMCPCallArgumentsDeltaType.responseMcpCallArgumentsDelta: return 'response.mcp_call_arguments.delta';
+      case RealtimeServerEventResponseMCPCallArgumentsDeltaType
+            .responseMcpCallArgumentsDelta:
+        return 'response.mcp_call_arguments.delta';
     }
   }
 
@@ -267,16 +336,23 @@ enum RealtimeServerEventResponseMCPCallArgumentsDeltaType {
 enum RealtimeServerEventResponseMCPCallArgumentsDoneType {
   responseMcpCallArgumentsDone;
 
-  static RealtimeServerEventResponseMCPCallArgumentsDoneType fromJson(String value) {
+  static RealtimeServerEventResponseMCPCallArgumentsDoneType fromJson(
+      String value) {
     switch (value) {
-      case 'response.mcp_call_arguments.done': return RealtimeServerEventResponseMCPCallArgumentsDoneType.responseMcpCallArgumentsDone;
-      default: throw ArgumentError('Unknown RealtimeServerEventResponseMCPCallArgumentsDoneType: $value');
+      case 'response.mcp_call_arguments.done':
+        return RealtimeServerEventResponseMCPCallArgumentsDoneType
+            .responseMcpCallArgumentsDone;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeServerEventResponseMCPCallArgumentsDoneType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeServerEventResponseMCPCallArgumentsDoneType.responseMcpCallArgumentsDone: return 'response.mcp_call_arguments.done';
+      case RealtimeServerEventResponseMCPCallArgumentsDoneType
+            .responseMcpCallArgumentsDone:
+        return 'response.mcp_call_arguments.done';
     }
   }
 

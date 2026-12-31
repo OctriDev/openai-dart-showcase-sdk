@@ -8,10 +8,13 @@ part of 'responses_response_web.dart';
 class ResponseWebSearchCallCompletedEvent implements SdkJsonModel {
   /// The type of the event. Always `response.web_search_call.completed`.
   final ResponseWebSearchCallCompletedEventType type;
+
   /// The index of the output item that the web search call is associated with.
   final int outputIndex;
+
   /// Unique ID for the output item associated with the web search call.
   final String itemId;
+
   /// The sequence number of the web search call being processed.
   final int sequenceNumber;
 
@@ -34,41 +37,60 @@ class ResponseWebSearchCallCompletedEvent implements SdkJsonModel {
     Object? outputIndex = sdkOmittedValue,
     Object? itemId = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
-  }) => ResponseWebSearchCallCompletedEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseWebSearchCallCompletedEventType,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-  );
+  }) =>
+      ResponseWebSearchCallCompletedEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseWebSearchCallCompletedEventType,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+      );
 
-  factory ResponseWebSearchCallCompletedEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponseWebSearchCallCompletedEvent(
-    type: sdkRequired<ResponseWebSearchCallCompletedEventType>(
-      json['type'] != null ? ResponseWebSearchCallCompletedEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-  ), json);
+  factory ResponseWebSearchCallCompletedEvent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseWebSearchCallCompletedEvent(
+            type: sdkRequired<ResponseWebSearchCallCompletedEventType>(
+              json['type'] != null
+                  ? ResponseWebSearchCallCompletedEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'output_index': outputIndex,
-    'item_id': itemId,
-    'sequence_number': sequenceNumber,
-  };
+        'type': type.toJson(),
+        'output_index': outputIndex,
+        'item_id': itemId,
+        'sequence_number': sequenceNumber,
+      };
 }
 
 /// Emitted when a web search call is initiated.
 class ResponseWebSearchCallInProgressEvent implements SdkJsonModel {
   /// The type of the event. Always `response.web_search_call.in_progress`.
   final ResponseWebSearchCallInProgressEventType type;
+
   /// The index of the output item that the web search call is associated with.
   final int outputIndex;
+
   /// Unique ID for the output item associated with the web search call.
   final String itemId;
+
   /// The sequence number of the web search call being processed.
   final int sequenceNumber;
 
@@ -91,41 +113,60 @@ class ResponseWebSearchCallInProgressEvent implements SdkJsonModel {
     Object? outputIndex = sdkOmittedValue,
     Object? itemId = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
-  }) => ResponseWebSearchCallInProgressEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseWebSearchCallInProgressEventType,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-  );
+  }) =>
+      ResponseWebSearchCallInProgressEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseWebSearchCallInProgressEventType,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+      );
 
-  factory ResponseWebSearchCallInProgressEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponseWebSearchCallInProgressEvent(
-    type: sdkRequired<ResponseWebSearchCallInProgressEventType>(
-      json['type'] != null ? ResponseWebSearchCallInProgressEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-  ), json);
+  factory ResponseWebSearchCallInProgressEvent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseWebSearchCallInProgressEvent(
+            type: sdkRequired<ResponseWebSearchCallInProgressEventType>(
+              json['type'] != null
+                  ? ResponseWebSearchCallInProgressEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'output_index': outputIndex,
-    'item_id': itemId,
-    'sequence_number': sequenceNumber,
-  };
+        'type': type.toJson(),
+        'output_index': outputIndex,
+        'item_id': itemId,
+        'sequence_number': sequenceNumber,
+      };
 }
 
 /// Emitted when a web search call is executing.
 class ResponseWebSearchCallSearchingEvent implements SdkJsonModel {
   /// The type of the event. Always `response.web_search_call.searching`.
   final ResponseWebSearchCallSearchingEventType type;
+
   /// The index of the output item that the web search call is associated with.
   final int outputIndex;
+
   /// Unique ID for the output item associated with the web search call.
   final String itemId;
+
   /// The sequence number of the web search call being processed.
   final int sequenceNumber;
 
@@ -148,29 +189,45 @@ class ResponseWebSearchCallSearchingEvent implements SdkJsonModel {
     Object? outputIndex = sdkOmittedValue,
     Object? itemId = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
-  }) => ResponseWebSearchCallSearchingEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseWebSearchCallSearchingEventType,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-  );
+  }) =>
+      ResponseWebSearchCallSearchingEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseWebSearchCallSearchingEventType,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+      );
 
-  factory ResponseWebSearchCallSearchingEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponseWebSearchCallSearchingEvent(
-    type: sdkRequired<ResponseWebSearchCallSearchingEventType>(
-      json['type'] != null ? ResponseWebSearchCallSearchingEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-  ), json);
+  factory ResponseWebSearchCallSearchingEvent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseWebSearchCallSearchingEvent(
+            type: sdkRequired<ResponseWebSearchCallSearchingEventType>(
+              json['type'] != null
+                  ? ResponseWebSearchCallSearchingEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'output_index': outputIndex,
-    'item_id': itemId,
-    'sequence_number': sequenceNumber,
-  };
+        'type': type.toJson(),
+        'output_index': outputIndex,
+        'item_id': itemId,
+        'sequence_number': sequenceNumber,
+      };
 }

@@ -8,14 +8,19 @@ part of 'responses_beta_container.dart';
 class BetaContainerFileCitationParam implements SdkJsonModel {
   /// The citation type. Always `container_file_citation`.
   final BetaContainerFileCitationParamType type;
+
   /// The index of the first character of the citation in the message.
   final int startIndex;
+
   /// The index of the last character of the citation in the message.
   final int endIndex;
+
   /// The ID of the container.
   final String containerId;
+
   /// The ID of the container file.
   final String fileId;
+
   /// The filename of the container file cited.
   final String filename;
 
@@ -44,35 +49,56 @@ class BetaContainerFileCitationParam implements SdkJsonModel {
     Object? containerId = sdkOmittedValue,
     Object? fileId = sdkOmittedValue,
     Object? filename = sdkOmittedValue,
-  }) => BetaContainerFileCitationParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaContainerFileCitationParamType,
-    startIndex: identical(startIndex, sdkOmittedValue) ? this.startIndex : startIndex as int,
-    endIndex: identical(endIndex, sdkOmittedValue) ? this.endIndex : endIndex as int,
-    containerId: identical(containerId, sdkOmittedValue) ? this.containerId : containerId as String,
-    fileId: identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String,
-    filename: identical(filename, sdkOmittedValue) ? this.filename : filename as String,
-  );
+  }) =>
+      BetaContainerFileCitationParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaContainerFileCitationParamType,
+        startIndex: identical(startIndex, sdkOmittedValue)
+            ? this.startIndex
+            : startIndex as int,
+        endIndex: identical(endIndex, sdkOmittedValue)
+            ? this.endIndex
+            : endIndex as int,
+        containerId: identical(containerId, sdkOmittedValue)
+            ? this.containerId
+            : containerId as String,
+        fileId:
+            identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String,
+        filename: identical(filename, sdkOmittedValue)
+            ? this.filename
+            : filename as String,
+      );
 
   factory BetaContainerFileCitationParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaContainerFileCitationParam(
-    type: sdkRequired<BetaContainerFileCitationParamType>(
-      json['type'] != null ? BetaContainerFileCitationParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    startIndex: sdkRequired<int>((json['start_index'] as num?)?.toInt(), 'start_index'),
-    endIndex: sdkRequired<int>((json['end_index'] as num?)?.toInt(), 'end_index'),
-    containerId: sdkRequired<String>(json['container_id'] as String?, 'container_id'),
-    fileId: sdkRequired<String>(json['file_id'] as String?, 'file_id'),
-    filename: sdkRequired<String>(json['filename'] as String?, 'filename'),
-  ), json);
+      sdkKeepRawJson(
+          BetaContainerFileCitationParam(
+            type: sdkRequired<BetaContainerFileCitationParamType>(
+              json['type'] != null
+                  ? BetaContainerFileCitationParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            startIndex: sdkRequired<int>(
+                (json['start_index'] as num?)?.toInt(), 'start_index'),
+            endIndex: sdkRequired<int>(
+                (json['end_index'] as num?)?.toInt(), 'end_index'),
+            containerId: sdkRequired<String>(
+                json['container_id'] as String?, 'container_id'),
+            fileId: sdkRequired<String>(json['file_id'] as String?, 'file_id'),
+            filename:
+                sdkRequired<String>(json['filename'] as String?, 'filename'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'start_index': startIndex,
-    'end_index': endIndex,
-    'container_id': containerId,
-    'file_id': fileId,
-    'filename': filename,
-  };
+        'type': type.toJson(),
+        'start_index': startIndex,
+        'end_index': endIndex,
+        'container_id': containerId,
+        'file_id': fileId,
+        'filename': filename,
+      };
 }

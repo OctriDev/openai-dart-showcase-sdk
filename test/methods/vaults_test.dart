@@ -3,7 +3,8 @@
 
 import 'package:octridev_openai/octridev_openai.dart';
 import 'package:octridev_openai/methods/vaults.dart' as vaults_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -11,7 +12,8 @@ void main() {
   groupMethodTests('vaults', (config) {
     test('createVault', () async {
       final example = MethodExample('createVault');
-      final actual = await vaults_methods.createVault(config, name: 'Example Name', metadata: {'key': 'key'});
+      final actual = await vaults_methods
+          .createVault(config, name: 'Example Name', metadata: {'key': 'key'});
       example.expectAnswer(actual);
     });
 
@@ -19,7 +21,8 @@ void main() {
       final example = MethodExample('createVault', '400');
       await example.expectError(
         400,
-        () => vaults_methods.createVault(config, name: 'Example Name', metadata: {'key': 'key'}),
+        () => vaults_methods.createVault(config,
+            name: 'Example Name', metadata: {'key': 'key'}),
       );
     });
 
@@ -29,13 +32,15 @@ void main() {
         config,
         vaultId: 'vault-1',
         name: 'Example Name',
-        auth: CreateVaultCredentialAuthParam.fromJson((example.argument('auth') as Map).cast<String, dynamic>()),
+        auth: CreateVaultCredentialAuthParam.fromJson(
+            (example.argument('auth') as Map).cast<String, dynamic>()),
         metadata: {'key': 'key'},
       );
       example.expectAnswer(actual);
     });
 
-    test('createVaultCredential answers 400 with its declared error body', () async {
+    test('createVaultCredential answers 400 with its declared error body',
+        () async {
       final example = MethodExample('createVaultCredential', '400');
       await example.expectError(
         400,
@@ -43,7 +48,8 @@ void main() {
           config,
           vaultId: 'vault-1',
           name: 'Example Name',
-          auth: CreateVaultCredentialAuthParam.fromJson((example.argument('auth') as Map).cast<String, dynamic>()),
+          auth: CreateVaultCredentialAuthParam.fromJson(
+              (example.argument('auth') as Map).cast<String, dynamic>()),
           metadata: {'key': 'key'},
         ),
       );
@@ -51,13 +57,15 @@ void main() {
 
     test('deleteVault', () async {
       final example = MethodExample('deleteVault');
-      final actual = await vaults_methods.deleteVault(config, vaultId: 'vault-1');
+      final actual =
+          await vaults_methods.deleteVault(config, vaultId: 'vault-1');
       example.expectAnswer(actual);
     });
 
     test('deleteVault answers 400 with its declared error body', () async {
       final example = MethodExample('deleteVault', '400');
-      await example.expectError(400, () => vaults_methods.deleteVault(config, vaultId: 'vault-1'));
+      await example.expectError(
+          400, () => vaults_methods.deleteVault(config, vaultId: 'vault-1'));
     });
 
     test('deleteVaultCredential', () async {
@@ -70,11 +78,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('deleteVaultCredential answers 400 with its declared error body', () async {
+    test('deleteVaultCredential answers 400 with its declared error body',
+        () async {
       final example = MethodExample('deleteVaultCredential', '400');
       await example.expectError(
         400,
-        () => vaults_methods.deleteVaultCredential(config, vaultId: 'vault-1', credentialId: 'credential-1'),
+        () => vaults_methods.deleteVaultCredential(config,
+            vaultId: 'vault-1', credentialId: 'credential-1'),
       );
     });
 
@@ -92,7 +102,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listVaultCredentials answers 400 with its declared error body', () async {
+    test('listVaultCredentials answers 400 with its declared error body',
+        () async {
       final example = MethodExample('listVaultCredentials', '400');
       await example.expectError(
         400,
@@ -138,13 +149,15 @@ void main() {
 
     test('retrieveVault', () async {
       final example = MethodExample('retrieveVault');
-      final actual = await vaults_methods.retrieveVault(config, vaultId: 'vault-1');
+      final actual =
+          await vaults_methods.retrieveVault(config, vaultId: 'vault-1');
       example.expectAnswer(actual);
     });
 
     test('retrieveVault answers 400 with its declared error body', () async {
       final example = MethodExample('retrieveVault', '400');
-      await example.expectError(400, () => vaults_methods.retrieveVault(config, vaultId: 'vault-1'));
+      await example.expectError(
+          400, () => vaults_methods.retrieveVault(config, vaultId: 'vault-1'));
     });
 
     test('retrieveVaultCredential', () async {
@@ -157,11 +170,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('retrieveVaultCredential answers 400 with its declared error body', () async {
+    test('retrieveVaultCredential answers 400 with its declared error body',
+        () async {
       final example = MethodExample('retrieveVaultCredential', '400');
       await example.expectError(
         400,
-        () => vaults_methods.retrieveVaultCredential(config, vaultId: 'vault-1', credentialId: 'credential-1'),
+        () => vaults_methods.retrieveVaultCredential(config,
+            vaultId: 'vault-1', credentialId: 'credential-1'),
       );
     });
 
@@ -177,7 +192,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('rotateVaultCredential answers 400 with its declared error body', () async {
+    test('rotateVaultCredential answers 400 with its declared error body',
+        () async {
       final example = MethodExample('rotateVaultCredential', '400');
       await example.expectError(
         400,
@@ -206,7 +222,8 @@ void main() {
       final example = MethodExample('updateVault', '400');
       await example.expectError(
         400,
-        () => vaults_methods.updateVault(config, vaultId: 'vault-1', metadata: {'key': 'key'}, name: 'Example Name'),
+        () => vaults_methods.updateVault(config,
+            vaultId: 'vault-1', metadata: {'key': 'key'}, name: 'Example Name'),
       );
     });
   });

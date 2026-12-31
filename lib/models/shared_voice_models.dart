@@ -13,26 +13,33 @@ class VoiceIdsOrCustomVoiceObject implements SdkJsonModel {
 
   VoiceIdsOrCustomVoiceObject Function({String id}) get copyWith => _copyWith;
 
-  VoiceIdsOrCustomVoiceObject _copyWith({Object? id = sdkOmittedValue}) => VoiceIdsOrCustomVoiceObject(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-  );
+  VoiceIdsOrCustomVoiceObject _copyWith({Object? id = sdkOmittedValue}) =>
+      VoiceIdsOrCustomVoiceObject(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+      );
 
-  factory VoiceIdsOrCustomVoiceObject.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(VoiceIdsOrCustomVoiceObject(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-  ), json);
+  factory VoiceIdsOrCustomVoiceObject.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          VoiceIdsOrCustomVoiceObject(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-  };
+        'id': id,
+      };
 }
 
 sealed class VoiceIdsOrCustomVoice extends SdkUnion {
   const VoiceIdsOrCustomVoice();
   factory VoiceIdsOrCustomVoice.fromJson(Object? json) {
-    if (json is String) { return VoiceIdsOrCustomVoiceString(json); }
+    if (json is String) {
+      return VoiceIdsOrCustomVoiceString(json);
+    }
     try {
-      return VoiceIdsOrCustomVoiceObjectModel(VoiceIdsOrCustomVoiceObject.fromJson(json as Map<String, dynamic>));
+      return VoiceIdsOrCustomVoiceObjectModel(
+          VoiceIdsOrCustomVoiceObject.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     throw FormatException("No variant matched for VoiceIdsOrCustomVoice");
   }
@@ -41,13 +48,15 @@ sealed class VoiceIdsOrCustomVoice extends SdkUnion {
 final class VoiceIdsOrCustomVoiceString extends VoiceIdsOrCustomVoice {
   final String value;
   const VoiceIdsOrCustomVoiceString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class VoiceIdsOrCustomVoiceObjectModel extends VoiceIdsOrCustomVoice {
   final VoiceIdsOrCustomVoiceObject value;
   const VoiceIdsOrCustomVoiceObjectModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 // VoiceIdsShared = String

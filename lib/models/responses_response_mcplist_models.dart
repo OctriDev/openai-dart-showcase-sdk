@@ -8,10 +8,13 @@ part of 'responses_response_mcplist.dart';
 class ResponseMCPListToolsCompletedEvent implements SdkJsonModel {
   /// The type of the event. Always 'response.mcp_list_tools.completed'.
   final ResponseMCPListToolsCompletedEventType type;
+
   /// The ID of the MCP tool call item that produced this output.
   final String itemId;
+
   /// The index of the output item that was processed.
   final int outputIndex;
+
   /// The sequence number of this event.
   final int sequenceNumber;
 
@@ -34,41 +37,60 @@ class ResponseMCPListToolsCompletedEvent implements SdkJsonModel {
     Object? itemId = sdkOmittedValue,
     Object? outputIndex = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
-  }) => ResponseMCPListToolsCompletedEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseMCPListToolsCompletedEventType,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-  );
+  }) =>
+      ResponseMCPListToolsCompletedEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseMCPListToolsCompletedEventType,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+      );
 
-  factory ResponseMCPListToolsCompletedEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponseMCPListToolsCompletedEvent(
-    type: sdkRequired<ResponseMCPListToolsCompletedEventType>(
-      json['type'] != null ? ResponseMCPListToolsCompletedEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-  ), json);
+  factory ResponseMCPListToolsCompletedEvent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseMCPListToolsCompletedEvent(
+            type: sdkRequired<ResponseMCPListToolsCompletedEventType>(
+              json['type'] != null
+                  ? ResponseMCPListToolsCompletedEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'item_id': itemId,
-    'output_index': outputIndex,
-    'sequence_number': sequenceNumber,
-  };
+        'type': type.toJson(),
+        'item_id': itemId,
+        'output_index': outputIndex,
+        'sequence_number': sequenceNumber,
+      };
 }
 
 /// Emitted when the attempt to list available MCP tools has failed.
 class ResponseMCPListToolsFailedEvent implements SdkJsonModel {
   /// The type of the event. Always 'response.mcp_list_tools.failed'.
   final ResponseMCPListToolsFailedEventType type;
+
   /// The ID of the MCP tool call item that failed.
   final String itemId;
+
   /// The index of the output item that failed.
   final int outputIndex;
+
   /// The sequence number of this event.
   final int sequenceNumber;
 
@@ -91,41 +113,59 @@ class ResponseMCPListToolsFailedEvent implements SdkJsonModel {
     Object? itemId = sdkOmittedValue,
     Object? outputIndex = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
-  }) => ResponseMCPListToolsFailedEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseMCPListToolsFailedEventType,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-  );
+  }) =>
+      ResponseMCPListToolsFailedEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseMCPListToolsFailedEventType,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+      );
 
   factory ResponseMCPListToolsFailedEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponseMCPListToolsFailedEvent(
-    type: sdkRequired<ResponseMCPListToolsFailedEventType>(
-      json['type'] != null ? ResponseMCPListToolsFailedEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-  ), json);
+      sdkKeepRawJson(
+          ResponseMCPListToolsFailedEvent(
+            type: sdkRequired<ResponseMCPListToolsFailedEventType>(
+              json['type'] != null
+                  ? ResponseMCPListToolsFailedEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'item_id': itemId,
-    'output_index': outputIndex,
-    'sequence_number': sequenceNumber,
-  };
+        'type': type.toJson(),
+        'item_id': itemId,
+        'output_index': outputIndex,
+        'sequence_number': sequenceNumber,
+      };
 }
 
 /// Emitted when the system is in the process of retrieving the list of available MCP tools.
 class ResponseMCPListToolsInProgressEvent implements SdkJsonModel {
   /// The type of the event. Always 'response.mcp_list_tools.in_progress'.
   final ResponseMCPListToolsInProgressEventType type;
+
   /// The ID of the MCP tool call item that is being processed.
   final String itemId;
+
   /// The index of the output item that is being processed.
   final int outputIndex;
+
   /// The sequence number of this event.
   final int sequenceNumber;
 
@@ -148,29 +188,45 @@ class ResponseMCPListToolsInProgressEvent implements SdkJsonModel {
     Object? itemId = sdkOmittedValue,
     Object? outputIndex = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
-  }) => ResponseMCPListToolsInProgressEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseMCPListToolsInProgressEventType,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-  );
+  }) =>
+      ResponseMCPListToolsInProgressEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseMCPListToolsInProgressEventType,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+      );
 
-  factory ResponseMCPListToolsInProgressEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponseMCPListToolsInProgressEvent(
-    type: sdkRequired<ResponseMCPListToolsInProgressEventType>(
-      json['type'] != null ? ResponseMCPListToolsInProgressEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-  ), json);
+  factory ResponseMCPListToolsInProgressEvent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseMCPListToolsInProgressEvent(
+            type: sdkRequired<ResponseMCPListToolsInProgressEventType>(
+              json['type'] != null
+                  ? ResponseMCPListToolsInProgressEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'item_id': itemId,
-    'output_index': outputIndex,
-    'sequence_number': sequenceNumber,
-  };
+        'type': type.toJson(),
+        'item_id': itemId,
+        'output_index': outputIndex,
+        'sequence_number': sequenceNumber,
+      };
 }

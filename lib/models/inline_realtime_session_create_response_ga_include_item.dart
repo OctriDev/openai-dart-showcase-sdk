@@ -6,74 +6,83 @@ part of 'inline.dart';
 // Inline operation models
 /// Required enumerated value serialized in the `include[]` wire field.
 final class RealtimeSessionCreateResponseGAIncludeItem {
-
   final String value;
 
   const RealtimeSessionCreateResponseGAIncludeItem._(this.value);
 
   factory RealtimeSessionCreateResponseGAIncludeItem.fromJson(String value) =>
-    RealtimeSessionCreateResponseGAIncludeItem._(value);
+      RealtimeSessionCreateResponseGAIncludeItem._(value);
 
-  static const itemInputAudioTranscriptionLogprobs = RealtimeSessionCreateResponseGAIncludeItem._(
-    'item.input_audio_transcription.logprobs'
-  );
+  static const itemInputAudioTranscriptionLogprobs =
+      RealtimeSessionCreateResponseGAIncludeItem._(
+          'item.input_audio_transcription.logprobs');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is RealtimeSessionCreateResponseGAIncludeItem && other.value == value;
+  bool operator ==(Object other) =>
+      other is RealtimeSessionCreateResponseGAIncludeItem &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The object type. Always `realtime.session`.
 final class RealtimeSessionCreateResponseGAObject {
-
   final String value;
 
   const RealtimeSessionCreateResponseGAObject._(this.value);
 
   factory RealtimeSessionCreateResponseGAObject.fromJson(String value) =>
-    RealtimeSessionCreateResponseGAObject._(value);
+      RealtimeSessionCreateResponseGAObject._(value);
 
-  static const realtimeSession = RealtimeSessionCreateResponseGAObject._('realtime.session');
+  static const realtimeSession =
+      RealtimeSessionCreateResponseGAObject._('realtime.session');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is RealtimeSessionCreateResponseGAObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is RealtimeSessionCreateResponseGAObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `output_modalities[]` wire field.
 final class RealtimeSessionCreateResponseGAOutputModalitiesItem {
-
   final String value;
 
   const RealtimeSessionCreateResponseGAOutputModalitiesItem._(this.value);
 
-  factory RealtimeSessionCreateResponseGAOutputModalitiesItem.fromJson(String value) =>
-    RealtimeSessionCreateResponseGAOutputModalitiesItem._(value);
+  factory RealtimeSessionCreateResponseGAOutputModalitiesItem.fromJson(
+          String value) =>
+      RealtimeSessionCreateResponseGAOutputModalitiesItem._(value);
 
-  static const text = RealtimeSessionCreateResponseGAOutputModalitiesItem._('text');
-  static const audio = RealtimeSessionCreateResponseGAOutputModalitiesItem._('audio');
+  static const text =
+      RealtimeSessionCreateResponseGAOutputModalitiesItem._('text');
+  static const audio =
+      RealtimeSessionCreateResponseGAOutputModalitiesItem._('audio');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is RealtimeSessionCreateResponseGAOutputModalitiesItem && other.value == value;
+      other is RealtimeSessionCreateResponseGAOutputModalitiesItem &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of session to create. Always `realtime` for the Realtime API.
@@ -82,14 +91,18 @@ enum RealtimeSessionCreateResponseGAType {
 
   static RealtimeSessionCreateResponseGAType fromJson(String value) {
     switch (value) {
-      case 'realtime': return RealtimeSessionCreateResponseGAType.realtime;
-      default: throw ArgumentError('Unknown RealtimeSessionCreateResponseGAType: $value');
+      case 'realtime':
+        return RealtimeSessionCreateResponseGAType.realtime;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeSessionCreateResponseGAType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeSessionCreateResponseGAType.realtime: return 'realtime';
+      case RealtimeSessionCreateResponseGAType.realtime:
+        return 'realtime';
     }
   }
 
@@ -99,213 +112,240 @@ enum RealtimeSessionCreateResponseGAType {
 
 /// Optional enumerated value serialized in the `max_output_tokens` wire field.
 final class RealtimeSessionCreateResponseGAMaxOutputTokensInf {
-
   final String value;
 
   const RealtimeSessionCreateResponseGAMaxOutputTokensInf._(this.value);
 
-  factory RealtimeSessionCreateResponseGAMaxOutputTokensInf.fromJson(String value) =>
-    RealtimeSessionCreateResponseGAMaxOutputTokensInf._(value);
+  factory RealtimeSessionCreateResponseGAMaxOutputTokensInf.fromJson(
+          String value) =>
+      RealtimeSessionCreateResponseGAMaxOutputTokensInf._(value);
 
   static const inf = RealtimeSessionCreateResponseGAMaxOutputTokensInf._('inf');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is RealtimeSessionCreateResponseGAMaxOutputTokensInf && other.value == value;
+  bool operator ==(Object other) =>
+      other is RealtimeSessionCreateResponseGAMaxOutputTokensInf &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Enables tracing and sets default values for tracing configuration options. Always `auto`.
 final class RealtimeSessionCreateResponseGATracingAuto {
-
   final String value;
 
   const RealtimeSessionCreateResponseGATracingAuto._(this.value);
 
   factory RealtimeSessionCreateResponseGATracingAuto.fromJson(String value) =>
-    RealtimeSessionCreateResponseGATracingAuto._(value);
+      RealtimeSessionCreateResponseGATracingAuto._(value);
 
   static const auto = RealtimeSessionCreateResponseGATracingAuto._('auto');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is RealtimeSessionCreateResponseGATracingAuto && other.value == value;
+  bool operator ==(Object other) =>
+      other is RealtimeSessionCreateResponseGATracingAuto &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `max_output_tokens` wire field.
 final class RealtimeSessionCreateResponseMaxOutputTokensInf {
-
   final String value;
 
   const RealtimeSessionCreateResponseMaxOutputTokensInf._(this.value);
 
-  factory RealtimeSessionCreateResponseMaxOutputTokensInf.fromJson(String value) =>
-    RealtimeSessionCreateResponseMaxOutputTokensInf._(value);
+  factory RealtimeSessionCreateResponseMaxOutputTokensInf.fromJson(
+          String value) =>
+      RealtimeSessionCreateResponseMaxOutputTokensInf._(value);
 
   static const inf = RealtimeSessionCreateResponseMaxOutputTokensInf._('inf');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is RealtimeSessionCreateResponseMaxOutputTokensInf && other.value == value;
+  bool operator ==(Object other) =>
+      other is RealtimeSessionCreateResponseMaxOutputTokensInf &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Default tracing mode for the session.
 final class RealtimeSessionCreateResponseTracingAuto {
-
   final String value;
 
   const RealtimeSessionCreateResponseTracingAuto._(this.value);
 
   factory RealtimeSessionCreateResponseTracingAuto.fromJson(String value) =>
-    RealtimeSessionCreateResponseTracingAuto._(value);
+      RealtimeSessionCreateResponseTracingAuto._(value);
 
   static const auto = RealtimeSessionCreateResponseTracingAuto._('auto');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is RealtimeSessionCreateResponseTracingAuto && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is RealtimeSessionCreateResponseTracingAuto && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `max_response_output_tokens` wire field.
 final class RealtimeSessionMaxResponseOutputTokensInf {
-
   final String value;
 
   const RealtimeSessionMaxResponseOutputTokensInf._(this.value);
 
   factory RealtimeSessionMaxResponseOutputTokensInf.fromJson(String value) =>
-    RealtimeSessionMaxResponseOutputTokensInf._(value);
+      RealtimeSessionMaxResponseOutputTokensInf._(value);
 
   static const inf = RealtimeSessionMaxResponseOutputTokensInf._('inf');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is RealtimeSessionMaxResponseOutputTokensInf && other.value == value;
+  bool operator ==(Object other) =>
+      other is RealtimeSessionMaxResponseOutputTokensInf &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Default tracing mode for the session.
 final class RealtimeSessionTracingAuto {
-
   final String value;
 
   const RealtimeSessionTracingAuto._(this.value);
 
-  factory RealtimeSessionTracingAuto.fromJson(String value) => RealtimeSessionTracingAuto._(value);
+  factory RealtimeSessionTracingAuto.fromJson(String value) =>
+      RealtimeSessionTracingAuto._(value);
 
   static const auto = RealtimeSessionTracingAuto._('auto');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is RealtimeSessionTracingAuto && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is RealtimeSessionTracingAuto && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `include[]` wire field.
 final class RealtimeTranscriptionSessionCreateRequestIncludeItem {
-
   final String value;
 
   const RealtimeTranscriptionSessionCreateRequestIncludeItem._(this.value);
 
-  factory RealtimeTranscriptionSessionCreateRequestIncludeItem.fromJson(String value) =>
-    RealtimeTranscriptionSessionCreateRequestIncludeItem._(value);
+  factory RealtimeTranscriptionSessionCreateRequestIncludeItem.fromJson(
+          String value) =>
+      RealtimeTranscriptionSessionCreateRequestIncludeItem._(value);
 
-  static const itemInputAudioTranscriptionLogprobs = RealtimeTranscriptionSessionCreateRequestIncludeItem._(
-    'item.input_audio_transcription.logprobs'
-  );
+  static const itemInputAudioTranscriptionLogprobs =
+      RealtimeTranscriptionSessionCreateRequestIncludeItem._(
+          'item.input_audio_transcription.logprobs');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is RealtimeTranscriptionSessionCreateRequestIncludeItem && other.value == value;
+      other is RealtimeTranscriptionSessionCreateRequestIncludeItem &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The format of input audio. Options are `pcm16`, `g711_ulaw`, or `g711_alaw`.
 /// For `pcm16`, input audio must be 16-bit PCM at a 24kHz sample rate,
 /// single channel (mono), and little-endian byte order.
 final class RealtimeTranscriptionSessionCreateRequestInputAudioFormat {
-
   final String value;
 
   const RealtimeTranscriptionSessionCreateRequestInputAudioFormat._(this.value);
 
-  factory RealtimeTranscriptionSessionCreateRequestInputAudioFormat.fromJson(String value) =>
-    RealtimeTranscriptionSessionCreateRequestInputAudioFormat._(value);
+  factory RealtimeTranscriptionSessionCreateRequestInputAudioFormat.fromJson(
+          String value) =>
+      RealtimeTranscriptionSessionCreateRequestInputAudioFormat._(value);
 
-  static const pcm16 = RealtimeTranscriptionSessionCreateRequestInputAudioFormat._('pcm16');
-  static const g711Ulaw = RealtimeTranscriptionSessionCreateRequestInputAudioFormat._('g711_ulaw');
-  static const g711Alaw = RealtimeTranscriptionSessionCreateRequestInputAudioFormat._('g711_alaw');
+  static const pcm16 =
+      RealtimeTranscriptionSessionCreateRequestInputAudioFormat._('pcm16');
+  static const g711Ulaw =
+      RealtimeTranscriptionSessionCreateRequestInputAudioFormat._('g711_ulaw');
+  static const g711Alaw =
+      RealtimeTranscriptionSessionCreateRequestInputAudioFormat._('g711_alaw');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is RealtimeTranscriptionSessionCreateRequestInputAudioFormat && other.value == value;
+      other is RealtimeTranscriptionSessionCreateRequestInputAudioFormat &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Type of turn detection. Only `server_vad` is currently supported for transcription sessions.
 final class RealtimeTranscriptionSessionCreateRequestTurnDetectionType {
-
   final String value;
 
-  const RealtimeTranscriptionSessionCreateRequestTurnDetectionType._(this.value);
+  const RealtimeTranscriptionSessionCreateRequestTurnDetectionType._(
+      this.value);
 
-  factory RealtimeTranscriptionSessionCreateRequestTurnDetectionType.fromJson(String value) =>
-    RealtimeTranscriptionSessionCreateRequestTurnDetectionType._(value);
+  factory RealtimeTranscriptionSessionCreateRequestTurnDetectionType.fromJson(
+          String value) =>
+      RealtimeTranscriptionSessionCreateRequestTurnDetectionType._(value);
 
-  static const serverVad = RealtimeTranscriptionSessionCreateRequestTurnDetectionType._('server_vad');
+  static const serverVad =
+      RealtimeTranscriptionSessionCreateRequestTurnDetectionType._(
+          'server_vad');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is RealtimeTranscriptionSessionCreateRequestTurnDetectionType && other.value == value;
+      other is RealtimeTranscriptionSessionCreateRequestTurnDetectionType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

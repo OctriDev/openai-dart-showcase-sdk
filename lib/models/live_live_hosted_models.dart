@@ -8,14 +8,19 @@ part of 'live_live_hosted.dart';
 class LiveHostedShellContainerAutoParam implements SdkJsonModel {
   /// Automatically creates a container for this request
   final LiveHostedShellContainerAutoParamType type;
+
   /// An optional list of uploaded files to make available to your code.
   final List<String>? fileIds;
+
   /// Optional API value serialized in the `memory_limit` wire field.
   final LiveContainerMemoryLimit? memoryLimit;
+
   /// Network access policy for the container.
   final LiveHostedShellContainerAutoParamNetworkPolicy? networkPolicy;
+
   /// An optional list of skills referenced by id or inline data.
   final List<LiveHostedShellContainerAutoParamSkillsItem>? skills;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -42,51 +47,77 @@ class LiveHostedShellContainerAutoParam implements SdkJsonModel {
     Object? memoryLimit = sdkOmittedValue,
     Object? networkPolicy = sdkOmittedValue,
     Object? skills = sdkOmittedValue,
-  }) => LiveHostedShellContainerAutoParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveHostedShellContainerAutoParamType,
-    fileIds: identical(fileIds, sdkOmittedValue) ? this.fileIds : fileIds as List<String>?,
-    memoryLimit: identical(memoryLimit, sdkOmittedValue) ? this.memoryLimit : memoryLimit as LiveContainerMemoryLimit?,
-    networkPolicy: identical(
-      networkPolicy,
-      sdkOmittedValue,
-    ) ? this.networkPolicy : networkPolicy as LiveHostedShellContainerAutoParamNetworkPolicy?,
-    skills: identical(
-      skills,
-      sdkOmittedValue,
-    ) ? this.skills : skills as List<LiveHostedShellContainerAutoParamSkillsItem>?,
-    clear: clear,
-  );
+  }) =>
+      LiveHostedShellContainerAutoParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveHostedShellContainerAutoParamType,
+        fileIds: identical(fileIds, sdkOmittedValue)
+            ? this.fileIds
+            : fileIds as List<String>?,
+        memoryLimit: identical(memoryLimit, sdkOmittedValue)
+            ? this.memoryLimit
+            : memoryLimit as LiveContainerMemoryLimit?,
+        networkPolicy: identical(
+          networkPolicy,
+          sdkOmittedValue,
+        )
+            ? this.networkPolicy
+            : networkPolicy as LiveHostedShellContainerAutoParamNetworkPolicy?,
+        skills: identical(
+          skills,
+          sdkOmittedValue,
+        )
+            ? this.skills
+            : skills as List<LiveHostedShellContainerAutoParamSkillsItem>?,
+        clear: clear,
+      );
 
-  factory LiveHostedShellContainerAutoParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(LiveHostedShellContainerAutoParam(
-    type: sdkRequired<LiveHostedShellContainerAutoParamType>(
-      json['type'] != null ? LiveHostedShellContainerAutoParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    fileIds: (json['file_ids'] as List?)?.map((e) => e as String).toList(),
-    memoryLimit: json['memory_limit'] != null
-      ? LiveContainerMemoryLimit.fromJson(json['memory_limit'] as String)
-      : null,
-    networkPolicy: json['network_policy'] != null
-      ? LiveHostedShellContainerAutoParamNetworkPolicy.fromJson(json['network_policy'])
-      : null,
-    skills: (json['skills'] as List?)?.map((e) => LiveHostedShellContainerAutoParamSkillsItem.fromJson(e)).toList(),
-  ), json);
+  factory LiveHostedShellContainerAutoParam.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveHostedShellContainerAutoParam(
+            type: sdkRequired<LiveHostedShellContainerAutoParamType>(
+              json['type'] != null
+                  ? LiveHostedShellContainerAutoParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            fileIds:
+                (json['file_ids'] as List?)?.map((e) => e as String).toList(),
+            memoryLimit: json['memory_limit'] != null
+                ? LiveContainerMemoryLimit.fromJson(
+                    json['memory_limit'] as String)
+                : null,
+            networkPolicy: json['network_policy'] != null
+                ? LiveHostedShellContainerAutoParamNetworkPolicy.fromJson(
+                    json['network_policy'])
+                : null,
+            skills: (json['skills'] as List?)
+                ?.map((e) =>
+                    LiveHostedShellContainerAutoParamSkillsItem.fromJson(e))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'file_ids', 'memory_limit', 'network_policy', 'skills'}),
-    'type': type.toJson(),
-    if (fileIds case final value?) 'file_ids': value,
-    if (memoryLimit case final value?) 'memory_limit': value.toJson(),
-    if (networkPolicy case final value?) 'network_policy': value.toJson(),
-    if (skills case final value?) 'skills': value.map((item) => item.toJson()).toList(),
-  };
+        ...sdkClearedFields(clear,
+            const {'file_ids', 'memory_limit', 'network_policy', 'skills'}),
+        'type': type.toJson(),
+        if (fileIds case final value?) 'file_ids': value,
+        if (memoryLimit case final value?) 'memory_limit': value.toJson(),
+        if (networkPolicy case final value?) 'network_policy': value.toJson(),
+        if (skills case final value?)
+          'skills': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 sealed class LiveHostedShellContainerAutoParamNetworkPolicy extends SdkUnion {
   const LiveHostedShellContainerAutoParamNetworkPolicy();
-  factory LiveHostedShellContainerAutoParamNetworkPolicy.fromJson(Object? json) {
+  factory LiveHostedShellContainerAutoParamNetworkPolicy.fromJson(
+      Object? json) {
     if (json is Map<String, dynamic>) {
       try {
         final value = LiveContainerNetworkPolicyDisabledParam.fromJson(json);
@@ -103,44 +134,49 @@ sealed class LiveHostedShellContainerAutoParamNetworkPolicy extends SdkUnion {
     }
     try {
       return LiveHostedShellContainerAutoParamNetworkPolicyDisabled(
-        LiveContainerNetworkPolicyDisabledParam.fromJson(json as Map<String, dynamic>)
-      );
+          LiveContainerNetworkPolicyDisabledParam.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return LiveHostedShellContainerAutoParamNetworkPolicyAllowlist(
-        LiveHostedShellNetworkPolicyAllowlistParam.fromJson(json as Map<String, dynamic>)
-      );
+          LiveHostedShellNetworkPolicyAllowlistParam.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {"disabled", "allowlist"}.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"disabled", "allowlist"}.contains(json["type"])) {
       return UnknownLiveHostedShellContainerAutoParamNetworkPolicy(json);
     }
-    throw FormatException("No variant matched for LiveHostedShellContainerAutoParamNetworkPolicy");
+    throw FormatException(
+        "No variant matched for LiveHostedShellContainerAutoParamNetworkPolicy");
   }
 }
 
 final class LiveHostedShellContainerAutoParamNetworkPolicyDisabled
-  extends LiveHostedShellContainerAutoParamNetworkPolicy {
+    extends LiveHostedShellContainerAutoParamNetworkPolicy {
   final LiveContainerNetworkPolicyDisabledParam value;
   const LiveHostedShellContainerAutoParamNetworkPolicyDisabled(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class LiveHostedShellContainerAutoParamNetworkPolicyAllowlist
-  extends LiveHostedShellContainerAutoParamNetworkPolicy {
+    extends LiveHostedShellContainerAutoParamNetworkPolicy {
   final LiveHostedShellNetworkPolicyAllowlistParam value;
   const LiveHostedShellContainerAutoParamNetworkPolicyAllowlist(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [LiveHostedShellContainerAutoParamNetworkPolicy] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownLiveHostedShellContainerAutoParamNetworkPolicy
-  extends LiveHostedShellContainerAutoParamNetworkPolicy {
+    extends LiveHostedShellContainerAutoParamNetworkPolicy {
   final Map<String, dynamic> raw;
   const UnknownLiveHostedShellContainerAutoParamNetworkPolicy(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 sealed class LiveHostedShellContainerAutoParamSkillsItem extends SdkUnion {
@@ -150,7 +186,8 @@ sealed class LiveHostedShellContainerAutoParamSkillsItem extends SdkUnion {
       try {
         final value = LiveSkillReferenceParam.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return LiveHostedShellContainerAutoParamSkillsItemSkillReference(value);
+          return LiveHostedShellContainerAutoParamSkillsItemSkillReference(
+              value);
         }
       } catch (_) {}
       try {
@@ -162,55 +199,62 @@ sealed class LiveHostedShellContainerAutoParamSkillsItem extends SdkUnion {
     }
     try {
       return LiveHostedShellContainerAutoParamSkillsItemSkillReference(
-        LiveSkillReferenceParam.fromJson(json as Map<String, dynamic>)
-      );
+          LiveSkillReferenceParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return LiveHostedShellContainerAutoParamSkillsItemInlineSkill(
-        LiveInlineSkillParam.fromJson(json as Map<String, dynamic>)
-      );
+          LiveInlineSkillParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "skill_reference",
-        "inline",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "skill_reference",
+          "inline",
+        }.contains(json["type"])) {
       return UnknownLiveHostedShellContainerAutoParamSkillsItem(json);
     }
-    throw FormatException("No variant matched for LiveHostedShellContainerAutoParamSkillsItem");
+    throw FormatException(
+        "No variant matched for LiveHostedShellContainerAutoParamSkillsItem");
   }
 }
 
 final class LiveHostedShellContainerAutoParamSkillsItemSkillReference
-  extends LiveHostedShellContainerAutoParamSkillsItem {
+    extends LiveHostedShellContainerAutoParamSkillsItem {
   final LiveSkillReferenceParam value;
   const LiveHostedShellContainerAutoParamSkillsItemSkillReference(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class LiveHostedShellContainerAutoParamSkillsItemInlineSkill extends LiveHostedShellContainerAutoParamSkillsItem {
+final class LiveHostedShellContainerAutoParamSkillsItemInlineSkill
+    extends LiveHostedShellContainerAutoParamSkillsItem {
   final LiveInlineSkillParam value;
   const LiveHostedShellContainerAutoParamSkillsItemInlineSkill(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [LiveHostedShellContainerAutoParamSkillsItem] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownLiveHostedShellContainerAutoParamSkillsItem extends LiveHostedShellContainerAutoParamSkillsItem {
+final class UnknownLiveHostedShellContainerAutoParamSkillsItem
+    extends LiveHostedShellContainerAutoParamSkillsItem {
   final Map<String, dynamic> raw;
   const UnknownLiveHostedShellContainerAutoParamSkillsItem(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 /// Typed representation of the `LiveHostedShellNetworkPolicyAllowlistParam` API schema.
 class LiveHostedShellNetworkPolicyAllowlistParam implements SdkJsonModel {
   /// Allow outbound network access only to specified domains. Always `allowlist`.
   final LiveHostedShellNetworkPolicyAllowlistParamType type;
+
   /// A list of allowed domains when type is `allowlist`.
   final List<String> allowedDomains;
 
-  const LiveHostedShellNetworkPolicyAllowlistParam({required this.type, required this.allowedDomains});
+  const LiveHostedShellNetworkPolicyAllowlistParam(
+      {required this.type, required this.allowedDomains});
 
   LiveHostedShellNetworkPolicyAllowlistParam Function({
     LiveHostedShellNetworkPolicyAllowlistParamType type,
@@ -220,28 +264,41 @@ class LiveHostedShellNetworkPolicyAllowlistParam implements SdkJsonModel {
   LiveHostedShellNetworkPolicyAllowlistParam _copyWith({
     Object? type = sdkOmittedValue,
     Object? allowedDomains = sdkOmittedValue,
-  }) => LiveHostedShellNetworkPolicyAllowlistParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveHostedShellNetworkPolicyAllowlistParamType,
-    allowedDomains: identical(allowedDomains, sdkOmittedValue) ? this.allowedDomains : allowedDomains as List<String>,
-  );
+  }) =>
+      LiveHostedShellNetworkPolicyAllowlistParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveHostedShellNetworkPolicyAllowlistParamType,
+        allowedDomains: identical(allowedDomains, sdkOmittedValue)
+            ? this.allowedDomains
+            : allowedDomains as List<String>,
+      );
 
-  factory LiveHostedShellNetworkPolicyAllowlistParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(LiveHostedShellNetworkPolicyAllowlistParam(
-    type: sdkRequired<LiveHostedShellNetworkPolicyAllowlistParamType>(
-      json['type'] != null ? LiveHostedShellNetworkPolicyAllowlistParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    allowedDomains: sdkRequired<List<String>>(
-      (json['allowed_domains'] as List?)?.map((e) => e as String).toList(),
-      'allowed_domains',
-    ),
-  ), json);
+  factory LiveHostedShellNetworkPolicyAllowlistParam.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveHostedShellNetworkPolicyAllowlistParam(
+            type: sdkRequired<LiveHostedShellNetworkPolicyAllowlistParamType>(
+              json['type'] != null
+                  ? LiveHostedShellNetworkPolicyAllowlistParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            allowedDomains: sdkRequired<List<String>>(
+              (json['allowed_domains'] as List?)
+                  ?.map((e) => e as String)
+                  .toList(),
+              'allowed_domains',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'allowed_domains': allowedDomains,
-  };
+        'type': type.toJson(),
+        'allowed_domains': allowedDomains,
+      };
 }
 
 /// A Responses shell tool. Use a hosted container or return local shell results with response.item.create. Domain
@@ -249,12 +306,15 @@ class LiveHostedShellNetworkPolicyAllowlistParam implements SdkJsonModel {
 class LiveHostedShellToolInputParam implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final LiveHostedShellToolInputParamType type;
+
   /// Optional API value serialized in the `environment` wire field.
   final LiveHostedShellToolInputParamEnvironment? environment;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const LiveHostedShellToolInputParam({required this.type, this.environment, this.clear = const {}});
+  const LiveHostedShellToolInputParam(
+      {required this.type, this.environment, this.clear = const {}});
 
   LiveHostedShellToolInputParam Function({
     LiveHostedShellToolInputParamType type,
@@ -264,32 +324,43 @@ class LiveHostedShellToolInputParam implements SdkJsonModel {
   LiveHostedShellToolInputParam _copyWith({
     Object? type = sdkOmittedValue,
     Object? environment = sdkOmittedValue,
-  }) => LiveHostedShellToolInputParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveHostedShellToolInputParamType,
-    environment: identical(
-      environment,
-      sdkOmittedValue,
-    ) ? this.environment : environment as LiveHostedShellToolInputParamEnvironment?,
-    clear: clear,
-  );
+  }) =>
+      LiveHostedShellToolInputParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveHostedShellToolInputParamType,
+        environment: identical(
+          environment,
+          sdkOmittedValue,
+        )
+            ? this.environment
+            : environment as LiveHostedShellToolInputParamEnvironment?,
+        clear: clear,
+      );
 
   factory LiveHostedShellToolInputParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(LiveHostedShellToolInputParam(
-    type: sdkRequired<LiveHostedShellToolInputParamType>(
-      json['type'] != null ? LiveHostedShellToolInputParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    environment: json['environment'] != null
-      ? LiveHostedShellToolInputParamEnvironment.fromJson(json['environment'])
-      : null,
-  ), json);
+      sdkKeepRawJson(
+          LiveHostedShellToolInputParam(
+            type: sdkRequired<LiveHostedShellToolInputParamType>(
+              json['type'] != null
+                  ? LiveHostedShellToolInputParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            environment: json['environment'] != null
+                ? LiveHostedShellToolInputParamEnvironment.fromJson(
+                    json['environment'])
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'environment'}),
-    'type': type.toJson(),
-    if (environment case final value?) 'environment': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'environment'}),
+        'type': type.toJson(),
+        if (environment case final value?) 'environment': value.toJson(),
+      };
 }
 
 sealed class LiveHostedShellToolInputParamEnvironment extends SdkUnion {
@@ -305,65 +376,75 @@ sealed class LiveHostedShellToolInputParamEnvironment extends SdkUnion {
       try {
         final value = LiveContainerReferenceParam.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return LiveHostedShellToolInputParamEnvironmentContainerReference(value);
+          return LiveHostedShellToolInputParamEnvironmentContainerReference(
+              value);
         }
       } catch (_) {}
       try {
         final value = LiveLocalEnvironmentParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return LiveHostedShellToolInputParamEnvironmentLocal(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return LiveHostedShellToolInputParamEnvironmentLocal(value);
+        }
       } catch (_) {}
     }
     try {
       return LiveHostedShellToolInputParamEnvironmentContainerAuto(
-        LiveHostedShellContainerAutoParam.fromJson(json as Map<String, dynamic>)
-      );
+          LiveHostedShellContainerAutoParam.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return LiveHostedShellToolInputParamEnvironmentContainerReference(
-        LiveContainerReferenceParam.fromJson(json as Map<String, dynamic>)
-      );
+          LiveContainerReferenceParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return LiveHostedShellToolInputParamEnvironmentLocal(
-        LiveLocalEnvironmentParam.fromJson(json as Map<String, dynamic>)
-      );
+          LiveLocalEnvironmentParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "container_auto",
-        "container_reference",
-        "local",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "container_auto",
+          "container_reference",
+          "local",
+        }.contains(json["type"])) {
       return UnknownLiveHostedShellToolInputParamEnvironment(json);
     }
-    throw FormatException("No variant matched for LiveHostedShellToolInputParamEnvironment");
+    throw FormatException(
+        "No variant matched for LiveHostedShellToolInputParamEnvironment");
   }
 }
 
-final class LiveHostedShellToolInputParamEnvironmentContainerAuto extends LiveHostedShellToolInputParamEnvironment {
+final class LiveHostedShellToolInputParamEnvironmentContainerAuto
+    extends LiveHostedShellToolInputParamEnvironment {
   final LiveHostedShellContainerAutoParam value;
   const LiveHostedShellToolInputParamEnvironmentContainerAuto(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class LiveHostedShellToolInputParamEnvironmentContainerReference
-  extends LiveHostedShellToolInputParamEnvironment {
+    extends LiveHostedShellToolInputParamEnvironment {
   final LiveContainerReferenceParam value;
   const LiveHostedShellToolInputParamEnvironmentContainerReference(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class LiveHostedShellToolInputParamEnvironmentLocal extends LiveHostedShellToolInputParamEnvironment {
+final class LiveHostedShellToolInputParamEnvironmentLocal
+    extends LiveHostedShellToolInputParamEnvironment {
   final LiveLocalEnvironmentParam value;
   const LiveHostedShellToolInputParamEnvironmentLocal(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [LiveHostedShellToolInputParamEnvironment] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownLiveHostedShellToolInputParamEnvironment extends LiveHostedShellToolInputParamEnvironment {
+final class UnknownLiveHostedShellToolInputParamEnvironment
+    extends LiveHostedShellToolInputParamEnvironment {
   final Map<String, dynamic> raw;
   const UnknownLiveHostedShellToolInputParamEnvironment(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

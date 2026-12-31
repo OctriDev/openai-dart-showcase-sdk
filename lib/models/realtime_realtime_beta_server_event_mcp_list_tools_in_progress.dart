@@ -8,8 +8,10 @@ part of 'realtime_realtime_beta_server.dart';
 class RealtimeBetaServerEventMCPListToolsInProgress implements SdkJsonModel {
   /// The unique ID of the server event.
   final String eventId;
+
   /// The event type, must be `mcp_list_tools.in_progress`.
   final RealtimeBetaServerEventMCPListToolsInProgressType type;
+
   /// The ID of the MCP list tools item.
   final String itemId;
 
@@ -29,26 +31,40 @@ class RealtimeBetaServerEventMCPListToolsInProgress implements SdkJsonModel {
     Object? eventId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? itemId = sdkOmittedValue,
-  }) => RealtimeBetaServerEventMCPListToolsInProgress(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RealtimeBetaServerEventMCPListToolsInProgressType,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-  );
+  }) =>
+      RealtimeBetaServerEventMCPListToolsInProgress(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RealtimeBetaServerEventMCPListToolsInProgressType,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+      );
 
-  factory RealtimeBetaServerEventMCPListToolsInProgress.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeBetaServerEventMCPListToolsInProgress(
-    eventId: sdkRequired<String>(json['event_id'] as String?, 'event_id'),
-    type: sdkRequired<RealtimeBetaServerEventMCPListToolsInProgressType>(
-      json['type'] != null ? RealtimeBetaServerEventMCPListToolsInProgressType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-  ), json);
+  factory RealtimeBetaServerEventMCPListToolsInProgress.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeBetaServerEventMCPListToolsInProgress(
+            eventId:
+                sdkRequired<String>(json['event_id'] as String?, 'event_id'),
+            type:
+                sdkRequired<RealtimeBetaServerEventMCPListToolsInProgressType>(
+              json['type'] != null
+                  ? RealtimeBetaServerEventMCPListToolsInProgressType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event_id': eventId,
-    'type': type.toJson(),
-    'item_id': itemId,
-  };
+        'event_id': eventId,
+        'type': type.toJson(),
+        'item_id': itemId,
+      };
 }

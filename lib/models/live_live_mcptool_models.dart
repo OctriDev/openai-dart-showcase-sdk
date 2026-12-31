@@ -8,14 +8,21 @@ part of 'live_live_mcptool.dart';
 class LiveMCPToolChoiceParam implements SdkJsonModel {
   /// The tool to call. Always `mcp`.
   final LiveMCPToolChoiceParamType type;
+
   /// The label of the MCP server to call.
   final String serverLabel;
+
   /// Optional `string` value serialized in the `name` wire field.
   final String? name;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const LiveMCPToolChoiceParam({required this.type, required this.serverLabel, this.name, this.clear = const {}});
+  const LiveMCPToolChoiceParam(
+      {required this.type,
+      required this.serverLabel,
+      this.name,
+      this.clear = const {}});
 
   LiveMCPToolChoiceParam Function({
     LiveMCPToolChoiceParamType type,
@@ -27,29 +34,40 @@ class LiveMCPToolChoiceParam implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? serverLabel = sdkOmittedValue,
     Object? name = sdkOmittedValue,
-  }) => LiveMCPToolChoiceParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveMCPToolChoiceParamType,
-    serverLabel: identical(serverLabel, sdkOmittedValue) ? this.serverLabel : serverLabel as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    clear: clear,
-  );
+  }) =>
+      LiveMCPToolChoiceParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveMCPToolChoiceParamType,
+        serverLabel: identical(serverLabel, sdkOmittedValue)
+            ? this.serverLabel
+            : serverLabel as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        clear: clear,
+      );
 
-  factory LiveMCPToolChoiceParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveMCPToolChoiceParam(
-    type: sdkRequired<LiveMCPToolChoiceParamType>(
-      json['type'] != null ? LiveMCPToolChoiceParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    serverLabel: sdkRequired<String>(json['server_label'] as String?, 'server_label'),
-    name: json['name'] as String?,
-  ), json);
+  factory LiveMCPToolChoiceParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveMCPToolChoiceParam(
+            type: sdkRequired<LiveMCPToolChoiceParamType>(
+              json['type'] != null
+                  ? LiveMCPToolChoiceParamType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            serverLabel: sdkRequired<String>(
+                json['server_label'] as String?, 'server_label'),
+            name: json['name'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'name'}),
-    'type': type.toJson(),
-    'server_label': serverLabel,
-    if (name case final value?) 'name': value,
-  };
+        ...sdkClearedFields(clear, const {'name'}),
+        'type': type.toJson(),
+        'server_label': serverLabel,
+        if (name case final value?) 'name': value,
+      };
 }
 
 /// Typed representation of the `LiveMCPToolInputParam` API schema.
@@ -59,21 +77,30 @@ class LiveMCPToolInputParam implements SdkJsonModel {
 
   const LiveMCPToolInputParam({required this.type});
 
-  LiveMCPToolInputParam Function({LiveMCPToolInputParamType type}) get copyWith => _copyWith;
+  LiveMCPToolInputParam Function({LiveMCPToolInputParamType type})
+      get copyWith => _copyWith;
 
-  LiveMCPToolInputParam _copyWith({Object? type = sdkOmittedValue}) => LiveMCPToolInputParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveMCPToolInputParamType,
-  );
+  LiveMCPToolInputParam _copyWith({Object? type = sdkOmittedValue}) =>
+      LiveMCPToolInputParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveMCPToolInputParamType,
+      );
 
-  factory LiveMCPToolInputParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveMCPToolInputParam(
-    type: sdkRequired<LiveMCPToolInputParamType>(
-      json['type'] != null ? LiveMCPToolInputParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory LiveMCPToolInputParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveMCPToolInputParam(
+            type: sdkRequired<LiveMCPToolInputParamType>(
+              json['type'] != null
+                  ? LiveMCPToolInputParamType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

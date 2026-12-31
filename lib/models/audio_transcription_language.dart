@@ -13,16 +13,20 @@ class TranscriptionLanguage implements SdkJsonModel {
 
   TranscriptionLanguage Function({String code}) get copyWith => _copyWith;
 
-  TranscriptionLanguage _copyWith({Object? code = sdkOmittedValue}) => TranscriptionLanguage(
-    code: identical(code, sdkOmittedValue) ? this.code : code as String,
-  );
+  TranscriptionLanguage _copyWith({Object? code = sdkOmittedValue}) =>
+      TranscriptionLanguage(
+        code: identical(code, sdkOmittedValue) ? this.code : code as String,
+      );
 
-  factory TranscriptionLanguage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TranscriptionLanguage(
-    code: sdkRequired<String>(json['code'] as String?, 'code'),
-  ), json);
+  factory TranscriptionLanguage.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          TranscriptionLanguage(
+            code: sdkRequired<String>(json['code'] as String?, 'code'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'code': code,
-  };
+        'code': code,
+      };
 }

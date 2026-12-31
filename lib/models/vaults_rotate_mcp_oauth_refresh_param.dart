@@ -9,15 +9,22 @@ class RotateMcpOauthRefreshParam implements SdkJsonModel {
   /// The replacement refresh token. Omit or pass `null` to keep the stored token. This secret is never returned in
   /// resources.
   final String? refreshToken;
+
   /// Replacement space-separated OAuth scopes for refresh requests. Omit to keep the scopes, or pass `null` to stop
   /// sending a scope parameter.
   final String? scope;
+
   /// Client-secret updates for the existing token endpoint authentication method.
   final RotateMcpOauthTokenEndpointAuthParam? tokenEndpointAuth;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const RotateMcpOauthRefreshParam({this.refreshToken, this.scope, this.tokenEndpointAuth, this.clear = const {}});
+  const RotateMcpOauthRefreshParam(
+      {this.refreshToken,
+      this.scope,
+      this.tokenEndpointAuth,
+      this.clear = const {}});
 
   RotateMcpOauthRefreshParam Function({
     String? refreshToken,
@@ -29,29 +36,41 @@ class RotateMcpOauthRefreshParam implements SdkJsonModel {
     Object? refreshToken = sdkOmittedValue,
     Object? scope = sdkOmittedValue,
     Object? tokenEndpointAuth = sdkOmittedValue,
-  }) => RotateMcpOauthRefreshParam(
-    refreshToken: identical(refreshToken, sdkOmittedValue) ? this.refreshToken : refreshToken as String?,
-    scope: identical(scope, sdkOmittedValue) ? this.scope : scope as String?,
-    tokenEndpointAuth: identical(
-      tokenEndpointAuth,
-      sdkOmittedValue,
-    ) ? this.tokenEndpointAuth : tokenEndpointAuth as RotateMcpOauthTokenEndpointAuthParam?,
-    clear: clear,
-  );
+  }) =>
+      RotateMcpOauthRefreshParam(
+        refreshToken: identical(refreshToken, sdkOmittedValue)
+            ? this.refreshToken
+            : refreshToken as String?,
+        scope:
+            identical(scope, sdkOmittedValue) ? this.scope : scope as String?,
+        tokenEndpointAuth: identical(
+          tokenEndpointAuth,
+          sdkOmittedValue,
+        )
+            ? this.tokenEndpointAuth
+            : tokenEndpointAuth as RotateMcpOauthTokenEndpointAuthParam?,
+        clear: clear,
+      );
 
-  factory RotateMcpOauthRefreshParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RotateMcpOauthRefreshParam(
-    refreshToken: json['refresh_token'] as String?,
-    scope: json['scope'] as String?,
-    tokenEndpointAuth: json['token_endpoint_auth'] != null
-      ? RotateMcpOauthTokenEndpointAuthParam.fromJson(json['token_endpoint_auth'])
-      : null,
-  ), json);
+  factory RotateMcpOauthRefreshParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RotateMcpOauthRefreshParam(
+            refreshToken: json['refresh_token'] as String?,
+            scope: json['scope'] as String?,
+            tokenEndpointAuth: json['token_endpoint_auth'] != null
+                ? RotateMcpOauthTokenEndpointAuthParam.fromJson(
+                    json['token_endpoint_auth'])
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'refresh_token', 'scope', 'token_endpoint_auth'}),
-    if (refreshToken case final value?) 'refresh_token': value,
-    if (scope case final value?) 'scope': value,
-    if (tokenEndpointAuth case final value?) 'token_endpoint_auth': value.toJson(),
-  };
+        ...sdkClearedFields(
+            clear, const {'refresh_token', 'scope', 'token_endpoint_auth'}),
+        if (refreshToken case final value?) 'refresh_token': value,
+        if (scope case final value?) 'scope': value,
+        if (tokenEndpointAuth case final value?)
+          'token_endpoint_auth': value.toJson(),
+      };
 }

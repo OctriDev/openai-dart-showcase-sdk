@@ -8,13 +8,16 @@ part of 'decisions_decision.dart';
 class DecisionResponse implements SdkJsonModel {
   /// The model used.
   final String model;
+
   /// Answers in question order. Any question can return a refusal instead of an answer; other questions can still
   /// receive answers. A refusal has `type: "refusal"` and the question's `name`, or `null` if it was unnamed.
   final List<AnswerResource> answers;
+
   /// Token usage for the request.
   final ResponseUsageResource usage;
 
-  const DecisionResponse({required this.model, required this.answers, required this.usage});
+  const DecisionResponse(
+      {required this.model, required this.answers, required this.usage});
 
   DecisionResponse Function({
     String model,
@@ -26,28 +29,41 @@ class DecisionResponse implements SdkJsonModel {
     Object? model = sdkOmittedValue,
     Object? answers = sdkOmittedValue,
     Object? usage = sdkOmittedValue,
-  }) => DecisionResponse(
-    model: identical(model, sdkOmittedValue) ? this.model : model as String,
-    answers: identical(answers, sdkOmittedValue) ? this.answers : answers as List<AnswerResource>,
-    usage: identical(usage, sdkOmittedValue) ? this.usage : usage as ResponseUsageResource,
-  );
+  }) =>
+      DecisionResponse(
+        model: identical(model, sdkOmittedValue) ? this.model : model as String,
+        answers: identical(answers, sdkOmittedValue)
+            ? this.answers
+            : answers as List<AnswerResource>,
+        usage: identical(usage, sdkOmittedValue)
+            ? this.usage
+            : usage as ResponseUsageResource,
+      );
 
-  factory DecisionResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DecisionResponse(
-    model: sdkRequired<String>(json['model'] as String?, 'model'),
-    answers: sdkRequired<List<AnswerResource>>(
-      (json['answers'] as List?)?.map((e) => AnswerResource.fromJson(e)).toList(),
-      'answers',
-    ),
-    usage: sdkRequired<ResponseUsageResource>(
-      json['usage'] != null ? ResponseUsageResource.fromJson(json['usage'] as Map<String, dynamic>) : null,
-      'usage',
-    ),
-  ), json);
+  factory DecisionResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DecisionResponse(
+            model: sdkRequired<String>(json['model'] as String?, 'model'),
+            answers: sdkRequired<List<AnswerResource>>(
+              (json['answers'] as List?)
+                  ?.map((e) => AnswerResource.fromJson(e))
+                  .toList(),
+              'answers',
+            ),
+            usage: sdkRequired<ResponseUsageResource>(
+              json['usage'] != null
+                  ? ResponseUsageResource.fromJson(
+                      json['usage'] as Map<String, dynamic>)
+                  : null,
+              'usage',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'model': model,
-    'answers': answers.map((item) => item.toJson()).toList(),
-    'usage': usage.toJson(),
-  };
+        'model': model,
+        'answers': answers.map((item) => item.toJson()).toList(),
+        'usage': usage.toJson(),
+      };
 }

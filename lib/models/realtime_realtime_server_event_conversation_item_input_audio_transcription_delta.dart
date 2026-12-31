@@ -6,17 +6,24 @@ part of 'realtime_realtime_server_event.dart';
 // realtime_realtime_server_event domain models
 /// Returned when the text value of an input audio transcription content part is updated with incremental transcription
 /// results.
-class RealtimeServerEventConversationItemInputAudioTranscriptionDelta implements SdkJsonModel {
+class RealtimeServerEventConversationItemInputAudioTranscriptionDelta
+    implements SdkJsonModel {
   /// The unique ID of the server event.
   final String eventId;
+
   /// The event type, must be `conversation.item.input_audio_transcription.delta`.
-  final RealtimeServerEventConversationItemInputAudioTranscriptionDeltaType type;
+  final RealtimeServerEventConversationItemInputAudioTranscriptionDeltaType
+      type;
+
   /// The ID of the item containing the audio that is being transcribed.
   final String itemId;
+
   /// The index of the content part in the item's content array.
   final int? contentIndex;
+
   /// The text delta.
   final String? delta;
+
   /// The log probabilities of the transcription. These can be enabled by configurating the session with `"include":
   /// ["item.input_audio_transcription.logprobs"]`. Each entry in the array corresponds a log probability of which token
   /// would be selected for this chunk of transcription. This can help to identify if it was possible there were
@@ -48,40 +55,62 @@ class RealtimeServerEventConversationItemInputAudioTranscriptionDelta implements
     Object? contentIndex = sdkOmittedValue,
     Object? delta = sdkOmittedValue,
     Object? logprobs = sdkOmittedValue,
-  }) => RealtimeServerEventConversationItemInputAudioTranscriptionDelta(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String,
-    type: identical(
-      type,
-      sdkOmittedValue,
-    ) ? this.type : type as RealtimeServerEventConversationItemInputAudioTranscriptionDeltaType,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    contentIndex: identical(contentIndex, sdkOmittedValue) ? this.contentIndex : contentIndex as int?,
-    delta: identical(delta, sdkOmittedValue) ? this.delta : delta as String?,
-    logprobs: identical(logprobs, sdkOmittedValue) ? this.logprobs : logprobs as List<LogProbProperties>?,
-  );
+  }) =>
+      RealtimeServerEventConversationItemInputAudioTranscriptionDelta(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String,
+        type: identical(
+          type,
+          sdkOmittedValue,
+        )
+            ? this.type
+            : type
+                as RealtimeServerEventConversationItemInputAudioTranscriptionDeltaType,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        contentIndex: identical(contentIndex, sdkOmittedValue)
+            ? this.contentIndex
+            : contentIndex as int?,
+        delta:
+            identical(delta, sdkOmittedValue) ? this.delta : delta as String?,
+        logprobs: identical(logprobs, sdkOmittedValue)
+            ? this.logprobs
+            : logprobs as List<LogProbProperties>?,
+      );
 
-  factory RealtimeServerEventConversationItemInputAudioTranscriptionDelta.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeServerEventConversationItemInputAudioTranscriptionDelta(
-    eventId: sdkRequired<String>(json['event_id'] as String?, 'event_id'),
-    type: sdkRequired<RealtimeServerEventConversationItemInputAudioTranscriptionDeltaType>(
-      json['type'] != null
-        ? RealtimeServerEventConversationItemInputAudioTranscriptionDeltaType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    contentIndex: (json['content_index'] as num?)?.toInt(),
-    delta: json['delta'] as String?,
-    logprobs: (json['logprobs'] as List?)?.map((e) => LogProbProperties.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory RealtimeServerEventConversationItemInputAudioTranscriptionDelta.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeServerEventConversationItemInputAudioTranscriptionDelta(
+            eventId:
+                sdkRequired<String>(json['event_id'] as String?, 'event_id'),
+            type: sdkRequired<
+                RealtimeServerEventConversationItemInputAudioTranscriptionDeltaType>(
+              json['type'] != null
+                  ? RealtimeServerEventConversationItemInputAudioTranscriptionDeltaType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            contentIndex: (json['content_index'] as num?)?.toInt(),
+            delta: json['delta'] as String?,
+            logprobs: (json['logprobs'] as List?)
+                ?.map((e) =>
+                    LogProbProperties.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event_id': eventId,
-    'type': type.toJson(),
-    'item_id': itemId,
-    if (contentIndex case final value?) 'content_index': value,
-    if (delta case final value?) 'delta': value,
-    if (logprobs case final value?) 'logprobs': value.map((item) => item.toJson()).toList(),
-  };
+        'event_id': eventId,
+        'type': type.toJson(),
+        'item_id': itemId,
+        if (contentIndex case final value?) 'content_index': value,
+        if (delta case final value?) 'delta': value,
+        if (logprobs case final value?)
+          'logprobs': value.map((item) => item.toJson()).toList(),
+      };
 }

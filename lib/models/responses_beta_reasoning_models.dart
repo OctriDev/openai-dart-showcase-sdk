@@ -7,7 +7,10 @@ part of 'responses_beta_reasoning.dart';
 sealed class BetaReasoningSummary extends SdkUnion {
   const BetaReasoningSummary();
   factory BetaReasoningSummary.fromJson(Object? json) {
-    try { return BetaReasoningSummaryPresetModel(BetaReasoningSummaryPreset.fromJson(json as String)); } catch (_) {}
+    try {
+      return BetaReasoningSummaryPresetModel(
+          BetaReasoningSummaryPreset.fromJson(json as String));
+    } catch (_) {}
     throw FormatException("No variant matched for BetaReasoningSummary");
   }
 }
@@ -15,13 +18,17 @@ sealed class BetaReasoningSummary extends SdkUnion {
 final class BetaReasoningSummaryPresetModel extends BetaReasoningSummary {
   final BetaReasoningSummaryPreset value;
   const BetaReasoningSummaryPresetModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 sealed class BetaReasoningContext extends SdkUnion {
   const BetaReasoningContext();
   factory BetaReasoningContext.fromJson(Object? json) {
-    try { return BetaReasoningContextPresetModel(BetaReasoningContextPreset.fromJson(json as String)); } catch (_) {}
+    try {
+      return BetaReasoningContextPresetModel(
+          BetaReasoningContextPreset.fromJson(json as String));
+    } catch (_) {}
     throw FormatException("No variant matched for BetaReasoningContext");
   }
 }
@@ -29,23 +36,28 @@ sealed class BetaReasoningContext extends SdkUnion {
 final class BetaReasoningContextPresetModel extends BetaReasoningContext {
   final BetaReasoningContextPreset value;
   const BetaReasoningContextPresetModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 sealed class BetaReasoningGenerateSummary extends SdkUnion {
   const BetaReasoningGenerateSummary();
   factory BetaReasoningGenerateSummary.fromJson(Object? json) {
     try {
-      return BetaReasoningGenerateSummaryPresetModel(BetaReasoningGenerateSummaryPreset.fromJson(json as String));
+      return BetaReasoningGenerateSummaryPresetModel(
+          BetaReasoningGenerateSummaryPreset.fromJson(json as String));
     } catch (_) {}
-    throw FormatException("No variant matched for BetaReasoningGenerateSummary");
+    throw FormatException(
+        "No variant matched for BetaReasoningGenerateSummary");
   }
 }
 
-final class BetaReasoningGenerateSummaryPresetModel extends BetaReasoningGenerateSummary {
+final class BetaReasoningGenerateSummaryPresetModel
+    extends BetaReasoningGenerateSummary {
   final BetaReasoningGenerateSummaryPreset value;
   const BetaReasoningGenerateSummaryPresetModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// Configuration options for
@@ -54,14 +66,19 @@ class BetaReasoning implements SdkJsonModel {
   /// Controls the reasoning execution mode for the request.
   /// When returned on a response, this is the effective execution mode.
   final String? mode;
+
   /// Optional API value serialized in the `effort` wire field.
   final BetaReasoningEffort? effort;
+
   /// Optional API value serialized in the `summary` wire field.
   final BetaReasoningSummaryPreset? summary;
+
   /// Optional API value serialized in the `context` wire field.
   final BetaReasoningContextPreset? context;
+
   /// Optional API value serialized in the `generate_summary` wire field.
   final BetaReasoningGenerateSummaryPreset? generateSummary;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -88,43 +105,66 @@ class BetaReasoning implements SdkJsonModel {
     Object? summary = sdkOmittedValue,
     Object? context = sdkOmittedValue,
     Object? generateSummary = sdkOmittedValue,
-  }) => BetaReasoning(
-    mode: identical(mode, sdkOmittedValue) ? this.mode : mode as String?,
-    effort: identical(effort, sdkOmittedValue) ? this.effort : effort as BetaReasoningEffort?,
-    summary: identical(summary, sdkOmittedValue) ? this.summary : summary as BetaReasoningSummaryPreset?,
-    context: identical(context, sdkOmittedValue) ? this.context : context as BetaReasoningContextPreset?,
-    generateSummary: identical(
-      generateSummary,
-      sdkOmittedValue,
-    ) ? this.generateSummary : generateSummary as BetaReasoningGenerateSummaryPreset?,
-    clear: clear,
-  );
+  }) =>
+      BetaReasoning(
+        mode: identical(mode, sdkOmittedValue) ? this.mode : mode as String?,
+        effort: identical(effort, sdkOmittedValue)
+            ? this.effort
+            : effort as BetaReasoningEffort?,
+        summary: identical(summary, sdkOmittedValue)
+            ? this.summary
+            : summary as BetaReasoningSummaryPreset?,
+        context: identical(context, sdkOmittedValue)
+            ? this.context
+            : context as BetaReasoningContextPreset?,
+        generateSummary: identical(
+          generateSummary,
+          sdkOmittedValue,
+        )
+            ? this.generateSummary
+            : generateSummary as BetaReasoningGenerateSummaryPreset?,
+        clear: clear,
+      );
 
-  factory BetaReasoning.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaReasoning(
-    mode: json['mode'] as String?,
-    effort: json['effort'] != null ? BetaReasoningEffort.fromJson(json['effort']) : null,
-    summary: json['summary'] != null ? BetaReasoningSummaryPreset.fromJson(json['summary'] as String) : null,
-    context: json['context'] != null ? BetaReasoningContextPreset.fromJson(json['context'] as String) : null,
-    generateSummary: json['generate_summary'] != null
-      ? BetaReasoningGenerateSummaryPreset.fromJson(json['generate_summary'] as String)
-      : null,
-  ), json);
+  factory BetaReasoning.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      BetaReasoning(
+        mode: json['mode'] as String?,
+        effort: json['effort'] != null
+            ? BetaReasoningEffort.fromJson(json['effort'])
+            : null,
+        summary: json['summary'] != null
+            ? BetaReasoningSummaryPreset.fromJson(json['summary'] as String)
+            : null,
+        context: json['context'] != null
+            ? BetaReasoningContextPreset.fromJson(json['context'] as String)
+            : null,
+        generateSummary: json['generate_summary'] != null
+            ? BetaReasoningGenerateSummaryPreset.fromJson(
+                json['generate_summary'] as String)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'effort', 'summary', 'context', 'generate_summary'}),
-    if (mode case final value?) 'mode': value,
-    if (effort case final value?) 'effort': value.toJson(),
-    if (summary case final value?) 'summary': value.toJson(),
-    if (context case final value?) 'context': value.toJson(),
-    if (generateSummary case final value?) 'generate_summary': value.toJson(),
-  };
+        ...sdkClearedFields(
+            clear, const {'effort', 'summary', 'context', 'generate_summary'}),
+        if (mode case final value?) 'mode': value,
+        if (effort case final value?) 'effort': value.toJson(),
+        if (summary case final value?) 'summary': value.toJson(),
+        if (context case final value?) 'context': value.toJson(),
+        if (generateSummary case final value?)
+          'generate_summary': value.toJson(),
+      };
 }
 
 sealed class BetaReasoningEffort extends SdkUnion {
   const BetaReasoningEffort();
   factory BetaReasoningEffort.fromJson(Object? json) {
-    try { return BetaReasoningEffortPresetModel(BetaReasoningEffortPreset.fromJson(json as String)); } catch (_) {}
+    try {
+      return BetaReasoningEffortPresetModel(
+          BetaReasoningEffortPreset.fromJson(json as String));
+    } catch (_) {}
     throw FormatException("No variant matched for BetaReasoningEffort");
   }
 }
@@ -132,7 +172,8 @@ sealed class BetaReasoningEffort extends SdkUnion {
 final class BetaReasoningEffortPresetModel extends BetaReasoningEffort {
   final BetaReasoningEffortPreset value;
   const BetaReasoningEffortPresetModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A description of the chain of thought used by a reasoning model while generating
@@ -142,19 +183,26 @@ final class BetaReasoningEffortPresetModel extends BetaReasoningEffort {
 class BetaReasoningItem implements SdkJsonModel {
   /// The agent that produced this item.
   final BetaAgentTag? agent;
+
   /// The type of the object. Always `reasoning`.
   final BetaReasoningItemType type;
+
   /// The unique identifier of the reasoning content.
   final String id;
+
   /// Optional `string` value serialized in the `encrypted_content` wire field.
   final String? encryptedContent;
+
   /// Reasoning summary content.
   final List<BetaSummaryTextContent> summary;
+
   /// Reasoning text content.
   final List<BetaReasoningTextContent>? content;
+
   /// The status of the item. One of `in_progress`, `completed`, or
   /// `incomplete`. Populated when items are returned via API.
   final BetaReasoningItemStatus? status;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -187,49 +235,76 @@ class BetaReasoningItem implements SdkJsonModel {
     Object? summary = sdkOmittedValue,
     Object? content = sdkOmittedValue,
     Object? status = sdkOmittedValue,
-  }) => BetaReasoningItem(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as BetaAgentTag?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaReasoningItemType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    encryptedContent: identical(
-      encryptedContent,
-      sdkOmittedValue,
-    ) ? this.encryptedContent : encryptedContent as String?,
-    summary: identical(summary, sdkOmittedValue) ? this.summary : summary as List<BetaSummaryTextContent>,
-    content: identical(content, sdkOmittedValue) ? this.content : content as List<BetaReasoningTextContent>?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as BetaReasoningItemStatus?,
-    clear: clear,
-  );
+  }) =>
+      BetaReasoningItem(
+        agent: identical(agent, sdkOmittedValue)
+            ? this.agent
+            : agent as BetaAgentTag?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaReasoningItemType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        encryptedContent: identical(
+          encryptedContent,
+          sdkOmittedValue,
+        )
+            ? this.encryptedContent
+            : encryptedContent as String?,
+        summary: identical(summary, sdkOmittedValue)
+            ? this.summary
+            : summary as List<BetaSummaryTextContent>,
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as List<BetaReasoningTextContent>?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as BetaReasoningItemStatus?,
+        clear: clear,
+      );
 
-  factory BetaReasoningItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaReasoningItem(
-    agent: json['agent'] != null ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>) : null,
-    type: sdkRequired<BetaReasoningItemType>(
-      json['type'] != null ? BetaReasoningItemType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    encryptedContent: json['encrypted_content'] as String?,
-    summary: sdkRequired<List<BetaSummaryTextContent>>(
-      (json['summary'] as List?)?.map((e) => BetaSummaryTextContent.fromJson(e as Map<String, dynamic>)).toList(),
-      'summary',
-    ),
-    content: (json['content'] as List?)?.map(
-      (e) => BetaReasoningTextContent.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    status: json['status'] != null ? BetaReasoningItemStatus.fromJson(json['status'] as String) : null,
-  ), json);
+  factory BetaReasoningItem.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaReasoningItem(
+            agent: json['agent'] != null
+                ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>)
+                : null,
+            type: sdkRequired<BetaReasoningItemType>(
+              json['type'] != null
+                  ? BetaReasoningItemType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            encryptedContent: json['encrypted_content'] as String?,
+            summary: sdkRequired<List<BetaSummaryTextContent>>(
+              (json['summary'] as List?)
+                  ?.map((e) => BetaSummaryTextContent.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'summary',
+            ),
+            content: (json['content'] as List?)
+                ?.map((e) => BetaReasoningTextContent.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            status: json['status'] != null
+                ? BetaReasoningItemStatus.fromJson(json['status'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'agent', 'encrypted_content'}),
-    if (agent case final value?) 'agent': value.toJson(),
-    'type': type.toJson(),
-    'id': id,
-    if (encryptedContent case final value?) 'encrypted_content': value,
-    'summary': summary.map((item) => item.toJson()).toList(),
-    if (content case final value?) 'content': value.map((item) => item.toJson()).toList(),
-    if (status case final value?) 'status': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'agent', 'encrypted_content'}),
+        if (agent case final value?) 'agent': value.toJson(),
+        'type': type.toJson(),
+        'id': id,
+        if (encryptedContent case final value?) 'encrypted_content': value,
+        'summary': summary.map((item) => item.toJson()).toList(),
+        if (content case final value?)
+          'content': value.map((item) => item.toJson()).toList(),
+        if (status case final value?) 'status': value.toJson(),
+      };
 }
 
 // BetaReasoningModeEnum = String
@@ -238,32 +313,44 @@ class BetaReasoningItem implements SdkJsonModel {
 class BetaReasoningTextContent implements SdkJsonModel {
   /// The type of the reasoning text. Always `reasoning_text`.
   final BetaReasoningTextContentType type;
+
   /// The reasoning text from the model.
   final String text;
 
   const BetaReasoningTextContent({required this.type, required this.text});
 
-  BetaReasoningTextContent Function({BetaReasoningTextContentType type, String text}) get copyWith => _copyWith;
+  BetaReasoningTextContent Function(
+      {BetaReasoningTextContentType type,
+      String text}) get copyWith => _copyWith;
 
   BetaReasoningTextContent _copyWith({
     Object? type = sdkOmittedValue,
     Object? text = sdkOmittedValue,
-  }) => BetaReasoningTextContent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaReasoningTextContentType,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String,
-  );
+  }) =>
+      BetaReasoningTextContent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaReasoningTextContentType,
+        text: identical(text, sdkOmittedValue) ? this.text : text as String,
+      );
 
-  factory BetaReasoningTextContent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaReasoningTextContent(
-    type: sdkRequired<BetaReasoningTextContentType>(
-      json['type'] != null ? BetaReasoningTextContentType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    text: sdkRequired<String>(json['text'] as String?, 'text'),
-  ), json);
+  factory BetaReasoningTextContent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaReasoningTextContent(
+            type: sdkRequired<BetaReasoningTextContentType>(
+              json['type'] != null
+                  ? BetaReasoningTextContentType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            text: sdkRequired<String>(json['text'] as String?, 'text'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'text': text,
-  };
+        'type': type.toJson(),
+        'text': text,
+      };
 }

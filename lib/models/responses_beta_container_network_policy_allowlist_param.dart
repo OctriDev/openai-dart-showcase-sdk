@@ -8,8 +8,10 @@ part of 'responses_beta_container.dart';
 class BetaContainerNetworkPolicyAllowlistParam implements SdkJsonModel {
   /// Allow outbound network access only to specified domains. Always `allowlist`.
   final BetaContainerNetworkPolicyAllowlistParamType type;
+
   /// A list of allowed domains when type is `allowlist`.
   final List<String> allowedDomains;
+
   /// Optional domain-scoped secrets for allowlisted domains.
   final List<BetaContainerNetworkPolicyDomainSecretParam>? domainSecrets;
 
@@ -29,34 +31,53 @@ class BetaContainerNetworkPolicyAllowlistParam implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? allowedDomains = sdkOmittedValue,
     Object? domainSecrets = sdkOmittedValue,
-  }) => BetaContainerNetworkPolicyAllowlistParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaContainerNetworkPolicyAllowlistParamType,
-    allowedDomains: identical(allowedDomains, sdkOmittedValue) ? this.allowedDomains : allowedDomains as List<String>,
-    domainSecrets: identical(
-      domainSecrets,
-      sdkOmittedValue,
-    ) ? this.domainSecrets : domainSecrets as List<BetaContainerNetworkPolicyDomainSecretParam>?,
-  );
+  }) =>
+      BetaContainerNetworkPolicyAllowlistParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaContainerNetworkPolicyAllowlistParamType,
+        allowedDomains: identical(allowedDomains, sdkOmittedValue)
+            ? this.allowedDomains
+            : allowedDomains as List<String>,
+        domainSecrets: identical(
+          domainSecrets,
+          sdkOmittedValue,
+        )
+            ? this.domainSecrets
+            : domainSecrets
+                as List<BetaContainerNetworkPolicyDomainSecretParam>?,
+      );
 
-  factory BetaContainerNetworkPolicyAllowlistParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaContainerNetworkPolicyAllowlistParam(
-    type: sdkRequired<BetaContainerNetworkPolicyAllowlistParamType>(
-      json['type'] != null ? BetaContainerNetworkPolicyAllowlistParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    allowedDomains: sdkRequired<List<String>>(
-      (json['allowed_domains'] as List?)?.map((e) => e as String).toList(),
-      'allowed_domains',
-    ),
-    domainSecrets: (json['domain_secrets'] as List?)?.map(
-      (e) => BetaContainerNetworkPolicyDomainSecretParam.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory BetaContainerNetworkPolicyAllowlistParam.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaContainerNetworkPolicyAllowlistParam(
+            type: sdkRequired<BetaContainerNetworkPolicyAllowlistParamType>(
+              json['type'] != null
+                  ? BetaContainerNetworkPolicyAllowlistParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            allowedDomains: sdkRequired<List<String>>(
+              (json['allowed_domains'] as List?)
+                  ?.map((e) => e as String)
+                  .toList(),
+              'allowed_domains',
+            ),
+            domainSecrets: (json['domain_secrets'] as List?)
+                ?.map((e) =>
+                    BetaContainerNetworkPolicyDomainSecretParam.fromJson(
+                        e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'allowed_domains': allowedDomains,
-    if (domainSecrets case final value?) 'domain_secrets': value.map((item) => item.toJson()).toList(),
-  };
+        'type': type.toJson(),
+        'allowed_domains': allowedDomains,
+        if (domainSecrets case final value?)
+          'domain_secrets': value.map((item) => item.toJson()).toList(),
+      };
 }

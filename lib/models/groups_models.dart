@@ -13,72 +13,99 @@ class CreateGroupBody implements SdkJsonModel {
 
   CreateGroupBody Function({String name}) get copyWith => _copyWith;
 
-  CreateGroupBody _copyWith({Object? name = sdkOmittedValue}) => CreateGroupBody(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-  );
+  CreateGroupBody _copyWith({Object? name = sdkOmittedValue}) =>
+      CreateGroupBody(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+      );
 
-  factory CreateGroupBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateGroupBody(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-  ), json);
+  factory CreateGroupBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      CreateGroupBody(
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-  };
+        'name': name,
+      };
 }
 
 /// Confirmation payload returned after deleting a group.
 class GroupDeletedResource implements SdkJsonModel {
   /// Always `group.deleted`.
   final GroupDeletedResourceObject object;
+
   /// Identifier of the deleted group.
   final String id;
+
   /// Whether the group was deleted.
   final bool deleted;
 
-  const GroupDeletedResource({required this.object, required this.id, required this.deleted});
+  const GroupDeletedResource(
+      {required this.object, required this.id, required this.deleted});
 
-  GroupDeletedResource Function({GroupDeletedResourceObject object, String id, bool deleted}) get copyWith => _copyWith;
+  GroupDeletedResource Function(
+      {GroupDeletedResourceObject object,
+      String id,
+      bool deleted}) get copyWith => _copyWith;
 
   GroupDeletedResource _copyWith({
     Object? object = sdkOmittedValue,
     Object? id = sdkOmittedValue,
     Object? deleted = sdkOmittedValue,
-  }) => GroupDeletedResource(
-    object: identical(object, sdkOmittedValue) ? this.object : object as GroupDeletedResourceObject,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    deleted: identical(deleted, sdkOmittedValue) ? this.deleted : deleted as bool,
-  );
+  }) =>
+      GroupDeletedResource(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as GroupDeletedResourceObject,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        deleted: identical(deleted, sdkOmittedValue)
+            ? this.deleted
+            : deleted as bool,
+      );
 
-  factory GroupDeletedResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GroupDeletedResource(
-    object: sdkRequired<GroupDeletedResourceObject>(
-      json['object'] != null ? GroupDeletedResourceObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    deleted: sdkRequired<bool>(json['deleted'] as bool?, 'deleted'),
-  ), json);
+  factory GroupDeletedResource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GroupDeletedResource(
+            object: sdkRequired<GroupDeletedResourceObject>(
+              json['object'] != null
+                  ? GroupDeletedResourceObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            deleted: sdkRequired<bool>(json['deleted'] as bool?, 'deleted'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'id': id,
-    'deleted': deleted,
-  };
+        'object': object.toJson(),
+        'id': id,
+        'deleted': deleted,
+      };
 }
 
 /// Paginated list of organization groups.
 class GroupListResource implements SdkJsonModel {
   /// Always `list`.
   final GroupListResourceObject object;
+
   /// Groups returned in the current page.
   final List<GroupResponse> data;
+
   /// Whether additional groups are available when paginating.
   final bool hasMore;
+
   /// Cursor to fetch the next page of results, or `null` if there are no more results.
   final String? next;
 
-  const GroupListResource({required this.object, required this.data, required this.hasMore, required this.next});
+  const GroupListResource(
+      {required this.object,
+      required this.data,
+      required this.hasMore,
+      required this.next});
 
   GroupListResource Function({
     GroupListResourceObject object,
@@ -92,43 +119,61 @@ class GroupListResource implements SdkJsonModel {
     Object? data = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
     Object? next = sdkOmittedValue,
-  }) => GroupListResource(
-    object: identical(object, sdkOmittedValue) ? this.object : object as GroupListResourceObject,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<GroupResponse>,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool,
-    next: identical(next, sdkOmittedValue) ? this.next : next as String?,
-  );
+  }) =>
+      GroupListResource(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as GroupListResourceObject,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<GroupResponse>,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool,
+        next: identical(next, sdkOmittedValue) ? this.next : next as String?,
+      );
 
-  factory GroupListResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GroupListResource(
-    object: sdkRequired<GroupListResourceObject>(
-      json['object'] != null ? GroupListResourceObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    data: sdkRequired<List<GroupResponse>>(
-      (json['data'] as List?)?.map((e) => GroupResponse.fromJson(e as Map<String, dynamic>)).toList(),
-      'data',
-    ),
-    hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
-    next: json['next'] as String?,
-  ), json);
+  factory GroupListResource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GroupListResource(
+            object: sdkRequired<GroupListResourceObject>(
+              json['object'] != null
+                  ? GroupListResourceObject.fromJson(json['object'] as String)
+                  : null,
+              'object',
+            ),
+            data: sdkRequired<List<GroupResponse>>(
+              (json['data'] as List?)
+                  ?.map(
+                      (e) => GroupResponse.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'data',
+            ),
+            hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
+            next: json['next'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'data': data.map((item) => item.toJson()).toList(),
-    'has_more': hasMore,
-    'next': next,
-  };
+        'object': object.toJson(),
+        'data': data.map((item) => item.toJson()).toList(),
+        'has_more': hasMore,
+        'next': next,
+      };
 }
 
 /// Response returned after updating a group.
 class GroupResourceWithSuccess implements SdkJsonModel {
   /// Identifier for the group.
   final String id;
+
   /// Updated display name for the group.
   final String name;
+
   /// Unix timestamp (in seconds) when the group was created.
   final int createdAt;
+
   /// Whether the group is managed through SCIM and controlled by your identity provider.
   final bool isScimManaged;
 
@@ -151,39 +196,53 @@ class GroupResourceWithSuccess implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? isScimManaged = sdkOmittedValue,
-  }) => GroupResourceWithSuccess(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int,
-    isScimManaged: identical(isScimManaged, sdkOmittedValue) ? this.isScimManaged : isScimManaged as bool,
-  );
+  }) =>
+      GroupResourceWithSuccess(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int,
+        isScimManaged: identical(isScimManaged, sdkOmittedValue)
+            ? this.isScimManaged
+            : isScimManaged as bool,
+      );
 
-  factory GroupResourceWithSuccess.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GroupResourceWithSuccess(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    createdAt: sdkRequired<int>((json['created_at'] as num?)?.toInt(), 'created_at'),
-    isScimManaged: sdkRequired<bool>(json['is_scim_managed'] as bool?, 'is_scim_managed'),
-  ), json);
+  factory GroupResourceWithSuccess.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GroupResourceWithSuccess(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            createdAt: sdkRequired<int>(
+                (json['created_at'] as num?)?.toInt(), 'created_at'),
+            isScimManaged: sdkRequired<bool>(
+                json['is_scim_managed'] as bool?, 'is_scim_managed'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'name': name,
-    'created_at': createdAt,
-    'is_scim_managed': isScimManaged,
-  };
+        'id': id,
+        'name': name,
+        'created_at': createdAt,
+        'is_scim_managed': isScimManaged,
+      };
 }
 
 /// Details about an organization group.
 class GroupResponse implements SdkJsonModel {
   /// Identifier for the group.
   final String id;
+
   /// Display name of the group.
   final String name;
+
   /// Unix timestamp (in seconds) when the group was created.
   final int createdAt;
+
   /// Whether the group is managed through SCIM and controlled by your identity provider.
   final bool isScimManaged;
+
   /// The type of the group.
   final GroupResponseGroupType groupType;
 
@@ -209,37 +268,49 @@ class GroupResponse implements SdkJsonModel {
     Object? createdAt = sdkOmittedValue,
     Object? isScimManaged = sdkOmittedValue,
     Object? groupType = sdkOmittedValue,
-  }) => GroupResponse(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int,
-    isScimManaged: identical(isScimManaged, sdkOmittedValue) ? this.isScimManaged : isScimManaged as bool,
-    groupType: identical(groupType, sdkOmittedValue) ? this.groupType : groupType as GroupResponseGroupType,
-  );
+  }) =>
+      GroupResponse(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int,
+        isScimManaged: identical(isScimManaged, sdkOmittedValue)
+            ? this.isScimManaged
+            : isScimManaged as bool,
+        groupType: identical(groupType, sdkOmittedValue)
+            ? this.groupType
+            : groupType as GroupResponseGroupType,
+      );
 
-  factory GroupResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GroupResponse(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    createdAt: sdkRequired<int>((json['created_at'] as num?)?.toInt(), 'created_at'),
-    isScimManaged: sdkRequired<bool>(json['is_scim_managed'] as bool?, 'is_scim_managed'),
-    groupType: sdkRequired<GroupResponseGroupType>(
-      json['group_type'] != null ? GroupResponseGroupType.fromJson(json['group_type'] as String) : null,
-      'group_type',
-    ),
-  ), json);
+  factory GroupResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      GroupResponse(
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        createdAt: sdkRequired<int>(
+            (json['created_at'] as num?)?.toInt(), 'created_at'),
+        isScimManaged: sdkRequired<bool>(
+            json['is_scim_managed'] as bool?, 'is_scim_managed'),
+        groupType: sdkRequired<GroupResponseGroupType>(
+          json['group_type'] != null
+              ? GroupResponseGroupType.fromJson(json['group_type'] as String)
+              : null,
+          'group_type',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'name': name,
-    'created_at': createdAt,
-    'is_scim_managed': isScimManaged,
-    'group_type': groupType.toJson(),
-  };
+        'id': id,
+        'name': name,
+        'created_at': createdAt,
+        'is_scim_managed': isScimManaged,
+        'group_type': groupType.toJson(),
+      };
 }
 
 final class ListGroupsOrder {
-
   final String value;
 
   const ListGroupsOrder._(this.value);
@@ -251,12 +322,15 @@ final class ListGroupsOrder {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ListGroupsOrder && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ListGroupsOrder && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Request payload for updating the details of an existing group.
@@ -268,16 +342,19 @@ class UpdateGroupBody implements SdkJsonModel {
 
   UpdateGroupBody Function({String name}) get copyWith => _copyWith;
 
-  UpdateGroupBody _copyWith({Object? name = sdkOmittedValue}) => UpdateGroupBody(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-  );
+  UpdateGroupBody _copyWith({Object? name = sdkOmittedValue}) =>
+      UpdateGroupBody(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+      );
 
-  factory UpdateGroupBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(UpdateGroupBody(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-  ), json);
+  factory UpdateGroupBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      UpdateGroupBody(
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-  };
+        'name': name,
+      };
 }

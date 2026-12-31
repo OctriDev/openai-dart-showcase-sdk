@@ -8,14 +8,19 @@ part of 'beta_response.dart';
 class BetaResponseWsError implements SdkJsonModel {
   /// The agent that owns this multi-agent streaming event.
   final BetaAgentTag? agent;
+
   /// The type of the event. Always `error`.
   final BetaResponseWsErrorType type;
+
   /// The HTTP status code associated with a WebSocket protocol error.
   final int? status;
+
   /// The sequence number of an error emitted by the response stream.
   final int? sequenceNumber;
+
   /// Details about the error.
   final BetaErrorPayload error;
+
   /// The WebSocket lane that emitted this event. This field is present when the
   /// originating `response.create` event supplied a `stream_id`.
   final String? streamId;
@@ -45,37 +50,59 @@ class BetaResponseWsError implements SdkJsonModel {
     Object? sequenceNumber = sdkOmittedValue,
     Object? error = sdkOmittedValue,
     Object? streamId = sdkOmittedValue,
-  }) => BetaResponseWsError(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as BetaAgentTag?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaResponseWsErrorType,
-    status: identical(status, sdkOmittedValue) ? this.status : status as int?,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int?,
-    error: identical(error, sdkOmittedValue) ? this.error : error as BetaErrorPayload,
-    streamId: identical(streamId, sdkOmittedValue) ? this.streamId : streamId as String?,
-  );
+  }) =>
+      BetaResponseWsError(
+        agent: identical(agent, sdkOmittedValue)
+            ? this.agent
+            : agent as BetaAgentTag?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaResponseWsErrorType,
+        status:
+            identical(status, sdkOmittedValue) ? this.status : status as int?,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int?,
+        error: identical(error, sdkOmittedValue)
+            ? this.error
+            : error as BetaErrorPayload,
+        streamId: identical(streamId, sdkOmittedValue)
+            ? this.streamId
+            : streamId as String?,
+      );
 
-  factory BetaResponseWsError.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaResponseWsError(
-    agent: json['agent'] != null ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>) : null,
-    type: sdkRequired<BetaResponseWsErrorType>(
-      json['type'] != null ? BetaResponseWsErrorType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    status: (json['status'] as num?)?.toInt(),
-    sequenceNumber: (json['sequence_number'] as num?)?.toInt(),
-    error: sdkRequired<BetaErrorPayload>(
-      json['error'] != null ? BetaErrorPayload.fromJson(json['error'] as Map<String, dynamic>) : null,
-      'error',
-    ),
-    streamId: json['stream_id'] as String?,
-  ), json);
+  factory BetaResponseWsError.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponseWsError(
+            agent: json['agent'] != null
+                ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>)
+                : null,
+            type: sdkRequired<BetaResponseWsErrorType>(
+              json['type'] != null
+                  ? BetaResponseWsErrorType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            status: (json['status'] as num?)?.toInt(),
+            sequenceNumber: (json['sequence_number'] as num?)?.toInt(),
+            error: sdkRequired<BetaErrorPayload>(
+              json['error'] != null
+                  ? BetaErrorPayload.fromJson(
+                      json['error'] as Map<String, dynamic>)
+                  : null,
+              'error',
+            ),
+            streamId: json['stream_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (agent case final value?) 'agent': value.toJson(),
-    'type': type.toJson(),
-    if (status case final value?) 'status': value,
-    if (sequenceNumber case final value?) 'sequence_number': value,
-    'error': error.toJson(),
-    if (streamId case final value?) 'stream_id': value,
-  };
+        if (agent case final value?) 'agent': value.toJson(),
+        'type': type.toJson(),
+        if (status case final value?) 'status': value,
+        if (sequenceNumber case final value?) 'sequence_number': value,
+        'error': error.toJson(),
+        if (streamId case final value?) 'stream_id': value,
+      };
 }

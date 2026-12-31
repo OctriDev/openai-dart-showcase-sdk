@@ -8,7 +8,8 @@ sealed class ImageGenToolCallQuality extends SdkUnion {
   const ImageGenToolCallQuality();
   factory ImageGenToolCallQuality.fromJson(Object? json) {
     try {
-      return ImageGenToolCallQualityPresetModel(ImageGenToolCallQualityPreset.fromJson(json as String));
+      return ImageGenToolCallQualityPresetModel(
+          ImageGenToolCallQualityPreset.fromJson(json as String));
     } catch (_) {}
     throw FormatException("No variant matched for ImageGenToolCallQuality");
   }
@@ -17,33 +18,45 @@ sealed class ImageGenToolCallQuality extends SdkUnion {
 final class ImageGenToolCallQualityPresetModel extends ImageGenToolCallQuality {
   final ImageGenToolCallQualityPreset value;
   const ImageGenToolCallQualityPresetModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// An image generation request made by the model.
 class ImageGenToolCall implements SdkJsonModel {
   /// The type of the image generation call. Always `image_generation_call`.
   final ImageGenToolCallType type;
+
   /// The unique ID of the image generation call.
   final String id;
+
   /// The status of the image generation call.
   final ImageGenToolCallStatus status;
+
   /// Required `string` value serialized in the `result` wire field.
   final String? result;
+
   /// Details of a moderation failure, when available.
   final ImageGenToolCallError? error;
+
   /// Optional `string` value serialized in the `size` wire field.
   final String? size;
+
   /// Optional API value serialized in the `quality` wire field.
   final ImageGenToolCallQualityPreset? quality;
+
   /// Optional API value serialized in the `action` wire field.
   final ImageGenActionEnum? action;
+
   /// Optional API value serialized in the `background` wire field.
   final ImageBackground? background;
+
   /// Optional API value serialized in the `output_format` wire field.
   final ImageOutputFormat? outputFormat;
+
   /// Optional `string` value serialized in the `revised_prompt` wire field.
   final String? revisedPrompt;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -88,54 +101,99 @@ class ImageGenToolCall implements SdkJsonModel {
     Object? background = sdkOmittedValue,
     Object? outputFormat = sdkOmittedValue,
     Object? revisedPrompt = sdkOmittedValue,
-  }) => ImageGenToolCall(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ImageGenToolCallType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    status: identical(status, sdkOmittedValue) ? this.status : status as ImageGenToolCallStatus,
-    result: identical(result, sdkOmittedValue) ? this.result : result as String?,
-    error: identical(error, sdkOmittedValue) ? this.error : error as ImageGenToolCallError?,
-    size: identical(size, sdkOmittedValue) ? this.size : size as String?,
-    quality: identical(quality, sdkOmittedValue) ? this.quality : quality as ImageGenToolCallQualityPreset?,
-    action: identical(action, sdkOmittedValue) ? this.action : action as ImageGenActionEnum?,
-    background: identical(background, sdkOmittedValue) ? this.background : background as ImageBackground?,
-    outputFormat: identical(outputFormat, sdkOmittedValue) ? this.outputFormat : outputFormat as ImageOutputFormat?,
-    revisedPrompt: identical(revisedPrompt, sdkOmittedValue) ? this.revisedPrompt : revisedPrompt as String?,
-    clear: clear,
-  );
+  }) =>
+      ImageGenToolCall(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ImageGenToolCallType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as ImageGenToolCallStatus,
+        result: identical(result, sdkOmittedValue)
+            ? this.result
+            : result as String?,
+        error: identical(error, sdkOmittedValue)
+            ? this.error
+            : error as ImageGenToolCallError?,
+        size: identical(size, sdkOmittedValue) ? this.size : size as String?,
+        quality: identical(quality, sdkOmittedValue)
+            ? this.quality
+            : quality as ImageGenToolCallQualityPreset?,
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as ImageGenActionEnum?,
+        background: identical(background, sdkOmittedValue)
+            ? this.background
+            : background as ImageBackground?,
+        outputFormat: identical(outputFormat, sdkOmittedValue)
+            ? this.outputFormat
+            : outputFormat as ImageOutputFormat?,
+        revisedPrompt: identical(revisedPrompt, sdkOmittedValue)
+            ? this.revisedPrompt
+            : revisedPrompt as String?,
+        clear: clear,
+      );
 
-  factory ImageGenToolCall.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ImageGenToolCall(
-    type: sdkRequired<ImageGenToolCallType>(
-      json['type'] != null ? ImageGenToolCallType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    status: sdkRequired<ImageGenToolCallStatus>(
-      json['status'] != null ? ImageGenToolCallStatus.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    result: json['result'] as String?,
-    error: json['error'] != null ? ImageGenToolCallError.fromJson(json['error'] as Map<String, dynamic>) : null,
-    size: json['size'] as String?,
-    quality: json['quality'] != null ? ImageGenToolCallQualityPreset.fromJson(json['quality'] as String) : null,
-    action: json['action'] != null ? ImageGenActionEnum.fromJson(json['action'] as String) : null,
-    background: json['background'] != null ? ImageBackground.fromJson(json['background'] as String) : null,
-    outputFormat: json['output_format'] != null ? ImageOutputFormat.fromJson(json['output_format'] as String) : null,
-    revisedPrompt: json['revised_prompt'] as String?,
-  ), json);
+  factory ImageGenToolCall.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ImageGenToolCall(
+            type: sdkRequired<ImageGenToolCallType>(
+              json['type'] != null
+                  ? ImageGenToolCallType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            status: sdkRequired<ImageGenToolCallStatus>(
+              json['status'] != null
+                  ? ImageGenToolCallStatus.fromJson(json['status'] as String)
+                  : null,
+              'status',
+            ),
+            result: json['result'] as String?,
+            error: json['error'] != null
+                ? ImageGenToolCallError.fromJson(
+                    json['error'] as Map<String, dynamic>)
+                : null,
+            size: json['size'] as String?,
+            quality: json['quality'] != null
+                ? ImageGenToolCallQualityPreset.fromJson(
+                    json['quality'] as String)
+                : null,
+            action: json['action'] != null
+                ? ImageGenActionEnum.fromJson(json['action'] as String)
+                : null,
+            background: json['background'] != null
+                ? ImageBackground.fromJson(json['background'] as String)
+                : null,
+            outputFormat: json['output_format'] != null
+                ? ImageOutputFormat.fromJson(json['output_format'] as String)
+                : null,
+            revisedPrompt: json['revised_prompt'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'size', 'quality', 'action', 'background', 'output_format', 'revised_prompt'}),
-    'type': type.toJson(),
-    'id': id,
-    'status': status.toJson(),
-    'result': result,
-    if (error case final value?) 'error': value.toJson(),
-    if (size case final value?) 'size': value,
-    if (quality case final value?) 'quality': value.toJson(),
-    if (action case final value?) 'action': value.toJson(),
-    if (background case final value?) 'background': value.toJson(),
-    if (outputFormat case final value?) 'output_format': value.toJson(),
-    if (revisedPrompt case final value?) 'revised_prompt': value,
-  };
+        ...sdkClearedFields(clear, const {
+          'size',
+          'quality',
+          'action',
+          'background',
+          'output_format',
+          'revised_prompt'
+        }),
+        'type': type.toJson(),
+        'id': id,
+        'status': status.toJson(),
+        'result': result,
+        if (error case final value?) 'error': value.toJson(),
+        if (size case final value?) 'size': value,
+        if (quality case final value?) 'quality': value.toJson(),
+        if (action case final value?) 'action': value.toJson(),
+        if (background case final value?) 'background': value.toJson(),
+        if (outputFormat case final value?) 'output_format': value.toJson(),
+        if (revisedPrompt case final value?) 'revised_prompt': value,
+      };
 }

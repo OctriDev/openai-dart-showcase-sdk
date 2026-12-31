@@ -11,49 +11,56 @@ part of 'inline.dart';
 /// - `disabled` (default): If the input size will exceed the context window
 ///   size for a model, the request will fail with a 400 error.
 final class CreateResponseTruncationPreset {
-
   final String value;
 
   const CreateResponseTruncationPreset._(this.value);
 
-  factory CreateResponseTruncationPreset.fromJson(String value) => CreateResponseTruncationPreset._(value);
+  factory CreateResponseTruncationPreset.fromJson(String value) =>
+      CreateResponseTruncationPreset._(value);
 
   static const auto = CreateResponseTruncationPreset._('auto');
   static const disabled = CreateResponseTruncationPreset._('disabled');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CreateResponseTruncationPreset && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CreateResponseTruncationPreset && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The ID of the [Model](https://developers.openai.com/api/reference/resources/models) to be used to execute this run.
 /// If a value is provided here, it will override the model associated with the assistant. If not, the model associated
 /// with the assistant will be used.
 final class CreateRunRequestModel {
-
   final String value;
 
   const CreateRunRequestModel._(this.value);
 
-  factory CreateRunRequestModel.fromJson(String value) => CreateRunRequestModel._(value);
+  factory CreateRunRequestModel.fromJson(String value) =>
+      CreateRunRequestModel._(value);
 
   static const gpt5 = CreateRunRequestModel._('gpt-5');
   static const gpt5Mini = CreateRunRequestModel._('gpt-5-mini');
   static const gpt5Nano = CreateRunRequestModel._('gpt-5-nano');
   static const gpt520250807 = CreateRunRequestModel._('gpt-5-2025-08-07');
-  static const gpt5Mini20250807 = CreateRunRequestModel._('gpt-5-mini-2025-08-07');
-  static const gpt5Nano20250807 = CreateRunRequestModel._('gpt-5-nano-2025-08-07');
+  static const gpt5Mini20250807 =
+      CreateRunRequestModel._('gpt-5-mini-2025-08-07');
+  static const gpt5Nano20250807 =
+      CreateRunRequestModel._('gpt-5-nano-2025-08-07');
   static const gpt41 = CreateRunRequestModel._('gpt-4.1');
   static const gpt41Mini = CreateRunRequestModel._('gpt-4.1-mini');
   static const gpt41Nano = CreateRunRequestModel._('gpt-4.1-nano');
   static const gpt4120250414 = CreateRunRequestModel._('gpt-4.1-2025-04-14');
-  static const gpt41Mini20250414 = CreateRunRequestModel._('gpt-4.1-mini-2025-04-14');
-  static const gpt41Nano20250414 = CreateRunRequestModel._('gpt-4.1-nano-2025-04-14');
+  static const gpt41Mini20250414 =
+      CreateRunRequestModel._('gpt-4.1-mini-2025-04-14');
+  static const gpt41Nano20250414 =
+      CreateRunRequestModel._('gpt-4.1-nano-2025-04-14');
   static const o3Mini = CreateRunRequestModel._('o3-mini');
   static const o3Mini20250131 = CreateRunRequestModel._('o3-mini-2025-01-31');
   static const o1 = CreateRunRequestModel._('o1');
@@ -63,15 +70,20 @@ final class CreateRunRequestModel {
   static const gpt4o20240806 = CreateRunRequestModel._('gpt-4o-2024-08-06');
   static const gpt4o20240513 = CreateRunRequestModel._('gpt-4o-2024-05-13');
   static const gpt4oMini = CreateRunRequestModel._('gpt-4o-mini');
-  static const gpt4oMini20240718 = CreateRunRequestModel._('gpt-4o-mini-2024-07-18');
+  static const gpt4oMini20240718 =
+      CreateRunRequestModel._('gpt-4o-mini-2024-07-18');
   static const gpt45Preview = CreateRunRequestModel._('gpt-4.5-preview');
-  static const gpt45Preview20250227 = CreateRunRequestModel._('gpt-4.5-preview-2025-02-27');
+  static const gpt45Preview20250227 =
+      CreateRunRequestModel._('gpt-4.5-preview-2025-02-27');
   static const gpt4Turbo = CreateRunRequestModel._('gpt-4-turbo');
-  static const gpt4Turbo20240409 = CreateRunRequestModel._('gpt-4-turbo-2024-04-09');
+  static const gpt4Turbo20240409 =
+      CreateRunRequestModel._('gpt-4-turbo-2024-04-09');
   static const gpt40125Preview = CreateRunRequestModel._('gpt-4-0125-preview');
-  static const gpt4TurboPreview = CreateRunRequestModel._('gpt-4-turbo-preview');
+  static const gpt4TurboPreview =
+      CreateRunRequestModel._('gpt-4-turbo-preview');
   static const gpt41106Preview = CreateRunRequestModel._('gpt-4-1106-preview');
-  static const gpt4VisionPreview = CreateRunRequestModel._('gpt-4-vision-preview');
+  static const gpt4VisionPreview =
+      CreateRunRequestModel._('gpt-4-vision-preview');
   static const gpt4 = CreateRunRequestModel._('gpt-4');
   static const gpt40314 = CreateRunRequestModel._('gpt-4-0314');
   static const gpt40613 = CreateRunRequestModel._('gpt-4-0613');
@@ -83,26 +95,30 @@ final class CreateRunRequestModel {
   static const gpt35Turbo0613 = CreateRunRequestModel._('gpt-3.5-turbo-0613');
   static const gpt35Turbo1106 = CreateRunRequestModel._('gpt-3.5-turbo-1106');
   static const gpt35Turbo0125 = CreateRunRequestModel._('gpt-3.5-turbo-0125');
-  static const gpt35Turbo16k0613 = CreateRunRequestModel._('gpt-3.5-turbo-16k-0613');
+  static const gpt35Turbo16k0613 =
+      CreateRunRequestModel._('gpt-3.5-turbo-16k-0613');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CreateRunRequestModel && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CreateRunRequestModel && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The format to audio in. Supported formats are `mp3`, `opus`, `aac`, `flac`, `wav`, and `pcm`.
 final class CreateSpeechRequestResponseFormat {
-
   final String value;
 
   const CreateSpeechRequestResponseFormat._(this.value);
 
-  factory CreateSpeechRequestResponseFormat.fromJson(String value) => CreateSpeechRequestResponseFormat._(value);
+  factory CreateSpeechRequestResponseFormat.fromJson(String value) =>
+      CreateSpeechRequestResponseFormat._(value);
 
   static const mp3 = CreateSpeechRequestResponseFormat._('mp3');
   static const opus = CreateSpeechRequestResponseFormat._('opus');
@@ -113,45 +129,51 @@ final class CreateSpeechRequestResponseFormat {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CreateSpeechRequestResponseFormat && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CreateSpeechRequestResponseFormat && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The format to stream the audio in. Supported formats are `sse` and `audio`. `sse` is not supported for `tts-1` or
 /// `tts-1-hd`.
 final class CreateSpeechRequestStreamFormat {
-
   final String value;
 
   const CreateSpeechRequestStreamFormat._(this.value);
 
-  factory CreateSpeechRequestStreamFormat.fromJson(String value) => CreateSpeechRequestStreamFormat._(value);
+  factory CreateSpeechRequestStreamFormat.fromJson(String value) =>
+      CreateSpeechRequestStreamFormat._(value);
 
   static const sse = CreateSpeechRequestStreamFormat._('sse');
   static const audio = CreateSpeechRequestStreamFormat._('audio');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CreateSpeechRequestStreamFormat && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CreateSpeechRequestStreamFormat && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `voice` wire field.
 final class CreateSpeechRequestVoicePreset {
-
   final String value;
 
   const CreateSpeechRequestVoicePreset._(this.value);
 
-  factory CreateSpeechRequestVoicePreset.fromJson(String value) => CreateSpeechRequestVoicePreset._(value);
+  factory CreateSpeechRequestVoicePreset.fromJson(String value) =>
+      CreateSpeechRequestVoicePreset._(value);
 
   static const fable = CreateSpeechRequestVoicePreset._('fable');
   static const onyx = CreateSpeechRequestVoicePreset._('onyx');
@@ -159,54 +181,63 @@ final class CreateSpeechRequestVoicePreset {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CreateSpeechRequestVoicePreset && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CreateSpeechRequestVoicePreset && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The currency for the threshold amount.
 final class CreateSpendAlertBodyCurrency {
-
   final String value;
 
   const CreateSpendAlertBodyCurrency._(this.value);
 
-  factory CreateSpendAlertBodyCurrency.fromJson(String value) => CreateSpendAlertBodyCurrency._(value);
+  factory CreateSpendAlertBodyCurrency.fromJson(String value) =>
+      CreateSpendAlertBodyCurrency._(value);
 
   static const usd = CreateSpendAlertBodyCurrency._('USD');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CreateSpendAlertBodyCurrency && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CreateSpendAlertBodyCurrency && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The time interval for evaluating spend against the threshold.
 final class CreateSpendAlertBodyInterval {
-
   final String value;
 
   const CreateSpendAlertBodyInterval._(this.value);
 
-  factory CreateSpendAlertBodyInterval.fromJson(String value) => CreateSpendAlertBodyInterval._(value);
+  factory CreateSpendAlertBodyInterval.fromJson(String value) =>
+      CreateSpendAlertBodyInterval._(value);
 
   static const month = CreateSpendAlertBodyInterval._('month');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CreateSpendAlertBodyInterval && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CreateSpendAlertBodyInterval && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The item type. Always `create_subagent_call`.
@@ -215,14 +246,18 @@ enum CreateSubagentCallItemResourceType {
 
   static CreateSubagentCallItemResourceType fromJson(String value) {
     switch (value) {
-      case 'create_subagent_call': return CreateSubagentCallItemResourceType.createSubagentCall;
-      default: throw ArgumentError('Unknown CreateSubagentCallItemResourceType: $value');
+      case 'create_subagent_call':
+        return CreateSubagentCallItemResourceType.createSubagentCall;
+      default:
+        throw ArgumentError(
+            'Unknown CreateSubagentCallItemResourceType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case CreateSubagentCallItemResourceType.createSubagentCall: return 'create_subagent_call';
+      case CreateSubagentCallItemResourceType.createSubagentCall:
+        return 'create_subagent_call';
     }
   }
 
@@ -235,18 +270,22 @@ enum CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyA
   auto;
 
   static CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategyType
-    fromJson(String value) {
+      fromJson(String value) {
     switch (value) {
-      case 'auto': return CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategyType.auto;
-      default: throw ArgumentError(
-        'Unknown CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategyType: $value'
-      );
+      case 'auto':
+        return CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategyType
+            .auto;
+      default:
+        throw ArgumentError(
+            'Unknown CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategyType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategyType.auto: return 'auto';
+      case CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategyType
+            .auto:
+        return 'auto';
     }
   }
 
@@ -259,18 +298,22 @@ enum CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyS
   static_;
 
   static CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyType
-    fromJson(String value) {
+      fromJson(String value) {
     switch (value) {
-      case 'static': return CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyType.static_;
-      default: throw ArgumentError(
-        'Unknown CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyType: $value'
-      );
+      case 'static':
+        return CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyType
+            .static_;
+      default:
+        throw ArgumentError(
+            'Unknown CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyType.static_: return 'static';
+      case CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyType
+            .static_:
+        return 'static';
     }
   }
 
@@ -280,25 +323,29 @@ enum CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyS
 
 /// Required enumerated value serialized in the `timestamp_granularities[]` wire field.
 final class CreateTranscriptionRequestTimestampGranularitiesItem {
-
   final String value;
 
   const CreateTranscriptionRequestTimestampGranularitiesItem._(this.value);
 
-  factory CreateTranscriptionRequestTimestampGranularitiesItem.fromJson(String value) =>
-    CreateTranscriptionRequestTimestampGranularitiesItem._(value);
+  factory CreateTranscriptionRequestTimestampGranularitiesItem.fromJson(
+          String value) =>
+      CreateTranscriptionRequestTimestampGranularitiesItem._(value);
 
-  static const word = CreateTranscriptionRequestTimestampGranularitiesItem._('word');
-  static const segment = CreateTranscriptionRequestTimestampGranularitiesItem._('segment');
+  static const word =
+      CreateTranscriptionRequestTimestampGranularitiesItem._('word');
+  static const segment =
+      CreateTranscriptionRequestTimestampGranularitiesItem._('segment');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is CreateTranscriptionRequestTimestampGranularitiesItem && other.value == value;
+      other is CreateTranscriptionRequestTimestampGranularitiesItem &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

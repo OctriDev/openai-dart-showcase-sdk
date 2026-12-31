@@ -11,21 +11,30 @@ class BetaScreenshotParam implements SdkJsonModel {
 
   const BetaScreenshotParam({required this.type});
 
-  BetaScreenshotParam Function({BetaScreenshotParamType type}) get copyWith => _copyWith;
+  BetaScreenshotParam Function({BetaScreenshotParamType type}) get copyWith =>
+      _copyWith;
 
-  BetaScreenshotParam _copyWith({Object? type = sdkOmittedValue}) => BetaScreenshotParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaScreenshotParamType,
-  );
+  BetaScreenshotParam _copyWith({Object? type = sdkOmittedValue}) =>
+      BetaScreenshotParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaScreenshotParamType,
+      );
 
-  factory BetaScreenshotParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaScreenshotParam(
-    type: sdkRequired<BetaScreenshotParamType>(
-      json['type'] != null ? BetaScreenshotParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaScreenshotParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaScreenshotParam(
+            type: sdkRequired<BetaScreenshotParamType>(
+              json['type'] != null
+                  ? BetaScreenshotParamType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

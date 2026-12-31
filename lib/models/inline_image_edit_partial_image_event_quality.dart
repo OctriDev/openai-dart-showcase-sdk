@@ -6,12 +6,12 @@ part of 'inline.dart';
 // Inline operation models
 /// The quality setting for the requested edited image.
 final class ImageEditPartialImageEventQuality {
-
   final String value;
 
   const ImageEditPartialImageEventQuality._(this.value);
 
-  factory ImageEditPartialImageEventQuality.fromJson(String value) => ImageEditPartialImageEventQuality._(value);
+  factory ImageEditPartialImageEventQuality.fromJson(String value) =>
+      ImageEditPartialImageEventQuality._(value);
 
   static const low = ImageEditPartialImageEventQuality._('low');
   static const medium = ImageEditPartialImageEventQuality._('medium');
@@ -22,12 +22,15 @@ final class ImageEditPartialImageEventQuality {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ImageEditPartialImageEventQuality && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ImageEditPartialImageEventQuality && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the event. Always `image_edit.partial_image`.
@@ -36,14 +39,17 @@ enum ImageEditPartialImageEventType {
 
   static ImageEditPartialImageEventType fromJson(String value) {
     switch (value) {
-      case 'image_edit.partial_image': return ImageEditPartialImageEventType.imageEditPartialImage;
-      default: throw ArgumentError('Unknown ImageEditPartialImageEventType: $value');
+      case 'image_edit.partial_image':
+        return ImageEditPartialImageEventType.imageEditPartialImage;
+      default:
+        throw ArgumentError('Unknown ImageEditPartialImageEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ImageEditPartialImageEventType.imageEditPartialImage: return 'image_edit.partial_image';
+      case ImageEditPartialImageEventType.imageEditPartialImage:
+        return 'image_edit.partial_image';
     }
   }
 
@@ -53,12 +59,12 @@ enum ImageEditPartialImageEventType {
 
 /// The background setting for the generated image.
 final class ImageGenCompletedEventBackground {
-
   final String value;
 
   const ImageGenCompletedEventBackground._(this.value);
 
-  factory ImageGenCompletedEventBackground.fromJson(String value) => ImageGenCompletedEventBackground._(value);
+  factory ImageGenCompletedEventBackground.fromJson(String value) =>
+      ImageGenCompletedEventBackground._(value);
 
   static const transparent = ImageGenCompletedEventBackground._('transparent');
   static const opaque = ImageGenCompletedEventBackground._('opaque');
@@ -66,22 +72,25 @@ final class ImageGenCompletedEventBackground {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ImageGenCompletedEventBackground && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ImageGenCompletedEventBackground && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The output format for the generated image.
 final class ImageGenCompletedEventOutputFormat {
-
   final String value;
 
   const ImageGenCompletedEventOutputFormat._(this.value);
 
-  factory ImageGenCompletedEventOutputFormat.fromJson(String value) => ImageGenCompletedEventOutputFormat._(value);
+  factory ImageGenCompletedEventOutputFormat.fromJson(String value) =>
+      ImageGenCompletedEventOutputFormat._(value);
 
   static const png = ImageGenCompletedEventOutputFormat._('png');
   static const webp = ImageGenCompletedEventOutputFormat._('webp');
@@ -89,22 +98,25 @@ final class ImageGenCompletedEventOutputFormat {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ImageGenCompletedEventOutputFormat && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ImageGenCompletedEventOutputFormat && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The quality setting for the generated image.
 final class ImageGenCompletedEventQuality {
-
   final String value;
 
   const ImageGenCompletedEventQuality._(this.value);
 
-  factory ImageGenCompletedEventQuality.fromJson(String value) => ImageGenCompletedEventQuality._(value);
+  factory ImageGenCompletedEventQuality.fromJson(String value) =>
+      ImageGenCompletedEventQuality._(value);
 
   static const low = ImageGenCompletedEventQuality._('low');
   static const medium = ImageGenCompletedEventQuality._('medium');
@@ -115,12 +127,15 @@ final class ImageGenCompletedEventQuality {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ImageGenCompletedEventQuality && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ImageGenCompletedEventQuality && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the event. Always `image_generation.completed`.
@@ -129,14 +144,17 @@ enum ImageGenCompletedEventType {
 
   static ImageGenCompletedEventType fromJson(String value) {
     switch (value) {
-      case 'image_generation.completed': return ImageGenCompletedEventType.imageGenerationCompleted;
-      default: throw ArgumentError('Unknown ImageGenCompletedEventType: $value');
+      case 'image_generation.completed':
+        return ImageGenCompletedEventType.imageGenerationCompleted;
+      default:
+        throw ArgumentError('Unknown ImageGenCompletedEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ImageGenCompletedEventType.imageGenerationCompleted: return 'image_generation.completed';
+      case ImageGenCompletedEventType.imageGenerationCompleted:
+        return 'image_generation.completed';
     }
   }
 
@@ -146,36 +164,39 @@ enum ImageGenCompletedEventType {
 
 /// The background setting for the requested image.
 final class ImageGenPartialImageEventBackground {
-
   final String value;
 
   const ImageGenPartialImageEventBackground._(this.value);
 
-  factory ImageGenPartialImageEventBackground.fromJson(String value) => ImageGenPartialImageEventBackground._(value);
+  factory ImageGenPartialImageEventBackground.fromJson(String value) =>
+      ImageGenPartialImageEventBackground._(value);
 
-  static const transparent = ImageGenPartialImageEventBackground._('transparent');
+  static const transparent =
+      ImageGenPartialImageEventBackground._('transparent');
   static const opaque = ImageGenPartialImageEventBackground._('opaque');
   static const auto = ImageGenPartialImageEventBackground._('auto');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ImageGenPartialImageEventBackground && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ImageGenPartialImageEventBackground && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The output format for the requested image.
 final class ImageGenPartialImageEventOutputFormat {
-
   final String value;
 
   const ImageGenPartialImageEventOutputFormat._(this.value);
 
   factory ImageGenPartialImageEventOutputFormat.fromJson(String value) =>
-    ImageGenPartialImageEventOutputFormat._(value);
+      ImageGenPartialImageEventOutputFormat._(value);
 
   static const png = ImageGenPartialImageEventOutputFormat._('png');
   static const webp = ImageGenPartialImageEventOutputFormat._('webp');
@@ -183,22 +204,25 @@ final class ImageGenPartialImageEventOutputFormat {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ImageGenPartialImageEventOutputFormat && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ImageGenPartialImageEventOutputFormat && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The quality setting for the requested image.
 final class ImageGenPartialImageEventQuality {
-
   final String value;
 
   const ImageGenPartialImageEventQuality._(this.value);
 
-  factory ImageGenPartialImageEventQuality.fromJson(String value) => ImageGenPartialImageEventQuality._(value);
+  factory ImageGenPartialImageEventQuality.fromJson(String value) =>
+      ImageGenPartialImageEventQuality._(value);
 
   static const low = ImageGenPartialImageEventQuality._('low');
   static const medium = ImageGenPartialImageEventQuality._('medium');
@@ -209,12 +233,15 @@ final class ImageGenPartialImageEventQuality {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ImageGenPartialImageEventQuality && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ImageGenPartialImageEventQuality && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the event. Always `image_generation.partial_image`.
@@ -223,14 +250,17 @@ enum ImageGenPartialImageEventType {
 
   static ImageGenPartialImageEventType fromJson(String value) {
     switch (value) {
-      case 'image_generation.partial_image': return ImageGenPartialImageEventType.imageGenerationPartialImage;
-      default: throw ArgumentError('Unknown ImageGenPartialImageEventType: $value');
+      case 'image_generation.partial_image':
+        return ImageGenPartialImageEventType.imageGenerationPartialImage;
+      default:
+        throw ArgumentError('Unknown ImageGenPartialImageEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ImageGenPartialImageEventType.imageGenerationPartialImage: return 'image_generation.partial_image';
+      case ImageGenPartialImageEventType.imageGenerationPartialImage:
+        return 'image_generation.partial_image';
     }
   }
 
@@ -246,12 +276,12 @@ enum ImageGenPartialImageEventType {
 /// preview. When using `transparent`, set the output format to `png` or `webp`.
 /// Default: `auto`.
 final class ImageGenToolBackground {
-
   final String value;
 
   const ImageGenToolBackground._(this.value);
 
-  factory ImageGenToolBackground.fromJson(String value) => ImageGenToolBackground._(value);
+  factory ImageGenToolBackground.fromJson(String value) =>
+      ImageGenToolBackground._(value);
 
   static const transparent = ImageGenToolBackground._('transparent');
   static const opaque = ImageGenToolBackground._('opaque');
@@ -259,32 +289,38 @@ final class ImageGenToolBackground {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ImageGenToolBackground && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ImageGenToolBackground && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Moderation level for the generated image. Default: `auto`.
 final class ImageGenToolModeration {
-
   final String value;
 
   const ImageGenToolModeration._(this.value);
 
-  factory ImageGenToolModeration.fromJson(String value) => ImageGenToolModeration._(value);
+  factory ImageGenToolModeration.fromJson(String value) =>
+      ImageGenToolModeration._(value);
 
   static const auto = ImageGenToolModeration._('auto');
   static const low = ImageGenToolModeration._('low');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ImageGenToolModeration && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ImageGenToolModeration && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

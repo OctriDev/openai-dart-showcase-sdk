@@ -8,6 +8,7 @@ part of 'live_live_initial.dart';
 class LiveInitialTextContentPartParam implements SdkJsonModel {
   /// The text content type. Always `text`.
   final LiveInitialTextContentPartParamType? type;
+
   /// The message text to include in the Live session’s initial conversation history.
   final String text;
 
@@ -21,20 +22,28 @@ class LiveInitialTextContentPartParam implements SdkJsonModel {
   LiveInitialTextContentPartParam _copyWith({
     Object? type = sdkOmittedValue,
     Object? text = sdkOmittedValue,
-  }) => LiveInitialTextContentPartParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveInitialTextContentPartParamType?,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String,
-  );
+  }) =>
+      LiveInitialTextContentPartParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveInitialTextContentPartParamType?,
+        text: identical(text, sdkOmittedValue) ? this.text : text as String,
+      );
 
   factory LiveInitialTextContentPartParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(LiveInitialTextContentPartParam(
-    type: json['type'] != null ? LiveInitialTextContentPartParamType.fromJson(json['type'] as String) : null,
-    text: sdkRequired<String>(json['text'] as String?, 'text'),
-  ), json);
+      sdkKeepRawJson(
+          LiveInitialTextContentPartParam(
+            type: json['type'] != null
+                ? LiveInitialTextContentPartParamType.fromJson(
+                    json['type'] as String)
+                : null,
+            text: sdkRequired<String>(json['text'] as String?, 'text'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    'text': text,
-  };
+        if (type case final value?) 'type': value.toJson(),
+        'text': text,
+      };
 }

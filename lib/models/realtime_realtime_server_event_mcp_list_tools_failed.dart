@@ -8,12 +8,15 @@ part of 'realtime_realtime_server_event.dart';
 class RealtimeServerEventMCPListToolsFailed implements SdkJsonModel {
   /// The unique ID of the server event.
   final String eventId;
+
   /// The event type, must be `mcp_list_tools.failed`.
   final RealtimeServerEventMCPListToolsFailedType type;
+
   /// The ID of the MCP list tools item.
   final String itemId;
 
-  const RealtimeServerEventMCPListToolsFailed({required this.eventId, required this.type, required this.itemId});
+  const RealtimeServerEventMCPListToolsFailed(
+      {required this.eventId, required this.type, required this.itemId});
 
   RealtimeServerEventMCPListToolsFailed Function({
     String eventId,
@@ -25,26 +28,39 @@ class RealtimeServerEventMCPListToolsFailed implements SdkJsonModel {
     Object? eventId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? itemId = sdkOmittedValue,
-  }) => RealtimeServerEventMCPListToolsFailed(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RealtimeServerEventMCPListToolsFailedType,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-  );
+  }) =>
+      RealtimeServerEventMCPListToolsFailed(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RealtimeServerEventMCPListToolsFailedType,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+      );
 
-  factory RealtimeServerEventMCPListToolsFailed.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeServerEventMCPListToolsFailed(
-    eventId: sdkRequired<String>(json['event_id'] as String?, 'event_id'),
-    type: sdkRequired<RealtimeServerEventMCPListToolsFailedType>(
-      json['type'] != null ? RealtimeServerEventMCPListToolsFailedType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-  ), json);
+  factory RealtimeServerEventMCPListToolsFailed.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeServerEventMCPListToolsFailed(
+            eventId:
+                sdkRequired<String>(json['event_id'] as String?, 'event_id'),
+            type: sdkRequired<RealtimeServerEventMCPListToolsFailedType>(
+              json['type'] != null
+                  ? RealtimeServerEventMCPListToolsFailedType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event_id': eventId,
-    'type': type.toJson(),
-    'item_id': itemId,
-  };
+        'event_id': eventId,
+        'type': type.toJson(),
+        'item_id': itemId,
+      };
 }

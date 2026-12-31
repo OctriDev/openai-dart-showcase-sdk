@@ -6,44 +6,51 @@ part of 'inline.dart';
 // Inline operation models
 /// The type of the object. Always "eval.run.output_item".
 final class EvalRunOutputItemObject {
-
   final String value;
 
   const EvalRunOutputItemObject._(this.value);
 
-  factory EvalRunOutputItemObject.fromJson(String value) => EvalRunOutputItemObject._(value);
+  factory EvalRunOutputItemObject.fromJson(String value) =>
+      EvalRunOutputItemObject._(value);
 
-  static const evalRunOutputItem = EvalRunOutputItemObject._('eval.run.output_item');
+  static const evalRunOutputItem =
+      EvalRunOutputItemObject._('eval.run.output_item');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is EvalRunOutputItemObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is EvalRunOutputItemObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of this object. It is always set to "list".
 final class EvalRunOutputItemListObject {
-
   final String value;
 
   const EvalRunOutputItemListObject._(this.value);
 
-  factory EvalRunOutputItemListObject.fromJson(String value) => EvalRunOutputItemListObject._(value);
+  factory EvalRunOutputItemListObject.fromJson(String value) =>
+      EvalRunOutputItemListObject._(value);
 
   static const list = EvalRunOutputItemListObject._('list');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is EvalRunOutputItemListObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is EvalRunOutputItemListObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of data source. Always `stored_completions`.
@@ -52,14 +59,18 @@ enum EvalStoredCompletionsDataSourceConfigType {
 
   static EvalStoredCompletionsDataSourceConfigType fromJson(String value) {
     switch (value) {
-      case 'stored_completions': return EvalStoredCompletionsDataSourceConfigType.storedCompletions;
-      default: throw ArgumentError('Unknown EvalStoredCompletionsDataSourceConfigType: $value');
+      case 'stored_completions':
+        return EvalStoredCompletionsDataSourceConfigType.storedCompletions;
+      default:
+        throw ArgumentError(
+            'Unknown EvalStoredCompletionsDataSourceConfigType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case EvalStoredCompletionsDataSourceConfigType.storedCompletions: return 'stored_completions';
+      case EvalStoredCompletionsDataSourceConfigType.storedCompletions:
+        return 'stored_completions';
     }
   }
 
@@ -73,14 +84,17 @@ enum EvalStoredCompletionsSourceType {
 
   static EvalStoredCompletionsSourceType fromJson(String value) {
     switch (value) {
-      case 'stored_completions': return EvalStoredCompletionsSourceType.storedCompletions;
-      default: throw ArgumentError('Unknown EvalStoredCompletionsSourceType: $value');
+      case 'stored_completions':
+        return EvalStoredCompletionsSourceType.storedCompletions;
+      default:
+        throw ArgumentError('Unknown EvalStoredCompletionsSourceType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case EvalStoredCompletionsSourceType.storedCompletions: return 'stored_completions';
+      case EvalStoredCompletionsSourceType.storedCompletions:
+        return 'stored_completions';
     }
   }
 
@@ -90,87 +104,101 @@ enum EvalStoredCompletionsSourceType {
 
 /// Base timestamp used to calculate expiration. Currently fixed to `created_at`.
 final class ExpiresAfterParamAnchor {
-
   final String value;
 
   const ExpiresAfterParamAnchor._(this.value);
 
-  factory ExpiresAfterParamAnchor.fromJson(String value) => ExpiresAfterParamAnchor._(value);
+  factory ExpiresAfterParamAnchor.fromJson(String value) =>
+      ExpiresAfterParamAnchor._(value);
 
   static const createdAt = ExpiresAfterParamAnchor._('created_at');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ExpiresAfterParamAnchor && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ExpiresAfterParamAnchor && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `object` wire field.
 final class ExternalStorageDeletedResourceObject {
-
   final String value;
 
   const ExternalStorageDeletedResourceObject._(this.value);
 
-  factory ExternalStorageDeletedResourceObject.fromJson(String value) => ExternalStorageDeletedResourceObject._(value);
+  factory ExternalStorageDeletedResourceObject.fromJson(String value) =>
+      ExternalStorageDeletedResourceObject._(value);
 
   static const organizationExternalStorageDeleted =
-    ExternalStorageDeletedResourceObject._('organization.external_storage.deleted');
+      ExternalStorageDeletedResourceObject._(
+          'organization.external_storage.deleted');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ExternalStorageDeletedResourceObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ExternalStorageDeletedResourceObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `object` wire field.
 final class ExternalStorageListResourceObject {
-
   final String value;
 
   const ExternalStorageListResourceObject._(this.value);
 
-  factory ExternalStorageListResourceObject.fromJson(String value) => ExternalStorageListResourceObject._(value);
+  factory ExternalStorageListResourceObject.fromJson(String value) =>
+      ExternalStorageListResourceObject._(value);
 
   static const list = ExternalStorageListResourceObject._('list');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ExternalStorageListResourceObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ExternalStorageListResourceObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `object` wire field.
 final class ExternalStorageResponseObject {
-
   final String value;
 
   const ExternalStorageResponseObject._(this.value);
 
-  factory ExternalStorageResponseObject.fromJson(String value) => ExternalStorageResponseObject._(value);
+  factory ExternalStorageResponseObject.fromJson(String value) =>
+      ExternalStorageResponseObject._(value);
 
-  static const organizationExternalStorage = ExternalStorageResponseObject._('organization.external_storage');
+  static const organizationExternalStorage =
+      ExternalStorageResponseObject._('organization.external_storage');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ExternalStorageResponseObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ExternalStorageResponseObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Type discriminator that is always `file` for this annotation.
@@ -179,14 +207,17 @@ enum FileAnnotationType {
 
   static FileAnnotationType fromJson(String value) {
     switch (value) {
-      case 'file': return FileAnnotationType.file;
-      default: throw ArgumentError('Unknown FileAnnotationType: $value');
+      case 'file':
+        return FileAnnotationType.file;
+      default:
+        throw ArgumentError('Unknown FileAnnotationType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case FileAnnotationType.file: return 'file';
+      case FileAnnotationType.file:
+        return 'file';
     }
   }
 
@@ -196,23 +227,26 @@ enum FileAnnotationType {
 
 /// Type discriminator that is always `file`.
 final class FileAnnotationSourceType {
-
   final String value;
 
   const FileAnnotationSourceType._(this.value);
 
-  factory FileAnnotationSourceType.fromJson(String value) => FileAnnotationSourceType._(value);
+  factory FileAnnotationSourceType.fromJson(String value) =>
+      FileAnnotationSourceType._(value);
 
   static const file = FileAnnotationSourceType._('file');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is FileAnnotationSourceType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is FileAnnotationSourceType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the file citation. Always `file_citation`.
@@ -221,14 +255,17 @@ enum FileCitationBodyType {
 
   static FileCitationBodyType fromJson(String value) {
     switch (value) {
-      case 'file_citation': return FileCitationBodyType.fileCitation;
-      default: throw ArgumentError('Unknown FileCitationBodyType: $value');
+      case 'file_citation':
+        return FileCitationBodyType.fileCitation;
+      default:
+        throw ArgumentError('Unknown FileCitationBodyType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case FileCitationBodyType.fileCitation: return 'file_citation';
+      case FileCitationBodyType.fileCitation:
+        return 'file_citation';
     }
   }
 
@@ -238,42 +275,48 @@ enum FileCitationBodyType {
 
 /// The citation type. Always `file_citation`.
 final class FileCitationParamType {
-
   final String value;
 
   const FileCitationParamType._(this.value);
 
-  factory FileCitationParamType.fromJson(String value) => FileCitationParamType._(value);
+  factory FileCitationParamType.fromJson(String value) =>
+      FileCitationParamType._(value);
 
   static const fileCitation = FileCitationParamType._('file_citation');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is FileCitationParamType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is FileCitationParamType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Anchor timestamp after which the expiration policy applies. Supported anchors: `created_at`.
 final class FileExpirationAfterAnchor {
-
   final String value;
 
   const FileExpirationAfterAnchor._(this.value);
 
-  factory FileExpirationAfterAnchor.fromJson(String value) => FileExpirationAfterAnchor._(value);
+  factory FileExpirationAfterAnchor.fromJson(String value) =>
+      FileExpirationAfterAnchor._(value);
 
   static const createdAt = FileExpirationAfterAnchor._('created_at');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is FileExpirationAfterAnchor && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is FileExpirationAfterAnchor && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

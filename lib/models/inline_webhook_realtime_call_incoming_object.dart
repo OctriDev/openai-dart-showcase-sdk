@@ -6,274 +6,317 @@ part of 'inline.dart';
 // Inline operation models
 /// The object of the event. Always `event`.
 final class WebhookRealtimeCallIncomingObject {
-
   final String value;
 
   const WebhookRealtimeCallIncomingObject._(this.value);
 
-  factory WebhookRealtimeCallIncomingObject.fromJson(String value) => WebhookRealtimeCallIncomingObject._(value);
+  factory WebhookRealtimeCallIncomingObject.fromJson(String value) =>
+      WebhookRealtimeCallIncomingObject._(value);
 
   static const event = WebhookRealtimeCallIncomingObject._('event');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookRealtimeCallIncomingObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookRealtimeCallIncomingObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the event. Always `realtime.call.incoming`.
 final class WebhookRealtimeCallIncomingType {
-
   final String value;
 
   const WebhookRealtimeCallIncomingType._(this.value);
 
-  factory WebhookRealtimeCallIncomingType.fromJson(String value) => WebhookRealtimeCallIncomingType._(value);
+  factory WebhookRealtimeCallIncomingType.fromJson(String value) =>
+      WebhookRealtimeCallIncomingType._(value);
 
-  static const realtimeCallIncoming = WebhookRealtimeCallIncomingType._('realtime.call.incoming');
+  static const realtimeCallIncoming =
+      WebhookRealtimeCallIncomingType._('realtime.call.incoming');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookRealtimeCallIncomingType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookRealtimeCallIncomingType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The object of the event. Always `event`.
 final class WebhookResponseCancelledObject {
-
   final String value;
 
   const WebhookResponseCancelledObject._(this.value);
 
-  factory WebhookResponseCancelledObject.fromJson(String value) => WebhookResponseCancelledObject._(value);
+  factory WebhookResponseCancelledObject.fromJson(String value) =>
+      WebhookResponseCancelledObject._(value);
 
   static const event = WebhookResponseCancelledObject._('event');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookResponseCancelledObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookResponseCancelledObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the event. Always `response.cancelled`.
 final class WebhookResponseCancelledType {
-
   final String value;
 
   const WebhookResponseCancelledType._(this.value);
 
-  factory WebhookResponseCancelledType.fromJson(String value) => WebhookResponseCancelledType._(value);
+  factory WebhookResponseCancelledType.fromJson(String value) =>
+      WebhookResponseCancelledType._(value);
 
-  static const responseCancelled = WebhookResponseCancelledType._('response.cancelled');
+  static const responseCancelled =
+      WebhookResponseCancelledType._('response.cancelled');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookResponseCancelledType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookResponseCancelledType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The object of the event. Always `event`.
 final class WebhookResponseCompletedObject {
-
   final String value;
 
   const WebhookResponseCompletedObject._(this.value);
 
-  factory WebhookResponseCompletedObject.fromJson(String value) => WebhookResponseCompletedObject._(value);
+  factory WebhookResponseCompletedObject.fromJson(String value) =>
+      WebhookResponseCompletedObject._(value);
 
   static const event = WebhookResponseCompletedObject._('event');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookResponseCompletedObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookResponseCompletedObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the event. Always `response.completed`.
 final class WebhookResponseCompletedType {
-
   final String value;
 
   const WebhookResponseCompletedType._(this.value);
 
-  factory WebhookResponseCompletedType.fromJson(String value) => WebhookResponseCompletedType._(value);
+  factory WebhookResponseCompletedType.fromJson(String value) =>
+      WebhookResponseCompletedType._(value);
 
-  static const responseCompleted = WebhookResponseCompletedType._('response.completed');
+  static const responseCompleted =
+      WebhookResponseCompletedType._('response.completed');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookResponseCompletedType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookResponseCompletedType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The object of the event. Always `event`.
 final class WebhookResponseFailedObject {
-
   final String value;
 
   const WebhookResponseFailedObject._(this.value);
 
-  factory WebhookResponseFailedObject.fromJson(String value) => WebhookResponseFailedObject._(value);
+  factory WebhookResponseFailedObject.fromJson(String value) =>
+      WebhookResponseFailedObject._(value);
 
   static const event = WebhookResponseFailedObject._('event');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookResponseFailedObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookResponseFailedObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the event. Always `response.failed`.
 final class WebhookResponseFailedType {
-
   final String value;
 
   const WebhookResponseFailedType._(this.value);
 
-  factory WebhookResponseFailedType.fromJson(String value) => WebhookResponseFailedType._(value);
+  factory WebhookResponseFailedType.fromJson(String value) =>
+      WebhookResponseFailedType._(value);
 
   static const responseFailed = WebhookResponseFailedType._('response.failed');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookResponseFailedType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookResponseFailedType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The object of the event. Always `event`.
 final class WebhookResponseIncompleteObject {
-
   final String value;
 
   const WebhookResponseIncompleteObject._(this.value);
 
-  factory WebhookResponseIncompleteObject.fromJson(String value) => WebhookResponseIncompleteObject._(value);
+  factory WebhookResponseIncompleteObject.fromJson(String value) =>
+      WebhookResponseIncompleteObject._(value);
 
   static const event = WebhookResponseIncompleteObject._('event');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookResponseIncompleteObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookResponseIncompleteObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the event. Always `response.incomplete`.
 final class WebhookResponseIncompleteType {
-
   final String value;
 
   const WebhookResponseIncompleteType._(this.value);
 
-  factory WebhookResponseIncompleteType.fromJson(String value) => WebhookResponseIncompleteType._(value);
+  factory WebhookResponseIncompleteType.fromJson(String value) =>
+      WebhookResponseIncompleteType._(value);
 
-  static const responseIncomplete = WebhookResponseIncompleteType._('response.incomplete');
+  static const responseIncomplete =
+      WebhookResponseIncompleteType._('response.incomplete');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookResponseIncompleteType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookResponseIncompleteType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Always `event`.
 final class WebhookSafetyAlertCreatedObject {
-
   final String value;
 
   const WebhookSafetyAlertCreatedObject._(this.value);
 
-  factory WebhookSafetyAlertCreatedObject.fromJson(String value) => WebhookSafetyAlertCreatedObject._(value);
+  factory WebhookSafetyAlertCreatedObject.fromJson(String value) =>
+      WebhookSafetyAlertCreatedObject._(value);
 
   static const event = WebhookSafetyAlertCreatedObject._('event');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookSafetyAlertCreatedObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookSafetyAlertCreatedObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Always `safety.alert.created`.
 final class WebhookSafetyAlertCreatedType {
-
   final String value;
 
   const WebhookSafetyAlertCreatedType._(this.value);
 
-  factory WebhookSafetyAlertCreatedType.fromJson(String value) => WebhookSafetyAlertCreatedType._(value);
+  factory WebhookSafetyAlertCreatedType.fromJson(String value) =>
+      WebhookSafetyAlertCreatedType._(value);
 
-  static const safetyAlertCreated = WebhookSafetyAlertCreatedType._('safety.alert.created');
+  static const safetyAlertCreated =
+      WebhookSafetyAlertCreatedType._('safety.alert.created');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookSafetyAlertCreatedType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookSafetyAlertCreatedType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Always `event`.
 final class WebhookSafetyDeactivationIssuedObject {
-
   final String value;
 
   const WebhookSafetyDeactivationIssuedObject._(this.value);
 
   factory WebhookSafetyDeactivationIssuedObject.fromJson(String value) =>
-    WebhookSafetyDeactivationIssuedObject._(value);
+      WebhookSafetyDeactivationIssuedObject._(value);
 
   static const event = WebhookSafetyDeactivationIssuedObject._('event');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookSafetyDeactivationIssuedObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookSafetyDeactivationIssuedObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

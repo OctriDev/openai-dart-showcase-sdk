@@ -9,28 +9,34 @@ part of 'audit_logs.dart';
 class AuditLogProject implements SdkJsonModel {
   /// The project ID.
   final String? id;
+
   /// The project title.
   final String? name;
 
   const AuditLogProject({this.id, this.name});
 
-  AuditLogProject Function({String? id, String? name}) get copyWith => _copyWith;
+  AuditLogProject Function({String? id, String? name}) get copyWith =>
+      _copyWith;
 
-  AuditLogProject _copyWith({Object? id = sdkOmittedValue, Object? name = sdkOmittedValue}) => AuditLogProject(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-  );
+  AuditLogProject _copyWith(
+          {Object? id = sdkOmittedValue, Object? name = sdkOmittedValue}) =>
+      AuditLogProject(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+      );
 
-  factory AuditLogProject.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AuditLogProject(
-    id: json['id'] as String?,
-    name: json['name'] as String?,
-  ), json);
+  factory AuditLogProject.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AuditLogProject(
+        id: json['id'] as String?,
+        name: json['name'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-  };
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+      };
 }
 
 /// The payload used to create the API key.
@@ -40,51 +46,69 @@ class AuditLogApiKeyCreatedData implements SdkJsonModel {
 
   const AuditLogApiKeyCreatedData({this.scopes});
 
-  AuditLogApiKeyCreatedData Function({List<String>? scopes}) get copyWith => _copyWith;
+  AuditLogApiKeyCreatedData Function({List<String>? scopes}) get copyWith =>
+      _copyWith;
 
-  AuditLogApiKeyCreatedData _copyWith({Object? scopes = sdkOmittedValue}) => AuditLogApiKeyCreatedData(
-    scopes: identical(scopes, sdkOmittedValue) ? this.scopes : scopes as List<String>?,
-  );
+  AuditLogApiKeyCreatedData _copyWith({Object? scopes = sdkOmittedValue}) =>
+      AuditLogApiKeyCreatedData(
+        scopes: identical(scopes, sdkOmittedValue)
+            ? this.scopes
+            : scopes as List<String>?,
+      );
 
-  factory AuditLogApiKeyCreatedData.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AuditLogApiKeyCreatedData(
-    scopes: (json['scopes'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory AuditLogApiKeyCreatedData.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AuditLogApiKeyCreatedData(
+            scopes: (json['scopes'] as List?)?.map((e) => e as String).toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (scopes case final value?) 'scopes': value,
-  };
+        if (scopes case final value?) 'scopes': value,
+      };
 }
 
 /// The details for events with this `type`.
 class AuditLogApiKeyCreated implements SdkJsonModel {
   /// The tracking ID of the API key.
   final String? id;
+
   /// The payload used to create the API key.
   final AuditLogApiKeyCreatedData? data;
 
   const AuditLogApiKeyCreated({this.id, this.data});
 
-  AuditLogApiKeyCreated Function({String? id, AuditLogApiKeyCreatedData? data}) get copyWith => _copyWith;
+  AuditLogApiKeyCreated Function({String? id, AuditLogApiKeyCreatedData? data})
+      get copyWith => _copyWith;
 
   AuditLogApiKeyCreated _copyWith({
     Object? id = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => AuditLogApiKeyCreated(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    data: identical(data, sdkOmittedValue) ? this.data : data as AuditLogApiKeyCreatedData?,
-  );
+  }) =>
+      AuditLogApiKeyCreated(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as AuditLogApiKeyCreatedData?,
+      );
 
-  factory AuditLogApiKeyCreated.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AuditLogApiKeyCreated(
-    id: json['id'] as String?,
-    data: json['data'] != null ? AuditLogApiKeyCreatedData.fromJson(json['data'] as Map<String, dynamic>) : null,
-  ), json);
+  factory AuditLogApiKeyCreated.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AuditLogApiKeyCreated(
+            id: json['id'] as String?,
+            data: json['data'] != null
+                ? AuditLogApiKeyCreatedData.fromJson(
+                    json['data'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (data case final value?) 'data': value.toJson(),
-  };
+        if (id case final value?) 'id': value,
+        if (data case final value?) 'data': value.toJson(),
+      };
 }
 
 /// The payload used to update the API key.
@@ -94,29 +118,36 @@ class AuditLogApiKeyUpdatedChangesRequested implements SdkJsonModel {
 
   const AuditLogApiKeyUpdatedChangesRequested({this.scopes});
 
-  AuditLogApiKeyUpdatedChangesRequested Function({List<String>? scopes}) get copyWith => _copyWith;
+  AuditLogApiKeyUpdatedChangesRequested Function({List<String>? scopes})
+      get copyWith => _copyWith;
 
   AuditLogApiKeyUpdatedChangesRequested _copyWith(
-    {Object? scopes = sdkOmittedValue}
-  ) => AuditLogApiKeyUpdatedChangesRequested(
-    scopes: identical(scopes, sdkOmittedValue) ? this.scopes : scopes as List<String>?,
-  );
+          {Object? scopes = sdkOmittedValue}) =>
+      AuditLogApiKeyUpdatedChangesRequested(
+        scopes: identical(scopes, sdkOmittedValue)
+            ? this.scopes
+            : scopes as List<String>?,
+      );
 
-  factory AuditLogApiKeyUpdatedChangesRequested.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AuditLogApiKeyUpdatedChangesRequested(
-    scopes: (json['scopes'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory AuditLogApiKeyUpdatedChangesRequested.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AuditLogApiKeyUpdatedChangesRequested(
+            scopes: (json['scopes'] as List?)?.map((e) => e as String).toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (scopes case final value?) 'scopes': value,
-  };
+        if (scopes case final value?) 'scopes': value,
+      };
 }
 
 /// The details for events with this `type`.
 class AuditLogApiKeyUpdated implements SdkJsonModel {
   /// The tracking ID of the API key.
   final String? id;
+
   /// The payload used to update the API key.
   final AuditLogApiKeyUpdatedChangesRequested? changesRequested;
 
@@ -130,26 +161,34 @@ class AuditLogApiKeyUpdated implements SdkJsonModel {
   AuditLogApiKeyUpdated _copyWith({
     Object? id = sdkOmittedValue,
     Object? changesRequested = sdkOmittedValue,
-  }) => AuditLogApiKeyUpdated(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    changesRequested: identical(
-      changesRequested,
-      sdkOmittedValue,
-    ) ? this.changesRequested : changesRequested as AuditLogApiKeyUpdatedChangesRequested?,
-  );
+  }) =>
+      AuditLogApiKeyUpdated(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        changesRequested: identical(
+          changesRequested,
+          sdkOmittedValue,
+        )
+            ? this.changesRequested
+            : changesRequested as AuditLogApiKeyUpdatedChangesRequested?,
+      );
 
-  factory AuditLogApiKeyUpdated.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AuditLogApiKeyUpdated(
-    id: json['id'] as String?,
-    changesRequested: json['changes_requested'] != null ? AuditLogApiKeyUpdatedChangesRequested.fromJson(
-      json['changes_requested'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory AuditLogApiKeyUpdated.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AuditLogApiKeyUpdated(
+            id: json['id'] as String?,
+            changesRequested: json['changes_requested'] != null
+                ? AuditLogApiKeyUpdatedChangesRequested.fromJson(
+                    json['changes_requested'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (changesRequested case final value?) 'changes_requested': value.toJson(),
-  };
+        if (id case final value?) 'id': value,
+        if (changesRequested case final value?)
+          'changes_requested': value.toJson(),
+      };
 }
 
 /// The details for events with this `type`.
@@ -161,28 +200,34 @@ class AuditLogApiKeyDeleted implements SdkJsonModel {
 
   AuditLogApiKeyDeleted Function({String? id}) get copyWith => _copyWith;
 
-  AuditLogApiKeyDeleted _copyWith({Object? id = sdkOmittedValue}) => AuditLogApiKeyDeleted(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-  );
+  AuditLogApiKeyDeleted _copyWith({Object? id = sdkOmittedValue}) =>
+      AuditLogApiKeyDeleted(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+      );
 
-  factory AuditLogApiKeyDeleted.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AuditLogApiKeyDeleted(
-    id: json['id'] as String?,
-  ), json);
+  factory AuditLogApiKeyDeleted.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AuditLogApiKeyDeleted(
+            id: json['id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-  };
+        if (id case final value?) 'id': value,
+      };
 }
 
 /// The payload used to create the checkpoint permission.
 class AuditLogCheckpointPermissionCreatedData implements SdkJsonModel {
   /// The ID of the project that the checkpoint permission was created for.
   final String? projectId;
+
   /// The ID of the fine-tuned model checkpoint.
   final String? fineTunedModelCheckpoint;
 
-  const AuditLogCheckpointPermissionCreatedData({this.projectId, this.fineTunedModelCheckpoint});
+  const AuditLogCheckpointPermissionCreatedData(
+      {this.projectId, this.fineTunedModelCheckpoint});
 
   AuditLogCheckpointPermissionCreatedData Function({
     String? projectId,
@@ -192,31 +237,42 @@ class AuditLogCheckpointPermissionCreatedData implements SdkJsonModel {
   AuditLogCheckpointPermissionCreatedData _copyWith({
     Object? projectId = sdkOmittedValue,
     Object? fineTunedModelCheckpoint = sdkOmittedValue,
-  }) => AuditLogCheckpointPermissionCreatedData(
-    projectId: identical(projectId, sdkOmittedValue) ? this.projectId : projectId as String?,
-    fineTunedModelCheckpoint: identical(
-      fineTunedModelCheckpoint,
-      sdkOmittedValue,
-    ) ? this.fineTunedModelCheckpoint : fineTunedModelCheckpoint as String?,
-  );
+  }) =>
+      AuditLogCheckpointPermissionCreatedData(
+        projectId: identical(projectId, sdkOmittedValue)
+            ? this.projectId
+            : projectId as String?,
+        fineTunedModelCheckpoint: identical(
+          fineTunedModelCheckpoint,
+          sdkOmittedValue,
+        )
+            ? this.fineTunedModelCheckpoint
+            : fineTunedModelCheckpoint as String?,
+      );
 
-  factory AuditLogCheckpointPermissionCreatedData.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AuditLogCheckpointPermissionCreatedData(
-    projectId: json['project_id'] as String?,
-    fineTunedModelCheckpoint: json['fine_tuned_model_checkpoint'] as String?,
-  ), json);
+  factory AuditLogCheckpointPermissionCreatedData.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AuditLogCheckpointPermissionCreatedData(
+            projectId: json['project_id'] as String?,
+            fineTunedModelCheckpoint:
+                json['fine_tuned_model_checkpoint'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (projectId case final value?) 'project_id': value,
-    if (fineTunedModelCheckpoint case final value?) 'fine_tuned_model_checkpoint': value,
-  };
+        if (projectId case final value?) 'project_id': value,
+        if (fineTunedModelCheckpoint case final value?)
+          'fine_tuned_model_checkpoint': value,
+      };
 }
 
 /// The project and fine-tuned model checkpoint that the checkpoint permission was created for.
 class AuditLogCheckpointPermissionCreated implements SdkJsonModel {
   /// The ID of the checkpoint permission.
   final String? id;
+
   /// The payload used to create the checkpoint permission.
   final AuditLogCheckpointPermissionCreatedData? data;
 
@@ -230,24 +286,31 @@ class AuditLogCheckpointPermissionCreated implements SdkJsonModel {
   AuditLogCheckpointPermissionCreated _copyWith({
     Object? id = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => AuditLogCheckpointPermissionCreated(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    data: identical(data, sdkOmittedValue) ? this.data : data as AuditLogCheckpointPermissionCreatedData?,
-  );
+  }) =>
+      AuditLogCheckpointPermissionCreated(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as AuditLogCheckpointPermissionCreatedData?,
+      );
 
-  factory AuditLogCheckpointPermissionCreated.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AuditLogCheckpointPermissionCreated(
-    id: json['id'] as String?,
-    data: json['data'] != null
-      ? AuditLogCheckpointPermissionCreatedData.fromJson(json['data'] as Map<String, dynamic>)
-      : null,
-  ), json);
+  factory AuditLogCheckpointPermissionCreated.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AuditLogCheckpointPermissionCreated(
+            id: json['id'] as String?,
+            data: json['data'] != null
+                ? AuditLogCheckpointPermissionCreatedData.fromJson(
+                    json['data'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (data case final value?) 'data': value.toJson(),
-  };
+        if (id case final value?) 'id': value,
+        if (data case final value?) 'data': value.toJson(),
+      };
 }
 
 /// The details for events with this `type`.
@@ -257,53 +320,68 @@ class AuditLogCheckpointPermissionDeleted implements SdkJsonModel {
 
   const AuditLogCheckpointPermissionDeleted({this.id});
 
-  AuditLogCheckpointPermissionDeleted Function({String? id}) get copyWith => _copyWith;
+  AuditLogCheckpointPermissionDeleted Function({String? id}) get copyWith =>
+      _copyWith;
 
-  AuditLogCheckpointPermissionDeleted _copyWith({Object? id = sdkOmittedValue}) => AuditLogCheckpointPermissionDeleted(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-  );
+  AuditLogCheckpointPermissionDeleted _copyWith(
+          {Object? id = sdkOmittedValue}) =>
+      AuditLogCheckpointPermissionDeleted(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+      );
 
-  factory AuditLogCheckpointPermissionDeleted.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AuditLogCheckpointPermissionDeleted(
-    id: json['id'] as String?,
-  ), json);
+  factory AuditLogCheckpointPermissionDeleted.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AuditLogCheckpointPermissionDeleted(
+            id: json['id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-  };
+        if (id case final value?) 'id': value,
+      };
 }
 
 /// The details for events with this `type`.
 class AuditLogExternalKeyRegistered implements SdkJsonModel {
   /// The ID of the external key configuration.
   final String? id;
+
   /// The configuration for the external key.
   final Map<String, dynamic>? data;
 
   const AuditLogExternalKeyRegistered({this.id, this.data});
 
-  AuditLogExternalKeyRegistered Function({String? id, Map<String, dynamic>? data}) get copyWith => _copyWith;
+  AuditLogExternalKeyRegistered Function(
+      {String? id, Map<String, dynamic>? data}) get copyWith => _copyWith;
 
   AuditLogExternalKeyRegistered _copyWith({
     Object? id = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => AuditLogExternalKeyRegistered(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    data: identical(data, sdkOmittedValue) ? this.data : data as Map<String, dynamic>?,
-  );
+  }) =>
+      AuditLogExternalKeyRegistered(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as Map<String, dynamic>?,
+      );
 
   factory AuditLogExternalKeyRegistered.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AuditLogExternalKeyRegistered(
-    id: json['id'] as String?,
-    data: json['data'] == null ? null : json['data'] as Map<String, dynamic>,
-  ), json);
+      sdkKeepRawJson(
+          AuditLogExternalKeyRegistered(
+            id: json['id'] as String?,
+            data: json['data'] == null
+                ? null
+                : json['data'] as Map<String, dynamic>,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (data case final value?) 'data': value,
-  };
+        if (id case final value?) 'id': value,
+        if (data case final value?) 'data': value,
+      };
 }
 
 /// The details for events with this `type`.
@@ -315,16 +393,20 @@ class AuditLogExternalKeyRemoved implements SdkJsonModel {
 
   AuditLogExternalKeyRemoved Function({String? id}) get copyWith => _copyWith;
 
-  AuditLogExternalKeyRemoved _copyWith({Object? id = sdkOmittedValue}) => AuditLogExternalKeyRemoved(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-  );
+  AuditLogExternalKeyRemoved _copyWith({Object? id = sdkOmittedValue}) =>
+      AuditLogExternalKeyRemoved(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+      );
 
-  factory AuditLogExternalKeyRemoved.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AuditLogExternalKeyRemoved(
-    id: json['id'] as String?,
-  ), json);
+  factory AuditLogExternalKeyRemoved.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AuditLogExternalKeyRemoved(
+            id: json['id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-  };
+        if (id case final value?) 'id': value,
+      };
 }

@@ -11,23 +11,32 @@ class AccessProgramsBody implements SdkJsonModel {
 
   const AccessProgramsBody({required this.cyber});
 
-  AccessProgramsBody Function({CyberAccessProgramEnum cyber}) get copyWith => _copyWith;
+  AccessProgramsBody Function({CyberAccessProgramEnum cyber}) get copyWith =>
+      _copyWith;
 
-  AccessProgramsBody _copyWith({Object? cyber = sdkOmittedValue}) => AccessProgramsBody(
-    cyber: identical(cyber, sdkOmittedValue) ? this.cyber : cyber as CyberAccessProgramEnum,
-  );
+  AccessProgramsBody _copyWith({Object? cyber = sdkOmittedValue}) =>
+      AccessProgramsBody(
+        cyber: identical(cyber, sdkOmittedValue)
+            ? this.cyber
+            : cyber as CyberAccessProgramEnum,
+      );
 
-  factory AccessProgramsBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AccessProgramsBody(
-    cyber: sdkRequired<CyberAccessProgramEnum>(
-      json['cyber'] != null ? CyberAccessProgramEnum.fromJson(json['cyber'] as String) : null,
-      'cyber',
-    ),
-  ), json);
+  factory AccessProgramsBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AccessProgramsBody(
+            cyber: sdkRequired<CyberAccessProgramEnum>(
+              json['cyber'] != null
+                  ? CyberAccessProgramEnum.fromJson(json['cyber'] as String)
+                  : null,
+              'cyber',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'cyber': cyber.toJson(),
-  };
+        'cyber': cyber.toJson(),
+      };
 }
 
 /// Domain-specific access programs to use for this request.
@@ -43,18 +52,27 @@ class AccessProgramsParam implements SdkJsonModel {
 
   const AccessProgramsParam({this.cyber});
 
-  AccessProgramsParam Function({CyberAccessProgramEnum? cyber}) get copyWith => _copyWith;
+  AccessProgramsParam Function({CyberAccessProgramEnum? cyber}) get copyWith =>
+      _copyWith;
 
-  AccessProgramsParam _copyWith({Object? cyber = sdkOmittedValue}) => AccessProgramsParam(
-    cyber: identical(cyber, sdkOmittedValue) ? this.cyber : cyber as CyberAccessProgramEnum?,
-  );
+  AccessProgramsParam _copyWith({Object? cyber = sdkOmittedValue}) =>
+      AccessProgramsParam(
+        cyber: identical(cyber, sdkOmittedValue)
+            ? this.cyber
+            : cyber as CyberAccessProgramEnum?,
+      );
 
-  factory AccessProgramsParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AccessProgramsParam(
-    cyber: json['cyber'] != null ? CyberAccessProgramEnum.fromJson(json['cyber'] as String) : null,
-  ), json);
+  factory AccessProgramsParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AccessProgramsParam(
+            cyber: json['cyber'] != null
+                ? CyberAccessProgramEnum.fromJson(json['cyber'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (cyber case final value?) 'cyber': value.toJson(),
-  };
+        if (cyber case final value?) 'cyber': value.toJson(),
+      };
 }

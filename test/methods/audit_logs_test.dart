@@ -3,7 +3,8 @@
 
 import 'package:octridev_openai/octridev_openai.dart';
 import 'package:octridev_openai/methods/audit_logs.dart' as audit_logs_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -13,7 +14,8 @@ void main() {
       final example = MethodExample('listAuditLogs');
       final actual = await audit_logs_methods.listAuditLogs(
         config,
-        effectiveAt: ListAuditLogsEffectiveAt.fromJson({'gt': 1, 'gte': 1, 'lt': 1, 'lte': 1}),
+        effectiveAt: ListAuditLogsEffectiveAt.fromJson(
+            {'gt': 1, 'gte': 1, 'lt': 1, 'lte': 1}),
         projectIds: ['project_ids[]'],
         eventTypes: [AuditLogEventType.fromJson('api_key.created')],
         actorIds: ['actor_ids[]'],
@@ -33,7 +35,8 @@ void main() {
         400,
         () => audit_logs_methods.listAuditLogs(
           config,
-          effectiveAt: ListAuditLogsEffectiveAt.fromJson({'gt': 1, 'gte': 1, 'lt': 1, 'lte': 1}),
+          effectiveAt: ListAuditLogsEffectiveAt.fromJson(
+              {'gt': 1, 'gte': 1, 'lt': 1, 'lte': 1}),
           projectIds: ['project_ids[]'],
           eventTypes: [AuditLogEventType.fromJson('api_key.created')],
           actorIds: ['actor_ids[]'],

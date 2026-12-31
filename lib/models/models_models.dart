@@ -8,80 +8,107 @@ part of 'models.dart';
 class DeleteModelResponse implements SdkJsonModel {
   /// Required `string` value serialized in the `id` wire field.
   final String id;
+
   /// Required `boolean` value serialized in the `deleted` wire field.
   final bool deleted;
+
   /// Required `string` value serialized in the `object` wire field.
   final String object;
 
-  const DeleteModelResponse({required this.id, required this.deleted, required this.object});
+  const DeleteModelResponse(
+      {required this.id, required this.deleted, required this.object});
 
-  DeleteModelResponse Function({String id, bool deleted, String object}) get copyWith => _copyWith;
+  DeleteModelResponse Function({String id, bool deleted, String object})
+      get copyWith => _copyWith;
 
   DeleteModelResponse _copyWith({
     Object? id = sdkOmittedValue,
     Object? deleted = sdkOmittedValue,
     Object? object = sdkOmittedValue,
-  }) => DeleteModelResponse(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    deleted: identical(deleted, sdkOmittedValue) ? this.deleted : deleted as bool,
-    object: identical(object, sdkOmittedValue) ? this.object : object as String,
-  );
+  }) =>
+      DeleteModelResponse(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        deleted: identical(deleted, sdkOmittedValue)
+            ? this.deleted
+            : deleted as bool,
+        object:
+            identical(object, sdkOmittedValue) ? this.object : object as String,
+      );
 
-  factory DeleteModelResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DeleteModelResponse(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    deleted: sdkRequired<bool>(json['deleted'] as bool?, 'deleted'),
-    object: sdkRequired<String>(json['object'] as String?, 'object'),
-  ), json);
+  factory DeleteModelResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DeleteModelResponse(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            deleted: sdkRequired<bool>(json['deleted'] as bool?, 'deleted'),
+            object: sdkRequired<String>(json['object'] as String?, 'object'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'deleted': deleted,
-    'object': object,
-  };
+        'id': id,
+        'deleted': deleted,
+        'object': object,
+      };
 }
 
 /// Typed representation of the `ListModelsResponse` API schema.
 class ListModelsResponse implements SdkJsonModel {
   /// Required enumerated value serialized in the `object` wire field.
   final ListModelsResponseObject object;
+
   /// Required array value serialized in the `data` wire field.
   final List<Model> data;
 
   const ListModelsResponse({required this.object, required this.data});
 
-  ListModelsResponse Function({ListModelsResponseObject object, List<Model> data}) get copyWith => _copyWith;
+  ListModelsResponse Function(
+      {ListModelsResponseObject object,
+      List<Model> data}) get copyWith => _copyWith;
 
   ListModelsResponse _copyWith({
     Object? object = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => ListModelsResponse(
-    object: identical(object, sdkOmittedValue) ? this.object : object as ListModelsResponseObject,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<Model>,
-  );
+  }) =>
+      ListModelsResponse(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as ListModelsResponseObject,
+        data:
+            identical(data, sdkOmittedValue) ? this.data : data as List<Model>,
+      );
 
-  factory ListModelsResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ListModelsResponse(
-    object: sdkRequired<ListModelsResponseObject>(
-      json['object'] != null ? ListModelsResponseObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    data: sdkRequired<List<Model>>(
-      (json['data'] as List?)?.map((e) => Model.fromJson(e as Map<String, dynamic>)).toList(),
-      'data',
-    ),
-  ), json);
+  factory ListModelsResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListModelsResponse(
+            object: sdkRequired<ListModelsResponseObject>(
+              json['object'] != null
+                  ? ListModelsResponseObject.fromJson(json['object'] as String)
+                  : null,
+              'object',
+            ),
+            data: sdkRequired<List<Model>>(
+              (json['data'] as List?)
+                  ?.map((e) => Model.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'data',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'data': data.map((item) => item.toJson()).toList(),
-  };
+        'object': object.toJson(),
+        'data': data.map((item) => item.toJson()).toList(),
+      };
 }
 
 sealed class ModelShutdownDate extends SdkUnion {
   const ModelShutdownDate();
   factory ModelShutdownDate.fromJson(Object? json) {
-    if (json is String) { return ModelShutdownDateString(json); }
+    if (json is String) {
+      return ModelShutdownDateString(json);
+    }
     throw FormatException("No variant matched for ModelShutdownDate");
   }
 }
@@ -89,19 +116,24 @@ sealed class ModelShutdownDate extends SdkUnion {
 final class ModelShutdownDateString extends ModelShutdownDate {
   final String value;
   const ModelShutdownDateString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Describes an OpenAI model offering that can be used with the API.
 class Model implements SdkJsonModel {
   /// The model identifier, which can be referenced in the API endpoints.
   final String id;
+
   /// The Unix timestamp (in seconds) when the model was created.
   final int created;
+
   /// The object type, which is always "model".
   final ModelObject object;
+
   /// The organization that owns the model.
   final String ownedBy;
+
   /// The date when the model will shut down, or null if not announced.
   final String? shutdownDate;
 
@@ -127,31 +159,44 @@ class Model implements SdkJsonModel {
     Object? object = sdkOmittedValue,
     Object? ownedBy = sdkOmittedValue,
     Object? shutdownDate = sdkOmittedValue,
-  }) => Model(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    created: identical(created, sdkOmittedValue) ? this.created : created as int,
-    object: identical(object, sdkOmittedValue) ? this.object : object as ModelObject,
-    ownedBy: identical(ownedBy, sdkOmittedValue) ? this.ownedBy : ownedBy as String,
-    shutdownDate: identical(shutdownDate, sdkOmittedValue) ? this.shutdownDate : shutdownDate as String?,
-  );
+  }) =>
+      Model(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        created:
+            identical(created, sdkOmittedValue) ? this.created : created as int,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as ModelObject,
+        ownedBy: identical(ownedBy, sdkOmittedValue)
+            ? this.ownedBy
+            : ownedBy as String,
+        shutdownDate: identical(shutdownDate, sdkOmittedValue)
+            ? this.shutdownDate
+            : shutdownDate as String?,
+      );
 
-  factory Model.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Model(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    created: sdkRequired<int>((json['created'] as num?)?.toInt(), 'created'),
-    object: sdkRequired<ModelObject>(
-      json['object'] != null ? ModelObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    ownedBy: sdkRequired<String>(json['owned_by'] as String?, 'owned_by'),
-    shutdownDate: json['shutdown_date'] as String?,
-  ), json);
+  factory Model.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Model(
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        created:
+            sdkRequired<int>((json['created'] as num?)?.toInt(), 'created'),
+        object: sdkRequired<ModelObject>(
+          json['object'] != null
+              ? ModelObject.fromJson(json['object'] as String)
+              : null,
+          'object',
+        ),
+        ownedBy: sdkRequired<String>(json['owned_by'] as String?, 'owned_by'),
+        shutdownDate: json['shutdown_date'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'created': created,
-    'object': object.toJson(),
-    'owned_by': ownedBy,
-    if (shutdownDate case final value?) 'shutdown_date': value,
-  };
+        'id': id,
+        'created': created,
+        'object': object.toJson(),
+        'owned_by': ownedBy,
+        if (shutdownDate case final value?) 'shutdown_date': value,
+      };
 }

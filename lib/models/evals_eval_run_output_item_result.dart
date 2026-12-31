@@ -8,12 +8,16 @@ part of 'evals_eval.dart';
 class EvalRunOutputItemResult implements SdkJsonModel {
   /// The name of the grader.
   final String name;
+
   /// The grader type (for example, "string-check-grader").
   final String? type;
+
   /// The numeric score produced by the grader.
   final double score;
+
   /// Whether the grader considered the output a pass.
   final bool passed;
+
   /// Optional sample or intermediate data produced by the grader.
   final Map<String, Object?>? sample;
   final Map<String, dynamic> additionalProperties;
@@ -24,8 +28,7 @@ class EvalRunOutputItemResult implements SdkJsonModel {
     required this.score,
     required this.passed,
     this.sample,
-    this.additionalProperties = const <String,
-    dynamic>{},
+    this.additionalProperties = const <String, dynamic>{},
   });
 
   EvalRunOutputItemResult Function({
@@ -42,35 +45,49 @@ class EvalRunOutputItemResult implements SdkJsonModel {
     Object? score = sdkOmittedValue,
     Object? passed = sdkOmittedValue,
     Object? sample = sdkOmittedValue,
-  }) => EvalRunOutputItemResult(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    score: identical(score, sdkOmittedValue) ? this.score : score as double,
-    passed: identical(passed, sdkOmittedValue) ? this.passed : passed as bool,
-    sample: identical(sample, sdkOmittedValue) ? this.sample : sample as Map<String, Object?>?,
-    additionalProperties: additionalProperties,
-  );
+  }) =>
+      EvalRunOutputItemResult(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        score: identical(score, sdkOmittedValue) ? this.score : score as double,
+        passed:
+            identical(passed, sdkOmittedValue) ? this.passed : passed as bool,
+        sample: identical(sample, sdkOmittedValue)
+            ? this.sample
+            : sample as Map<String, Object?>?,
+        additionalProperties: additionalProperties,
+      );
 
-  factory EvalRunOutputItemResult.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(EvalRunOutputItemResult(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    type: json['type'] as String?,
-    score: sdkRequired<double>((json['score'] as num?)?.toDouble(), 'score'),
-    passed: sdkRequired<bool>(json['passed'] as bool?, 'passed'),
-    sample: json['sample'] == null
-      ? null
-      : Map<String, dynamic>.from(json['sample'] as Map).map((key, value) => MapEntry(key, value)),
-    additionalProperties: Map.of(json)..removeWhere(
-      (key, _) => const <String>{'name', 'type', 'score', 'passed', 'sample'}.contains(key)
-    ),
-  ), json);
+  factory EvalRunOutputItemResult.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          EvalRunOutputItemResult(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            type: json['type'] as String?,
+            score: sdkRequired<double>(
+                (json['score'] as num?)?.toDouble(), 'score'),
+            passed: sdkRequired<bool>(json['passed'] as bool?, 'passed'),
+            sample: json['sample'] == null
+                ? null
+                : Map<String, dynamic>.from(json['sample'] as Map)
+                    .map((key, value) => MapEntry(key, value)),
+            additionalProperties: Map.of(json)
+              ..removeWhere((key, _) => const <String>{
+                    'name',
+                    'type',
+                    'score',
+                    'passed',
+                    'sample'
+                  }.contains(key)),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...additionalProperties,
-    'name': name,
-    if (type case final value?) 'type': value,
-    'score': score,
-    'passed': passed,
-    if (sample case final value?) 'sample': value,
-  };
+        ...additionalProperties,
+        'name': name,
+        if (type case final value?) 'type': value,
+        'score': score,
+        'passed': passed,
+        if (sample case final value?) 'sample': value,
+      };
 }

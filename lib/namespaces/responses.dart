@@ -6,6 +6,7 @@ part of '../open_ai.dart';
 class ResponsesNamespace {
   final ClientConfig _config;
   ResponsesNamespace(ClientConfig config) : _config = config;
+
   /// Creates a model response from text, image, or file input and can produce text or JSON output. Provide `input` and
   /// `model`, and configure `tools` and `tool_choice` when you want the model to use custom code or built-in tools. Set
   /// `background` to run the response asynchronously or `stream` to receive generated events as they are produced.
@@ -21,7 +22,8 @@ class ResponsesNamespace {
   /// model's response.
   Future<Response> create(
       {required CreateResponse body, RequestOptions? requestOptions}) async {
-    return responses_methods.createResponse(_config, body: body, requestOptions: requestOptions);
+    return responses_methods.createResponse(_config,
+        body: body, requestOptions: requestOptions);
   }
 
   /// Creates a model response from text, image, or file input and can produce text or JSON output. Provide `input` and
@@ -37,8 +39,10 @@ class ResponsesNamespace {
   /// search](https://developers.openai.com/api/docs/guides/tools-web-search) or [file
   /// search](https://developers.openai.com/api/docs/guides/tools-file-search) to use your own data as input for the
   /// model's response.
-  Stream<ResponseStreamEvent> createStream({required CreateResponse body, RequestOptions? requestOptions}) async* {
-    yield* responses_methods.createResponseStream(_config, body: body, requestOptions: requestOptions);
+  Stream<ResponseStreamEvent> createStream(
+      {required CreateResponse body, RequestOptions? requestOptions}) async* {
+    yield* responses_methods.createResponseStream(_config,
+        body: body, requestOptions: requestOptions);
   }
 
   /// Retrieves a model response by its identifier. Use `include` to request additional response data, or set `stream`
@@ -92,7 +96,8 @@ class ResponsesNamespace {
   /// Deletes a model response with the given ID.
   Future<DeleteResponseResponse> delete(
       {required String responseId, RequestOptions? requestOptions}) async {
-    return responses_methods.deleteResponse(_config, responseId: responseId, requestOptions: requestOptions);
+    return responses_methods.deleteResponse(_config,
+        responseId: responseId, requestOptions: requestOptions);
   }
 
   /// Cancels a model response that is running in the background. Use this operation when you need to stop background
@@ -102,7 +107,8 @@ class ResponsesNamespace {
   /// can be cancelled. [Learn more](https://developers.openai.com/api/docs/guides/background).
   Future<Response> cancel(
       {required String responseId, RequestOptions? requestOptions}) async {
-    return responses_methods.cancelResponse(_config, responseId: responseId, requestOptions: requestOptions);
+    return responses_methods.cancelResponse(_config,
+        responseId: responseId, requestOptions: requestOptions);
   }
 
   /// Lists the input items used to generate a model response. Use `limit` to set the page size and `order` to choose
@@ -482,5 +488,4 @@ class ResponsesNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

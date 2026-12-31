@@ -10,14 +10,17 @@ enum LiveOutputAudioFixturePlayedType {
 
   static LiveOutputAudioFixturePlayedType fromJson(String value) {
     switch (value) {
-      case 'session.output_audio.fixture.played': return LiveOutputAudioFixturePlayedType.sessionOutputAudioFixturePlayed;
-      default: throw ArgumentError('Unknown LiveOutputAudioFixturePlayedType: $value');
+      case 'session.output_audio.fixture.played':
+        return LiveOutputAudioFixturePlayedType.sessionOutputAudioFixturePlayed;
+      default:
+        throw ArgumentError('Unknown LiveOutputAudioFixturePlayedType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveOutputAudioFixturePlayedType.sessionOutputAudioFixturePlayed: return 'session.output_audio.fixture.played';
+      case LiveOutputAudioFixturePlayedType.sessionOutputAudioFixturePlayed:
+        return 'session.output_audio.fixture.played';
     }
   }
 
@@ -31,14 +34,19 @@ enum LiveOutputAudioFixturePlayingType {
 
   static LiveOutputAudioFixturePlayingType fromJson(String value) {
     switch (value) {
-      case 'session.output_audio.fixture.playing': return LiveOutputAudioFixturePlayingType.sessionOutputAudioFixturePlaying;
-      default: throw ArgumentError('Unknown LiveOutputAudioFixturePlayingType: $value');
+      case 'session.output_audio.fixture.playing':
+        return LiveOutputAudioFixturePlayingType
+            .sessionOutputAudioFixturePlaying;
+      default:
+        throw ArgumentError(
+            'Unknown LiveOutputAudioFixturePlayingType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveOutputAudioFixturePlayingType.sessionOutputAudioFixturePlaying: return 'session.output_audio.fixture.playing';
+      case LiveOutputAudioFixturePlayingType.sessionOutputAudioFixturePlaying:
+        return 'session.output_audio.fixture.playing';
     }
   }
 
@@ -52,14 +60,19 @@ enum LiveOutputAudioFixturePlayParamType {
 
   static LiveOutputAudioFixturePlayParamType fromJson(String value) {
     switch (value) {
-      case 'session.output_audio.fixture.play': return LiveOutputAudioFixturePlayParamType.sessionOutputAudioFixturePlay;
-      default: throw ArgumentError('Unknown LiveOutputAudioFixturePlayParamType: $value');
+      case 'session.output_audio.fixture.play':
+        return LiveOutputAudioFixturePlayParamType
+            .sessionOutputAudioFixturePlay;
+      default:
+        throw ArgumentError(
+            'Unknown LiveOutputAudioFixturePlayParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveOutputAudioFixturePlayParamType.sessionOutputAudioFixturePlay: return 'session.output_audio.fixture.play';
+      case LiveOutputAudioFixturePlayParamType.sessionOutputAudioFixturePlay:
+        return 'session.output_audio.fixture.play';
     }
   }
 
@@ -73,14 +86,17 @@ enum LiveOutputTranscriptDeltaType {
 
   static LiveOutputTranscriptDeltaType fromJson(String value) {
     switch (value) {
-      case 'session.output_transcript.delta': return LiveOutputTranscriptDeltaType.sessionOutputTranscriptDelta;
-      default: throw ArgumentError('Unknown LiveOutputTranscriptDeltaType: $value');
+      case 'session.output_transcript.delta':
+        return LiveOutputTranscriptDeltaType.sessionOutputTranscriptDelta;
+      default:
+        throw ArgumentError('Unknown LiveOutputTranscriptDeltaType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveOutputTranscriptDeltaType.sessionOutputTranscriptDelta: return 'session.output_transcript.delta';
+      case LiveOutputTranscriptDeltaType.sessionOutputTranscriptDelta:
+        return 'session.output_transcript.delta';
     }
   }
 
@@ -94,14 +110,18 @@ enum LiveProgrammaticToolInputParamType {
 
   static LiveProgrammaticToolInputParamType fromJson(String value) {
     switch (value) {
-      case 'programmatic_tool_calling': return LiveProgrammaticToolInputParamType.programmaticToolCalling;
-      default: throw ArgumentError('Unknown LiveProgrammaticToolInputParamType: $value');
+      case 'programmatic_tool_calling':
+        return LiveProgrammaticToolInputParamType.programmaticToolCalling;
+      default:
+        throw ArgumentError(
+            'Unknown LiveProgrammaticToolInputParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveProgrammaticToolInputParamType.programmaticToolCalling: return 'programmatic_tool_calling';
+      case LiveProgrammaticToolInputParamType.programmaticToolCalling:
+        return 'programmatic_tool_calling';
     }
   }
 
@@ -115,14 +135,17 @@ enum LiveResponseCreateParamType {
 
   static LiveResponseCreateParamType fromJson(String value) {
     switch (value) {
-      case 'response.create': return LiveResponseCreateParamType.responseCreate;
-      default: throw ArgumentError('Unknown LiveResponseCreateParamType: $value');
+      case 'response.create':
+        return LiveResponseCreateParamType.responseCreate;
+      default:
+        throw ArgumentError('Unknown LiveResponseCreateParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveResponseCreateParamType.responseCreate: return 'response.create';
+      case LiveResponseCreateParamType.responseCreate:
+        return 'response.create';
     }
   }
 
@@ -136,14 +159,17 @@ enum LiveResponseEventType {
 
   static LiveResponseEventType fromJson(String value) {
     switch (value) {
-      case 'response.event': return LiveResponseEventType.responseEvent;
-      default: throw ArgumentError('Unknown LiveResponseEventType: $value');
+      case 'response.event':
+        return LiveResponseEventType.responseEvent;
+      default:
+        throw ArgumentError('Unknown LiveResponseEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveResponseEventType.responseEvent: return 'response.event';
+      case LiveResponseEventType.responseEvent:
+        return 'response.event';
     }
   }
 
@@ -157,14 +183,17 @@ enum LiveResponseItemCreateParamType {
 
   static LiveResponseItemCreateParamType fromJson(String value) {
     switch (value) {
-      case 'response.item.create': return LiveResponseItemCreateParamType.responseItemCreate;
-      default: throw ArgumentError('Unknown LiveResponseItemCreateParamType: $value');
+      case 'response.item.create':
+        return LiveResponseItemCreateParamType.responseItemCreate;
+      default:
+        throw ArgumentError('Unknown LiveResponseItemCreateParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveResponseItemCreateParamType.responseItemCreate: return 'response.item.create';
+      case LiveResponseItemCreateParamType.responseItemCreate:
+        return 'response.item.create';
     }
   }
 
@@ -178,14 +207,17 @@ enum LiveResponsesDelegationParamType {
 
   static LiveResponsesDelegationParamType fromJson(String value) {
     switch (value) {
-      case 'responses': return LiveResponsesDelegationParamType.responses;
-      default: throw ArgumentError('Unknown LiveResponsesDelegationParamType: $value');
+      case 'responses':
+        return LiveResponsesDelegationParamType.responses;
+      default:
+        throw ArgumentError('Unknown LiveResponsesDelegationParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveResponsesDelegationParamType.responses: return 'responses';
+      case LiveResponsesDelegationParamType.responses:
+        return 'responses';
     }
   }
 
@@ -199,14 +231,18 @@ enum LiveResponsesDelegationUpdateParamType {
 
   static LiveResponsesDelegationUpdateParamType fromJson(String value) {
     switch (value) {
-      case 'responses': return LiveResponsesDelegationUpdateParamType.responses;
-      default: throw ArgumentError('Unknown LiveResponsesDelegationUpdateParamType: $value');
+      case 'responses':
+        return LiveResponsesDelegationUpdateParamType.responses;
+      default:
+        throw ArgumentError(
+            'Unknown LiveResponsesDelegationUpdateParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveResponsesDelegationUpdateParamType.responses: return 'responses';
+      case LiveResponsesDelegationUpdateParamType.responses:
+        return 'responses';
     }
   }
 
@@ -220,14 +256,18 @@ enum LiveSessionAudioFormatPCMAParamType {
 
   static LiveSessionAudioFormatPCMAParamType fromJson(String value) {
     switch (value) {
-      case 'audio/pcma': return LiveSessionAudioFormatPCMAParamType.audioPcma;
-      default: throw ArgumentError('Unknown LiveSessionAudioFormatPCMAParamType: $value');
+      case 'audio/pcma':
+        return LiveSessionAudioFormatPCMAParamType.audioPcma;
+      default:
+        throw ArgumentError(
+            'Unknown LiveSessionAudioFormatPCMAParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveSessionAudioFormatPCMAParamType.audioPcma: return 'audio/pcma';
+      case LiveSessionAudioFormatPCMAParamType.audioPcma:
+        return 'audio/pcma';
     }
   }
 
@@ -237,24 +277,27 @@ enum LiveSessionAudioFormatPCMAParamType {
 
 /// Audio sample rate in hertz. Live WebSocket PCM audio supports 16000 or 24000 Hz.
 final class LiveSessionAudioFormatPCMParamRate {
-
   final int value;
 
   const LiveSessionAudioFormatPCMParamRate._(this.value);
 
-  factory LiveSessionAudioFormatPCMParamRate.fromJson(int value) => LiveSessionAudioFormatPCMParamRate._(value);
+  factory LiveSessionAudioFormatPCMParamRate.fromJson(int value) =>
+      LiveSessionAudioFormatPCMParamRate._(value);
 
   static const v16000 = LiveSessionAudioFormatPCMParamRate._(16000);
   static const v24000 = LiveSessionAudioFormatPCMParamRate._(24000);
 
   int toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is LiveSessionAudioFormatPCMParamRate && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is LiveSessionAudioFormatPCMParamRate && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The audio encoding. Always `audio/pcm`.
@@ -263,14 +306,18 @@ enum LiveSessionAudioFormatPCMParamType {
 
   static LiveSessionAudioFormatPCMParamType fromJson(String value) {
     switch (value) {
-      case 'audio/pcm': return LiveSessionAudioFormatPCMParamType.audioPcm;
-      default: throw ArgumentError('Unknown LiveSessionAudioFormatPCMParamType: $value');
+      case 'audio/pcm':
+        return LiveSessionAudioFormatPCMParamType.audioPcm;
+      default:
+        throw ArgumentError(
+            'Unknown LiveSessionAudioFormatPCMParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveSessionAudioFormatPCMParamType.audioPcm: return 'audio/pcm';
+      case LiveSessionAudioFormatPCMParamType.audioPcm:
+        return 'audio/pcm';
     }
   }
 

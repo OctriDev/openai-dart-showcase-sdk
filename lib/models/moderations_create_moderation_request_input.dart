@@ -7,35 +7,49 @@ part of 'moderations.dart';
 sealed class CreateModerationRequestInput extends SdkUnion {
   const CreateModerationRequestInput();
   factory CreateModerationRequestInput.fromJson(Object? json) {
-    if (json is String) { return CreateModerationRequestInputString(json); }
+    if (json is String) {
+      return CreateModerationRequestInputString(json);
+    }
     if (json is List) {
-      try { return CreateModerationRequestInputListString(json.map((item) => item as String).toList()); } catch (_) {}
+      try {
+        return CreateModerationRequestInputListString(
+            json.map((item) => item as String).toList());
+      } catch (_) {}
     }
     if (json is List) {
       try {
         return CreateModerationRequestInputListCreateModerationRequestInputItem(
-          json.map((item) => CreateModerationRequestInputItem.fromJson(item)).toList()
-        );
+            json
+                .map((item) => CreateModerationRequestInputItem.fromJson(item))
+                .toList());
       } catch (_) {}
     }
-    throw FormatException("No variant matched for CreateModerationRequestInput");
+    throw FormatException(
+        "No variant matched for CreateModerationRequestInput");
   }
 }
 
-final class CreateModerationRequestInputString extends CreateModerationRequestInput {
+final class CreateModerationRequestInputString
+    extends CreateModerationRequestInput {
   final String value;
   const CreateModerationRequestInputString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class CreateModerationRequestInputListString extends CreateModerationRequestInput {
+final class CreateModerationRequestInputListString
+    extends CreateModerationRequestInput {
   final List<String> value;
   const CreateModerationRequestInputListString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class CreateModerationRequestInputListCreateModerationRequestInputItem extends CreateModerationRequestInput {
+final class CreateModerationRequestInputListCreateModerationRequestInputItem
+    extends CreateModerationRequestInput {
   final List<CreateModerationRequestInputItem> value;
-  const CreateModerationRequestInputListCreateModerationRequestInputItem(this.value);
-  @override Object? toJson() => value.map((item) => item.toJson()).toList();
+  const CreateModerationRequestInputListCreateModerationRequestInputItem(
+      this.value);
+  @override
+  Object? toJson() => value.map((item) => item.toJson()).toList();
 }

@@ -12,8 +12,10 @@ part of 'realtime_realtime_server_event.dart';
 class RealtimeServerEventOutputAudioBufferStopped implements SdkJsonModel {
   /// The unique ID of the server event.
   final String eventId;
+
   /// The event type, must be `output_audio_buffer.stopped`.
   final RealtimeServerEventOutputAudioBufferStoppedType type;
+
   /// The unique ID of the response that produced the audio.
   final String responseId;
 
@@ -33,26 +35,41 @@ class RealtimeServerEventOutputAudioBufferStopped implements SdkJsonModel {
     Object? eventId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? responseId = sdkOmittedValue,
-  }) => RealtimeServerEventOutputAudioBufferStopped(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RealtimeServerEventOutputAudioBufferStoppedType,
-    responseId: identical(responseId, sdkOmittedValue) ? this.responseId : responseId as String,
-  );
+  }) =>
+      RealtimeServerEventOutputAudioBufferStopped(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RealtimeServerEventOutputAudioBufferStoppedType,
+        responseId: identical(responseId, sdkOmittedValue)
+            ? this.responseId
+            : responseId as String,
+      );
 
-  factory RealtimeServerEventOutputAudioBufferStopped.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeServerEventOutputAudioBufferStopped(
-    eventId: sdkRequired<String>(json['event_id'] as String?, 'event_id'),
-    type: sdkRequired<RealtimeServerEventOutputAudioBufferStoppedType>(
-      json['type'] != null ? RealtimeServerEventOutputAudioBufferStoppedType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    responseId: sdkRequired<String>(json['response_id'] as String?, 'response_id'),
-  ), json);
+  factory RealtimeServerEventOutputAudioBufferStopped.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeServerEventOutputAudioBufferStopped(
+            eventId:
+                sdkRequired<String>(json['event_id'] as String?, 'event_id'),
+            type: sdkRequired<RealtimeServerEventOutputAudioBufferStoppedType>(
+              json['type'] != null
+                  ? RealtimeServerEventOutputAudioBufferStoppedType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            responseId: sdkRequired<String>(
+                json['response_id'] as String?, 'response_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event_id': eventId,
-    'type': type.toJson(),
-    'response_id': responseId,
-  };
+        'event_id': eventId,
+        'type': type.toJson(),
+        'response_id': responseId,
+      };
 }

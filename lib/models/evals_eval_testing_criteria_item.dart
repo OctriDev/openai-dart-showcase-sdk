@@ -10,91 +10,116 @@ sealed class EvalTestingCriteriaItem extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = EvalGraderLabelModel.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return EvalTestingCriteriaItemGraderLabelModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return EvalTestingCriteriaItemGraderLabelModel(value);
+        }
       } catch (_) {}
       try {
         final value = EvalGraderStringCheck.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return EvalTestingCriteriaItemGraderStringCheck(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return EvalTestingCriteriaItemGraderStringCheck(value);
+        }
       } catch (_) {}
       try {
         final value = EvalGraderTextSimilarity.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return EvalTestingCriteriaItemGraderTextSimilarity(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return EvalTestingCriteriaItemGraderTextSimilarity(value);
+        }
       } catch (_) {}
       try {
         final value = EvalGraderPython.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return EvalTestingCriteriaItemGraderPython(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return EvalTestingCriteriaItemGraderPython(value);
+        }
       } catch (_) {}
       try {
         final value = EvalGraderScoreModel.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return EvalTestingCriteriaItemGraderScoreModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return EvalTestingCriteriaItemGraderScoreModel(value);
+        }
       } catch (_) {}
     }
     try {
-      return EvalTestingCriteriaItemGraderLabelModel(EvalGraderLabelModel.fromJson(json as Map<String, dynamic>));
+      return EvalTestingCriteriaItemGraderLabelModel(
+          EvalGraderLabelModel.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return EvalTestingCriteriaItemGraderStringCheck(EvalGraderStringCheck.fromJson(json as Map<String, dynamic>));
+      return EvalTestingCriteriaItemGraderStringCheck(
+          EvalGraderStringCheck.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return EvalTestingCriteriaItemGraderTextSimilarity(
-        EvalGraderTextSimilarity.fromJson(json as Map<String, dynamic>)
-      );
+          EvalGraderTextSimilarity.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return EvalTestingCriteriaItemGraderPython(EvalGraderPython.fromJson(json as Map<String, dynamic>));
+      return EvalTestingCriteriaItemGraderPython(
+          EvalGraderPython.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return EvalTestingCriteriaItemGraderScoreModel(EvalGraderScoreModel.fromJson(json as Map<String, dynamic>));
+      return EvalTestingCriteriaItemGraderScoreModel(
+          EvalGraderScoreModel.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "label_model",
-        "string_check",
-        "text_similarity",
-        "python",
-        "score_model",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "label_model",
+          "string_check",
+          "text_similarity",
+          "python",
+          "score_model",
+        }.contains(json["type"])) {
       return UnknownEvalTestingCriteriaItem(json);
     }
     throw FormatException("No variant matched for EvalTestingCriteriaItem");
   }
 }
 
-final class EvalTestingCriteriaItemGraderLabelModel extends EvalTestingCriteriaItem {
+final class EvalTestingCriteriaItemGraderLabelModel
+    extends EvalTestingCriteriaItem {
   final EvalGraderLabelModel value;
   const EvalTestingCriteriaItemGraderLabelModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class EvalTestingCriteriaItemGraderStringCheck extends EvalTestingCriteriaItem {
+final class EvalTestingCriteriaItemGraderStringCheck
+    extends EvalTestingCriteriaItem {
   final EvalGraderStringCheck value;
   const EvalTestingCriteriaItemGraderStringCheck(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class EvalTestingCriteriaItemGraderTextSimilarity extends EvalTestingCriteriaItem {
+final class EvalTestingCriteriaItemGraderTextSimilarity
+    extends EvalTestingCriteriaItem {
   final EvalGraderTextSimilarity value;
   const EvalTestingCriteriaItemGraderTextSimilarity(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class EvalTestingCriteriaItemGraderPython extends EvalTestingCriteriaItem {
+final class EvalTestingCriteriaItemGraderPython
+    extends EvalTestingCriteriaItem {
   final EvalGraderPython value;
   const EvalTestingCriteriaItemGraderPython(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class EvalTestingCriteriaItemGraderScoreModel extends EvalTestingCriteriaItem {
+final class EvalTestingCriteriaItemGraderScoreModel
+    extends EvalTestingCriteriaItem {
   final EvalGraderScoreModel value;
   const EvalTestingCriteriaItemGraderScoreModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [EvalTestingCriteriaItem] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownEvalTestingCriteriaItem extends EvalTestingCriteriaItem {
   final Map<String, dynamic> raw;
   const UnknownEvalTestingCriteriaItem(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

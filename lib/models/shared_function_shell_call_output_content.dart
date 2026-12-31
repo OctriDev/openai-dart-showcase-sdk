@@ -8,10 +8,13 @@ part of 'shared_function.dart';
 class FunctionShellCallOutputContent implements SdkJsonModel {
   /// The standard output that was captured.
   final String stdout;
+
   /// The standard error output that was captured.
   final String stderr;
+
   /// Represents either an exit outcome (with an exit code) or a timeout outcome for a shell call output chunk.
   final FunctionShellCallOutputContentOutcome outcome;
+
   /// The identifier of the actor that created the item.
   final String? createdBy;
 
@@ -34,29 +37,41 @@ class FunctionShellCallOutputContent implements SdkJsonModel {
     Object? stderr = sdkOmittedValue,
     Object? outcome = sdkOmittedValue,
     Object? createdBy = sdkOmittedValue,
-  }) => FunctionShellCallOutputContent(
-    stdout: identical(stdout, sdkOmittedValue) ? this.stdout : stdout as String,
-    stderr: identical(stderr, sdkOmittedValue) ? this.stderr : stderr as String,
-    outcome: identical(outcome, sdkOmittedValue) ? this.outcome : outcome as FunctionShellCallOutputContentOutcome,
-    createdBy: identical(createdBy, sdkOmittedValue) ? this.createdBy : createdBy as String?,
-  );
+  }) =>
+      FunctionShellCallOutputContent(
+        stdout:
+            identical(stdout, sdkOmittedValue) ? this.stdout : stdout as String,
+        stderr:
+            identical(stderr, sdkOmittedValue) ? this.stderr : stderr as String,
+        outcome: identical(outcome, sdkOmittedValue)
+            ? this.outcome
+            : outcome as FunctionShellCallOutputContentOutcome,
+        createdBy: identical(createdBy, sdkOmittedValue)
+            ? this.createdBy
+            : createdBy as String?,
+      );
 
   factory FunctionShellCallOutputContent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(FunctionShellCallOutputContent(
-    stdout: sdkRequired<String>(json['stdout'] as String?, 'stdout'),
-    stderr: sdkRequired<String>(json['stderr'] as String?, 'stderr'),
-    outcome: sdkRequired<FunctionShellCallOutputContentOutcome>(
-      json['outcome'] != null ? FunctionShellCallOutputContentOutcome.fromJson(json['outcome']) : null,
-      'outcome',
-    ),
-    createdBy: json['created_by'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          FunctionShellCallOutputContent(
+            stdout: sdkRequired<String>(json['stdout'] as String?, 'stdout'),
+            stderr: sdkRequired<String>(json['stderr'] as String?, 'stderr'),
+            outcome: sdkRequired<FunctionShellCallOutputContentOutcome>(
+              json['outcome'] != null
+                  ? FunctionShellCallOutputContentOutcome.fromJson(
+                      json['outcome'])
+                  : null,
+              'outcome',
+            ),
+            createdBy: json['created_by'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'stdout': stdout,
-    'stderr': stderr,
-    'outcome': outcome.toJson(),
-    if (createdBy case final value?) 'created_by': value,
-  };
+        'stdout': stdout,
+        'stderr': stderr,
+        'outcome': outcome.toJson(),
+        if (createdBy case final value?) 'created_by': value,
+      };
 }

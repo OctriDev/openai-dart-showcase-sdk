@@ -8,10 +8,13 @@ part of 'agents_hosted.dart';
 class HostedSkillParamInline implements SdkJsonModel {
   /// The type of the object. Always `inline`.
   final HostedSkillParamInlineType type;
+
   /// The skill name declared in `SKILL.md`.
   final String name;
+
   /// The skill description declared in `SKILL.md`.
   final String description;
+
   /// The inline ZIP archive.
   final InlineCapabilitySourceParam source;
 
@@ -34,31 +37,46 @@ class HostedSkillParamInline implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? description = sdkOmittedValue,
     Object? source = sdkOmittedValue,
-  }) => HostedSkillParamInline(
-    type: identical(type, sdkOmittedValue) ? this.type : type as HostedSkillParamInlineType,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String,
-    source: identical(source, sdkOmittedValue) ? this.source : source as InlineCapabilitySourceParam,
-  );
+  }) =>
+      HostedSkillParamInline(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as HostedSkillParamInlineType,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String,
+        source: identical(source, sdkOmittedValue)
+            ? this.source
+            : source as InlineCapabilitySourceParam,
+      );
 
-  factory HostedSkillParamInline.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(HostedSkillParamInline(
-    type: sdkRequired<HostedSkillParamInlineType>(
-      json['type'] != null ? HostedSkillParamInlineType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    description: sdkRequired<String>(json['description'] as String?, 'description'),
-    source: sdkRequired<InlineCapabilitySourceParam>(
-      json['source'] != null ? InlineCapabilitySourceParam.fromJson(json['source']) : null,
-      'source',
-    ),
-  ), json);
+  factory HostedSkillParamInline.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          HostedSkillParamInline(
+            type: sdkRequired<HostedSkillParamInlineType>(
+              json['type'] != null
+                  ? HostedSkillParamInlineType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            description: sdkRequired<String>(
+                json['description'] as String?, 'description'),
+            source: sdkRequired<InlineCapabilitySourceParam>(
+              json['source'] != null
+                  ? InlineCapabilitySourceParam.fromJson(json['source'])
+                  : null,
+              'source',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'name': name,
-    'description': description,
-    'source': source.toJson(),
-  };
+        'type': type.toJson(),
+        'name': name,
+        'description': description,
+        'source': source.toJson(),
+      };
 }

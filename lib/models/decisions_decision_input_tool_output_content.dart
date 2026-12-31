@@ -7,24 +7,31 @@ part of 'decisions_decision.dart';
 sealed class DecisionInputToolOutputContent extends SdkUnion {
   const DecisionInputToolOutputContent();
   factory DecisionInputToolOutputContent.fromJson(Object? json) {
-    if (json is String) { return DecisionInputToolOutputContentString(json); }
-    if (json is List) {
-      return DecisionInputToolOutputContentList(
-        json.map((item) => DecisionInputToolOutputContentPartsItem.fromJson(item)).toList()
-      );
+    if (json is String) {
+      return DecisionInputToolOutputContentString(json);
     }
-    throw FormatException("No variant matched for DecisionInputToolOutputContent");
+    if (json is List) {
+      return DecisionInputToolOutputContentList(json
+          .map((item) => DecisionInputToolOutputContentPartsItem.fromJson(item))
+          .toList());
+    }
+    throw FormatException(
+        "No variant matched for DecisionInputToolOutputContent");
   }
 }
 
-final class DecisionInputToolOutputContentString extends DecisionInputToolOutputContent {
+final class DecisionInputToolOutputContentString
+    extends DecisionInputToolOutputContent {
   final String value;
   const DecisionInputToolOutputContentString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class DecisionInputToolOutputContentList extends DecisionInputToolOutputContent {
+final class DecisionInputToolOutputContentList
+    extends DecisionInputToolOutputContent {
   final List<DecisionInputToolOutputContentPartsItem> value;
   const DecisionInputToolOutputContentList(this.value);
-  @override Object? toJson() => value.map((item) => item.toJson()).toList();
+  @override
+  Object? toJson() => value.map((item) => item.toJson()).toList();
 }

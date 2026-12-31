@@ -13,16 +13,22 @@ part of 'evals_eval.dart';
 class Eval implements SdkJsonModel {
   /// The object type.
   final EvalObject object;
+
   /// Unique identifier for the evaluation.
   final String id;
+
   /// The name of the evaluation.
   final String name;
+
   /// Configuration of data sources used in runs of the evaluation.
   final EvalDataSourceConfig dataSourceConfig;
+
   /// A list of testing criteria.
   final List<EvalTestingCriteriaItem> testingCriteria;
+
   /// The Unix timestamp (in seconds) for when the eval was created.
   final int createdAt;
+
   /// Set of 16 key-value pairs that can be attached to an object. This can be
   /// useful for storing additional information about the object in a structured
   /// format, and querying for objects via API or the dashboard.
@@ -58,49 +64,72 @@ class Eval implements SdkJsonModel {
     Object? testingCriteria = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? metadata = sdkOmittedValue,
-  }) => Eval(
-    object: identical(object, sdkOmittedValue) ? this.object : object as EvalObject,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    dataSourceConfig: identical(
-      dataSourceConfig,
-      sdkOmittedValue,
-    ) ? this.dataSourceConfig : dataSourceConfig as EvalDataSourceConfig,
-    testingCriteria: identical(
-      testingCriteria,
-      sdkOmittedValue,
-    ) ? this.testingCriteria : testingCriteria as List<EvalTestingCriteriaItem>,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as Map<String, dynamic>?,
-  );
+  }) =>
+      Eval(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as EvalObject,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        dataSourceConfig: identical(
+          dataSourceConfig,
+          sdkOmittedValue,
+        )
+            ? this.dataSourceConfig
+            : dataSourceConfig as EvalDataSourceConfig,
+        testingCriteria: identical(
+          testingCriteria,
+          sdkOmittedValue,
+        )
+            ? this.testingCriteria
+            : testingCriteria as List<EvalTestingCriteriaItem>,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as Map<String, dynamic>?,
+      );
 
-  factory Eval.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Eval(
-    object: sdkRequired<EvalObject>(
-      json['object'] != null ? EvalObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    dataSourceConfig: sdkRequired<EvalDataSourceConfig>(
-      json['data_source_config'] != null ? EvalDataSourceConfig.fromJson(json['data_source_config']) : null,
-      'data_source_config',
-    ),
-    testingCriteria: sdkRequired<List<EvalTestingCriteriaItem>>(
-      (json['testing_criteria'] as List?)?.map((e) => EvalTestingCriteriaItem.fromJson(e)).toList(),
-      'testing_criteria',
-    ),
-    createdAt: sdkRequired<int>((json['created_at'] as num?)?.toInt(), 'created_at'),
-    metadata: json['metadata'] == null ? null : json['metadata'] as Map<String, dynamic>,
-  ), json);
+  factory Eval.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Eval(
+        object: sdkRequired<EvalObject>(
+          json['object'] != null
+              ? EvalObject.fromJson(json['object'] as String)
+              : null,
+          'object',
+        ),
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        dataSourceConfig: sdkRequired<EvalDataSourceConfig>(
+          json['data_source_config'] != null
+              ? EvalDataSourceConfig.fromJson(json['data_source_config'])
+              : null,
+          'data_source_config',
+        ),
+        testingCriteria: sdkRequired<List<EvalTestingCriteriaItem>>(
+          (json['testing_criteria'] as List?)
+              ?.map((e) => EvalTestingCriteriaItem.fromJson(e))
+              .toList(),
+          'testing_criteria',
+        ),
+        createdAt: sdkRequired<int>(
+            (json['created_at'] as num?)?.toInt(), 'created_at'),
+        metadata: json['metadata'] == null
+            ? null
+            : json['metadata'] as Map<String, dynamic>,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'id': id,
-    'name': name,
-    'data_source_config': dataSourceConfig.toJson(),
-    'testing_criteria': testingCriteria.map((item) => item.toJson()).toList(),
-    'created_at': createdAt,
-    'metadata': metadata,
-  };
+        'object': object.toJson(),
+        'id': id,
+        'name': name,
+        'data_source_config': dataSourceConfig.toJson(),
+        'testing_criteria':
+            testingCriteria.map((item) => item.toJson()).toList(),
+        'created_at': createdAt,
+        'metadata': metadata,
+      };
 }

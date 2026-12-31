@@ -5,43 +5,55 @@ part of 'assistants_message.dart';
 
 // assistants_message domain models
 /// Optional object value serialized in the `file_path` wire field.
-class MessageDeltaContentTextAnnotationsFilePathObjectFilePath implements SdkJsonModel {
+class MessageDeltaContentTextAnnotationsFilePathObjectFilePath
+    implements SdkJsonModel {
   /// The ID of the file that was generated.
   final String? fileId;
 
   const MessageDeltaContentTextAnnotationsFilePathObjectFilePath({this.fileId});
 
-  MessageDeltaContentTextAnnotationsFilePathObjectFilePath Function({String? fileId}) get copyWith => _copyWith;
+  MessageDeltaContentTextAnnotationsFilePathObjectFilePath Function(
+      {String? fileId}) get copyWith => _copyWith;
 
   MessageDeltaContentTextAnnotationsFilePathObjectFilePath _copyWith(
-    {Object? fileId = sdkOmittedValue}
-  ) => MessageDeltaContentTextAnnotationsFilePathObjectFilePath(
-    fileId: identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String?,
-  );
+          {Object? fileId = sdkOmittedValue}) =>
+      MessageDeltaContentTextAnnotationsFilePathObjectFilePath(
+        fileId: identical(fileId, sdkOmittedValue)
+            ? this.fileId
+            : fileId as String?,
+      );
 
-  factory MessageDeltaContentTextAnnotationsFilePathObjectFilePath.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(MessageDeltaContentTextAnnotationsFilePathObjectFilePath(
-    fileId: json['file_id'] as String?,
-  ), json);
+  factory MessageDeltaContentTextAnnotationsFilePathObjectFilePath.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MessageDeltaContentTextAnnotationsFilePathObjectFilePath(
+            fileId: json['file_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (fileId case final value?) 'file_id': value,
-  };
+        if (fileId case final value?) 'file_id': value,
+      };
 }
 
 /// A URL for the file that's generated when the assistant used the `code_interpreter` tool to generate a file.
 class MessageDeltaContentTextAnnotationsFilePathObject implements SdkJsonModel {
   /// The index of the annotation in the text content part.
   final int index;
+
   /// Always `file_path`.
   final MessageDeltaContentTextAnnotationsFilePathObjectType type;
+
   /// The text in the message content that needs to be replaced.
   final String? text;
+
   /// Optional object value serialized in the `file_path` wire field.
   final MessageDeltaContentTextAnnotationsFilePathObjectFilePath? filePath;
+
   /// Optional `integer` value serialized in the `start_index` wire field.
   final int? startIndex;
+
   /// Optional `integer` value serialized in the `end_index` wire field.
   final int? endIndex;
 
@@ -70,42 +82,58 @@ class MessageDeltaContentTextAnnotationsFilePathObject implements SdkJsonModel {
     Object? filePath = sdkOmittedValue,
     Object? startIndex = sdkOmittedValue,
     Object? endIndex = sdkOmittedValue,
-  }) => MessageDeltaContentTextAnnotationsFilePathObject(
-    index: identical(index, sdkOmittedValue) ? this.index : index as int,
-    type: identical(type, sdkOmittedValue) ? this.type : type as MessageDeltaContentTextAnnotationsFilePathObjectType,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String?,
-    filePath: identical(
-      filePath,
-      sdkOmittedValue,
-    ) ? this.filePath : filePath as MessageDeltaContentTextAnnotationsFilePathObjectFilePath?,
-    startIndex: identical(startIndex, sdkOmittedValue) ? this.startIndex : startIndex as int?,
-    endIndex: identical(endIndex, sdkOmittedValue) ? this.endIndex : endIndex as int?,
-  );
+  }) =>
+      MessageDeltaContentTextAnnotationsFilePathObject(
+        index: identical(index, sdkOmittedValue) ? this.index : index as int,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as MessageDeltaContentTextAnnotationsFilePathObjectType,
+        text: identical(text, sdkOmittedValue) ? this.text : text as String?,
+        filePath: identical(
+          filePath,
+          sdkOmittedValue,
+        )
+            ? this.filePath
+            : filePath
+                as MessageDeltaContentTextAnnotationsFilePathObjectFilePath?,
+        startIndex: identical(startIndex, sdkOmittedValue)
+            ? this.startIndex
+            : startIndex as int?,
+        endIndex: identical(endIndex, sdkOmittedValue)
+            ? this.endIndex
+            : endIndex as int?,
+      );
 
-  factory MessageDeltaContentTextAnnotationsFilePathObject.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(MessageDeltaContentTextAnnotationsFilePathObject(
-    index: sdkRequired<int>((json['index'] as num?)?.toInt(), 'index'),
-    type: sdkRequired<MessageDeltaContentTextAnnotationsFilePathObjectType>(
-      json['type'] != null
-        ? MessageDeltaContentTextAnnotationsFilePathObjectType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    text: json['text'] as String?,
-    filePath: json['file_path'] != null ? MessageDeltaContentTextAnnotationsFilePathObjectFilePath.fromJson(
-      json['file_path'] as Map<String, dynamic>
-    ) : null,
-    startIndex: (json['start_index'] as num?)?.toInt(),
-    endIndex: (json['end_index'] as num?)?.toInt(),
-  ), json);
+  factory MessageDeltaContentTextAnnotationsFilePathObject.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MessageDeltaContentTextAnnotationsFilePathObject(
+            index: sdkRequired<int>((json['index'] as num?)?.toInt(), 'index'),
+            type: sdkRequired<
+                MessageDeltaContentTextAnnotationsFilePathObjectType>(
+              json['type'] != null
+                  ? MessageDeltaContentTextAnnotationsFilePathObjectType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            text: json['text'] as String?,
+            filePath: json['file_path'] != null
+                ? MessageDeltaContentTextAnnotationsFilePathObjectFilePath
+                    .fromJson(json['file_path'] as Map<String, dynamic>)
+                : null,
+            startIndex: (json['start_index'] as num?)?.toInt(),
+            endIndex: (json['end_index'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'index': index,
-    'type': type.toJson(),
-    if (text case final value?) 'text': value,
-    if (filePath case final value?) 'file_path': value.toJson(),
-    if (startIndex case final value?) 'start_index': value,
-    if (endIndex case final value?) 'end_index': value,
-  };
+        'index': index,
+        'type': type.toJson(),
+        if (text case final value?) 'text': value,
+        if (filePath case final value?) 'file_path': value.toJson(),
+        if (startIndex case final value?) 'start_index': value,
+        if (endIndex case final value?) 'end_index': value,
+      };
 }

@@ -9,17 +9,19 @@ sealed class CreateImageEditRequestBackground extends SdkUnion {
   factory CreateImageEditRequestBackground.fromJson(Object? json) {
     try {
       return CreateImageEditRequestBackgroundPresetModel(
-        CreateImageEditRequestBackgroundPreset.fromJson(json as String)
-      );
+          CreateImageEditRequestBackgroundPreset.fromJson(json as String));
     } catch (_) {}
-    throw FormatException("No variant matched for CreateImageEditRequestBackground");
+    throw FormatException(
+        "No variant matched for CreateImageEditRequestBackground");
   }
 }
 
-final class CreateImageEditRequestBackgroundPresetModel extends CreateImageEditRequestBackground {
+final class CreateImageEditRequestBackgroundPresetModel
+    extends CreateImageEditRequestBackground {
   final CreateImageEditRequestBackgroundPreset value;
   const CreateImageEditRequestBackgroundPresetModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 sealed class CreateImageEditRequestOutputFormat extends SdkUnion {
@@ -27,33 +29,39 @@ sealed class CreateImageEditRequestOutputFormat extends SdkUnion {
   factory CreateImageEditRequestOutputFormat.fromJson(Object? json) {
     try {
       return CreateImageEditRequestOutputFormatPresetModel(
-        CreateImageEditRequestOutputFormatPreset.fromJson(json as String)
-      );
+          CreateImageEditRequestOutputFormatPreset.fromJson(json as String));
     } catch (_) {}
-    throw FormatException("No variant matched for CreateImageEditRequestOutputFormat");
+    throw FormatException(
+        "No variant matched for CreateImageEditRequestOutputFormat");
   }
 }
 
-final class CreateImageEditRequestOutputFormatPresetModel extends CreateImageEditRequestOutputFormat {
+final class CreateImageEditRequestOutputFormatPresetModel
+    extends CreateImageEditRequestOutputFormat {
   final CreateImageEditRequestOutputFormatPreset value;
   const CreateImageEditRequestOutputFormatPresetModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 sealed class CreateImageEditRequestQuality extends SdkUnion {
   const CreateImageEditRequestQuality();
   factory CreateImageEditRequestQuality.fromJson(Object? json) {
     try {
-      return CreateImageEditRequestQualityPresetModel(CreateImageEditRequestQualityPreset.fromJson(json as String));
+      return CreateImageEditRequestQualityPresetModel(
+          CreateImageEditRequestQualityPreset.fromJson(json as String));
     } catch (_) {}
-    throw FormatException("No variant matched for CreateImageEditRequestQuality");
+    throw FormatException(
+        "No variant matched for CreateImageEditRequestQuality");
   }
 }
 
-final class CreateImageEditRequestQualityPresetModel extends CreateImageEditRequestQuality {
+final class CreateImageEditRequestQualityPresetModel
+    extends CreateImageEditRequestQuality {
   final CreateImageEditRequestQualityPreset value;
   const CreateImageEditRequestQualityPresetModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// Typed representation of the `CreateImageEditRequest` API schema.
@@ -66,12 +74,15 @@ class CreateImageEditRequest implements SdkJsonModel {
   /// file less than 50MB. You can provide up to 16 images. `chatgpt-image-latest`
   /// follows the same input constraints as GPT image models.
   final List<List<int>> image;
+
   /// A text description of the desired image(s). The maximum length is 32000 characters for the GPT image models.
   final String prompt;
+
   /// An additional image whose fully transparent areas (e.g. where alpha is zero) indicate where `image` should be
   /// edited. If there are multiple images provided, the mask will be applied on the first image. Must be a valid PNG
   /// file, less than 4MB, and have the same dimensions as `image`.
   final List<int>? mask;
+
   /// Set the background of the generated image(s). This parameter is only supported for
   /// the GPT image models. Must be one of `transparent`, `opaque`, or `auto` (default
   /// value). When `auto` is used, the model will automatically determine the best
@@ -82,12 +93,15 @@ class CreateImageEditRequest implements SdkJsonModel {
   /// `gpt-image-2-2026-04-21`, this support is in preview. When using `transparent`,
   /// set the output format to `png` or `webp`.
   final CreateImageEditRequestBackgroundPreset? background;
+
   /// The GPT image model to use for image editing (`gpt-image-1`, `gpt-image-1-mini`, `gpt-image-1.5`, `gpt-image-2`,
   /// `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
   /// `gpt-image-2.5-flare-2026-09-08`, or `chatgpt-image-latest`).
   final String model;
+
   /// The number of images to generate. Must be between 1 and 10.
   final int? n;
+
   /// The size of the generated images. Defaults to `auto`. For `gpt-image-2`, `gpt-image-2-2026-04-21`,
   /// `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and
   /// `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example
@@ -97,37 +111,47 @@ class CreateImageEditRequest implements SdkJsonModel {
   /// `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow
   /// automatic sizing.
   final String? size;
+
   /// Legacy response format parameter for retired image models. Unsupported for GPT image models, which always return
   /// base64-encoded images.
   final CreateImageEditRequestResponseFormat? responseFormat;
+
   /// The format in which the generated images are returned. This parameter is
   /// only supported for the GPT image models. Must be one of `png`, `jpeg`, or `webp`.
   /// The default value is `png`.
   final CreateImageEditRequestOutputFormatPreset? outputFormat;
+
   /// The compression level (0-100%) for the generated images. This parameter
   /// is only supported for the GPT image models with the `webp` or `jpeg` output
   /// formats, and defaults to 100.
   final int? outputCompression;
+
   /// A stable identifier for an end user in your organization, used for safety monitoring and abuse detection. Hash a
   /// username or email address to avoid sending identifying information. A non-empty value takes precedence over the
   /// deprecated `user` parameter. If omitted, null, or empty, the API uses `user` when available. [Learn
   /// more](https://developers.openai.com/api/docs/guides/safety-best-practices#implement-safety-identifiers).
   final String? safetyIdentifier;
+
   /// Deprecated: use `safety_identifier` instead. This parameter remains accepted for backward compatibility and is
   /// used when `safety_identifier` is omitted, null, or empty. [Learn
   /// more](https://developers.openai.com/api/docs/guides/safety-best-practices#implement-safety-identifiers).
   final String? user;
+
   /// Optional API value serialized in the `input_fidelity` wire field.
   final InputFidelity? inputFidelity;
+
   /// Edit the image in streaming mode. Defaults to `false`. See the
   /// [Image generation guide](https://developers.openai.com/api/docs/guides/image-generation) for more information.
   final bool? stream;
+
   /// Optional API value serialized in the `partial_images` wire field.
   final PartialImages? partialImages;
+
   /// The quality of the image that will be generated for GPT image models. The GPT image models support `low`,
   /// `medium`, and `high`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including their `2026-09-08` snapshots,
   /// also support `xhigh` and `max`. Defaults to `auto`.
   final CreateImageEditRequestQualityPreset? quality;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -187,102 +211,140 @@ class CreateImageEditRequest implements SdkJsonModel {
     Object? stream = sdkOmittedValue,
     Object? partialImages = sdkOmittedValue,
     Object? quality = sdkOmittedValue,
-  }) => CreateImageEditRequest(
-    image: identical(image, sdkOmittedValue) ? this.image : image as List<List<int>>,
-    prompt: identical(prompt, sdkOmittedValue) ? this.prompt : prompt as String,
-    mask: identical(mask, sdkOmittedValue) ? this.mask : mask as List<int>?,
-    background: identical(
-      background,
-      sdkOmittedValue,
-    ) ? this.background : background as CreateImageEditRequestBackgroundPreset?,
-    model: identical(model, sdkOmittedValue) ? this.model : model as String,
-    n: identical(n, sdkOmittedValue) ? this.n : n as int?,
-    size: identical(size, sdkOmittedValue) ? this.size : size as String?,
-    responseFormat: identical(
-      responseFormat,
-      sdkOmittedValue,
-    ) ? this.responseFormat : responseFormat as CreateImageEditRequestResponseFormat?,
-    outputFormat: identical(
-      outputFormat,
-      sdkOmittedValue,
-    ) ? this.outputFormat : outputFormat as CreateImageEditRequestOutputFormatPreset?,
-    outputCompression: identical(
-      outputCompression,
-      sdkOmittedValue,
-    ) ? this.outputCompression : outputCompression as int?,
-    safetyIdentifier: identical(
-      safetyIdentifier,
-      sdkOmittedValue,
-    ) ? this.safetyIdentifier : safetyIdentifier as String?,
-    user: identical(user, sdkOmittedValue) ? this.user : user as String?,
-    inputFidelity: identical(inputFidelity, sdkOmittedValue) ? this.inputFidelity : inputFidelity as InputFidelity?,
-    stream: identical(stream, sdkOmittedValue) ? this.stream : stream as bool?,
-    partialImages: identical(partialImages, sdkOmittedValue) ? this.partialImages : partialImages as PartialImages?,
-    quality: identical(quality, sdkOmittedValue) ? this.quality : quality as CreateImageEditRequestQualityPreset?,
-    clear: clear,
-  );
+  }) =>
+      CreateImageEditRequest(
+        image: identical(image, sdkOmittedValue)
+            ? this.image
+            : image as List<List<int>>,
+        prompt:
+            identical(prompt, sdkOmittedValue) ? this.prompt : prompt as String,
+        mask: identical(mask, sdkOmittedValue) ? this.mask : mask as List<int>?,
+        background: identical(
+          background,
+          sdkOmittedValue,
+        )
+            ? this.background
+            : background as CreateImageEditRequestBackgroundPreset?,
+        model: identical(model, sdkOmittedValue) ? this.model : model as String,
+        n: identical(n, sdkOmittedValue) ? this.n : n as int?,
+        size: identical(size, sdkOmittedValue) ? this.size : size as String?,
+        responseFormat: identical(
+          responseFormat,
+          sdkOmittedValue,
+        )
+            ? this.responseFormat
+            : responseFormat as CreateImageEditRequestResponseFormat?,
+        outputFormat: identical(
+          outputFormat,
+          sdkOmittedValue,
+        )
+            ? this.outputFormat
+            : outputFormat as CreateImageEditRequestOutputFormatPreset?,
+        outputCompression: identical(
+          outputCompression,
+          sdkOmittedValue,
+        )
+            ? this.outputCompression
+            : outputCompression as int?,
+        safetyIdentifier: identical(
+          safetyIdentifier,
+          sdkOmittedValue,
+        )
+            ? this.safetyIdentifier
+            : safetyIdentifier as String?,
+        user: identical(user, sdkOmittedValue) ? this.user : user as String?,
+        inputFidelity: identical(inputFidelity, sdkOmittedValue)
+            ? this.inputFidelity
+            : inputFidelity as InputFidelity?,
+        stream:
+            identical(stream, sdkOmittedValue) ? this.stream : stream as bool?,
+        partialImages: identical(partialImages, sdkOmittedValue)
+            ? this.partialImages
+            : partialImages as PartialImages?,
+        quality: identical(quality, sdkOmittedValue)
+            ? this.quality
+            : quality as CreateImageEditRequestQualityPreset?,
+        clear: clear,
+      );
 
-  factory CreateImageEditRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateImageEditRequest(
-    image: sdkRequired<List<List<int>>>(
-      (json['image'] as List?)?.map((e) => base64Decode(e as String)).toList(),
-      'image',
-    ),
-    prompt: sdkRequired<String>(json['prompt'] as String?, 'prompt'),
-    mask: json['mask'] != null ? base64Decode(json['mask'] as String) : null,
-    background: json['background'] != null
-      ? CreateImageEditRequestBackgroundPreset.fromJson(json['background'] as String)
-      : null,
-    model: sdkRequired<String>(json['model'] as String?, 'model'),
-    n: (json['n'] as num?)?.toInt(),
-    size: json['size'] as String?,
-    responseFormat: json['response_format'] != null
-      ? CreateImageEditRequestResponseFormat.fromJson(json['response_format'] as String)
-      : null,
-    outputFormat: json['output_format'] != null
-      ? CreateImageEditRequestOutputFormatPreset.fromJson(json['output_format'] as String)
-      : null,
-    outputCompression: (json['output_compression'] as num?)?.toInt(),
-    safetyIdentifier: json['safety_identifier'] as String?,
-    user: json['user'] as String?,
-    inputFidelity: json['input_fidelity'] != null ? InputFidelity.fromJson(json['input_fidelity'] as String) : null,
-    stream: json['stream'] as bool?,
-    partialImages: json['partial_images'] != null ? PartialImages.fromJson(json['partial_images']) : null,
-    quality: json['quality'] != null ? CreateImageEditRequestQualityPreset.fromJson(json['quality'] as String) : null,
-  ), json);
+  factory CreateImageEditRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateImageEditRequest(
+            image: sdkRequired<List<List<int>>>(
+              (json['image'] as List?)
+                  ?.map((e) => base64Decode(e as String))
+                  .toList(),
+              'image',
+            ),
+            prompt: sdkRequired<String>(json['prompt'] as String?, 'prompt'),
+            mask: json['mask'] != null
+                ? base64Decode(json['mask'] as String)
+                : null,
+            background: json['background'] != null
+                ? CreateImageEditRequestBackgroundPreset.fromJson(
+                    json['background'] as String)
+                : null,
+            model: sdkRequired<String>(json['model'] as String?, 'model'),
+            n: (json['n'] as num?)?.toInt(),
+            size: json['size'] as String?,
+            responseFormat: json['response_format'] != null
+                ? CreateImageEditRequestResponseFormat.fromJson(
+                    json['response_format'] as String)
+                : null,
+            outputFormat: json['output_format'] != null
+                ? CreateImageEditRequestOutputFormatPreset.fromJson(
+                    json['output_format'] as String)
+                : null,
+            outputCompression: (json['output_compression'] as num?)?.toInt(),
+            safetyIdentifier: json['safety_identifier'] as String?,
+            user: json['user'] as String?,
+            inputFidelity: json['input_fidelity'] != null
+                ? InputFidelity.fromJson(json['input_fidelity'] as String)
+                : null,
+            stream: json['stream'] as bool?,
+            partialImages: json['partial_images'] != null
+                ? PartialImages.fromJson(json['partial_images'])
+                : null,
+            quality: json['quality'] != null
+                ? CreateImageEditRequestQualityPreset.fromJson(
+                    json['quality'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(
-      clear,
-      const {
-        'background',
-        'n',
-        'size',
-        'response_format',
-        'output_format',
-        'output_compression',
-        'safety_identifier',
-        'input_fidelity',
-        'stream',
-        'partial_images',
-        'quality',
-      },
-    ),
-    'image': image.map(base64Encode).toList(),
-    'prompt': prompt,
-    if (mask case final value?) 'mask': base64Encode(value),
-    if (background case final value?) 'background': value.toJson(),
-    'model': model,
-    if (n case final value?) 'n': value,
-    if (size case final value?) 'size': value,
-    if (responseFormat case final value?) 'response_format': value.toJson(),
-    if (outputFormat case final value?) 'output_format': value.toJson(),
-    if (outputCompression case final value?) 'output_compression': value,
-    if (safetyIdentifier case final value?) 'safety_identifier': value,
-    if (user case final value?) 'user': value,
-    if (inputFidelity case final value?) 'input_fidelity': value.toJson(),
-    if (stream case final value?) 'stream': value,
-    if (partialImages case final value?) 'partial_images': value.toJson(),
-    if (quality case final value?) 'quality': value.toJson(),
-  };
+        ...sdkClearedFields(
+          clear,
+          const {
+            'background',
+            'n',
+            'size',
+            'response_format',
+            'output_format',
+            'output_compression',
+            'safety_identifier',
+            'input_fidelity',
+            'stream',
+            'partial_images',
+            'quality',
+          },
+        ),
+        'image': image.map(base64Encode).toList(),
+        'prompt': prompt,
+        if (mask case final value?) 'mask': base64Encode(value),
+        if (background case final value?) 'background': value.toJson(),
+        'model': model,
+        if (n case final value?) 'n': value,
+        if (size case final value?) 'size': value,
+        if (responseFormat case final value?) 'response_format': value.toJson(),
+        if (outputFormat case final value?) 'output_format': value.toJson(),
+        if (outputCompression case final value?) 'output_compression': value,
+        if (safetyIdentifier case final value?) 'safety_identifier': value,
+        if (user case final value?) 'user': value,
+        if (inputFidelity case final value?) 'input_fidelity': value.toJson(),
+        if (stream case final value?) 'stream': value,
+        if (partialImages case final value?) 'partial_images': value.toJson(),
+        if (quality case final value?) 'quality': value.toJson(),
+      };
 }

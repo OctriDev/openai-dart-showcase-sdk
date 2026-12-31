@@ -8,28 +8,40 @@ part of 'audit_logs.dart';
 class AuditLogInviteSent implements SdkJsonModel {
   /// The ID of the invite.
   final String? id;
+
   /// The payload used to create the invite.
   final AuditLogInviteSentData? data;
 
   const AuditLogInviteSent({this.id, this.data});
 
-  AuditLogInviteSent Function({String? id, AuditLogInviteSentData? data}) get copyWith => _copyWith;
+  AuditLogInviteSent Function({String? id, AuditLogInviteSentData? data})
+      get copyWith => _copyWith;
 
-  AuditLogInviteSent _copyWith({Object? id = sdkOmittedValue, Object? data = sdkOmittedValue}) => AuditLogInviteSent(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    data: identical(data, sdkOmittedValue) ? this.data : data as AuditLogInviteSentData?,
-  );
+  AuditLogInviteSent _copyWith(
+          {Object? id = sdkOmittedValue, Object? data = sdkOmittedValue}) =>
+      AuditLogInviteSent(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as AuditLogInviteSentData?,
+      );
 
-  factory AuditLogInviteSent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AuditLogInviteSent(
-    id: json['id'] as String?,
-    data: json['data'] != null ? AuditLogInviteSentData.fromJson(json['data'] as Map<String, dynamic>) : null,
-  ), json);
+  factory AuditLogInviteSent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AuditLogInviteSent(
+            id: json['id'] as String?,
+            data: json['data'] != null
+                ? AuditLogInviteSentData.fromJson(
+                    json['data'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (data case final value?) 'data': value.toJson(),
-  };
+        if (id case final value?) 'id': value,
+        if (data case final value?) 'data': value.toJson(),
+      };
 }
 
 /// The details for events with this `type`.
@@ -41,18 +53,22 @@ class AuditLogInviteAccepted implements SdkJsonModel {
 
   AuditLogInviteAccepted Function({String? id}) get copyWith => _copyWith;
 
-  AuditLogInviteAccepted _copyWith({Object? id = sdkOmittedValue}) => AuditLogInviteAccepted(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-  );
+  AuditLogInviteAccepted _copyWith({Object? id = sdkOmittedValue}) =>
+      AuditLogInviteAccepted(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+      );
 
-  factory AuditLogInviteAccepted.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AuditLogInviteAccepted(
-    id: json['id'] as String?,
-  ), json);
+  factory AuditLogInviteAccepted.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AuditLogInviteAccepted(
+            id: json['id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-  };
+        if (id case final value?) 'id': value,
+      };
 }
 
 /// The details for events with this `type`.
@@ -64,155 +80,201 @@ class AuditLogInviteDeleted implements SdkJsonModel {
 
   AuditLogInviteDeleted Function({String? id}) get copyWith => _copyWith;
 
-  AuditLogInviteDeleted _copyWith({Object? id = sdkOmittedValue}) => AuditLogInviteDeleted(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-  );
+  AuditLogInviteDeleted _copyWith({Object? id = sdkOmittedValue}) =>
+      AuditLogInviteDeleted(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+      );
 
-  factory AuditLogInviteDeleted.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AuditLogInviteDeleted(
-    id: json['id'] as String?,
-  ), json);
+  factory AuditLogInviteDeleted.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AuditLogInviteDeleted(
+            id: json['id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-  };
+        if (id case final value?) 'id': value,
+      };
 }
 
 /// The details for events with this `type`.
 class AuditLogIpAllowlistCreated implements SdkJsonModel {
   /// The ID of the IP allowlist configuration.
   final String? id;
+
   /// The name of the IP allowlist configuration.
   final String? name;
+
   /// The IP addresses or CIDR ranges included in the configuration.
   final List<String>? allowedIps;
 
   const AuditLogIpAllowlistCreated({this.id, this.name, this.allowedIps});
 
-  AuditLogIpAllowlistCreated Function({String? id, String? name, List<String>? allowedIps}) get copyWith => _copyWith;
+  AuditLogIpAllowlistCreated Function(
+      {String? id,
+      String? name,
+      List<String>? allowedIps}) get copyWith => _copyWith;
 
   AuditLogIpAllowlistCreated _copyWith({
     Object? id = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? allowedIps = sdkOmittedValue,
-  }) => AuditLogIpAllowlistCreated(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    allowedIps: identical(allowedIps, sdkOmittedValue) ? this.allowedIps : allowedIps as List<String>?,
-  );
+  }) =>
+      AuditLogIpAllowlistCreated(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        allowedIps: identical(allowedIps, sdkOmittedValue)
+            ? this.allowedIps
+            : allowedIps as List<String>?,
+      );
 
-  factory AuditLogIpAllowlistCreated.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AuditLogIpAllowlistCreated(
-    id: json['id'] as String?,
-    name: json['name'] as String?,
-    allowedIps: (json['allowed_ips'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory AuditLogIpAllowlistCreated.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AuditLogIpAllowlistCreated(
+            id: json['id'] as String?,
+            name: json['name'] as String?,
+            allowedIps: (json['allowed_ips'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-    if (allowedIps case final value?) 'allowed_ips': value,
-  };
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+        if (allowedIps case final value?) 'allowed_ips': value,
+      };
 }
 
 /// The details for events with this `type`.
 class AuditLogIpAllowlistUpdated implements SdkJsonModel {
   /// The ID of the IP allowlist configuration.
   final String? id;
+
   /// The updated set of IP addresses or CIDR ranges in the configuration.
   final List<String>? allowedIps;
 
   const AuditLogIpAllowlistUpdated({this.id, this.allowedIps});
 
-  AuditLogIpAllowlistUpdated Function({String? id, List<String>? allowedIps}) get copyWith => _copyWith;
+  AuditLogIpAllowlistUpdated Function({String? id, List<String>? allowedIps})
+      get copyWith => _copyWith;
 
   AuditLogIpAllowlistUpdated _copyWith({
     Object? id = sdkOmittedValue,
     Object? allowedIps = sdkOmittedValue,
-  }) => AuditLogIpAllowlistUpdated(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    allowedIps: identical(allowedIps, sdkOmittedValue) ? this.allowedIps : allowedIps as List<String>?,
-  );
+  }) =>
+      AuditLogIpAllowlistUpdated(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        allowedIps: identical(allowedIps, sdkOmittedValue)
+            ? this.allowedIps
+            : allowedIps as List<String>?,
+      );
 
-  factory AuditLogIpAllowlistUpdated.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AuditLogIpAllowlistUpdated(
-    id: json['id'] as String?,
-    allowedIps: (json['allowed_ips'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory AuditLogIpAllowlistUpdated.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AuditLogIpAllowlistUpdated(
+            id: json['id'] as String?,
+            allowedIps: (json['allowed_ips'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (allowedIps case final value?) 'allowed_ips': value,
-  };
+        if (id case final value?) 'id': value,
+        if (allowedIps case final value?) 'allowed_ips': value,
+      };
 }
 
 /// The details for events with this `type`.
 class AuditLogIpAllowlistDeleted implements SdkJsonModel {
   /// The ID of the IP allowlist configuration.
   final String? id;
+
   /// The name of the IP allowlist configuration.
   final String? name;
+
   /// The IP addresses or CIDR ranges that were in the configuration.
   final List<String>? allowedIps;
 
   const AuditLogIpAllowlistDeleted({this.id, this.name, this.allowedIps});
 
-  AuditLogIpAllowlistDeleted Function({String? id, String? name, List<String>? allowedIps}) get copyWith => _copyWith;
+  AuditLogIpAllowlistDeleted Function(
+      {String? id,
+      String? name,
+      List<String>? allowedIps}) get copyWith => _copyWith;
 
   AuditLogIpAllowlistDeleted _copyWith({
     Object? id = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? allowedIps = sdkOmittedValue,
-  }) => AuditLogIpAllowlistDeleted(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    allowedIps: identical(allowedIps, sdkOmittedValue) ? this.allowedIps : allowedIps as List<String>?,
-  );
+  }) =>
+      AuditLogIpAllowlistDeleted(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        allowedIps: identical(allowedIps, sdkOmittedValue)
+            ? this.allowedIps
+            : allowedIps as List<String>?,
+      );
 
-  factory AuditLogIpAllowlistDeleted.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AuditLogIpAllowlistDeleted(
-    id: json['id'] as String?,
-    name: json['name'] as String?,
-    allowedIps: (json['allowed_ips'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory AuditLogIpAllowlistDeleted.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AuditLogIpAllowlistDeleted(
+            id: json['id'] as String?,
+            name: json['name'] as String?,
+            allowedIps: (json['allowed_ips'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-    if (allowedIps case final value?) 'allowed_ips': value,
-  };
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+        if (allowedIps case final value?) 'allowed_ips': value,
+      };
 }
 
 /// Required object value serialized in the `configs[]` wire field.
 class AuditLogIpAllowlistConfigActivatedConfigsItem implements SdkJsonModel {
   /// The ID of the IP allowlist configuration.
   final String? id;
+
   /// The name of the IP allowlist configuration.
   final String? name;
 
   const AuditLogIpAllowlistConfigActivatedConfigsItem({this.id, this.name});
 
-  AuditLogIpAllowlistConfigActivatedConfigsItem Function({String? id, String? name}) get copyWith => _copyWith;
+  AuditLogIpAllowlistConfigActivatedConfigsItem Function(
+      {String? id, String? name}) get copyWith => _copyWith;
 
   AuditLogIpAllowlistConfigActivatedConfigsItem _copyWith({
     Object? id = sdkOmittedValue,
     Object? name = sdkOmittedValue,
-  }) => AuditLogIpAllowlistConfigActivatedConfigsItem(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-  );
+  }) =>
+      AuditLogIpAllowlistConfigActivatedConfigsItem(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+      );
 
-  factory AuditLogIpAllowlistConfigActivatedConfigsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AuditLogIpAllowlistConfigActivatedConfigsItem(
-    id: json['id'] as String?,
-    name: json['name'] as String?,
-  ), json);
+  factory AuditLogIpAllowlistConfigActivatedConfigsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AuditLogIpAllowlistConfigActivatedConfigsItem(
+            id: json['id'] as String?,
+            name: json['name'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-  };
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+      };
 }
 
 /// The details for events with this `type`.
@@ -222,62 +284,76 @@ class AuditLogIpAllowlistConfigActivated implements SdkJsonModel {
 
   const AuditLogIpAllowlistConfigActivated({this.configs});
 
-  AuditLogIpAllowlistConfigActivated Function({
-    List<AuditLogIpAllowlistConfigActivatedConfigsItem>? configs
-  }) get copyWith => _copyWith;
+  AuditLogIpAllowlistConfigActivated Function(
+          {List<AuditLogIpAllowlistConfigActivatedConfigsItem>? configs})
+      get copyWith => _copyWith;
 
   AuditLogIpAllowlistConfigActivated _copyWith(
-    {Object? configs = sdkOmittedValue}
-  ) => AuditLogIpAllowlistConfigActivated(
-    configs: identical(
-      configs,
-      sdkOmittedValue,
-    ) ? this.configs : configs as List<AuditLogIpAllowlistConfigActivatedConfigsItem>?,
-  );
+          {Object? configs = sdkOmittedValue}) =>
+      AuditLogIpAllowlistConfigActivated(
+        configs: identical(
+          configs,
+          sdkOmittedValue,
+        )
+            ? this.configs
+            : configs as List<AuditLogIpAllowlistConfigActivatedConfigsItem>?,
+      );
 
-  factory AuditLogIpAllowlistConfigActivated.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AuditLogIpAllowlistConfigActivated(
-    configs: (json['configs'] as List?)?.map(
-      (e) => AuditLogIpAllowlistConfigActivatedConfigsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory AuditLogIpAllowlistConfigActivated.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AuditLogIpAllowlistConfigActivated(
+            configs: (json['configs'] as List?)
+                ?.map((e) =>
+                    AuditLogIpAllowlistConfigActivatedConfigsItem.fromJson(
+                        e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (configs case final value?) 'configs': value.map((item) => item.toJson()).toList(),
-  };
+        if (configs case final value?)
+          'configs': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// Required object value serialized in the `configs[]` wire field.
 class AuditLogIpAllowlistConfigDeactivatedConfigsItem implements SdkJsonModel {
   /// The ID of the IP allowlist configuration.
   final String? id;
+
   /// The name of the IP allowlist configuration.
   final String? name;
 
   const AuditLogIpAllowlistConfigDeactivatedConfigsItem({this.id, this.name});
 
-  AuditLogIpAllowlistConfigDeactivatedConfigsItem Function({String? id, String? name}) get copyWith => _copyWith;
+  AuditLogIpAllowlistConfigDeactivatedConfigsItem Function(
+      {String? id, String? name}) get copyWith => _copyWith;
 
   AuditLogIpAllowlistConfigDeactivatedConfigsItem _copyWith({
     Object? id = sdkOmittedValue,
     Object? name = sdkOmittedValue,
-  }) => AuditLogIpAllowlistConfigDeactivatedConfigsItem(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-  );
+  }) =>
+      AuditLogIpAllowlistConfigDeactivatedConfigsItem(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+      );
 
-  factory AuditLogIpAllowlistConfigDeactivatedConfigsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AuditLogIpAllowlistConfigDeactivatedConfigsItem(
-    id: json['id'] as String?,
-    name: json['name'] as String?,
-  ), json);
+  factory AuditLogIpAllowlistConfigDeactivatedConfigsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AuditLogIpAllowlistConfigDeactivatedConfigsItem(
+            id: json['id'] as String?,
+            name: json['name'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-  };
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+      };
 }
 
 /// The details for events with this `type`.
@@ -287,28 +363,36 @@ class AuditLogIpAllowlistConfigDeactivated implements SdkJsonModel {
 
   const AuditLogIpAllowlistConfigDeactivated({this.configs});
 
-  AuditLogIpAllowlistConfigDeactivated Function({
-    List<AuditLogIpAllowlistConfigDeactivatedConfigsItem>? configs
-  }) get copyWith => _copyWith;
+  AuditLogIpAllowlistConfigDeactivated Function(
+          {List<AuditLogIpAllowlistConfigDeactivatedConfigsItem>? configs})
+      get copyWith => _copyWith;
 
   AuditLogIpAllowlistConfigDeactivated _copyWith(
-    {Object? configs = sdkOmittedValue}
-  ) => AuditLogIpAllowlistConfigDeactivated(
-    configs: identical(
-      configs,
-      sdkOmittedValue,
-    ) ? this.configs : configs as List<AuditLogIpAllowlistConfigDeactivatedConfigsItem>?,
-  );
+          {Object? configs = sdkOmittedValue}) =>
+      AuditLogIpAllowlistConfigDeactivated(
+        configs: identical(
+          configs,
+          sdkOmittedValue,
+        )
+            ? this.configs
+            : configs as List<AuditLogIpAllowlistConfigDeactivatedConfigsItem>?,
+      );
 
-  factory AuditLogIpAllowlistConfigDeactivated.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AuditLogIpAllowlistConfigDeactivated(
-    configs: (json['configs'] as List?)?.map(
-      (e) => AuditLogIpAllowlistConfigDeactivatedConfigsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory AuditLogIpAllowlistConfigDeactivated.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AuditLogIpAllowlistConfigDeactivated(
+            configs: (json['configs'] as List?)
+                ?.map((e) =>
+                    AuditLogIpAllowlistConfigDeactivatedConfigsItem.fromJson(
+                        e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (configs case final value?) 'configs': value.map((item) => item.toJson()).toList(),
-  };
+        if (configs case final value?)
+          'configs': value.map((item) => item.toJson()).toList(),
+      };
 }

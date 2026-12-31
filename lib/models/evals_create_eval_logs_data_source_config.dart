@@ -9,6 +9,7 @@ part of 'evals_create.dart';
 class CreateEvalLogsDataSourceConfig implements SdkJsonModel {
   /// The type of data source. Always `logs`.
   final CreateEvalLogsDataSourceConfigType type;
+
   /// Metadata filters for the logs data source.
   final Map<String, Object?>? metadata;
 
@@ -22,25 +23,36 @@ class CreateEvalLogsDataSourceConfig implements SdkJsonModel {
   CreateEvalLogsDataSourceConfig _copyWith({
     Object? type = sdkOmittedValue,
     Object? metadata = sdkOmittedValue,
-  }) => CreateEvalLogsDataSourceConfig(
-    type: identical(type, sdkOmittedValue) ? this.type : type as CreateEvalLogsDataSourceConfigType,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as Map<String, Object?>?,
-  );
+  }) =>
+      CreateEvalLogsDataSourceConfig(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as CreateEvalLogsDataSourceConfigType,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as Map<String, Object?>?,
+      );
 
   factory CreateEvalLogsDataSourceConfig.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateEvalLogsDataSourceConfig(
-    type: sdkRequired<CreateEvalLogsDataSourceConfigType>(
-      json['type'] != null ? CreateEvalLogsDataSourceConfigType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    metadata: json['metadata'] == null
-      ? null
-      : Map<String, dynamic>.from(json['metadata'] as Map).map((key, value) => MapEntry(key, value)),
-  ), json);
+      sdkKeepRawJson(
+          CreateEvalLogsDataSourceConfig(
+            type: sdkRequired<CreateEvalLogsDataSourceConfigType>(
+              json['type'] != null
+                  ? CreateEvalLogsDataSourceConfigType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            metadata: json['metadata'] == null
+                ? null
+                : Map<String, dynamic>.from(json['metadata'] as Map)
+                    .map((key, value) => MapEntry(key, value)),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (metadata case final value?) 'metadata': value,
-  };
+        'type': type.toJson(),
+        if (metadata case final value?) 'metadata': value,
+      };
 }

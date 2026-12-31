@@ -9,17 +9,19 @@ sealed class UsageWebSearchCallsResultApiSource extends SdkUnion {
   factory UsageWebSearchCallsResultApiSource.fromJson(Object? json) {
     try {
       return UsageWebSearchCallsResultApiSourcePresetModel(
-        UsageWebSearchCallsResultApiSourcePreset.fromJson(json as String)
-      );
+          UsageWebSearchCallsResultApiSourcePreset.fromJson(json as String));
     } catch (_) {}
-    throw FormatException("No variant matched for UsageWebSearchCallsResultApiSource");
+    throw FormatException(
+        "No variant matched for UsageWebSearchCallsResultApiSource");
   }
 }
 
-final class UsageWebSearchCallsResultApiSourcePresetModel extends UsageWebSearchCallsResultApiSource {
+final class UsageWebSearchCallsResultApiSourcePresetModel
+    extends UsageWebSearchCallsResultApiSource {
   final UsageWebSearchCallsResultApiSourcePreset value;
   const UsageWebSearchCallsResultApiSourcePresetModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// The aggregated web search calls usage details of the specific time bucket.
@@ -28,20 +30,28 @@ class UsageWebSearchCallsResult implements SdkJsonModel {
   /// records without published source attribution, including historical and unknown origins. Unlabeled does not imply
   /// direct API usage. Without source grouping, this field is null.
   final UsageWebSearchCallsResultApiSourcePreset? apiSource;
+
   /// Required enumerated value serialized in the `object` wire field.
   final UsageWebSearchCallsResultObject object;
+
   /// The count of model requests.
   final int numModelRequests;
+
   /// The count of web search calls.
   final int numRequests;
+
   /// Optional `string` value serialized in the `project_id` wire field.
   final String? projectId;
+
   /// Optional `string` value serialized in the `user_id` wire field.
   final String? userId;
+
   /// Optional `string` value serialized in the `api_key_id` wire field.
   final String? apiKeyId;
+
   /// Optional `string` value serialized in the `model` wire field.
   final String? model;
+
   /// Optional `string` value serialized in the `context_level` wire field.
   final String? contextLevel;
 
@@ -79,48 +89,76 @@ class UsageWebSearchCallsResult implements SdkJsonModel {
     Object? apiKeyId = sdkOmittedValue,
     Object? model = sdkOmittedValue,
     Object? contextLevel = sdkOmittedValue,
-  }) => UsageWebSearchCallsResult(
-    apiSource: identical(
-      apiSource,
-      sdkOmittedValue,
-    ) ? this.apiSource : apiSource as UsageWebSearchCallsResultApiSourcePreset?,
-    object: identical(object, sdkOmittedValue) ? this.object : object as UsageWebSearchCallsResultObject,
-    numModelRequests: identical(numModelRequests, sdkOmittedValue) ? this.numModelRequests : numModelRequests as int,
-    numRequests: identical(numRequests, sdkOmittedValue) ? this.numRequests : numRequests as int,
-    projectId: identical(projectId, sdkOmittedValue) ? this.projectId : projectId as String?,
-    userId: identical(userId, sdkOmittedValue) ? this.userId : userId as String?,
-    apiKeyId: identical(apiKeyId, sdkOmittedValue) ? this.apiKeyId : apiKeyId as String?,
-    model: identical(model, sdkOmittedValue) ? this.model : model as String?,
-    contextLevel: identical(contextLevel, sdkOmittedValue) ? this.contextLevel : contextLevel as String?,
-  );
+  }) =>
+      UsageWebSearchCallsResult(
+        apiSource: identical(
+          apiSource,
+          sdkOmittedValue,
+        )
+            ? this.apiSource
+            : apiSource as UsageWebSearchCallsResultApiSourcePreset?,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as UsageWebSearchCallsResultObject,
+        numModelRequests: identical(numModelRequests, sdkOmittedValue)
+            ? this.numModelRequests
+            : numModelRequests as int,
+        numRequests: identical(numRequests, sdkOmittedValue)
+            ? this.numRequests
+            : numRequests as int,
+        projectId: identical(projectId, sdkOmittedValue)
+            ? this.projectId
+            : projectId as String?,
+        userId: identical(userId, sdkOmittedValue)
+            ? this.userId
+            : userId as String?,
+        apiKeyId: identical(apiKeyId, sdkOmittedValue)
+            ? this.apiKeyId
+            : apiKeyId as String?,
+        model:
+            identical(model, sdkOmittedValue) ? this.model : model as String?,
+        contextLevel: identical(contextLevel, sdkOmittedValue)
+            ? this.contextLevel
+            : contextLevel as String?,
+      );
 
-  factory UsageWebSearchCallsResult.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(UsageWebSearchCallsResult(
-    apiSource: json['api_source'] != null
-      ? UsageWebSearchCallsResultApiSourcePreset.fromJson(json['api_source'] as String)
-      : null,
-    object: sdkRequired<UsageWebSearchCallsResultObject>(
-      json['object'] != null ? UsageWebSearchCallsResultObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    numModelRequests: sdkRequired<int>((json['num_model_requests'] as num?)?.toInt(), 'num_model_requests'),
-    numRequests: sdkRequired<int>((json['num_requests'] as num?)?.toInt(), 'num_requests'),
-    projectId: json['project_id'] as String?,
-    userId: json['user_id'] as String?,
-    apiKeyId: json['api_key_id'] as String?,
-    model: json['model'] as String?,
-    contextLevel: json['context_level'] as String?,
-  ), json);
+  factory UsageWebSearchCallsResult.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UsageWebSearchCallsResult(
+            apiSource: json['api_source'] != null
+                ? UsageWebSearchCallsResultApiSourcePreset.fromJson(
+                    json['api_source'] as String)
+                : null,
+            object: sdkRequired<UsageWebSearchCallsResultObject>(
+              json['object'] != null
+                  ? UsageWebSearchCallsResultObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            numModelRequests: sdkRequired<int>(
+                (json['num_model_requests'] as num?)?.toInt(),
+                'num_model_requests'),
+            numRequests: sdkRequired<int>(
+                (json['num_requests'] as num?)?.toInt(), 'num_requests'),
+            projectId: json['project_id'] as String?,
+            userId: json['user_id'] as String?,
+            apiKeyId: json['api_key_id'] as String?,
+            model: json['model'] as String?,
+            contextLevel: json['context_level'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (apiSource case final value?) 'api_source': value.toJson(),
-    'object': object.toJson(),
-    'num_model_requests': numModelRequests,
-    'num_requests': numRequests,
-    if (projectId case final value?) 'project_id': value,
-    if (userId case final value?) 'user_id': value,
-    if (apiKeyId case final value?) 'api_key_id': value,
-    if (model case final value?) 'model': value,
-    if (contextLevel case final value?) 'context_level': value,
-  };
+        if (apiSource case final value?) 'api_source': value.toJson(),
+        'object': object.toJson(),
+        'num_model_requests': numModelRequests,
+        'num_requests': numRequests,
+        if (projectId case final value?) 'project_id': value,
+        if (userId case final value?) 'user_id': value,
+        if (apiKeyId case final value?) 'api_key_id': value,
+        if (model case final value?) 'model': value,
+        if (contextLevel case final value?) 'context_level': value,
+      };
 }

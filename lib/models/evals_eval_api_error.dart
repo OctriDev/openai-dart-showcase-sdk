@@ -8,26 +8,35 @@ part of 'evals_eval.dart';
 class EvalApiError implements SdkJsonModel {
   /// The error code.
   final String code;
+
   /// The error message.
   final String message;
 
   const EvalApiError({required this.code, required this.message});
 
-  EvalApiError Function({String code, String message}) get copyWith => _copyWith;
+  EvalApiError Function({String code, String message}) get copyWith =>
+      _copyWith;
 
-  EvalApiError _copyWith({Object? code = sdkOmittedValue, Object? message = sdkOmittedValue}) => EvalApiError(
-    code: identical(code, sdkOmittedValue) ? this.code : code as String,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-  );
+  EvalApiError _copyWith(
+          {Object? code = sdkOmittedValue,
+          Object? message = sdkOmittedValue}) =>
+      EvalApiError(
+        code: identical(code, sdkOmittedValue) ? this.code : code as String,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+      );
 
-  factory EvalApiError.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(EvalApiError(
-    code: sdkRequired<String>(json['code'] as String?, 'code'),
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-  ), json);
+  factory EvalApiError.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      EvalApiError(
+        code: sdkRequired<String>(json['code'] as String?, 'code'),
+        message: sdkRequired<String>(json['message'] as String?, 'message'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'code': code,
-    'message': message,
-  };
+        'code': code,
+        'message': message,
+      };
 }

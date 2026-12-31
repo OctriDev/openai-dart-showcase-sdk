@@ -8,10 +8,12 @@ part of 'vaults_vault.dart';
 class VaultCredentialAuthResourceStaticBearer implements SdkJsonModel {
   /// The type of the object. Always `static_bearer`.
   final VaultCredentialAuthResourceStaticBearerType type;
+
   /// The HTTPS MCP server URL authorized by this credential.
   final String mcpServerUrl;
 
-  const VaultCredentialAuthResourceStaticBearer({required this.type, required this.mcpServerUrl});
+  const VaultCredentialAuthResourceStaticBearer(
+      {required this.type, required this.mcpServerUrl});
 
   VaultCredentialAuthResourceStaticBearer Function({
     VaultCredentialAuthResourceStaticBearerType type,
@@ -21,23 +23,35 @@ class VaultCredentialAuthResourceStaticBearer implements SdkJsonModel {
   VaultCredentialAuthResourceStaticBearer _copyWith({
     Object? type = sdkOmittedValue,
     Object? mcpServerUrl = sdkOmittedValue,
-  }) => VaultCredentialAuthResourceStaticBearer(
-    type: identical(type, sdkOmittedValue) ? this.type : type as VaultCredentialAuthResourceStaticBearerType,
-    mcpServerUrl: identical(mcpServerUrl, sdkOmittedValue) ? this.mcpServerUrl : mcpServerUrl as String,
-  );
+  }) =>
+      VaultCredentialAuthResourceStaticBearer(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as VaultCredentialAuthResourceStaticBearerType,
+        mcpServerUrl: identical(mcpServerUrl, sdkOmittedValue)
+            ? this.mcpServerUrl
+            : mcpServerUrl as String,
+      );
 
-  factory VaultCredentialAuthResourceStaticBearer.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(VaultCredentialAuthResourceStaticBearer(
-    type: sdkRequired<VaultCredentialAuthResourceStaticBearerType>(
-      json['type'] != null ? VaultCredentialAuthResourceStaticBearerType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    mcpServerUrl: sdkRequired<String>(json['mcp_server_url'] as String?, 'mcp_server_url'),
-  ), json);
+  factory VaultCredentialAuthResourceStaticBearer.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          VaultCredentialAuthResourceStaticBearer(
+            type: sdkRequired<VaultCredentialAuthResourceStaticBearerType>(
+              json['type'] != null
+                  ? VaultCredentialAuthResourceStaticBearerType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            mcpServerUrl: sdkRequired<String>(
+                json['mcp_server_url'] as String?, 'mcp_server_url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'mcp_server_url': mcpServerUrl,
-  };
+        'type': type.toJson(),
+        'mcp_server_url': mcpServerUrl,
+      };
 }

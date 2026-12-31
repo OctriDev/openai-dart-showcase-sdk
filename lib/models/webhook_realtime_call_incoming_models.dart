@@ -8,32 +8,39 @@ part of 'webhook_realtime_call_incoming.dart';
 class WebhookRealtimeCallIncomingDataSipHeadersItem implements SdkJsonModel {
   /// Name of the SIP Header.
   final String name;
+
   /// Value of the SIP Header.
   final String value;
 
-  const WebhookRealtimeCallIncomingDataSipHeadersItem({required this.name, required this.value});
+  const WebhookRealtimeCallIncomingDataSipHeadersItem(
+      {required this.name, required this.value});
 
-  WebhookRealtimeCallIncomingDataSipHeadersItem Function({String name, String value}) get copyWith => _copyWith;
+  WebhookRealtimeCallIncomingDataSipHeadersItem Function(
+      {String name, String value}) get copyWith => _copyWith;
 
   WebhookRealtimeCallIncomingDataSipHeadersItem _copyWith({
     Object? name = sdkOmittedValue,
     Object? value = sdkOmittedValue,
-  }) => WebhookRealtimeCallIncomingDataSipHeadersItem(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    value: identical(value, sdkOmittedValue) ? this.value : value as String,
-  );
+  }) =>
+      WebhookRealtimeCallIncomingDataSipHeadersItem(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        value: identical(value, sdkOmittedValue) ? this.value : value as String,
+      );
 
-  factory WebhookRealtimeCallIncomingDataSipHeadersItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookRealtimeCallIncomingDataSipHeadersItem(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    value: sdkRequired<String>(json['value'] as String?, 'value'),
-  ), json);
+  factory WebhookRealtimeCallIncomingDataSipHeadersItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookRealtimeCallIncomingDataSipHeadersItem(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            value: sdkRequired<String>(json['value'] as String?, 'value'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'value': value,
-  };
+        'name': name,
+        'value': value,
+      };
 }
 
 /// Event data payload.
@@ -42,17 +49,20 @@ class WebhookRealtimeCallIncomingData implements SdkJsonModel {
   /// accepting or rejecting the call through the Realtime API. For the
   /// Live API, use the `session_id` from `live.transport.incoming` instead.
   final String callId;
+
   /// Media protection selected on the SIP leg during SDP negotiation. `srtp`
   /// indicates SRTP; `rtp` indicates unencrypted RTP. Omitted when unknown.
   /// This does not describe SIP signaling security or confirm that media has
   /// flowed. Clients should handle unrecognized values as unknown.
   final String? sipMediaSecurity;
+
   /// Headers from the SIP INVITE, excluding SIP authorization headers.
   /// Retained names, values, repeated entries, and order are preserved.
   /// Treat these values as untrusted call metadata.
   final List<WebhookRealtimeCallIncomingDataSipHeadersItem> sipHeaders;
 
-  const WebhookRealtimeCallIncomingData({required this.callId, this.sipMediaSecurity, required this.sipHeaders});
+  const WebhookRealtimeCallIncomingData(
+      {required this.callId, this.sipMediaSecurity, required this.sipHeaders});
 
   WebhookRealtimeCallIncomingData Function({
     String callId,
@@ -64,36 +74,47 @@ class WebhookRealtimeCallIncomingData implements SdkJsonModel {
     Object? callId = sdkOmittedValue,
     Object? sipMediaSecurity = sdkOmittedValue,
     Object? sipHeaders = sdkOmittedValue,
-  }) => WebhookRealtimeCallIncomingData(
-    callId: identical(callId, sdkOmittedValue) ? this.callId : callId as String,
-    sipMediaSecurity: identical(
-      sipMediaSecurity,
-      sdkOmittedValue,
-    ) ? this.sipMediaSecurity : sipMediaSecurity as String?,
-    sipHeaders: identical(
-      sipHeaders,
-      sdkOmittedValue,
-    ) ? this.sipHeaders : sipHeaders as List<WebhookRealtimeCallIncomingDataSipHeadersItem>,
-  );
+  }) =>
+      WebhookRealtimeCallIncomingData(
+        callId:
+            identical(callId, sdkOmittedValue) ? this.callId : callId as String,
+        sipMediaSecurity: identical(
+          sipMediaSecurity,
+          sdkOmittedValue,
+        )
+            ? this.sipMediaSecurity
+            : sipMediaSecurity as String?,
+        sipHeaders: identical(
+          sipHeaders,
+          sdkOmittedValue,
+        )
+            ? this.sipHeaders
+            : sipHeaders as List<WebhookRealtimeCallIncomingDataSipHeadersItem>,
+      );
 
   factory WebhookRealtimeCallIncomingData.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookRealtimeCallIncomingData(
-    callId: sdkRequired<String>(json['call_id'] as String?, 'call_id'),
-    sipMediaSecurity: json['sip_media_security'] as String?,
-    sipHeaders: sdkRequired<List<WebhookRealtimeCallIncomingDataSipHeadersItem>>(
-      (json['sip_headers'] as List?)?.map(
-        (e) => WebhookRealtimeCallIncomingDataSipHeadersItem.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'sip_headers',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          WebhookRealtimeCallIncomingData(
+            callId: sdkRequired<String>(json['call_id'] as String?, 'call_id'),
+            sipMediaSecurity: json['sip_media_security'] as String?,
+            sipHeaders: sdkRequired<
+                List<WebhookRealtimeCallIncomingDataSipHeadersItem>>(
+              (json['sip_headers'] as List?)
+                  ?.map((e) =>
+                      WebhookRealtimeCallIncomingDataSipHeadersItem.fromJson(
+                          e as Map<String, dynamic>))
+                  .toList(),
+              'sip_headers',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'call_id': callId,
-    if (sipMediaSecurity case final value?) 'sip_media_security': value,
-    'sip_headers': sipHeaders.map((item) => item.toJson()).toList(),
-  };
+        'call_id': callId,
+        if (sipMediaSecurity case final value?) 'sip_media_security': value,
+        'sip_headers': sipHeaders.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// Sent when an incoming API SIP session is available for Realtime acceptance.
@@ -102,12 +123,16 @@ class WebhookRealtimeCallIncomingData implements SdkJsonModel {
 class WebhookRealtimeCallIncoming implements SdkJsonModel {
   /// The Unix timestamp (in seconds) of when the model response was completed.
   final int createdAt;
+
   /// The unique ID of the event.
   final String id;
+
   /// Event data payload.
   final WebhookRealtimeCallIncomingData data;
+
   /// The object of the event. Always `event`.
   final WebhookRealtimeCallIncomingObject? object;
+
   /// The type of the event. Always `realtime.call.incoming`.
   final WebhookRealtimeCallIncomingType type;
 
@@ -133,34 +158,56 @@ class WebhookRealtimeCallIncoming implements SdkJsonModel {
     Object? data = sdkOmittedValue,
     Object? object = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => WebhookRealtimeCallIncoming(
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    data: identical(data, sdkOmittedValue) ? this.data : data as WebhookRealtimeCallIncomingData,
-    object: identical(object, sdkOmittedValue) ? this.object : object as WebhookRealtimeCallIncomingObject?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as WebhookRealtimeCallIncomingType,
-  );
+  }) =>
+      WebhookRealtimeCallIncoming(
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as WebhookRealtimeCallIncomingData,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as WebhookRealtimeCallIncomingObject?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as WebhookRealtimeCallIncomingType,
+      );
 
-  factory WebhookRealtimeCallIncoming.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhookRealtimeCallIncoming(
-    createdAt: sdkRequired<int>((json['created_at'] as num?)?.toInt(), 'created_at'),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    data: sdkRequired<WebhookRealtimeCallIncomingData>(
-      json['data'] != null ? WebhookRealtimeCallIncomingData.fromJson(json['data'] as Map<String, dynamic>) : null,
-      'data',
-    ),
-    object: json['object'] != null ? WebhookRealtimeCallIncomingObject.fromJson(json['object'] as String) : null,
-    type: sdkRequired<WebhookRealtimeCallIncomingType>(
-      json['type'] != null ? WebhookRealtimeCallIncomingType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory WebhookRealtimeCallIncoming.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookRealtimeCallIncoming(
+            createdAt: sdkRequired<int>(
+                (json['created_at'] as num?)?.toInt(), 'created_at'),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            data: sdkRequired<WebhookRealtimeCallIncomingData>(
+              json['data'] != null
+                  ? WebhookRealtimeCallIncomingData.fromJson(
+                      json['data'] as Map<String, dynamic>)
+                  : null,
+              'data',
+            ),
+            object: json['object'] != null
+                ? WebhookRealtimeCallIncomingObject.fromJson(
+                    json['object'] as String)
+                : null,
+            type: sdkRequired<WebhookRealtimeCallIncomingType>(
+              json['type'] != null
+                  ? WebhookRealtimeCallIncomingType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'created_at': createdAt,
-    'id': id,
-    'data': data.toJson(),
-    if (object case final value?) 'object': value.toJson(),
-    'type': type.toJson(),
-  };
+        'created_at': createdAt,
+        'id': id,
+        'data': data.toJson(),
+        if (object case final value?) 'object': value.toJson(),
+        'type': type.toJson(),
+      };
 }

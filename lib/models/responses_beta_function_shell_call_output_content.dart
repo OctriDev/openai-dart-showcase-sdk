@@ -8,10 +8,13 @@ part of 'responses_beta_function.dart';
 class BetaFunctionShellCallOutputContent implements SdkJsonModel {
   /// The standard output that was captured.
   final String stdout;
+
   /// The standard error output that was captured.
   final String stderr;
+
   /// Represents either an exit outcome (with an exit code) or a timeout outcome for a shell call output chunk.
   final BetaFunctionShellCallOutputContentOutcome outcome;
+
   /// The identifier of the actor that created the item.
   final String? createdBy;
 
@@ -34,29 +37,42 @@ class BetaFunctionShellCallOutputContent implements SdkJsonModel {
     Object? stderr = sdkOmittedValue,
     Object? outcome = sdkOmittedValue,
     Object? createdBy = sdkOmittedValue,
-  }) => BetaFunctionShellCallOutputContent(
-    stdout: identical(stdout, sdkOmittedValue) ? this.stdout : stdout as String,
-    stderr: identical(stderr, sdkOmittedValue) ? this.stderr : stderr as String,
-    outcome: identical(outcome, sdkOmittedValue) ? this.outcome : outcome as BetaFunctionShellCallOutputContentOutcome,
-    createdBy: identical(createdBy, sdkOmittedValue) ? this.createdBy : createdBy as String?,
-  );
+  }) =>
+      BetaFunctionShellCallOutputContent(
+        stdout:
+            identical(stdout, sdkOmittedValue) ? this.stdout : stdout as String,
+        stderr:
+            identical(stderr, sdkOmittedValue) ? this.stderr : stderr as String,
+        outcome: identical(outcome, sdkOmittedValue)
+            ? this.outcome
+            : outcome as BetaFunctionShellCallOutputContentOutcome,
+        createdBy: identical(createdBy, sdkOmittedValue)
+            ? this.createdBy
+            : createdBy as String?,
+      );
 
-  factory BetaFunctionShellCallOutputContent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaFunctionShellCallOutputContent(
-    stdout: sdkRequired<String>(json['stdout'] as String?, 'stdout'),
-    stderr: sdkRequired<String>(json['stderr'] as String?, 'stderr'),
-    outcome: sdkRequired<BetaFunctionShellCallOutputContentOutcome>(
-      json['outcome'] != null ? BetaFunctionShellCallOutputContentOutcome.fromJson(json['outcome']) : null,
-      'outcome',
-    ),
-    createdBy: json['created_by'] as String?,
-  ), json);
+  factory BetaFunctionShellCallOutputContent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaFunctionShellCallOutputContent(
+            stdout: sdkRequired<String>(json['stdout'] as String?, 'stdout'),
+            stderr: sdkRequired<String>(json['stderr'] as String?, 'stderr'),
+            outcome: sdkRequired<BetaFunctionShellCallOutputContentOutcome>(
+              json['outcome'] != null
+                  ? BetaFunctionShellCallOutputContentOutcome.fromJson(
+                      json['outcome'])
+                  : null,
+              'outcome',
+            ),
+            createdBy: json['created_by'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'stdout': stdout,
-    'stderr': stderr,
-    'outcome': outcome.toJson(),
-    if (createdBy case final value?) 'created_by': value,
-  };
+        'stdout': stdout,
+        'stderr': stderr,
+        'outcome': outcome.toJson(),
+        if (createdBy case final value?) 'created_by': value,
+      };
 }

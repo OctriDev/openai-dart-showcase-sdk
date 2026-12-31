@@ -11,21 +11,30 @@ class CreateSessionEventsParams implements SdkJsonModel {
 
   const CreateSessionEventsParams({required this.events});
 
-  CreateSessionEventsParams Function({List<SessionInputParam> events}) get copyWith => _copyWith;
+  CreateSessionEventsParams Function({List<SessionInputParam> events})
+      get copyWith => _copyWith;
 
-  CreateSessionEventsParams _copyWith({Object? events = sdkOmittedValue}) => CreateSessionEventsParams(
-    events: identical(events, sdkOmittedValue) ? this.events : events as List<SessionInputParam>,
-  );
+  CreateSessionEventsParams _copyWith({Object? events = sdkOmittedValue}) =>
+      CreateSessionEventsParams(
+        events: identical(events, sdkOmittedValue)
+            ? this.events
+            : events as List<SessionInputParam>,
+      );
 
-  factory CreateSessionEventsParams.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateSessionEventsParams(
-    events: sdkRequired<List<SessionInputParam>>(
-      (json['events'] as List?)?.map((e) => SessionInputParam.fromJson(e)).toList(),
-      'events',
-    ),
-  ), json);
+  factory CreateSessionEventsParams.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateSessionEventsParams(
+            events: sdkRequired<List<SessionInputParam>>(
+              (json['events'] as List?)
+                  ?.map((e) => SessionInputParam.fromJson(e))
+                  .toList(),
+              'events',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'events': events.map((item) => item.toJson()).toList(),
-  };
+        'events': events.map((item) => item.toJson()).toList(),
+      };
 }

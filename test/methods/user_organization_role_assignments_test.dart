@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_openai/octridev_openai.dart';
-import 'package:octridev_openai/methods/user_organization_role_assignments.dart' as user_organization_role_assignments_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_openai/methods/user_organization_role_assignments.dart'
+    as user_organization_role_assignments_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -11,7 +13,8 @@ void main() {
   groupMethodTests('user_organization_role_assignments', (config) {
     test('assignUserRole', () async {
       final example = MethodExample('assignUserRole');
-      final actual = await user_organization_role_assignments_methods.assignUserRole(
+      final actual =
+          await user_organization_role_assignments_methods.assignUserRole(
         config,
         userId: 'user-1',
         roleId: 'role-1',
@@ -23,13 +26,15 @@ void main() {
       final example = MethodExample('assignUserRole', '400');
       await example.expectError(
         400,
-        () => user_organization_role_assignments_methods.assignUserRole(config, userId: 'user-1', roleId: 'role-1'),
+        () => user_organization_role_assignments_methods.assignUserRole(config,
+            userId: 'user-1', roleId: 'role-1'),
       );
     });
 
     test('listUserRoleAssignments', () async {
       final example = MethodExample('listUserRoleAssignments');
-      final actual = await user_organization_role_assignments_methods.listUserRoleAssignments(
+      final actual = await user_organization_role_assignments_methods
+          .listUserRoleAssignments(
         config,
         userId: 'user-1',
         limit: 0,
@@ -39,11 +44,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listUserRoleAssignments answers 400 with its declared error body', () async {
+    test('listUserRoleAssignments answers 400 with its declared error body',
+        () async {
       final example = MethodExample('listUserRoleAssignments', '400');
       await example.expectError(
         400,
-        () => user_organization_role_assignments_methods.listUserRoleAssignments(
+        () =>
+            user_organization_role_assignments_methods.listUserRoleAssignments(
           config,
           userId: 'user-1',
           limit: 0,
@@ -55,7 +62,8 @@ void main() {
 
     test('retrieveUserRole', () async {
       final example = MethodExample('retrieveUserRole');
-      final actual = await user_organization_role_assignments_methods.retrieveUserRole(
+      final actual =
+          await user_organization_role_assignments_methods.retrieveUserRole(
         config,
         userId: 'user-1',
         roleId: 'role-1',
@@ -67,13 +75,15 @@ void main() {
       final example = MethodExample('retrieveUserRole', '400');
       await example.expectError(
         400,
-        () => user_organization_role_assignments_methods.retrieveUserRole(config, userId: 'user-1', roleId: 'role-1'),
+        () => user_organization_role_assignments_methods
+            .retrieveUserRole(config, userId: 'user-1', roleId: 'role-1'),
       );
     });
 
     test('unassignUserRole', () async {
       final example = MethodExample('unassignUserRole');
-      final actual = await user_organization_role_assignments_methods.unassignUserRole(
+      final actual =
+          await user_organization_role_assignments_methods.unassignUserRole(
         config,
         userId: 'user-1',
         roleId: 'role-1',
@@ -85,7 +95,8 @@ void main() {
       final example = MethodExample('unassignUserRole', '400');
       await example.expectError(
         400,
-        () => user_organization_role_assignments_methods.unassignUserRole(config, userId: 'user-1', roleId: 'role-1'),
+        () => user_organization_role_assignments_methods
+            .unassignUserRole(config, userId: 'user-1', roleId: 'role-1'),
       );
     });
   });

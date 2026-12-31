@@ -8,16 +8,22 @@ part of 'responses_beta_program.dart';
 class BetaProgramOutputItemParam implements SdkJsonModel {
   /// Optional API value serialized in the `agent` wire field.
   final BetaAgentTagParam? agent;
+
   /// The unique ID of this program output item.
   final String id;
+
   /// The item type. Always `program_output`.
   final BetaProgramOutputItemParamType type;
+
   /// The call ID of the program item.
   final String callId;
+
   /// The result produced by the program item.
   final String result;
+
   /// The terminal status of the program output.
   final BetaProgramOutputItemStatus status;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -47,39 +53,60 @@ class BetaProgramOutputItemParam implements SdkJsonModel {
     Object? callId = sdkOmittedValue,
     Object? result = sdkOmittedValue,
     Object? status = sdkOmittedValue,
-  }) => BetaProgramOutputItemParam(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as BetaAgentTagParam?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaProgramOutputItemParamType,
-    callId: identical(callId, sdkOmittedValue) ? this.callId : callId as String,
-    result: identical(result, sdkOmittedValue) ? this.result : result as String,
-    status: identical(status, sdkOmittedValue) ? this.status : status as BetaProgramOutputItemStatus,
-    clear: clear,
-  );
+  }) =>
+      BetaProgramOutputItemParam(
+        agent: identical(agent, sdkOmittedValue)
+            ? this.agent
+            : agent as BetaAgentTagParam?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaProgramOutputItemParamType,
+        callId:
+            identical(callId, sdkOmittedValue) ? this.callId : callId as String,
+        result:
+            identical(result, sdkOmittedValue) ? this.result : result as String,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as BetaProgramOutputItemStatus,
+        clear: clear,
+      );
 
-  factory BetaProgramOutputItemParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaProgramOutputItemParam(
-    agent: json['agent'] != null ? BetaAgentTagParam.fromJson(json['agent'] as Map<String, dynamic>) : null,
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    type: sdkRequired<BetaProgramOutputItemParamType>(
-      json['type'] != null ? BetaProgramOutputItemParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    callId: sdkRequired<String>(json['call_id'] as String?, 'call_id'),
-    result: sdkRequired<String>(json['result'] as String?, 'result'),
-    status: sdkRequired<BetaProgramOutputItemStatus>(
-      json['status'] != null ? BetaProgramOutputItemStatus.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-  ), json);
+  factory BetaProgramOutputItemParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaProgramOutputItemParam(
+            agent: json['agent'] != null
+                ? BetaAgentTagParam.fromJson(
+                    json['agent'] as Map<String, dynamic>)
+                : null,
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            type: sdkRequired<BetaProgramOutputItemParamType>(
+              json['type'] != null
+                  ? BetaProgramOutputItemParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            callId: sdkRequired<String>(json['call_id'] as String?, 'call_id'),
+            result: sdkRequired<String>(json['result'] as String?, 'result'),
+            status: sdkRequired<BetaProgramOutputItemStatus>(
+              json['status'] != null
+                  ? BetaProgramOutputItemStatus.fromJson(
+                      json['status'] as String)
+                  : null,
+              'status',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'agent'}),
-    if (agent case final value?) 'agent': value.toJson(),
-    'id': id,
-    'type': type.toJson(),
-    'call_id': callId,
-    'result': result,
-    'status': status.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'agent'}),
+        if (agent case final value?) 'agent': value.toJson(),
+        'id': id,
+        'type': type.toJson(),
+        'call_id': callId,
+        'result': result,
+        'status': status.toJson(),
+      };
 }

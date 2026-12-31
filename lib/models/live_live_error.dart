@@ -9,16 +9,25 @@ part of 'live_live.dart';
 class LiveLiveError implements SdkJsonModel {
   /// The category of error, such as `invalid_request_error` for an invalid Live client command.
   final String type;
+
   /// A machine-readable code identifying the Live error, such as `unknown_parameter`.
   final String code;
+
   /// A human-readable explanation of the Live error.
   final String message;
+
   /// The parameter that caused the error, when applicable, such as `session.voice`.
   final String? param;
+
   /// The event_id of the client command that caused the error, when supplied.
   final String? clientEventId;
 
-  const LiveLiveError({required this.type, required this.code, required this.message, this.param, this.clientEventId});
+  const LiveLiveError(
+      {required this.type,
+      required this.code,
+      required this.message,
+      this.param,
+      this.clientEventId});
 
   LiveLiveError Function({
     String type,
@@ -34,28 +43,36 @@ class LiveLiveError implements SdkJsonModel {
     Object? message = sdkOmittedValue,
     Object? param = sdkOmittedValue,
     Object? clientEventId = sdkOmittedValue,
-  }) => LiveLiveError(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String,
-    code: identical(code, sdkOmittedValue) ? this.code : code as String,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    param: identical(param, sdkOmittedValue) ? this.param : param as String?,
-    clientEventId: identical(clientEventId, sdkOmittedValue) ? this.clientEventId : clientEventId as String?,
-  );
+  }) =>
+      LiveLiveError(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String,
+        code: identical(code, sdkOmittedValue) ? this.code : code as String,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        param:
+            identical(param, sdkOmittedValue) ? this.param : param as String?,
+        clientEventId: identical(clientEventId, sdkOmittedValue)
+            ? this.clientEventId
+            : clientEventId as String?,
+      );
 
-  factory LiveLiveError.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveLiveError(
-    type: sdkRequired<String>(json['type'] as String?, 'type'),
-    code: sdkRequired<String>(json['code'] as String?, 'code'),
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    param: json['param'] as String?,
-    clientEventId: json['client_event_id'] as String?,
-  ), json);
+  factory LiveLiveError.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      LiveLiveError(
+        type: sdkRequired<String>(json['type'] as String?, 'type'),
+        code: sdkRequired<String>(json['code'] as String?, 'code'),
+        message: sdkRequired<String>(json['message'] as String?, 'message'),
+        param: json['param'] as String?,
+        clientEventId: json['client_event_id'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type,
-    'code': code,
-    'message': message,
-    if (param case final value?) 'param': value,
-    if (clientEventId case final value?) 'client_event_id': value,
-  };
+        'type': type,
+        'code': code,
+        'message': message,
+        if (param case final value?) 'param': value,
+        if (clientEventId case final value?) 'client_event_id': value,
+      };
 }

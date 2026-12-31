@@ -8,12 +8,16 @@ part of 'agents_computer.dart';
 class ComputerUseApprovalRequestResultItemResource implements SdkJsonModel {
   /// The stable history item ID.
   final String id;
+
   /// Required enumerated value serialized in the `type` wire field.
   final ComputerUseApprovalRequestResultItemResourceType type;
+
   /// The ID of the turn that contains this item.
   final String turnId;
+
   /// The registered request answered by this item.
   final String requestId;
+
   /// The admitted response, without submitted credential values.
   final ComputerUseApprovalResponseKindResource response;
 
@@ -39,38 +43,56 @@ class ComputerUseApprovalRequestResultItemResource implements SdkJsonModel {
     Object? turnId = sdkOmittedValue,
     Object? requestId = sdkOmittedValue,
     Object? response = sdkOmittedValue,
-  }) => ComputerUseApprovalRequestResultItemResource(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as ComputerUseApprovalRequestResultItemResourceType,
-    turnId: identical(turnId, sdkOmittedValue) ? this.turnId : turnId as String,
-    requestId: identical(requestId, sdkOmittedValue) ? this.requestId : requestId as String,
-    response: identical(
-      response,
-      sdkOmittedValue,
-    ) ? this.response : response as ComputerUseApprovalResponseKindResource,
-  );
+  }) =>
+      ComputerUseApprovalRequestResultItemResource(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ComputerUseApprovalRequestResultItemResourceType,
+        turnId:
+            identical(turnId, sdkOmittedValue) ? this.turnId : turnId as String,
+        requestId: identical(requestId, sdkOmittedValue)
+            ? this.requestId
+            : requestId as String,
+        response: identical(
+          response,
+          sdkOmittedValue,
+        )
+            ? this.response
+            : response as ComputerUseApprovalResponseKindResource,
+      );
 
-  factory ComputerUseApprovalRequestResultItemResource.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ComputerUseApprovalRequestResultItemResource(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    type: sdkRequired<ComputerUseApprovalRequestResultItemResourceType>(
-      json['type'] != null ? ComputerUseApprovalRequestResultItemResourceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    turnId: sdkRequired<String>(json['turn_id'] as String?, 'turn_id'),
-    requestId: sdkRequired<String>(json['request_id'] as String?, 'request_id'),
-    response: sdkRequired<ComputerUseApprovalResponseKindResource>(
-      json['response'] != null ? ComputerUseApprovalResponseKindResource.fromJson(json['response']) : null,
-      'response',
-    ),
-  ), json);
+  factory ComputerUseApprovalRequestResultItemResource.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ComputerUseApprovalRequestResultItemResource(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            type: sdkRequired<ComputerUseApprovalRequestResultItemResourceType>(
+              json['type'] != null
+                  ? ComputerUseApprovalRequestResultItemResourceType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            turnId: sdkRequired<String>(json['turn_id'] as String?, 'turn_id'),
+            requestId: sdkRequired<String>(
+                json['request_id'] as String?, 'request_id'),
+            response: sdkRequired<ComputerUseApprovalResponseKindResource>(
+              json['response'] != null
+                  ? ComputerUseApprovalResponseKindResource.fromJson(
+                      json['response'])
+                  : null,
+              'response',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'type': type.toJson(),
-    'turn_id': turnId,
-    'request_id': requestId,
-    'response': response.toJson(),
-  };
+        'id': id,
+        'type': type.toJson(),
+        'turn_id': turnId,
+        'request_id': requestId,
+        'response': response.toJson(),
+      };
 }

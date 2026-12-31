@@ -8,35 +8,47 @@ part of 'sessions.dart';
 class FileUploadParam implements SdkJsonModel {
   /// Enable uploads for this session. Defaults to false.
   final bool? enabled;
+
   /// Maximum size in megabytes for each uploaded file. Defaults to 512 MB, which is the maximum allowable size.
   final int? maxFileSize;
+
   /// Maximum number of files that can be uploaded to the session. Defaults to 10.
   final int? maxFiles;
 
   const FileUploadParam({this.enabled, this.maxFileSize, this.maxFiles});
 
-  FileUploadParam Function({bool? enabled, int? maxFileSize, int? maxFiles}) get copyWith => _copyWith;
+  FileUploadParam Function({bool? enabled, int? maxFileSize, int? maxFiles})
+      get copyWith => _copyWith;
 
   FileUploadParam _copyWith({
     Object? enabled = sdkOmittedValue,
     Object? maxFileSize = sdkOmittedValue,
     Object? maxFiles = sdkOmittedValue,
-  }) => FileUploadParam(
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool?,
-    maxFileSize: identical(maxFileSize, sdkOmittedValue) ? this.maxFileSize : maxFileSize as int?,
-    maxFiles: identical(maxFiles, sdkOmittedValue) ? this.maxFiles : maxFiles as int?,
-  );
+  }) =>
+      FileUploadParam(
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool?,
+        maxFileSize: identical(maxFileSize, sdkOmittedValue)
+            ? this.maxFileSize
+            : maxFileSize as int?,
+        maxFiles: identical(maxFiles, sdkOmittedValue)
+            ? this.maxFiles
+            : maxFiles as int?,
+      );
 
-  factory FileUploadParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(FileUploadParam(
-    enabled: json['enabled'] as bool?,
-    maxFileSize: (json['max_file_size'] as num?)?.toInt(),
-    maxFiles: (json['max_files'] as num?)?.toInt(),
-  ), json);
+  factory FileUploadParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      FileUploadParam(
+        enabled: json['enabled'] as bool?,
+        maxFileSize: (json['max_file_size'] as num?)?.toInt(),
+        maxFiles: (json['max_files'] as num?)?.toInt(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (enabled case final value?) 'enabled': value,
-    if (maxFileSize case final value?) 'max_file_size': value,
-    if (maxFiles case final value?) 'max_files': value,
-  };
+        if (enabled case final value?) 'enabled': value,
+        if (maxFileSize case final value?) 'max_file_size': value,
+        if (maxFiles case final value?) 'max_files': value,
+      };
 }

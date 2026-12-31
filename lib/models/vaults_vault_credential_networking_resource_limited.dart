@@ -8,11 +8,13 @@ part of 'vaults_vault.dart';
 class VaultCredentialNetworkingResourceLimited implements SdkJsonModel {
   /// The type of the object. Always `limited`.
   final VaultCredentialNetworkingResourceLimitedType type;
+
   /// The 1 to 16 distinct allowed hostnames or IPv4 addresses, normalized to lowercase. Entries contain no scheme,
   /// path, port, or wildcard. IPv6 addresses are not supported.
   final List<String> allowedHosts;
 
-  const VaultCredentialNetworkingResourceLimited({required this.type, required this.allowedHosts});
+  const VaultCredentialNetworkingResourceLimited(
+      {required this.type, required this.allowedHosts});
 
   VaultCredentialNetworkingResourceLimited Function({
     VaultCredentialNetworkingResourceLimitedType type,
@@ -22,26 +24,39 @@ class VaultCredentialNetworkingResourceLimited implements SdkJsonModel {
   VaultCredentialNetworkingResourceLimited _copyWith({
     Object? type = sdkOmittedValue,
     Object? allowedHosts = sdkOmittedValue,
-  }) => VaultCredentialNetworkingResourceLimited(
-    type: identical(type, sdkOmittedValue) ? this.type : type as VaultCredentialNetworkingResourceLimitedType,
-    allowedHosts: identical(allowedHosts, sdkOmittedValue) ? this.allowedHosts : allowedHosts as List<String>,
-  );
+  }) =>
+      VaultCredentialNetworkingResourceLimited(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as VaultCredentialNetworkingResourceLimitedType,
+        allowedHosts: identical(allowedHosts, sdkOmittedValue)
+            ? this.allowedHosts
+            : allowedHosts as List<String>,
+      );
 
-  factory VaultCredentialNetworkingResourceLimited.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(VaultCredentialNetworkingResourceLimited(
-    type: sdkRequired<VaultCredentialNetworkingResourceLimitedType>(
-      json['type'] != null ? VaultCredentialNetworkingResourceLimitedType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    allowedHosts: sdkRequired<List<String>>(
-      (json['allowed_hosts'] as List?)?.map((e) => e as String).toList(),
-      'allowed_hosts',
-    ),
-  ), json);
+  factory VaultCredentialNetworkingResourceLimited.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          VaultCredentialNetworkingResourceLimited(
+            type: sdkRequired<VaultCredentialNetworkingResourceLimitedType>(
+              json['type'] != null
+                  ? VaultCredentialNetworkingResourceLimitedType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            allowedHosts: sdkRequired<List<String>>(
+              (json['allowed_hosts'] as List?)
+                  ?.map((e) => e as String)
+                  .toList(),
+              'allowed_hosts',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'allowed_hosts': allowedHosts,
-  };
+        'type': type.toJson(),
+        'allowed_hosts': allowedHosts,
+      };
 }

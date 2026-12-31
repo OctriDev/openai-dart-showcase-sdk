@@ -26,24 +26,28 @@ Future<RoleListResource> listProjectUserRoleAssignments(ClientConfig config,
     validateRange('limit', limit, min: 0, max: 1000);
   }
 
-  return (await sdkRequest<RoleListResource>('GET',
+  return (await sdkRequest<RoleListResource>(
+          'GET',
           '/projects/${SdkUtils.pathSegment('project_id', projectId)}/users'
-'/${SdkUtils.pathSegment('user_id', userId)}/roles',
+              '/${SdkUtils.pathSegment('user_id', userId)}/roles',
           config: config,
           query: {'limit': limit, 'after': after, 'order': order},
           operationId: 'listProjectUserRoleAssignments',
-          fromJsonRaw: (value) => RoleListResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              RoleListResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Lists the project roles assigned to a user within a project.
 ///
@@ -54,43 +58,38 @@ Future<RoleListResource> listProjectUserRoleAssignments(ClientConfig config,
 ///   response's `next` field to continue listing project roles.
 /// [order] Sort order for the returned project roles.
 Stream<AssignedRoleDetails> listProjectUserRoleAssignmentsPaginated(
-  ClientConfig config,
-  {
-    required String projectId,
-    required String userId,
-    int? limit,
-    String? after,
-    ListProjectUserRoleAssignmentsOrder? order,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in listProjectUserRoleAssignmentsPages(
-      config,
-      projectId: projectId,
-      userId: userId,
-      limit: limit,
-      after: after,
-      order: order,
-      requestOptions: requestOptions,
-    )
-  ) {
+  ClientConfig config, {
+  required String projectId,
+  required String userId,
+  int? limit,
+  String? after,
+  ListProjectUserRoleAssignmentsOrder? order,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in listProjectUserRoleAssignmentsPages(
+    config,
+    projectId: projectId,
+    userId: userId,
+    limit: limit,
+    after: after,
+    order: order,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listProjectUserRoleAssignmentsPaginated], each with the answer it came in.
-Stream<SdkPage<RoleListResource, AssignedRoleDetails>> listProjectUserRoleAssignmentsPages(
-  ClientConfig config,
-  {
-    required String projectId,
-    required String userId,
-    int? limit,
-    String? after,
-    ListProjectUserRoleAssignmentsOrder? order,
-    RequestOptions? requestOptions,
-  }
-) async* {
+Stream<SdkPage<RoleListResource, AssignedRoleDetails>>
+    listProjectUserRoleAssignmentsPages(
+  ClientConfig config, {
+  required String projectId,
+  required String userId,
+  int? limit,
+  String? after,
+  ListProjectUserRoleAssignmentsOrder? order,
+  RequestOptions? requestOptions,
+}) async* {
   var sdkCursor = after;
   while (true) {
     final sdkPage = await listProjectUserRoleAssignments(
@@ -112,7 +111,6 @@ Stream<SdkPage<RoleListResource, AssignedRoleDetails>> listProjectUserRoleAssign
   }
 }
 
-
 /// Assigns a project role to a user within a project.
 ///
 /// [projectId] The ID of the project to update.
@@ -123,23 +121,28 @@ Future<UserRoleAssignment> assignProjectUserRole(ClientConfig config,
     required String userId,
     required String roleId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<UserRoleAssignment>('POST',
+  return (await sdkRequest<UserRoleAssignment>(
+          'POST',
           '/projects/${SdkUtils.pathSegment('project_id', projectId)}/users'
-'/${SdkUtils.pathSegment('user_id', userId)}/roles',
+              '/${SdkUtils.pathSegment('user_id', userId)}/roles',
           config: config,
           body: {'role_id': roleId},
           operationId: 'assignProjectUserRole',
-          fromJsonRaw: (value) => UserRoleAssignment.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              UserRoleAssignment.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Retrieves a project role assigned to a user. Use `project_id`, `user_id`, and `role_id` to identify the role
 /// assignment and its project context.
@@ -154,48 +157,53 @@ Future<AssignedRoleDetails> retrieveProjectUserRole(ClientConfig config,
     required String userId,
     required String roleId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<AssignedRoleDetails>('GET',
+  return (await sdkRequest<AssignedRoleDetails>(
+          'GET',
           '/projects/${SdkUtils.pathSegment('project_id', projectId)}/users'
-'/${SdkUtils.pathSegment('user_id', userId)}/roles'
-'/${SdkUtils.pathSegment('role_id', roleId)}',
+              '/${SdkUtils.pathSegment('user_id', userId)}/roles'
+              '/${SdkUtils.pathSegment('role_id', roleId)}',
           config: config,
           operationId: 'retrieveProjectUserRole',
-          fromJsonRaw: (value) => AssignedRoleDetails.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AssignedRoleDetails.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '403': (value) =>
+            PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Unassigns a project role from a user within a project.
 ///
 /// [projectId] The ID of the project to modify.
 /// [userId] The ID of the user whose project role assignment should be removed.
 /// [roleId] The ID of the project role to remove from the user.
-Future<DeletedRoleAssignmentResource>
-    unassignProjectUserRole(ClientConfig config,
-        {required String projectId,
-        required String userId,
-        required String roleId,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<DeletedRoleAssignmentResource>('DELETE',
+Future<DeletedRoleAssignmentResource> unassignProjectUserRole(
+    ClientConfig config,
+    {required String projectId,
+    required String userId,
+    required String roleId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<DeletedRoleAssignmentResource>(
+          'DELETE',
           '/projects/${SdkUtils.pathSegment('project_id', projectId)}/users'
-'/${SdkUtils.pathSegment('user_id', userId)}/roles'
-'/${SdkUtils.pathSegment('role_id', roleId)}',
+              '/${SdkUtils.pathSegment('user_id', userId)}/roles'
+              '/${SdkUtils.pathSegment('role_id', roleId)}',
           config: config,
           operationId: 'unassignProjectUserRole',
-          fromJsonRaw: (value) => DeletedRoleAssignmentResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => DeletedRoleAssignmentResource.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '403': (value) =>
+            PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

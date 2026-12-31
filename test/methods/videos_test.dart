@@ -5,7 +5,8 @@ import 'dart:convert';
 
 import 'package:octridev_openai/octridev_openai.dart';
 import 'package:octridev_openai/methods/videos.dart' as videos_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -15,9 +16,8 @@ void main() {
       final example = MethodExample('createVideo');
       final actual = await videos_methods.createVideo(
         config,
-        body: CreateVideoBody.createVideoJsonBody(
-          CreateVideoJsonBody.fromJson((example.argument('body') as Map).cast<String, dynamic>())
-        ),
+        body: CreateVideoBody.createVideoJsonBody(CreateVideoJsonBody.fromJson(
+            (example.argument('body') as Map).cast<String, dynamic>())),
       );
       example.expectAnswer(actual);
     });
@@ -29,8 +29,8 @@ void main() {
         () => videos_methods.createVideo(
           config,
           body: CreateVideoBody.createVideoJsonBody(
-            CreateVideoJsonBody.fromJson((example.argument('body') as Map).cast<String, dynamic>())
-          ),
+              CreateVideoJsonBody.fromJson(
+                  (example.argument('body') as Map).cast<String, dynamic>())),
         ),
       );
     });
@@ -41,8 +41,8 @@ void main() {
         config,
         contentType: 'multipart/form-data',
         body: CreateVideoBody.createVideoMultipartBody(
-          CreateVideoMultipartBody.fromJson((example.argument('body') as Map).cast<String, dynamic>())
-        ),
+            CreateVideoMultipartBody.fromJson(
+                (example.argument('body') as Map).cast<String, dynamic>())),
       );
       example.expectAnswer(actual);
     });
@@ -51,19 +51,22 @@ void main() {
       final example = MethodExample('CreateVideoCharacter');
       final actual = await videos_methods.createVideoCharacter(
         config,
-        video: SdkUploadFile(utf8.encode(example.argument('video') as String), filename: 'mock.bin'),
+        video: SdkUploadFile(utf8.encode(example.argument('video') as String),
+            filename: 'mock.bin'),
         name: 'Example Name',
       );
       example.expectAnswer(actual);
     });
 
-    test('createVideoCharacter answers 400 with its declared error body', () async {
+    test('createVideoCharacter answers 400 with its declared error body',
+        () async {
       final example = MethodExample('CreateVideoCharacter', '400');
       await example.expectError(
         400,
         () => videos_methods.createVideoCharacter(
           config,
-          video: SdkUploadFile(utf8.encode(example.argument('video') as String), filename: 'mock.bin'),
+          video: SdkUploadFile(utf8.encode(example.argument('video') as String),
+              filename: 'mock.bin'),
           name: 'Example Name',
         ),
       );
@@ -74,8 +77,10 @@ void main() {
       final actual = await videos_methods.createVideoEdit(
         config,
         body: CreateVideoEditBody.createVideoEditJsonBody(
-          CreateVideoEditJsonBody.fromJson({'video': {'id': 'video_123'}, 'prompt': 'x'})
-        ),
+            CreateVideoEditJsonBody.fromJson({
+          'video': {'id': 'video_123'},
+          'prompt': 'x'
+        })),
       );
       example.expectAnswer(actual);
     });
@@ -87,8 +92,10 @@ void main() {
         () => videos_methods.createVideoEdit(
           config,
           body: CreateVideoEditBody.createVideoEditJsonBody(
-            CreateVideoEditJsonBody.fromJson({'video': {'id': 'video_123'}, 'prompt': 'x'})
-          ),
+              CreateVideoEditJsonBody.fromJson({
+            'video': {'id': 'video_123'},
+            'prompt': 'x'
+          })),
         ),
       );
     });
@@ -99,8 +106,10 @@ void main() {
         config,
         contentType: 'multipart/form-data',
         body: CreateVideoEditBody.createVideoEditMultipartBody(
-          CreateVideoEditMultipartBody.fromJson({'video': {'id': 'video_123'}, 'prompt': 'x'})
-        ),
+            CreateVideoEditMultipartBody.fromJson({
+          'video': {'id': 'video_123'},
+          'prompt': 'x'
+        })),
       );
       example.expectAnswer(actual);
     });
@@ -110,21 +119,28 @@ void main() {
       final actual = await videos_methods.createVideoExtend(
         config,
         body: CreateVideoExtendBody.createVideoExtendJsonBody(
-          CreateVideoExtendJsonBody.fromJson({'video': {'id': 'video_123'}, 'prompt': 'x', 'seconds': '4'})
-        ),
+            CreateVideoExtendJsonBody.fromJson({
+          'video': {'id': 'video_123'},
+          'prompt': 'x',
+          'seconds': '4'
+        })),
       );
       example.expectAnswer(actual);
     });
 
-    test('createVideoExtend answers 400 with its declared error body', () async {
+    test('createVideoExtend answers 400 with its declared error body',
+        () async {
       final example = MethodExample('CreateVideoExtend', '400');
       await example.expectError(
         400,
         () => videos_methods.createVideoExtend(
           config,
           body: CreateVideoExtendBody.createVideoExtendJsonBody(
-            CreateVideoExtendJsonBody.fromJson({'video': {'id': 'video_123'}, 'prompt': 'x', 'seconds': '4'})
-          ),
+              CreateVideoExtendJsonBody.fromJson({
+            'video': {'id': 'video_123'},
+            'prompt': 'x',
+            'seconds': '4'
+          })),
         ),
       );
     });
@@ -135,21 +151,28 @@ void main() {
         config,
         contentType: 'multipart/form-data',
         body: CreateVideoExtendBody.createVideoExtendMultipartBody(
-          CreateVideoExtendMultipartBody.fromJson({'video': {'id': 'video_123'}, 'prompt': 'x', 'seconds': '4'})
-        ),
+            CreateVideoExtendMultipartBody.fromJson({
+          'video': {'id': 'video_123'},
+          'prompt': 'x',
+          'seconds': '4'
+        })),
       );
       example.expectAnswer(actual);
     });
 
     test('createVideoRemix', () async {
       final example = MethodExample('CreateVideoRemix');
-      final actual = await videos_methods.createVideoRemix(config, videoId: 'video_123', prompt: 'x');
+      final actual = await videos_methods.createVideoRemix(config,
+          videoId: 'video_123', prompt: 'x');
       example.expectAnswer(actual);
     });
 
     test('createVideoRemix answers 400 with its declared error body', () async {
       final example = MethodExample('CreateVideoRemix', '400');
-      await example.expectError(400, () => videos_methods.createVideoRemix(config, videoId: 'video_123', prompt: 'x'));
+      await example.expectError(
+          400,
+          () => videos_methods.createVideoRemix(config,
+              videoId: 'video_123', prompt: 'x'));
     });
 
     test('createVideoRemix', () async {
@@ -165,35 +188,44 @@ void main() {
 
     test('deleteVideo', () async {
       final example = MethodExample('DeleteVideo');
-      final actual = await videos_methods.deleteVideo(config, videoId: 'video_123');
+      final actual =
+          await videos_methods.deleteVideo(config, videoId: 'video_123');
       example.expectAnswer(actual);
     });
 
     test('deleteVideo answers 400 with its declared error body', () async {
       final example = MethodExample('DeleteVideo', '400');
-      await example.expectError(400, () => videos_methods.deleteVideo(config, videoId: 'video_123'));
+      await example.expectError(
+          400, () => videos_methods.deleteVideo(config, videoId: 'video_123'));
     });
 
     test('getVideo', () async {
       final example = MethodExample('GetVideo');
-      final actual = await videos_methods.getVideo(config, videoId: 'video_123');
+      final actual =
+          await videos_methods.getVideo(config, videoId: 'video_123');
       example.expectAnswer(actual);
     });
 
     test('getVideo answers 400 with its declared error body', () async {
       final example = MethodExample('GetVideo', '400');
-      await example.expectError(400, () => videos_methods.getVideo(config, videoId: 'video_123'));
+      await example.expectError(
+          400, () => videos_methods.getVideo(config, videoId: 'video_123'));
     });
 
     test('getVideoCharacter', () async {
       final example = MethodExample('GetVideoCharacter');
-      final actual = await videos_methods.getVideoCharacter(config, characterId: 'char_123');
+      final actual = await videos_methods.getVideoCharacter(config,
+          characterId: 'char_123');
       example.expectAnswer(actual);
     });
 
-    test('getVideoCharacter answers 400 with its declared error body', () async {
+    test('getVideoCharacter answers 400 with its declared error body',
+        () async {
       final example = MethodExample('GetVideoCharacter', '400');
-      await example.expectError(400, () => videos_methods.getVideoCharacter(config, characterId: 'char_123'));
+      await example.expectError(
+          400,
+          () => videos_methods.getVideoCharacter(config,
+              characterId: 'char_123'));
     });
 
     test('listVideos', () async {
@@ -211,7 +243,8 @@ void main() {
       final example = MethodExample('ListVideos', '400');
       await example.expectError(
         400,
-        () => videos_methods.listVideos(config, limit: 0, order: OrderEnum.fromJson('asc'), after: 'after'),
+        () => videos_methods.listVideos(config,
+            limit: 0, order: OrderEnum.fromJson('asc'), after: 'after'),
       );
     });
 
@@ -224,7 +257,8 @@ void main() {
       expect(actual.length, 26);
     });
 
-    test('retrieveVideoContent answers 400 with its declared error body', () async {
+    test('retrieveVideoContent answers 400 with its declared error body',
+        () async {
       final example = MethodExample('RetrieveVideoContent', '400');
       await example.expectError(
         400,

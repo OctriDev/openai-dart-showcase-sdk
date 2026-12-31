@@ -10,46 +10,60 @@ sealed class PersistedMcpTransportConfigParam extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = PersistedMcpTransportConfigParamHttp.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return PersistedMcpTransportConfigParamHttpModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return PersistedMcpTransportConfigParamHttpModel(value);
+        }
       } catch (_) {}
       try {
         final value = PersistedMcpTransportConfigParamStdio.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return PersistedMcpTransportConfigParamStdioModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return PersistedMcpTransportConfigParamStdioModel(value);
+        }
       } catch (_) {}
     }
     try {
       return PersistedMcpTransportConfigParamHttpModel(
-        PersistedMcpTransportConfigParamHttp.fromJson(json as Map<String, dynamic>)
-      );
+          PersistedMcpTransportConfigParamHttp.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return PersistedMcpTransportConfigParamStdioModel(
-        PersistedMcpTransportConfigParamStdio.fromJson(json as Map<String, dynamic>)
-      );
+          PersistedMcpTransportConfigParamStdio.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"http", "stdio"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"http", "stdio"}.contains(json["type"])) {
       return UnknownPersistedMcpTransportConfigParam(json);
     }
-    throw FormatException("No variant matched for PersistedMcpTransportConfigParam");
+    throw FormatException(
+        "No variant matched for PersistedMcpTransportConfigParam");
   }
 }
 
-final class PersistedMcpTransportConfigParamHttpModel extends PersistedMcpTransportConfigParam {
+final class PersistedMcpTransportConfigParamHttpModel
+    extends PersistedMcpTransportConfigParam {
   final PersistedMcpTransportConfigParamHttp value;
   const PersistedMcpTransportConfigParamHttpModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class PersistedMcpTransportConfigParamStdioModel extends PersistedMcpTransportConfigParam {
+final class PersistedMcpTransportConfigParamStdioModel
+    extends PersistedMcpTransportConfigParam {
   final PersistedMcpTransportConfigParamStdio value;
   const PersistedMcpTransportConfigParamStdioModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [PersistedMcpTransportConfigParam] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownPersistedMcpTransportConfigParam extends PersistedMcpTransportConfigParam {
+final class UnknownPersistedMcpTransportConfigParam
+    extends PersistedMcpTransportConfigParam {
   final Map<String, dynamic> raw;
   const UnknownPersistedMcpTransportConfigParam(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

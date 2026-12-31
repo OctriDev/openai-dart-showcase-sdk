@@ -8,12 +8,16 @@ part of 'audit_logs.dart';
 class ListAuditLogsResponse implements SdkJsonModel {
   /// Required enumerated value serialized in the `object` wire field.
   final ListAuditLogsResponseObject object;
+
   /// Required array value serialized in the `data` wire field.
   final List<AuditLog> data;
+
   /// Optional `string` value serialized in the `first_id` wire field.
   final String? firstId;
+
   /// Optional `string` value serialized in the `last_id` wire field.
   final String? lastId;
+
   /// Required `boolean` value serialized in the `has_more` wire field.
   final bool hasMore;
 
@@ -39,34 +43,53 @@ class ListAuditLogsResponse implements SdkJsonModel {
     Object? firstId = sdkOmittedValue,
     Object? lastId = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
-  }) => ListAuditLogsResponse(
-    object: identical(object, sdkOmittedValue) ? this.object : object as ListAuditLogsResponseObject,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<AuditLog>,
-    firstId: identical(firstId, sdkOmittedValue) ? this.firstId : firstId as String?,
-    lastId: identical(lastId, sdkOmittedValue) ? this.lastId : lastId as String?,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool,
-  );
+  }) =>
+      ListAuditLogsResponse(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as ListAuditLogsResponseObject,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<AuditLog>,
+        firstId: identical(firstId, sdkOmittedValue)
+            ? this.firstId
+            : firstId as String?,
+        lastId: identical(lastId, sdkOmittedValue)
+            ? this.lastId
+            : lastId as String?,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool,
+      );
 
-  factory ListAuditLogsResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ListAuditLogsResponse(
-    object: sdkRequired<ListAuditLogsResponseObject>(
-      json['object'] != null ? ListAuditLogsResponseObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    data: sdkRequired<List<AuditLog>>(
-      (json['data'] as List?)?.map((e) => AuditLog.fromJson(e as Map<String, dynamic>)).toList(),
-      'data',
-    ),
-    firstId: json['first_id'] as String?,
-    lastId: json['last_id'] as String?,
-    hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
-  ), json);
+  factory ListAuditLogsResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListAuditLogsResponse(
+            object: sdkRequired<ListAuditLogsResponseObject>(
+              json['object'] != null
+                  ? ListAuditLogsResponseObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            data: sdkRequired<List<AuditLog>>(
+              (json['data'] as List?)
+                  ?.map((e) => AuditLog.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'data',
+            ),
+            firstId: json['first_id'] as String?,
+            lastId: json['last_id'] as String?,
+            hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'data': data.map((item) => item.toJson()).toList(),
-    if (firstId case final value?) 'first_id': value,
-    if (lastId case final value?) 'last_id': value,
-    'has_more': hasMore,
-  };
+        'object': object.toJson(),
+        'data': data.map((item) => item.toJson()).toList(),
+        if (firstId case final value?) 'first_id': value,
+        if (lastId case final value?) 'last_id': value,
+        'has_more': hasMore,
+      };
 }

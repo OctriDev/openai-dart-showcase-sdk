@@ -13,26 +13,36 @@ part of 'realtime_realtime_server_event.dart';
 /// separate process run on a separate ASR (Automatic Speech Recognition) model.
 /// The transcript may diverge somewhat from the model's interpretation, and
 /// should be treated as a rough guide.
-class RealtimeServerEventConversationItemInputAudioTranscriptionCompleted implements SdkJsonModel {
+class RealtimeServerEventConversationItemInputAudioTranscriptionCompleted
+    implements SdkJsonModel {
   /// The unique ID of the server event.
   final String eventId;
+
   /// The event type, must be
   /// `conversation.item.input_audio_transcription.completed`.
-  final RealtimeServerEventConversationItemInputAudioTranscriptionCompletedType type;
+  final RealtimeServerEventConversationItemInputAudioTranscriptionCompletedType
+      type;
+
   /// The ID of the item containing the audio that is being transcribed.
   final String itemId;
+
   /// The index of the content part containing the audio.
   final int contentIndex;
+
   /// The transcribed text.
   final String transcript;
+
   /// The languages detected in the audio. Returned by `gpt-transcribe`. An empty array indicates that no language could
   /// be reliably detected.
   final List<TranscriptionLanguage>? languages;
+
   /// The log probabilities of the transcription.
   final List<LogProbProperties>? logprobs;
+
   /// Usage statistics for the transcription, this is billed according to the ASR model's pricing rather than the
   /// realtime model's pricing.
-  final RealtimeServerEventConversationItemInputAudioTranscriptionCompletedUsage usage;
+  final RealtimeServerEventConversationItemInputAudioTranscriptionCompletedUsage
+      usage;
 
   const RealtimeServerEventConversationItemInputAudioTranscriptionCompleted({
     required this.eventId,
@@ -47,16 +57,19 @@ class RealtimeServerEventConversationItemInputAudioTranscriptionCompleted implem
 
   RealtimeServerEventConversationItemInputAudioTranscriptionCompleted Function({
     String eventId,
-    RealtimeServerEventConversationItemInputAudioTranscriptionCompletedType type,
+    RealtimeServerEventConversationItemInputAudioTranscriptionCompletedType
+        type,
     String itemId,
     int contentIndex,
     String transcript,
     List<TranscriptionLanguage>? languages,
     List<LogProbProperties>? logprobs,
-    RealtimeServerEventConversationItemInputAudioTranscriptionCompletedUsage usage,
+    RealtimeServerEventConversationItemInputAudioTranscriptionCompletedUsage
+        usage,
   }) get copyWith => _copyWith;
 
-  RealtimeServerEventConversationItemInputAudioTranscriptionCompleted _copyWith({
+  RealtimeServerEventConversationItemInputAudioTranscriptionCompleted
+      _copyWith({
     Object? eventId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? itemId = sdkOmittedValue,
@@ -65,56 +78,91 @@ class RealtimeServerEventConversationItemInputAudioTranscriptionCompleted implem
     Object? languages = sdkOmittedValue,
     Object? logprobs = sdkOmittedValue,
     Object? usage = sdkOmittedValue,
-  }) => RealtimeServerEventConversationItemInputAudioTranscriptionCompleted(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String,
-    type: identical(
-      type,
-      sdkOmittedValue,
-    ) ? this.type : type as RealtimeServerEventConversationItemInputAudioTranscriptionCompletedType,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    contentIndex: identical(contentIndex, sdkOmittedValue) ? this.contentIndex : contentIndex as int,
-    transcript: identical(transcript, sdkOmittedValue) ? this.transcript : transcript as String,
-    languages: identical(languages, sdkOmittedValue) ? this.languages : languages as List<TranscriptionLanguage>?,
-    logprobs: identical(logprobs, sdkOmittedValue) ? this.logprobs : logprobs as List<LogProbProperties>?,
-    usage: identical(
-      usage,
-      sdkOmittedValue,
-    ) ? this.usage : usage as RealtimeServerEventConversationItemInputAudioTranscriptionCompletedUsage,
-  );
+  }) =>
+          RealtimeServerEventConversationItemInputAudioTranscriptionCompleted(
+            eventId: identical(eventId, sdkOmittedValue)
+                ? this.eventId
+                : eventId as String,
+            type: identical(
+              type,
+              sdkOmittedValue,
+            )
+                ? this.type
+                : type
+                    as RealtimeServerEventConversationItemInputAudioTranscriptionCompletedType,
+            itemId: identical(itemId, sdkOmittedValue)
+                ? this.itemId
+                : itemId as String,
+            contentIndex: identical(contentIndex, sdkOmittedValue)
+                ? this.contentIndex
+                : contentIndex as int,
+            transcript: identical(transcript, sdkOmittedValue)
+                ? this.transcript
+                : transcript as String,
+            languages: identical(languages, sdkOmittedValue)
+                ? this.languages
+                : languages as List<TranscriptionLanguage>?,
+            logprobs: identical(logprobs, sdkOmittedValue)
+                ? this.logprobs
+                : logprobs as List<LogProbProperties>?,
+            usage: identical(
+              usage,
+              sdkOmittedValue,
+            )
+                ? this.usage
+                : usage
+                    as RealtimeServerEventConversationItemInputAudioTranscriptionCompletedUsage,
+          );
 
-  factory RealtimeServerEventConversationItemInputAudioTranscriptionCompleted.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeServerEventConversationItemInputAudioTranscriptionCompleted(
-    eventId: sdkRequired<String>(json['event_id'] as String?, 'event_id'),
-    type: sdkRequired<RealtimeServerEventConversationItemInputAudioTranscriptionCompletedType>(
-      json['type'] != null
-        ? RealtimeServerEventConversationItemInputAudioTranscriptionCompletedType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    contentIndex: sdkRequired<int>((json['content_index'] as num?)?.toInt(), 'content_index'),
-    transcript: sdkRequired<String>(json['transcript'] as String?, 'transcript'),
-    languages: (json['languages'] as List?)?.map(
-      (e) => TranscriptionLanguage.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    logprobs: (json['logprobs'] as List?)?.map((e) => LogProbProperties.fromJson(e as Map<String, dynamic>)).toList(),
-    usage: sdkRequired<RealtimeServerEventConversationItemInputAudioTranscriptionCompletedUsage>(
-      json['usage'] != null
-        ? RealtimeServerEventConversationItemInputAudioTranscriptionCompletedUsage.fromJson(json['usage'])
-        : null,
-      'usage',
-    ),
-  ), json);
+  factory RealtimeServerEventConversationItemInputAudioTranscriptionCompleted.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeServerEventConversationItemInputAudioTranscriptionCompleted(
+            eventId:
+                sdkRequired<String>(json['event_id'] as String?, 'event_id'),
+            type: sdkRequired<
+                RealtimeServerEventConversationItemInputAudioTranscriptionCompletedType>(
+              json['type'] != null
+                  ? RealtimeServerEventConversationItemInputAudioTranscriptionCompletedType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            contentIndex: sdkRequired<int>(
+                (json['content_index'] as num?)?.toInt(), 'content_index'),
+            transcript: sdkRequired<String>(
+                json['transcript'] as String?, 'transcript'),
+            languages: (json['languages'] as List?)
+                ?.map((e) =>
+                    TranscriptionLanguage.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            logprobs: (json['logprobs'] as List?)
+                ?.map((e) =>
+                    LogProbProperties.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            usage: sdkRequired<
+                RealtimeServerEventConversationItemInputAudioTranscriptionCompletedUsage>(
+              json['usage'] != null
+                  ? RealtimeServerEventConversationItemInputAudioTranscriptionCompletedUsage
+                      .fromJson(json['usage'])
+                  : null,
+              'usage',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event_id': eventId,
-    'type': type.toJson(),
-    'item_id': itemId,
-    'content_index': contentIndex,
-    'transcript': transcript,
-    if (languages case final value?) 'languages': value.map((item) => item.toJson()).toList(),
-    if (logprobs case final value?) 'logprobs': value.map((item) => item.toJson()).toList(),
-    'usage': usage.toJson(),
-  };
+        'event_id': eventId,
+        'type': type.toJson(),
+        'item_id': itemId,
+        'content_index': contentIndex,
+        'transcript': transcript,
+        if (languages case final value?)
+          'languages': value.map((item) => item.toJson()).toList(),
+        if (logprobs case final value?)
+          'logprobs': value.map((item) => item.toJson()).toList(),
+        'usage': usage.toJson(),
+      };
 }

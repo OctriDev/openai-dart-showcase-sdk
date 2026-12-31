@@ -10,14 +10,18 @@ enum LiveDecisionPredicateQuestionParamType {
 
   static LiveDecisionPredicateQuestionParamType fromJson(String value) {
     switch (value) {
-      case 'predicate': return LiveDecisionPredicateQuestionParamType.predicate;
-      default: throw ArgumentError('Unknown LiveDecisionPredicateQuestionParamType: $value');
+      case 'predicate':
+        return LiveDecisionPredicateQuestionParamType.predicate;
+      default:
+        throw ArgumentError(
+            'Unknown LiveDecisionPredicateQuestionParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveDecisionPredicateQuestionParamType.predicate: return 'predicate';
+      case LiveDecisionPredicateQuestionParamType.predicate:
+        return 'predicate';
     }
   }
 
@@ -31,14 +35,18 @@ enum LiveDecisionScoreQuestionParamType {
 
   static LiveDecisionScoreQuestionParamType fromJson(String value) {
     switch (value) {
-      case 'score': return LiveDecisionScoreQuestionParamType.score;
-      default: throw ArgumentError('Unknown LiveDecisionScoreQuestionParamType: $value');
+      case 'score':
+        return LiveDecisionScoreQuestionParamType.score;
+      default:
+        throw ArgumentError(
+            'Unknown LiveDecisionScoreQuestionParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveDecisionScoreQuestionParamType.score: return 'score';
+      case LiveDecisionScoreQuestionParamType.score:
+        return 'score';
     }
   }
 
@@ -52,14 +60,17 @@ enum LiveDecisionsDelegationParamType {
 
   static LiveDecisionsDelegationParamType fromJson(String value) {
     switch (value) {
-      case 'decisions': return LiveDecisionsDelegationParamType.decisions;
-      default: throw ArgumentError('Unknown LiveDecisionsDelegationParamType: $value');
+      case 'decisions':
+        return LiveDecisionsDelegationParamType.decisions;
+      default:
+        throw ArgumentError('Unknown LiveDecisionsDelegationParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveDecisionsDelegationParamType.decisions: return 'decisions';
+      case LiveDecisionsDelegationParamType.decisions:
+        return 'decisions';
     }
   }
 
@@ -73,14 +84,18 @@ enum LiveDecisionsDelegationParam2Type {
 
   static LiveDecisionsDelegationParam2Type fromJson(String value) {
     switch (value) {
-      case 'decisions': return LiveDecisionsDelegationParam2Type.decisions;
-      default: throw ArgumentError('Unknown LiveDecisionsDelegationParam2Type: $value');
+      case 'decisions':
+        return LiveDecisionsDelegationParam2Type.decisions;
+      default:
+        throw ArgumentError(
+            'Unknown LiveDecisionsDelegationParam2Type: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveDecisionsDelegationParam2Type.decisions: return 'decisions';
+      case LiveDecisionsDelegationParam2Type.decisions:
+        return 'decisions';
     }
   }
 
@@ -94,14 +109,18 @@ enum LiveDecisionsDelegationUpdateParamType {
 
   static LiveDecisionsDelegationUpdateParamType fromJson(String value) {
     switch (value) {
-      case 'decisions': return LiveDecisionsDelegationUpdateParamType.decisions;
-      default: throw ArgumentError('Unknown LiveDecisionsDelegationUpdateParamType: $value');
+      case 'decisions':
+        return LiveDecisionsDelegationUpdateParamType.decisions;
+      default:
+        throw ArgumentError(
+            'Unknown LiveDecisionsDelegationUpdateParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveDecisionsDelegationUpdateParamType.decisions: return 'decisions';
+      case LiveDecisionsDelegationUpdateParamType.decisions:
+        return 'decisions';
     }
   }
 
@@ -111,135 +130,156 @@ enum LiveDecisionsDelegationUpdateParamType {
 
 /// The message role. Always `user`.
 final class LiveDecisionStoredInputItemParamRole {
-
   final String value;
 
   const LiveDecisionStoredInputItemParamRole._(this.value);
 
-  factory LiveDecisionStoredInputItemParamRole.fromJson(String value) => LiveDecisionStoredInputItemParamRole._(value);
+  factory LiveDecisionStoredInputItemParamRole.fromJson(String value) =>
+      LiveDecisionStoredInputItemParamRole._(value);
 
   static const user = LiveDecisionStoredInputItemParamRole._('user');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is LiveDecisionStoredInputItemParamRole && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is LiveDecisionStoredInputItemParamRole && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `type` wire field.
 final class LiveDecisionStoredInputItemParamType {
-
   final String value;
 
   const LiveDecisionStoredInputItemParamType._(this.value);
 
-  factory LiveDecisionStoredInputItemParamType.fromJson(String value) => LiveDecisionStoredInputItemParamType._(value);
+  factory LiveDecisionStoredInputItemParamType.fromJson(String value) =>
+      LiveDecisionStoredInputItemParamType._(value);
 
   static const message = LiveDecisionStoredInputItemParamType._('message');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is LiveDecisionStoredInputItemParamType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is LiveDecisionStoredInputItemParamType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `event_type` wire field.
 final class LiveDecisionTriggerInputParamEventType {
-
   final String value;
 
   const LiveDecisionTriggerInputParamEventType._(this.value);
 
   factory LiveDecisionTriggerInputParamEventType.fromJson(String value) =>
-    LiveDecisionTriggerInputParamEventType._(value);
+      LiveDecisionTriggerInputParamEventType._(value);
 
-  static const sessionInputTranscriptDelta = LiveDecisionTriggerInputParamEventType._('session.input_transcript.delta');
+  static const sessionInputTranscriptDelta =
+      LiveDecisionTriggerInputParamEventType._(
+          'session.input_transcript.delta');
   static const sessionOutputTranscriptDelta =
-    LiveDecisionTriggerInputParamEventType._('session.output_transcript.delta');
+      LiveDecisionTriggerInputParamEventType._(
+          'session.output_transcript.delta');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is LiveDecisionTriggerInputParamEventType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is LiveDecisionTriggerInputParamEventType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `type` wire field.
 final class LiveDecisionTriggerInputParamType {
-
   final String value;
 
   const LiveDecisionTriggerInputParamType._(this.value);
 
-  factory LiveDecisionTriggerInputParamType.fromJson(String value) => LiveDecisionTriggerInputParamType._(value);
+  factory LiveDecisionTriggerInputParamType.fromJson(String value) =>
+      LiveDecisionTriggerInputParamType._(value);
 
   static const decisions = LiveDecisionTriggerInputParamType._('decisions');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is LiveDecisionTriggerInputParamType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is LiveDecisionTriggerInputParamType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `event_type` wire field.
 final class LiveDecisionTriggerInputParam2EventType {
-
   final String value;
 
   const LiveDecisionTriggerInputParam2EventType._(this.value);
 
   factory LiveDecisionTriggerInputParam2EventType.fromJson(String value) =>
-    LiveDecisionTriggerInputParam2EventType._(value);
+      LiveDecisionTriggerInputParam2EventType._(value);
 
   static const sessionInputTranscriptDelta =
-    LiveDecisionTriggerInputParam2EventType._('session.input_transcript.delta');
+      LiveDecisionTriggerInputParam2EventType._(
+          'session.input_transcript.delta');
   static const sessionOutputTranscriptDelta =
-    LiveDecisionTriggerInputParam2EventType._('session.output_transcript.delta');
+      LiveDecisionTriggerInputParam2EventType._(
+          'session.output_transcript.delta');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is LiveDecisionTriggerInputParam2EventType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is LiveDecisionTriggerInputParam2EventType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `type` wire field.
 final class LiveDecisionTriggerInputParam2Type {
-
   final String value;
 
   const LiveDecisionTriggerInputParam2Type._(this.value);
 
-  factory LiveDecisionTriggerInputParam2Type.fromJson(String value) => LiveDecisionTriggerInputParam2Type._(value);
+  factory LiveDecisionTriggerInputParam2Type.fromJson(String value) =>
+      LiveDecisionTriggerInputParam2Type._(value);
 
   static const decisions = LiveDecisionTriggerInputParam2Type._('decisions');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is LiveDecisionTriggerInputParam2Type && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is LiveDecisionTriggerInputParam2Type && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The event type, always `session.delegation.created`.
@@ -248,14 +288,17 @@ enum LiveDelegationCreatedType {
 
   static LiveDelegationCreatedType fromJson(String value) {
     switch (value) {
-      case 'session.delegation.created': return LiveDelegationCreatedType.sessionDelegationCreated;
-      default: throw ArgumentError('Unknown LiveDelegationCreatedType: $value');
+      case 'session.delegation.created':
+        return LiveDelegationCreatedType.sessionDelegationCreated;
+      default:
+        throw ArgumentError('Unknown LiveDelegationCreatedType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveDelegationCreatedType.sessionDelegationCreated: return 'session.delegation.created';
+      case LiveDelegationCreatedType.sessionDelegationCreated:
+        return 'session.delegation.created';
     }
   }
 
@@ -265,12 +308,12 @@ enum LiveDelegationCreatedType {
 
 /// Where the Live model delegated the work: `client`, `responses`, or `decisions`.
 final class LiveDelegationItemTarget {
-
   final String value;
 
   const LiveDelegationItemTarget._(this.value);
 
-  factory LiveDelegationItemTarget.fromJson(String value) => LiveDelegationItemTarget._(value);
+  factory LiveDelegationItemTarget.fromJson(String value) =>
+      LiveDelegationItemTarget._(value);
 
   static const client = LiveDelegationItemTarget._('client');
   static const responses = LiveDelegationItemTarget._('responses');
@@ -278,10 +321,13 @@ final class LiveDelegationItemTarget {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is LiveDelegationItemTarget && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is LiveDelegationItemTarget && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

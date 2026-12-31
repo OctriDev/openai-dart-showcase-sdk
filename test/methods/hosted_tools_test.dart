@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_openai/octridev_openai.dart';
-import 'package:octridev_openai/methods/hosted_tools.dart' as hosted_tools_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_openai/methods/hosted_tools.dart'
+    as hosted_tools_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -11,34 +13,45 @@ void main() {
   groupMethodTests('hosted_tools', (config) {
     test('retrieveProjectHostedToolPermissions', () async {
       final example = MethodExample('retrieveProjectHostedToolPermissions');
-      final actual = await hosted_tools_methods.retrieveProjectHostedToolPermissions(config, projectId: 'project-1');
+      final actual = await hosted_tools_methods
+          .retrieveProjectHostedToolPermissions(config, projectId: 'project-1');
       example.expectAnswer(actual);
     });
 
-    test('retrieveProjectHostedToolPermissions answers 400 with its declared error body', () async {
-      final example = MethodExample('retrieveProjectHostedToolPermissions', '400');
+    test(
+        'retrieveProjectHostedToolPermissions answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('retrieveProjectHostedToolPermissions', '400');
       await example.expectError(
         400,
-        () => hosted_tools_methods.retrieveProjectHostedToolPermissions(config, projectId: 'project-1'),
+        () => hosted_tools_methods.retrieveProjectHostedToolPermissions(config,
+            projectId: 'project-1'),
       );
     });
 
     test('updateProjectHostedToolPermissions', () async {
       final example = MethodExample('updateProjectHostedToolPermissions');
-      final actual = await hosted_tools_methods.updateProjectHostedToolPermissions(
+      final actual =
+          await hosted_tools_methods.updateProjectHostedToolPermissions(
         config,
         projectId: 'project-1',
         fileSearch: HostedToolPermissionUpdate.fromJson({'enabled': false}),
         webSearch: HostedToolPermissionUpdate.fromJson({'enabled': false}),
-        imageGeneration: HostedToolPermissionUpdate.fromJson({'enabled': false}),
+        imageGeneration:
+            HostedToolPermissionUpdate.fromJson({'enabled': false}),
         mcp: HostedToolPermissionUpdate.fromJson({'enabled': false}),
-        codeInterpreter: HostedToolPermissionUpdate.fromJson({'enabled': false}),
+        codeInterpreter:
+            HostedToolPermissionUpdate.fromJson({'enabled': false}),
       );
       example.expectAnswer(actual);
     });
 
-    test('updateProjectHostedToolPermissions answers 400 with its declared error body', () async {
-      final example = MethodExample('updateProjectHostedToolPermissions', '400');
+    test(
+        'updateProjectHostedToolPermissions answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('updateProjectHostedToolPermissions', '400');
       await example.expectError(
         400,
         () => hosted_tools_methods.updateProjectHostedToolPermissions(
@@ -46,9 +59,11 @@ void main() {
           projectId: 'project-1',
           fileSearch: HostedToolPermissionUpdate.fromJson({'enabled': false}),
           webSearch: HostedToolPermissionUpdate.fromJson({'enabled': false}),
-          imageGeneration: HostedToolPermissionUpdate.fromJson({'enabled': false}),
+          imageGeneration:
+              HostedToolPermissionUpdate.fromJson({'enabled': false}),
           mcp: HostedToolPermissionUpdate.fromJson({'enabled': false}),
-          codeInterpreter: HostedToolPermissionUpdate.fromJson({'enabled': false}),
+          codeInterpreter:
+              HostedToolPermissionUpdate.fromJson({'enabled': false}),
         ),
       );
     });

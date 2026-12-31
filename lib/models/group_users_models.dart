@@ -13,32 +13,42 @@ class CreateGroupUserBody implements SdkJsonModel {
 
   CreateGroupUserBody Function({String userId}) get copyWith => _copyWith;
 
-  CreateGroupUserBody _copyWith({Object? userId = sdkOmittedValue}) => CreateGroupUserBody(
-    userId: identical(userId, sdkOmittedValue) ? this.userId : userId as String,
-  );
+  CreateGroupUserBody _copyWith({Object? userId = sdkOmittedValue}) =>
+      CreateGroupUserBody(
+        userId:
+            identical(userId, sdkOmittedValue) ? this.userId : userId as String,
+      );
 
-  factory CreateGroupUserBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateGroupUserBody(
-    userId: sdkRequired<String>(json['user_id'] as String?, 'user_id'),
-  ), json);
+  factory CreateGroupUserBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateGroupUserBody(
+            userId: sdkRequired<String>(json['user_id'] as String?, 'user_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'user_id': userId,
-  };
+        'user_id': userId,
+      };
 }
 
 /// Details about a user returned from an organization group membership lookup.
 class GroupMemberUser implements SdkJsonModel {
   /// Identifier for the user.
   final String id;
+
   /// Display name of the user.
   final String name;
+
   /// Email address of the user, or `null` for users without an email.
   final String? email;
+
   /// URL of the user's profile picture, if available.
   final String? picture;
+
   /// Whether the user is a service account.
   final bool? isServiceAccount;
+
   /// The type of user.
   final GroupMemberUserUserType userType;
 
@@ -67,85 +77,107 @@ class GroupMemberUser implements SdkJsonModel {
     Object? picture = sdkOmittedValue,
     Object? isServiceAccount = sdkOmittedValue,
     Object? userType = sdkOmittedValue,
-  }) => GroupMemberUser(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
-    picture: identical(picture, sdkOmittedValue) ? this.picture : picture as String?,
-    isServiceAccount: identical(isServiceAccount, sdkOmittedValue) ? this.isServiceAccount : isServiceAccount as bool?,
-    userType: identical(userType, sdkOmittedValue) ? this.userType : userType as GroupMemberUserUserType,
-  );
+  }) =>
+      GroupMemberUser(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        email:
+            identical(email, sdkOmittedValue) ? this.email : email as String?,
+        picture: identical(picture, sdkOmittedValue)
+            ? this.picture
+            : picture as String?,
+        isServiceAccount: identical(isServiceAccount, sdkOmittedValue)
+            ? this.isServiceAccount
+            : isServiceAccount as bool?,
+        userType: identical(userType, sdkOmittedValue)
+            ? this.userType
+            : userType as GroupMemberUserUserType,
+      );
 
-  factory GroupMemberUser.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GroupMemberUser(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    email: json['email'] as String?,
-    picture: json['picture'] as String?,
-    isServiceAccount: json['is_service_account'] as bool?,
-    userType: sdkRequired<GroupMemberUserUserType>(
-      json['user_type'] != null ? GroupMemberUserUserType.fromJson(json['user_type'] as String) : null,
-      'user_type',
-    ),
-  ), json);
+  factory GroupMemberUser.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      GroupMemberUser(
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        email: json['email'] as String?,
+        picture: json['picture'] as String?,
+        isServiceAccount: json['is_service_account'] as bool?,
+        userType: sdkRequired<GroupMemberUserUserType>(
+          json['user_type'] != null
+              ? GroupMemberUserUserType.fromJson(json['user_type'] as String)
+              : null,
+          'user_type',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'name': name,
-    'email': email,
-    'picture': picture,
-    'is_service_account': isServiceAccount,
-    'user_type': userType.toJson(),
-  };
+        'id': id,
+        'name': name,
+        'email': email,
+        'picture': picture,
+        'is_service_account': isServiceAccount,
+        'user_type': userType.toJson(),
+      };
 }
 
 /// Represents an individual user returned when inspecting group membership.
 class GroupUser implements SdkJsonModel {
   /// The identifier, which can be referenced in API endpoints
   final String id;
+
   /// The name of the user.
   final String name;
+
   /// The email address of the user.
   final String? email;
 
   const GroupUser({required this.id, required this.name, required this.email});
 
-  GroupUser Function({String id, String name, String? email}) get copyWith => _copyWith;
+  GroupUser Function({String id, String name, String? email}) get copyWith =>
+      _copyWith;
 
   GroupUser _copyWith({
     Object? id = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? email = sdkOmittedValue,
-  }) => GroupUser(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
-  );
+  }) =>
+      GroupUser(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        email:
+            identical(email, sdkOmittedValue) ? this.email : email as String?,
+      );
 
-  factory GroupUser.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GroupUser(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    email: json['email'] as String?,
-  ), json);
+  factory GroupUser.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      GroupUser(
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        email: json['email'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'name': name,
-    'email': email,
-  };
+        'id': id,
+        'name': name,
+        'email': email,
+      };
 }
 
 /// Confirmation payload returned after adding a user to a group.
 class GroupUserAssignment implements SdkJsonModel {
   /// Always `group.user`.
   final GroupUserAssignmentObject object;
+
   /// Identifier of the user that was added.
   final String userId;
+
   /// Identifier of the group the user was added to.
   final String groupId;
 
-  const GroupUserAssignment({required this.object, required this.userId, required this.groupId});
+  const GroupUserAssignment(
+      {required this.object, required this.userId, required this.groupId});
 
   GroupUserAssignment Function({
     GroupUserAssignmentObject object,
@@ -157,96 +189,132 @@ class GroupUserAssignment implements SdkJsonModel {
     Object? object = sdkOmittedValue,
     Object? userId = sdkOmittedValue,
     Object? groupId = sdkOmittedValue,
-  }) => GroupUserAssignment(
-    object: identical(object, sdkOmittedValue) ? this.object : object as GroupUserAssignmentObject,
-    userId: identical(userId, sdkOmittedValue) ? this.userId : userId as String,
-    groupId: identical(groupId, sdkOmittedValue) ? this.groupId : groupId as String,
-  );
+  }) =>
+      GroupUserAssignment(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as GroupUserAssignmentObject,
+        userId:
+            identical(userId, sdkOmittedValue) ? this.userId : userId as String,
+        groupId: identical(groupId, sdkOmittedValue)
+            ? this.groupId
+            : groupId as String,
+      );
 
-  factory GroupUserAssignment.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GroupUserAssignment(
-    object: sdkRequired<GroupUserAssignmentObject>(
-      json['object'] != null ? GroupUserAssignmentObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    userId: sdkRequired<String>(json['user_id'] as String?, 'user_id'),
-    groupId: sdkRequired<String>(json['group_id'] as String?, 'group_id'),
-  ), json);
+  factory GroupUserAssignment.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GroupUserAssignment(
+            object: sdkRequired<GroupUserAssignmentObject>(
+              json['object'] != null
+                  ? GroupUserAssignmentObject.fromJson(json['object'] as String)
+                  : null,
+              'object',
+            ),
+            userId: sdkRequired<String>(json['user_id'] as String?, 'user_id'),
+            groupId:
+                sdkRequired<String>(json['group_id'] as String?, 'group_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'user_id': userId,
-    'group_id': groupId,
-  };
+        'object': object.toJson(),
+        'user_id': userId,
+        'group_id': groupId,
+      };
 }
 
 /// Confirmation payload returned after removing a user from a group.
 class GroupUserDeletedResource implements SdkJsonModel {
   /// Always `group.user.deleted`.
   final GroupUserDeletedResourceObject object;
+
   /// Whether the group membership was removed.
   final bool deleted;
 
   const GroupUserDeletedResource({required this.object, required this.deleted});
 
-  GroupUserDeletedResource Function({GroupUserDeletedResourceObject object, bool deleted}) get copyWith => _copyWith;
+  GroupUserDeletedResource Function(
+      {GroupUserDeletedResourceObject object,
+      bool deleted}) get copyWith => _copyWith;
 
   GroupUserDeletedResource _copyWith({
     Object? object = sdkOmittedValue,
     Object? deleted = sdkOmittedValue,
-  }) => GroupUserDeletedResource(
-    object: identical(object, sdkOmittedValue) ? this.object : object as GroupUserDeletedResourceObject,
-    deleted: identical(deleted, sdkOmittedValue) ? this.deleted : deleted as bool,
-  );
+  }) =>
+      GroupUserDeletedResource(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as GroupUserDeletedResourceObject,
+        deleted: identical(deleted, sdkOmittedValue)
+            ? this.deleted
+            : deleted as bool,
+      );
 
-  factory GroupUserDeletedResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GroupUserDeletedResource(
-    object: sdkRequired<GroupUserDeletedResourceObject>(
-      json['object'] != null ? GroupUserDeletedResourceObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    deleted: sdkRequired<bool>(json['deleted'] as bool?, 'deleted'),
-  ), json);
+  factory GroupUserDeletedResource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GroupUserDeletedResource(
+            object: sdkRequired<GroupUserDeletedResourceObject>(
+              json['object'] != null
+                  ? GroupUserDeletedResourceObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            deleted: sdkRequired<bool>(json['deleted'] as bool?, 'deleted'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'deleted': deleted,
-  };
+        'object': object.toJson(),
+        'deleted': deleted,
+      };
 }
 
 final class ListGroupUsersOrder {
-
   final String value;
 
   const ListGroupUsersOrder._(this.value);
 
-  factory ListGroupUsersOrder.fromJson(String value) => ListGroupUsersOrder._(value);
+  factory ListGroupUsersOrder.fromJson(String value) =>
+      ListGroupUsersOrder._(value);
 
   static const asc = ListGroupUsersOrder._('asc');
   static const desc = ListGroupUsersOrder._('desc');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ListGroupUsersOrder && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ListGroupUsersOrder && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Paginated list of user objects returned when inspecting group membership.
 class UserListResource implements SdkJsonModel {
   /// Always `list`.
   final UserListResourceObject object;
+
   /// Users in the current page.
   final List<GroupUser> data;
+
   /// Whether more users are available when paginating.
   final bool hasMore;
+
   /// Cursor to fetch the next page of results, or `null` when no further users are available.
   final String? next;
 
-  const UserListResource({required this.object, required this.data, required this.hasMore, required this.next});
+  const UserListResource(
+      {required this.object,
+      required this.data,
+      required this.hasMore,
+      required this.next});
 
   UserListResource Function({
     UserListResourceObject object,
@@ -260,31 +328,45 @@ class UserListResource implements SdkJsonModel {
     Object? data = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
     Object? next = sdkOmittedValue,
-  }) => UserListResource(
-    object: identical(object, sdkOmittedValue) ? this.object : object as UserListResourceObject,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<GroupUser>,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool,
-    next: identical(next, sdkOmittedValue) ? this.next : next as String?,
-  );
+  }) =>
+      UserListResource(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as UserListResourceObject,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<GroupUser>,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool,
+        next: identical(next, sdkOmittedValue) ? this.next : next as String?,
+      );
 
-  factory UserListResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(UserListResource(
-    object: sdkRequired<UserListResourceObject>(
-      json['object'] != null ? UserListResourceObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    data: sdkRequired<List<GroupUser>>(
-      (json['data'] as List?)?.map((e) => GroupUser.fromJson(e as Map<String, dynamic>)).toList(),
-      'data',
-    ),
-    hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
-    next: json['next'] as String?,
-  ), json);
+  factory UserListResource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UserListResource(
+            object: sdkRequired<UserListResourceObject>(
+              json['object'] != null
+                  ? UserListResourceObject.fromJson(json['object'] as String)
+                  : null,
+              'object',
+            ),
+            data: sdkRequired<List<GroupUser>>(
+              (json['data'] as List?)
+                  ?.map((e) => GroupUser.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'data',
+            ),
+            hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
+            next: json['next'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'data': data.map((item) => item.toJson()).toList(),
-    'has_more': hasMore,
-    'next': next,
-  };
+        'object': object.toJson(),
+        'data': data.map((item) => item.toJson()).toList(),
+        'has_more': hasMore,
+        'next': next,
+      };
 }

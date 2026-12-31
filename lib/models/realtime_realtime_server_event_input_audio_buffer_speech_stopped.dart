@@ -10,12 +10,15 @@ part of 'realtime_realtime_server_event.dart';
 class RealtimeServerEventInputAudioBufferSpeechStopped implements SdkJsonModel {
   /// The unique ID of the server event.
   final String eventId;
+
   /// The event type, must be `input_audio_buffer.speech_stopped`.
   final RealtimeServerEventInputAudioBufferSpeechStoppedType type;
+
   /// Milliseconds since the session started when speech stopped. This will
   /// correspond to the end of audio sent to the model, and thus includes the
   /// `min_silence_duration_ms` configured in the Session.
   final int audioEndMs;
+
   /// The ID of the user message item that will be created.
   final String itemId;
 
@@ -38,31 +41,46 @@ class RealtimeServerEventInputAudioBufferSpeechStopped implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? audioEndMs = sdkOmittedValue,
     Object? itemId = sdkOmittedValue,
-  }) => RealtimeServerEventInputAudioBufferSpeechStopped(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RealtimeServerEventInputAudioBufferSpeechStoppedType,
-    audioEndMs: identical(audioEndMs, sdkOmittedValue) ? this.audioEndMs : audioEndMs as int,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-  );
+  }) =>
+      RealtimeServerEventInputAudioBufferSpeechStopped(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RealtimeServerEventInputAudioBufferSpeechStoppedType,
+        audioEndMs: identical(audioEndMs, sdkOmittedValue)
+            ? this.audioEndMs
+            : audioEndMs as int,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+      );
 
-  factory RealtimeServerEventInputAudioBufferSpeechStopped.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeServerEventInputAudioBufferSpeechStopped(
-    eventId: sdkRequired<String>(json['event_id'] as String?, 'event_id'),
-    type: sdkRequired<RealtimeServerEventInputAudioBufferSpeechStoppedType>(
-      json['type'] != null
-        ? RealtimeServerEventInputAudioBufferSpeechStoppedType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    audioEndMs: sdkRequired<int>((json['audio_end_ms'] as num?)?.toInt(), 'audio_end_ms'),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-  ), json);
+  factory RealtimeServerEventInputAudioBufferSpeechStopped.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeServerEventInputAudioBufferSpeechStopped(
+            eventId:
+                sdkRequired<String>(json['event_id'] as String?, 'event_id'),
+            type: sdkRequired<
+                RealtimeServerEventInputAudioBufferSpeechStoppedType>(
+              json['type'] != null
+                  ? RealtimeServerEventInputAudioBufferSpeechStoppedType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            audioEndMs: sdkRequired<int>(
+                (json['audio_end_ms'] as num?)?.toInt(), 'audio_end_ms'),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event_id': eventId,
-    'type': type.toJson(),
-    'audio_end_ms': audioEndMs,
-    'item_id': itemId,
-  };
+        'event_id': eventId,
+        'type': type.toJson(),
+        'audio_end_ms': audioEndMs,
+        'item_id': itemId,
+      };
 }

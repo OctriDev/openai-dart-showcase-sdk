@@ -7,10 +7,12 @@ part of 'assistants_run.dart';
 /// Occurs when a [run step](https://developers.openai.com/api/docs/assistants/migration) is created.
 class RunStepStreamEventThreadRunStepCreated implements SdkJsonModel {
   final RunStepStreamEventThreadRunStepCreatedEvent event;
+
   /// Represents a step in execution of a run.
   final RunStepObject data;
 
-  const RunStepStreamEventThreadRunStepCreated({required this.event, required this.data});
+  const RunStepStreamEventThreadRunStepCreated(
+      {required this.event, required this.data});
 
   RunStepStreamEventThreadRunStepCreated Function({
     RunStepStreamEventThreadRunStepCreatedEvent event,
@@ -20,38 +22,53 @@ class RunStepStreamEventThreadRunStepCreated implements SdkJsonModel {
   RunStepStreamEventThreadRunStepCreated _copyWith({
     Object? event = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => RunStepStreamEventThreadRunStepCreated(
-    event: identical(event, sdkOmittedValue) ? this.event : event as RunStepStreamEventThreadRunStepCreatedEvent,
-    data: identical(data, sdkOmittedValue) ? this.data : data as RunStepObject,
-  );
+  }) =>
+      RunStepStreamEventThreadRunStepCreated(
+        event: identical(event, sdkOmittedValue)
+            ? this.event
+            : event as RunStepStreamEventThreadRunStepCreatedEvent,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as RunStepObject,
+      );
 
-  factory RunStepStreamEventThreadRunStepCreated.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RunStepStreamEventThreadRunStepCreated(
-    event: sdkRequired<RunStepStreamEventThreadRunStepCreatedEvent>(
-      json['event'] != null ? RunStepStreamEventThreadRunStepCreatedEvent.fromJson(json['event'] as String) : null,
-      'event',
-    ),
-    data: sdkRequired<RunStepObject>(
-      json['data'] != null ? RunStepObject.fromJson(json['data'] as Map<String, dynamic>) : null,
-      'data',
-    ),
-  ), json);
+  factory RunStepStreamEventThreadRunStepCreated.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RunStepStreamEventThreadRunStepCreated(
+            event: sdkRequired<RunStepStreamEventThreadRunStepCreatedEvent>(
+              json['event'] != null
+                  ? RunStepStreamEventThreadRunStepCreatedEvent.fromJson(
+                      json['event'] as String)
+                  : null,
+              'event',
+            ),
+            data: sdkRequired<RunStepObject>(
+              json['data'] != null
+                  ? RunStepObject.fromJson(json['data'] as Map<String, dynamic>)
+                  : null,
+              'data',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event': event.toJson(),
-    'data': data.toJson(),
-  };
+        'event': event.toJson(),
+        'data': data.toJson(),
+      };
 }
 
 /// Occurs when a [run step](https://developers.openai.com/api/docs/assistants/migration) moves to an `in_progress`
 /// state.
 class RunStepStreamEventThreadRunStepInProgress implements SdkJsonModel {
   final RunStepStreamEventThreadRunStepInProgressEvent event;
+
   /// Represents a step in execution of a run.
   final RunStepObject data;
 
-  const RunStepStreamEventThreadRunStepInProgress({required this.event, required this.data});
+  const RunStepStreamEventThreadRunStepInProgress(
+      {required this.event, required this.data});
 
   RunStepStreamEventThreadRunStepInProgress Function({
     RunStepStreamEventThreadRunStepInProgressEvent event,
@@ -61,37 +78,52 @@ class RunStepStreamEventThreadRunStepInProgress implements SdkJsonModel {
   RunStepStreamEventThreadRunStepInProgress _copyWith({
     Object? event = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => RunStepStreamEventThreadRunStepInProgress(
-    event: identical(event, sdkOmittedValue) ? this.event : event as RunStepStreamEventThreadRunStepInProgressEvent,
-    data: identical(data, sdkOmittedValue) ? this.data : data as RunStepObject,
-  );
+  }) =>
+      RunStepStreamEventThreadRunStepInProgress(
+        event: identical(event, sdkOmittedValue)
+            ? this.event
+            : event as RunStepStreamEventThreadRunStepInProgressEvent,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as RunStepObject,
+      );
 
-  factory RunStepStreamEventThreadRunStepInProgress.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RunStepStreamEventThreadRunStepInProgress(
-    event: sdkRequired<RunStepStreamEventThreadRunStepInProgressEvent>(
-      json['event'] != null ? RunStepStreamEventThreadRunStepInProgressEvent.fromJson(json['event'] as String) : null,
-      'event',
-    ),
-    data: sdkRequired<RunStepObject>(
-      json['data'] != null ? RunStepObject.fromJson(json['data'] as Map<String, dynamic>) : null,
-      'data',
-    ),
-  ), json);
+  factory RunStepStreamEventThreadRunStepInProgress.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RunStepStreamEventThreadRunStepInProgress(
+            event: sdkRequired<RunStepStreamEventThreadRunStepInProgressEvent>(
+              json['event'] != null
+                  ? RunStepStreamEventThreadRunStepInProgressEvent.fromJson(
+                      json['event'] as String)
+                  : null,
+              'event',
+            ),
+            data: sdkRequired<RunStepObject>(
+              json['data'] != null
+                  ? RunStepObject.fromJson(json['data'] as Map<String, dynamic>)
+                  : null,
+              'data',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event': event.toJson(),
-    'data': data.toJson(),
-  };
+        'event': event.toJson(),
+        'data': data.toJson(),
+      };
 }
 
 /// Occurs when parts of a [run step](https://developers.openai.com/api/docs/assistants/migration) are being streamed.
 class RunStepStreamEventThreadRunStepDelta implements SdkJsonModel {
   final RunStepStreamEventThreadRunStepDeltaEvent event;
+
   /// Represents a run step delta i.e. any changed fields on a run step during streaming.
   final RunStepDeltaObject data;
 
-  const RunStepStreamEventThreadRunStepDelta({required this.event, required this.data});
+  const RunStepStreamEventThreadRunStepDelta(
+      {required this.event, required this.data});
 
   RunStepStreamEventThreadRunStepDelta Function({
     RunStepStreamEventThreadRunStepDeltaEvent event,
@@ -101,37 +133,53 @@ class RunStepStreamEventThreadRunStepDelta implements SdkJsonModel {
   RunStepStreamEventThreadRunStepDelta _copyWith({
     Object? event = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => RunStepStreamEventThreadRunStepDelta(
-    event: identical(event, sdkOmittedValue) ? this.event : event as RunStepStreamEventThreadRunStepDeltaEvent,
-    data: identical(data, sdkOmittedValue) ? this.data : data as RunStepDeltaObject,
-  );
+  }) =>
+      RunStepStreamEventThreadRunStepDelta(
+        event: identical(event, sdkOmittedValue)
+            ? this.event
+            : event as RunStepStreamEventThreadRunStepDeltaEvent,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as RunStepDeltaObject,
+      );
 
-  factory RunStepStreamEventThreadRunStepDelta.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RunStepStreamEventThreadRunStepDelta(
-    event: sdkRequired<RunStepStreamEventThreadRunStepDeltaEvent>(
-      json['event'] != null ? RunStepStreamEventThreadRunStepDeltaEvent.fromJson(json['event'] as String) : null,
-      'event',
-    ),
-    data: sdkRequired<RunStepDeltaObject>(
-      json['data'] != null ? RunStepDeltaObject.fromJson(json['data'] as Map<String, dynamic>) : null,
-      'data',
-    ),
-  ), json);
+  factory RunStepStreamEventThreadRunStepDelta.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RunStepStreamEventThreadRunStepDelta(
+            event: sdkRequired<RunStepStreamEventThreadRunStepDeltaEvent>(
+              json['event'] != null
+                  ? RunStepStreamEventThreadRunStepDeltaEvent.fromJson(
+                      json['event'] as String)
+                  : null,
+              'event',
+            ),
+            data: sdkRequired<RunStepDeltaObject>(
+              json['data'] != null
+                  ? RunStepDeltaObject.fromJson(
+                      json['data'] as Map<String, dynamic>)
+                  : null,
+              'data',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event': event.toJson(),
-    'data': data.toJson(),
-  };
+        'event': event.toJson(),
+        'data': data.toJson(),
+      };
 }
 
 /// Occurs when a [run step](https://developers.openai.com/api/docs/assistants/migration) is completed.
 class RunStepStreamEventThreadRunStepCompleted implements SdkJsonModel {
   final RunStepStreamEventThreadRunStepCompletedEvent event;
+
   /// Represents a step in execution of a run.
   final RunStepObject data;
 
-  const RunStepStreamEventThreadRunStepCompleted({required this.event, required this.data});
+  const RunStepStreamEventThreadRunStepCompleted(
+      {required this.event, required this.data});
 
   RunStepStreamEventThreadRunStepCompleted Function({
     RunStepStreamEventThreadRunStepCompletedEvent event,
@@ -141,37 +189,52 @@ class RunStepStreamEventThreadRunStepCompleted implements SdkJsonModel {
   RunStepStreamEventThreadRunStepCompleted _copyWith({
     Object? event = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => RunStepStreamEventThreadRunStepCompleted(
-    event: identical(event, sdkOmittedValue) ? this.event : event as RunStepStreamEventThreadRunStepCompletedEvent,
-    data: identical(data, sdkOmittedValue) ? this.data : data as RunStepObject,
-  );
+  }) =>
+      RunStepStreamEventThreadRunStepCompleted(
+        event: identical(event, sdkOmittedValue)
+            ? this.event
+            : event as RunStepStreamEventThreadRunStepCompletedEvent,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as RunStepObject,
+      );
 
-  factory RunStepStreamEventThreadRunStepCompleted.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RunStepStreamEventThreadRunStepCompleted(
-    event: sdkRequired<RunStepStreamEventThreadRunStepCompletedEvent>(
-      json['event'] != null ? RunStepStreamEventThreadRunStepCompletedEvent.fromJson(json['event'] as String) : null,
-      'event',
-    ),
-    data: sdkRequired<RunStepObject>(
-      json['data'] != null ? RunStepObject.fromJson(json['data'] as Map<String, dynamic>) : null,
-      'data',
-    ),
-  ), json);
+  factory RunStepStreamEventThreadRunStepCompleted.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RunStepStreamEventThreadRunStepCompleted(
+            event: sdkRequired<RunStepStreamEventThreadRunStepCompletedEvent>(
+              json['event'] != null
+                  ? RunStepStreamEventThreadRunStepCompletedEvent.fromJson(
+                      json['event'] as String)
+                  : null,
+              'event',
+            ),
+            data: sdkRequired<RunStepObject>(
+              json['data'] != null
+                  ? RunStepObject.fromJson(json['data'] as Map<String, dynamic>)
+                  : null,
+              'data',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event': event.toJson(),
-    'data': data.toJson(),
-  };
+        'event': event.toJson(),
+        'data': data.toJson(),
+      };
 }
 
 /// Occurs when a [run step](https://developers.openai.com/api/docs/assistants/migration) fails.
 class RunStepStreamEventThreadRunStepFailed implements SdkJsonModel {
   final RunStepStreamEventThreadRunStepFailedEvent event;
+
   /// Represents a step in execution of a run.
   final RunStepObject data;
 
-  const RunStepStreamEventThreadRunStepFailed({required this.event, required this.data});
+  const RunStepStreamEventThreadRunStepFailed(
+      {required this.event, required this.data});
 
   RunStepStreamEventThreadRunStepFailed Function({
     RunStepStreamEventThreadRunStepFailedEvent event,
@@ -181,37 +244,52 @@ class RunStepStreamEventThreadRunStepFailed implements SdkJsonModel {
   RunStepStreamEventThreadRunStepFailed _copyWith({
     Object? event = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => RunStepStreamEventThreadRunStepFailed(
-    event: identical(event, sdkOmittedValue) ? this.event : event as RunStepStreamEventThreadRunStepFailedEvent,
-    data: identical(data, sdkOmittedValue) ? this.data : data as RunStepObject,
-  );
+  }) =>
+      RunStepStreamEventThreadRunStepFailed(
+        event: identical(event, sdkOmittedValue)
+            ? this.event
+            : event as RunStepStreamEventThreadRunStepFailedEvent,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as RunStepObject,
+      );
 
-  factory RunStepStreamEventThreadRunStepFailed.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RunStepStreamEventThreadRunStepFailed(
-    event: sdkRequired<RunStepStreamEventThreadRunStepFailedEvent>(
-      json['event'] != null ? RunStepStreamEventThreadRunStepFailedEvent.fromJson(json['event'] as String) : null,
-      'event',
-    ),
-    data: sdkRequired<RunStepObject>(
-      json['data'] != null ? RunStepObject.fromJson(json['data'] as Map<String, dynamic>) : null,
-      'data',
-    ),
-  ), json);
+  factory RunStepStreamEventThreadRunStepFailed.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RunStepStreamEventThreadRunStepFailed(
+            event: sdkRequired<RunStepStreamEventThreadRunStepFailedEvent>(
+              json['event'] != null
+                  ? RunStepStreamEventThreadRunStepFailedEvent.fromJson(
+                      json['event'] as String)
+                  : null,
+              'event',
+            ),
+            data: sdkRequired<RunStepObject>(
+              json['data'] != null
+                  ? RunStepObject.fromJson(json['data'] as Map<String, dynamic>)
+                  : null,
+              'data',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event': event.toJson(),
-    'data': data.toJson(),
-  };
+        'event': event.toJson(),
+        'data': data.toJson(),
+      };
 }
 
 /// Occurs when a [run step](https://developers.openai.com/api/docs/assistants/migration) is cancelled.
 class RunStepStreamEventThreadRunStepCancelled implements SdkJsonModel {
   final RunStepStreamEventThreadRunStepCancelledEvent event;
+
   /// Represents a step in execution of a run.
   final RunStepObject data;
 
-  const RunStepStreamEventThreadRunStepCancelled({required this.event, required this.data});
+  const RunStepStreamEventThreadRunStepCancelled(
+      {required this.event, required this.data});
 
   RunStepStreamEventThreadRunStepCancelled Function({
     RunStepStreamEventThreadRunStepCancelledEvent event,
@@ -221,37 +299,52 @@ class RunStepStreamEventThreadRunStepCancelled implements SdkJsonModel {
   RunStepStreamEventThreadRunStepCancelled _copyWith({
     Object? event = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => RunStepStreamEventThreadRunStepCancelled(
-    event: identical(event, sdkOmittedValue) ? this.event : event as RunStepStreamEventThreadRunStepCancelledEvent,
-    data: identical(data, sdkOmittedValue) ? this.data : data as RunStepObject,
-  );
+  }) =>
+      RunStepStreamEventThreadRunStepCancelled(
+        event: identical(event, sdkOmittedValue)
+            ? this.event
+            : event as RunStepStreamEventThreadRunStepCancelledEvent,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as RunStepObject,
+      );
 
-  factory RunStepStreamEventThreadRunStepCancelled.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RunStepStreamEventThreadRunStepCancelled(
-    event: sdkRequired<RunStepStreamEventThreadRunStepCancelledEvent>(
-      json['event'] != null ? RunStepStreamEventThreadRunStepCancelledEvent.fromJson(json['event'] as String) : null,
-      'event',
-    ),
-    data: sdkRequired<RunStepObject>(
-      json['data'] != null ? RunStepObject.fromJson(json['data'] as Map<String, dynamic>) : null,
-      'data',
-    ),
-  ), json);
+  factory RunStepStreamEventThreadRunStepCancelled.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RunStepStreamEventThreadRunStepCancelled(
+            event: sdkRequired<RunStepStreamEventThreadRunStepCancelledEvent>(
+              json['event'] != null
+                  ? RunStepStreamEventThreadRunStepCancelledEvent.fromJson(
+                      json['event'] as String)
+                  : null,
+              'event',
+            ),
+            data: sdkRequired<RunStepObject>(
+              json['data'] != null
+                  ? RunStepObject.fromJson(json['data'] as Map<String, dynamic>)
+                  : null,
+              'data',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event': event.toJson(),
-    'data': data.toJson(),
-  };
+        'event': event.toJson(),
+        'data': data.toJson(),
+      };
 }
 
 /// Occurs when a [run step](https://developers.openai.com/api/docs/assistants/migration) expires.
 class RunStepStreamEventThreadRunStepExpired implements SdkJsonModel {
   final RunStepStreamEventThreadRunStepExpiredEvent event;
+
   /// Represents a step in execution of a run.
   final RunStepObject data;
 
-  const RunStepStreamEventThreadRunStepExpired({required this.event, required this.data});
+  const RunStepStreamEventThreadRunStepExpired(
+      {required this.event, required this.data});
 
   RunStepStreamEventThreadRunStepExpired Function({
     RunStepStreamEventThreadRunStepExpiredEvent event,
@@ -261,28 +354,41 @@ class RunStepStreamEventThreadRunStepExpired implements SdkJsonModel {
   RunStepStreamEventThreadRunStepExpired _copyWith({
     Object? event = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => RunStepStreamEventThreadRunStepExpired(
-    event: identical(event, sdkOmittedValue) ? this.event : event as RunStepStreamEventThreadRunStepExpiredEvent,
-    data: identical(data, sdkOmittedValue) ? this.data : data as RunStepObject,
-  );
+  }) =>
+      RunStepStreamEventThreadRunStepExpired(
+        event: identical(event, sdkOmittedValue)
+            ? this.event
+            : event as RunStepStreamEventThreadRunStepExpiredEvent,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as RunStepObject,
+      );
 
-  factory RunStepStreamEventThreadRunStepExpired.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RunStepStreamEventThreadRunStepExpired(
-    event: sdkRequired<RunStepStreamEventThreadRunStepExpiredEvent>(
-      json['event'] != null ? RunStepStreamEventThreadRunStepExpiredEvent.fromJson(json['event'] as String) : null,
-      'event',
-    ),
-    data: sdkRequired<RunStepObject>(
-      json['data'] != null ? RunStepObject.fromJson(json['data'] as Map<String, dynamic>) : null,
-      'data',
-    ),
-  ), json);
+  factory RunStepStreamEventThreadRunStepExpired.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RunStepStreamEventThreadRunStepExpired(
+            event: sdkRequired<RunStepStreamEventThreadRunStepExpiredEvent>(
+              json['event'] != null
+                  ? RunStepStreamEventThreadRunStepExpiredEvent.fromJson(
+                      json['event'] as String)
+                  : null,
+              'event',
+            ),
+            data: sdkRequired<RunStepObject>(
+              json['data'] != null
+                  ? RunStepObject.fromJson(json['data'] as Map<String, dynamic>)
+                  : null,
+              'data',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event': event.toJson(),
-    'data': data.toJson(),
-  };
+        'event': event.toJson(),
+        'data': data.toJson(),
+      };
 }
 
 sealed class RunStepStreamEvent extends SdkUnion {
@@ -291,65 +397,81 @@ sealed class RunStepStreamEvent extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = RunStepStreamEventThreadRunStepCreated.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RunStepStreamEventThreadCreated(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RunStepStreamEventThreadCreated(value);
+        }
       } catch (_) {}
       try {
         final value = RunStepStreamEventThreadRunStepInProgress.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RunStepStreamEventThreadInProgress(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RunStepStreamEventThreadInProgress(value);
+        }
       } catch (_) {}
       try {
         final value = RunStepStreamEventThreadRunStepDelta.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RunStepStreamEventThreadDelta(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RunStepStreamEventThreadDelta(value);
+        }
       } catch (_) {}
       try {
         final value = RunStepStreamEventThreadRunStepCompleted.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RunStepStreamEventThreadCompleted(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RunStepStreamEventThreadCompleted(value);
+        }
       } catch (_) {}
       try {
         final value = RunStepStreamEventThreadRunStepFailed.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RunStepStreamEventThreadFailed(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RunStepStreamEventThreadFailed(value);
+        }
       } catch (_) {}
       try {
         final value = RunStepStreamEventThreadRunStepCancelled.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RunStepStreamEventThreadCancelled(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RunStepStreamEventThreadCancelled(value);
+        }
       } catch (_) {}
       try {
         final value = RunStepStreamEventThreadRunStepExpired.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RunStepStreamEventThreadExpired(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RunStepStreamEventThreadExpired(value);
+        }
       } catch (_) {}
     }
     try {
       return RunStepStreamEventThreadCreated(
-        RunStepStreamEventThreadRunStepCreated.fromJson(json as Map<String, dynamic>)
-      );
+          RunStepStreamEventThreadRunStepCreated.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return RunStepStreamEventThreadInProgress(
-        RunStepStreamEventThreadRunStepInProgress.fromJson(json as Map<String, dynamic>)
-      );
+          RunStepStreamEventThreadRunStepInProgress.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return RunStepStreamEventThreadDelta(RunStepStreamEventThreadRunStepDelta.fromJson(json as Map<String, dynamic>));
+      return RunStepStreamEventThreadDelta(
+          RunStepStreamEventThreadRunStepDelta.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return RunStepStreamEventThreadCompleted(
-        RunStepStreamEventThreadRunStepCompleted.fromJson(json as Map<String, dynamic>)
-      );
+          RunStepStreamEventThreadRunStepCompleted.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return RunStepStreamEventThreadFailed(
-        RunStepStreamEventThreadRunStepFailed.fromJson(json as Map<String, dynamic>)
-      );
+          RunStepStreamEventThreadRunStepFailed.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return RunStepStreamEventThreadCancelled(
-        RunStepStreamEventThreadRunStepCancelled.fromJson(json as Map<String, dynamic>)
-      );
+          RunStepStreamEventThreadRunStepCancelled.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return RunStepStreamEventThreadExpired(
-        RunStepStreamEventThreadRunStepExpired.fromJson(json as Map<String, dynamic>)
-      );
+          RunStepStreamEventThreadRunStepExpired.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     throw FormatException("No variant matched for RunStepStreamEvent");
   }
@@ -358,41 +480,48 @@ sealed class RunStepStreamEvent extends SdkUnion {
 final class RunStepStreamEventThreadCreated extends RunStepStreamEvent {
   final RunStepStreamEventThreadRunStepCreated value;
   const RunStepStreamEventThreadCreated(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RunStepStreamEventThreadInProgress extends RunStepStreamEvent {
   final RunStepStreamEventThreadRunStepInProgress value;
   const RunStepStreamEventThreadInProgress(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RunStepStreamEventThreadDelta extends RunStepStreamEvent {
   final RunStepStreamEventThreadRunStepDelta value;
   const RunStepStreamEventThreadDelta(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RunStepStreamEventThreadCompleted extends RunStepStreamEvent {
   final RunStepStreamEventThreadRunStepCompleted value;
   const RunStepStreamEventThreadCompleted(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RunStepStreamEventThreadFailed extends RunStepStreamEvent {
   final RunStepStreamEventThreadRunStepFailed value;
   const RunStepStreamEventThreadFailed(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RunStepStreamEventThreadCancelled extends RunStepStreamEvent {
   final RunStepStreamEventThreadRunStepCancelled value;
   const RunStepStreamEventThreadCancelled(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RunStepStreamEventThreadExpired extends RunStepStreamEvent {
   final RunStepStreamEventThreadRunStepExpired value;
   const RunStepStreamEventThreadExpired(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

@@ -8,10 +8,12 @@ part of 'live_live_session.dart';
 class LiveSessionAudioFormatPCMParam implements SdkJsonModel {
   /// The audio encoding. Always `audio/pcm`.
   final LiveSessionAudioFormatPCMParamType type;
+
   /// Audio sample rate in hertz. Live WebSocket PCM audio supports 16000 or 24000 Hz.
   final LiveSessionAudioFormatPCMParamRate rate;
 
-  const LiveSessionAudioFormatPCMParam({required this.type, required this.rate});
+  const LiveSessionAudioFormatPCMParam(
+      {required this.type, required this.rate});
 
   LiveSessionAudioFormatPCMParam Function({
     LiveSessionAudioFormatPCMParamType type,
@@ -21,26 +23,39 @@ class LiveSessionAudioFormatPCMParam implements SdkJsonModel {
   LiveSessionAudioFormatPCMParam _copyWith({
     Object? type = sdkOmittedValue,
     Object? rate = sdkOmittedValue,
-  }) => LiveSessionAudioFormatPCMParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveSessionAudioFormatPCMParamType,
-    rate: identical(rate, sdkOmittedValue) ? this.rate : rate as LiveSessionAudioFormatPCMParamRate,
-  );
+  }) =>
+      LiveSessionAudioFormatPCMParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveSessionAudioFormatPCMParamType,
+        rate: identical(rate, sdkOmittedValue)
+            ? this.rate
+            : rate as LiveSessionAudioFormatPCMParamRate,
+      );
 
   factory LiveSessionAudioFormatPCMParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(LiveSessionAudioFormatPCMParam(
-    type: sdkRequired<LiveSessionAudioFormatPCMParamType>(
-      json['type'] != null ? LiveSessionAudioFormatPCMParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    rate: sdkRequired<LiveSessionAudioFormatPCMParamRate>(
-      json['rate'] != null ? LiveSessionAudioFormatPCMParamRate.fromJson((json['rate'] as num).toInt()) : null,
-      'rate',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          LiveSessionAudioFormatPCMParam(
+            type: sdkRequired<LiveSessionAudioFormatPCMParamType>(
+              json['type'] != null
+                  ? LiveSessionAudioFormatPCMParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            rate: sdkRequired<LiveSessionAudioFormatPCMParamRate>(
+              json['rate'] != null
+                  ? LiveSessionAudioFormatPCMParamRate.fromJson(
+                      (json['rate'] as num).toInt())
+                  : null,
+              'rate',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'rate': rate.toJson(),
-  };
+        'type': type.toJson(),
+        'rate': rate.toJson(),
+      };
 }

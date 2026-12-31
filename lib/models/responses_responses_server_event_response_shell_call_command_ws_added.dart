@@ -5,17 +5,23 @@ part of 'responses_responses.dart';
 
 // responses_responses domain models
 /// A streaming event that indicated a shell command was added to a tool call.
-class ResponsesServerEventResponseShellCallCommandWsAdded implements SdkJsonModel {
+class ResponsesServerEventResponseShellCallCommandWsAdded
+    implements SdkJsonModel {
   /// The type of the event, always `response.shell_call_command.added`.
   final ResponseShellCallCommandAddedStreamingEventType type;
+
   /// The sequence number of the event that was emitted.
   final int sequenceNumber;
+
   /// The index of the output item that was updated.
   final int outputIndex;
+
   /// The index of the shell command that was added.
   final int commandIndex;
+
   /// The shell command that was added.
   final String command;
+
   /// The WebSocket lane that emitted this event. This field is present
   /// when the originating `response.create` event supplied a
   /// `stream_id`.
@@ -46,53 +52,82 @@ class ResponsesServerEventResponseShellCallCommandWsAdded implements SdkJsonMode
     Object? commandIndex = sdkOmittedValue,
     Object? command = sdkOmittedValue,
     Object? streamId = sdkOmittedValue,
-  }) => ResponsesServerEventResponseShellCallCommandWsAdded(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseShellCallCommandAddedStreamingEventType,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    commandIndex: identical(commandIndex, sdkOmittedValue) ? this.commandIndex : commandIndex as int,
-    command: identical(command, sdkOmittedValue) ? this.command : command as String,
-    streamId: identical(streamId, sdkOmittedValue) ? this.streamId : streamId as String?,
-  );
+  }) =>
+      ResponsesServerEventResponseShellCallCommandWsAdded(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseShellCallCommandAddedStreamingEventType,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        commandIndex: identical(commandIndex, sdkOmittedValue)
+            ? this.commandIndex
+            : commandIndex as int,
+        command: identical(command, sdkOmittedValue)
+            ? this.command
+            : command as String,
+        streamId: identical(streamId, sdkOmittedValue)
+            ? this.streamId
+            : streamId as String?,
+      );
 
-  factory ResponsesServerEventResponseShellCallCommandWsAdded.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponsesServerEventResponseShellCallCommandWsAdded(
-    type: sdkRequired<ResponseShellCallCommandAddedStreamingEventType>(
-      json['type'] != null ? ResponseShellCallCommandAddedStreamingEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    commandIndex: sdkRequired<int>((json['command_index'] as num?)?.toInt(), 'command_index'),
-    command: sdkRequired<String>(json['command'] as String?, 'command'),
-    streamId: json['stream_id'] as String?,
-  ), json);
+  factory ResponsesServerEventResponseShellCallCommandWsAdded.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponsesServerEventResponseShellCallCommandWsAdded(
+            type: sdkRequired<ResponseShellCallCommandAddedStreamingEventType>(
+              json['type'] != null
+                  ? ResponseShellCallCommandAddedStreamingEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            commandIndex: sdkRequired<int>(
+                (json['command_index'] as num?)?.toInt(), 'command_index'),
+            command: sdkRequired<String>(json['command'] as String?, 'command'),
+            streamId: json['stream_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'sequence_number': sequenceNumber,
-    'output_index': outputIndex,
-    'command_index': commandIndex,
-    'command': command,
-    if (streamId case final value?) 'stream_id': value,
-  };
+        'type': type.toJson(),
+        'sequence_number': sequenceNumber,
+        'output_index': outputIndex,
+        'command_index': commandIndex,
+        'command': command,
+        if (streamId case final value?) 'stream_id': value,
+      };
 }
 
 /// A streaming event that indicated a shell command was incrementally updated.
-class ResponsesServerEventResponseShellCallCommandWsDelta implements SdkJsonModel {
+class ResponsesServerEventResponseShellCallCommandWsDelta
+    implements SdkJsonModel {
   /// The type of the event, always `response.shell_call_command.delta`.
   final ResponseShellCallCommandDeltaStreamingEventType type;
+
   /// The sequence number of the event that was emitted.
   final int sequenceNumber;
+
   /// The index of the output item that was updated.
   final int outputIndex;
+
   /// The index of the shell command that was updated.
   final int commandIndex;
+
   /// The shell command delta that was appended.
   final String delta;
+
   /// An obfuscation string that was added to pad the event payload.
   final String? obfuscation;
+
   /// The WebSocket lane that emitted this event. This field is present
   /// when the originating `response.create` event supplied a
   /// `stream_id`.
@@ -126,54 +161,82 @@ class ResponsesServerEventResponseShellCallCommandWsDelta implements SdkJsonMode
     Object? delta = sdkOmittedValue,
     Object? obfuscation = sdkOmittedValue,
     Object? streamId = sdkOmittedValue,
-  }) => ResponsesServerEventResponseShellCallCommandWsDelta(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseShellCallCommandDeltaStreamingEventType,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    commandIndex: identical(commandIndex, sdkOmittedValue) ? this.commandIndex : commandIndex as int,
-    delta: identical(delta, sdkOmittedValue) ? this.delta : delta as String,
-    obfuscation: identical(obfuscation, sdkOmittedValue) ? this.obfuscation : obfuscation as String?,
-    streamId: identical(streamId, sdkOmittedValue) ? this.streamId : streamId as String?,
-  );
+  }) =>
+      ResponsesServerEventResponseShellCallCommandWsDelta(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseShellCallCommandDeltaStreamingEventType,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        commandIndex: identical(commandIndex, sdkOmittedValue)
+            ? this.commandIndex
+            : commandIndex as int,
+        delta: identical(delta, sdkOmittedValue) ? this.delta : delta as String,
+        obfuscation: identical(obfuscation, sdkOmittedValue)
+            ? this.obfuscation
+            : obfuscation as String?,
+        streamId: identical(streamId, sdkOmittedValue)
+            ? this.streamId
+            : streamId as String?,
+      );
 
-  factory ResponsesServerEventResponseShellCallCommandWsDelta.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponsesServerEventResponseShellCallCommandWsDelta(
-    type: sdkRequired<ResponseShellCallCommandDeltaStreamingEventType>(
-      json['type'] != null ? ResponseShellCallCommandDeltaStreamingEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    commandIndex: sdkRequired<int>((json['command_index'] as num?)?.toInt(), 'command_index'),
-    delta: sdkRequired<String>(json['delta'] as String?, 'delta'),
-    obfuscation: json['obfuscation'] as String?,
-    streamId: json['stream_id'] as String?,
-  ), json);
+  factory ResponsesServerEventResponseShellCallCommandWsDelta.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponsesServerEventResponseShellCallCommandWsDelta(
+            type: sdkRequired<ResponseShellCallCommandDeltaStreamingEventType>(
+              json['type'] != null
+                  ? ResponseShellCallCommandDeltaStreamingEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            commandIndex: sdkRequired<int>(
+                (json['command_index'] as num?)?.toInt(), 'command_index'),
+            delta: sdkRequired<String>(json['delta'] as String?, 'delta'),
+            obfuscation: json['obfuscation'] as String?,
+            streamId: json['stream_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'sequence_number': sequenceNumber,
-    'output_index': outputIndex,
-    'command_index': commandIndex,
-    'delta': delta,
-    if (obfuscation case final value?) 'obfuscation': value,
-    if (streamId case final value?) 'stream_id': value,
-  };
+        'type': type.toJson(),
+        'sequence_number': sequenceNumber,
+        'output_index': outputIndex,
+        'command_index': commandIndex,
+        'delta': delta,
+        if (obfuscation case final value?) 'obfuscation': value,
+        if (streamId case final value?) 'stream_id': value,
+      };
 }
 
 /// A streaming event that indicated a shell command was completed.
-class ResponsesServerEventResponseShellCallCommandWsDone implements SdkJsonModel {
+class ResponsesServerEventResponseShellCallCommandWsDone
+    implements SdkJsonModel {
   /// The type of the event, always `response.shell_call_command.done`.
   final ResponseShellCallCommandDoneStreamingEventType type;
+
   /// The sequence number of the event that was emitted.
   final int sequenceNumber;
+
   /// The index of the output item that was updated.
   final int outputIndex;
+
   /// The index of the shell command that was completed.
   final int commandIndex;
+
   /// The final shell command that was emitted.
   final String command;
+
   /// The WebSocket lane that emitted this event. This field is present
   /// when the originating `response.create` event supplied a
   /// `stream_id`.
@@ -204,53 +267,82 @@ class ResponsesServerEventResponseShellCallCommandWsDone implements SdkJsonModel
     Object? commandIndex = sdkOmittedValue,
     Object? command = sdkOmittedValue,
     Object? streamId = sdkOmittedValue,
-  }) => ResponsesServerEventResponseShellCallCommandWsDone(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseShellCallCommandDoneStreamingEventType,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    commandIndex: identical(commandIndex, sdkOmittedValue) ? this.commandIndex : commandIndex as int,
-    command: identical(command, sdkOmittedValue) ? this.command : command as String,
-    streamId: identical(streamId, sdkOmittedValue) ? this.streamId : streamId as String?,
-  );
+  }) =>
+      ResponsesServerEventResponseShellCallCommandWsDone(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseShellCallCommandDoneStreamingEventType,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        commandIndex: identical(commandIndex, sdkOmittedValue)
+            ? this.commandIndex
+            : commandIndex as int,
+        command: identical(command, sdkOmittedValue)
+            ? this.command
+            : command as String,
+        streamId: identical(streamId, sdkOmittedValue)
+            ? this.streamId
+            : streamId as String?,
+      );
 
-  factory ResponsesServerEventResponseShellCallCommandWsDone.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponsesServerEventResponseShellCallCommandWsDone(
-    type: sdkRequired<ResponseShellCallCommandDoneStreamingEventType>(
-      json['type'] != null ? ResponseShellCallCommandDoneStreamingEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    commandIndex: sdkRequired<int>((json['command_index'] as num?)?.toInt(), 'command_index'),
-    command: sdkRequired<String>(json['command'] as String?, 'command'),
-    streamId: json['stream_id'] as String?,
-  ), json);
+  factory ResponsesServerEventResponseShellCallCommandWsDone.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponsesServerEventResponseShellCallCommandWsDone(
+            type: sdkRequired<ResponseShellCallCommandDoneStreamingEventType>(
+              json['type'] != null
+                  ? ResponseShellCallCommandDoneStreamingEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            commandIndex: sdkRequired<int>(
+                (json['command_index'] as num?)?.toInt(), 'command_index'),
+            command: sdkRequired<String>(json['command'] as String?, 'command'),
+            streamId: json['stream_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'sequence_number': sequenceNumber,
-    'output_index': outputIndex,
-    'command_index': commandIndex,
-    'command': command,
-    if (streamId case final value?) 'stream_id': value,
-  };
+        'type': type.toJson(),
+        'sequence_number': sequenceNumber,
+        'output_index': outputIndex,
+        'command_index': commandIndex,
+        'command': command,
+        if (streamId case final value?) 'stream_id': value,
+      };
 }
 
 /// A streaming event that indicated shell call output was incrementally added.
-class ResponsesServerEventResponseShellCallOutputContentWsDelta implements SdkJsonModel {
+class ResponsesServerEventResponseShellCallOutputContentWsDelta
+    implements SdkJsonModel {
   /// The type of the event, always `response.shell_call_output_content.delta`.
   final ResponseShellCallOutputContentDeltaStreamingEventType type;
+
   /// The sequence number of the event that was emitted.
   final int sequenceNumber;
+
   /// The ID of the output item that was updated.
   final String itemId;
+
   /// The index of the output item that was updated.
   final int outputIndex;
+
   /// The index of the shell command that produced output.
   final int commandIndex;
+
   /// The stdout/stderr delta that was emitted.
   final ShellCallOutputDelta delta;
+
   /// The WebSocket lane that emitted this event. This field is present
   /// when the originating `response.create` event supplied a
   /// `stream_id`.
@@ -284,61 +376,93 @@ class ResponsesServerEventResponseShellCallOutputContentWsDelta implements SdkJs
     Object? commandIndex = sdkOmittedValue,
     Object? delta = sdkOmittedValue,
     Object? streamId = sdkOmittedValue,
-  }) => ResponsesServerEventResponseShellCallOutputContentWsDelta(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseShellCallOutputContentDeltaStreamingEventType,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    commandIndex: identical(commandIndex, sdkOmittedValue) ? this.commandIndex : commandIndex as int,
-    delta: identical(delta, sdkOmittedValue) ? this.delta : delta as ShellCallOutputDelta,
-    streamId: identical(streamId, sdkOmittedValue) ? this.streamId : streamId as String?,
-  );
+  }) =>
+      ResponsesServerEventResponseShellCallOutputContentWsDelta(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseShellCallOutputContentDeltaStreamingEventType,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        commandIndex: identical(commandIndex, sdkOmittedValue)
+            ? this.commandIndex
+            : commandIndex as int,
+        delta: identical(delta, sdkOmittedValue)
+            ? this.delta
+            : delta as ShellCallOutputDelta,
+        streamId: identical(streamId, sdkOmittedValue)
+            ? this.streamId
+            : streamId as String?,
+      );
 
-  factory ResponsesServerEventResponseShellCallOutputContentWsDelta.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponsesServerEventResponseShellCallOutputContentWsDelta(
-    type: sdkRequired<ResponseShellCallOutputContentDeltaStreamingEventType>(
-      json['type'] != null
-        ? ResponseShellCallOutputContentDeltaStreamingEventType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    commandIndex: sdkRequired<int>((json['command_index'] as num?)?.toInt(), 'command_index'),
-    delta: sdkRequired<ShellCallOutputDelta>(
-      json['delta'] != null ? ShellCallOutputDelta.fromJson(json['delta'] as Map<String, dynamic>) : null,
-      'delta',
-    ),
-    streamId: json['stream_id'] as String?,
-  ), json);
+  factory ResponsesServerEventResponseShellCallOutputContentWsDelta.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponsesServerEventResponseShellCallOutputContentWsDelta(
+            type: sdkRequired<
+                ResponseShellCallOutputContentDeltaStreamingEventType>(
+              json['type'] != null
+                  ? ResponseShellCallOutputContentDeltaStreamingEventType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            commandIndex: sdkRequired<int>(
+                (json['command_index'] as num?)?.toInt(), 'command_index'),
+            delta: sdkRequired<ShellCallOutputDelta>(
+              json['delta'] != null
+                  ? ShellCallOutputDelta.fromJson(
+                      json['delta'] as Map<String, dynamic>)
+                  : null,
+              'delta',
+            ),
+            streamId: json['stream_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'sequence_number': sequenceNumber,
-    'item_id': itemId,
-    'output_index': outputIndex,
-    'command_index': commandIndex,
-    'delta': delta.toJson(),
-    if (streamId case final value?) 'stream_id': value,
-  };
+        'type': type.toJson(),
+        'sequence_number': sequenceNumber,
+        'item_id': itemId,
+        'output_index': outputIndex,
+        'command_index': commandIndex,
+        'delta': delta.toJson(),
+        if (streamId case final value?) 'stream_id': value,
+      };
 }
 
 /// A streaming event that indicated shell call output was completed.
-class ResponsesServerEventResponseShellCallOutputContentWsDone implements SdkJsonModel {
+class ResponsesServerEventResponseShellCallOutputContentWsDone
+    implements SdkJsonModel {
   /// The type of the event, always `response.shell_call_output_content.done`.
   final ResponseShellCallOutputContentDoneStreamingEventType type;
+
   /// The sequence number of the event that was emitted.
   final int sequenceNumber;
+
   /// The ID of the output item that was updated.
   final String itemId;
+
   /// The index of the output item that was updated.
   final int outputIndex;
+
   /// The index of the shell command that produced output.
   final int commandIndex;
+
   /// The output contents emitted for the shell command.
   final List<FunctionShellCallOutputContent> output;
+
   /// The WebSocket lane that emitted this event. This field is present
   /// when the originating `response.create` event supplied a
   /// `stream_id`.
@@ -372,45 +496,68 @@ class ResponsesServerEventResponseShellCallOutputContentWsDone implements SdkJso
     Object? commandIndex = sdkOmittedValue,
     Object? output = sdkOmittedValue,
     Object? streamId = sdkOmittedValue,
-  }) => ResponsesServerEventResponseShellCallOutputContentWsDone(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseShellCallOutputContentDoneStreamingEventType,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    commandIndex: identical(commandIndex, sdkOmittedValue) ? this.commandIndex : commandIndex as int,
-    output: identical(output, sdkOmittedValue) ? this.output : output as List<FunctionShellCallOutputContent>,
-    streamId: identical(streamId, sdkOmittedValue) ? this.streamId : streamId as String?,
-  );
+  }) =>
+      ResponsesServerEventResponseShellCallOutputContentWsDone(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseShellCallOutputContentDoneStreamingEventType,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        commandIndex: identical(commandIndex, sdkOmittedValue)
+            ? this.commandIndex
+            : commandIndex as int,
+        output: identical(output, sdkOmittedValue)
+            ? this.output
+            : output as List<FunctionShellCallOutputContent>,
+        streamId: identical(streamId, sdkOmittedValue)
+            ? this.streamId
+            : streamId as String?,
+      );
 
-  factory ResponsesServerEventResponseShellCallOutputContentWsDone.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponsesServerEventResponseShellCallOutputContentWsDone(
-    type: sdkRequired<ResponseShellCallOutputContentDoneStreamingEventType>(
-      json['type'] != null
-        ? ResponseShellCallOutputContentDoneStreamingEventType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    commandIndex: sdkRequired<int>((json['command_index'] as num?)?.toInt(), 'command_index'),
-    output: sdkRequired<List<FunctionShellCallOutputContent>>(
-      (json['output'] as List?)?.map(
-        (e) => FunctionShellCallOutputContent.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'output',
-    ),
-    streamId: json['stream_id'] as String?,
-  ), json);
+  factory ResponsesServerEventResponseShellCallOutputContentWsDone.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponsesServerEventResponseShellCallOutputContentWsDone(
+            type: sdkRequired<
+                ResponseShellCallOutputContentDoneStreamingEventType>(
+              json['type'] != null
+                  ? ResponseShellCallOutputContentDoneStreamingEventType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            commandIndex: sdkRequired<int>(
+                (json['command_index'] as num?)?.toInt(), 'command_index'),
+            output: sdkRequired<List<FunctionShellCallOutputContent>>(
+              (json['output'] as List?)
+                  ?.map((e) => FunctionShellCallOutputContent.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'output',
+            ),
+            streamId: json['stream_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'sequence_number': sequenceNumber,
-    'item_id': itemId,
-    'output_index': outputIndex,
-    'command_index': commandIndex,
-    'output': output.map((item) => item.toJson()).toList(),
-    if (streamId case final value?) 'stream_id': value,
-  };
+        'type': type.toJson(),
+        'sequence_number': sequenceNumber,
+        'item_id': itemId,
+        'output_index': outputIndex,
+        'command_index': commandIndex,
+        'output': output.map((item) => item.toJson()).toList(),
+        if (streamId case final value?) 'stream_id': value,
+      };
 }

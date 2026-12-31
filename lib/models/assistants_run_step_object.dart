@@ -8,40 +8,55 @@ part of 'assistants_run.dart';
 class RunStepObjectLastError implements SdkJsonModel {
   /// One of `server_error` or `rate_limit_exceeded`.
   final RunStepObjectLastErrorCode code;
+
   /// A human-readable description of the error.
   final String message;
 
   const RunStepObjectLastError({required this.code, required this.message});
 
-  RunStepObjectLastError Function({RunStepObjectLastErrorCode code, String message}) get copyWith => _copyWith;
+  RunStepObjectLastError Function(
+      {RunStepObjectLastErrorCode code,
+      String message}) get copyWith => _copyWith;
 
   RunStepObjectLastError _copyWith({
     Object? code = sdkOmittedValue,
     Object? message = sdkOmittedValue,
-  }) => RunStepObjectLastError(
-    code: identical(code, sdkOmittedValue) ? this.code : code as RunStepObjectLastErrorCode,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-  );
+  }) =>
+      RunStepObjectLastError(
+        code: identical(code, sdkOmittedValue)
+            ? this.code
+            : code as RunStepObjectLastErrorCode,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+      );
 
-  factory RunStepObjectLastError.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RunStepObjectLastError(
-    code: sdkRequired<RunStepObjectLastErrorCode>(
-      json['code'] != null ? RunStepObjectLastErrorCode.fromJson(json['code'] as String) : null,
-      'code',
-    ),
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-  ), json);
+  factory RunStepObjectLastError.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RunStepObjectLastError(
+            code: sdkRequired<RunStepObjectLastErrorCode>(
+              json['code'] != null
+                  ? RunStepObjectLastErrorCode.fromJson(json['code'] as String)
+                  : null,
+              'code',
+            ),
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'code': code.toJson(),
-    'message': message,
-  };
+        'code': code.toJson(),
+        'message': message,
+      };
 }
 
 sealed class RunStepObjectExpiredAt extends SdkUnion {
   const RunStepObjectExpiredAt();
   factory RunStepObjectExpiredAt.fromJson(Object? json) {
-    if (json is num) { return RunStepObjectExpiredAtInt(json.toInt()); }
+    if (json is num) {
+      return RunStepObjectExpiredAtInt(json.toInt());
+    }
     throw FormatException("No variant matched for RunStepObjectExpiredAt");
   }
 }
@@ -49,13 +64,16 @@ sealed class RunStepObjectExpiredAt extends SdkUnion {
 final class RunStepObjectExpiredAtInt extends RunStepObjectExpiredAt {
   final int value;
   const RunStepObjectExpiredAtInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class RunStepObjectCancelledAt extends SdkUnion {
   const RunStepObjectCancelledAt();
   factory RunStepObjectCancelledAt.fromJson(Object? json) {
-    if (json is num) { return RunStepObjectCancelledAtInt(json.toInt()); }
+    if (json is num) {
+      return RunStepObjectCancelledAtInt(json.toInt());
+    }
     throw FormatException("No variant matched for RunStepObjectCancelledAt");
   }
 }
@@ -63,13 +81,16 @@ sealed class RunStepObjectCancelledAt extends SdkUnion {
 final class RunStepObjectCancelledAtInt extends RunStepObjectCancelledAt {
   final int value;
   const RunStepObjectCancelledAtInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class RunStepObjectFailedAt extends SdkUnion {
   const RunStepObjectFailedAt();
   factory RunStepObjectFailedAt.fromJson(Object? json) {
-    if (json is num) { return RunStepObjectFailedAtInt(json.toInt()); }
+    if (json is num) {
+      return RunStepObjectFailedAtInt(json.toInt());
+    }
     throw FormatException("No variant matched for RunStepObjectFailedAt");
   }
 }
@@ -77,13 +98,16 @@ sealed class RunStepObjectFailedAt extends SdkUnion {
 final class RunStepObjectFailedAtInt extends RunStepObjectFailedAt {
   final int value;
   const RunStepObjectFailedAtInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class RunStepObjectCompletedAt extends SdkUnion {
   const RunStepObjectCompletedAt();
   factory RunStepObjectCompletedAt.fromJson(Object? json) {
-    if (json is num) { return RunStepObjectCompletedAtInt(json.toInt()); }
+    if (json is num) {
+      return RunStepObjectCompletedAtInt(json.toInt());
+    }
     throw FormatException("No variant matched for RunStepObjectCompletedAt");
   }
 }
@@ -91,46 +115,62 @@ sealed class RunStepObjectCompletedAt extends SdkUnion {
 final class RunStepObjectCompletedAtInt extends RunStepObjectCompletedAt {
   final int value;
   const RunStepObjectCompletedAtInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Represents a step in execution of a run.
 class RunStepObject implements SdkJsonModel {
   /// The identifier of the run step, which can be referenced in API endpoints.
   final String id;
+
   /// The object type, which is always `thread.run.step`.
   final RunStepObjectObject object;
+
   /// The Unix timestamp (in seconds) for when the run step was created.
   final int createdAt;
+
   /// The ID of the [assistant](https://developers.openai.com/api/docs/assistants/migration) associated with the run
   /// step.
   final String assistantId;
+
   /// The ID of the [thread](https://developers.openai.com/api/docs/assistants/migration) that was run.
   final String threadId;
+
   /// The ID of the [run](https://developers.openai.com/api/docs/assistants/migration) that this run step is a part of.
   final String runId;
+
   /// The type of run step, which can be either `message_creation` or `tool_calls`.
   final RunStepObjectType type;
+
   /// The status of the run step, which can be either `in_progress`, `cancelled`, `failed`, `completed`, or `expired`.
   final RunStepObjectStatus status;
+
   /// The details of the run step.
   final RunStepObjectStepDetails stepDetails;
+
   /// The last error associated with this run step. Will be `null` if there are no errors.
   final RunStepObjectLastError? lastError;
+
   /// Required API value serialized in the `expired_at` wire field.
   final int? expiredAt;
+
   /// Required API value serialized in the `cancelled_at` wire field.
   final int? cancelledAt;
+
   /// Required API value serialized in the `failed_at` wire field.
   final int? failedAt;
+
   /// Required API value serialized in the `completed_at` wire field.
   final int? completedAt;
+
   /// Set of 16 key-value pairs that can be attached to an object. This can be
   /// useful for storing additional information about the object in a structured
   /// format, and querying for objects via API or the dashboard.
   /// Keys are strings with a maximum length of 64 characters. Values are strings
   /// with a maximum length of 512 characters.
   final Map<String, dynamic>? metadata;
+
   /// Usage statistics related to the run step. This value will be `null` while the run step's status is `in_progress`.
   final RunStepCompletionUsage? usage;
 
@@ -189,75 +229,123 @@ class RunStepObject implements SdkJsonModel {
     Object? completedAt = sdkOmittedValue,
     Object? metadata = sdkOmittedValue,
     Object? usage = sdkOmittedValue,
-  }) => RunStepObject(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    object: identical(object, sdkOmittedValue) ? this.object : object as RunStepObjectObject,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int,
-    assistantId: identical(assistantId, sdkOmittedValue) ? this.assistantId : assistantId as String,
-    threadId: identical(threadId, sdkOmittedValue) ? this.threadId : threadId as String,
-    runId: identical(runId, sdkOmittedValue) ? this.runId : runId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RunStepObjectType,
-    status: identical(status, sdkOmittedValue) ? this.status : status as RunStepObjectStatus,
-    stepDetails: identical(stepDetails, sdkOmittedValue) ? this.stepDetails : stepDetails as RunStepObjectStepDetails,
-    lastError: identical(lastError, sdkOmittedValue) ? this.lastError : lastError as RunStepObjectLastError?,
-    expiredAt: identical(expiredAt, sdkOmittedValue) ? this.expiredAt : expiredAt as int?,
-    cancelledAt: identical(cancelledAt, sdkOmittedValue) ? this.cancelledAt : cancelledAt as int?,
-    failedAt: identical(failedAt, sdkOmittedValue) ? this.failedAt : failedAt as int?,
-    completedAt: identical(completedAt, sdkOmittedValue) ? this.completedAt : completedAt as int?,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as Map<String, dynamic>?,
-    usage: identical(usage, sdkOmittedValue) ? this.usage : usage as RunStepCompletionUsage?,
-  );
+  }) =>
+      RunStepObject(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as RunStepObjectObject,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int,
+        assistantId: identical(assistantId, sdkOmittedValue)
+            ? this.assistantId
+            : assistantId as String,
+        threadId: identical(threadId, sdkOmittedValue)
+            ? this.threadId
+            : threadId as String,
+        runId: identical(runId, sdkOmittedValue) ? this.runId : runId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RunStepObjectType,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as RunStepObjectStatus,
+        stepDetails: identical(stepDetails, sdkOmittedValue)
+            ? this.stepDetails
+            : stepDetails as RunStepObjectStepDetails,
+        lastError: identical(lastError, sdkOmittedValue)
+            ? this.lastError
+            : lastError as RunStepObjectLastError?,
+        expiredAt: identical(expiredAt, sdkOmittedValue)
+            ? this.expiredAt
+            : expiredAt as int?,
+        cancelledAt: identical(cancelledAt, sdkOmittedValue)
+            ? this.cancelledAt
+            : cancelledAt as int?,
+        failedAt: identical(failedAt, sdkOmittedValue)
+            ? this.failedAt
+            : failedAt as int?,
+        completedAt: identical(completedAt, sdkOmittedValue)
+            ? this.completedAt
+            : completedAt as int?,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as Map<String, dynamic>?,
+        usage: identical(usage, sdkOmittedValue)
+            ? this.usage
+            : usage as RunStepCompletionUsage?,
+      );
 
-  factory RunStepObject.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RunStepObject(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    object: sdkRequired<RunStepObjectObject>(
-      json['object'] != null ? RunStepObjectObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    createdAt: sdkRequired<int>((json['created_at'] as num?)?.toInt(), 'created_at'),
-    assistantId: sdkRequired<String>(json['assistant_id'] as String?, 'assistant_id'),
-    threadId: sdkRequired<String>(json['thread_id'] as String?, 'thread_id'),
-    runId: sdkRequired<String>(json['run_id'] as String?, 'run_id'),
-    type: sdkRequired<RunStepObjectType>(
-      json['type'] != null ? RunStepObjectType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    status: sdkRequired<RunStepObjectStatus>(
-      json['status'] != null ? RunStepObjectStatus.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    stepDetails: sdkRequired<RunStepObjectStepDetails>(
-      json['step_details'] != null ? RunStepObjectStepDetails.fromJson(json['step_details']) : null,
-      'step_details',
-    ),
-    lastError: json['last_error'] != null ? RunStepObjectLastError.fromJson(
-      json['last_error'] as Map<String, dynamic>
-    ) : null,
-    expiredAt: (json['expired_at'] as num?)?.toInt(),
-    cancelledAt: (json['cancelled_at'] as num?)?.toInt(),
-    failedAt: (json['failed_at'] as num?)?.toInt(),
-    completedAt: (json['completed_at'] as num?)?.toInt(),
-    metadata: json['metadata'] == null ? null : json['metadata'] as Map<String, dynamic>,
-    usage: json['usage'] != null ? RunStepCompletionUsage.fromJson(json['usage'] as Map<String, dynamic>) : null,
-  ), json);
+  factory RunStepObject.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      RunStepObject(
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        object: sdkRequired<RunStepObjectObject>(
+          json['object'] != null
+              ? RunStepObjectObject.fromJson(json['object'] as String)
+              : null,
+          'object',
+        ),
+        createdAt: sdkRequired<int>(
+            (json['created_at'] as num?)?.toInt(), 'created_at'),
+        assistantId: sdkRequired<String>(
+            json['assistant_id'] as String?, 'assistant_id'),
+        threadId:
+            sdkRequired<String>(json['thread_id'] as String?, 'thread_id'),
+        runId: sdkRequired<String>(json['run_id'] as String?, 'run_id'),
+        type: sdkRequired<RunStepObjectType>(
+          json['type'] != null
+              ? RunStepObjectType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+        status: sdkRequired<RunStepObjectStatus>(
+          json['status'] != null
+              ? RunStepObjectStatus.fromJson(json['status'] as String)
+              : null,
+          'status',
+        ),
+        stepDetails: sdkRequired<RunStepObjectStepDetails>(
+          json['step_details'] != null
+              ? RunStepObjectStepDetails.fromJson(json['step_details'])
+              : null,
+          'step_details',
+        ),
+        lastError: json['last_error'] != null
+            ? RunStepObjectLastError.fromJson(
+                json['last_error'] as Map<String, dynamic>)
+            : null,
+        expiredAt: (json['expired_at'] as num?)?.toInt(),
+        cancelledAt: (json['cancelled_at'] as num?)?.toInt(),
+        failedAt: (json['failed_at'] as num?)?.toInt(),
+        completedAt: (json['completed_at'] as num?)?.toInt(),
+        metadata: json['metadata'] == null
+            ? null
+            : json['metadata'] as Map<String, dynamic>,
+        usage: json['usage'] != null
+            ? RunStepCompletionUsage.fromJson(
+                json['usage'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'object': object.toJson(),
-    'created_at': createdAt,
-    'assistant_id': assistantId,
-    'thread_id': threadId,
-    'run_id': runId,
-    'type': type.toJson(),
-    'status': status.toJson(),
-    'step_details': stepDetails.toJson(),
-    'last_error': lastError?.toJson(),
-    'expired_at': expiredAt,
-    'cancelled_at': cancelledAt,
-    'failed_at': failedAt,
-    'completed_at': completedAt,
-    'metadata': metadata,
-    'usage': usage?.toJson(),
-  };
+        'id': id,
+        'object': object.toJson(),
+        'created_at': createdAt,
+        'assistant_id': assistantId,
+        'thread_id': threadId,
+        'run_id': runId,
+        'type': type.toJson(),
+        'status': status.toJson(),
+        'step_details': stepDetails.toJson(),
+        'last_error': lastError?.toJson(),
+        'expired_at': expiredAt,
+        'cancelled_at': cancelledAt,
+        'failed_at': failedAt,
+        'completed_at': completedAt,
+        'metadata': metadata,
+        'usage': usage?.toJson(),
+      };
 }

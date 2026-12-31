@@ -8,10 +8,13 @@ part of 'responses_beta_input.dart';
 class BetaInputTextContentParam implements SdkJsonModel {
   /// The type of the input item. Always `input_text`.
   final BetaInputTextContentParamType type;
+
   /// The text input to the model.
   final String text;
+
   /// Optional API value serialized in the `prompt_cache_breakpoint` wire field.
   final BetaPromptCacheBreakpointParam? promptCacheBreakpoint;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -32,32 +35,45 @@ class BetaInputTextContentParam implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? text = sdkOmittedValue,
     Object? promptCacheBreakpoint = sdkOmittedValue,
-  }) => BetaInputTextContentParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaInputTextContentParamType,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String,
-    promptCacheBreakpoint: identical(
-      promptCacheBreakpoint,
-      sdkOmittedValue,
-    ) ? this.promptCacheBreakpoint : promptCacheBreakpoint as BetaPromptCacheBreakpointParam?,
-    clear: clear,
-  );
+  }) =>
+      BetaInputTextContentParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaInputTextContentParamType,
+        text: identical(text, sdkOmittedValue) ? this.text : text as String,
+        promptCacheBreakpoint: identical(
+          promptCacheBreakpoint,
+          sdkOmittedValue,
+        )
+            ? this.promptCacheBreakpoint
+            : promptCacheBreakpoint as BetaPromptCacheBreakpointParam?,
+        clear: clear,
+      );
 
-  factory BetaInputTextContentParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaInputTextContentParam(
-    type: sdkRequired<BetaInputTextContentParamType>(
-      json['type'] != null ? BetaInputTextContentParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    text: sdkRequired<String>(json['text'] as String?, 'text'),
-    promptCacheBreakpoint: json['prompt_cache_breakpoint'] != null ? BetaPromptCacheBreakpointParam.fromJson(
-      json['prompt_cache_breakpoint'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory BetaInputTextContentParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaInputTextContentParam(
+            type: sdkRequired<BetaInputTextContentParamType>(
+              json['type'] != null
+                  ? BetaInputTextContentParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            text: sdkRequired<String>(json['text'] as String?, 'text'),
+            promptCacheBreakpoint: json['prompt_cache_breakpoint'] != null
+                ? BetaPromptCacheBreakpointParam.fromJson(
+                    json['prompt_cache_breakpoint'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'prompt_cache_breakpoint'}),
-    'type': type.toJson(),
-    'text': text,
-    if (promptCacheBreakpoint case final value?) 'prompt_cache_breakpoint': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'prompt_cache_breakpoint'}),
+        'type': type.toJson(),
+        'text': text,
+        if (promptCacheBreakpoint case final value?)
+          'prompt_cache_breakpoint': value.toJson(),
+      };
 }

@@ -7,9 +7,12 @@ part of 'response_steer.dart';
 sealed class ResponseSteerInput extends SdkUnion {
   const ResponseSteerInput();
   factory ResponseSteerInput.fromJson(Object? json) {
-    if (json is String) { return ResponseSteerInputString(json); }
+    if (json is String) {
+      return ResponseSteerInputString(json);
+    }
     if (json is List) {
-      return ResponseSteerInputList(json.map((item) => ResponseSteerInputItem.fromJson(item)).toList());
+      return ResponseSteerInputList(
+          json.map((item) => ResponseSteerInputItem.fromJson(item)).toList());
     }
     throw FormatException("No variant matched for ResponseSteerInput");
   }
@@ -18,11 +21,13 @@ sealed class ResponseSteerInput extends SdkUnion {
 final class ResponseSteerInputString extends ResponseSteerInput {
   final String value;
   const ResponseSteerInputString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class ResponseSteerInputList extends ResponseSteerInput {
   final List<ResponseSteerInputItem> value;
   const ResponseSteerInputList(this.value);
-  @override Object? toJson() => value.map((item) => item.toJson()).toList();
+  @override
+  Object? toJson() => value.map((item) => item.toJson()).toList();
 }

@@ -12,21 +12,30 @@ class BetaComputerTool implements SdkJsonModel {
 
   const BetaComputerTool({required this.type});
 
-  BetaComputerTool Function({BetaComputerToolType type}) get copyWith => _copyWith;
+  BetaComputerTool Function({BetaComputerToolType type}) get copyWith =>
+      _copyWith;
 
-  BetaComputerTool _copyWith({Object? type = sdkOmittedValue}) => BetaComputerTool(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaComputerToolType,
-  );
+  BetaComputerTool _copyWith({Object? type = sdkOmittedValue}) =>
+      BetaComputerTool(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaComputerToolType,
+      );
 
-  factory BetaComputerTool.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaComputerTool(
-    type: sdkRequired<BetaComputerToolType>(
-      json['type'] != null ? BetaComputerToolType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaComputerTool.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaComputerTool(
+            type: sdkRequired<BetaComputerToolType>(
+              json['type'] != null
+                  ? BetaComputerToolType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

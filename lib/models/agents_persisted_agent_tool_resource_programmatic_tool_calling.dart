@@ -5,13 +5,16 @@ part of 'agents_persisted.dart';
 
 // agents_persisted domain models
 /// Enables calling tools from model-generated code.
-class PersistedAgentToolResourceProgrammaticToolCalling implements SdkJsonModel {
+class PersistedAgentToolResourceProgrammaticToolCalling
+    implements SdkJsonModel {
   /// The type of the object. Always `programmatic_tool_calling`.
   final PersistedAgentToolResourceProgrammaticToolCallingType type;
+
   /// Whether tools can be called from model-generated code.
   final bool enabled;
 
-  const PersistedAgentToolResourceProgrammaticToolCalling({required this.type, required this.enabled});
+  const PersistedAgentToolResourceProgrammaticToolCalling(
+      {required this.type, required this.enabled});
 
   PersistedAgentToolResourceProgrammaticToolCalling Function({
     PersistedAgentToolResourceProgrammaticToolCallingType type,
@@ -21,25 +24,35 @@ class PersistedAgentToolResourceProgrammaticToolCalling implements SdkJsonModel 
   PersistedAgentToolResourceProgrammaticToolCalling _copyWith({
     Object? type = sdkOmittedValue,
     Object? enabled = sdkOmittedValue,
-  }) => PersistedAgentToolResourceProgrammaticToolCalling(
-    type: identical(type, sdkOmittedValue) ? this.type : type as PersistedAgentToolResourceProgrammaticToolCallingType,
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool,
-  );
+  }) =>
+      PersistedAgentToolResourceProgrammaticToolCalling(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as PersistedAgentToolResourceProgrammaticToolCallingType,
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool,
+      );
 
-  factory PersistedAgentToolResourceProgrammaticToolCalling.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PersistedAgentToolResourceProgrammaticToolCalling(
-    type: sdkRequired<PersistedAgentToolResourceProgrammaticToolCallingType>(
-      json['type'] != null
-        ? PersistedAgentToolResourceProgrammaticToolCallingType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
-  ), json);
+  factory PersistedAgentToolResourceProgrammaticToolCalling.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PersistedAgentToolResourceProgrammaticToolCalling(
+            type: sdkRequired<
+                PersistedAgentToolResourceProgrammaticToolCallingType>(
+              json['type'] != null
+                  ? PersistedAgentToolResourceProgrammaticToolCallingType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'enabled': enabled,
-  };
+        'type': type.toJson(),
+        'enabled': enabled,
+      };
 }

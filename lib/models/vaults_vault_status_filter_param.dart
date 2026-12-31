@@ -8,21 +8,29 @@ sealed class VaultStatusFilterParam extends SdkUnion {
   const VaultStatusFilterParam();
   factory VaultStatusFilterParam.fromJson(Object? json) {
     if (json is List) {
-      return VaultStatusFilterParamList(json.map((item) => VaultStatusParam.fromJson(item as String)).toList());
+      return VaultStatusFilterParamList(json
+          .map((item) => VaultStatusParam.fromJson(item as String))
+          .toList());
     }
-    try { return VaultStatusFilterParamVaultStatusParam(VaultStatusParam.fromJson(json as String)); } catch (_) {}
+    try {
+      return VaultStatusFilterParamVaultStatusParam(
+          VaultStatusParam.fromJson(json as String));
+    } catch (_) {}
     throw FormatException("No variant matched for VaultStatusFilterParam");
   }
 }
 
-final class VaultStatusFilterParamVaultStatusParam extends VaultStatusFilterParam {
+final class VaultStatusFilterParamVaultStatusParam
+    extends VaultStatusFilterParam {
   final VaultStatusParam value;
   const VaultStatusFilterParamVaultStatusParam(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class VaultStatusFilterParamList extends VaultStatusFilterParam {
   final List<VaultStatusParam> value;
   const VaultStatusFilterParamList(this.value);
-  @override Object? toJson() => value.map((item) => item.toJson()).toList();
+  @override
+  Object? toJson() => value.map((item) => item.toJson()).toList();
 }

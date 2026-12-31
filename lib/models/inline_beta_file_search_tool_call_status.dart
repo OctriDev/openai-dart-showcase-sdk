@@ -7,12 +7,12 @@ part of 'inline.dart';
 /// The status of the file search tool call. One of `in_progress`,
 /// `searching`, `incomplete` or `failed`,
 final class BetaFileSearchToolCallStatus {
-
   final String value;
 
   const BetaFileSearchToolCallStatus._(this.value);
 
-  factory BetaFileSearchToolCallStatus.fromJson(String value) => BetaFileSearchToolCallStatus._(value);
+  factory BetaFileSearchToolCallStatus.fromJson(String value) =>
+      BetaFileSearchToolCallStatus._(value);
 
   static const inProgress = BetaFileSearchToolCallStatus._('in_progress');
   static const searching = BetaFileSearchToolCallStatus._('searching');
@@ -22,12 +22,15 @@ final class BetaFileSearchToolCallStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaFileSearchToolCallStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaFileSearchToolCallStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the file search tool call. Always `file_search_call`.
@@ -36,14 +39,17 @@ enum BetaFileSearchToolCallType {
 
   static BetaFileSearchToolCallType fromJson(String value) {
     switch (value) {
-      case 'file_search_call': return BetaFileSearchToolCallType.fileSearchCall;
-      default: throw ArgumentError('Unknown BetaFileSearchToolCallType: $value');
+      case 'file_search_call':
+        return BetaFileSearchToolCallType.fileSearchCall;
+      default:
+        throw ArgumentError('Unknown BetaFileSearchToolCallType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaFileSearchToolCallType.fileSearchCall: return 'file_search_call';
+      case BetaFileSearchToolCallType.fileSearchCall:
+        return 'file_search_call';
     }
   }
 
@@ -57,14 +63,18 @@ enum BetaFunctionCallOutputItemParamType {
 
   static BetaFunctionCallOutputItemParamType fromJson(String value) {
     switch (value) {
-      case 'function_call_output': return BetaFunctionCallOutputItemParamType.functionCallOutput;
-      default: throw ArgumentError('Unknown BetaFunctionCallOutputItemParamType: $value');
+      case 'function_call_output':
+        return BetaFunctionCallOutputItemParamType.functionCallOutput;
+      default:
+        throw ArgumentError(
+            'Unknown BetaFunctionCallOutputItemParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaFunctionCallOutputItemParamType.functionCallOutput: return 'function_call_output';
+      case BetaFunctionCallOutputItemParamType.functionCallOutput:
+        return 'function_call_output';
     }
   }
 
@@ -78,14 +88,17 @@ enum BetaFunctionShellCallType {
 
   static BetaFunctionShellCallType fromJson(String value) {
     switch (value) {
-      case 'shell_call': return BetaFunctionShellCallType.shellCall;
-      default: throw ArgumentError('Unknown BetaFunctionShellCallType: $value');
+      case 'shell_call':
+        return BetaFunctionShellCallType.shellCall;
+      default:
+        throw ArgumentError('Unknown BetaFunctionShellCallType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaFunctionShellCallType.shellCall: return 'shell_call';
+      case BetaFunctionShellCallType.shellCall:
+        return 'shell_call';
     }
   }
 
@@ -99,14 +112,18 @@ enum BetaFunctionShellCallItemParamType {
 
   static BetaFunctionShellCallItemParamType fromJson(String value) {
     switch (value) {
-      case 'shell_call': return BetaFunctionShellCallItemParamType.shellCall;
-      default: throw ArgumentError('Unknown BetaFunctionShellCallItemParamType: $value');
+      case 'shell_call':
+        return BetaFunctionShellCallItemParamType.shellCall;
+      default:
+        throw ArgumentError(
+            'Unknown BetaFunctionShellCallItemParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaFunctionShellCallItemParamType.shellCall: return 'shell_call';
+      case BetaFunctionShellCallItemParamType.shellCall:
+        return 'shell_call';
     }
   }
 
@@ -120,14 +137,17 @@ enum BetaFunctionShellCallOutputType {
 
   static BetaFunctionShellCallOutputType fromJson(String value) {
     switch (value) {
-      case 'shell_call_output': return BetaFunctionShellCallOutputType.shellCallOutput;
-      default: throw ArgumentError('Unknown BetaFunctionShellCallOutputType: $value');
+      case 'shell_call_output':
+        return BetaFunctionShellCallOutputType.shellCallOutput;
+      default:
+        throw ArgumentError('Unknown BetaFunctionShellCallOutputType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaFunctionShellCallOutputType.shellCallOutput: return 'shell_call_output';
+      case BetaFunctionShellCallOutputType.shellCallOutput:
+        return 'shell_call_output';
     }
   }
 
@@ -141,14 +161,18 @@ enum BetaFunctionShellCallOutputExitOutcomeType {
 
   static BetaFunctionShellCallOutputExitOutcomeType fromJson(String value) {
     switch (value) {
-      case 'exit': return BetaFunctionShellCallOutputExitOutcomeType.exit;
-      default: throw ArgumentError('Unknown BetaFunctionShellCallOutputExitOutcomeType: $value');
+      case 'exit':
+        return BetaFunctionShellCallOutputExitOutcomeType.exit;
+      default:
+        throw ArgumentError(
+            'Unknown BetaFunctionShellCallOutputExitOutcomeType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaFunctionShellCallOutputExitOutcomeType.exit: return 'exit';
+      case BetaFunctionShellCallOutputExitOutcomeType.exit:
+        return 'exit';
     }
   }
 
@@ -160,16 +184,21 @@ enum BetaFunctionShellCallOutputExitOutcomeType {
 enum BetaFunctionShellCallOutputExitOutcomeParamType {
   exit;
 
-  static BetaFunctionShellCallOutputExitOutcomeParamType fromJson(String value) {
+  static BetaFunctionShellCallOutputExitOutcomeParamType fromJson(
+      String value) {
     switch (value) {
-      case 'exit': return BetaFunctionShellCallOutputExitOutcomeParamType.exit;
-      default: throw ArgumentError('Unknown BetaFunctionShellCallOutputExitOutcomeParamType: $value');
+      case 'exit':
+        return BetaFunctionShellCallOutputExitOutcomeParamType.exit;
+      default:
+        throw ArgumentError(
+            'Unknown BetaFunctionShellCallOutputExitOutcomeParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaFunctionShellCallOutputExitOutcomeParamType.exit: return 'exit';
+      case BetaFunctionShellCallOutputExitOutcomeParamType.exit:
+        return 'exit';
     }
   }
 
@@ -183,14 +212,18 @@ enum BetaFunctionShellCallOutputItemParamType {
 
   static BetaFunctionShellCallOutputItemParamType fromJson(String value) {
     switch (value) {
-      case 'shell_call_output': return BetaFunctionShellCallOutputItemParamType.shellCallOutput;
-      default: throw ArgumentError('Unknown BetaFunctionShellCallOutputItemParamType: $value');
+      case 'shell_call_output':
+        return BetaFunctionShellCallOutputItemParamType.shellCallOutput;
+      default:
+        throw ArgumentError(
+            'Unknown BetaFunctionShellCallOutputItemParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaFunctionShellCallOutputItemParamType.shellCallOutput: return 'shell_call_output';
+      case BetaFunctionShellCallOutputItemParamType.shellCallOutput:
+        return 'shell_call_output';
     }
   }
 
@@ -204,14 +237,18 @@ enum BetaFunctionShellCallOutputTimeoutOutcomeType {
 
   static BetaFunctionShellCallOutputTimeoutOutcomeType fromJson(String value) {
     switch (value) {
-      case 'timeout': return BetaFunctionShellCallOutputTimeoutOutcomeType.timeout;
-      default: throw ArgumentError('Unknown BetaFunctionShellCallOutputTimeoutOutcomeType: $value');
+      case 'timeout':
+        return BetaFunctionShellCallOutputTimeoutOutcomeType.timeout;
+      default:
+        throw ArgumentError(
+            'Unknown BetaFunctionShellCallOutputTimeoutOutcomeType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaFunctionShellCallOutputTimeoutOutcomeType.timeout: return 'timeout';
+      case BetaFunctionShellCallOutputTimeoutOutcomeType.timeout:
+        return 'timeout';
     }
   }
 
@@ -223,16 +260,21 @@ enum BetaFunctionShellCallOutputTimeoutOutcomeType {
 enum BetaFunctionShellCallOutputTimeoutOutcomeParamType {
   timeout;
 
-  static BetaFunctionShellCallOutputTimeoutOutcomeParamType fromJson(String value) {
+  static BetaFunctionShellCallOutputTimeoutOutcomeParamType fromJson(
+      String value) {
     switch (value) {
-      case 'timeout': return BetaFunctionShellCallOutputTimeoutOutcomeParamType.timeout;
-      default: throw ArgumentError('Unknown BetaFunctionShellCallOutputTimeoutOutcomeParamType: $value');
+      case 'timeout':
+        return BetaFunctionShellCallOutputTimeoutOutcomeParamType.timeout;
+      default:
+        throw ArgumentError(
+            'Unknown BetaFunctionShellCallOutputTimeoutOutcomeParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaFunctionShellCallOutputTimeoutOutcomeParamType.timeout: return 'timeout';
+      case BetaFunctionShellCallOutputTimeoutOutcomeParamType.timeout:
+        return 'timeout';
     }
   }
 
@@ -246,14 +288,17 @@ enum BetaFunctionShellToolParamType {
 
   static BetaFunctionShellToolParamType fromJson(String value) {
     switch (value) {
-      case 'shell': return BetaFunctionShellToolParamType.shell;
-      default: throw ArgumentError('Unknown BetaFunctionShellToolParamType: $value');
+      case 'shell':
+        return BetaFunctionShellToolParamType.shell;
+      default:
+        throw ArgumentError('Unknown BetaFunctionShellToolParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaFunctionShellToolParamType.shell: return 'shell';
+      case BetaFunctionShellToolParamType.shell:
+        return 'shell';
     }
   }
 
@@ -267,14 +312,17 @@ enum BetaFunctionToolType {
 
   static BetaFunctionToolType fromJson(String value) {
     switch (value) {
-      case 'function': return BetaFunctionToolType.function;
-      default: throw ArgumentError('Unknown BetaFunctionToolType: $value');
+      case 'function':
+        return BetaFunctionToolType.function;
+      default:
+        throw ArgumentError('Unknown BetaFunctionToolType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaFunctionToolType.function: return 'function';
+      case BetaFunctionToolType.function:
+        return 'function';
     }
   }
 

@@ -8,14 +8,18 @@ part of 'live_live_decision.dart';
 class LiveDecisionInputItemParam implements SdkJsonModel {
   /// Optional `string` value serialized in the `id` wire field.
   final String? id;
+
   /// Optional enumerated value serialized in the `type` wire field.
   final LiveDecisionInputItemParamType? type;
+
   /// The message role. Always `user`.
   final LiveDecisionInputItemParamRole role;
+
   /// Required API value serialized in the `content` wire field.
   final LiveDecisionInputItemParamContent content;
 
-  const LiveDecisionInputItemParam({this.id, this.type, required this.role, required this.content});
+  const LiveDecisionInputItemParam(
+      {this.id, this.type, required this.role, required this.content});
 
   LiveDecisionInputItemParam Function({
     String? id,
@@ -29,31 +33,49 @@ class LiveDecisionInputItemParam implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? role = sdkOmittedValue,
     Object? content = sdkOmittedValue,
-  }) => LiveDecisionInputItemParam(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveDecisionInputItemParamType?,
-    role: identical(role, sdkOmittedValue) ? this.role : role as LiveDecisionInputItemParamRole,
-    content: identical(content, sdkOmittedValue) ? this.content : content as LiveDecisionInputItemParamContent,
-  );
+  }) =>
+      LiveDecisionInputItemParam(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveDecisionInputItemParamType?,
+        role: identical(role, sdkOmittedValue)
+            ? this.role
+            : role as LiveDecisionInputItemParamRole,
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as LiveDecisionInputItemParamContent,
+      );
 
-  factory LiveDecisionInputItemParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveDecisionInputItemParam(
-    id: json['id'] as String?,
-    type: json['type'] != null ? LiveDecisionInputItemParamType.fromJson(json['type'] as String) : null,
-    role: sdkRequired<LiveDecisionInputItemParamRole>(
-      json['role'] != null ? LiveDecisionInputItemParamRole.fromJson(json['role'] as String) : null,
-      'role',
-    ),
-    content: sdkRequired<LiveDecisionInputItemParamContent>(
-      json['content'] != null ? LiveDecisionInputItemParamContent.fromJson(json['content']) : null,
-      'content',
-    ),
-  ), json);
+  factory LiveDecisionInputItemParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveDecisionInputItemParam(
+            id: json['id'] as String?,
+            type: json['type'] != null
+                ? LiveDecisionInputItemParamType.fromJson(
+                    json['type'] as String)
+                : null,
+            role: sdkRequired<LiveDecisionInputItemParamRole>(
+              json['role'] != null
+                  ? LiveDecisionInputItemParamRole.fromJson(
+                      json['role'] as String)
+                  : null,
+              'role',
+            ),
+            content: sdkRequired<LiveDecisionInputItemParamContent>(
+              json['content'] != null
+                  ? LiveDecisionInputItemParamContent.fromJson(json['content'])
+                  : null,
+              'content',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (type case final value?) 'type': value.toJson(),
-    'role': role.toJson(),
-    'content': content.toJson(),
-  };
+        if (id case final value?) 'id': value,
+        if (type case final value?) 'type': value.toJson(),
+        'role': role.toJson(),
+        'content': content.toJson(),
+      };
 }

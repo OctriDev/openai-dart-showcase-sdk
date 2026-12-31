@@ -10,91 +10,118 @@ sealed class FineTuneReinforcementMethodGrader extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = GraderStringCheck.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return FineTuneReinforcementMethodGraderStringCheck(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return FineTuneReinforcementMethodGraderStringCheck(value);
+        }
       } catch (_) {}
       try {
         final value = GraderTextSimilarity.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return FineTuneReinforcementMethodGraderTextSimilarity(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return FineTuneReinforcementMethodGraderTextSimilarity(value);
+        }
       } catch (_) {}
       try {
         final value = GraderPython.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return FineTuneReinforcementMethodGraderPython(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return FineTuneReinforcementMethodGraderPython(value);
+        }
       } catch (_) {}
       try {
         final value = GraderScoreModel.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return FineTuneReinforcementMethodGraderScoreModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return FineTuneReinforcementMethodGraderScoreModel(value);
+        }
       } catch (_) {}
       try {
         final value = GraderMulti.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return FineTuneReinforcementMethodGraderMulti(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return FineTuneReinforcementMethodGraderMulti(value);
+        }
       } catch (_) {}
     }
     try {
-      return FineTuneReinforcementMethodGraderStringCheck(GraderStringCheck.fromJson(json as Map<String, dynamic>));
+      return FineTuneReinforcementMethodGraderStringCheck(
+          GraderStringCheck.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return FineTuneReinforcementMethodGraderTextSimilarity(
-        GraderTextSimilarity.fromJson(json as Map<String, dynamic>)
-      );
+          GraderTextSimilarity.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return FineTuneReinforcementMethodGraderPython(GraderPython.fromJson(json as Map<String, dynamic>));
+      return FineTuneReinforcementMethodGraderPython(
+          GraderPython.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return FineTuneReinforcementMethodGraderScoreModel(GraderScoreModel.fromJson(json as Map<String, dynamic>));
+      return FineTuneReinforcementMethodGraderScoreModel(
+          GraderScoreModel.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return FineTuneReinforcementMethodGraderMulti(GraderMulti.fromJson(json as Map<String, dynamic>));
+      return FineTuneReinforcementMethodGraderMulti(
+          GraderMulti.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "string_check",
-        "text_similarity",
-        "python",
-        "score_model",
-        "multi",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "string_check",
+          "text_similarity",
+          "python",
+          "score_model",
+          "multi",
+        }.contains(json["type"])) {
       return UnknownFineTuneReinforcementMethodGrader(json);
     }
-    throw FormatException("No variant matched for FineTuneReinforcementMethodGrader");
+    throw FormatException(
+        "No variant matched for FineTuneReinforcementMethodGrader");
   }
 }
 
-final class FineTuneReinforcementMethodGraderStringCheck extends FineTuneReinforcementMethodGrader {
+final class FineTuneReinforcementMethodGraderStringCheck
+    extends FineTuneReinforcementMethodGrader {
   final GraderStringCheck value;
   const FineTuneReinforcementMethodGraderStringCheck(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class FineTuneReinforcementMethodGraderTextSimilarity extends FineTuneReinforcementMethodGrader {
+final class FineTuneReinforcementMethodGraderTextSimilarity
+    extends FineTuneReinforcementMethodGrader {
   final GraderTextSimilarity value;
   const FineTuneReinforcementMethodGraderTextSimilarity(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class FineTuneReinforcementMethodGraderPython extends FineTuneReinforcementMethodGrader {
+final class FineTuneReinforcementMethodGraderPython
+    extends FineTuneReinforcementMethodGrader {
   final GraderPython value;
   const FineTuneReinforcementMethodGraderPython(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class FineTuneReinforcementMethodGraderScoreModel extends FineTuneReinforcementMethodGrader {
+final class FineTuneReinforcementMethodGraderScoreModel
+    extends FineTuneReinforcementMethodGrader {
   final GraderScoreModel value;
   const FineTuneReinforcementMethodGraderScoreModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class FineTuneReinforcementMethodGraderMulti extends FineTuneReinforcementMethodGrader {
+final class FineTuneReinforcementMethodGraderMulti
+    extends FineTuneReinforcementMethodGrader {
   final GraderMulti value;
   const FineTuneReinforcementMethodGraderMulti(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [FineTuneReinforcementMethodGrader] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownFineTuneReinforcementMethodGrader extends FineTuneReinforcementMethodGrader {
+final class UnknownFineTuneReinforcementMethodGrader
+    extends FineTuneReinforcementMethodGrader {
   final Map<String, dynamic> raw;
   const UnknownFineTuneReinforcementMethodGrader(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

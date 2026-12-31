@@ -6,26 +6,33 @@ part of 'realtime_realtime_beta_response.dart';
 // realtime_realtime_beta_response domain models
 sealed class RealtimeBetaResponseCreateParamsMaxOutputTokens extends SdkUnion {
   const RealtimeBetaResponseCreateParamsMaxOutputTokens();
-  factory RealtimeBetaResponseCreateParamsMaxOutputTokens.fromJson(Object? json) {
-    if (json is num) { return RealtimeBetaResponseCreateParamsMaxOutputTokensInt(json.toInt()); }
+  factory RealtimeBetaResponseCreateParamsMaxOutputTokens.fromJson(
+      Object? json) {
+    if (json is num) {
+      return RealtimeBetaResponseCreateParamsMaxOutputTokensInt(json.toInt());
+    }
     try {
       return RealtimeBetaResponseCreateParamsMaxOutputTokensInfModel(
-        RealtimeBetaResponseCreateParamsMaxOutputTokensInf.fromJson(json as String)
-      );
+          RealtimeBetaResponseCreateParamsMaxOutputTokensInf.fromJson(
+              json as String));
     } catch (_) {}
-    throw FormatException("No variant matched for RealtimeBetaResponseCreateParamsMaxOutputTokens");
+    throw FormatException(
+        "No variant matched for RealtimeBetaResponseCreateParamsMaxOutputTokens");
   }
 }
 
-final class RealtimeBetaResponseCreateParamsMaxOutputTokensInt extends RealtimeBetaResponseCreateParamsMaxOutputTokens {
+final class RealtimeBetaResponseCreateParamsMaxOutputTokensInt
+    extends RealtimeBetaResponseCreateParamsMaxOutputTokens {
   final int value;
   const RealtimeBetaResponseCreateParamsMaxOutputTokensInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class RealtimeBetaResponseCreateParamsMaxOutputTokensInfModel
-  extends RealtimeBetaResponseCreateParamsMaxOutputTokens {
+    extends RealtimeBetaResponseCreateParamsMaxOutputTokens {
   final RealtimeBetaResponseCreateParamsMaxOutputTokensInf value;
   const RealtimeBetaResponseCreateParamsMaxOutputTokensInfModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

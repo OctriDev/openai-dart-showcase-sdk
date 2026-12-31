@@ -8,12 +8,16 @@ part of 'conversations.dart';
 class ConversationItemList implements SdkJsonModel {
   /// The type of object returned, must be `list`.
   final ConversationItemListObject object;
+
   /// A list of conversation items.
   final List<ConversationItem> data;
+
   /// Whether there are more items available.
   final bool hasMore;
+
   /// The ID of the first item in the list.
   final String firstId;
+
   /// The ID of the last item in the list.
   final String lastId;
 
@@ -39,34 +43,53 @@ class ConversationItemList implements SdkJsonModel {
     Object? hasMore = sdkOmittedValue,
     Object? firstId = sdkOmittedValue,
     Object? lastId = sdkOmittedValue,
-  }) => ConversationItemList(
-    object: identical(object, sdkOmittedValue) ? this.object : object as ConversationItemListObject,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<ConversationItem>,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool,
-    firstId: identical(firstId, sdkOmittedValue) ? this.firstId : firstId as String,
-    lastId: identical(lastId, sdkOmittedValue) ? this.lastId : lastId as String,
-  );
+  }) =>
+      ConversationItemList(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as ConversationItemListObject,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<ConversationItem>,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool,
+        firstId: identical(firstId, sdkOmittedValue)
+            ? this.firstId
+            : firstId as String,
+        lastId:
+            identical(lastId, sdkOmittedValue) ? this.lastId : lastId as String,
+      );
 
-  factory ConversationItemList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ConversationItemList(
-    object: sdkRequired<ConversationItemListObject>(
-      json['object'] != null ? ConversationItemListObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    data: sdkRequired<List<ConversationItem>>(
-      (json['data'] as List?)?.map((e) => ConversationItem.fromJson(e)).toList(),
-      'data',
-    ),
-    hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
-    firstId: sdkRequired<String>(json['first_id'] as String?, 'first_id'),
-    lastId: sdkRequired<String>(json['last_id'] as String?, 'last_id'),
-  ), json);
+  factory ConversationItemList.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ConversationItemList(
+            object: sdkRequired<ConversationItemListObject>(
+              json['object'] != null
+                  ? ConversationItemListObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            data: sdkRequired<List<ConversationItem>>(
+              (json['data'] as List?)
+                  ?.map((e) => ConversationItem.fromJson(e))
+                  .toList(),
+              'data',
+            ),
+            hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
+            firstId:
+                sdkRequired<String>(json['first_id'] as String?, 'first_id'),
+            lastId: sdkRequired<String>(json['last_id'] as String?, 'last_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'data': data.map((item) => item.toJson()).toList(),
-    'has_more': hasMore,
-    'first_id': firstId,
-    'last_id': lastId,
-  };
+        'object': object.toJson(),
+        'data': data.map((item) => item.toJson()).toList(),
+        'has_more': hasMore,
+        'first_id': firstId,
+        'last_id': lastId,
+      };
 }

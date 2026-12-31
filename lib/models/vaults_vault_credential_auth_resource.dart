@@ -10,14 +10,19 @@ sealed class VaultCredentialAuthResource extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = VaultCredentialAuthResourceMcpOauth.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return VaultCredentialAuthResourceMcpOauthModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return VaultCredentialAuthResourceMcpOauthModel(value);
+        }
       } catch (_) {}
       try {
         final value = VaultCredentialAuthResourceStaticBearer.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return VaultCredentialAuthResourceStaticBearerModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return VaultCredentialAuthResourceStaticBearerModel(value);
+        }
       } catch (_) {}
       try {
-        final value = VaultCredentialAuthResourceEnvironmentVariable.fromJson(json);
+        final value =
+            VaultCredentialAuthResourceEnvironmentVariable.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
           return VaultCredentialAuthResourceEnvironmentVariableModel(value);
         }
@@ -25,54 +30,63 @@ sealed class VaultCredentialAuthResource extends SdkUnion {
     }
     try {
       return VaultCredentialAuthResourceMcpOauthModel(
-        VaultCredentialAuthResourceMcpOauth.fromJson(json as Map<String, dynamic>)
-      );
+          VaultCredentialAuthResourceMcpOauth.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return VaultCredentialAuthResourceStaticBearerModel(
-        VaultCredentialAuthResourceStaticBearer.fromJson(json as Map<String, dynamic>)
-      );
+          VaultCredentialAuthResourceStaticBearer.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return VaultCredentialAuthResourceEnvironmentVariableModel(
-        VaultCredentialAuthResourceEnvironmentVariable.fromJson(json as Map<String, dynamic>)
-      );
+          VaultCredentialAuthResourceEnvironmentVariable.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "mcp_oauth",
-        "static_bearer",
-        "environment_variable",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "mcp_oauth",
+          "static_bearer",
+          "environment_variable",
+        }.contains(json["type"])) {
       return UnknownVaultCredentialAuthResource(json);
     }
     throw FormatException("No variant matched for VaultCredentialAuthResource");
   }
 }
 
-final class VaultCredentialAuthResourceMcpOauthModel extends VaultCredentialAuthResource {
+final class VaultCredentialAuthResourceMcpOauthModel
+    extends VaultCredentialAuthResource {
   final VaultCredentialAuthResourceMcpOauth value;
   const VaultCredentialAuthResourceMcpOauthModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class VaultCredentialAuthResourceStaticBearerModel extends VaultCredentialAuthResource {
+final class VaultCredentialAuthResourceStaticBearerModel
+    extends VaultCredentialAuthResource {
   final VaultCredentialAuthResourceStaticBearer value;
   const VaultCredentialAuthResourceStaticBearerModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class VaultCredentialAuthResourceEnvironmentVariableModel extends VaultCredentialAuthResource {
+final class VaultCredentialAuthResourceEnvironmentVariableModel
+    extends VaultCredentialAuthResource {
   final VaultCredentialAuthResourceEnvironmentVariable value;
   const VaultCredentialAuthResourceEnvironmentVariableModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [VaultCredentialAuthResource] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownVaultCredentialAuthResource extends VaultCredentialAuthResource {
+final class UnknownVaultCredentialAuthResource
+    extends VaultCredentialAuthResource {
   final Map<String, dynamic> raw;
   const UnknownVaultCredentialAuthResource(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

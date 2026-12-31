@@ -6,7 +6,6 @@ part of 'inline.dart';
 // Inline operation models
 /// The type of the output audio. Always `output_audio`.
 final class OutputAudioType {
-
   final String value;
 
   const OutputAudioType._(this.value);
@@ -17,44 +16,50 @@ final class OutputAudioType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is OutputAudioType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is OutputAudioType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The role of the output message. Always `assistant`.
 final class OutputMessageRole {
-
   final String value;
 
   const OutputMessageRole._(this.value);
 
-  factory OutputMessageRole.fromJson(String value) => OutputMessageRole._(value);
+  factory OutputMessageRole.fromJson(String value) =>
+      OutputMessageRole._(value);
 
   static const assistant = OutputMessageRole._('assistant');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is OutputMessageRole && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is OutputMessageRole && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The status of the message input. One of `in_progress`, `completed`, or
 /// `incomplete`. Populated when input items are returned via API.
 final class OutputMessageStatus {
-
   final String value;
 
   const OutputMessageStatus._(this.value);
 
-  factory OutputMessageStatus.fromJson(String value) => OutputMessageStatus._(value);
+  factory OutputMessageStatus.fromJson(String value) =>
+      OutputMessageStatus._(value);
 
   static const inProgress = OutputMessageStatus._('in_progress');
   static const completed = OutputMessageStatus._('completed');
@@ -62,12 +67,15 @@ final class OutputMessageStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is OutputMessageStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is OutputMessageStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the output message. Always `message`.
@@ -76,14 +84,17 @@ enum OutputMessageType {
 
   static OutputMessageType fromJson(String value) {
     switch (value) {
-      case 'message': return OutputMessageType.message;
-      default: throw ArgumentError('Unknown OutputMessageType: $value');
+      case 'message':
+        return OutputMessageType.message;
+      default:
+        throw ArgumentError('Unknown OutputMessageType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case OutputMessageType.message: return 'message';
+      case OutputMessageType.message:
+        return 'message';
     }
   }
 
@@ -97,14 +108,17 @@ enum OutputTextContentType {
 
   static OutputTextContentType fromJson(String value) {
     switch (value) {
-      case 'output_text': return OutputTextContentType.outputText;
-      default: throw ArgumentError('Unknown OutputTextContentType: $value');
+      case 'output_text':
+        return OutputTextContentType.outputText;
+      default:
+        throw ArgumentError('Unknown OutputTextContentType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case OutputTextContentType.outputText: return 'output_text';
+      case OutputTextContentType.outputText:
+        return 'output_text';
     }
   }
 
@@ -118,14 +132,17 @@ enum OutputTextResourceType {
 
   static OutputTextResourceType fromJson(String value) {
     switch (value) {
-      case 'output_text': return OutputTextResourceType.outputText;
-      default: throw ArgumentError('Unknown OutputTextResourceType: $value');
+      case 'output_text':
+        return OutputTextResourceType.outputText;
+      default:
+        throw ArgumentError('Unknown OutputTextResourceType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case OutputTextResourceType.outputText: return 'output_text';
+      case OutputTextResourceType.outputText:
+        return 'output_text';
     }
   }
 
@@ -139,14 +156,18 @@ enum PersistedAgentToolConfigParamComputerUseType {
 
   static PersistedAgentToolConfigParamComputerUseType fromJson(String value) {
     switch (value) {
-      case 'computer_use': return PersistedAgentToolConfigParamComputerUseType.computerUse;
-      default: throw ArgumentError('Unknown PersistedAgentToolConfigParamComputerUseType: $value');
+      case 'computer_use':
+        return PersistedAgentToolConfigParamComputerUseType.computerUse;
+      default:
+        throw ArgumentError(
+            'Unknown PersistedAgentToolConfigParamComputerUseType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case PersistedAgentToolConfigParamComputerUseType.computerUse: return 'computer_use';
+      case PersistedAgentToolConfigParamComputerUseType.computerUse:
+        return 'computer_use';
     }
   }
 
@@ -160,14 +181,18 @@ enum PersistedAgentToolConfigParamFunctionType {
 
   static PersistedAgentToolConfigParamFunctionType fromJson(String value) {
     switch (value) {
-      case 'function': return PersistedAgentToolConfigParamFunctionType.function;
-      default: throw ArgumentError('Unknown PersistedAgentToolConfigParamFunctionType: $value');
+      case 'function':
+        return PersistedAgentToolConfigParamFunctionType.function;
+      default:
+        throw ArgumentError(
+            'Unknown PersistedAgentToolConfigParamFunctionType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case PersistedAgentToolConfigParamFunctionType.function: return 'function';
+      case PersistedAgentToolConfigParamFunctionType.function:
+        return 'function';
     }
   }
 
@@ -181,14 +206,18 @@ enum PersistedAgentToolConfigParamMcpType {
 
   static PersistedAgentToolConfigParamMcpType fromJson(String value) {
     switch (value) {
-      case 'mcp': return PersistedAgentToolConfigParamMcpType.mcp;
-      default: throw ArgumentError('Unknown PersistedAgentToolConfigParamMcpType: $value');
+      case 'mcp':
+        return PersistedAgentToolConfigParamMcpType.mcp;
+      default:
+        throw ArgumentError(
+            'Unknown PersistedAgentToolConfigParamMcpType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case PersistedAgentToolConfigParamMcpType.mcp: return 'mcp';
+      case PersistedAgentToolConfigParamMcpType.mcp:
+        return 'mcp';
     }
   }
 
@@ -200,16 +229,23 @@ enum PersistedAgentToolConfigParamMcpType {
 enum PersistedAgentToolConfigParamProgrammaticToolCallingType {
   programmaticToolCalling;
 
-  static PersistedAgentToolConfigParamProgrammaticToolCallingType fromJson(String value) {
+  static PersistedAgentToolConfigParamProgrammaticToolCallingType fromJson(
+      String value) {
     switch (value) {
-      case 'programmatic_tool_calling': return PersistedAgentToolConfigParamProgrammaticToolCallingType.programmaticToolCalling;
-      default: throw ArgumentError('Unknown PersistedAgentToolConfigParamProgrammaticToolCallingType: $value');
+      case 'programmatic_tool_calling':
+        return PersistedAgentToolConfigParamProgrammaticToolCallingType
+            .programmaticToolCalling;
+      default:
+        throw ArgumentError(
+            'Unknown PersistedAgentToolConfigParamProgrammaticToolCallingType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case PersistedAgentToolConfigParamProgrammaticToolCallingType.programmaticToolCalling: return 'programmatic_tool_calling';
+      case PersistedAgentToolConfigParamProgrammaticToolCallingType
+            .programmaticToolCalling:
+        return 'programmatic_tool_calling';
     }
   }
 
@@ -223,14 +259,18 @@ enum PersistedAgentToolConfigParamToolSearchType {
 
   static PersistedAgentToolConfigParamToolSearchType fromJson(String value) {
     switch (value) {
-      case 'tool_search': return PersistedAgentToolConfigParamToolSearchType.toolSearch;
-      default: throw ArgumentError('Unknown PersistedAgentToolConfigParamToolSearchType: $value');
+      case 'tool_search':
+        return PersistedAgentToolConfigParamToolSearchType.toolSearch;
+      default:
+        throw ArgumentError(
+            'Unknown PersistedAgentToolConfigParamToolSearchType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case PersistedAgentToolConfigParamToolSearchType.toolSearch: return 'tool_search';
+      case PersistedAgentToolConfigParamToolSearchType.toolSearch:
+        return 'tool_search';
     }
   }
 
@@ -244,14 +284,18 @@ enum PersistedAgentToolConfigParamWebSearchType {
 
   static PersistedAgentToolConfigParamWebSearchType fromJson(String value) {
     switch (value) {
-      case 'web_search': return PersistedAgentToolConfigParamWebSearchType.webSearch;
-      default: throw ArgumentError('Unknown PersistedAgentToolConfigParamWebSearchType: $value');
+      case 'web_search':
+        return PersistedAgentToolConfigParamWebSearchType.webSearch;
+      default:
+        throw ArgumentError(
+            'Unknown PersistedAgentToolConfigParamWebSearchType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case PersistedAgentToolConfigParamWebSearchType.webSearch: return 'web_search';
+      case PersistedAgentToolConfigParamWebSearchType.webSearch:
+        return 'web_search';
     }
   }
 
@@ -265,14 +309,18 @@ enum PersistedAgentToolResourceComputerUseType {
 
   static PersistedAgentToolResourceComputerUseType fromJson(String value) {
     switch (value) {
-      case 'computer_use': return PersistedAgentToolResourceComputerUseType.computerUse;
-      default: throw ArgumentError('Unknown PersistedAgentToolResourceComputerUseType: $value');
+      case 'computer_use':
+        return PersistedAgentToolResourceComputerUseType.computerUse;
+      default:
+        throw ArgumentError(
+            'Unknown PersistedAgentToolResourceComputerUseType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case PersistedAgentToolResourceComputerUseType.computerUse: return 'computer_use';
+      case PersistedAgentToolResourceComputerUseType.computerUse:
+        return 'computer_use';
     }
   }
 

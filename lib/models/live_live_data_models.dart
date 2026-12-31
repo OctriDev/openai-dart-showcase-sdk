@@ -10,12 +10,14 @@ class LiveDataChannelConfigParam implements SdkJsonModel {
   /// Client event types that the frontend data channel may send. Use 'all' to allow every client event; an empty array
   /// allows none. Omission preserves the existing allow-all behavior.
   final List<String>? allowedClientEvents;
+
   /// Server events that may be sent to the frontend data channel. Use 'all' to allow every server event; an empty array
   /// allows none. Omission preserves the existing allow-all behavior. Responses events use an object with type
   /// 'response.event' and a response_event selector.
   final LiveDataChannelConfigParamAllowedServerEvents? allowedServerEvents;
 
-  const LiveDataChannelConfigParam({this.allowedClientEvents, this.allowedServerEvents});
+  const LiveDataChannelConfigParam(
+      {this.allowedClientEvents, this.allowedServerEvents});
 
   LiveDataChannelConfigParam Function({
     List<String>? allowedClientEvents,
@@ -25,57 +27,76 @@ class LiveDataChannelConfigParam implements SdkJsonModel {
   LiveDataChannelConfigParam _copyWith({
     Object? allowedClientEvents = sdkOmittedValue,
     Object? allowedServerEvents = sdkOmittedValue,
-  }) => LiveDataChannelConfigParam(
-    allowedClientEvents: identical(
-      allowedClientEvents,
-      sdkOmittedValue,
-    ) ? this.allowedClientEvents : allowedClientEvents as List<String>?,
-    allowedServerEvents: identical(
-      allowedServerEvents,
-      sdkOmittedValue,
-    ) ? this.allowedServerEvents : allowedServerEvents as LiveDataChannelConfigParamAllowedServerEvents?,
-  );
+  }) =>
+      LiveDataChannelConfigParam(
+        allowedClientEvents: identical(
+          allowedClientEvents,
+          sdkOmittedValue,
+        )
+            ? this.allowedClientEvents
+            : allowedClientEvents as List<String>?,
+        allowedServerEvents: identical(
+          allowedServerEvents,
+          sdkOmittedValue,
+        )
+            ? this.allowedServerEvents
+            : allowedServerEvents
+                as LiveDataChannelConfigParamAllowedServerEvents?,
+      );
 
-  factory LiveDataChannelConfigParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveDataChannelConfigParam(
-    allowedClientEvents: (json['allowed_client_events'] as List?)?.map((e) => e as String).toList(),
-    allowedServerEvents: json['allowed_server_events'] != null
-      ? LiveDataChannelConfigParamAllowedServerEvents.fromJson(json['allowed_server_events'])
-      : null,
-  ), json);
+  factory LiveDataChannelConfigParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveDataChannelConfigParam(
+            allowedClientEvents: (json['allowed_client_events'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            allowedServerEvents: json['allowed_server_events'] != null
+                ? LiveDataChannelConfigParamAllowedServerEvents.fromJson(
+                    json['allowed_server_events'])
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (allowedClientEvents case final value?) 'allowed_client_events': value,
-    if (allowedServerEvents case final value?) 'allowed_server_events': value.toJson(),
-  };
+        if (allowedClientEvents case final value?)
+          'allowed_client_events': value,
+        if (allowedServerEvents case final value?)
+          'allowed_server_events': value.toJson(),
+      };
 }
 
 sealed class LiveDataChannelConfigParamAllowedServerEvents extends SdkUnion {
   const LiveDataChannelConfigParamAllowedServerEvents();
   factory LiveDataChannelConfigParamAllowedServerEvents.fromJson(Object? json) {
     if (json is List) {
-      return LiveDataChannelConfigParamAllowedServerEventsList(
-        json.map((item) => LiveAllowedServerEventParam.fromJson(item as Map<String, dynamic>)).toList()
-      );
+      return LiveDataChannelConfigParamAllowedServerEventsList(json
+          .map((item) => LiveAllowedServerEventParam.fromJson(
+              item as Map<String, dynamic>))
+          .toList());
     }
     try {
       return LiveDataChannelConfigParamAllowedServerEventsAllModel(
-        LiveDataChannelConfigParamAllowedServerEventsAll.fromJson(json as String)
-      );
+          LiveDataChannelConfigParamAllowedServerEventsAll.fromJson(
+              json as String));
     } catch (_) {}
-    throw FormatException("No variant matched for LiveDataChannelConfigParamAllowedServerEvents");
+    throw FormatException(
+        "No variant matched for LiveDataChannelConfigParamAllowedServerEvents");
   }
 }
 
 final class LiveDataChannelConfigParamAllowedServerEventsAllModel
-  extends LiveDataChannelConfigParamAllowedServerEvents {
+    extends LiveDataChannelConfigParamAllowedServerEvents {
   final LiveDataChannelConfigParamAllowedServerEventsAll value;
   const LiveDataChannelConfigParamAllowedServerEventsAllModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class LiveDataChannelConfigParamAllowedServerEventsList extends LiveDataChannelConfigParamAllowedServerEvents {
+final class LiveDataChannelConfigParamAllowedServerEventsList
+    extends LiveDataChannelConfigParamAllowedServerEvents {
   final List<LiveAllowedServerEventParam> value;
   const LiveDataChannelConfigParamAllowedServerEventsList(this.value);
-  @override Object? toJson() => value.map((item) => item.toJson()).toList();
+  @override
+  Object? toJson() => value.map((item) => item.toJson()).toList();
 }

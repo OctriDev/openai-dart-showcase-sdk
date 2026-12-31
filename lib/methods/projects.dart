@@ -33,18 +33,21 @@ Future<ProjectListResponse> listProjects(ClientConfig config,
             'include_archived': includeArchived
           },
           operationId: 'listProjects',
-          fromJsonRaw: (value) => ProjectListResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ProjectListResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Lists projects in the organization. Use `include_archived` to include archived projects and `limit` and `after` to
 /// control and continue through the results. The response includes a `has_more` flag and cursor IDs for pagination.
@@ -59,28 +62,29 @@ Future<ProjectListResponse> listProjects(ClientConfig config,
 ///   after=obj_foo in order to fetch the next page of the list.
 /// [includeArchived] If `true` returns all projects including those that have
 ///   been `archived`. Archived projects are not included by default.
-Stream<Project> listProjectsPaginated(
-  ClientConfig config,
-  {int? limit, String? after, bool? includeArchived, RequestOptions? requestOptions}
-) async* {
-  await for (
-    final sdkPage in listProjectsPages(
-      config,
-      limit: limit,
-      after: after,
-      includeArchived: includeArchived,
-      requestOptions: requestOptions,
-    )
-  ) {
+Stream<Project> listProjectsPaginated(ClientConfig config,
+    {int? limit,
+    String? after,
+    bool? includeArchived,
+    RequestOptions? requestOptions}) async* {
+  await for (final sdkPage in listProjectsPages(
+    config,
+    limit: limit,
+    after: after,
+    includeArchived: includeArchived,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listProjectsPaginated], each with the answer it came in.
 Stream<SdkPage<ProjectListResponse, Project>> listProjectsPages(
-  ClientConfig config,
-  {int? limit, String? after, bool? includeArchived, RequestOptions? requestOptions}
-) async* {
+    ClientConfig config,
+    {int? limit,
+    String? after,
+    bool? includeArchived,
+    RequestOptions? requestOptions}) async* {
   var sdkCursor = after;
   while (true) {
     final sdkPage = await listProjects(
@@ -99,7 +103,6 @@ Stream<SdkPage<ProjectListResponse, Project>> listProjectsPages(
     sdkCursor = sdkNext;
   }
 }
-
 
 /// Create a new project in the organization. Projects can be created and archived, but cannot be deleted.
 ///
@@ -133,16 +136,19 @@ Future<Project> createProject(ClientConfig config,
             'external_key_id': SdkUtils.optional(externalKeyId)
           },
           operationId: 'createProject',
-          fromJsonRaw: (value) => Project.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Project.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Retrieves a project in the organization by its identifier. Use `project_id` to select the project whose name,
 /// status, and residency configuration you need to inspect.
@@ -152,21 +158,23 @@ Future<Project> createProject(ClientConfig config,
 /// [projectId] The ID of the project.
 Future<Project> retrieveProject(ClientConfig config,
     {required String projectId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Project>('GET',
+  return (await sdkRequest<Project>(
+          'GET',
           '/organization/projects'
-'/${SdkUtils.pathSegment('project_id', projectId)}',
+              '/${SdkUtils.pathSegment('project_id', projectId)}',
           config: config,
           operationId: 'retrieveProject',
-          fromJsonRaw: (value) => Project.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Project.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) =>
+            PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Updates a project in the organization. Supply any of `name`, `external_key_id`, or `geography` to change the
 /// corresponding project value; omitted fields are not specified for update. The `geography` field is retained for
@@ -186,9 +194,10 @@ Future<Project> modifyProject(ClientConfig config,
     String? externalKeyId,
     String? geography,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Project>('POST',
+  return (await sdkRequest<Project>(
+          'POST',
           '/organization/projects'
-'/${SdkUtils.pathSegment('project_id', projectId)}',
+              '/${SdkUtils.pathSegment('project_id', projectId)}',
           config: config,
           body: {
             'name': SdkUtils.optional(name),
@@ -196,17 +205,21 @@ Future<Project> modifyProject(ClientConfig config,
             'geography': SdkUtils.optional(geography)
           },
           operationId: 'modifyProject',
-          fromJsonRaw: (value) => Project.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Project.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Lists API keys in an organization project. Use `owner_project_access` to filter keys by their owner's effective
 /// project access, and `limit` and `after` to control and continue through the results. The response includes redacted
@@ -232,9 +245,10 @@ Future<ProjectApiKeyListResponse> listProjectApiKeys(ClientConfig config,
     String? after,
     ListProjectApiKeysOwnerProjectAccess? ownerProjectAccess,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ProjectApiKeyListResponse>('GET',
+  return (await sdkRequest<ProjectApiKeyListResponse>(
+          'GET',
           '/organization/projects'
-'/${SdkUtils.pathSegment('project_id', projectId)}/api_keys',
+              '/${SdkUtils.pathSegment('project_id', projectId)}/api_keys',
           config: config,
           query: {
             'limit': limit,
@@ -242,18 +256,21 @@ Future<ProjectApiKeyListResponse> listProjectApiKeys(ClientConfig config,
             'owner_project_access': ownerProjectAccess
           },
           operationId: 'listProjectApiKeys',
-          fromJsonRaw: (value) => ProjectApiKeyListResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ProjectApiKeyListResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Lists API keys in an organization project. Use `owner_project_access` to filter keys by their owner's effective
 /// project access, and `limit` and `after` to control and continue through the results. The response includes redacted
@@ -274,40 +291,35 @@ Future<ProjectApiKeyListResponse> listProjectApiKeys(ClientConfig config,
 ///   keys. If omitted, the endpoint applies its existing membership-based
 ///   visibility rules, which may exclude some enabled keys.
 Stream<ProjectApiKey> listProjectApiKeysPaginated(
-  ClientConfig config,
-  {
-    required String projectId,
-    int? limit,
-    String? after,
-    ListProjectApiKeysOwnerProjectAccess? ownerProjectAccess,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in listProjectApiKeysPages(
-      config,
-      projectId: projectId,
-      limit: limit,
-      after: after,
-      ownerProjectAccess: ownerProjectAccess,
-      requestOptions: requestOptions,
-    )
-  ) {
+  ClientConfig config, {
+  required String projectId,
+  int? limit,
+  String? after,
+  ListProjectApiKeysOwnerProjectAccess? ownerProjectAccess,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in listProjectApiKeysPages(
+    config,
+    projectId: projectId,
+    limit: limit,
+    after: after,
+    ownerProjectAccess: ownerProjectAccess,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listProjectApiKeysPaginated], each with the answer it came in.
-Stream<SdkPage<ProjectApiKeyListResponse, ProjectApiKey>> listProjectApiKeysPages(
-  ClientConfig config,
-  {
-    required String projectId,
-    int? limit,
-    String? after,
-    ListProjectApiKeysOwnerProjectAccess? ownerProjectAccess,
-    RequestOptions? requestOptions,
-  }
-) async* {
+Stream<SdkPage<ProjectApiKeyListResponse, ProjectApiKey>>
+    listProjectApiKeysPages(
+  ClientConfig config, {
+  required String projectId,
+  int? limit,
+  String? after,
+  ListProjectApiKeysOwnerProjectAccess? ownerProjectAccess,
+  RequestOptions? requestOptions,
+}) async* {
   var sdkCursor = after;
   while (true) {
     final sdkPage = await listProjectApiKeys(
@@ -328,7 +340,6 @@ Stream<SdkPage<ProjectApiKeyListResponse, ProjectApiKey>> listProjectApiKeysPage
   }
 }
 
-
 /// Retrieves an API key in an organization project by its identifier. Use `project_id` and `api_key_id` to select the
 /// project and key whose redacted value, owner access, and usage timestamps you need to inspect.
 ///
@@ -340,23 +351,25 @@ Future<ProjectApiKey> retrieveProjectApiKey(ClientConfig config,
     {required String projectId,
     required String apiKeyId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ProjectApiKey>('GET',
+  return (await sdkRequest<ProjectApiKey>(
+          'GET',
           '/organization/projects'
-'/${SdkUtils.pathSegment('project_id', projectId)}/api_keys'
-'/${SdkUtils.pathSegment('api_key_id', apiKeyId)}',
+              '/${SdkUtils.pathSegment('project_id', projectId)}/api_keys'
+              '/${SdkUtils.pathSegment('api_key_id', apiKeyId)}',
           config: config,
           operationId: 'retrieveProjectApiKey',
-          fromJsonRaw: (value) => ProjectApiKey.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ProjectApiKey.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '403': (value) =>
+            PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Deletes an API key from the project. Returns confirmation of the key deletion, or an error if the key belonged to a
 /// service account.
@@ -367,23 +380,25 @@ Future<ProjectApiKeyDeleteResponse> deleteProjectApiKey(ClientConfig config,
     {required String projectId,
     required String apiKeyId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ProjectApiKeyDeleteResponse>('DELETE',
+  return (await sdkRequest<ProjectApiKeyDeleteResponse>(
+          'DELETE',
           '/organization/projects'
-'/${SdkUtils.pathSegment('project_id', projectId)}/api_keys'
-'/${SdkUtils.pathSegment('api_key_id', apiKeyId)}',
+              '/${SdkUtils.pathSegment('project_id', projectId)}/api_keys'
+              '/${SdkUtils.pathSegment('api_key_id', apiKeyId)}',
           config: config,
           operationId: 'deleteProjectApiKey',
-          fromJsonRaw: (value) => ProjectApiKeyDeleteResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ProjectApiKeyDeleteResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '403': (value) =>
+            PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Updates the scopes and/or expiration of an existing API key in the project, including a service-account-owned key.
 /// Requires permission to write project API keys. Provide at least one of `scopes` or `expires_in_seconds`. Omitted
@@ -414,52 +429,60 @@ Future<ProjectApiKey> updateProjectApiKey(ClientConfig config,
     List<String>? scopes,
     RequestOptions? requestOptions}) async {
   if (expiresInSeconds != null) {
-    validateRange('expires_in_seconds', expiresInSeconds, min: 1, max: 31536000);
+    validateRange('expires_in_seconds', expiresInSeconds,
+        min: 1, max: 31536000);
   }
 
-  return (await sdkRequest<ProjectApiKey>('POST',
+  return (await sdkRequest<ProjectApiKey>(
+          'POST',
           '/organization/projects'
-'/${SdkUtils.pathSegment('project_id', projectId)}/api_keys'
-'/${SdkUtils.pathSegment('api_key_id', apiKeyId)}',
+              '/${SdkUtils.pathSegment('project_id', projectId)}/api_keys'
+              '/${SdkUtils.pathSegment('api_key_id', apiKeyId)}',
           config: config,
           body: {
             'expires_in_seconds': SdkUtils.optional(expiresInSeconds),
             'scopes': SdkUtils.optional(scopes)
           },
           operationId: 'updateProjectApiKey',
-          fromJsonRaw: (value) => ProjectApiKey.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ProjectApiKey.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Archives a project in the organization. Archived projects cannot be used or updated.
 ///
 /// [projectId] The ID of the project.
 Future<Project> archiveProject(ClientConfig config,
     {required String projectId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Project>('POST',
+  return (await sdkRequest<Project>(
+          'POST',
           '/organization/projects'
-'/${SdkUtils.pathSegment('project_id', projectId)}/archive',
+              '/${SdkUtils.pathSegment('project_id', projectId)}/archive',
           config: config,
           operationId: 'archiveProject',
-          fromJsonRaw: (value) => Project.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Project.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '403': (value) =>
+            PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Retrieves the model permission policy for a project. Use `project_id` to identify the project whose model access
 /// policy you want to inspect. The response includes the policy mode and the model IDs it applies to.
@@ -467,24 +490,28 @@ Future<Project> archiveProject(ClientConfig config,
 /// Returns model permissions for a project.
 ///
 /// [projectId] The ID of the project.
-Future<ProjectModelPermissions> retrieveProjectModelPermissions(ClientConfig config,
-    {required String projectId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ProjectModelPermissions>('GET',
+Future<ProjectModelPermissions> retrieveProjectModelPermissions(
+    ClientConfig config,
+    {required String projectId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ProjectModelPermissions>(
+          'GET',
           '/organization/projects'
-'/${SdkUtils.pathSegment('project_id', projectId)}/model_permissions',
+              '/${SdkUtils.pathSegment('project_id', projectId)}/model_permissions',
           config: config,
           operationId: 'retrieveProjectModelPermissions',
-          fromJsonRaw: (value) => ProjectModelPermissions.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ProjectModelPermissions.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '403': (value) =>
+            PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Updates a project's model permission policy. Provide `mode` and `model_ids` to specify whether the listed models are
 /// allowed or denied. The response returns the updated policy.
@@ -494,29 +521,34 @@ Future<ProjectModelPermissions> retrieveProjectModelPermissions(ClientConfig con
 /// [projectId] The ID of the project.
 /// [mode] The model permissions mode to apply.
 /// [modelIds] The model IDs included in this permissions policy.
-Future<ProjectModelPermissions>
-    updateProjectModelPermissions(ClientConfig config,
-        {required String projectId,
-        required ProjectModelPermissionsUpdateRequestMode mode,
-        required List<String> modelIds,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ProjectModelPermissions>('POST',
+Future<ProjectModelPermissions> updateProjectModelPermissions(
+    ClientConfig config,
+    {required String projectId,
+    required ProjectModelPermissionsUpdateRequestMode mode,
+    required List<String> modelIds,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ProjectModelPermissions>(
+          'POST',
           '/organization/projects'
-'/${SdkUtils.pathSegment('project_id', projectId)}/model_permissions',
+              '/${SdkUtils.pathSegment('project_id', projectId)}/model_permissions',
           config: config,
           body: {'mode': mode, 'model_ids': modelIds},
           operationId: 'updateProjectModelPermissions',
-          fromJsonRaw: (value) => ProjectModelPermissions.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ProjectModelPermissions.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Deletes the model permission policy for a project. Use `project_id` to identify the project whose policy you want to
 /// remove. The response confirms whether the permissions were deleted.
@@ -524,24 +556,29 @@ Future<ProjectModelPermissions>
 /// Deletes model permissions for a project.
 ///
 /// [projectId] The ID of the project.
-Future<ProjectModelPermissionsDeleteResponse> deleteProjectModelPermissions(ClientConfig config,
-    {required String projectId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ProjectModelPermissionsDeleteResponse>('DELETE',
+Future<ProjectModelPermissionsDeleteResponse> deleteProjectModelPermissions(
+    ClientConfig config,
+    {required String projectId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ProjectModelPermissionsDeleteResponse>(
+          'DELETE',
           '/organization/projects'
-'/${SdkUtils.pathSegment('project_id', projectId)}/model_permissions',
+              '/${SdkUtils.pathSegment('project_id', projectId)}/model_permissions',
           config: config,
           operationId: 'deleteProjectModelPermissions',
-          fromJsonRaw: (value) => ProjectModelPermissionsDeleteResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ProjectModelPermissionsDeleteResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '403': (value) =>
+            PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Lists the rate limits configured for a project, with each result describing limits for a model. Use `limit` to set
 /// the number of results and `after` or `before` to navigate the list using cursors.
@@ -564,23 +601,26 @@ Future<ProjectRateLimitListResponse> listProjectRateLimits(ClientConfig config,
     String? after,
     String? before,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ProjectRateLimitListResponse>('GET',
+  return (await sdkRequest<ProjectRateLimitListResponse>(
+          'GET',
           '/organization/projects'
-'/${SdkUtils.pathSegment('project_id', projectId)}/rate_limits',
+              '/${SdkUtils.pathSegment('project_id', projectId)}/rate_limits',
           config: config,
           query: {'limit': limit, 'after': after, 'before': before},
           operationId: 'listProjectRateLimits',
-          fromJsonRaw: (value) => ProjectRateLimitListResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ProjectRateLimitListResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Lists the rate limits configured for a project, with each result describing limits for a model. Use `limit` to set
 /// the number of results and `after` or `before` to navigate the list using cursors.
@@ -597,29 +637,32 @@ Future<ProjectRateLimitListResponse> listProjectRateLimits(ClientConfig config,
 ///   defines your place in the list. For instance, if you make a list request and
 ///   receive 100 objects, beginning with obj_foo, your subsequent call can
 ///   include before=obj_foo in order to fetch the previous page of the list.
-Stream<ProjectRateLimit> listProjectRateLimitsPaginated(
-  ClientConfig config,
-  {required String projectId, int? limit, String? after, String? before, RequestOptions? requestOptions}
-) async* {
-  await for (
-    final sdkPage in listProjectRateLimitsPages(
-      config,
-      projectId: projectId,
-      limit: limit,
-      after: after,
-      before: before,
-      requestOptions: requestOptions,
-    )
-  ) {
+Stream<ProjectRateLimit> listProjectRateLimitsPaginated(ClientConfig config,
+    {required String projectId,
+    int? limit,
+    String? after,
+    String? before,
+    RequestOptions? requestOptions}) async* {
+  await for (final sdkPage in listProjectRateLimitsPages(
+    config,
+    projectId: projectId,
+    limit: limit,
+    after: after,
+    before: before,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listProjectRateLimitsPaginated], each with the answer it came in.
-Stream<SdkPage<ProjectRateLimitListResponse, ProjectRateLimit>> listProjectRateLimitsPages(
-  ClientConfig config,
-  {required String projectId, int? limit, String? after, String? before, RequestOptions? requestOptions}
-) async* {
+Stream<SdkPage<ProjectRateLimitListResponse, ProjectRateLimit>>
+    listProjectRateLimitsPages(ClientConfig config,
+        {required String projectId,
+        int? limit,
+        String? after,
+        String? before,
+        RequestOptions? requestOptions}) async* {
   var sdkCursor = after;
   while (true) {
     final sdkPage = await listProjectRateLimits(
@@ -639,7 +682,6 @@ Stream<SdkPage<ProjectRateLimitListResponse, ProjectRateLimit>> listProjectRateL
     sdkCursor = sdkNext;
   }
 }
-
 
 /// Updates a rate limit configuration for a project. Use `project_id` and `rate_limit_id` to identify the project and
 /// rate limit, then provide the limit values to change. The response returns the updated rate limit configuration.
@@ -668,30 +710,37 @@ Future<ProjectRateLimit> updateProjectRateLimits(ClientConfig config,
     int? maxRequestsPer1Day,
     int? batch1DayMaxInputTokens,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ProjectRateLimit>('POST',
+  return (await sdkRequest<ProjectRateLimit>(
+          'POST',
           '/organization/projects'
-'/${SdkUtils.pathSegment('project_id', projectId)}/rate_limits'
-'/${SdkUtils.pathSegment('rate_limit_id', rateLimitId)}',
+              '/${SdkUtils.pathSegment('project_id', projectId)}/rate_limits'
+              '/${SdkUtils.pathSegment('rate_limit_id', rateLimitId)}',
           config: config,
           body: {
-            'max_requests_per_1_minute': SdkUtils.optional(maxRequestsPer1Minute),
+            'max_requests_per_1_minute':
+                SdkUtils.optional(maxRequestsPer1Minute),
             'max_tokens_per_1_minute': SdkUtils.optional(maxTokensPer1Minute),
             'max_images_per_1_minute': SdkUtils.optional(maxImagesPer1Minute),
-            'max_audio_megabytes_per_1_minute': SdkUtils.optional(maxAudioMegabytesPer1Minute),
+            'max_audio_megabytes_per_1_minute':
+                SdkUtils.optional(maxAudioMegabytesPer1Minute),
             'max_requests_per_1_day': SdkUtils.optional(maxRequestsPer1Day),
-            'batch_1_day_max_input_tokens': SdkUtils.optional(batch1DayMaxInputTokens)
+            'batch_1_day_max_input_tokens':
+                SdkUtils.optional(batch1DayMaxInputTokens)
           },
           operationId: 'updateProjectRateLimits',
-          fromJsonRaw: (value) => ProjectRateLimit.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ProjectRateLimit.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Returns a list of service accounts in the project.
 ///
@@ -702,30 +751,34 @@ Future<ProjectRateLimit> updateProjectRateLimits(ClientConfig config,
 ///   your place in the list. For instance, if you make a list request and receive
 ///   100 objects, ending with obj_foo, your subsequent call can include
 ///   after=obj_foo in order to fetch the next page of the list.
-Future<ProjectServiceAccountListResponse>
-    listProjectServiceAccounts(ClientConfig config,
-        {required String projectId,
-        int? limit,
-        String? after,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ProjectServiceAccountListResponse>('GET',
+Future<ProjectServiceAccountListResponse> listProjectServiceAccounts(
+    ClientConfig config,
+    {required String projectId,
+    int? limit,
+    String? after,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ProjectServiceAccountListResponse>(
+          'GET',
           '/organization/projects'
-'/${SdkUtils.pathSegment('project_id', projectId)}/service_accounts',
+              '/${SdkUtils.pathSegment('project_id', projectId)}/service_accounts',
           config: config,
           query: {'limit': limit, 'after': after},
           operationId: 'listProjectServiceAccounts',
-          fromJsonRaw: (value) => ProjectServiceAccountListResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ProjectServiceAccountListResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Returns a list of service accounts in the project.
 ///
@@ -737,27 +790,29 @@ Future<ProjectServiceAccountListResponse>
 ///   100 objects, ending with obj_foo, your subsequent call can include
 ///   after=obj_foo in order to fetch the next page of the list.
 Stream<ProjectServiceAccount> listProjectServiceAccountsPaginated(
-  ClientConfig config,
-  {required String projectId, int? limit, String? after, RequestOptions? requestOptions}
-) async* {
-  await for (
-    final sdkPage in listProjectServiceAccountsPages(
-      config,
-      projectId: projectId,
-      limit: limit,
-      after: after,
-      requestOptions: requestOptions,
-    )
-  ) {
+    ClientConfig config,
+    {required String projectId,
+    int? limit,
+    String? after,
+    RequestOptions? requestOptions}) async* {
+  await for (final sdkPage in listProjectServiceAccountsPages(
+    config,
+    projectId: projectId,
+    limit: limit,
+    after: after,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listProjectServiceAccountsPaginated], each with the answer it came in.
-Stream<SdkPage<ProjectServiceAccountListResponse, ProjectServiceAccount>> listProjectServiceAccountsPages(
-  ClientConfig config,
-  {required String projectId, int? limit, String? after, RequestOptions? requestOptions}
-) async* {
+Stream<SdkPage<ProjectServiceAccountListResponse, ProjectServiceAccount>>
+    listProjectServiceAccountsPages(ClientConfig config,
+        {required String projectId,
+        int? limit,
+        String? after,
+        RequestOptions? requestOptions}) async* {
   var sdkCursor = after;
   while (true) {
     final sdkPage = await listProjectServiceAccounts(
@@ -777,7 +832,6 @@ Stream<SdkPage<ProjectServiceAccountListResponse, ProjectServiceAccount>> listPr
   }
 }
 
-
 /// Creates a service account in a project and, by default, returns an unredacted API key for it. Supply a `name`; set
 /// `create_service_account_only` to create the account without default roles or an API key, and use
 /// `expires_in_seconds` to configure the initial key's lifetime.
@@ -794,34 +848,40 @@ Stream<SdkPage<ProjectServiceAccountListResponse, ProjectServiceAccount>> listPr
 ///   or project policy requires an expiration. When a policy sets a maximum
 ///   lifetime, this value must be provided and must not exceed that limit. A
 ///   non-null value cannot be used when `create_service_account_only` is true.
-Future<ProjectServiceAccountCreateResponse>
-    createProjectServiceAccount(ClientConfig config,
-        {required String projectId,
-        required String name,
-        bool? createServiceAccountOnly,
-        int? expiresInSeconds,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ProjectServiceAccountCreateResponse>('POST',
+Future<ProjectServiceAccountCreateResponse> createProjectServiceAccount(
+    ClientConfig config,
+    {required String projectId,
+    required String name,
+    bool? createServiceAccountOnly,
+    int? expiresInSeconds,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ProjectServiceAccountCreateResponse>(
+          'POST',
           '/organization/projects'
-'/${SdkUtils.pathSegment('project_id', projectId)}/service_accounts',
+              '/${SdkUtils.pathSegment('project_id', projectId)}/service_accounts',
           config: config,
           body: {
             'name': name,
-            'create_service_account_only': SdkUtils.optional(createServiceAccountOnly),
+            'create_service_account_only':
+                SdkUtils.optional(createServiceAccountOnly),
             'expires_in_seconds': SdkUtils.optional(expiresInSeconds)
           },
           operationId: 'createProjectServiceAccount',
-          fromJsonRaw: (value) => ProjectServiceAccountCreateResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ProjectServiceAccountCreateResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Retrieves a service account in a project. Use the project and service account identifiers to inspect the account's
 /// name, role, and creation timestamp.
@@ -834,23 +894,25 @@ Future<ProjectServiceAccount> retrieveProjectServiceAccount(ClientConfig config,
     {required String projectId,
     required String serviceAccountId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ProjectServiceAccount>('GET',
+  return (await sdkRequest<ProjectServiceAccount>(
+          'GET',
           '/organization/projects'
-'/${SdkUtils.pathSegment('project_id', projectId)}/service_accounts'
-'/${SdkUtils.pathSegment('service_account_id', serviceAccountId)}',
+              '/${SdkUtils.pathSegment('project_id', projectId)}/service_accounts'
+              '/${SdkUtils.pathSegment('service_account_id', serviceAccountId)}',
           config: config,
           operationId: 'retrieveProjectServiceAccount',
-          fromJsonRaw: (value) => ProjectServiceAccount.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ProjectServiceAccount.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '403': (value) =>
+            PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Updates a service account in a project. Supply `name` or `role` to change the corresponding account property; the
 /// role must be `member` or `owner`.
@@ -867,55 +929,62 @@ Future<ProjectServiceAccount> updateProjectServiceAccount(ClientConfig config,
     String? name,
     UpdateProjectServiceAccountBodyRole? role,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ProjectServiceAccount>('POST',
+  return (await sdkRequest<ProjectServiceAccount>(
+          'POST',
           '/organization/projects'
-'/${SdkUtils.pathSegment('project_id', projectId)}/service_accounts'
-'/${SdkUtils.pathSegment('service_account_id', serviceAccountId)}',
+              '/${SdkUtils.pathSegment('project_id', projectId)}/service_accounts'
+              '/${SdkUtils.pathSegment('service_account_id', serviceAccountId)}',
           config: config,
           body: {
             'name': SdkUtils.optional(name),
             'role': SdkUtils.optional(role)
           },
           operationId: 'updateProjectServiceAccount',
-          fromJsonRaw: (value) => ProjectServiceAccount.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ProjectServiceAccount.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Deletes a service account from the project. Returns confirmation of service account deletion, or an error if the
 /// project is archived (archived projects have no service accounts).
 ///
 /// [projectId] The ID of the project.
 /// [serviceAccountId] The ID of the service account.
-Future<ProjectServiceAccountDeleteResponse>
-    deleteProjectServiceAccount(ClientConfig config,
-        {required String projectId,
-        required String serviceAccountId,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ProjectServiceAccountDeleteResponse>('DELETE',
+Future<ProjectServiceAccountDeleteResponse> deleteProjectServiceAccount(
+    ClientConfig config,
+    {required String projectId,
+    required String serviceAccountId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ProjectServiceAccountDeleteResponse>(
+          'DELETE',
           '/organization/projects'
-'/${SdkUtils.pathSegment('project_id', projectId)}/service_accounts'
-'/${SdkUtils.pathSegment('service_account_id', serviceAccountId)}',
+              '/${SdkUtils.pathSegment('project_id', projectId)}/service_accounts'
+              '/${SdkUtils.pathSegment('service_account_id', serviceAccountId)}',
           config: config,
           operationId: 'deleteProjectServiceAccount',
-          fromJsonRaw: (value) => ProjectServiceAccountDeleteResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ProjectServiceAccountDeleteResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '403': (value) =>
+            PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Lists users in a project using cursor-based pagination. Set `limit` to control the number of results and pass an
 /// `after` cursor from a previous response to continue through the list.
@@ -934,24 +1003,28 @@ Future<ProjectUserListResponse> listProjectUsers(ClientConfig config,
     int? limit,
     String? after,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ProjectUserListResponse>('GET',
+  return (await sdkRequest<ProjectUserListResponse>(
+          'GET',
           '/organization/projects'
-'/${SdkUtils.pathSegment('project_id', projectId)}/users',
+              '/${SdkUtils.pathSegment('project_id', projectId)}/users',
           config: config,
           query: {'limit': limit, 'after': after},
           operationId: 'listProjectUsers',
-          fromJsonRaw: (value) => ProjectUserListResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ProjectUserListResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Lists users in a project using cursor-based pagination. Set `limit` to control the number of results and pass an
 /// `after` cursor from a previous response to continue through the list.
@@ -965,28 +1038,29 @@ Future<ProjectUserListResponse> listProjectUsers(ClientConfig config,
 ///   your place in the list. For instance, if you make a list request and receive
 ///   100 objects, ending with obj_foo, your subsequent call can include
 ///   after=obj_foo in order to fetch the next page of the list.
-Stream<ProjectUser> listProjectUsersPaginated(
-  ClientConfig config,
-  {required String projectId, int? limit, String? after, RequestOptions? requestOptions}
-) async* {
-  await for (
-    final sdkPage in listProjectUsersPages(
-      config,
-      projectId: projectId,
-      limit: limit,
-      after: after,
-      requestOptions: requestOptions,
-    )
-  ) {
+Stream<ProjectUser> listProjectUsersPaginated(ClientConfig config,
+    {required String projectId,
+    int? limit,
+    String? after,
+    RequestOptions? requestOptions}) async* {
+  await for (final sdkPage in listProjectUsersPages(
+    config,
+    projectId: projectId,
+    limit: limit,
+    after: after,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listProjectUsersPaginated], each with the answer it came in.
 Stream<SdkPage<ProjectUserListResponse, ProjectUser>> listProjectUsersPages(
-  ClientConfig config,
-  {required String projectId, int? limit, String? after, RequestOptions? requestOptions}
-) async* {
+    ClientConfig config,
+    {required String projectId,
+    int? limit,
+    String? after,
+    RequestOptions? requestOptions}) async* {
   var sdkCursor = after;
   while (true) {
     final sdkPage = await listProjectUsers(
@@ -1006,7 +1080,6 @@ Stream<SdkPage<ProjectUserListResponse, ProjectUser>> listProjectUsersPages(
   }
 }
 
-
 /// Adds a user to the project. Users must already be members of the organization to be added to a project.
 ///
 /// [projectId] The ID of the project.
@@ -1019,9 +1092,10 @@ Future<ProjectUser> createProjectUser(ClientConfig config,
     String? userId,
     String? email,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ProjectUser>('POST',
+  return (await sdkRequest<ProjectUser>(
+          'POST',
           '/organization/projects'
-'/${SdkUtils.pathSegment('project_id', projectId)}/users',
+              '/${SdkUtils.pathSegment('project_id', projectId)}/users',
           config: config,
           body: {
             'role': role,
@@ -1029,18 +1103,23 @@ Future<ProjectUser> createProjectUser(ClientConfig config,
             'email': SdkUtils.optional(email)
           },
           operationId: 'createProjectUser',
-          fromJsonRaw: (value) => ProjectUser.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ProjectUser.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Retrieves a user's membership details for a project. Use `project_id` and `user_id` to identify the project and
 /// user, and review the returned role and membership timestamp.
@@ -1053,23 +1132,25 @@ Future<ProjectUser> retrieveProjectUser(ClientConfig config,
     {required String projectId,
     required String userId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ProjectUser>('GET',
+  return (await sdkRequest<ProjectUser>(
+          'GET',
           '/organization/projects'
-'/${SdkUtils.pathSegment('project_id', projectId)}/users'
-'/${SdkUtils.pathSegment('user_id', userId)}',
+              '/${SdkUtils.pathSegment('project_id', projectId)}/users'
+              '/${SdkUtils.pathSegment('user_id', userId)}',
           config: config,
           operationId: 'retrieveProjectUser',
-          fromJsonRaw: (value) => ProjectUser.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ProjectUser.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '403': (value) =>
+            PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Updates a user's role in a project. Use `project_id` and `user_id` to identify the project membership, and set
 /// `role` to `owner` or `member` when changing the role.
@@ -1084,24 +1165,29 @@ Future<ProjectUser> modifyProjectUser(ClientConfig config,
     required String userId,
     String? role,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ProjectUser>('POST',
+  return (await sdkRequest<ProjectUser>(
+          'POST',
           '/organization/projects'
-'/${SdkUtils.pathSegment('project_id', projectId)}/users'
-'/${SdkUtils.pathSegment('user_id', userId)}',
+              '/${SdkUtils.pathSegment('project_id', projectId)}/users'
+              '/${SdkUtils.pathSegment('user_id', userId)}',
           config: config,
           body: {'role': SdkUtils.optional(role)},
           operationId: 'modifyProjectUser',
-          fromJsonRaw: (value) => ProjectUser.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ProjectUser.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Deletes a user from the project. Returns confirmation of project user deletion, or an error if the project is
 /// archived (archived projects have no users).
@@ -1112,23 +1198,25 @@ Future<ProjectUserDeleteResponse> deleteProjectUser(ClientConfig config,
     {required String projectId,
     required String userId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ProjectUserDeleteResponse>('DELETE',
+  return (await sdkRequest<ProjectUserDeleteResponse>(
+          'DELETE',
           '/organization/projects'
-'/${SdkUtils.pathSegment('project_id', projectId)}/users'
-'/${SdkUtils.pathSegment('user_id', userId)}',
+              '/${SdkUtils.pathSegment('project_id', projectId)}/users'
+              '/${SdkUtils.pathSegment('user_id', userId)}',
           config: config,
           operationId: 'deleteProjectUser',
-          fromJsonRaw: (value) => ProjectUserDeleteResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ProjectUserDeleteResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '403': (value) =>
+            PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Creates an API key for a service account in a project. Use `name` and `scopes` to set the key's label and scopes,
 /// and `expires_in_seconds` to configure its lifetime. The response includes the unredacted key value and its
@@ -1142,19 +1230,20 @@ Future<ProjectUserDeleteResponse> deleteProjectUser(ClientConfig config,
 /// [scopes] API key scopes.
 /// [expiresInSeconds] Optional API value serialized in the `expires_in_seconds`
 ///   wire field.
-Future<ServiceAccountApiKeyBody>
-    createProjectsServiceAccountApiKey(ClientConfig config,
-        {required String projectId,
-        required String serviceAccountId,
-        String? name,
-        List<String>? scopes,
-        int? expiresInSeconds,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ServiceAccountApiKeyBody>('POST',
+Future<ServiceAccountApiKeyBody> createProjectsServiceAccountApiKey(
+    ClientConfig config,
+    {required String projectId,
+    required String serviceAccountId,
+    String? name,
+    List<String>? scopes,
+    int? expiresInSeconds,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ServiceAccountApiKeyBody>(
+          'POST',
           '/organization/projects'
-'/${SdkUtils.pathSegment('project_id', projectId)}/service_accounts'
-'/${SdkUtils.pathSegment('service_account_id', serviceAccountId)}'
-'/api_keys',
+              '/${SdkUtils.pathSegment('project_id', projectId)}/service_accounts'
+              '/${SdkUtils.pathSegment('service_account_id', serviceAccountId)}'
+              '/api_keys',
           config: config,
           body: {
             'name': SdkUtils.optional(name),
@@ -1162,14 +1251,20 @@ Future<ServiceAccountApiKeyBody>
             'expires_in_seconds': SdkUtils.optional(expiresInSeconds)
           },
           operationId: 'createProjectsServiceAccountApiKey',
-          fromJsonRaw: (value) => ServiceAccountApiKeyBody.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ServiceAccountApiKeyBody.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }

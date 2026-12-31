@@ -5,12 +5,12 @@ part of 'usage.dart';
 
 // usage domain models
 final class UsageVectorStoresBucketWidth {
-
   final String value;
 
   const UsageVectorStoresBucketWidth._(this.value);
 
-  factory UsageVectorStoresBucketWidth.fromJson(String value) => UsageVectorStoresBucketWidth._(value);
+  factory UsageVectorStoresBucketWidth.fromJson(String value) =>
+      UsageVectorStoresBucketWidth._(value);
 
   static const v1m = UsageVectorStoresBucketWidth._('1m');
   static const v1h = UsageVectorStoresBucketWidth._('1h');
@@ -18,30 +18,36 @@ final class UsageVectorStoresBucketWidth {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UsageVectorStoresBucketWidth && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UsageVectorStoresBucketWidth && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class UsageVectorStoresGroupBy {
-
   final String value;
 
   const UsageVectorStoresGroupBy._(this.value);
 
-  factory UsageVectorStoresGroupBy.fromJson(String value) => UsageVectorStoresGroupBy._(value);
+  factory UsageVectorStoresGroupBy.fromJson(String value) =>
+      UsageVectorStoresGroupBy._(value);
 
   static const projectId = UsageVectorStoresGroupBy._('project_id');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UsageVectorStoresGroupBy && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UsageVectorStoresGroupBy && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

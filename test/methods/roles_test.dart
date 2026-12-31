@@ -3,7 +3,8 @@
 
 import 'package:octridev_openai/octridev_openai.dart';
 import 'package:octridev_openai/methods/roles.dart' as roles_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -45,7 +46,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('createRolesProjectRole answers 400 with its declared error body', () async {
+    test('createRolesProjectRole answers 400 with its declared error body',
+        () async {
       final example = MethodExample('createRolesProjectRole', '400');
       await example.expectError(
         400,
@@ -67,20 +69,24 @@ void main() {
 
     test('deleteRole answers 400 with its declared error body', () async {
       final example = MethodExample('deleteRole', '400');
-      await example.expectError(400, () => roles_methods.deleteRole(config, roleId: 'role-1'));
+      await example.expectError(
+          400, () => roles_methods.deleteRole(config, roleId: 'role-1'));
     });
 
     test('deleteRolesProjectRole', () async {
       final example = MethodExample('deleteRolesProjectRole');
-      final actual = await roles_methods.deleteRolesProjectRole(config, projectId: 'project-1', roleId: 'role-1');
+      final actual = await roles_methods.deleteRolesProjectRole(config,
+          projectId: 'project-1', roleId: 'role-1');
       example.expectAnswer(actual);
     });
 
-    test('deleteRolesProjectRole answers 400 with its declared error body', () async {
+    test('deleteRolesProjectRole answers 400 with its declared error body',
+        () async {
       final example = MethodExample('deleteRolesProjectRole', '400');
       await example.expectError(
         400,
-        () => roles_methods.deleteRolesProjectRole(config, projectId: 'project-1', roleId: 'role-1'),
+        () => roles_methods.deleteRolesProjectRole(config,
+            projectId: 'project-1', roleId: 'role-1'),
       );
     });
 
@@ -99,7 +105,8 @@ void main() {
       final example = MethodExample('listRoles', '400');
       await example.expectError(
         400,
-        () => roles_methods.listRoles(config, limit: 1000, after: 'after', order: ListRolesOrder.fromJson('asc')),
+        () => roles_methods.listRoles(config,
+            limit: 1000, after: 'after', order: ListRolesOrder.fromJson('asc')),
       );
     });
 
@@ -115,7 +122,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listRolesProjectRoles answers 400 with its declared error body', () async {
+    test('listRolesProjectRoles answers 400 with its declared error body',
+        () async {
       final example = MethodExample('listRolesProjectRoles', '400');
       await example.expectError(
         400,
@@ -137,20 +145,24 @@ void main() {
 
     test('retrieveRole answers 403 with its declared error body', () async {
       final example = MethodExample('retrieveRole', '403');
-      await example.expectError(403, () => roles_methods.retrieveRole(config, roleId: 'role-1'));
+      await example.expectError(
+          403, () => roles_methods.retrieveRole(config, roleId: 'role-1'));
     });
 
     test('retrieveRolesProjectRole', () async {
       final example = MethodExample('retrieveRolesProjectRole');
-      final actual = await roles_methods.retrieveRolesProjectRole(config, projectId: 'project-1', roleId: 'role-1');
+      final actual = await roles_methods.retrieveRolesProjectRole(config,
+          projectId: 'project-1', roleId: 'role-1');
       example.expectAnswer(actual);
     });
 
-    test('retrieveRolesProjectRole answers 403 with its declared error body', () async {
+    test('retrieveRolesProjectRole answers 403 with its declared error body',
+        () async {
       final example = MethodExample('retrieveRolesProjectRole', '403');
       await example.expectError(
         403,
-        () => roles_methods.retrieveRolesProjectRole(config, projectId: 'project-1', roleId: 'role-1'),
+        () => roles_methods.retrieveRolesProjectRole(config,
+            projectId: 'project-1', roleId: 'role-1'),
       );
     });
 
@@ -193,7 +205,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('updateRolesProjectRole answers 400 with its declared error body', () async {
+    test('updateRolesProjectRole answers 400 with its declared error body',
+        () async {
       final example = MethodExample('updateRolesProjectRole', '400');
       await example.expectError(
         400,

@@ -8,6 +8,7 @@ part of 'responses_beta_local.dart';
 class BetaLocalEnvironmentParam implements SdkJsonModel {
   /// Use a local computer environment.
   final BetaLocalEnvironmentParamType type;
+
   /// An optional list of skills.
   final List<BetaLocalSkillParam>? skills;
 
@@ -21,24 +22,39 @@ class BetaLocalEnvironmentParam implements SdkJsonModel {
   BetaLocalEnvironmentParam _copyWith({
     Object? type = sdkOmittedValue,
     Object? skills = sdkOmittedValue,
-  }) => BetaLocalEnvironmentParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaLocalEnvironmentParamType,
-    skills: identical(skills, sdkOmittedValue) ? this.skills : skills as List<BetaLocalSkillParam>?,
-  );
+  }) =>
+      BetaLocalEnvironmentParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaLocalEnvironmentParamType,
+        skills: identical(skills, sdkOmittedValue)
+            ? this.skills
+            : skills as List<BetaLocalSkillParam>?,
+      );
 
-  factory BetaLocalEnvironmentParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaLocalEnvironmentParam(
-    type: sdkRequired<BetaLocalEnvironmentParamType>(
-      json['type'] != null ? BetaLocalEnvironmentParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    skills: (json['skills'] as List?)?.map((e) => BetaLocalSkillParam.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory BetaLocalEnvironmentParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaLocalEnvironmentParam(
+            type: sdkRequired<BetaLocalEnvironmentParamType>(
+              json['type'] != null
+                  ? BetaLocalEnvironmentParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            skills: (json['skills'] as List?)
+                ?.map((e) =>
+                    BetaLocalSkillParam.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (skills case final value?) 'skills': value.map((item) => item.toJson()).toList(),
-  };
+        'type': type.toJson(),
+        if (skills case final value?)
+          'skills': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// Represents the use of a local environment to perform shell actions.
@@ -48,40 +64,55 @@ class BetaLocalEnvironmentResource implements SdkJsonModel {
 
   const BetaLocalEnvironmentResource({required this.type});
 
-  BetaLocalEnvironmentResource Function({BetaLocalEnvironmentResourceType type}) get copyWith => _copyWith;
+  BetaLocalEnvironmentResource Function({BetaLocalEnvironmentResourceType type})
+      get copyWith => _copyWith;
 
-  BetaLocalEnvironmentResource _copyWith({Object? type = sdkOmittedValue}) => BetaLocalEnvironmentResource(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaLocalEnvironmentResourceType,
-  );
+  BetaLocalEnvironmentResource _copyWith({Object? type = sdkOmittedValue}) =>
+      BetaLocalEnvironmentResource(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaLocalEnvironmentResourceType,
+      );
 
   factory BetaLocalEnvironmentResource.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaLocalEnvironmentResource(
-    type: sdkRequired<BetaLocalEnvironmentResourceType>(
-      json['type'] != null ? BetaLocalEnvironmentResourceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          BetaLocalEnvironmentResource(
+            type: sdkRequired<BetaLocalEnvironmentResourceType>(
+              json['type'] != null
+                  ? BetaLocalEnvironmentResourceType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }
 
 /// Execute a shell command on the server.
 class BetaLocalShellExecAction implements SdkJsonModel {
   /// The type of the local shell action. Always `exec`.
   final BetaLocalShellExecActionType type;
+
   /// The command to run.
   final List<String> command;
+
   /// Optional `integer` value serialized in the `timeout_ms` wire field.
   final int? timeoutMs;
+
   /// Optional `string` value serialized in the `working_directory` wire field.
   final String? workingDirectory;
+
   /// Environment variables to set for the command.
   final Map<String, String> env;
+
   /// Optional `string` value serialized in the `user` wire field.
   final String? user;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -111,62 +142,89 @@ class BetaLocalShellExecAction implements SdkJsonModel {
     Object? workingDirectory = sdkOmittedValue,
     Object? env = sdkOmittedValue,
     Object? user = sdkOmittedValue,
-  }) => BetaLocalShellExecAction(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaLocalShellExecActionType,
-    command: identical(command, sdkOmittedValue) ? this.command : command as List<String>,
-    timeoutMs: identical(timeoutMs, sdkOmittedValue) ? this.timeoutMs : timeoutMs as int?,
-    workingDirectory: identical(
-      workingDirectory,
-      sdkOmittedValue,
-    ) ? this.workingDirectory : workingDirectory as String?,
-    env: identical(env, sdkOmittedValue) ? this.env : env as Map<String, String>,
-    user: identical(user, sdkOmittedValue) ? this.user : user as String?,
-    clear: clear,
-  );
+  }) =>
+      BetaLocalShellExecAction(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaLocalShellExecActionType,
+        command: identical(command, sdkOmittedValue)
+            ? this.command
+            : command as List<String>,
+        timeoutMs: identical(timeoutMs, sdkOmittedValue)
+            ? this.timeoutMs
+            : timeoutMs as int?,
+        workingDirectory: identical(
+          workingDirectory,
+          sdkOmittedValue,
+        )
+            ? this.workingDirectory
+            : workingDirectory as String?,
+        env: identical(env, sdkOmittedValue)
+            ? this.env
+            : env as Map<String, String>,
+        user: identical(user, sdkOmittedValue) ? this.user : user as String?,
+        clear: clear,
+      );
 
-  factory BetaLocalShellExecAction.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaLocalShellExecAction(
-    type: sdkRequired<BetaLocalShellExecActionType>(
-      json['type'] != null ? BetaLocalShellExecActionType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    command: sdkRequired<List<String>>((json['command'] as List?)?.map((e) => e as String).toList(), 'command'),
-    timeoutMs: (json['timeout_ms'] as num?)?.toInt(),
-    workingDirectory: json['working_directory'] as String?,
-    env: sdkRequired<Map<String, String>>(
-      json['env'] == null ? null : Map<String, dynamic>.from(json['env'] as Map).map(
-        (key, value) => MapEntry(key, value as String)
-      ),
-      'env',
-    ),
-    user: json['user'] as String?,
-  ), json);
+  factory BetaLocalShellExecAction.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaLocalShellExecAction(
+            type: sdkRequired<BetaLocalShellExecActionType>(
+              json['type'] != null
+                  ? BetaLocalShellExecActionType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            command: sdkRequired<List<String>>(
+                (json['command'] as List?)?.map((e) => e as String).toList(),
+                'command'),
+            timeoutMs: (json['timeout_ms'] as num?)?.toInt(),
+            workingDirectory: json['working_directory'] as String?,
+            env: sdkRequired<Map<String, String>>(
+              json['env'] == null
+                  ? null
+                  : Map<String, dynamic>.from(json['env'] as Map)
+                      .map((key, value) => MapEntry(key, value as String)),
+              'env',
+            ),
+            user: json['user'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'timeout_ms', 'working_directory', 'user'}),
-    'type': type.toJson(),
-    'command': command,
-    if (timeoutMs case final value?) 'timeout_ms': value,
-    if (workingDirectory case final value?) 'working_directory': value,
-    'env': env,
-    if (user case final value?) 'user': value,
-  };
+        ...sdkClearedFields(
+            clear, const {'timeout_ms', 'working_directory', 'user'}),
+        'type': type.toJson(),
+        'command': command,
+        if (timeoutMs case final value?) 'timeout_ms': value,
+        if (workingDirectory case final value?) 'working_directory': value,
+        'env': env,
+        if (user case final value?) 'user': value,
+      };
 }
 
 /// A tool call to run a command on the local shell.
 class BetaLocalShellToolCall implements SdkJsonModel {
   /// The agent that produced this item.
   final BetaAgentTag? agent;
+
   /// The type of the local shell call. Always `local_shell_call`.
   final BetaLocalShellToolCallType type;
+
   /// The unique ID of the local shell call.
   final String id;
+
   /// The unique ID of the local shell tool call generated by the model.
   final String callId;
+
   /// Execute a shell command on the server.
   final BetaLocalShellExecAction action;
+
   /// The status of the local shell call.
   final BetaLocalShellToolCallStatus status;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -196,44 +254,67 @@ class BetaLocalShellToolCall implements SdkJsonModel {
     Object? callId = sdkOmittedValue,
     Object? action = sdkOmittedValue,
     Object? status = sdkOmittedValue,
-  }) => BetaLocalShellToolCall(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as BetaAgentTag?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaLocalShellToolCallType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    callId: identical(callId, sdkOmittedValue) ? this.callId : callId as String,
-    action: identical(action, sdkOmittedValue) ? this.action : action as BetaLocalShellExecAction,
-    status: identical(status, sdkOmittedValue) ? this.status : status as BetaLocalShellToolCallStatus,
-    clear: clear,
-  );
+  }) =>
+      BetaLocalShellToolCall(
+        agent: identical(agent, sdkOmittedValue)
+            ? this.agent
+            : agent as BetaAgentTag?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaLocalShellToolCallType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        callId:
+            identical(callId, sdkOmittedValue) ? this.callId : callId as String,
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as BetaLocalShellExecAction,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as BetaLocalShellToolCallStatus,
+        clear: clear,
+      );
 
-  factory BetaLocalShellToolCall.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaLocalShellToolCall(
-    agent: json['agent'] != null ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>) : null,
-    type: sdkRequired<BetaLocalShellToolCallType>(
-      json['type'] != null ? BetaLocalShellToolCallType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    callId: sdkRequired<String>(json['call_id'] as String?, 'call_id'),
-    action: sdkRequired<BetaLocalShellExecAction>(
-      json['action'] != null ? BetaLocalShellExecAction.fromJson(json['action'] as Map<String, dynamic>) : null,
-      'action',
-    ),
-    status: sdkRequired<BetaLocalShellToolCallStatus>(
-      json['status'] != null ? BetaLocalShellToolCallStatus.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-  ), json);
+  factory BetaLocalShellToolCall.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaLocalShellToolCall(
+            agent: json['agent'] != null
+                ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>)
+                : null,
+            type: sdkRequired<BetaLocalShellToolCallType>(
+              json['type'] != null
+                  ? BetaLocalShellToolCallType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            callId: sdkRequired<String>(json['call_id'] as String?, 'call_id'),
+            action: sdkRequired<BetaLocalShellExecAction>(
+              json['action'] != null
+                  ? BetaLocalShellExecAction.fromJson(
+                      json['action'] as Map<String, dynamic>)
+                  : null,
+              'action',
+            ),
+            status: sdkRequired<BetaLocalShellToolCallStatus>(
+              json['status'] != null
+                  ? BetaLocalShellToolCallStatus.fromJson(
+                      json['status'] as String)
+                  : null,
+              'status',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'agent'}),
-    if (agent case final value?) 'agent': value.toJson(),
-    'type': type.toJson(),
-    'id': id,
-    'call_id': callId,
-    'action': action.toJson(),
-    'status': status.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'agent'}),
+        if (agent case final value?) 'agent': value.toJson(),
+        'type': type.toJson(),
+        'id': id,
+        'call_id': callId,
+        'action': action.toJson(),
+        'status': status.toJson(),
+      };
 }
 
 sealed class BetaLocalShellToolCallOutputStatus extends SdkUnion {
@@ -241,31 +322,38 @@ sealed class BetaLocalShellToolCallOutputStatus extends SdkUnion {
   factory BetaLocalShellToolCallOutputStatus.fromJson(Object? json) {
     try {
       return BetaLocalShellToolCallOutputStatusPresetModel(
-        BetaLocalShellToolCallOutputStatusPreset.fromJson(json as String)
-      );
+          BetaLocalShellToolCallOutputStatusPreset.fromJson(json as String));
     } catch (_) {}
-    throw FormatException("No variant matched for BetaLocalShellToolCallOutputStatus");
+    throw FormatException(
+        "No variant matched for BetaLocalShellToolCallOutputStatus");
   }
 }
 
-final class BetaLocalShellToolCallOutputStatusPresetModel extends BetaLocalShellToolCallOutputStatus {
+final class BetaLocalShellToolCallOutputStatusPresetModel
+    extends BetaLocalShellToolCallOutputStatus {
   final BetaLocalShellToolCallOutputStatusPreset value;
   const BetaLocalShellToolCallOutputStatusPresetModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// The output of a local shell tool call.
 class BetaLocalShellToolCallOutput implements SdkJsonModel {
   /// The agent that produced this item.
   final BetaAgentTag? agent;
+
   /// The type of the local shell tool call output. Always `local_shell_call_output`.
   final BetaLocalShellToolCallOutputType type;
+
   /// The unique ID of the local shell tool call generated by the model.
   final String id;
+
   /// A JSON string of the output of the local shell tool call.
   final String output;
+
   /// Optional API value serialized in the `status` wire field.
   final BetaLocalShellToolCallOutputStatusPreset? status;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -292,36 +380,54 @@ class BetaLocalShellToolCallOutput implements SdkJsonModel {
     Object? id = sdkOmittedValue,
     Object? output = sdkOmittedValue,
     Object? status = sdkOmittedValue,
-  }) => BetaLocalShellToolCallOutput(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as BetaAgentTag?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaLocalShellToolCallOutputType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    output: identical(output, sdkOmittedValue) ? this.output : output as String,
-    status: identical(status, sdkOmittedValue) ? this.status : status as BetaLocalShellToolCallOutputStatusPreset?,
-    clear: clear,
-  );
+  }) =>
+      BetaLocalShellToolCallOutput(
+        agent: identical(agent, sdkOmittedValue)
+            ? this.agent
+            : agent as BetaAgentTag?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaLocalShellToolCallOutputType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        output:
+            identical(output, sdkOmittedValue) ? this.output : output as String,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as BetaLocalShellToolCallOutputStatusPreset?,
+        clear: clear,
+      );
 
   factory BetaLocalShellToolCallOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaLocalShellToolCallOutput(
-    agent: json['agent'] != null ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>) : null,
-    type: sdkRequired<BetaLocalShellToolCallOutputType>(
-      json['type'] != null ? BetaLocalShellToolCallOutputType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    output: sdkRequired<String>(json['output'] as String?, 'output'),
-    status: json['status'] != null ? BetaLocalShellToolCallOutputStatusPreset.fromJson(json['status'] as String) : null,
-  ), json);
+      sdkKeepRawJson(
+          BetaLocalShellToolCallOutput(
+            agent: json['agent'] != null
+                ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>)
+                : null,
+            type: sdkRequired<BetaLocalShellToolCallOutputType>(
+              json['type'] != null
+                  ? BetaLocalShellToolCallOutputType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            output: sdkRequired<String>(json['output'] as String?, 'output'),
+            status: json['status'] != null
+                ? BetaLocalShellToolCallOutputStatusPreset.fromJson(
+                    json['status'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'agent', 'status'}),
-    if (agent case final value?) 'agent': value.toJson(),
-    'type': type.toJson(),
-    'id': id,
-    'output': output,
-    if (status case final value?) 'status': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'agent', 'status'}),
+        if (agent case final value?) 'agent': value.toJson(),
+        'type': type.toJson(),
+        'id': id,
+        'output': output,
+        if (status case final value?) 'status': value.toJson(),
+      };
 }
 
 /// A tool that allows the model to execute shell commands in a local environment.
@@ -331,58 +437,78 @@ class BetaLocalShellToolParam implements SdkJsonModel {
 
   const BetaLocalShellToolParam({required this.type});
 
-  BetaLocalShellToolParam Function({BetaLocalShellToolParamType type}) get copyWith => _copyWith;
+  BetaLocalShellToolParam Function({BetaLocalShellToolParamType type})
+      get copyWith => _copyWith;
 
-  BetaLocalShellToolParam _copyWith({Object? type = sdkOmittedValue}) => BetaLocalShellToolParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaLocalShellToolParamType,
-  );
+  BetaLocalShellToolParam _copyWith({Object? type = sdkOmittedValue}) =>
+      BetaLocalShellToolParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaLocalShellToolParamType,
+      );
 
-  factory BetaLocalShellToolParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaLocalShellToolParam(
-    type: sdkRequired<BetaLocalShellToolParamType>(
-      json['type'] != null ? BetaLocalShellToolParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaLocalShellToolParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaLocalShellToolParam(
+            type: sdkRequired<BetaLocalShellToolParamType>(
+              json['type'] != null
+                  ? BetaLocalShellToolParamType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }
 
 /// Typed representation of the `BetaLocalSkillParam` API schema.
 class BetaLocalSkillParam implements SdkJsonModel {
   /// The name of the skill.
   final String name;
+
   /// The description of the skill.
   final String description;
+
   /// The path to the directory containing the skill.
   final String path;
 
-  const BetaLocalSkillParam({required this.name, required this.description, required this.path});
+  const BetaLocalSkillParam(
+      {required this.name, required this.description, required this.path});
 
-  BetaLocalSkillParam Function({String name, String description, String path}) get copyWith => _copyWith;
+  BetaLocalSkillParam Function({String name, String description, String path})
+      get copyWith => _copyWith;
 
   BetaLocalSkillParam _copyWith({
     Object? name = sdkOmittedValue,
     Object? description = sdkOmittedValue,
     Object? path = sdkOmittedValue,
-  }) => BetaLocalSkillParam(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String,
-    path: identical(path, sdkOmittedValue) ? this.path : path as String,
-  );
+  }) =>
+      BetaLocalSkillParam(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String,
+        path: identical(path, sdkOmittedValue) ? this.path : path as String,
+      );
 
-  factory BetaLocalSkillParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaLocalSkillParam(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    description: sdkRequired<String>(json['description'] as String?, 'description'),
-    path: sdkRequired<String>(json['path'] as String?, 'path'),
-  ), json);
+  factory BetaLocalSkillParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaLocalSkillParam(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            description: sdkRequired<String>(
+                json['description'] as String?, 'description'),
+            path: sdkRequired<String>(json['path'] as String?, 'path'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'description': description,
-    'path': path,
-  };
+        'name': name,
+        'description': description,
+        'path': path,
+      };
 }

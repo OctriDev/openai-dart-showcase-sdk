@@ -7,24 +7,31 @@ part of 'responses_beta_custom.dart';
 sealed class BetaCustomToolCallOutputOutput extends SdkUnion {
   const BetaCustomToolCallOutputOutput();
   factory BetaCustomToolCallOutputOutput.fromJson(Object? json) {
-    if (json is String) { return BetaCustomToolCallOutputOutputString(json); }
-    if (json is List) {
-      return BetaCustomToolCallOutputOutputList(
-        json.map((item) => BetaFunctionAndCustomToolCallOutput.fromJson(item)).toList()
-      );
+    if (json is String) {
+      return BetaCustomToolCallOutputOutputString(json);
     }
-    throw FormatException("No variant matched for BetaCustomToolCallOutputOutput");
+    if (json is List) {
+      return BetaCustomToolCallOutputOutputList(json
+          .map((item) => BetaFunctionAndCustomToolCallOutput.fromJson(item))
+          .toList());
+    }
+    throw FormatException(
+        "No variant matched for BetaCustomToolCallOutputOutput");
   }
 }
 
-final class BetaCustomToolCallOutputOutputString extends BetaCustomToolCallOutputOutput {
+final class BetaCustomToolCallOutputOutputString
+    extends BetaCustomToolCallOutputOutput {
   final String value;
   const BetaCustomToolCallOutputOutputString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class BetaCustomToolCallOutputOutputList extends BetaCustomToolCallOutputOutput {
+final class BetaCustomToolCallOutputOutputList
+    extends BetaCustomToolCallOutputOutput {
   final List<BetaFunctionAndCustomToolCallOutput> value;
   const BetaCustomToolCallOutputOutputList(this.value);
-  @override Object? toJson() => value.map((item) => item.toJson()).toList();
+  @override
+  Object? toJson() => value.map((item) => item.toJson()).toList();
 }

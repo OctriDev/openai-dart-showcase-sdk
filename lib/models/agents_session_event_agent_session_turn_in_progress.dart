@@ -8,12 +8,16 @@ part of 'agents_session_event.dart';
 class SessionEventAgentSessionTurnInProgress implements SdkJsonModel {
   /// The type of the object. Always `agent.session.turn.in_progress`.
   final SessionEventAgentSessionTurnInProgressType type;
+
   /// The unique ID of the event.
   final String eventId;
+
   /// The ID of the session associated with the event.
   final String sessionId;
+
   /// The ID of the turn associated with the event.
   final String turnId;
+
   /// The turn at the time it started running.
   final TurnResource turn;
 
@@ -39,35 +43,54 @@ class SessionEventAgentSessionTurnInProgress implements SdkJsonModel {
     Object? sessionId = sdkOmittedValue,
     Object? turnId = sdkOmittedValue,
     Object? turn = sdkOmittedValue,
-  }) => SessionEventAgentSessionTurnInProgress(
-    type: identical(type, sdkOmittedValue) ? this.type : type as SessionEventAgentSessionTurnInProgressType,
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String,
-    sessionId: identical(sessionId, sdkOmittedValue) ? this.sessionId : sessionId as String,
-    turnId: identical(turnId, sdkOmittedValue) ? this.turnId : turnId as String,
-    turn: identical(turn, sdkOmittedValue) ? this.turn : turn as TurnResource,
-  );
+  }) =>
+      SessionEventAgentSessionTurnInProgress(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as SessionEventAgentSessionTurnInProgressType,
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String,
+        sessionId: identical(sessionId, sdkOmittedValue)
+            ? this.sessionId
+            : sessionId as String,
+        turnId:
+            identical(turnId, sdkOmittedValue) ? this.turnId : turnId as String,
+        turn:
+            identical(turn, sdkOmittedValue) ? this.turn : turn as TurnResource,
+      );
 
-  factory SessionEventAgentSessionTurnInProgress.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SessionEventAgentSessionTurnInProgress(
-    type: sdkRequired<SessionEventAgentSessionTurnInProgressType>(
-      json['type'] != null ? SessionEventAgentSessionTurnInProgressType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    eventId: sdkRequired<String>(json['event_id'] as String?, 'event_id'),
-    sessionId: sdkRequired<String>(json['session_id'] as String?, 'session_id'),
-    turnId: sdkRequired<String>(json['turn_id'] as String?, 'turn_id'),
-    turn: sdkRequired<TurnResource>(
-      json['turn'] != null ? TurnResource.fromJson(json['turn'] as Map<String, dynamic>) : null,
-      'turn',
-    ),
-  ), json);
+  factory SessionEventAgentSessionTurnInProgress.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SessionEventAgentSessionTurnInProgress(
+            type: sdkRequired<SessionEventAgentSessionTurnInProgressType>(
+              json['type'] != null
+                  ? SessionEventAgentSessionTurnInProgressType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            eventId:
+                sdkRequired<String>(json['event_id'] as String?, 'event_id'),
+            sessionId: sdkRequired<String>(
+                json['session_id'] as String?, 'session_id'),
+            turnId: sdkRequired<String>(json['turn_id'] as String?, 'turn_id'),
+            turn: sdkRequired<TurnResource>(
+              json['turn'] != null
+                  ? TurnResource.fromJson(json['turn'] as Map<String, dynamic>)
+                  : null,
+              'turn',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'event_id': eventId,
-    'session_id': sessionId,
-    'turn_id': turnId,
-    'turn': turn.toJson(),
-  };
+        'type': type.toJson(),
+        'event_id': eventId,
+        'session_id': sessionId,
+        'turn_id': turnId,
+        'turn': turn.toJson(),
+      };
 }

@@ -8,14 +8,18 @@ part of 'audit_logs.dart';
 class AuditLogActorApiKey implements SdkJsonModel {
   /// The tracking id of the API key.
   final String? id;
+
   /// The type of API key. Can be either `user` or `service_account`.
   final AuditLogActorApiKeyType? type;
+
   /// The user who performed the audit logged action.
   final AuditLogActorUser? user;
+
   /// The service account that performed the audit logged action.
   final AuditLogActorServiceAccount? serviceAccount;
 
-  const AuditLogActorApiKey({this.id, this.type, this.user, this.serviceAccount});
+  const AuditLogActorApiKey(
+      {this.id, this.type, this.user, this.serviceAccount});
 
   AuditLogActorApiKey Function({
     String? id,
@@ -29,30 +33,46 @@ class AuditLogActorApiKey implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? user = sdkOmittedValue,
     Object? serviceAccount = sdkOmittedValue,
-  }) => AuditLogActorApiKey(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as AuditLogActorApiKeyType?,
-    user: identical(user, sdkOmittedValue) ? this.user : user as AuditLogActorUser?,
-    serviceAccount: identical(
-      serviceAccount,
-      sdkOmittedValue,
-    ) ? this.serviceAccount : serviceAccount as AuditLogActorServiceAccount?,
-  );
+  }) =>
+      AuditLogActorApiKey(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as AuditLogActorApiKeyType?,
+        user: identical(user, sdkOmittedValue)
+            ? this.user
+            : user as AuditLogActorUser?,
+        serviceAccount: identical(
+          serviceAccount,
+          sdkOmittedValue,
+        )
+            ? this.serviceAccount
+            : serviceAccount as AuditLogActorServiceAccount?,
+      );
 
-  factory AuditLogActorApiKey.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AuditLogActorApiKey(
-    id: json['id'] as String?,
-    type: json['type'] != null ? AuditLogActorApiKeyType.fromJson(json['type'] as String) : null,
-    user: json['user'] != null ? AuditLogActorUser.fromJson(json['user'] as Map<String, dynamic>) : null,
-    serviceAccount: json['service_account'] != null ? AuditLogActorServiceAccount.fromJson(
-      json['service_account'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory AuditLogActorApiKey.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AuditLogActorApiKey(
+            id: json['id'] as String?,
+            type: json['type'] != null
+                ? AuditLogActorApiKeyType.fromJson(json['type'] as String)
+                : null,
+            user: json['user'] != null
+                ? AuditLogActorUser.fromJson(
+                    json['user'] as Map<String, dynamic>)
+                : null,
+            serviceAccount: json['service_account'] != null
+                ? AuditLogActorServiceAccount.fromJson(
+                    json['service_account'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (type case final value?) 'type': value.toJson(),
-    if (user case final value?) 'user': value.toJson(),
-    if (serviceAccount case final value?) 'service_account': value.toJson(),
-  };
+        if (id case final value?) 'id': value,
+        if (type case final value?) 'type': value.toJson(),
+        if (user case final value?) 'user': value.toJson(),
+        if (serviceAccount case final value?) 'service_account': value.toJson(),
+      };
 }

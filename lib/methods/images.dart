@@ -22,19 +22,19 @@ Future<ImagesResponse> createImageEdit(ClientConfig config,
           body: body.value,
           contentType: contentType ?? body.mediaType,
           operationId: 'createImageEdit',
-          fromJsonRaw: (value) => ImagesResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ImagesResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '410': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '403': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '410': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '503': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Creates an edited image from one or more source images and a text prompt. Send multipart form data with uploaded
 /// image files, or JSON with image references; use `mask` to limit edits to designated areas. You can choose the output
@@ -42,10 +42,10 @@ Future<ImagesResponse> createImageEdit(ClientConfig config,
 ///
 /// Creates an edited or extended image given one or more source images and a prompt. This endpoint supports GPT Image
 /// models.
-Stream<ImageEditStreamEvent> createImageEditStream(
-  ClientConfig config,
-  {required CreateImageEditStreamBody body, String? contentType, RequestOptions? requestOptions}
-) async* {
+Stream<ImageEditStreamEvent> createImageEditStream(ClientConfig config,
+    {required CreateImageEditStreamBody body,
+    String? contentType,
+    RequestOptions? requestOptions}) async* {
   await for (final event in sdkStream(
     'POST',
     '/images/edits',
@@ -67,9 +67,11 @@ Stream<ImageEditStreamEvent> createImageEditStream(
     },
   )) {
     if (event.data == '[DONE]') return;
-    yield sdkEventValue(event, () => sdkDecode(() => ImageEditStreamEvent.fromJson(event.data)));
+    yield sdkEventValue(event,
+        () => sdkDecode(() => ImageEditStreamEvent.fromJson(event.data)));
   }
 }
+
 /// Creates one or more images from a text prompt using the specified image model. Provide `model` and `prompt`; `n`
 /// defaults to 1, and you can enable streaming with `stream`. Use `size`, `quality`, and `output_format` to control the
 /// generated images.
@@ -186,19 +188,25 @@ Future<ImagesResponse> createImage(ClientConfig config,
             'user': SdkUtils.optional(user)
           },
           operationId: 'createImage',
-          fromJsonRaw: (value) => ImagesResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ImagesResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '410': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '410': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Creates one or more images from a text prompt using the specified image model. Provide `model` and `prompt`; `n`
 /// defaults to 1, and you can enable streaming with `stream`. Use `size`, `quality`, and `output_format` to control the
@@ -269,45 +277,43 @@ Future<ImagesResponse> createImage(ClientConfig config,
 ///   more](https://developers.openai.com/api/docs/guides/safety-best-practices#im
 ///   plement-safety-identifiers).
 Stream<ImageGenStreamEvent> createImageStream(
-  ClientConfig config,
-  {
-    required String prompt,
-    required String model,
-    int? n,
-    String? quality,
-    CreateImageRequestResponseFormat? responseFormat,
-    String? outputFormat,
-    int? outputCompression,
-    PartialImages? partialImages,
-    String? size,
-    String? moderation,
-    String? background,
-    CreateImageRequestStyle? style,
-    String? safetyIdentifier,
-    String? user,
-    RequestOptions? requestOptions,
-  }
-) async* {
+  ClientConfig config, {
+  required String prompt,
+  required String model,
+  int? n,
+  String? quality,
+  CreateImageRequestResponseFormat? responseFormat,
+  String? outputFormat,
+  int? outputCompression,
+  PartialImages? partialImages,
+  String? size,
+  String? moderation,
+  String? background,
+  CreateImageRequestStyle? style,
+  String? safetyIdentifier,
+  String? user,
+  RequestOptions? requestOptions,
+}) async* {
   await for (final event in sdkStream(
     'POST',
     '/images/generations',
     config: config,
     body: {
-    'prompt': prompt,
-    'model': model,
-    'n': SdkUtils.optional(n),
-    'quality': SdkUtils.optional(quality),
-    'response_format': SdkUtils.optional(responseFormat),
-    'output_format': SdkUtils.optional(outputFormat),
-    'output_compression': SdkUtils.optional(outputCompression),
-    'partial_images': SdkUtils.optional(partialImages),
-    'size': SdkUtils.optional(size),
-    'moderation': SdkUtils.optional(moderation),
-    'background': SdkUtils.optional(background),
-    'style': SdkUtils.optional(style),
-    'safety_identifier': SdkUtils.optional(safetyIdentifier),
-    'user': SdkUtils.optional(user),
-  },
+      'prompt': prompt,
+      'model': model,
+      'n': SdkUtils.optional(n),
+      'quality': SdkUtils.optional(quality),
+      'response_format': SdkUtils.optional(responseFormat),
+      'output_format': SdkUtils.optional(outputFormat),
+      'output_compression': SdkUtils.optional(outputCompression),
+      'partial_images': SdkUtils.optional(partialImages),
+      'size': SdkUtils.optional(size),
+      'moderation': SdkUtils.optional(moderation),
+      'background': SdkUtils.optional(background),
+      'style': SdkUtils.optional(style),
+      'safety_identifier': SdkUtils.optional(safetyIdentifier),
+      'user': SdkUtils.optional(user),
+    },
     operationId: 'createImageStream',
     streamFormat: 'sse',
     streamMediaType: 'text/event-stream',
@@ -323,9 +329,11 @@ Stream<ImageGenStreamEvent> createImageStream(
     },
   )) {
     if (event.data == '[DONE]') return;
-    yield sdkEventValue(event, () => sdkDecode(() => ImageGenStreamEvent.fromJson(event.data)));
+    yield sdkEventValue(
+        event, () => sdkDecode(() => ImageGenStreamEvent.fromJson(event.data)));
   }
 }
+
 /// Creates image variations based on an uploaded image using the legacy image variations contract. This operation is
 /// retired and no longer available; use the image edits endpoint with a GPT Image model and a prompt to create a
 /// variation. The legacy request schema requires a square PNG image smaller than 4 MB.
@@ -373,14 +381,20 @@ Future<ImagesResponse> createImageVariation(ClientConfig config,
           },
           contentType: 'multipart/form-data',
           operationId: 'createImageVariation',
-          fromJsonRaw: (value) => ImagesResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ImagesResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '410': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '410': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }

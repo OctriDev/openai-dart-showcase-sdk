@@ -11,22 +11,33 @@ class LiveCodeInterpreterToolInputParam implements SdkJsonModel {
 
   const LiveCodeInterpreterToolInputParam({required this.type});
 
-  LiveCodeInterpreterToolInputParam Function({LiveCodeInterpreterToolInputParamType type}) get copyWith => _copyWith;
+  LiveCodeInterpreterToolInputParam Function(
+      {LiveCodeInterpreterToolInputParamType type}) get copyWith => _copyWith;
 
-  LiveCodeInterpreterToolInputParam _copyWith({Object? type = sdkOmittedValue}) => LiveCodeInterpreterToolInputParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveCodeInterpreterToolInputParamType,
-  );
+  LiveCodeInterpreterToolInputParam _copyWith(
+          {Object? type = sdkOmittedValue}) =>
+      LiveCodeInterpreterToolInputParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveCodeInterpreterToolInputParamType,
+      );
 
-  factory LiveCodeInterpreterToolInputParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(LiveCodeInterpreterToolInputParam(
-    type: sdkRequired<LiveCodeInterpreterToolInputParamType>(
-      json['type'] != null ? LiveCodeInterpreterToolInputParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory LiveCodeInterpreterToolInputParam.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveCodeInterpreterToolInputParam(
+            type: sdkRequired<LiveCodeInterpreterToolInputParamType>(
+              json['type'] != null
+                  ? LiveCodeInterpreterToolInputParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

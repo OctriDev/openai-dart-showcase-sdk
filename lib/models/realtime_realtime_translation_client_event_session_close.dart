@@ -10,10 +10,12 @@ part of 'realtime_realtime_translation.dart';
 class RealtimeTranslationClientEventSessionClose implements SdkJsonModel {
   /// Optional client-generated ID used to identify this event.
   final String? eventId;
+
   /// The event type, must be `session.close`.
   final RealtimeTranslationClientEventSessionCloseType type;
 
-  const RealtimeTranslationClientEventSessionClose({this.eventId, required this.type});
+  const RealtimeTranslationClientEventSessionClose(
+      {this.eventId, required this.type});
 
   RealtimeTranslationClientEventSessionClose Function({
     String? eventId,
@@ -23,23 +25,34 @@ class RealtimeTranslationClientEventSessionClose implements SdkJsonModel {
   RealtimeTranslationClientEventSessionClose _copyWith({
     Object? eventId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => RealtimeTranslationClientEventSessionClose(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RealtimeTranslationClientEventSessionCloseType,
-  );
+  }) =>
+      RealtimeTranslationClientEventSessionClose(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RealtimeTranslationClientEventSessionCloseType,
+      );
 
-  factory RealtimeTranslationClientEventSessionClose.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeTranslationClientEventSessionClose(
-    eventId: json['event_id'] as String?,
-    type: sdkRequired<RealtimeTranslationClientEventSessionCloseType>(
-      json['type'] != null ? RealtimeTranslationClientEventSessionCloseType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory RealtimeTranslationClientEventSessionClose.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeTranslationClientEventSessionClose(
+            eventId: json['event_id'] as String?,
+            type: sdkRequired<RealtimeTranslationClientEventSessionCloseType>(
+              json['type'] != null
+                  ? RealtimeTranslationClientEventSessionCloseType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (eventId case final value?) 'event_id': value,
-    'type': type.toJson(),
-  };
+        if (eventId case final value?) 'event_id': value,
+        'type': type.toJson(),
+      };
 }

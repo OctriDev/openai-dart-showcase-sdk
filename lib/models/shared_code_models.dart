@@ -8,84 +8,115 @@ part of 'shared_code.dart';
 class CodeInterpreterOutputImage implements SdkJsonModel {
   /// The type of the output. Always `image`.
   final CodeInterpreterOutputImageType type;
+
   /// The URL of the image output from the code interpreter.
   final String url;
 
   const CodeInterpreterOutputImage({required this.type, required this.url});
 
-  CodeInterpreterOutputImage Function({CodeInterpreterOutputImageType type, String url}) get copyWith => _copyWith;
+  CodeInterpreterOutputImage Function(
+      {CodeInterpreterOutputImageType type,
+      String url}) get copyWith => _copyWith;
 
   CodeInterpreterOutputImage _copyWith({
     Object? type = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => CodeInterpreterOutputImage(
-    type: identical(type, sdkOmittedValue) ? this.type : type as CodeInterpreterOutputImageType,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-  );
+  }) =>
+      CodeInterpreterOutputImage(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as CodeInterpreterOutputImageType,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+      );
 
-  factory CodeInterpreterOutputImage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CodeInterpreterOutputImage(
-    type: sdkRequired<CodeInterpreterOutputImageType>(
-      json['type'] != null ? CodeInterpreterOutputImageType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+  factory CodeInterpreterOutputImage.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodeInterpreterOutputImage(
+            type: sdkRequired<CodeInterpreterOutputImageType>(
+              json['type'] != null
+                  ? CodeInterpreterOutputImageType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'url': url,
-  };
+        'type': type.toJson(),
+        'url': url,
+      };
 }
 
 /// The logs output from the code interpreter.
 class CodeInterpreterOutputLogs implements SdkJsonModel {
   /// The type of the output. Always `logs`.
   final CodeInterpreterOutputLogsType type;
+
   /// The logs output from the code interpreter.
   final String logs;
 
   const CodeInterpreterOutputLogs({required this.type, required this.logs});
 
-  CodeInterpreterOutputLogs Function({CodeInterpreterOutputLogsType type, String logs}) get copyWith => _copyWith;
+  CodeInterpreterOutputLogs Function(
+      {CodeInterpreterOutputLogsType type,
+      String logs}) get copyWith => _copyWith;
 
   CodeInterpreterOutputLogs _copyWith({
     Object? type = sdkOmittedValue,
     Object? logs = sdkOmittedValue,
-  }) => CodeInterpreterOutputLogs(
-    type: identical(type, sdkOmittedValue) ? this.type : type as CodeInterpreterOutputLogsType,
-    logs: identical(logs, sdkOmittedValue) ? this.logs : logs as String,
-  );
+  }) =>
+      CodeInterpreterOutputLogs(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as CodeInterpreterOutputLogsType,
+        logs: identical(logs, sdkOmittedValue) ? this.logs : logs as String,
+      );
 
-  factory CodeInterpreterOutputLogs.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CodeInterpreterOutputLogs(
-    type: sdkRequired<CodeInterpreterOutputLogsType>(
-      json['type'] != null ? CodeInterpreterOutputLogsType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    logs: sdkRequired<String>(json['logs'] as String?, 'logs'),
-  ), json);
+  factory CodeInterpreterOutputLogs.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodeInterpreterOutputLogs(
+            type: sdkRequired<CodeInterpreterOutputLogsType>(
+              json['type'] != null
+                  ? CodeInterpreterOutputLogsType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            logs: sdkRequired<String>(json['logs'] as String?, 'logs'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'logs': logs,
-  };
+        'type': type.toJson(),
+        'logs': logs,
+      };
 }
 
 /// A tool that runs Python code to help generate a response to a prompt.
 class CodeInterpreterTool implements SdkJsonModel {
   /// The type of the code interpreter tool. Always `code_interpreter`.
   final CodeInterpreterToolType type;
+
   /// The code interpreter container. Can be a container ID or an object that
   /// specifies uploaded file IDs to make available to your code, along with an
   /// optional `memory_limit` setting.
   final CodeInterpreterToolContainer container;
+
   /// The tool invocation context(s).
   final List<CallableToolAllowedCaller>? allowedCallers;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const CodeInterpreterTool({required this.type, required this.container, this.allowedCallers, this.clear = const {}});
+  const CodeInterpreterTool(
+      {required this.type,
+      required this.container,
+      this.allowedCallers,
+      this.clear = const {}});
 
   CodeInterpreterTool Function({
     CodeInterpreterToolType type,
@@ -97,52 +128,72 @@ class CodeInterpreterTool implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? container = sdkOmittedValue,
     Object? allowedCallers = sdkOmittedValue,
-  }) => CodeInterpreterTool(
-    type: identical(type, sdkOmittedValue) ? this.type : type as CodeInterpreterToolType,
-    container: identical(container, sdkOmittedValue) ? this.container : container as CodeInterpreterToolContainer,
-    allowedCallers: identical(
-      allowedCallers,
-      sdkOmittedValue,
-    ) ? this.allowedCallers : allowedCallers as List<CallableToolAllowedCaller>?,
-    clear: clear,
-  );
+  }) =>
+      CodeInterpreterTool(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as CodeInterpreterToolType,
+        container: identical(container, sdkOmittedValue)
+            ? this.container
+            : container as CodeInterpreterToolContainer,
+        allowedCallers: identical(
+          allowedCallers,
+          sdkOmittedValue,
+        )
+            ? this.allowedCallers
+            : allowedCallers as List<CallableToolAllowedCaller>?,
+        clear: clear,
+      );
 
-  factory CodeInterpreterTool.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CodeInterpreterTool(
-    type: sdkRequired<CodeInterpreterToolType>(
-      json['type'] != null ? CodeInterpreterToolType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    container: sdkRequired<CodeInterpreterToolContainer>(
-      json['container'] != null ? CodeInterpreterToolContainer.fromJson(json['container']) : null,
-      'container',
-    ),
-    allowedCallers: (json['allowed_callers'] as List?)?.map(
-      (e) => CallableToolAllowedCaller.fromJson(e as String)
-    ).toList(),
-  ), json);
+  factory CodeInterpreterTool.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodeInterpreterTool(
+            type: sdkRequired<CodeInterpreterToolType>(
+              json['type'] != null
+                  ? CodeInterpreterToolType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            container: sdkRequired<CodeInterpreterToolContainer>(
+              json['container'] != null
+                  ? CodeInterpreterToolContainer.fromJson(json['container'])
+                  : null,
+              'container',
+            ),
+            allowedCallers: (json['allowed_callers'] as List?)
+                ?.map((e) => CallableToolAllowedCaller.fromJson(e as String))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'allowed_callers'}),
-    'type': type.toJson(),
-    'container': container.toJson(),
-    if (allowedCallers case final value?) 'allowed_callers': value.map((item) => item.toJson()).toList(),
-  };
+        ...sdkClearedFields(clear, const {'allowed_callers'}),
+        'type': type.toJson(),
+        'container': container.toJson(),
+        if (allowedCallers case final value?)
+          'allowed_callers': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// A tool call to run code.
 class CodeInterpreterToolCall implements SdkJsonModel {
   /// The type of the code interpreter tool call. Always `code_interpreter_call`.
   final CodeInterpreterToolCallType type;
+
   /// The unique ID of the code interpreter tool call.
   final String id;
+
   /// The status of the code interpreter tool call. Valid values are `in_progress`, `completed`, `incomplete`,
   /// `interpreting`, and `failed`.
   final CodeInterpreterToolCallStatus status;
+
   /// The ID of the container used to run the code.
   final String containerId;
+
   /// Required `string` value serialized in the `code` wire field.
   final String? code;
+
   /// The outputs generated by the code interpreter, such as logs or images.
   /// Can be null if no outputs are available.
   final List<CodeInterpreterToolCallOutputsItem>? outputs;
@@ -172,39 +223,59 @@ class CodeInterpreterToolCall implements SdkJsonModel {
     Object? containerId = sdkOmittedValue,
     Object? code = sdkOmittedValue,
     Object? outputs = sdkOmittedValue,
-  }) => CodeInterpreterToolCall(
-    type: identical(type, sdkOmittedValue) ? this.type : type as CodeInterpreterToolCallType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    status: identical(status, sdkOmittedValue) ? this.status : status as CodeInterpreterToolCallStatus,
-    containerId: identical(containerId, sdkOmittedValue) ? this.containerId : containerId as String,
-    code: identical(code, sdkOmittedValue) ? this.code : code as String?,
-    outputs: identical(outputs, sdkOmittedValue) ? this.outputs : outputs as List<CodeInterpreterToolCallOutputsItem>?,
-  );
+  }) =>
+      CodeInterpreterToolCall(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as CodeInterpreterToolCallType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as CodeInterpreterToolCallStatus,
+        containerId: identical(containerId, sdkOmittedValue)
+            ? this.containerId
+            : containerId as String,
+        code: identical(code, sdkOmittedValue) ? this.code : code as String?,
+        outputs: identical(outputs, sdkOmittedValue)
+            ? this.outputs
+            : outputs as List<CodeInterpreterToolCallOutputsItem>?,
+      );
 
-  factory CodeInterpreterToolCall.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CodeInterpreterToolCall(
-    type: sdkRequired<CodeInterpreterToolCallType>(
-      json['type'] != null ? CodeInterpreterToolCallType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    status: sdkRequired<CodeInterpreterToolCallStatus>(
-      json['status'] != null ? CodeInterpreterToolCallStatus.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    containerId: sdkRequired<String>(json['container_id'] as String?, 'container_id'),
-    code: json['code'] as String?,
-    outputs: (json['outputs'] as List?)?.map((e) => CodeInterpreterToolCallOutputsItem.fromJson(e)).toList(),
-  ), json);
+  factory CodeInterpreterToolCall.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodeInterpreterToolCall(
+            type: sdkRequired<CodeInterpreterToolCallType>(
+              json['type'] != null
+                  ? CodeInterpreterToolCallType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            status: sdkRequired<CodeInterpreterToolCallStatus>(
+              json['status'] != null
+                  ? CodeInterpreterToolCallStatus.fromJson(
+                      json['status'] as String)
+                  : null,
+              'status',
+            ),
+            containerId: sdkRequired<String>(
+                json['container_id'] as String?, 'container_id'),
+            code: json['code'] as String?,
+            outputs: (json['outputs'] as List?)
+                ?.map((e) => CodeInterpreterToolCallOutputsItem.fromJson(e))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'status': status.toJson(),
-    'container_id': containerId,
-    'code': code,
-    'outputs': outputs?.map((item) => item.toJson()).toList(),
-  };
+        'type': type.toJson(),
+        'id': id,
+        'status': status.toJson(),
+        'container_id': containerId,
+        'code': code,
+        'outputs': outputs?.map((item) => item.toJson()).toList(),
+      };
 }
 
 sealed class CodeInterpreterToolCallOutputsItem extends SdkUnion {
@@ -213,69 +284,89 @@ sealed class CodeInterpreterToolCallOutputsItem extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = CodeInterpreterOutputLogs.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return CodeInterpreterToolCallOutputsItemOutputLogs(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return CodeInterpreterToolCallOutputsItemOutputLogs(value);
+        }
       } catch (_) {}
       try {
         final value = CodeInterpreterOutputImage.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return CodeInterpreterToolCallOutputsItemOutputImage(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return CodeInterpreterToolCallOutputsItemOutputImage(value);
+        }
       } catch (_) {}
     }
     try {
       return CodeInterpreterToolCallOutputsItemOutputLogs(
-        CodeInterpreterOutputLogs.fromJson(json as Map<String, dynamic>)
-      );
+          CodeInterpreterOutputLogs.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return CodeInterpreterToolCallOutputsItemOutputImage(
-        CodeInterpreterOutputImage.fromJson(json as Map<String, dynamic>)
-      );
+          CodeInterpreterOutputImage.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"logs", "image"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"logs", "image"}.contains(json["type"])) {
       return UnknownCodeInterpreterToolCallOutputsItem(json);
     }
-    throw FormatException("No variant matched for CodeInterpreterToolCallOutputsItem");
+    throw FormatException(
+        "No variant matched for CodeInterpreterToolCallOutputsItem");
   }
 }
 
-final class CodeInterpreterToolCallOutputsItemOutputLogs extends CodeInterpreterToolCallOutputsItem {
+final class CodeInterpreterToolCallOutputsItemOutputLogs
+    extends CodeInterpreterToolCallOutputsItem {
   final CodeInterpreterOutputLogs value;
   const CodeInterpreterToolCallOutputsItemOutputLogs(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CodeInterpreterToolCallOutputsItemOutputImage extends CodeInterpreterToolCallOutputsItem {
+final class CodeInterpreterToolCallOutputsItemOutputImage
+    extends CodeInterpreterToolCallOutputsItem {
   final CodeInterpreterOutputImage value;
   const CodeInterpreterToolCallOutputsItemOutputImage(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [CodeInterpreterToolCallOutputsItem] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownCodeInterpreterToolCallOutputsItem extends CodeInterpreterToolCallOutputsItem {
+final class UnknownCodeInterpreterToolCallOutputsItem
+    extends CodeInterpreterToolCallOutputsItem {
   final Map<String, dynamic> raw;
   const UnknownCodeInterpreterToolCallOutputsItem(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 sealed class CodeInterpreterToolContainer extends SdkUnion {
   const CodeInterpreterToolContainer();
   factory CodeInterpreterToolContainer.fromJson(Object? json) {
-    if (json is String) { return CodeInterpreterToolContainerString(json); }
+    if (json is String) {
+      return CodeInterpreterToolContainerString(json);
+    }
     try {
-      return CodeInterpreterToolContainerAutoParam(AutoCodeInterpreterToolParam.fromJson(json as Map<String, dynamic>));
+      return CodeInterpreterToolContainerAutoParam(
+          AutoCodeInterpreterToolParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    throw FormatException("No variant matched for CodeInterpreterToolContainer");
+    throw FormatException(
+        "No variant matched for CodeInterpreterToolContainer");
   }
 }
 
-final class CodeInterpreterToolContainerString extends CodeInterpreterToolContainer {
+final class CodeInterpreterToolContainerString
+    extends CodeInterpreterToolContainer {
   final String value;
   const CodeInterpreterToolContainerString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class CodeInterpreterToolContainerAutoParam extends CodeInterpreterToolContainer {
+final class CodeInterpreterToolContainerAutoParam
+    extends CodeInterpreterToolContainer {
   final AutoCodeInterpreterToolParam value;
   const CodeInterpreterToolContainerAutoParam(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

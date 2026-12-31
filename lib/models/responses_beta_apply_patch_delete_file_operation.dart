@@ -8,10 +8,12 @@ part of 'responses_beta_apply.dart';
 class BetaApplyPatchDeleteFileOperation implements SdkJsonModel {
   /// Delete the specified file.
   final BetaApplyPatchDeleteFileOperationType type;
+
   /// Path of the file to delete.
   final String path;
 
-  const BetaApplyPatchDeleteFileOperation({required this.type, required this.path});
+  const BetaApplyPatchDeleteFileOperation(
+      {required this.type, required this.path});
 
   BetaApplyPatchDeleteFileOperation Function({
     BetaApplyPatchDeleteFileOperationType type,
@@ -21,23 +23,32 @@ class BetaApplyPatchDeleteFileOperation implements SdkJsonModel {
   BetaApplyPatchDeleteFileOperation _copyWith({
     Object? type = sdkOmittedValue,
     Object? path = sdkOmittedValue,
-  }) => BetaApplyPatchDeleteFileOperation(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaApplyPatchDeleteFileOperationType,
-    path: identical(path, sdkOmittedValue) ? this.path : path as String,
-  );
+  }) =>
+      BetaApplyPatchDeleteFileOperation(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaApplyPatchDeleteFileOperationType,
+        path: identical(path, sdkOmittedValue) ? this.path : path as String,
+      );
 
-  factory BetaApplyPatchDeleteFileOperation.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaApplyPatchDeleteFileOperation(
-    type: sdkRequired<BetaApplyPatchDeleteFileOperationType>(
-      json['type'] != null ? BetaApplyPatchDeleteFileOperationType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    path: sdkRequired<String>(json['path'] as String?, 'path'),
-  ), json);
+  factory BetaApplyPatchDeleteFileOperation.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaApplyPatchDeleteFileOperation(
+            type: sdkRequired<BetaApplyPatchDeleteFileOperationType>(
+              json['type'] != null
+                  ? BetaApplyPatchDeleteFileOperationType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            path: sdkRequired<String>(json['path'] as String?, 'path'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'path': path,
-  };
+        'type': type.toJson(),
+        'path': path,
+      };
 }

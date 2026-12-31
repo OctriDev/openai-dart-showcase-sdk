@@ -16,29 +16,36 @@ sealed class RealtimeSessionCreateResponseGAToolsItem extends SdkUnion {
       } catch (_) {}
       try {
         final value = MCPTool.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RealtimeSessionCreateResponseGAToolsItemMCPTool(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RealtimeSessionCreateResponseGAToolsItemMCPTool(value);
+        }
       } catch (_) {}
     }
     try {
       return RealtimeSessionCreateResponseGAToolsItemFunctionTool(
-        RealtimeFunctionTool.fromJson(json as Map<String, dynamic>)
-      );
+          RealtimeFunctionTool.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return RealtimeSessionCreateResponseGAToolsItemMCPTool(MCPTool.fromJson(json as Map<String, dynamic>));
+      return RealtimeSessionCreateResponseGAToolsItemMCPTool(
+          MCPTool.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    throw FormatException("No variant matched for RealtimeSessionCreateResponseGAToolsItem");
+    throw FormatException(
+        "No variant matched for RealtimeSessionCreateResponseGAToolsItem");
   }
 }
 
-final class RealtimeSessionCreateResponseGAToolsItemFunctionTool extends RealtimeSessionCreateResponseGAToolsItem {
+final class RealtimeSessionCreateResponseGAToolsItemFunctionTool
+    extends RealtimeSessionCreateResponseGAToolsItem {
   final RealtimeFunctionTool value;
   const RealtimeSessionCreateResponseGAToolsItemFunctionTool(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RealtimeSessionCreateResponseGAToolsItemMCPTool extends RealtimeSessionCreateResponseGAToolsItem {
+final class RealtimeSessionCreateResponseGAToolsItemMCPTool
+    extends RealtimeSessionCreateResponseGAToolsItem {
   final MCPTool value;
   const RealtimeSessionCreateResponseGAToolsItemMCPTool(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

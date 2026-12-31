@@ -12,6 +12,7 @@ class AssistantToolsFileSearchFileSearch implements SdkJsonModel {
   /// documentation](https://developers.openai.com/api/docs/guides/tools-file-search#retrieval-customization) for more
   /// information.
   final int? maxNumResults;
+
   /// The ranking options for the file search. If not specified, the file search tool will use the `auto` ranker and a
   /// score_threshold of 0.
   /// See the [file search tool
@@ -19,7 +20,8 @@ class AssistantToolsFileSearchFileSearch implements SdkJsonModel {
   /// information.
   final FileSearchRankingOptions? rankingOptions;
 
-  const AssistantToolsFileSearchFileSearch({this.maxNumResults, this.rankingOptions});
+  const AssistantToolsFileSearchFileSearch(
+      {this.maxNumResults, this.rankingOptions});
 
   AssistantToolsFileSearchFileSearch Function({
     int? maxNumResults,
@@ -29,33 +31,43 @@ class AssistantToolsFileSearchFileSearch implements SdkJsonModel {
   AssistantToolsFileSearchFileSearch _copyWith({
     Object? maxNumResults = sdkOmittedValue,
     Object? rankingOptions = sdkOmittedValue,
-  }) => AssistantToolsFileSearchFileSearch(
-    maxNumResults: identical(maxNumResults, sdkOmittedValue) ? this.maxNumResults : maxNumResults as int?,
-    rankingOptions: identical(
-      rankingOptions,
-      sdkOmittedValue,
-    ) ? this.rankingOptions : rankingOptions as FileSearchRankingOptions?,
-  );
+  }) =>
+      AssistantToolsFileSearchFileSearch(
+        maxNumResults: identical(maxNumResults, sdkOmittedValue)
+            ? this.maxNumResults
+            : maxNumResults as int?,
+        rankingOptions: identical(
+          rankingOptions,
+          sdkOmittedValue,
+        )
+            ? this.rankingOptions
+            : rankingOptions as FileSearchRankingOptions?,
+      );
 
-  factory AssistantToolsFileSearchFileSearch.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AssistantToolsFileSearchFileSearch(
-    maxNumResults: (json['max_num_results'] as num?)?.toInt(),
-    rankingOptions: json['ranking_options'] != null ? FileSearchRankingOptions.fromJson(
-      json['ranking_options'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory AssistantToolsFileSearchFileSearch.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AssistantToolsFileSearchFileSearch(
+            maxNumResults: (json['max_num_results'] as num?)?.toInt(),
+            rankingOptions: json['ranking_options'] != null
+                ? FileSearchRankingOptions.fromJson(
+                    json['ranking_options'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (maxNumResults case final value?) 'max_num_results': value,
-    if (rankingOptions case final value?) 'ranking_options': value.toJson(),
-  };
+        if (maxNumResults case final value?) 'max_num_results': value,
+        if (rankingOptions case final value?) 'ranking_options': value.toJson(),
+      };
 }
 
 /// Typed representation of the `AssistantToolsFileSearch` API schema.
 class AssistantToolsFileSearch implements SdkJsonModel {
   /// The type of tool being defined: `file_search`
   final AssistantToolsFileSearchType type;
+
   /// Overrides for the file search tool.
   final AssistantToolsFileSearchFileSearch? fileSearch;
 
@@ -69,27 +81,39 @@ class AssistantToolsFileSearch implements SdkJsonModel {
   AssistantToolsFileSearch _copyWith({
     Object? type = sdkOmittedValue,
     Object? fileSearch = sdkOmittedValue,
-  }) => AssistantToolsFileSearch(
-    type: identical(type, sdkOmittedValue) ? this.type : type as AssistantToolsFileSearchType,
-    fileSearch: identical(
-      fileSearch,
-      sdkOmittedValue,
-    ) ? this.fileSearch : fileSearch as AssistantToolsFileSearchFileSearch?,
-  );
+  }) =>
+      AssistantToolsFileSearch(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as AssistantToolsFileSearchType,
+        fileSearch: identical(
+          fileSearch,
+          sdkOmittedValue,
+        )
+            ? this.fileSearch
+            : fileSearch as AssistantToolsFileSearchFileSearch?,
+      );
 
-  factory AssistantToolsFileSearch.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AssistantToolsFileSearch(
-    type: sdkRequired<AssistantToolsFileSearchType>(
-      json['type'] != null ? AssistantToolsFileSearchType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    fileSearch: json['file_search'] != null ? AssistantToolsFileSearchFileSearch.fromJson(
-      json['file_search'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory AssistantToolsFileSearch.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AssistantToolsFileSearch(
+            type: sdkRequired<AssistantToolsFileSearchType>(
+              json['type'] != null
+                  ? AssistantToolsFileSearchType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            fileSearch: json['file_search'] != null
+                ? AssistantToolsFileSearchFileSearch.fromJson(
+                    json['file_search'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (fileSearch case final value?) 'file_search': value.toJson(),
-  };
+        'type': type.toJson(),
+        if (fileSearch case final value?) 'file_search': value.toJson(),
+      };
 }

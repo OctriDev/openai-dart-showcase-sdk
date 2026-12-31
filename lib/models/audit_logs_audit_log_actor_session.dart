@@ -8,29 +8,42 @@ part of 'audit_logs.dart';
 class AuditLogActorSession implements SdkJsonModel {
   /// The user who performed the audit logged action.
   final AuditLogActorUser? user;
+
   /// The IP address from which the action was performed.
   final String? ipAddress;
 
   const AuditLogActorSession({this.user, this.ipAddress});
 
-  AuditLogActorSession Function({AuditLogActorUser? user, String? ipAddress}) get copyWith => _copyWith;
+  AuditLogActorSession Function({AuditLogActorUser? user, String? ipAddress})
+      get copyWith => _copyWith;
 
   AuditLogActorSession _copyWith({
     Object? user = sdkOmittedValue,
     Object? ipAddress = sdkOmittedValue,
-  }) => AuditLogActorSession(
-    user: identical(user, sdkOmittedValue) ? this.user : user as AuditLogActorUser?,
-    ipAddress: identical(ipAddress, sdkOmittedValue) ? this.ipAddress : ipAddress as String?,
-  );
+  }) =>
+      AuditLogActorSession(
+        user: identical(user, sdkOmittedValue)
+            ? this.user
+            : user as AuditLogActorUser?,
+        ipAddress: identical(ipAddress, sdkOmittedValue)
+            ? this.ipAddress
+            : ipAddress as String?,
+      );
 
-  factory AuditLogActorSession.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AuditLogActorSession(
-    user: json['user'] != null ? AuditLogActorUser.fromJson(json['user'] as Map<String, dynamic>) : null,
-    ipAddress: json['ip_address'] as String?,
-  ), json);
+  factory AuditLogActorSession.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AuditLogActorSession(
+            user: json['user'] != null
+                ? AuditLogActorUser.fromJson(
+                    json['user'] as Map<String, dynamic>)
+                : null,
+            ipAddress: json['ip_address'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (user case final value?) 'user': value.toJson(),
-    if (ipAddress case final value?) 'ip_address': value,
-  };
+        if (user case final value?) 'user': value.toJson(),
+        if (ipAddress case final value?) 'ip_address': value,
+      };
 }

@@ -10,49 +10,59 @@ sealed class RunStepObjectStepDetails extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = RunStepDetailsMessageCreationObject.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RunStepObjectStepDetailsMessageCreation(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RunStepObjectStepDetailsMessageCreation(value);
+        }
       } catch (_) {}
       try {
         final value = RunStepDetailsToolCallsObject.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RunStepObjectStepDetailsToolCalls(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RunStepObjectStepDetailsToolCalls(value);
+        }
       } catch (_) {}
     }
     try {
       return RunStepObjectStepDetailsMessageCreation(
-        RunStepDetailsMessageCreationObject.fromJson(json as Map<String, dynamic>)
-      );
+          RunStepDetailsMessageCreationObject.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return RunStepObjectStepDetailsToolCalls(RunStepDetailsToolCallsObject.fromJson(json as Map<String, dynamic>));
+      return RunStepObjectStepDetailsToolCalls(
+          RunStepDetailsToolCallsObject.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "message_creation",
-        "tool_calls",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "message_creation",
+          "tool_calls",
+        }.contains(json["type"])) {
       return UnknownRunStepObjectStepDetails(json);
     }
     throw FormatException("No variant matched for RunStepObjectStepDetails");
   }
 }
 
-final class RunStepObjectStepDetailsMessageCreation extends RunStepObjectStepDetails {
+final class RunStepObjectStepDetailsMessageCreation
+    extends RunStepObjectStepDetails {
   final RunStepDetailsMessageCreationObject value;
   const RunStepObjectStepDetailsMessageCreation(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RunStepObjectStepDetailsToolCalls extends RunStepObjectStepDetails {
   final RunStepDetailsToolCallsObject value;
   const RunStepObjectStepDetailsToolCalls(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [RunStepObjectStepDetails] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownRunStepObjectStepDetails extends RunStepObjectStepDetails {
   final Map<String, dynamic> raw;
   const UnknownRunStepObjectStepDetails(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

@@ -6,26 +6,33 @@ part of 'realtime_realtime_session.dart';
 // realtime_realtime_session domain models
 sealed class RealtimeSessionCreateResponseGAMaxOutputTokens extends SdkUnion {
   const RealtimeSessionCreateResponseGAMaxOutputTokens();
-  factory RealtimeSessionCreateResponseGAMaxOutputTokens.fromJson(Object? json) {
-    if (json is num) { return RealtimeSessionCreateResponseGAMaxOutputTokensInt(json.toInt()); }
+  factory RealtimeSessionCreateResponseGAMaxOutputTokens.fromJson(
+      Object? json) {
+    if (json is num) {
+      return RealtimeSessionCreateResponseGAMaxOutputTokensInt(json.toInt());
+    }
     try {
       return RealtimeSessionCreateResponseGAMaxOutputTokensInfModel(
-        RealtimeSessionCreateResponseGAMaxOutputTokensInf.fromJson(json as String)
-      );
+          RealtimeSessionCreateResponseGAMaxOutputTokensInf.fromJson(
+              json as String));
     } catch (_) {}
-    throw FormatException("No variant matched for RealtimeSessionCreateResponseGAMaxOutputTokens");
+    throw FormatException(
+        "No variant matched for RealtimeSessionCreateResponseGAMaxOutputTokens");
   }
 }
 
-final class RealtimeSessionCreateResponseGAMaxOutputTokensInt extends RealtimeSessionCreateResponseGAMaxOutputTokens {
+final class RealtimeSessionCreateResponseGAMaxOutputTokensInt
+    extends RealtimeSessionCreateResponseGAMaxOutputTokens {
   final int value;
   const RealtimeSessionCreateResponseGAMaxOutputTokensInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class RealtimeSessionCreateResponseGAMaxOutputTokensInfModel
-  extends RealtimeSessionCreateResponseGAMaxOutputTokens {
+    extends RealtimeSessionCreateResponseGAMaxOutputTokens {
   final RealtimeSessionCreateResponseGAMaxOutputTokensInf value;
   const RealtimeSessionCreateResponseGAMaxOutputTokensInfModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

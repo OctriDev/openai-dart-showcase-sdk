@@ -10,51 +10,61 @@ sealed class LiveDecisionStoredInputItemParamContentItem extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = LiveDecisionInputTextParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return LiveDecisionStoredInputItemParamContentItemText(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return LiveDecisionStoredInputItemParamContentItemText(value);
+        }
       } catch (_) {}
       try {
         final value = LiveDecisionInputImageParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return LiveDecisionStoredInputItemParamContentItemImage(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return LiveDecisionStoredInputItemParamContentItemImage(value);
+        }
       } catch (_) {}
     }
     try {
       return LiveDecisionStoredInputItemParamContentItemText(
-        LiveDecisionInputTextParam.fromJson(json as Map<String, dynamic>)
-      );
+          LiveDecisionInputTextParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return LiveDecisionStoredInputItemParamContentItemImage(
-        LiveDecisionInputImageParam.fromJson(json as Map<String, dynamic>)
-      );
+          LiveDecisionInputImageParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "input_text",
-        "input_image",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "input_text",
+          "input_image",
+        }.contains(json["type"])) {
       return UnknownLiveDecisionStoredInputItemParamContentItem(json);
     }
-    throw FormatException("No variant matched for LiveDecisionStoredInputItemParamContentItem");
+    throw FormatException(
+        "No variant matched for LiveDecisionStoredInputItemParamContentItem");
   }
 }
 
-final class LiveDecisionStoredInputItemParamContentItemText extends LiveDecisionStoredInputItemParamContentItem {
+final class LiveDecisionStoredInputItemParamContentItemText
+    extends LiveDecisionStoredInputItemParamContentItem {
   final LiveDecisionInputTextParam value;
   const LiveDecisionStoredInputItemParamContentItemText(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class LiveDecisionStoredInputItemParamContentItemImage extends LiveDecisionStoredInputItemParamContentItem {
+final class LiveDecisionStoredInputItemParamContentItemImage
+    extends LiveDecisionStoredInputItemParamContentItem {
   final LiveDecisionInputImageParam value;
   const LiveDecisionStoredInputItemParamContentItemImage(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [LiveDecisionStoredInputItemParamContentItem] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownLiveDecisionStoredInputItemParamContentItem extends LiveDecisionStoredInputItemParamContentItem {
+final class UnknownLiveDecisionStoredInputItemParamContentItem
+    extends LiveDecisionStoredInputItemParamContentItem {
   final Map<String, dynamic> raw;
   const UnknownLiveDecisionStoredInputItemParamContentItem(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

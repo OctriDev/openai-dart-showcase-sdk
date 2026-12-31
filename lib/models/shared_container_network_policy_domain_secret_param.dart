@@ -8,12 +8,15 @@ part of 'shared_container.dart';
 class ContainerNetworkPolicyDomainSecretParam implements SdkJsonModel {
   /// The domain associated with the secret.
   final String domain;
+
   /// The name of the secret to inject for the domain.
   final String name;
+
   /// The secret value to inject for the domain.
   final String value;
 
-  const ContainerNetworkPolicyDomainSecretParam({required this.domain, required this.name, required this.value});
+  const ContainerNetworkPolicyDomainSecretParam(
+      {required this.domain, required this.name, required this.value});
 
   ContainerNetworkPolicyDomainSecretParam Function({
     String domain,
@@ -25,23 +28,28 @@ class ContainerNetworkPolicyDomainSecretParam implements SdkJsonModel {
     Object? domain = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? value = sdkOmittedValue,
-  }) => ContainerNetworkPolicyDomainSecretParam(
-    domain: identical(domain, sdkOmittedValue) ? this.domain : domain as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    value: identical(value, sdkOmittedValue) ? this.value : value as String,
-  );
+  }) =>
+      ContainerNetworkPolicyDomainSecretParam(
+        domain:
+            identical(domain, sdkOmittedValue) ? this.domain : domain as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        value: identical(value, sdkOmittedValue) ? this.value : value as String,
+      );
 
-  factory ContainerNetworkPolicyDomainSecretParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ContainerNetworkPolicyDomainSecretParam(
-    domain: sdkRequired<String>(json['domain'] as String?, 'domain'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    value: sdkRequired<String>(json['value'] as String?, 'value'),
-  ), json);
+  factory ContainerNetworkPolicyDomainSecretParam.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ContainerNetworkPolicyDomainSecretParam(
+            domain: sdkRequired<String>(json['domain'] as String?, 'domain'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            value: sdkRequired<String>(json['value'] as String?, 'value'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'domain': domain,
-    'name': name,
-    'value': value,
-  };
+        'domain': domain,
+        'name': name,
+        'value': value,
+      };
 }

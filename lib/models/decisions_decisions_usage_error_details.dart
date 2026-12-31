@@ -8,10 +8,13 @@ part of 'decisions_decisions.dart';
 class DecisionsUsageErrorDetails implements SdkJsonModel {
   /// Required `string` value serialized in the `code` wire field.
   final String? code;
+
   /// Required `string` value serialized in the `message` wire field.
   final String message;
+
   /// Required `string` value serialized in the `param` wire field.
   final String? param;
+
   /// Required `string` value serialized in the `type` wire field.
   final String type;
 
@@ -34,25 +37,32 @@ class DecisionsUsageErrorDetails implements SdkJsonModel {
     Object? message = sdkOmittedValue,
     Object? param = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => DecisionsUsageErrorDetails(
-    code: identical(code, sdkOmittedValue) ? this.code : code as String?,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    param: identical(param, sdkOmittedValue) ? this.param : param as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as String,
-  );
+  }) =>
+      DecisionsUsageErrorDetails(
+        code: identical(code, sdkOmittedValue) ? this.code : code as String?,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        param:
+            identical(param, sdkOmittedValue) ? this.param : param as String?,
+        type: identical(type, sdkOmittedValue) ? this.type : type as String,
+      );
 
-  factory DecisionsUsageErrorDetails.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DecisionsUsageErrorDetails(
-    code: json['code'] as String?,
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    param: json['param'] as String?,
-    type: sdkRequired<String>(json['type'] as String?, 'type'),
-  ), json);
+  factory DecisionsUsageErrorDetails.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DecisionsUsageErrorDetails(
+            code: json['code'] as String?,
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+            param: json['param'] as String?,
+            type: sdkRequired<String>(json['type'] as String?, 'type'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'code': code,
-    'message': message,
-    'param': param,
-    'type': type,
-  };
+        'code': code,
+        'message': message,
+        'param': param,
+        'type': type,
+      };
 }

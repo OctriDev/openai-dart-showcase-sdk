@@ -9,20 +9,26 @@ class CreateSpeechRequest implements SdkJsonModel {
   /// One of the available [TTS models](https://developers.openai.com/api/docs/guides/text-to-speech): `tts-1`,
   /// `tts-1-hd`, `gpt-4o-mini-tts`, or `gpt-4o-mini-tts-2025-12-15`.
   final String model;
+
   /// The text to generate audio for. The maximum length is 4096 characters.
   final String input;
+
   /// Control the voice of your generated audio with additional instructions. Does not work with `tts-1` or `tts-1-hd`.
   final String? instructions;
+
   /// The voice to use when generating the audio. Supported built-in voices are `alloy`, `ash`, `ballad`, `coral`,
   /// `echo`, `fable`, `onyx`, `nova`, `sage`, `shimmer`, `verse`, `marin`, and `cedar`. You may also provide a custom
   /// voice object with an `id`, for example `{ "id": "voice_1234" }`. Previews of the voices are available in the [Text
   /// to speech guide](https://developers.openai.com/api/docs/guides/text-to-speech#voice-options). Custom voices must
   /// be created from audio samples.
   final CreateSpeechRequestVoice voice;
+
   /// The format to audio in. Supported formats are `mp3`, `opus`, `aac`, `flac`, `wav`, and `pcm`.
   final CreateSpeechRequestResponseFormat? responseFormat;
+
   /// The speed of the generated audio. Select a value from `0.25` to `4.0`. `1.0` is the default.
   final double? speed;
+
   /// The format to stream the audio in. Supported formats are `sse` and `audio`. `sse` is not supported for `tts-1` or
   /// `tts-1-hd`.
   final CreateSpeechRequestStreamFormat? streamFormat;
@@ -55,49 +61,66 @@ class CreateSpeechRequest implements SdkJsonModel {
     Object? responseFormat = sdkOmittedValue,
     Object? speed = sdkOmittedValue,
     Object? streamFormat = sdkOmittedValue,
-  }) => CreateSpeechRequest(
-    model: identical(model, sdkOmittedValue) ? this.model : model as String,
-    input: identical(input, sdkOmittedValue) ? this.input : input as String,
-    instructions: identical(instructions, sdkOmittedValue) ? this.instructions : instructions as String?,
-    voice: identical(voice, sdkOmittedValue) ? this.voice : voice as CreateSpeechRequestVoice,
-    responseFormat: identical(
-      responseFormat,
-      sdkOmittedValue,
-    ) ? this.responseFormat : responseFormat as CreateSpeechRequestResponseFormat?,
-    speed: identical(speed, sdkOmittedValue) ? this.speed : speed as double?,
-    streamFormat: identical(
-      streamFormat,
-      sdkOmittedValue,
-    ) ? this.streamFormat : streamFormat as CreateSpeechRequestStreamFormat?,
-  );
+  }) =>
+      CreateSpeechRequest(
+        model: identical(model, sdkOmittedValue) ? this.model : model as String,
+        input: identical(input, sdkOmittedValue) ? this.input : input as String,
+        instructions: identical(instructions, sdkOmittedValue)
+            ? this.instructions
+            : instructions as String?,
+        voice: identical(voice, sdkOmittedValue)
+            ? this.voice
+            : voice as CreateSpeechRequestVoice,
+        responseFormat: identical(
+          responseFormat,
+          sdkOmittedValue,
+        )
+            ? this.responseFormat
+            : responseFormat as CreateSpeechRequestResponseFormat?,
+        speed:
+            identical(speed, sdkOmittedValue) ? this.speed : speed as double?,
+        streamFormat: identical(
+          streamFormat,
+          sdkOmittedValue,
+        )
+            ? this.streamFormat
+            : streamFormat as CreateSpeechRequestStreamFormat?,
+      );
 
-  factory CreateSpeechRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateSpeechRequest(
-    model: sdkRequired<String>(json['model'] as String?, 'model'),
-    input: sdkRequired<String>(json['input'] as String?, 'input'),
-    instructions: json['instructions'] as String?,
-    voice: sdkRequired<CreateSpeechRequestVoice>(
-      json['voice'] != null ? CreateSpeechRequestVoice.fromJson(json['voice']) : null,
-      'voice',
-    ),
-    responseFormat: json['response_format'] != null
-      ? CreateSpeechRequestResponseFormat.fromJson(json['response_format'] as String)
-      : null,
-    speed: (json['speed'] as num?)?.toDouble(),
-    streamFormat: json['stream_format'] != null
-      ? CreateSpeechRequestStreamFormat.fromJson(json['stream_format'] as String)
-      : null,
-  ), json);
+  factory CreateSpeechRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateSpeechRequest(
+            model: sdkRequired<String>(json['model'] as String?, 'model'),
+            input: sdkRequired<String>(json['input'] as String?, 'input'),
+            instructions: json['instructions'] as String?,
+            voice: sdkRequired<CreateSpeechRequestVoice>(
+              json['voice'] != null
+                  ? CreateSpeechRequestVoice.fromJson(json['voice'])
+                  : null,
+              'voice',
+            ),
+            responseFormat: json['response_format'] != null
+                ? CreateSpeechRequestResponseFormat.fromJson(
+                    json['response_format'] as String)
+                : null,
+            speed: (json['speed'] as num?)?.toDouble(),
+            streamFormat: json['stream_format'] != null
+                ? CreateSpeechRequestStreamFormat.fromJson(
+                    json['stream_format'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'model': model,
-    'input': input,
-    if (instructions case final value?) 'instructions': value,
-    'voice': voice.toJson(),
-    if (responseFormat case final value?) 'response_format': value.toJson(),
-    if (speed case final value?) 'speed': value,
-    if (streamFormat case final value?) 'stream_format': value.toJson(),
-  };
+        'model': model,
+        'input': input,
+        if (instructions case final value?) 'instructions': value,
+        'voice': voice.toJson(),
+        if (responseFormat case final value?) 'response_format': value.toJson(),
+        if (speed case final value?) 'speed': value,
+        if (streamFormat case final value?) 'stream_format': value.toJson(),
+      };
 }
 
 /// Custom voice reference.
@@ -107,32 +130,41 @@ class CreateSpeechRequestVoiceObject implements SdkJsonModel {
 
   const CreateSpeechRequestVoiceObject({required this.id});
 
-  CreateSpeechRequestVoiceObject Function({String id}) get copyWith => _copyWith;
+  CreateSpeechRequestVoiceObject Function({String id}) get copyWith =>
+      _copyWith;
 
-  CreateSpeechRequestVoiceObject _copyWith({Object? id = sdkOmittedValue}) => CreateSpeechRequestVoiceObject(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-  );
+  CreateSpeechRequestVoiceObject _copyWith({Object? id = sdkOmittedValue}) =>
+      CreateSpeechRequestVoiceObject(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+      );
 
   factory CreateSpeechRequestVoiceObject.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateSpeechRequestVoiceObject(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-  ), json);
+      sdkKeepRawJson(
+          CreateSpeechRequestVoiceObject(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-  };
+        'id': id,
+      };
 }
 
 sealed class CreateSpeechRequestVoice extends SdkUnion {
   const CreateSpeechRequestVoice();
   factory CreateSpeechRequestVoice.fromJson(Object? json) {
-    if (json is String) { return CreateSpeechRequestVoiceString(json); }
+    if (json is String) {
+      return CreateSpeechRequestVoiceString(json);
+    }
     try {
-      return CreateSpeechRequestVoicePresetModel(CreateSpeechRequestVoicePreset.fromJson(json as String));
+      return CreateSpeechRequestVoicePresetModel(
+          CreateSpeechRequestVoicePreset.fromJson(json as String));
     } catch (_) {}
     try {
-      return CreateSpeechRequestVoiceObjectModel(CreateSpeechRequestVoiceObject.fromJson(json as Map<String, dynamic>));
+      return CreateSpeechRequestVoiceObjectModel(
+          CreateSpeechRequestVoiceObject.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     throw FormatException("No variant matched for CreateSpeechRequestVoice");
   }
@@ -141,19 +173,24 @@ sealed class CreateSpeechRequestVoice extends SdkUnion {
 final class CreateSpeechRequestVoiceString extends CreateSpeechRequestVoice {
   final String value;
   const CreateSpeechRequestVoiceString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class CreateSpeechRequestVoicePresetModel extends CreateSpeechRequestVoice {
+final class CreateSpeechRequestVoicePresetModel
+    extends CreateSpeechRequestVoice {
   final CreateSpeechRequestVoicePreset value;
   const CreateSpeechRequestVoicePresetModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateSpeechRequestVoiceObjectModel extends CreateSpeechRequestVoice {
+final class CreateSpeechRequestVoiceObjectModel
+    extends CreateSpeechRequestVoice {
   final CreateSpeechRequestVoiceObject value;
   const CreateSpeechRequestVoiceObjectModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 sealed class CreateSpeechResponseStreamEvent extends SdkUnion {
@@ -162,126 +199,172 @@ sealed class CreateSpeechResponseStreamEvent extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = SpeechAudioDeltaEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return CreateSpeechResponseStreamEventAudioDelta(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return CreateSpeechResponseStreamEventAudioDelta(value);
+        }
       } catch (_) {}
       try {
         final value = SpeechAudioDoneEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return CreateSpeechResponseStreamEventAudioDone(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return CreateSpeechResponseStreamEventAudioDone(value);
+        }
       } catch (_) {}
     }
     try {
-      return CreateSpeechResponseStreamEventAudioDelta(SpeechAudioDeltaEvent.fromJson(json as Map<String, dynamic>));
+      return CreateSpeechResponseStreamEventAudioDelta(
+          SpeechAudioDeltaEvent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return CreateSpeechResponseStreamEventAudioDone(SpeechAudioDoneEvent.fromJson(json as Map<String, dynamic>));
+      return CreateSpeechResponseStreamEventAudioDone(
+          SpeechAudioDoneEvent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "speech.audio.delta",
-        "speech.audio.done",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "speech.audio.delta",
+          "speech.audio.done",
+        }.contains(json["type"])) {
       return UnknownCreateSpeechResponseStreamEvent(json);
     }
-    throw FormatException("No variant matched for CreateSpeechResponseStreamEvent");
+    throw FormatException(
+        "No variant matched for CreateSpeechResponseStreamEvent");
   }
 }
 
-final class CreateSpeechResponseStreamEventAudioDelta extends CreateSpeechResponseStreamEvent {
+final class CreateSpeechResponseStreamEventAudioDelta
+    extends CreateSpeechResponseStreamEvent {
   final SpeechAudioDeltaEvent value;
   const CreateSpeechResponseStreamEventAudioDelta(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateSpeechResponseStreamEventAudioDone extends CreateSpeechResponseStreamEvent {
+final class CreateSpeechResponseStreamEventAudioDone
+    extends CreateSpeechResponseStreamEvent {
   final SpeechAudioDoneEvent value;
   const CreateSpeechResponseStreamEventAudioDone(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [CreateSpeechResponseStreamEvent] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownCreateSpeechResponseStreamEvent extends CreateSpeechResponseStreamEvent {
+final class UnknownCreateSpeechResponseStreamEvent
+    extends CreateSpeechResponseStreamEvent {
   final Map<String, dynamic> raw;
   const UnknownCreateSpeechResponseStreamEvent(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 /// Emitted for each chunk of audio data generated during speech synthesis.
 class SpeechAudioDeltaEvent implements SdkJsonModel {
   /// The type of the event. Always `speech.audio.delta`.
   final SpeechAudioDeltaEventType type;
+
   /// A chunk of Base64-encoded audio data.
   final String audio;
 
   const SpeechAudioDeltaEvent({required this.type, required this.audio});
 
-  SpeechAudioDeltaEvent Function({SpeechAudioDeltaEventType type, String audio}) get copyWith => _copyWith;
+  SpeechAudioDeltaEvent Function({SpeechAudioDeltaEventType type, String audio})
+      get copyWith => _copyWith;
 
   SpeechAudioDeltaEvent _copyWith({
     Object? type = sdkOmittedValue,
     Object? audio = sdkOmittedValue,
-  }) => SpeechAudioDeltaEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as SpeechAudioDeltaEventType,
-    audio: identical(audio, sdkOmittedValue) ? this.audio : audio as String,
-  );
+  }) =>
+      SpeechAudioDeltaEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as SpeechAudioDeltaEventType,
+        audio: identical(audio, sdkOmittedValue) ? this.audio : audio as String,
+      );
 
-  factory SpeechAudioDeltaEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SpeechAudioDeltaEvent(
-    type: sdkRequired<SpeechAudioDeltaEventType>(
-      json['type'] != null ? SpeechAudioDeltaEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    audio: sdkRequired<String>(json['audio'] as String?, 'audio'),
-  ), json);
+  factory SpeechAudioDeltaEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SpeechAudioDeltaEvent(
+            type: sdkRequired<SpeechAudioDeltaEventType>(
+              json['type'] != null
+                  ? SpeechAudioDeltaEventType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            audio: sdkRequired<String>(json['audio'] as String?, 'audio'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'audio': audio,
-  };
+        'type': type.toJson(),
+        'audio': audio,
+      };
 }
 
 /// Token usage statistics for the request.
 class SpeechAudioDoneEventUsage implements SdkJsonModel {
   /// Number of input tokens in the prompt.
   final int inputTokens;
+
   /// Number of output tokens generated.
   final int outputTokens;
+
   /// Total number of tokens used (input + output).
   final int totalTokens;
 
-  const SpeechAudioDoneEventUsage({required this.inputTokens, required this.outputTokens, required this.totalTokens});
+  const SpeechAudioDoneEventUsage(
+      {required this.inputTokens,
+      required this.outputTokens,
+      required this.totalTokens});
 
-  SpeechAudioDoneEventUsage Function({int inputTokens, int outputTokens, int totalTokens}) get copyWith => _copyWith;
+  SpeechAudioDoneEventUsage Function(
+      {int inputTokens,
+      int outputTokens,
+      int totalTokens}) get copyWith => _copyWith;
 
   SpeechAudioDoneEventUsage _copyWith({
     Object? inputTokens = sdkOmittedValue,
     Object? outputTokens = sdkOmittedValue,
     Object? totalTokens = sdkOmittedValue,
-  }) => SpeechAudioDoneEventUsage(
-    inputTokens: identical(inputTokens, sdkOmittedValue) ? this.inputTokens : inputTokens as int,
-    outputTokens: identical(outputTokens, sdkOmittedValue) ? this.outputTokens : outputTokens as int,
-    totalTokens: identical(totalTokens, sdkOmittedValue) ? this.totalTokens : totalTokens as int,
-  );
+  }) =>
+      SpeechAudioDoneEventUsage(
+        inputTokens: identical(inputTokens, sdkOmittedValue)
+            ? this.inputTokens
+            : inputTokens as int,
+        outputTokens: identical(outputTokens, sdkOmittedValue)
+            ? this.outputTokens
+            : outputTokens as int,
+        totalTokens: identical(totalTokens, sdkOmittedValue)
+            ? this.totalTokens
+            : totalTokens as int,
+      );
 
-  factory SpeechAudioDoneEventUsage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SpeechAudioDoneEventUsage(
-    inputTokens: sdkRequired<int>((json['input_tokens'] as num?)?.toInt(), 'input_tokens'),
-    outputTokens: sdkRequired<int>((json['output_tokens'] as num?)?.toInt(), 'output_tokens'),
-    totalTokens: sdkRequired<int>((json['total_tokens'] as num?)?.toInt(), 'total_tokens'),
-  ), json);
+  factory SpeechAudioDoneEventUsage.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SpeechAudioDoneEventUsage(
+            inputTokens: sdkRequired<int>(
+                (json['input_tokens'] as num?)?.toInt(), 'input_tokens'),
+            outputTokens: sdkRequired<int>(
+                (json['output_tokens'] as num?)?.toInt(), 'output_tokens'),
+            totalTokens: sdkRequired<int>(
+                (json['total_tokens'] as num?)?.toInt(), 'total_tokens'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'input_tokens': inputTokens,
-    'output_tokens': outputTokens,
-    'total_tokens': totalTokens,
-  };
+        'input_tokens': inputTokens,
+        'output_tokens': outputTokens,
+        'total_tokens': totalTokens,
+      };
 }
 
 /// Emitted when the speech synthesis is complete and all audio has been streamed.
 class SpeechAudioDoneEvent implements SdkJsonModel {
   /// The type of the event. Always `speech.audio.done`.
   final SpeechAudioDoneEventType type;
+
   /// Token usage statistics for the request.
   final SpeechAudioDoneEventUsage usage;
 
@@ -295,25 +378,38 @@ class SpeechAudioDoneEvent implements SdkJsonModel {
   SpeechAudioDoneEvent _copyWith({
     Object? type = sdkOmittedValue,
     Object? usage = sdkOmittedValue,
-  }) => SpeechAudioDoneEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as SpeechAudioDoneEventType,
-    usage: identical(usage, sdkOmittedValue) ? this.usage : usage as SpeechAudioDoneEventUsage,
-  );
+  }) =>
+      SpeechAudioDoneEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as SpeechAudioDoneEventType,
+        usage: identical(usage, sdkOmittedValue)
+            ? this.usage
+            : usage as SpeechAudioDoneEventUsage,
+      );
 
-  factory SpeechAudioDoneEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SpeechAudioDoneEvent(
-    type: sdkRequired<SpeechAudioDoneEventType>(
-      json['type'] != null ? SpeechAudioDoneEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    usage: sdkRequired<SpeechAudioDoneEventUsage>(
-      json['usage'] != null ? SpeechAudioDoneEventUsage.fromJson(json['usage'] as Map<String, dynamic>) : null,
-      'usage',
-    ),
-  ), json);
+  factory SpeechAudioDoneEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SpeechAudioDoneEvent(
+            type: sdkRequired<SpeechAudioDoneEventType>(
+              json['type'] != null
+                  ? SpeechAudioDoneEventType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            usage: sdkRequired<SpeechAudioDoneEventUsage>(
+              json['usage'] != null
+                  ? SpeechAudioDoneEventUsage.fromJson(
+                      json['usage'] as Map<String, dynamic>)
+                  : null,
+              'usage',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'usage': usage.toJson(),
-  };
+        'type': type.toJson(),
+        'usage': usage.toJson(),
+      };
 }

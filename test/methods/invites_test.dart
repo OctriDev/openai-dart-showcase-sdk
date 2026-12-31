@@ -3,7 +3,8 @@
 
 import 'package:octridev_openai/octridev_openai.dart';
 import 'package:octridev_openai/methods/invites.dart' as invites_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -15,7 +16,9 @@ void main() {
         config,
         email: 'user@example.com',
         role: InviteRequestRole.fromJson('reader'),
-        projects: [InviteRequestProjectsItem.fromJson({'id': 'id-1', 'role': 'member'})],
+        projects: [
+          InviteRequestProjectsItem.fromJson({'id': 'id-1', 'role': 'member'})
+        ],
       );
       example.expectAnswer(actual);
     });
@@ -28,42 +31,50 @@ void main() {
           config,
           email: 'user@example.com',
           role: InviteRequestRole.fromJson('reader'),
-          projects: [InviteRequestProjectsItem.fromJson({'id': 'id-1', 'role': 'member'})],
+          projects: [
+            InviteRequestProjectsItem.fromJson({'id': 'id-1', 'role': 'member'})
+          ],
         ),
       );
     });
 
     test('deleteInvite', () async {
       final example = MethodExample('deleteInvite');
-      final actual = await invites_methods.deleteInvite(config, inviteId: 'invite-1');
+      final actual =
+          await invites_methods.deleteInvite(config, inviteId: 'invite-1');
       example.expectAnswer(actual);
     });
 
     test('deleteInvite answers 400 with its declared error body', () async {
       final example = MethodExample('deleteInvite', '400');
-      await example.expectError(400, () => invites_methods.deleteInvite(config, inviteId: 'invite-1'));
+      await example.expectError(400,
+          () => invites_methods.deleteInvite(config, inviteId: 'invite-1'));
     });
 
     test('listInvites', () async {
       final example = MethodExample('listInvites');
-      final actual = await invites_methods.listInvites(config, limit: 20, after: 'after');
+      final actual =
+          await invites_methods.listInvites(config, limit: 20, after: 'after');
       example.expectAnswer(actual);
     });
 
     test('listInvites answers 400 with its declared error body', () async {
       final example = MethodExample('listInvites', '400');
-      await example.expectError(400, () => invites_methods.listInvites(config, limit: 20, after: 'after'));
+      await example.expectError(400,
+          () => invites_methods.listInvites(config, limit: 20, after: 'after'));
     });
 
     test('retrieveInvite', () async {
       final example = MethodExample('retrieveInvite');
-      final actual = await invites_methods.retrieveInvite(config, inviteId: 'invite-1');
+      final actual =
+          await invites_methods.retrieveInvite(config, inviteId: 'invite-1');
       example.expectAnswer(actual);
     });
 
     test('retrieveInvite answers 400 with its declared error body', () async {
       final example = MethodExample('retrieveInvite', '400');
-      await example.expectError(400, () => invites_methods.retrieveInvite(config, inviteId: 'invite-1'));
+      await example.expectError(400,
+          () => invites_methods.retrieveInvite(config, inviteId: 'invite-1'));
     });
   });
 }

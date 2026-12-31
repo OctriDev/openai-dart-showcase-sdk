@@ -10,14 +10,17 @@ enum ResponseCreatedEventType {
 
   static ResponseCreatedEventType fromJson(String value) {
     switch (value) {
-      case 'response.created': return ResponseCreatedEventType.responseCreated;
-      default: throw ArgumentError('Unknown ResponseCreatedEventType: $value');
+      case 'response.created':
+        return ResponseCreatedEventType.responseCreated;
+      default:
+        throw ArgumentError('Unknown ResponseCreatedEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseCreatedEventType.responseCreated: return 'response.created';
+      case ResponseCreatedEventType.responseCreated:
+        return 'response.created';
     }
   }
 
@@ -31,14 +34,20 @@ enum ResponseCustomToolCallInputDeltaEventType {
 
   static ResponseCustomToolCallInputDeltaEventType fromJson(String value) {
     switch (value) {
-      case 'response.custom_tool_call_input.delta': return ResponseCustomToolCallInputDeltaEventType.responseCustomToolCallInputDelta;
-      default: throw ArgumentError('Unknown ResponseCustomToolCallInputDeltaEventType: $value');
+      case 'response.custom_tool_call_input.delta':
+        return ResponseCustomToolCallInputDeltaEventType
+            .responseCustomToolCallInputDelta;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseCustomToolCallInputDeltaEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseCustomToolCallInputDeltaEventType.responseCustomToolCallInputDelta: return 'response.custom_tool_call_input.delta';
+      case ResponseCustomToolCallInputDeltaEventType
+            .responseCustomToolCallInputDelta:
+        return 'response.custom_tool_call_input.delta';
     }
   }
 
@@ -52,14 +61,20 @@ enum ResponseCustomToolCallInputDoneEventType {
 
   static ResponseCustomToolCallInputDoneEventType fromJson(String value) {
     switch (value) {
-      case 'response.custom_tool_call_input.done': return ResponseCustomToolCallInputDoneEventType.responseCustomToolCallInputDone;
-      default: throw ArgumentError('Unknown ResponseCustomToolCallInputDoneEventType: $value');
+      case 'response.custom_tool_call_input.done':
+        return ResponseCustomToolCallInputDoneEventType
+            .responseCustomToolCallInputDone;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseCustomToolCallInputDoneEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseCustomToolCallInputDoneEventType.responseCustomToolCallInputDone: return 'response.custom_tool_call_input.done';
+      case ResponseCustomToolCallInputDoneEventType
+            .responseCustomToolCallInputDone:
+        return 'response.custom_tool_call_input.done';
     }
   }
 
@@ -73,14 +88,17 @@ enum ResponseErrorEventType {
 
   static ResponseErrorEventType fromJson(String value) {
     switch (value) {
-      case 'error': return ResponseErrorEventType.error;
-      default: throw ArgumentError('Unknown ResponseErrorEventType: $value');
+      case 'error':
+        return ResponseErrorEventType.error;
+      default:
+        throw ArgumentError('Unknown ResponseErrorEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseErrorEventType.error: return 'error';
+      case ResponseErrorEventType.error:
+        return 'error';
     }
   }
 
@@ -94,14 +112,17 @@ enum ResponseFailedEventType {
 
   static ResponseFailedEventType fromJson(String value) {
     switch (value) {
-      case 'response.failed': return ResponseFailedEventType.responseFailed;
-      default: throw ArgumentError('Unknown ResponseFailedEventType: $value');
+      case 'response.failed':
+        return ResponseFailedEventType.responseFailed;
+      default:
+        throw ArgumentError('Unknown ResponseFailedEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseFailedEventType.responseFailed: return 'response.failed';
+      case ResponseFailedEventType.responseFailed:
+        return 'response.failed';
     }
   }
 
@@ -115,14 +136,20 @@ enum ResponseFileSearchCallCompletedEventType {
 
   static ResponseFileSearchCallCompletedEventType fromJson(String value) {
     switch (value) {
-      case 'response.file_search_call.completed': return ResponseFileSearchCallCompletedEventType.responseFileSearchCallCompleted;
-      default: throw ArgumentError('Unknown ResponseFileSearchCallCompletedEventType: $value');
+      case 'response.file_search_call.completed':
+        return ResponseFileSearchCallCompletedEventType
+            .responseFileSearchCallCompleted;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseFileSearchCallCompletedEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseFileSearchCallCompletedEventType.responseFileSearchCallCompleted: return 'response.file_search_call.completed';
+      case ResponseFileSearchCallCompletedEventType
+            .responseFileSearchCallCompleted:
+        return 'response.file_search_call.completed';
     }
   }
 
@@ -136,14 +163,20 @@ enum ResponseFileSearchCallInProgressEventType {
 
   static ResponseFileSearchCallInProgressEventType fromJson(String value) {
     switch (value) {
-      case 'response.file_search_call.in_progress': return ResponseFileSearchCallInProgressEventType.responseFileSearchCallInProgress;
-      default: throw ArgumentError('Unknown ResponseFileSearchCallInProgressEventType: $value');
+      case 'response.file_search_call.in_progress':
+        return ResponseFileSearchCallInProgressEventType
+            .responseFileSearchCallInProgress;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseFileSearchCallInProgressEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseFileSearchCallInProgressEventType.responseFileSearchCallInProgress: return 'response.file_search_call.in_progress';
+      case ResponseFileSearchCallInProgressEventType
+            .responseFileSearchCallInProgress:
+        return 'response.file_search_call.in_progress';
     }
   }
 
@@ -157,14 +190,20 @@ enum ResponseFileSearchCallSearchingEventType {
 
   static ResponseFileSearchCallSearchingEventType fromJson(String value) {
     switch (value) {
-      case 'response.file_search_call.searching': return ResponseFileSearchCallSearchingEventType.responseFileSearchCallSearching;
-      default: throw ArgumentError('Unknown ResponseFileSearchCallSearchingEventType: $value');
+      case 'response.file_search_call.searching':
+        return ResponseFileSearchCallSearchingEventType
+            .responseFileSearchCallSearching;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseFileSearchCallSearchingEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseFileSearchCallSearchingEventType.responseFileSearchCallSearching: return 'response.file_search_call.searching';
+      case ResponseFileSearchCallSearchingEventType
+            .responseFileSearchCallSearching:
+        return 'response.file_search_call.searching';
     }
   }
 
@@ -178,14 +217,17 @@ enum ResponseFormatJsonObjectType {
 
   static ResponseFormatJsonObjectType fromJson(String value) {
     switch (value) {
-      case 'json_object': return ResponseFormatJsonObjectType.jsonObject;
-      default: throw ArgumentError('Unknown ResponseFormatJsonObjectType: $value');
+      case 'json_object':
+        return ResponseFormatJsonObjectType.jsonObject;
+      default:
+        throw ArgumentError('Unknown ResponseFormatJsonObjectType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseFormatJsonObjectType.jsonObject: return 'json_object';
+      case ResponseFormatJsonObjectType.jsonObject:
+        return 'json_object';
     }
   }
 
@@ -199,14 +241,17 @@ enum ResponseFormatJsonSchemaType {
 
   static ResponseFormatJsonSchemaType fromJson(String value) {
     switch (value) {
-      case 'json_schema': return ResponseFormatJsonSchemaType.jsonSchema;
-      default: throw ArgumentError('Unknown ResponseFormatJsonSchemaType: $value');
+      case 'json_schema':
+        return ResponseFormatJsonSchemaType.jsonSchema;
+      default:
+        throw ArgumentError('Unknown ResponseFormatJsonSchemaType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseFormatJsonSchemaType.jsonSchema: return 'json_schema';
+      case ResponseFormatJsonSchemaType.jsonSchema:
+        return 'json_schema';
     }
   }
 
@@ -220,14 +265,17 @@ enum ResponseFormatTextType {
 
   static ResponseFormatTextType fromJson(String value) {
     switch (value) {
-      case 'text': return ResponseFormatTextType.text;
-      default: throw ArgumentError('Unknown ResponseFormatTextType: $value');
+      case 'text':
+        return ResponseFormatTextType.text;
+      default:
+        throw ArgumentError('Unknown ResponseFormatTextType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseFormatTextType.text: return 'text';
+      case ResponseFormatTextType.text:
+        return 'text';
     }
   }
 
@@ -237,42 +285,48 @@ enum ResponseFormatTextType {
 
 /// The type of response format being defined. Always `grammar`.
 final class ResponseFormatTextGrammarType {
-
   final String value;
 
   const ResponseFormatTextGrammarType._(this.value);
 
-  factory ResponseFormatTextGrammarType.fromJson(String value) => ResponseFormatTextGrammarType._(value);
+  factory ResponseFormatTextGrammarType.fromJson(String value) =>
+      ResponseFormatTextGrammarType._(value);
 
   static const grammar = ResponseFormatTextGrammarType._('grammar');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ResponseFormatTextGrammarType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ResponseFormatTextGrammarType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of response format being defined. Always `python`.
 final class ResponseFormatTextPythonType {
-
   final String value;
 
   const ResponseFormatTextPythonType._(this.value);
 
-  factory ResponseFormatTextPythonType.fromJson(String value) => ResponseFormatTextPythonType._(value);
+  factory ResponseFormatTextPythonType.fromJson(String value) =>
+      ResponseFormatTextPythonType._(value);
 
   static const python = ResponseFormatTextPythonType._('python');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ResponseFormatTextPythonType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ResponseFormatTextPythonType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

@@ -5,7 +5,8 @@ import 'dart:convert';
 
 import 'package:octridev_openai/octridev_openai.dart';
 import 'package:octridev_openai/methods/audio.dart' as audio_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -44,16 +45,18 @@ void main() {
 
     test('createSpeechStream', () async {
       final example = MethodExample('createSpeech', 'createSpeechStream');
-      final actual = await audio_methods.createSpeechStream(
-        config,
-        model: 'model',
-        input: 'input',
-        voice: CreateSpeechRequestVoice.fromJson('ash'),
-        instructions: 'instructions',
-        responseFormat: CreateSpeechRequestResponseFormat.fromJson('mp3'),
-        speed: 1,
-        streamFormat: CreateSpeechRequestStreamFormat.fromJson('audio'),
-      ).first;
+      final actual = await audio_methods
+          .createSpeechStream(
+            config,
+            model: 'model',
+            input: 'input',
+            voice: CreateSpeechRequestVoice.fromJson('ash'),
+            instructions: 'instructions',
+            responseFormat: CreateSpeechRequestResponseFormat.fromJson('mp3'),
+            speed: 1,
+            streamFormat: CreateSpeechRequestStreamFormat.fromJson('audio'),
+          )
+          .first;
       example.expectAnswer(actual);
     });
 
@@ -61,7 +64,8 @@ void main() {
       final example = MethodExample('createTranscription');
       final actual = await audio_methods.createTranscription(
         config,
-        file: SdkUploadFile(utf8.encode(example.argument('file') as String), filename: 'mock.bin'),
+        file: SdkUploadFile(utf8.encode(example.argument('file') as String),
+            filename: 'mock.bin'),
         model: 'gpt-4o-transcribe',
         language: 'language',
         languages: ['languages'],
@@ -70,24 +74,29 @@ void main() {
         responseFormat: AudioResponseFormat.fromJson('json'),
         temperature: 0,
         include: [TranscriptionInclude.fromJson('logprobs')],
-        timestampGranularities: [CreateTranscriptionRequestTimestampGranularitiesItem.fromJson('segment')],
+        timestampGranularities: [
+          CreateTranscriptionRequestTimestampGranularitiesItem.fromJson(
+              'segment')
+        ],
         stream: false,
         chunkingStrategy: CreateTranscriptionRequestChunkingStrategy.fromJson(
-          (example.argument('chunkingStrategy') as Map).cast<String, dynamic>()
-        ),
+            (example.argument('chunkingStrategy') as Map)
+                .cast<String, dynamic>()),
         knownSpeakerNames: ['Example Name'],
         knownSpeakerReferences: ['known_speaker_references'],
       );
       example.expectAnswer(actual);
     });
 
-    test('createTranscription answers 400 with its declared error body', () async {
+    test('createTranscription answers 400 with its declared error body',
+        () async {
       final example = MethodExample('createTranscription', '400');
       await example.expectError(
         400,
         () => audio_methods.createTranscription(
           config,
-          file: SdkUploadFile(utf8.encode(example.argument('file') as String), filename: 'mock.bin'),
+          file: SdkUploadFile(utf8.encode(example.argument('file') as String),
+              filename: 'mock.bin'),
           model: 'gpt-4o-transcribe',
           language: 'language',
           languages: ['languages'],
@@ -96,11 +105,14 @@ void main() {
           responseFormat: AudioResponseFormat.fromJson('json'),
           temperature: 0,
           include: [TranscriptionInclude.fromJson('logprobs')],
-          timestampGranularities: [CreateTranscriptionRequestTimestampGranularitiesItem.fromJson('segment')],
+          timestampGranularities: [
+            CreateTranscriptionRequestTimestampGranularitiesItem.fromJson(
+                'segment')
+          ],
           stream: false,
           chunkingStrategy: CreateTranscriptionRequestChunkingStrategy.fromJson(
-            (example.argument('chunkingStrategy') as Map).cast<String, dynamic>()
-          ),
+              (example.argument('chunkingStrategy') as Map)
+                  .cast<String, dynamic>()),
           knownSpeakerNames: ['Example Name'],
           knownSpeakerReferences: ['known_speaker_references'],
         ),
@@ -108,25 +120,33 @@ void main() {
     });
 
     test('createTranscriptionStream', () async {
-      final example = MethodExample('createTranscription', 'createTranscriptionStream');
-      final actual = await audio_methods.createTranscriptionStream(
-        config,
-        file: SdkUploadFile(utf8.encode(example.argument('file') as String), filename: 'mock.bin'),
-        model: 'gpt-4o-transcribe',
-        language: 'language',
-        languages: ['languages'],
-        keywords: ['keywords'],
-        prompt: 'prompt',
-        responseFormat: AudioResponseFormat.fromJson('json'),
-        temperature: 0,
-        include: [TranscriptionInclude.fromJson('logprobs')],
-        timestampGranularities: [CreateTranscriptionRequestTimestampGranularitiesItem.fromJson('segment')],
-        chunkingStrategy: CreateTranscriptionRequestChunkingStrategy.fromJson(
-          (example.argument('chunkingStrategy') as Map).cast<String, dynamic>()
-        ),
-        knownSpeakerNames: ['Example Name'],
-        knownSpeakerReferences: ['known_speaker_references'],
-      ).first;
+      final example =
+          MethodExample('createTranscription', 'createTranscriptionStream');
+      final actual = await audio_methods
+          .createTranscriptionStream(
+            config,
+            file: SdkUploadFile(utf8.encode(example.argument('file') as String),
+                filename: 'mock.bin'),
+            model: 'gpt-4o-transcribe',
+            language: 'language',
+            languages: ['languages'],
+            keywords: ['keywords'],
+            prompt: 'prompt',
+            responseFormat: AudioResponseFormat.fromJson('json'),
+            temperature: 0,
+            include: [TranscriptionInclude.fromJson('logprobs')],
+            timestampGranularities: [
+              CreateTranscriptionRequestTimestampGranularitiesItem.fromJson(
+                  'segment')
+            ],
+            chunkingStrategy:
+                CreateTranscriptionRequestChunkingStrategy.fromJson(
+                    (example.argument('chunkingStrategy') as Map)
+                        .cast<String, dynamic>()),
+            knownSpeakerNames: ['Example Name'],
+            knownSpeakerReferences: ['known_speaker_references'],
+          )
+          .first;
       example.expectAnswer(actual);
     });
 
@@ -134,7 +154,8 @@ void main() {
       final example = MethodExample('createTranslation');
       final actual = await audio_methods.createTranslation(
         config,
-        file: SdkUploadFile(utf8.encode(example.argument('file') as String), filename: 'mock.bin'),
+        file: SdkUploadFile(utf8.encode(example.argument('file') as String),
+            filename: 'mock.bin'),
         model: 'whisper-1',
         prompt: 'prompt',
         responseFormat: CreateTranslationRequestResponseFormat.fromJson('json'),
@@ -143,16 +164,19 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('createTranslation answers 400 with its declared error body', () async {
+    test('createTranslation answers 400 with its declared error body',
+        () async {
       final example = MethodExample('createTranslation', '400');
       await example.expectError(
         400,
         () => audio_methods.createTranslation(
           config,
-          file: SdkUploadFile(utf8.encode(example.argument('file') as String), filename: 'mock.bin'),
+          file: SdkUploadFile(utf8.encode(example.argument('file') as String),
+              filename: 'mock.bin'),
           model: 'whisper-1',
           prompt: 'prompt',
-          responseFormat: CreateTranslationRequestResponseFormat.fromJson('json'),
+          responseFormat:
+              CreateTranslationRequestResponseFormat.fromJson('json'),
           temperature: 0,
         ),
       );
@@ -162,7 +186,8 @@ void main() {
       final example = MethodExample('createVoice');
       final actual = await audio_methods.createVoice(
         config,
-        body: CreateVoiceRequest.fromJson((example.argument('body') as Map).cast<String, dynamic>()),
+        body: CreateVoiceRequest.fromJson(
+            (example.argument('body') as Map).cast<String, dynamic>()),
       );
       example.expectAnswer(actual);
     });
@@ -173,7 +198,8 @@ void main() {
         400,
         () => audio_methods.createVoice(
           config,
-          body: CreateVoiceRequest.fromJson((example.argument('body') as Map).cast<String, dynamic>()),
+          body: CreateVoiceRequest.fromJson(
+              (example.argument('body') as Map).cast<String, dynamic>()),
         ),
       );
     });
@@ -183,20 +209,25 @@ void main() {
       final actual = await audio_methods.createVoiceConsent(
         config,
         name: 'Example Name',
-        recording: SdkUploadFile(utf8.encode(example.argument('recording') as String), filename: 'mock.bin'),
+        recording: SdkUploadFile(
+            utf8.encode(example.argument('recording') as String),
+            filename: 'mock.bin'),
         language: 'language',
       );
       example.expectAnswer(actual);
     });
 
-    test('createVoiceConsent answers 400 with its declared error body', () async {
+    test('createVoiceConsent answers 400 with its declared error body',
+        () async {
       final example = MethodExample('createVoiceConsent', '400');
       await example.expectError(
         400,
         () => audio_methods.createVoiceConsent(
           config,
           name: 'Example Name',
-          recording: SdkUploadFile(utf8.encode(example.argument('recording') as String), filename: 'mock.bin'),
+          recording: SdkUploadFile(
+              utf8.encode(example.argument('recording') as String),
+              filename: 'mock.bin'),
           language: 'language',
         ),
       );
@@ -204,48 +235,63 @@ void main() {
 
     test('deleteVoiceConsent', () async {
       final example = MethodExample('deleteVoiceConsent');
-      final actual = await audio_methods.deleteVoiceConsent(config, consentId: 'consent-1');
+      final actual = await audio_methods.deleteVoiceConsent(config,
+          consentId: 'consent-1');
       example.expectAnswer(actual);
     });
 
-    test('deleteVoiceConsent answers 400 with its declared error body', () async {
+    test('deleteVoiceConsent answers 400 with its declared error body',
+        () async {
       final example = MethodExample('deleteVoiceConsent', '400');
-      await example.expectError(400, () => audio_methods.deleteVoiceConsent(config, consentId: 'consent-1'));
+      await example.expectError(
+          400,
+          () =>
+              audio_methods.deleteVoiceConsent(config, consentId: 'consent-1'));
     });
 
     test('getVoiceConsent', () async {
       final example = MethodExample('getVoiceConsent');
-      final actual = await audio_methods.getVoiceConsent(config, consentId: 'consent-1');
+      final actual =
+          await audio_methods.getVoiceConsent(config, consentId: 'consent-1');
       example.expectAnswer(actual);
     });
 
     test('getVoiceConsent answers 400 with its declared error body', () async {
       final example = MethodExample('getVoiceConsent', '400');
-      await example.expectError(400, () => audio_methods.getVoiceConsent(config, consentId: 'consent-1'));
+      await example.expectError(400,
+          () => audio_methods.getVoiceConsent(config, consentId: 'consent-1'));
     });
 
     test('listVoiceConsents', () async {
       final example = MethodExample('listVoiceConsents');
-      final actual = await audio_methods.listVoiceConsents(config, after: 'after', limit: 20);
+      final actual = await audio_methods.listVoiceConsents(config,
+          after: 'after', limit: 20);
       example.expectAnswer(actual);
     });
 
-    test('listVoiceConsents answers 400 with its declared error body', () async {
+    test('listVoiceConsents answers 400 with its declared error body',
+        () async {
       final example = MethodExample('listVoiceConsents', '400');
-      await example.expectError(400, () => audio_methods.listVoiceConsents(config, after: 'after', limit: 20));
+      await example.expectError(
+          400,
+          () => audio_methods.listVoiceConsents(config,
+              after: 'after', limit: 20));
     });
 
     test('updateVoiceConsent', () async {
       final example = MethodExample('updateVoiceConsent');
-      final actual = await audio_methods.updateVoiceConsent(config, consentId: 'consent-1', name: 'Example Name');
+      final actual = await audio_methods.updateVoiceConsent(config,
+          consentId: 'consent-1', name: 'Example Name');
       example.expectAnswer(actual);
     });
 
-    test('updateVoiceConsent answers 400 with its declared error body', () async {
+    test('updateVoiceConsent answers 400 with its declared error body',
+        () async {
       final example = MethodExample('updateVoiceConsent', '400');
       await example.expectError(
         400,
-        () => audio_methods.updateVoiceConsent(config, consentId: 'consent-1', name: 'Example Name'),
+        () => audio_methods.updateVoiceConsent(config,
+            consentId: 'consent-1', name: 'Example Name'),
       );
     });
   });

@@ -8,14 +8,19 @@ part of 'shared_container.dart';
 class ContainerAutoParam implements SdkJsonModel {
   /// Automatically creates a container for this request
   final ContainerAutoParamType type;
+
   /// An optional list of uploaded files to make available to your code.
   final List<String>? fileIds;
+
   /// Optional API value serialized in the `memory_limit` wire field.
   final ContainerMemoryLimit? memoryLimit;
+
   /// Network access policy for the container.
   final ContainerAutoParamNetworkPolicy? networkPolicy;
+
   /// An optional list of skills referenced by id or inline data.
   final List<ContainerAutoParamSkillsItem>? skills;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -42,38 +47,61 @@ class ContainerAutoParam implements SdkJsonModel {
     Object? memoryLimit = sdkOmittedValue,
     Object? networkPolicy = sdkOmittedValue,
     Object? skills = sdkOmittedValue,
-  }) => ContainerAutoParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ContainerAutoParamType,
-    fileIds: identical(fileIds, sdkOmittedValue) ? this.fileIds : fileIds as List<String>?,
-    memoryLimit: identical(memoryLimit, sdkOmittedValue) ? this.memoryLimit : memoryLimit as ContainerMemoryLimit?,
-    networkPolicy: identical(
-      networkPolicy,
-      sdkOmittedValue,
-    ) ? this.networkPolicy : networkPolicy as ContainerAutoParamNetworkPolicy?,
-    skills: identical(skills, sdkOmittedValue) ? this.skills : skills as List<ContainerAutoParamSkillsItem>?,
-    clear: clear,
-  );
+  }) =>
+      ContainerAutoParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ContainerAutoParamType,
+        fileIds: identical(fileIds, sdkOmittedValue)
+            ? this.fileIds
+            : fileIds as List<String>?,
+        memoryLimit: identical(memoryLimit, sdkOmittedValue)
+            ? this.memoryLimit
+            : memoryLimit as ContainerMemoryLimit?,
+        networkPolicy: identical(
+          networkPolicy,
+          sdkOmittedValue,
+        )
+            ? this.networkPolicy
+            : networkPolicy as ContainerAutoParamNetworkPolicy?,
+        skills: identical(skills, sdkOmittedValue)
+            ? this.skills
+            : skills as List<ContainerAutoParamSkillsItem>?,
+        clear: clear,
+      );
 
-  factory ContainerAutoParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ContainerAutoParam(
-    type: sdkRequired<ContainerAutoParamType>(
-      json['type'] != null ? ContainerAutoParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    fileIds: (json['file_ids'] as List?)?.map((e) => e as String).toList(),
-    memoryLimit: json['memory_limit'] != null ? ContainerMemoryLimit.fromJson(json['memory_limit'] as String) : null,
-    networkPolicy: json['network_policy'] != null
-      ? ContainerAutoParamNetworkPolicy.fromJson(json['network_policy'])
-      : null,
-    skills: (json['skills'] as List?)?.map((e) => ContainerAutoParamSkillsItem.fromJson(e)).toList(),
-  ), json);
+  factory ContainerAutoParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ContainerAutoParam(
+            type: sdkRequired<ContainerAutoParamType>(
+              json['type'] != null
+                  ? ContainerAutoParamType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            fileIds:
+                (json['file_ids'] as List?)?.map((e) => e as String).toList(),
+            memoryLimit: json['memory_limit'] != null
+                ? ContainerMemoryLimit.fromJson(json['memory_limit'] as String)
+                : null,
+            networkPolicy: json['network_policy'] != null
+                ? ContainerAutoParamNetworkPolicy.fromJson(
+                    json['network_policy'])
+                : null,
+            skills: (json['skills'] as List?)
+                ?.map((e) => ContainerAutoParamSkillsItem.fromJson(e))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'memory_limit'}),
-    'type': type.toJson(),
-    if (fileIds case final value?) 'file_ids': value,
-    if (memoryLimit case final value?) 'memory_limit': value.toJson(),
-    if (networkPolicy case final value?) 'network_policy': value.toJson(),
-    if (skills case final value?) 'skills': value.map((item) => item.toJson()).toList(),
-  };
+        ...sdkClearedFields(clear, const {'memory_limit'}),
+        'type': type.toJson(),
+        if (fileIds case final value?) 'file_ids': value,
+        if (memoryLimit case final value?) 'memory_limit': value.toJson(),
+        if (networkPolicy case final value?) 'network_policy': value.toJson(),
+        if (skills case final value?)
+          'skills': value.map((item) => item.toJson()).toList(),
+      };
 }

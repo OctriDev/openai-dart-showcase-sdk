@@ -9,36 +9,46 @@ class UpdateVaultParams implements SdkJsonModel {
   /// Replaces all metadata. Omit to leave unchanged, or pass {} to clear it. Up to 16 string key-value pairs, with keys
   /// up to 64 and values up to 512 characters.
   final Map<String, String>? metadata;
+
   /// A replacement name. Omit to leave unchanged, or pass null to clear it. The name is trimmed before storage. It must
   /// contain 1 to 256 UTF-8 bytes after trimming.
   final String? name;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
   const UpdateVaultParams({this.metadata, this.name, this.clear = const {}});
 
-  UpdateVaultParams Function({Map<String, String>? metadata, String? name}) get copyWith => _copyWith;
+  UpdateVaultParams Function({Map<String, String>? metadata, String? name})
+      get copyWith => _copyWith;
 
   UpdateVaultParams _copyWith({
     Object? metadata = sdkOmittedValue,
     Object? name = sdkOmittedValue,
-  }) => UpdateVaultParams(
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as Map<String, String>?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    clear: clear,
-  );
+  }) =>
+      UpdateVaultParams(
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as Map<String, String>?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        clear: clear,
+      );
 
-  factory UpdateVaultParams.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(UpdateVaultParams(
-    metadata: json['metadata'] == null ? null : Map<String, dynamic>.from(json['metadata'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-    name: json['name'] as String?,
-  ), json);
+  factory UpdateVaultParams.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UpdateVaultParams(
+            metadata: json['metadata'] == null
+                ? null
+                : Map<String, dynamic>.from(json['metadata'] as Map)
+                    .map((key, value) => MapEntry(key, value as String)),
+            name: json['name'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'name'}),
-    if (metadata case final value?) 'metadata': value,
-    if (name case final value?) 'name': value,
-  };
+        ...sdkClearedFields(clear, const {'name'}),
+        if (metadata case final value?) 'metadata': value,
+        if (name case final value?) 'name': value,
+      };
 }

@@ -6,12 +6,12 @@ part of 'responses_beta_click.dart';
 // responses_beta_click domain models
 /// Typed representation of the `BetaClickButtonType` API schema.
 final class BetaClickButtonType {
-
   final String value;
 
   const BetaClickButtonType._(this.value);
 
-  factory BetaClickButtonType.fromJson(String value) => BetaClickButtonType._(value);
+  factory BetaClickButtonType.fromJson(String value) =>
+      BetaClickButtonType._(value);
 
   static const left = BetaClickButtonType._('left');
   static const right = BetaClickButtonType._('right');
@@ -21,26 +21,34 @@ final class BetaClickButtonType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaClickButtonType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaClickButtonType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// A click action.
 class BetaClickParam implements SdkJsonModel {
   /// Specifies the event type. For a click action, this property is always `click`.
   final BetaClickParamType type;
+
   /// Indicates which mouse button was pressed during the click. One of `left`, `right`, `wheel`, `back`, or `forward`.
   final BetaClickButtonType button;
+
   /// The x-coordinate where the click occurred.
   final int x;
+
   /// The y-coordinate where the click occurred.
   final int y;
+
   /// The keys being held while clicking.
   final List<String>? keys;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -67,36 +75,49 @@ class BetaClickParam implements SdkJsonModel {
     Object? x = sdkOmittedValue,
     Object? y = sdkOmittedValue,
     Object? keys = sdkOmittedValue,
-  }) => BetaClickParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaClickParamType,
-    button: identical(button, sdkOmittedValue) ? this.button : button as BetaClickButtonType,
-    x: identical(x, sdkOmittedValue) ? this.x : x as int,
-    y: identical(y, sdkOmittedValue) ? this.y : y as int,
-    keys: identical(keys, sdkOmittedValue) ? this.keys : keys as List<String>?,
-    clear: clear,
-  );
+  }) =>
+      BetaClickParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaClickParamType,
+        button: identical(button, sdkOmittedValue)
+            ? this.button
+            : button as BetaClickButtonType,
+        x: identical(x, sdkOmittedValue) ? this.x : x as int,
+        y: identical(y, sdkOmittedValue) ? this.y : y as int,
+        keys: identical(keys, sdkOmittedValue)
+            ? this.keys
+            : keys as List<String>?,
+        clear: clear,
+      );
 
-  factory BetaClickParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaClickParam(
-    type: sdkRequired<BetaClickParamType>(
-      json['type'] != null ? BetaClickParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    button: sdkRequired<BetaClickButtonType>(
-      json['button'] != null ? BetaClickButtonType.fromJson(json['button'] as String) : null,
-      'button',
-    ),
-    x: sdkRequired<int>((json['x'] as num?)?.toInt(), 'x'),
-    y: sdkRequired<int>((json['y'] as num?)?.toInt(), 'y'),
-    keys: (json['keys'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory BetaClickParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      BetaClickParam(
+        type: sdkRequired<BetaClickParamType>(
+          json['type'] != null
+              ? BetaClickParamType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+        button: sdkRequired<BetaClickButtonType>(
+          json['button'] != null
+              ? BetaClickButtonType.fromJson(json['button'] as String)
+              : null,
+          'button',
+        ),
+        x: sdkRequired<int>((json['x'] as num?)?.toInt(), 'x'),
+        y: sdkRequired<int>((json['y'] as num?)?.toInt(), 'y'),
+        keys: (json['keys'] as List?)?.map((e) => e as String).toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'keys'}),
-    'type': type.toJson(),
-    'button': button.toJson(),
-    'x': x,
-    'y': y,
-    if (keys case final value?) 'keys': value,
-  };
+        ...sdkClearedFields(clear, const {'keys'}),
+        'type': type.toJson(),
+        'button': button.toJson(),
+        'x': x,
+        'y': y,
+        if (keys case final value?) 'keys': value,
+      };
 }

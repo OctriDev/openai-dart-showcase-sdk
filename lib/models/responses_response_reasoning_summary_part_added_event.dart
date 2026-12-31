@@ -8,10 +8,12 @@ part of 'responses_response_reasoning.dart';
 class ResponseReasoningSummaryPartAddedEventPart implements SdkJsonModel {
   /// The type of the summary part. Always `summary_text`.
   final ResponseReasoningSummaryPartAddedEventPartType type;
+
   /// The text of the summary part.
   final String text;
 
-  const ResponseReasoningSummaryPartAddedEventPart({required this.type, required this.text});
+  const ResponseReasoningSummaryPartAddedEventPart(
+      {required this.type, required this.text});
 
   ResponseReasoningSummaryPartAddedEventPart Function({
     ResponseReasoningSummaryPartAddedEventPartType type,
@@ -21,39 +23,53 @@ class ResponseReasoningSummaryPartAddedEventPart implements SdkJsonModel {
   ResponseReasoningSummaryPartAddedEventPart _copyWith({
     Object? type = sdkOmittedValue,
     Object? text = sdkOmittedValue,
-  }) => ResponseReasoningSummaryPartAddedEventPart(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseReasoningSummaryPartAddedEventPartType,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String,
-  );
+  }) =>
+      ResponseReasoningSummaryPartAddedEventPart(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseReasoningSummaryPartAddedEventPartType,
+        text: identical(text, sdkOmittedValue) ? this.text : text as String,
+      );
 
-  factory ResponseReasoningSummaryPartAddedEventPart.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponseReasoningSummaryPartAddedEventPart(
-    type: sdkRequired<ResponseReasoningSummaryPartAddedEventPartType>(
-      json['type'] != null ? ResponseReasoningSummaryPartAddedEventPartType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    text: sdkRequired<String>(json['text'] as String?, 'text'),
-  ), json);
+  factory ResponseReasoningSummaryPartAddedEventPart.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseReasoningSummaryPartAddedEventPart(
+            type: sdkRequired<ResponseReasoningSummaryPartAddedEventPartType>(
+              json['type'] != null
+                  ? ResponseReasoningSummaryPartAddedEventPartType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            text: sdkRequired<String>(json['text'] as String?, 'text'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'text': text,
-  };
+        'type': type.toJson(),
+        'text': text,
+      };
 }
 
 /// Emitted when a new reasoning summary part is added.
 class ResponseReasoningSummaryPartAddedEvent implements SdkJsonModel {
   /// The type of the event. Always `response.reasoning_summary_part.added`.
   final ResponseReasoningSummaryPartAddedEventType type;
+
   /// The ID of the item this summary part is associated with.
   final String itemId;
+
   /// The index of the output item this summary part is associated with.
   final int outputIndex;
+
   /// The index of the summary part within the reasoning summary.
   final int summaryIndex;
+
   /// The sequence number of this event.
   final int sequenceNumber;
+
   /// The summary part that was added.
   final ResponseReasoningSummaryPartAddedEventPart part;
 
@@ -82,35 +98,61 @@ class ResponseReasoningSummaryPartAddedEvent implements SdkJsonModel {
     Object? summaryIndex = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
     Object? part = sdkOmittedValue,
-  }) => ResponseReasoningSummaryPartAddedEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseReasoningSummaryPartAddedEventType,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    summaryIndex: identical(summaryIndex, sdkOmittedValue) ? this.summaryIndex : summaryIndex as int,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-    part: identical(part, sdkOmittedValue) ? this.part : part as ResponseReasoningSummaryPartAddedEventPart,
-  );
+  }) =>
+      ResponseReasoningSummaryPartAddedEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseReasoningSummaryPartAddedEventType,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        summaryIndex: identical(summaryIndex, sdkOmittedValue)
+            ? this.summaryIndex
+            : summaryIndex as int,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+        part: identical(part, sdkOmittedValue)
+            ? this.part
+            : part as ResponseReasoningSummaryPartAddedEventPart,
+      );
 
-  factory ResponseReasoningSummaryPartAddedEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponseReasoningSummaryPartAddedEvent(
-    type: sdkRequired<ResponseReasoningSummaryPartAddedEventType>(
-      json['type'] != null ? ResponseReasoningSummaryPartAddedEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    summaryIndex: sdkRequired<int>((json['summary_index'] as num?)?.toInt(), 'summary_index'),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-    part: sdkRequired<ResponseReasoningSummaryPartAddedEventPart>(json['part'] != null ? ResponseReasoningSummaryPartAddedEventPart.fromJson(json['part'] as Map<String, dynamic>) : null, 'part'),
-  ), json);
+  factory ResponseReasoningSummaryPartAddedEvent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseReasoningSummaryPartAddedEvent(
+            type: sdkRequired<ResponseReasoningSummaryPartAddedEventType>(
+              json['type'] != null
+                  ? ResponseReasoningSummaryPartAddedEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            summaryIndex: sdkRequired<int>(
+                (json['summary_index'] as num?)?.toInt(), 'summary_index'),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+            part: sdkRequired<ResponseReasoningSummaryPartAddedEventPart>(
+                json['part'] != null
+                    ? ResponseReasoningSummaryPartAddedEventPart.fromJson(
+                        json['part'] as Map<String, dynamic>)
+                    : null,
+                'part'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'item_id': itemId,
-    'output_index': outputIndex,
-    'summary_index': summaryIndex,
-    'sequence_number': sequenceNumber,
-    'part': part.toJson(),
-  };
+        'type': type.toJson(),
+        'item_id': itemId,
+        'output_index': outputIndex,
+        'summary_index': summaryIndex,
+        'sequence_number': sequenceNumber,
+        'part': part.toJson(),
+      };
 }

@@ -12,22 +12,33 @@ class OtherChunkingStrategyResponseParam implements SdkJsonModel {
 
   const OtherChunkingStrategyResponseParam({required this.type});
 
-  OtherChunkingStrategyResponseParam Function({OtherChunkingStrategyResponseParamType type}) get copyWith => _copyWith;
+  OtherChunkingStrategyResponseParam Function(
+      {OtherChunkingStrategyResponseParamType type}) get copyWith => _copyWith;
 
-  OtherChunkingStrategyResponseParam _copyWith({Object? type = sdkOmittedValue}) => OtherChunkingStrategyResponseParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as OtherChunkingStrategyResponseParamType,
-  );
+  OtherChunkingStrategyResponseParam _copyWith(
+          {Object? type = sdkOmittedValue}) =>
+      OtherChunkingStrategyResponseParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as OtherChunkingStrategyResponseParamType,
+      );
 
-  factory OtherChunkingStrategyResponseParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(OtherChunkingStrategyResponseParam(
-    type: sdkRequired<OtherChunkingStrategyResponseParamType>(
-      json['type'] != null ? OtherChunkingStrategyResponseParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory OtherChunkingStrategyResponseParam.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OtherChunkingStrategyResponseParam(
+            type: sdkRequired<OtherChunkingStrategyResponseParamType>(
+              json['type'] != null
+                  ? OtherChunkingStrategyResponseParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

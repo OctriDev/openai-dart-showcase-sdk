@@ -8,12 +8,15 @@ part of 'projects.dart';
 class ProjectUserDeleteResponse implements SdkJsonModel {
   /// Required enumerated value serialized in the `object` wire field.
   final ProjectUserDeleteResponseObject object;
+
   /// Required `string` value serialized in the `id` wire field.
   final String id;
+
   /// Required `boolean` value serialized in the `deleted` wire field.
   final bool deleted;
 
-  const ProjectUserDeleteResponse({required this.object, required this.id, required this.deleted});
+  const ProjectUserDeleteResponse(
+      {required this.object, required this.id, required this.deleted});
 
   ProjectUserDeleteResponse Function({
     ProjectUserDeleteResponseObject object,
@@ -25,25 +28,36 @@ class ProjectUserDeleteResponse implements SdkJsonModel {
     Object? object = sdkOmittedValue,
     Object? id = sdkOmittedValue,
     Object? deleted = sdkOmittedValue,
-  }) => ProjectUserDeleteResponse(
-    object: identical(object, sdkOmittedValue) ? this.object : object as ProjectUserDeleteResponseObject,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    deleted: identical(deleted, sdkOmittedValue) ? this.deleted : deleted as bool,
-  );
+  }) =>
+      ProjectUserDeleteResponse(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as ProjectUserDeleteResponseObject,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        deleted: identical(deleted, sdkOmittedValue)
+            ? this.deleted
+            : deleted as bool,
+      );
 
-  factory ProjectUserDeleteResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ProjectUserDeleteResponse(
-    object: sdkRequired<ProjectUserDeleteResponseObject>(
-      json['object'] != null ? ProjectUserDeleteResponseObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    deleted: sdkRequired<bool>(json['deleted'] as bool?, 'deleted'),
-  ), json);
+  factory ProjectUserDeleteResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ProjectUserDeleteResponse(
+            object: sdkRequired<ProjectUserDeleteResponseObject>(
+              json['object'] != null
+                  ? ProjectUserDeleteResponseObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            deleted: sdkRequired<bool>(json['deleted'] as bool?, 'deleted'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'id': id,
-    'deleted': deleted,
-  };
+        'object': object.toJson(),
+        'id': id,
+        'deleted': deleted,
+      };
 }

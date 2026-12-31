@@ -8,37 +8,48 @@ part of 'fine_tuning_fine.dart';
 class FineTuningJobErrorObject implements SdkJsonModel {
   /// A machine-readable error code.
   final String code;
+
   /// A human-readable error message.
   final String message;
+
   /// Required `string` value serialized in the `param` wire field.
   final String? param;
 
-  const FineTuningJobErrorObject({required this.code, required this.message, required this.param});
+  const FineTuningJobErrorObject(
+      {required this.code, required this.message, required this.param});
 
-  FineTuningJobErrorObject Function({String code, String message, String? param}) get copyWith => _copyWith;
+  FineTuningJobErrorObject Function(
+      {String code, String message, String? param}) get copyWith => _copyWith;
 
   FineTuningJobErrorObject _copyWith({
     Object? code = sdkOmittedValue,
     Object? message = sdkOmittedValue,
     Object? param = sdkOmittedValue,
-  }) => FineTuningJobErrorObject(
-    code: identical(code, sdkOmittedValue) ? this.code : code as String,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    param: identical(param, sdkOmittedValue) ? this.param : param as String?,
-  );
+  }) =>
+      FineTuningJobErrorObject(
+        code: identical(code, sdkOmittedValue) ? this.code : code as String,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        param:
+            identical(param, sdkOmittedValue) ? this.param : param as String?,
+      );
 
-  factory FineTuningJobErrorObject.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(FineTuningJobErrorObject(
-    code: sdkRequired<String>(json['code'] as String?, 'code'),
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    param: json['param'] as String?,
-  ), json);
+  factory FineTuningJobErrorObject.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          FineTuningJobErrorObject(
+            code: sdkRequired<String>(json['code'] as String?, 'code'),
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+            param: json['param'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'code': code,
-    'message': message,
-    'param': param,
-  };
+        'code': code,
+        'message': message,
+        'param': param,
+      };
 }
 
 sealed class FineTuningJobError extends SdkUnion {
@@ -47,12 +58,17 @@ sealed class FineTuningJobError extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = FineTuningJobErrorObject.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return FineTuningJobErrorObjectModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return FineTuningJobErrorObjectModel(value);
+        }
       } catch (_) {}
     }
-    if (json is Map) { return FineTuningJobErrorMap(Map<String, Object?>.from(json)); }
+    if (json is Map) {
+      return FineTuningJobErrorMap(Map<String, Object?>.from(json));
+    }
     try {
-      return FineTuningJobErrorObjectModel(FineTuningJobErrorObject.fromJson(json as Map<String, dynamic>));
+      return FineTuningJobErrorObjectModel(
+          FineTuningJobErrorObject.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     throw FormatException("No variant matched for FineTuningJobError");
   }
@@ -61,11 +77,13 @@ sealed class FineTuningJobError extends SdkUnion {
 final class FineTuningJobErrorObjectModel extends FineTuningJobError {
   final FineTuningJobErrorObject value;
   const FineTuningJobErrorObjectModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class FineTuningJobErrorMap extends FineTuningJobError {
   final Map<String, Object?> value;
   const FineTuningJobErrorMap(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

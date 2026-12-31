@@ -6,6 +6,7 @@ part of '../open_ai.dart';
 class ImagesNamespace {
   final ClientConfig _config;
   ImagesNamespace(ClientConfig config) : _config = config;
+
   /// Creates an edited image from one or more source images and a text prompt. Send multipart form data with uploaded
   /// image files, or JSON with image references; use `mask` to limit edits to designated areas. You can choose the
   /// output format, size, and quality, and optionally stream partial image results.
@@ -157,5 +158,4 @@ class ImagesNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

@@ -10,14 +10,18 @@ enum ResponseMCPCallInProgressEventType {
 
   static ResponseMCPCallInProgressEventType fromJson(String value) {
     switch (value) {
-      case 'response.mcp_call.in_progress': return ResponseMCPCallInProgressEventType.responseMcpCallInProgress;
-      default: throw ArgumentError('Unknown ResponseMCPCallInProgressEventType: $value');
+      case 'response.mcp_call.in_progress':
+        return ResponseMCPCallInProgressEventType.responseMcpCallInProgress;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseMCPCallInProgressEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseMCPCallInProgressEventType.responseMcpCallInProgress: return 'response.mcp_call.in_progress';
+      case ResponseMCPCallInProgressEventType.responseMcpCallInProgress:
+        return 'response.mcp_call.in_progress';
     }
   }
 
@@ -31,14 +35,19 @@ enum ResponseMCPListToolsCompletedEventType {
 
   static ResponseMCPListToolsCompletedEventType fromJson(String value) {
     switch (value) {
-      case 'response.mcp_list_tools.completed': return ResponseMCPListToolsCompletedEventType.responseMcpListToolsCompleted;
-      default: throw ArgumentError('Unknown ResponseMCPListToolsCompletedEventType: $value');
+      case 'response.mcp_list_tools.completed':
+        return ResponseMCPListToolsCompletedEventType
+            .responseMcpListToolsCompleted;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseMCPListToolsCompletedEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseMCPListToolsCompletedEventType.responseMcpListToolsCompleted: return 'response.mcp_list_tools.completed';
+      case ResponseMCPListToolsCompletedEventType.responseMcpListToolsCompleted:
+        return 'response.mcp_list_tools.completed';
     }
   }
 
@@ -52,14 +61,18 @@ enum ResponseMCPListToolsFailedEventType {
 
   static ResponseMCPListToolsFailedEventType fromJson(String value) {
     switch (value) {
-      case 'response.mcp_list_tools.failed': return ResponseMCPListToolsFailedEventType.responseMcpListToolsFailed;
-      default: throw ArgumentError('Unknown ResponseMCPListToolsFailedEventType: $value');
+      case 'response.mcp_list_tools.failed':
+        return ResponseMCPListToolsFailedEventType.responseMcpListToolsFailed;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseMCPListToolsFailedEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseMCPListToolsFailedEventType.responseMcpListToolsFailed: return 'response.mcp_list_tools.failed';
+      case ResponseMCPListToolsFailedEventType.responseMcpListToolsFailed:
+        return 'response.mcp_list_tools.failed';
     }
   }
 
@@ -73,14 +86,20 @@ enum ResponseMCPListToolsInProgressEventType {
 
   static ResponseMCPListToolsInProgressEventType fromJson(String value) {
     switch (value) {
-      case 'response.mcp_list_tools.in_progress': return ResponseMCPListToolsInProgressEventType.responseMcpListToolsInProgress;
-      default: throw ArgumentError('Unknown ResponseMCPListToolsInProgressEventType: $value');
+      case 'response.mcp_list_tools.in_progress':
+        return ResponseMCPListToolsInProgressEventType
+            .responseMcpListToolsInProgress;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseMCPListToolsInProgressEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseMCPListToolsInProgressEventType.responseMcpListToolsInProgress: return 'response.mcp_list_tools.in_progress';
+      case ResponseMCPListToolsInProgressEventType
+            .responseMcpListToolsInProgress:
+        return 'response.mcp_list_tools.in_progress';
     }
   }
 
@@ -89,24 +108,27 @@ enum ResponseMCPListToolsInProgressEventType {
 }
 
 final class ResponseModalitiesItem {
-
   final String value;
 
   const ResponseModalitiesItem._(this.value);
 
-  factory ResponseModalitiesItem.fromJson(String value) => ResponseModalitiesItem._(value);
+  factory ResponseModalitiesItem.fromJson(String value) =>
+      ResponseModalitiesItem._(value);
 
   static const text = ResponseModalitiesItem._('text');
   static const audio = ResponseModalitiesItem._('audio');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ResponseModalitiesItem && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ResponseModalitiesItem && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the event. Always `response.output_item.added`.
@@ -115,14 +137,17 @@ enum ResponseOutputItemAddedEventType {
 
   static ResponseOutputItemAddedEventType fromJson(String value) {
     switch (value) {
-      case 'response.output_item.added': return ResponseOutputItemAddedEventType.responseOutputItemAdded;
-      default: throw ArgumentError('Unknown ResponseOutputItemAddedEventType: $value');
+      case 'response.output_item.added':
+        return ResponseOutputItemAddedEventType.responseOutputItemAdded;
+      default:
+        throw ArgumentError('Unknown ResponseOutputItemAddedEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseOutputItemAddedEventType.responseOutputItemAdded: return 'response.output_item.added';
+      case ResponseOutputItemAddedEventType.responseOutputItemAdded:
+        return 'response.output_item.added';
     }
   }
 
@@ -136,14 +161,17 @@ enum ResponseOutputItemDoneEventType {
 
   static ResponseOutputItemDoneEventType fromJson(String value) {
     switch (value) {
-      case 'response.output_item.done': return ResponseOutputItemDoneEventType.responseOutputItemDone;
-      default: throw ArgumentError('Unknown ResponseOutputItemDoneEventType: $value');
+      case 'response.output_item.done':
+        return ResponseOutputItemDoneEventType.responseOutputItemDone;
+      default:
+        throw ArgumentError('Unknown ResponseOutputItemDoneEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseOutputItemDoneEventType.responseOutputItemDone: return 'response.output_item.done';
+      case ResponseOutputItemDoneEventType.responseOutputItemDone:
+        return 'response.output_item.done';
     }
   }
 
@@ -153,23 +181,26 @@ enum ResponseOutputItemDoneEventType {
 
 /// Type discriminator that is always `output_text`.
 final class ResponseOutputTextType {
-
   final String value;
 
   const ResponseOutputTextType._(this.value);
 
-  factory ResponseOutputTextType.fromJson(String value) => ResponseOutputTextType._(value);
+  factory ResponseOutputTextType.fromJson(String value) =>
+      ResponseOutputTextType._(value);
 
   static const outputText = ResponseOutputTextType._('output_text');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ResponseOutputTextType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ResponseOutputTextType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the event. Always 'response.output_text.annotation.added'.
@@ -178,14 +209,20 @@ enum ResponseOutputTextAnnotationAddedEventType {
 
   static ResponseOutputTextAnnotationAddedEventType fromJson(String value) {
     switch (value) {
-      case 'response.output_text.annotation.added': return ResponseOutputTextAnnotationAddedEventType.responseOutputTextAnnotationAdded;
-      default: throw ArgumentError('Unknown ResponseOutputTextAnnotationAddedEventType: $value');
+      case 'response.output_text.annotation.added':
+        return ResponseOutputTextAnnotationAddedEventType
+            .responseOutputTextAnnotationAdded;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseOutputTextAnnotationAddedEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseOutputTextAnnotationAddedEventType.responseOutputTextAnnotationAdded: return 'response.output_text.annotation.added';
+      case ResponseOutputTextAnnotationAddedEventType
+            .responseOutputTextAnnotationAdded:
+        return 'response.output_text.annotation.added';
     }
   }
 
@@ -199,14 +236,17 @@ enum ResponseQueuedEventType {
 
   static ResponseQueuedEventType fromJson(String value) {
     switch (value) {
-      case 'response.queued': return ResponseQueuedEventType.responseQueued;
-      default: throw ArgumentError('Unknown ResponseQueuedEventType: $value');
+      case 'response.queued':
+        return ResponseQueuedEventType.responseQueued;
+      default:
+        throw ArgumentError('Unknown ResponseQueuedEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseQueuedEventType.responseQueued: return 'response.queued';
+      case ResponseQueuedEventType.responseQueued:
+        return 'response.queued';
     }
   }
 
@@ -216,25 +256,29 @@ enum ResponseQueuedEventType {
 
 /// The type of the summary part. Always `summary_text`.
 final class ResponseReasoningSummaryPartAddedEventPartType {
-
   final String value;
 
   const ResponseReasoningSummaryPartAddedEventPartType._(this.value);
 
-  factory ResponseReasoningSummaryPartAddedEventPartType.fromJson(String value) =>
-    ResponseReasoningSummaryPartAddedEventPartType._(value);
+  factory ResponseReasoningSummaryPartAddedEventPartType.fromJson(
+          String value) =>
+      ResponseReasoningSummaryPartAddedEventPartType._(value);
 
-  static const summaryText = ResponseReasoningSummaryPartAddedEventPartType._('summary_text');
+  static const summaryText =
+      ResponseReasoningSummaryPartAddedEventPartType._('summary_text');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is ResponseReasoningSummaryPartAddedEventPartType && other.value == value;
+  bool operator ==(Object other) =>
+      other is ResponseReasoningSummaryPartAddedEventPartType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the event. Always `response.reasoning_summary_part.added`.
@@ -243,14 +287,20 @@ enum ResponseReasoningSummaryPartAddedEventType {
 
   static ResponseReasoningSummaryPartAddedEventType fromJson(String value) {
     switch (value) {
-      case 'response.reasoning_summary_part.added': return ResponseReasoningSummaryPartAddedEventType.responseReasoningSummaryPartAdded;
-      default: throw ArgumentError('Unknown ResponseReasoningSummaryPartAddedEventType: $value');
+      case 'response.reasoning_summary_part.added':
+        return ResponseReasoningSummaryPartAddedEventType
+            .responseReasoningSummaryPartAdded;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseReasoningSummaryPartAddedEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseReasoningSummaryPartAddedEventType.responseReasoningSummaryPartAdded: return 'response.reasoning_summary_part.added';
+      case ResponseReasoningSummaryPartAddedEventType
+            .responseReasoningSummaryPartAdded:
+        return 'response.reasoning_summary_part.added';
     }
   }
 
@@ -260,23 +310,27 @@ enum ResponseReasoningSummaryPartAddedEventType {
 
 /// The type of the summary part. Always `summary_text`.
 final class ResponseReasoningSummaryPartDoneEventPartType {
-
   final String value;
 
   const ResponseReasoningSummaryPartDoneEventPartType._(this.value);
 
-  factory ResponseReasoningSummaryPartDoneEventPartType.fromJson(String value) =>
-    ResponseReasoningSummaryPartDoneEventPartType._(value);
+  factory ResponseReasoningSummaryPartDoneEventPartType.fromJson(
+          String value) =>
+      ResponseReasoningSummaryPartDoneEventPartType._(value);
 
-  static const summaryText = ResponseReasoningSummaryPartDoneEventPartType._('summary_text');
+  static const summaryText =
+      ResponseReasoningSummaryPartDoneEventPartType._('summary_text');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is ResponseReasoningSummaryPartDoneEventPartType && other.value == value;
+  bool operator ==(Object other) =>
+      other is ResponseReasoningSummaryPartDoneEventPartType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

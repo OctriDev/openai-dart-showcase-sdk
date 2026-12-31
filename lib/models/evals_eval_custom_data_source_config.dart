@@ -11,6 +11,7 @@ part of 'evals_eval.dart';
 class EvalCustomDataSourceConfig implements SdkJsonModel {
   /// The type of data source. Always `custom`.
   final EvalCustomDataSourceConfigType type;
+
   /// The json schema for the run data source items.
   /// Learn how to build JSON schemas [here](https://json-schema.org/).
   final Map<String, Object?> schema;
@@ -25,27 +26,39 @@ class EvalCustomDataSourceConfig implements SdkJsonModel {
   EvalCustomDataSourceConfig _copyWith({
     Object? type = sdkOmittedValue,
     Object? schema = sdkOmittedValue,
-  }) => EvalCustomDataSourceConfig(
-    type: identical(type, sdkOmittedValue) ? this.type : type as EvalCustomDataSourceConfigType,
-    schema: identical(schema, sdkOmittedValue) ? this.schema : schema as Map<String, Object?>,
-  );
+  }) =>
+      EvalCustomDataSourceConfig(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as EvalCustomDataSourceConfigType,
+        schema: identical(schema, sdkOmittedValue)
+            ? this.schema
+            : schema as Map<String, Object?>,
+      );
 
-  factory EvalCustomDataSourceConfig.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(EvalCustomDataSourceConfig(
-    type: sdkRequired<EvalCustomDataSourceConfigType>(
-      json['type'] != null ? EvalCustomDataSourceConfigType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    schema: sdkRequired<Map<String, Object?>>(
-      json['schema'] == null
-        ? null
-        : Map<String, dynamic>.from(json['schema'] as Map).map((key, value) => MapEntry(key, value)),
-      'schema',
-    ),
-  ), json);
+  factory EvalCustomDataSourceConfig.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          EvalCustomDataSourceConfig(
+            type: sdkRequired<EvalCustomDataSourceConfigType>(
+              json['type'] != null
+                  ? EvalCustomDataSourceConfigType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            schema: sdkRequired<Map<String, Object?>>(
+              json['schema'] == null
+                  ? null
+                  : Map<String, dynamic>.from(json['schema'] as Map)
+                      .map((key, value) => MapEntry(key, value)),
+              'schema',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'schema': schema,
-  };
+        'type': type.toJson(),
+        'schema': schema,
+      };
 }

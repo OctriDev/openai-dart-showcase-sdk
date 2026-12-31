@@ -6,6 +6,7 @@ part of '../open_ai.dart';
 class HostedToolsNamespace {
   final ClientConfig _config;
   HostedToolsNamespace(ClientConfig config) : _config = config;
+
   /// Retrieves the hosted tool permission settings for a project. Use `project_id` to identify the project whose
   /// permissions you want to inspect. The response includes an enabled state for each hosted tool.
   ///
@@ -43,5 +44,4 @@ class HostedToolsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

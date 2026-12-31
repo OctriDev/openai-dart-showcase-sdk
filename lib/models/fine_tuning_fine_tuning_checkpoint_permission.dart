@@ -8,10 +8,13 @@ part of 'fine_tuning_fine.dart';
 class FineTuningCheckpointPermission implements SdkJsonModel {
   /// The permission identifier, which can be referenced in the API endpoints.
   final String id;
+
   /// The Unix timestamp (in seconds) for when the permission was created.
   final int createdAt;
+
   /// The project identifier that the permission is for.
   final String projectId;
+
   /// The object type, which is always "checkpoint.permission".
   final FineTuningCheckpointPermissionObject object;
 
@@ -34,29 +37,43 @@ class FineTuningCheckpointPermission implements SdkJsonModel {
     Object? createdAt = sdkOmittedValue,
     Object? projectId = sdkOmittedValue,
     Object? object = sdkOmittedValue,
-  }) => FineTuningCheckpointPermission(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int,
-    projectId: identical(projectId, sdkOmittedValue) ? this.projectId : projectId as String,
-    object: identical(object, sdkOmittedValue) ? this.object : object as FineTuningCheckpointPermissionObject,
-  );
+  }) =>
+      FineTuningCheckpointPermission(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int,
+        projectId: identical(projectId, sdkOmittedValue)
+            ? this.projectId
+            : projectId as String,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as FineTuningCheckpointPermissionObject,
+      );
 
   factory FineTuningCheckpointPermission.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(FineTuningCheckpointPermission(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    createdAt: sdkRequired<int>((json['created_at'] as num?)?.toInt(), 'created_at'),
-    projectId: sdkRequired<String>(json['project_id'] as String?, 'project_id'),
-    object: sdkRequired<FineTuningCheckpointPermissionObject>(
-      json['object'] != null ? FineTuningCheckpointPermissionObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          FineTuningCheckpointPermission(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            createdAt: sdkRequired<int>(
+                (json['created_at'] as num?)?.toInt(), 'created_at'),
+            projectId: sdkRequired<String>(
+                json['project_id'] as String?, 'project_id'),
+            object: sdkRequired<FineTuningCheckpointPermissionObject>(
+              json['object'] != null
+                  ? FineTuningCheckpointPermissionObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'created_at': createdAt,
-    'project_id': projectId,
-    'object': object.toJson(),
-  };
+        'id': id,
+        'created_at': createdAt,
+        'project_id': projectId,
+        'object': object.toJson(),
+      };
 }

@@ -10,22 +10,28 @@ sealed class TextFormatParam extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = TextFormatParamText.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return TextFormatParamTextFormatParamText(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return TextFormatParamTextFormatParamText(value);
+        }
       } catch (_) {}
       try {
         final value = TextFormatParamJsonSchema.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return TextFormatParamJsonSchemaModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return TextFormatParamJsonSchemaModel(value);
+        }
       } catch (_) {}
     }
     try {
-      return TextFormatParamTextFormatParamText(TextFormatParamText.fromJson(json as Map<String, dynamic>));
+      return TextFormatParamTextFormatParamText(
+          TextFormatParamText.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return TextFormatParamJsonSchemaModel(TextFormatParamJsonSchema.fromJson(json as Map<String, dynamic>));
+      return TextFormatParamJsonSchemaModel(
+          TextFormatParamJsonSchema.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {"text", "json_schema"}.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"text", "json_schema"}.contains(json["type"])) {
       return UnknownTextFormatParam(json);
     }
     throw FormatException("No variant matched for TextFormatParam");
@@ -35,27 +41,32 @@ sealed class TextFormatParam extends SdkUnion {
 final class TextFormatParamTextFormatParamText extends TextFormatParam {
   final TextFormatParamText value;
   const TextFormatParamTextFormatParamText(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class TextFormatParamJsonSchemaModel extends TextFormatParam {
   final TextFormatParamJsonSchema value;
   const TextFormatParamJsonSchemaModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [TextFormatParam] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownTextFormatParam extends TextFormatParam {
   final Map<String, dynamic> raw;
   const UnknownTextFormatParam(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 /// Constrains generated text to a JSON Schema.
 class TextFormatParamJsonSchema implements SdkJsonModel {
   /// The type of the object. Always `json_schema`.
   final TextFormatParamJsonSchemaType type;
+
   /// The JSON Schema that generated text must match.
   final Map<String, dynamic> schema;
 
@@ -69,27 +80,40 @@ class TextFormatParamJsonSchema implements SdkJsonModel {
   TextFormatParamJsonSchema _copyWith({
     Object? type = sdkOmittedValue,
     Object? schema = sdkOmittedValue,
-  }) => TextFormatParamJsonSchema(
-    type: identical(type, sdkOmittedValue) ? this.type : type as TextFormatParamJsonSchemaType,
-    schema: identical(schema, sdkOmittedValue) ? this.schema : schema as Map<String, dynamic>,
-  );
+  }) =>
+      TextFormatParamJsonSchema(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as TextFormatParamJsonSchemaType,
+        schema: identical(schema, sdkOmittedValue)
+            ? this.schema
+            : schema as Map<String, dynamic>,
+      );
 
-  factory TextFormatParamJsonSchema.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TextFormatParamJsonSchema(
-    type: sdkRequired<TextFormatParamJsonSchemaType>(
-      json['type'] != null ? TextFormatParamJsonSchemaType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    schema: sdkRequired<Map<String, dynamic>>(
-      json['schema'] == null ? null : json['schema'] as Map<String, dynamic>,
-      'schema',
-    ),
-  ), json);
+  factory TextFormatParamJsonSchema.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          TextFormatParamJsonSchema(
+            type: sdkRequired<TextFormatParamJsonSchemaType>(
+              json['type'] != null
+                  ? TextFormatParamJsonSchemaType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            schema: sdkRequired<Map<String, dynamic>>(
+              json['schema'] == null
+                  ? null
+                  : json['schema'] as Map<String, dynamic>,
+              'schema',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'schema': schema,
-  };
+        'type': type.toJson(),
+        'schema': schema,
+      };
 }
 
 /// Generates ordinary text without a structured-output constraint.
@@ -99,23 +123,32 @@ class TextFormatParamText implements SdkJsonModel {
 
   const TextFormatParamText({required this.type});
 
-  TextFormatParamText Function({TextFormatParamTextType type}) get copyWith => _copyWith;
+  TextFormatParamText Function({TextFormatParamTextType type}) get copyWith =>
+      _copyWith;
 
-  TextFormatParamText _copyWith({Object? type = sdkOmittedValue}) => TextFormatParamText(
-    type: identical(type, sdkOmittedValue) ? this.type : type as TextFormatParamTextType,
-  );
+  TextFormatParamText _copyWith({Object? type = sdkOmittedValue}) =>
+      TextFormatParamText(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as TextFormatParamTextType,
+      );
 
-  factory TextFormatParamText.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TextFormatParamText(
-    type: sdkRequired<TextFormatParamTextType>(
-      json['type'] != null ? TextFormatParamTextType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory TextFormatParamText.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          TextFormatParamText(
+            type: sdkRequired<TextFormatParamTextType>(
+              json['type'] != null
+                  ? TextFormatParamTextType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }
 
 sealed class TextFormatResource extends SdkUnion {
@@ -124,56 +157,69 @@ sealed class TextFormatResource extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = TextFormatResourceText.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return TextFormatResourceTextFormatResourceText(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return TextFormatResourceTextFormatResourceText(value);
+        }
       } catch (_) {}
       try {
         final value = TextFormatResourceJsonSchema.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return TextFormatResourceJsonSchemaModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return TextFormatResourceJsonSchemaModel(value);
+        }
       } catch (_) {}
     }
     try {
-      return TextFormatResourceTextFormatResourceText(TextFormatResourceText.fromJson(json as Map<String, dynamic>));
+      return TextFormatResourceTextFormatResourceText(
+          TextFormatResourceText.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return TextFormatResourceJsonSchemaModel(TextFormatResourceJsonSchema.fromJson(json as Map<String, dynamic>));
+      return TextFormatResourceJsonSchemaModel(
+          TextFormatResourceJsonSchema.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {"text", "json_schema"}.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"text", "json_schema"}.contains(json["type"])) {
       return UnknownTextFormatResource(json);
     }
     throw FormatException("No variant matched for TextFormatResource");
   }
 }
 
-final class TextFormatResourceTextFormatResourceText extends TextFormatResource {
+final class TextFormatResourceTextFormatResourceText
+    extends TextFormatResource {
   final TextFormatResourceText value;
   const TextFormatResourceTextFormatResourceText(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class TextFormatResourceJsonSchemaModel extends TextFormatResource {
   final TextFormatResourceJsonSchema value;
   const TextFormatResourceJsonSchemaModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [TextFormatResource] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownTextFormatResource extends TextFormatResource {
   final Map<String, dynamic> raw;
   const UnknownTextFormatResource(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 /// Constrains generated text to a JSON Schema.
 class TextFormatResourceJsonSchema implements SdkJsonModel {
   /// The type of the object. Always `json_schema`.
   final TextFormatResourceJsonSchemaType type;
+
   /// The JSON Schema that generated text must match.
   final Map<String, dynamic> schema;
 
-  const TextFormatResourceJsonSchema({required this.type, required this.schema});
+  const TextFormatResourceJsonSchema(
+      {required this.type, required this.schema});
 
   TextFormatResourceJsonSchema Function({
     TextFormatResourceJsonSchemaType type,
@@ -183,28 +229,40 @@ class TextFormatResourceJsonSchema implements SdkJsonModel {
   TextFormatResourceJsonSchema _copyWith({
     Object? type = sdkOmittedValue,
     Object? schema = sdkOmittedValue,
-  }) => TextFormatResourceJsonSchema(
-    type: identical(type, sdkOmittedValue) ? this.type : type as TextFormatResourceJsonSchemaType,
-    schema: identical(schema, sdkOmittedValue) ? this.schema : schema as Map<String, dynamic>,
-  );
+  }) =>
+      TextFormatResourceJsonSchema(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as TextFormatResourceJsonSchemaType,
+        schema: identical(schema, sdkOmittedValue)
+            ? this.schema
+            : schema as Map<String, dynamic>,
+      );
 
   factory TextFormatResourceJsonSchema.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(TextFormatResourceJsonSchema(
-    type: sdkRequired<TextFormatResourceJsonSchemaType>(
-      json['type'] != null ? TextFormatResourceJsonSchemaType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    schema: sdkRequired<Map<String, dynamic>>(
-      json['schema'] == null ? null : json['schema'] as Map<String, dynamic>,
-      'schema',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          TextFormatResourceJsonSchema(
+            type: sdkRequired<TextFormatResourceJsonSchemaType>(
+              json['type'] != null
+                  ? TextFormatResourceJsonSchemaType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            schema: sdkRequired<Map<String, dynamic>>(
+              json['schema'] == null
+                  ? null
+                  : json['schema'] as Map<String, dynamic>,
+              'schema',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'schema': schema,
-  };
+        'type': type.toJson(),
+        'schema': schema,
+      };
 }
 
 /// Generates ordinary text without a structured-output constraint.
@@ -214,87 +272,128 @@ class TextFormatResourceText implements SdkJsonModel {
 
   const TextFormatResourceText({required this.type});
 
-  TextFormatResourceText Function({TextFormatResourceTextType type}) get copyWith => _copyWith;
+  TextFormatResourceText Function({TextFormatResourceTextType type})
+      get copyWith => _copyWith;
 
-  TextFormatResourceText _copyWith({Object? type = sdkOmittedValue}) => TextFormatResourceText(
-    type: identical(type, sdkOmittedValue) ? this.type : type as TextFormatResourceTextType,
-  );
+  TextFormatResourceText _copyWith({Object? type = sdkOmittedValue}) =>
+      TextFormatResourceText(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as TextFormatResourceTextType,
+      );
 
-  factory TextFormatResourceText.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TextFormatResourceText(
-    type: sdkRequired<TextFormatResourceTextType>(
-      json['type'] != null ? TextFormatResourceTextType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory TextFormatResourceText.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          TextFormatResourceText(
+            type: sdkRequired<TextFormatResourceTextType>(
+              json['type'] != null
+                  ? TextFormatResourceTextType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }
 
 /// Configuration for text generated by the agent.
 class TextParam implements SdkJsonModel {
   /// The output format. Omission uses ordinary text (`{"type": "text"}`).
   final TextFormatParam? format;
+
   /// The amount of text the model should produce. Defaults to `medium`, matching Responses.
   final VerbosityParam? verbosity;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
   const TextParam({this.format, this.verbosity, this.clear = const {}});
 
-  TextParam Function({TextFormatParam? format, VerbosityParam? verbosity}) get copyWith => _copyWith;
+  TextParam Function({TextFormatParam? format, VerbosityParam? verbosity})
+      get copyWith => _copyWith;
 
-  TextParam _copyWith({Object? format = sdkOmittedValue, Object? verbosity = sdkOmittedValue}) => TextParam(
-    format: identical(format, sdkOmittedValue) ? this.format : format as TextFormatParam?,
-    verbosity: identical(verbosity, sdkOmittedValue) ? this.verbosity : verbosity as VerbosityParam?,
-    clear: clear,
-  );
+  TextParam _copyWith(
+          {Object? format = sdkOmittedValue,
+          Object? verbosity = sdkOmittedValue}) =>
+      TextParam(
+        format: identical(format, sdkOmittedValue)
+            ? this.format
+            : format as TextFormatParam?,
+        verbosity: identical(verbosity, sdkOmittedValue)
+            ? this.verbosity
+            : verbosity as VerbosityParam?,
+        clear: clear,
+      );
 
-  factory TextParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TextParam(
-    format: json['format'] != null ? TextFormatParam.fromJson(json['format']) : null,
-    verbosity: json['verbosity'] != null ? VerbosityParam.fromJson(json['verbosity'] as String) : null,
-  ), json);
+  factory TextParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      TextParam(
+        format: json['format'] != null
+            ? TextFormatParam.fromJson(json['format'])
+            : null,
+        verbosity: json['verbosity'] != null
+            ? VerbosityParam.fromJson(json['verbosity'] as String)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'format', 'verbosity'}),
-    if (format case final value?) 'format': value.toJson(),
-    if (verbosity case final value?) 'verbosity': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'format', 'verbosity'}),
+        if (format case final value?) 'format': value.toJson(),
+        if (verbosity case final value?) 'verbosity': value.toJson(),
+      };
 }
 
 /// The text configuration used by an agent.
 class TextResource implements SdkJsonModel {
   /// The effective output format. Defaults to ordinary text.
   final TextFormatResource format;
+
   /// The amount of text produced by the agent. Defaults to `medium`.
   final VerbosityResource verbosity;
 
   const TextResource({required this.format, required this.verbosity});
 
-  TextResource Function({TextFormatResource format, VerbosityResource verbosity}) get copyWith => _copyWith;
+  TextResource Function(
+      {TextFormatResource format,
+      VerbosityResource verbosity}) get copyWith => _copyWith;
 
-  TextResource _copyWith({Object? format = sdkOmittedValue, Object? verbosity = sdkOmittedValue}) => TextResource(
-    format: identical(format, sdkOmittedValue) ? this.format : format as TextFormatResource,
-    verbosity: identical(verbosity, sdkOmittedValue) ? this.verbosity : verbosity as VerbosityResource,
-  );
+  TextResource _copyWith(
+          {Object? format = sdkOmittedValue,
+          Object? verbosity = sdkOmittedValue}) =>
+      TextResource(
+        format: identical(format, sdkOmittedValue)
+            ? this.format
+            : format as TextFormatResource,
+        verbosity: identical(verbosity, sdkOmittedValue)
+            ? this.verbosity
+            : verbosity as VerbosityResource,
+      );
 
-  factory TextResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TextResource(
-    format: sdkRequired<TextFormatResource>(
-      json['format'] != null ? TextFormatResource.fromJson(json['format']) : null,
-      'format',
-    ),
-    verbosity: sdkRequired<VerbosityResource>(
-      json['verbosity'] != null ? VerbosityResource.fromJson(json['verbosity'] as String) : null,
-      'verbosity',
-    ),
-  ), json);
+  factory TextResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      TextResource(
+        format: sdkRequired<TextFormatResource>(
+          json['format'] != null
+              ? TextFormatResource.fromJson(json['format'])
+              : null,
+          'format',
+        ),
+        verbosity: sdkRequired<VerbosityResource>(
+          json['verbosity'] != null
+              ? VerbosityResource.fromJson(json['verbosity'] as String)
+              : null,
+          'verbosity',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'format': format.toJson(),
-    'verbosity': verbosity.toJson(),
-  };
+        'format': format.toJson(),
+        'verbosity': verbosity.toJson(),
+      };
 }

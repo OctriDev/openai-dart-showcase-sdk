@@ -8,14 +8,19 @@ part of 'items.dart';
 class WidgetMessageItem implements SdkJsonModel {
   /// Identifier of the thread item.
   final String id;
+
   /// Type discriminator that is always `chatkit.thread_item`.
   final WidgetMessageItemObject object;
+
   /// Unix timestamp (in seconds) for when the item was created.
   final int createdAt;
+
   /// Identifier of the parent thread.
   final String threadId;
+
   /// Type discriminator that is always `chatkit.widget`.
   final WidgetMessageItemType type;
+
   /// Serialized widget payload rendered in the UI.
   final String widget;
 
@@ -44,37 +49,56 @@ class WidgetMessageItem implements SdkJsonModel {
     Object? threadId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? widget = sdkOmittedValue,
-  }) => WidgetMessageItem(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    object: identical(object, sdkOmittedValue) ? this.object : object as WidgetMessageItemObject,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int,
-    threadId: identical(threadId, sdkOmittedValue) ? this.threadId : threadId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as WidgetMessageItemType,
-    widget: identical(widget, sdkOmittedValue) ? this.widget : widget as String,
-  );
+  }) =>
+      WidgetMessageItem(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as WidgetMessageItemObject,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int,
+        threadId: identical(threadId, sdkOmittedValue)
+            ? this.threadId
+            : threadId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as WidgetMessageItemType,
+        widget:
+            identical(widget, sdkOmittedValue) ? this.widget : widget as String,
+      );
 
-  factory WidgetMessageItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WidgetMessageItem(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    object: sdkRequired<WidgetMessageItemObject>(
-      json['object'] != null ? WidgetMessageItemObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    createdAt: sdkRequired<int>((json['created_at'] as num?)?.toInt(), 'created_at'),
-    threadId: sdkRequired<String>(json['thread_id'] as String?, 'thread_id'),
-    type: sdkRequired<WidgetMessageItemType>(
-      json['type'] != null ? WidgetMessageItemType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    widget: sdkRequired<String>(json['widget'] as String?, 'widget'),
-  ), json);
+  factory WidgetMessageItem.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WidgetMessageItem(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            object: sdkRequired<WidgetMessageItemObject>(
+              json['object'] != null
+                  ? WidgetMessageItemObject.fromJson(json['object'] as String)
+                  : null,
+              'object',
+            ),
+            createdAt: sdkRequired<int>(
+                (json['created_at'] as num?)?.toInt(), 'created_at'),
+            threadId:
+                sdkRequired<String>(json['thread_id'] as String?, 'thread_id'),
+            type: sdkRequired<WidgetMessageItemType>(
+              json['type'] != null
+                  ? WidgetMessageItemType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            widget: sdkRequired<String>(json['widget'] as String?, 'widget'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'object': object.toJson(),
-    'created_at': createdAt,
-    'thread_id': threadId,
-    'type': type.toJson(),
-    'widget': widget,
-  };
+        'id': id,
+        'object': object.toJson(),
+        'created_at': createdAt,
+        'thread_id': threadId,
+        'type': type.toJson(),
+        'widget': widget,
+      };
 }

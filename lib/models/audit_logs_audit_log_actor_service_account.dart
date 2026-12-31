@@ -13,16 +13,20 @@ class AuditLogActorServiceAccount implements SdkJsonModel {
 
   AuditLogActorServiceAccount Function({String? id}) get copyWith => _copyWith;
 
-  AuditLogActorServiceAccount _copyWith({Object? id = sdkOmittedValue}) => AuditLogActorServiceAccount(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-  );
+  AuditLogActorServiceAccount _copyWith({Object? id = sdkOmittedValue}) =>
+      AuditLogActorServiceAccount(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+      );
 
-  factory AuditLogActorServiceAccount.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AuditLogActorServiceAccount(
-    id: json['id'] as String?,
-  ), json);
+  factory AuditLogActorServiceAccount.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AuditLogActorServiceAccount(
+            id: json['id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-  };
+        if (id case final value?) 'id': value,
+      };
 }

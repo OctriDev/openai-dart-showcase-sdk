@@ -14,18 +14,24 @@ class BetaWaitParam implements SdkJsonModel {
   BetaWaitParam Function({BetaWaitParamType type}) get copyWith => _copyWith;
 
   BetaWaitParam _copyWith({Object? type = sdkOmittedValue}) => BetaWaitParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaWaitParamType,
-  );
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaWaitParamType,
+      );
 
-  factory BetaWaitParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaWaitParam(
-    type: sdkRequired<BetaWaitParamType>(
-      json['type'] != null ? BetaWaitParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaWaitParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      BetaWaitParam(
+        type: sdkRequired<BetaWaitParamType>(
+          json['type'] != null
+              ? BetaWaitParamType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

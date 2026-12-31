@@ -10,20 +10,28 @@ sealed class BetaToolCallCaller extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = BetaDirectToolCallCaller.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaToolCallCallerDirect(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaToolCallCallerDirect(value);
+        }
       } catch (_) {}
       try {
         final value = BetaProgramToolCallCaller.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaToolCallCallerProgram(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaToolCallCallerProgram(value);
+        }
       } catch (_) {}
     }
     try {
-      return BetaToolCallCallerDirect(BetaDirectToolCallCaller.fromJson(json as Map<String, dynamic>));
+      return BetaToolCallCallerDirect(
+          BetaDirectToolCallCaller.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return BetaToolCallCallerProgram(BetaProgramToolCallCaller.fromJson(json as Map<String, dynamic>));
+      return BetaToolCallCallerProgram(
+          BetaProgramToolCallCaller.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"direct", "program"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"direct", "program"}.contains(json["type"])) {
       return UnknownBetaToolCallCaller(json);
     }
     throw FormatException("No variant matched for BetaToolCallCaller");
@@ -33,19 +41,23 @@ sealed class BetaToolCallCaller extends SdkUnion {
 final class BetaToolCallCallerDirect extends BetaToolCallCaller {
   final BetaDirectToolCallCaller value;
   const BetaToolCallCallerDirect(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaToolCallCallerProgram extends BetaToolCallCaller {
   final BetaProgramToolCallCaller value;
   const BetaToolCallCallerProgram(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaToolCallCaller] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownBetaToolCallCaller extends BetaToolCallCaller {
   final Map<String, dynamic> raw;
   const UnknownBetaToolCallCaller(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

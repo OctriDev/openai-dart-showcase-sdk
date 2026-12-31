@@ -8,12 +8,16 @@ part of 'chat_chat_completion.dart';
 class ChatCompletionList implements SdkJsonModel {
   /// The type of this object. It is always set to "list".
   final ChatCompletionListObject object;
+
   /// An array of chat completion objects.
   final List<CreateChatCompletionResponse> data;
+
   /// The identifier of the first chat completion in the data array.
   final String? firstId;
+
   /// The identifier of the last chat completion in the data array.
   final String? lastId;
+
   /// Indicates whether there are more Chat Completions available.
   final bool hasMore;
 
@@ -39,34 +43,53 @@ class ChatCompletionList implements SdkJsonModel {
     Object? firstId = sdkOmittedValue,
     Object? lastId = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
-  }) => ChatCompletionList(
-    object: identical(object, sdkOmittedValue) ? this.object : object as ChatCompletionListObject,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<CreateChatCompletionResponse>,
-    firstId: identical(firstId, sdkOmittedValue) ? this.firstId : firstId as String?,
-    lastId: identical(lastId, sdkOmittedValue) ? this.lastId : lastId as String?,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool,
-  );
+  }) =>
+      ChatCompletionList(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as ChatCompletionListObject,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<CreateChatCompletionResponse>,
+        firstId: identical(firstId, sdkOmittedValue)
+            ? this.firstId
+            : firstId as String?,
+        lastId: identical(lastId, sdkOmittedValue)
+            ? this.lastId
+            : lastId as String?,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool,
+      );
 
-  factory ChatCompletionList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ChatCompletionList(
-    object: sdkRequired<ChatCompletionListObject>(
-      json['object'] != null ? ChatCompletionListObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    data: sdkRequired<List<CreateChatCompletionResponse>>(
-      (json['data'] as List?)?.map((e) => CreateChatCompletionResponse.fromJson(e as Map<String, dynamic>)).toList(),
-      'data',
-    ),
-    firstId: json['first_id'] as String?,
-    lastId: json['last_id'] as String?,
-    hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
-  ), json);
+  factory ChatCompletionList.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ChatCompletionList(
+            object: sdkRequired<ChatCompletionListObject>(
+              json['object'] != null
+                  ? ChatCompletionListObject.fromJson(json['object'] as String)
+                  : null,
+              'object',
+            ),
+            data: sdkRequired<List<CreateChatCompletionResponse>>(
+              (json['data'] as List?)
+                  ?.map((e) => CreateChatCompletionResponse.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'data',
+            ),
+            firstId: json['first_id'] as String?,
+            lastId: json['last_id'] as String?,
+            hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'data': data.map((item) => item.toJson()).toList(),
-    'first_id': firstId,
-    'last_id': lastId,
-    'has_more': hasMore,
-  };
+        'object': object.toJson(),
+        'data': data.map((item) => item.toJson()).toList(),
+        'first_id': firstId,
+        'last_id': lastId,
+        'has_more': hasMore,
+      };
 }

@@ -8,29 +8,39 @@ part of 'responses_beta.dart';
 class BetaShellCallOutputDelta implements SdkJsonModel {
   /// The stdout delta that was emitted.
   final String? stdout;
+
   /// The stderr delta that was emitted.
   final String? stderr;
 
   const BetaShellCallOutputDelta({this.stdout, this.stderr});
 
-  BetaShellCallOutputDelta Function({String? stdout, String? stderr}) get copyWith => _copyWith;
+  BetaShellCallOutputDelta Function({String? stdout, String? stderr})
+      get copyWith => _copyWith;
 
   BetaShellCallOutputDelta _copyWith({
     Object? stdout = sdkOmittedValue,
     Object? stderr = sdkOmittedValue,
-  }) => BetaShellCallOutputDelta(
-    stdout: identical(stdout, sdkOmittedValue) ? this.stdout : stdout as String?,
-    stderr: identical(stderr, sdkOmittedValue) ? this.stderr : stderr as String?,
-  );
+  }) =>
+      BetaShellCallOutputDelta(
+        stdout: identical(stdout, sdkOmittedValue)
+            ? this.stdout
+            : stdout as String?,
+        stderr: identical(stderr, sdkOmittedValue)
+            ? this.stderr
+            : stderr as String?,
+      );
 
-  factory BetaShellCallOutputDelta.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaShellCallOutputDelta(
-    stdout: json['stdout'] as String?,
-    stderr: json['stderr'] as String?,
-  ), json);
+  factory BetaShellCallOutputDelta.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaShellCallOutputDelta(
+            stdout: json['stdout'] as String?,
+            stderr: json['stderr'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (stdout case final value?) 'stdout': value,
-    if (stderr case final value?) 'stderr': value,
-  };
+        if (stdout case final value?) 'stdout': value,
+        if (stderr case final value?) 'stderr': value,
+      };
 }

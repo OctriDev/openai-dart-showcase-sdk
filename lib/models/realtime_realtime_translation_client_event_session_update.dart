@@ -10,13 +10,16 @@ part of 'realtime_realtime_translation.dart';
 class RealtimeTranslationClientEventSessionUpdate implements SdkJsonModel {
   /// Optional client-generated ID used to identify this event.
   final String? eventId;
+
   /// The event type, must be `session.update`.
   final RealtimeTranslationClientEventSessionUpdateType type;
+
   /// Translation session fields to update. The session `type` and `model` are set
   /// at creation and cannot be changed with `session.update`.
   final RealtimeTranslationSessionUpdateRequest session;
 
-  const RealtimeTranslationClientEventSessionUpdate({this.eventId, required this.type, required this.session});
+  const RealtimeTranslationClientEventSessionUpdate(
+      {this.eventId, required this.type, required this.session});
 
   RealtimeTranslationClientEventSessionUpdate Function({
     String? eventId,
@@ -28,31 +31,45 @@ class RealtimeTranslationClientEventSessionUpdate implements SdkJsonModel {
     Object? eventId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? session = sdkOmittedValue,
-  }) => RealtimeTranslationClientEventSessionUpdate(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RealtimeTranslationClientEventSessionUpdateType,
-    session: identical(session, sdkOmittedValue) ? this.session : session as RealtimeTranslationSessionUpdateRequest,
-  );
+  }) =>
+      RealtimeTranslationClientEventSessionUpdate(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RealtimeTranslationClientEventSessionUpdateType,
+        session: identical(session, sdkOmittedValue)
+            ? this.session
+            : session as RealtimeTranslationSessionUpdateRequest,
+      );
 
-  factory RealtimeTranslationClientEventSessionUpdate.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeTranslationClientEventSessionUpdate(
-    eventId: json['event_id'] as String?,
-    type: sdkRequired<RealtimeTranslationClientEventSessionUpdateType>(
-      json['type'] != null ? RealtimeTranslationClientEventSessionUpdateType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    session: sdkRequired<RealtimeTranslationSessionUpdateRequest>(
-      json['session'] != null
-        ? RealtimeTranslationSessionUpdateRequest.fromJson(json['session'] as Map<String, dynamic>)
-        : null,
-      'session',
-    ),
-  ), json);
+  factory RealtimeTranslationClientEventSessionUpdate.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeTranslationClientEventSessionUpdate(
+            eventId: json['event_id'] as String?,
+            type: sdkRequired<RealtimeTranslationClientEventSessionUpdateType>(
+              json['type'] != null
+                  ? RealtimeTranslationClientEventSessionUpdateType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            session: sdkRequired<RealtimeTranslationSessionUpdateRequest>(
+              json['session'] != null
+                  ? RealtimeTranslationSessionUpdateRequest.fromJson(
+                      json['session'] as Map<String, dynamic>)
+                  : null,
+              'session',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (eventId case final value?) 'event_id': value,
-    'type': type.toJson(),
-    'session': session.toJson(),
-  };
+        if (eventId case final value?) 'event_id': value,
+        'type': type.toJson(),
+        'session': session.toJson(),
+      };
 }

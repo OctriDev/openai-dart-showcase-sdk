@@ -6,6 +6,7 @@ part of '../open_ai.dart';
 class UploadsNamespace {
   final ClientConfig _config;
   UploadsNamespace(ClientConfig config) : _config = config;
+
   /// Creates an upload that accepts file parts before they are assembled into a usable file. Provide the filename,
   /// purpose, byte count, and MIME type; uploads can contain up to 8 GB and expire after one hour. Add parts to the
   /// upload, then complete it to create the file.
@@ -45,7 +46,8 @@ class UploadsNamespace {
   /// `cancelled`.
   Future<Upload> cancel(
       {required String uploadId, RequestOptions? requestOptions}) async {
-    return uploads_methods.cancelUpload(_config, uploadId: uploadId, requestOptions: requestOptions);
+    return uploads_methods.cancelUpload(_config,
+        uploadId: uploadId, requestOptions: requestOptions);
   }
 
   /// Completes an upload by assembling its parts into a file that can be used on the platform. Supply the ordered part
@@ -86,7 +88,7 @@ class UploadsNamespace {
       {required String uploadId,
       required SdkUploadFile data,
       RequestOptions? requestOptions}) async {
-    return uploads_methods.addUploadPart(_config, uploadId: uploadId, data: data, requestOptions: requestOptions);
+    return uploads_methods.addUploadPart(_config,
+        uploadId: uploadId, data: data, requestOptions: requestOptions);
   }
-
 }

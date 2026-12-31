@@ -7,86 +7,113 @@ part of 'assistants_create.dart';
 sealed class CreateAssistantRequestName extends SdkUnion {
   const CreateAssistantRequestName();
   factory CreateAssistantRequestName.fromJson(Object? json) {
-    if (json is String) { return CreateAssistantRequestNameString(json); }
+    if (json is String) {
+      return CreateAssistantRequestNameString(json);
+    }
     throw FormatException("No variant matched for CreateAssistantRequestName");
   }
 }
 
-final class CreateAssistantRequestNameString extends CreateAssistantRequestName {
+final class CreateAssistantRequestNameString
+    extends CreateAssistantRequestName {
   final String value;
   const CreateAssistantRequestNameString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class CreateAssistantRequestDescription extends SdkUnion {
   const CreateAssistantRequestDescription();
   factory CreateAssistantRequestDescription.fromJson(Object? json) {
-    if (json is String) { return CreateAssistantRequestDescriptionString(json); }
-    throw FormatException("No variant matched for CreateAssistantRequestDescription");
+    if (json is String) {
+      return CreateAssistantRequestDescriptionString(json);
+    }
+    throw FormatException(
+        "No variant matched for CreateAssistantRequestDescription");
   }
 }
 
-final class CreateAssistantRequestDescriptionString extends CreateAssistantRequestDescription {
+final class CreateAssistantRequestDescriptionString
+    extends CreateAssistantRequestDescription {
   final String value;
   const CreateAssistantRequestDescriptionString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class CreateAssistantRequestInstructions extends SdkUnion {
   const CreateAssistantRequestInstructions();
   factory CreateAssistantRequestInstructions.fromJson(Object? json) {
-    if (json is String) { return CreateAssistantRequestInstructionsString(json); }
-    throw FormatException("No variant matched for CreateAssistantRequestInstructions");
+    if (json is String) {
+      return CreateAssistantRequestInstructionsString(json);
+    }
+    throw FormatException(
+        "No variant matched for CreateAssistantRequestInstructions");
   }
 }
 
-final class CreateAssistantRequestInstructionsString extends CreateAssistantRequestInstructions {
+final class CreateAssistantRequestInstructionsString
+    extends CreateAssistantRequestInstructions {
   final String value;
   const CreateAssistantRequestInstructionsString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Optional object value serialized in the `code_interpreter` wire field.
-class CreateAssistantRequestToolResourcesCodeInterpreter implements SdkJsonModel {
+class CreateAssistantRequestToolResourcesCodeInterpreter
+    implements SdkJsonModel {
   /// A list of [file](https://developers.openai.com/api/reference/resources/files) IDs made available to the
   /// `code_interpreter` tool. There can be a maximum of 20 files associated with the tool.
   final List<String>? fileIds;
 
   const CreateAssistantRequestToolResourcesCodeInterpreter({this.fileIds});
 
-  CreateAssistantRequestToolResourcesCodeInterpreter Function({List<String>? fileIds}) get copyWith => _copyWith;
+  CreateAssistantRequestToolResourcesCodeInterpreter Function(
+      {List<String>? fileIds}) get copyWith => _copyWith;
 
   CreateAssistantRequestToolResourcesCodeInterpreter _copyWith(
-    {Object? fileIds = sdkOmittedValue}
-  ) => CreateAssistantRequestToolResourcesCodeInterpreter(
-    fileIds: identical(fileIds, sdkOmittedValue) ? this.fileIds : fileIds as List<String>?,
-  );
+          {Object? fileIds = sdkOmittedValue}) =>
+      CreateAssistantRequestToolResourcesCodeInterpreter(
+        fileIds: identical(fileIds, sdkOmittedValue)
+            ? this.fileIds
+            : fileIds as List<String>?,
+      );
 
-  factory CreateAssistantRequestToolResourcesCodeInterpreter.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateAssistantRequestToolResourcesCodeInterpreter(
-    fileIds: (json['file_ids'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory CreateAssistantRequestToolResourcesCodeInterpreter.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateAssistantRequestToolResourcesCodeInterpreter(
+            fileIds:
+                (json['file_ids'] as List?)?.map((e) => e as String).toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (fileIds case final value?) 'file_ids': value,
-  };
+        if (fileIds case final value?) 'file_ids': value,
+      };
 }
 
 /// Required object value serialized in the `vector_stores[]` wire field.
-class CreateAssistantRequestToolResourcesFileSearchVectorStoresItem implements SdkJsonModel {
+class CreateAssistantRequestToolResourcesFileSearchVectorStoresItem
+    implements SdkJsonModel {
   /// A list of [file](https://developers.openai.com/api/reference/resources/files) IDs to add to the vector store. For
   /// vector stores created before Nov 2025, there can be a maximum of 10,000 files in a vector store. For vector stores
   /// created starting in Nov 2025, the limit is 100,000,000 files.
   final List<String>? fileIds;
+
   /// The chunking strategy used to chunk the file(s). If not set, will use the `auto` strategy.
-  final CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategy? chunkingStrategy;
+  final CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategy?
+      chunkingStrategy;
+
   /// Set of 16 key-value pairs that can be attached to an object. This can be
   /// useful for storing additional information about the object in a structured
   /// format, and querying for objects via API or the dashboard.
   /// Keys are strings with a maximum length of 64 characters. Values are strings
   /// with a maximum length of 512 characters.
   final Map<String, dynamic>? metadata;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -99,7 +126,8 @@ class CreateAssistantRequestToolResourcesFileSearchVectorStoresItem implements S
 
   CreateAssistantRequestToolResourcesFileSearchVectorStoresItem Function({
     List<String>? fileIds,
-    CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategy? chunkingStrategy,
+    CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategy?
+        chunkingStrategy,
     Map<String, dynamic>? metadata,
   }) get copyWith => _copyWith;
 
@@ -107,34 +135,48 @@ class CreateAssistantRequestToolResourcesFileSearchVectorStoresItem implements S
     Object? fileIds = sdkOmittedValue,
     Object? chunkingStrategy = sdkOmittedValue,
     Object? metadata = sdkOmittedValue,
-  }) => CreateAssistantRequestToolResourcesFileSearchVectorStoresItem(
-    fileIds: identical(fileIds, sdkOmittedValue) ? this.fileIds : fileIds as List<String>?,
-    chunkingStrategy: identical(
-      chunkingStrategy,
-      sdkOmittedValue,
-    )
-      ? this.chunkingStrategy
-      : chunkingStrategy as CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategy?,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as Map<String, dynamic>?,
-    clear: clear,
-  );
+  }) =>
+      CreateAssistantRequestToolResourcesFileSearchVectorStoresItem(
+        fileIds: identical(fileIds, sdkOmittedValue)
+            ? this.fileIds
+            : fileIds as List<String>?,
+        chunkingStrategy: identical(
+          chunkingStrategy,
+          sdkOmittedValue,
+        )
+            ? this.chunkingStrategy
+            : chunkingStrategy
+                as CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategy?,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as Map<String, dynamic>?,
+        clear: clear,
+      );
 
-  factory CreateAssistantRequestToolResourcesFileSearchVectorStoresItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateAssistantRequestToolResourcesFileSearchVectorStoresItem(
-    fileIds: (json['file_ids'] as List?)?.map((e) => e as String).toList(),
-    chunkingStrategy: json['chunking_strategy'] != null
-      ? CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategy.fromJson(json['chunking_strategy'])
-      : null,
-    metadata: json['metadata'] == null ? null : json['metadata'] as Map<String, dynamic>,
-  ), json);
+  factory CreateAssistantRequestToolResourcesFileSearchVectorStoresItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateAssistantRequestToolResourcesFileSearchVectorStoresItem(
+            fileIds:
+                (json['file_ids'] as List?)?.map((e) => e as String).toList(),
+            chunkingStrategy: json['chunking_strategy'] != null
+                ? CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategy
+                    .fromJson(json['chunking_strategy'])
+                : null,
+            metadata: json['metadata'] == null
+                ? null
+                : json['metadata'] as Map<String, dynamic>,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'metadata'}),
-    if (fileIds case final value?) 'file_ids': value,
-    if (chunkingStrategy case final value?) 'chunking_strategy': value.toJson(),
-    if (metadata case final value?) 'metadata': value,
-  };
+        ...sdkClearedFields(clear, const {'metadata'}),
+        if (fileIds case final value?) 'file_ids': value,
+        if (chunkingStrategy case final value?)
+          'chunking_strategy': value.toJson(),
+        if (metadata case final value?) 'metadata': value,
+      };
 }
 
 /// Optional object value serialized in the `file_search` wire field.
@@ -142,41 +184,59 @@ class CreateAssistantRequestToolResourcesFileSearch implements SdkJsonModel {
   /// The [vector store](https://developers.openai.com/api/reference/resources/vector_stores) attached to this
   /// assistant. There can be a maximum of 1 vector store attached to the assistant.
   final List<String>? vectorStoreIds;
+
   /// A helper to create a [vector store](https://developers.openai.com/api/reference/resources/vector_stores) with
   /// file_ids and attach it to this assistant. There can be a maximum of 1 vector store attached to the assistant.
-  final List<CreateAssistantRequestToolResourcesFileSearchVectorStoresItem>? vectorStores;
+  final List<CreateAssistantRequestToolResourcesFileSearchVectorStoresItem>?
+      vectorStores;
 
-  const CreateAssistantRequestToolResourcesFileSearch({this.vectorStoreIds, this.vectorStores});
+  const CreateAssistantRequestToolResourcesFileSearch(
+      {this.vectorStoreIds, this.vectorStores});
 
   CreateAssistantRequestToolResourcesFileSearch Function({
     List<String>? vectorStoreIds,
-    List<CreateAssistantRequestToolResourcesFileSearchVectorStoresItem>? vectorStores,
+    List<CreateAssistantRequestToolResourcesFileSearchVectorStoresItem>?
+        vectorStores,
   }) get copyWith => _copyWith;
 
   CreateAssistantRequestToolResourcesFileSearch _copyWith({
     Object? vectorStoreIds = sdkOmittedValue,
     Object? vectorStores = sdkOmittedValue,
-  }) => CreateAssistantRequestToolResourcesFileSearch(
-    vectorStoreIds: identical(vectorStoreIds, sdkOmittedValue) ? this.vectorStoreIds : vectorStoreIds as List<String>?,
-    vectorStores: identical(
-      vectorStores,
-      sdkOmittedValue,
-    ) ? this.vectorStores : vectorStores as List<CreateAssistantRequestToolResourcesFileSearchVectorStoresItem>?,
-  );
+  }) =>
+      CreateAssistantRequestToolResourcesFileSearch(
+        vectorStoreIds: identical(vectorStoreIds, sdkOmittedValue)
+            ? this.vectorStoreIds
+            : vectorStoreIds as List<String>?,
+        vectorStores: identical(
+          vectorStores,
+          sdkOmittedValue,
+        )
+            ? this.vectorStores
+            : vectorStores as List<
+                CreateAssistantRequestToolResourcesFileSearchVectorStoresItem>?,
+      );
 
-  factory CreateAssistantRequestToolResourcesFileSearch.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateAssistantRequestToolResourcesFileSearch(
-    vectorStoreIds: (json['vector_store_ids'] as List?)?.map((e) => e as String).toList(),
-    vectorStores: (json['vector_stores'] as List?)?.map(
-      (e) => CreateAssistantRequestToolResourcesFileSearchVectorStoresItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory CreateAssistantRequestToolResourcesFileSearch.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateAssistantRequestToolResourcesFileSearch(
+            vectorStoreIds: (json['vector_store_ids'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            vectorStores: (json['vector_stores'] as List?)
+                ?.map((e) =>
+                    CreateAssistantRequestToolResourcesFileSearchVectorStoresItem
+                        .fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (vectorStoreIds case final value?) 'vector_store_ids': value,
-    if (vectorStores case final value?) 'vector_stores': value.map((item) => item.toJson()).toList(),
-  };
+        if (vectorStoreIds case final value?) 'vector_store_ids': value,
+        if (vectorStores case final value?)
+          'vector_stores': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// A set of resources that are used by the assistant's tools. The resources are specific to the type of tool. For
@@ -185,10 +245,12 @@ class CreateAssistantRequestToolResourcesFileSearch implements SdkJsonModel {
 class CreateAssistantRequestToolResources implements SdkJsonModel {
   /// Optional object value serialized in the `code_interpreter` wire field.
   final CreateAssistantRequestToolResourcesCodeInterpreter? codeInterpreter;
+
   /// Optional object value serialized in the `file_search` wire field.
   final CreateAssistantRequestToolResourcesFileSearch? fileSearch;
 
-  const CreateAssistantRequestToolResources({this.codeInterpreter, this.fileSearch});
+  const CreateAssistantRequestToolResources(
+      {this.codeInterpreter, this.fileSearch});
 
   CreateAssistantRequestToolResources Function({
     CreateAssistantRequestToolResourcesCodeInterpreter? codeInterpreter,
@@ -198,60 +260,81 @@ class CreateAssistantRequestToolResources implements SdkJsonModel {
   CreateAssistantRequestToolResources _copyWith({
     Object? codeInterpreter = sdkOmittedValue,
     Object? fileSearch = sdkOmittedValue,
-  }) => CreateAssistantRequestToolResources(
-    codeInterpreter: identical(
-      codeInterpreter,
-      sdkOmittedValue,
-    ) ? this.codeInterpreter : codeInterpreter as CreateAssistantRequestToolResourcesCodeInterpreter?,
-    fileSearch: identical(
-      fileSearch,
-      sdkOmittedValue,
-    ) ? this.fileSearch : fileSearch as CreateAssistantRequestToolResourcesFileSearch?,
-  );
+  }) =>
+      CreateAssistantRequestToolResources(
+        codeInterpreter: identical(
+          codeInterpreter,
+          sdkOmittedValue,
+        )
+            ? this.codeInterpreter
+            : codeInterpreter
+                as CreateAssistantRequestToolResourcesCodeInterpreter?,
+        fileSearch: identical(
+          fileSearch,
+          sdkOmittedValue,
+        )
+            ? this.fileSearch
+            : fileSearch as CreateAssistantRequestToolResourcesFileSearch?,
+      );
 
-  factory CreateAssistantRequestToolResources.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateAssistantRequestToolResources(
-    codeInterpreter: json['code_interpreter'] != null ? CreateAssistantRequestToolResourcesCodeInterpreter.fromJson(
-      json['code_interpreter'] as Map<String, dynamic>
-    ) : null,
-    fileSearch: json['file_search'] != null ? CreateAssistantRequestToolResourcesFileSearch.fromJson(
-      json['file_search'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory CreateAssistantRequestToolResources.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateAssistantRequestToolResources(
+            codeInterpreter: json['code_interpreter'] != null
+                ? CreateAssistantRequestToolResourcesCodeInterpreter.fromJson(
+                    json['code_interpreter'] as Map<String, dynamic>)
+                : null,
+            fileSearch: json['file_search'] != null
+                ? CreateAssistantRequestToolResourcesFileSearch.fromJson(
+                    json['file_search'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (codeInterpreter case final value?) 'code_interpreter': value.toJson(),
-    if (fileSearch case final value?) 'file_search': value.toJson(),
-  };
+        if (codeInterpreter case final value?)
+          'code_interpreter': value.toJson(),
+        if (fileSearch case final value?) 'file_search': value.toJson(),
+      };
 }
 
 sealed class CreateAssistantRequestTemperature extends SdkUnion {
   const CreateAssistantRequestTemperature();
   factory CreateAssistantRequestTemperature.fromJson(Object? json) {
-    if (json is num) { return CreateAssistantRequestTemperatureDouble(json.toDouble()); }
-    throw FormatException("No variant matched for CreateAssistantRequestTemperature");
+    if (json is num) {
+      return CreateAssistantRequestTemperatureDouble(json.toDouble());
+    }
+    throw FormatException(
+        "No variant matched for CreateAssistantRequestTemperature");
   }
 }
 
-final class CreateAssistantRequestTemperatureDouble extends CreateAssistantRequestTemperature {
+final class CreateAssistantRequestTemperatureDouble
+    extends CreateAssistantRequestTemperature {
   final double value;
   const CreateAssistantRequestTemperatureDouble(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class CreateAssistantRequestTopP extends SdkUnion {
   const CreateAssistantRequestTopP();
   factory CreateAssistantRequestTopP.fromJson(Object? json) {
-    if (json is num) { return CreateAssistantRequestTopPDouble(json.toDouble()); }
+    if (json is num) {
+      return CreateAssistantRequestTopPDouble(json.toDouble());
+    }
     throw FormatException("No variant matched for CreateAssistantRequestTopP");
   }
 }
 
-final class CreateAssistantRequestTopPDouble extends CreateAssistantRequestTopP {
+final class CreateAssistantRequestTopPDouble
+    extends CreateAssistantRequestTopP {
   final double value;
   const CreateAssistantRequestTopPDouble(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Typed representation of the `CreateAssistantRequest` API schema.
@@ -261,33 +344,44 @@ class CreateAssistantRequest implements SdkJsonModel {
   /// available models, or see our [Model overview](https://developers.openai.com/api/docs/models) for descriptions of
   /// them.
   final CreateAssistantRequestModel model;
+
   /// Optional API value serialized in the `name` wire field.
   final String? name;
+
   /// Optional API value serialized in the `description` wire field.
   final String? description;
+
   /// Optional API value serialized in the `instructions` wire field.
   final String? instructions;
+
   /// Optional API value serialized in the `reasoning_effort` wire field.
   final ReasoningEffort? reasoningEffort;
+
   /// A list of tool enabled on the assistant. There can be a maximum of 128 tools per assistant. Tools can be of types
   /// `code_interpreter`, `file_search`, or `function`.
   final List<CreateAssistantRequestToolsItem>? tools;
+
   /// A set of resources that are used by the assistant's tools. The resources are specific to the type of tool. For
   /// example, the `code_interpreter` tool requires a list of file IDs, while the `file_search` tool requires a list of
   /// vector store IDs.
   final CreateAssistantRequestToolResources? toolResources;
+
   /// Set of 16 key-value pairs that can be attached to an object. This can be
   /// useful for storing additional information about the object in a structured
   /// format, and querying for objects via API or the dashboard.
   /// Keys are strings with a maximum length of 64 characters. Values are strings
   /// with a maximum length of 512 characters.
   final Map<String, dynamic>? metadata;
+
   /// Optional API value serialized in the `temperature` wire field.
   final double? temperature;
+
   /// Optional API value serialized in the `top_p` wire field.
   final double? topP;
+
   /// Optional API value serialized in the `response_format` wire field.
   final AssistantsApiResponseFormatOption? responseFormat;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -332,77 +426,112 @@ class CreateAssistantRequest implements SdkJsonModel {
     Object? temperature = sdkOmittedValue,
     Object? topP = sdkOmittedValue,
     Object? responseFormat = sdkOmittedValue,
-  }) => CreateAssistantRequest(
-    model: identical(model, sdkOmittedValue) ? this.model : model as CreateAssistantRequestModel,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    instructions: identical(instructions, sdkOmittedValue) ? this.instructions : instructions as String?,
-    reasoningEffort: identical(
-      reasoningEffort,
-      sdkOmittedValue,
-    ) ? this.reasoningEffort : reasoningEffort as ReasoningEffort?,
-    tools: identical(tools, sdkOmittedValue) ? this.tools : tools as List<CreateAssistantRequestToolsItem>?,
-    toolResources: identical(
-      toolResources,
-      sdkOmittedValue,
-    ) ? this.toolResources : toolResources as CreateAssistantRequestToolResources?,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as Map<String, dynamic>?,
-    temperature: identical(temperature, sdkOmittedValue) ? this.temperature : temperature as double?,
-    topP: identical(topP, sdkOmittedValue) ? this.topP : topP as double?,
-    responseFormat: identical(
-      responseFormat,
-      sdkOmittedValue,
-    ) ? this.responseFormat : responseFormat as AssistantsApiResponseFormatOption?,
-    clear: clear,
-  );
+  }) =>
+      CreateAssistantRequest(
+        model: identical(model, sdkOmittedValue)
+            ? this.model
+            : model as CreateAssistantRequestModel,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        instructions: identical(instructions, sdkOmittedValue)
+            ? this.instructions
+            : instructions as String?,
+        reasoningEffort: identical(
+          reasoningEffort,
+          sdkOmittedValue,
+        )
+            ? this.reasoningEffort
+            : reasoningEffort as ReasoningEffort?,
+        tools: identical(tools, sdkOmittedValue)
+            ? this.tools
+            : tools as List<CreateAssistantRequestToolsItem>?,
+        toolResources: identical(
+          toolResources,
+          sdkOmittedValue,
+        )
+            ? this.toolResources
+            : toolResources as CreateAssistantRequestToolResources?,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as Map<String, dynamic>?,
+        temperature: identical(temperature, sdkOmittedValue)
+            ? this.temperature
+            : temperature as double?,
+        topP: identical(topP, sdkOmittedValue) ? this.topP : topP as double?,
+        responseFormat: identical(
+          responseFormat,
+          sdkOmittedValue,
+        )
+            ? this.responseFormat
+            : responseFormat as AssistantsApiResponseFormatOption?,
+        clear: clear,
+      );
 
-  factory CreateAssistantRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateAssistantRequest(
-    model: sdkRequired<CreateAssistantRequestModel>(
-      json['model'] != null ? CreateAssistantRequestModel.fromJson(json['model'] as String) : null,
-      'model',
-    ),
-    name: json['name'] as String?,
-    description: json['description'] as String?,
-    instructions: json['instructions'] as String?,
-    reasoningEffort: json['reasoning_effort'] != null ? ReasoningEffort.fromJson(json['reasoning_effort']) : null,
-    tools: (json['tools'] as List?)?.map((e) => CreateAssistantRequestToolsItem.fromJson(e)).toList(),
-    toolResources: json['tool_resources'] != null ? CreateAssistantRequestToolResources.fromJson(
-      json['tool_resources'] as Map<String, dynamic>
-    ) : null,
-    metadata: json['metadata'] == null ? null : json['metadata'] as Map<String, dynamic>,
-    temperature: (json['temperature'] as num?)?.toDouble(),
-    topP: (json['top_p'] as num?)?.toDouble(),
-    responseFormat: json['response_format'] != null
-      ? AssistantsApiResponseFormatOption.fromJson(json['response_format'])
-      : null,
-  ), json);
+  factory CreateAssistantRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateAssistantRequest(
+            model: sdkRequired<CreateAssistantRequestModel>(
+              json['model'] != null
+                  ? CreateAssistantRequestModel.fromJson(
+                      json['model'] as String)
+                  : null,
+              'model',
+            ),
+            name: json['name'] as String?,
+            description: json['description'] as String?,
+            instructions: json['instructions'] as String?,
+            reasoningEffort: json['reasoning_effort'] != null
+                ? ReasoningEffort.fromJson(json['reasoning_effort'])
+                : null,
+            tools: (json['tools'] as List?)
+                ?.map((e) => CreateAssistantRequestToolsItem.fromJson(e))
+                .toList(),
+            toolResources: json['tool_resources'] != null
+                ? CreateAssistantRequestToolResources.fromJson(
+                    json['tool_resources'] as Map<String, dynamic>)
+                : null,
+            metadata: json['metadata'] == null
+                ? null
+                : json['metadata'] as Map<String, dynamic>,
+            temperature: (json['temperature'] as num?)?.toDouble(),
+            topP: (json['top_p'] as num?)?.toDouble(),
+            responseFormat: json['response_format'] != null
+                ? AssistantsApiResponseFormatOption.fromJson(
+                    json['response_format'])
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(
-      clear,
-      const {
-        'name',
-        'description',
-        'instructions',
-        'reasoning_effort',
-        'tool_resources',
-        'metadata',
-        'temperature',
-        'top_p',
-        'response_format',
-      },
-    ),
-    'model': model.toJson(),
-    if (name case final value?) 'name': value,
-    if (description case final value?) 'description': value,
-    if (instructions case final value?) 'instructions': value,
-    if (reasoningEffort case final value?) 'reasoning_effort': value.toJson(),
-    if (tools case final value?) 'tools': value.map((item) => item.toJson()).toList(),
-    if (toolResources case final value?) 'tool_resources': value.toJson(),
-    if (metadata case final value?) 'metadata': value,
-    if (temperature case final value?) 'temperature': value,
-    if (topP case final value?) 'top_p': value,
-    if (responseFormat case final value?) 'response_format': value.toJson(),
-  };
+        ...sdkClearedFields(
+          clear,
+          const {
+            'name',
+            'description',
+            'instructions',
+            'reasoning_effort',
+            'tool_resources',
+            'metadata',
+            'temperature',
+            'top_p',
+            'response_format',
+          },
+        ),
+        'model': model.toJson(),
+        if (name case final value?) 'name': value,
+        if (description case final value?) 'description': value,
+        if (instructions case final value?) 'instructions': value,
+        if (reasoningEffort case final value?)
+          'reasoning_effort': value.toJson(),
+        if (tools case final value?)
+          'tools': value.map((item) => item.toJson()).toList(),
+        if (toolResources case final value?) 'tool_resources': value.toJson(),
+        if (metadata case final value?) 'metadata': value,
+        if (temperature case final value?) 'temperature': value,
+        if (topP case final value?) 'top_p': value,
+        if (responseFormat case final value?) 'response_format': value.toJson(),
+      };
 }

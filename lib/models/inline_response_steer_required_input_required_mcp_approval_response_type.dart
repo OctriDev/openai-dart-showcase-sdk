@@ -8,16 +8,23 @@ part of 'inline.dart';
 enum ResponseSteerRequiredInputRequiredMCPApprovalResponseType {
   mcpApprovalResponse;
 
-  static ResponseSteerRequiredInputRequiredMCPApprovalResponseType fromJson(String value) {
+  static ResponseSteerRequiredInputRequiredMCPApprovalResponseType fromJson(
+      String value) {
     switch (value) {
-      case 'mcp_approval_response': return ResponseSteerRequiredInputRequiredMCPApprovalResponseType.mcpApprovalResponse;
-      default: throw ArgumentError('Unknown ResponseSteerRequiredInputRequiredMCPApprovalResponseType: $value');
+      case 'mcp_approval_response':
+        return ResponseSteerRequiredInputRequiredMCPApprovalResponseType
+            .mcpApprovalResponse;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseSteerRequiredInputRequiredMCPApprovalResponseType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseSteerRequiredInputRequiredMCPApprovalResponseType.mcpApprovalResponse: return 'mcp_approval_response';
+      case ResponseSteerRequiredInputRequiredMCPApprovalResponseType
+            .mcpApprovalResponse:
+        return 'mcp_approval_response';
     }
   }
 
@@ -31,14 +38,17 @@ enum ResponseTextDeltaEventType {
 
   static ResponseTextDeltaEventType fromJson(String value) {
     switch (value) {
-      case 'response.output_text.delta': return ResponseTextDeltaEventType.responseOutputTextDelta;
-      default: throw ArgumentError('Unknown ResponseTextDeltaEventType: $value');
+      case 'response.output_text.delta':
+        return ResponseTextDeltaEventType.responseOutputTextDelta;
+      default:
+        throw ArgumentError('Unknown ResponseTextDeltaEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseTextDeltaEventType.responseOutputTextDelta: return 'response.output_text.delta';
+      case ResponseTextDeltaEventType.responseOutputTextDelta:
+        return 'response.output_text.delta';
     }
   }
 
@@ -52,14 +62,17 @@ enum ResponseTextDoneEventType {
 
   static ResponseTextDoneEventType fromJson(String value) {
     switch (value) {
-      case 'response.output_text.done': return ResponseTextDoneEventType.responseOutputTextDone;
-      default: throw ArgumentError('Unknown ResponseTextDoneEventType: $value');
+      case 'response.output_text.done':
+        return ResponseTextDoneEventType.responseOutputTextDone;
+      default:
+        throw ArgumentError('Unknown ResponseTextDoneEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseTextDoneEventType.responseOutputTextDone: return 'response.output_text.done';
+      case ResponseTextDoneEventType.responseOutputTextDone:
+        return 'response.output_text.done';
     }
   }
 
@@ -73,14 +86,20 @@ enum ResponseWebSearchCallCompletedEventType {
 
   static ResponseWebSearchCallCompletedEventType fromJson(String value) {
     switch (value) {
-      case 'response.web_search_call.completed': return ResponseWebSearchCallCompletedEventType.responseWebSearchCallCompleted;
-      default: throw ArgumentError('Unknown ResponseWebSearchCallCompletedEventType: $value');
+      case 'response.web_search_call.completed':
+        return ResponseWebSearchCallCompletedEventType
+            .responseWebSearchCallCompleted;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseWebSearchCallCompletedEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseWebSearchCallCompletedEventType.responseWebSearchCallCompleted: return 'response.web_search_call.completed';
+      case ResponseWebSearchCallCompletedEventType
+            .responseWebSearchCallCompleted:
+        return 'response.web_search_call.completed';
     }
   }
 
@@ -94,14 +113,20 @@ enum ResponseWebSearchCallInProgressEventType {
 
   static ResponseWebSearchCallInProgressEventType fromJson(String value) {
     switch (value) {
-      case 'response.web_search_call.in_progress': return ResponseWebSearchCallInProgressEventType.responseWebSearchCallInProgress;
-      default: throw ArgumentError('Unknown ResponseWebSearchCallInProgressEventType: $value');
+      case 'response.web_search_call.in_progress':
+        return ResponseWebSearchCallInProgressEventType
+            .responseWebSearchCallInProgress;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseWebSearchCallInProgressEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseWebSearchCallInProgressEventType.responseWebSearchCallInProgress: return 'response.web_search_call.in_progress';
+      case ResponseWebSearchCallInProgressEventType
+            .responseWebSearchCallInProgress:
+        return 'response.web_search_call.in_progress';
     }
   }
 
@@ -115,14 +140,20 @@ enum ResponseWebSearchCallSearchingEventType {
 
   static ResponseWebSearchCallSearchingEventType fromJson(String value) {
     switch (value) {
-      case 'response.web_search_call.searching': return ResponseWebSearchCallSearchingEventType.responseWebSearchCallSearching;
-      default: throw ArgumentError('Unknown ResponseWebSearchCallSearchingEventType: $value');
+      case 'response.web_search_call.searching':
+        return ResponseWebSearchCallSearchingEventType
+            .responseWebSearchCallSearching;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseWebSearchCallSearchingEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseWebSearchCallSearchingEventType.responseWebSearchCallSearching: return 'response.web_search_call.searching';
+      case ResponseWebSearchCallSearchingEventType
+            .responseWebSearchCallSearching:
+        return 'response.web_search_call.searching';
     }
   }
 
@@ -136,14 +167,17 @@ enum ResponseWsErrorType {
 
   static ResponseWsErrorType fromJson(String value) {
     switch (value) {
-      case 'error': return ResponseWsErrorType.error;
-      default: throw ArgumentError('Unknown ResponseWsErrorType: $value');
+      case 'error':
+        return ResponseWsErrorType.error;
+      default:
+        throw ArgumentError('Unknown ResponseWsErrorType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseWsErrorType.error: return 'error';
+      case ResponseWsErrorType.error:
+        return 'error';
     }
   }
 
@@ -157,14 +191,18 @@ enum ResumeSubagentCallItemResourceType {
 
   static ResumeSubagentCallItemResourceType fromJson(String value) {
     switch (value) {
-      case 'resume_subagent_call': return ResumeSubagentCallItemResourceType.resumeSubagentCall;
-      default: throw ArgumentError('Unknown ResumeSubagentCallItemResourceType: $value');
+      case 'resume_subagent_call':
+        return ResumeSubagentCallItemResourceType.resumeSubagentCall;
+      default:
+        throw ArgumentError(
+            'Unknown ResumeSubagentCallItemResourceType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResumeSubagentCallItemResourceType.resumeSubagentCall: return 'resume_subagent_call';
+      case ResumeSubagentCallItemResourceType.resumeSubagentCall:
+        return 'resume_subagent_call';
     }
   }
 
@@ -174,7 +212,6 @@ enum ResumeSubagentCallItemResourceType {
 
 /// Always `role`.
 final class RoleObject {
-
   final String value;
 
   const RoleObject._(this.value);
@@ -185,70 +222,85 @@ final class RoleObject {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is RoleObject && other.value == value;
+  @override
+  bool operator ==(Object other) => other is RoleObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Always `role.deleted`.
 final class RoleDeletedResourceObject {
-
   final String value;
 
   const RoleDeletedResourceObject._(this.value);
 
-  factory RoleDeletedResourceObject.fromJson(String value) => RoleDeletedResourceObject._(value);
+  factory RoleDeletedResourceObject.fromJson(String value) =>
+      RoleDeletedResourceObject._(value);
 
   static const roleDeleted = RoleDeletedResourceObject._('role.deleted');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is RoleDeletedResourceObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is RoleDeletedResourceObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Always `list`.
 final class RoleListResourceObject {
-
   final String value;
 
   const RoleListResourceObject._(this.value);
 
-  factory RoleListResourceObject.fromJson(String value) => RoleListResourceObject._(value);
+  factory RoleListResourceObject.fromJson(String value) =>
+      RoleListResourceObject._(value);
 
   static const list = RoleListResourceObject._('list');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is RoleListResourceObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is RoleListResourceObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the object. Always `client_secret_basic`.
 enum RotateMcpOauthTokenEndpointAuthParamClientSecretBasicType {
   clientSecretBasic;
 
-  static RotateMcpOauthTokenEndpointAuthParamClientSecretBasicType fromJson(String value) {
+  static RotateMcpOauthTokenEndpointAuthParamClientSecretBasicType fromJson(
+      String value) {
     switch (value) {
-      case 'client_secret_basic': return RotateMcpOauthTokenEndpointAuthParamClientSecretBasicType.clientSecretBasic;
-      default: throw ArgumentError('Unknown RotateMcpOauthTokenEndpointAuthParamClientSecretBasicType: $value');
+      case 'client_secret_basic':
+        return RotateMcpOauthTokenEndpointAuthParamClientSecretBasicType
+            .clientSecretBasic;
+      default:
+        throw ArgumentError(
+            'Unknown RotateMcpOauthTokenEndpointAuthParamClientSecretBasicType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RotateMcpOauthTokenEndpointAuthParamClientSecretBasicType.clientSecretBasic: return 'client_secret_basic';
+      case RotateMcpOauthTokenEndpointAuthParamClientSecretBasicType
+            .clientSecretBasic:
+        return 'client_secret_basic';
     }
   }
 
@@ -260,16 +312,23 @@ enum RotateMcpOauthTokenEndpointAuthParamClientSecretBasicType {
 enum RotateMcpOauthTokenEndpointAuthParamClientSecretPostType {
   clientSecretPost;
 
-  static RotateMcpOauthTokenEndpointAuthParamClientSecretPostType fromJson(String value) {
+  static RotateMcpOauthTokenEndpointAuthParamClientSecretPostType fromJson(
+      String value) {
     switch (value) {
-      case 'client_secret_post': return RotateMcpOauthTokenEndpointAuthParamClientSecretPostType.clientSecretPost;
-      default: throw ArgumentError('Unknown RotateMcpOauthTokenEndpointAuthParamClientSecretPostType: $value');
+      case 'client_secret_post':
+        return RotateMcpOauthTokenEndpointAuthParamClientSecretPostType
+            .clientSecretPost;
+      default:
+        throw ArgumentError(
+            'Unknown RotateMcpOauthTokenEndpointAuthParamClientSecretPostType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RotateMcpOauthTokenEndpointAuthParamClientSecretPostType.clientSecretPost: return 'client_secret_post';
+      case RotateMcpOauthTokenEndpointAuthParamClientSecretPostType
+            .clientSecretPost:
+        return 'client_secret_post';
     }
   }
 

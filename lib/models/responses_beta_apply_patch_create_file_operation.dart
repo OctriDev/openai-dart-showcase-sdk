@@ -8,12 +8,15 @@ part of 'responses_beta_apply.dart';
 class BetaApplyPatchCreateFileOperation implements SdkJsonModel {
   /// Create a new file with the provided diff.
   final BetaApplyPatchCreateFileOperationType type;
+
   /// Path of the file to create.
   final String path;
+
   /// Diff to apply.
   final String diff;
 
-  const BetaApplyPatchCreateFileOperation({required this.type, required this.path, required this.diff});
+  const BetaApplyPatchCreateFileOperation(
+      {required this.type, required this.path, required this.diff});
 
   BetaApplyPatchCreateFileOperation Function({
     BetaApplyPatchCreateFileOperationType type,
@@ -25,26 +28,35 @@ class BetaApplyPatchCreateFileOperation implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? path = sdkOmittedValue,
     Object? diff = sdkOmittedValue,
-  }) => BetaApplyPatchCreateFileOperation(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaApplyPatchCreateFileOperationType,
-    path: identical(path, sdkOmittedValue) ? this.path : path as String,
-    diff: identical(diff, sdkOmittedValue) ? this.diff : diff as String,
-  );
+  }) =>
+      BetaApplyPatchCreateFileOperation(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaApplyPatchCreateFileOperationType,
+        path: identical(path, sdkOmittedValue) ? this.path : path as String,
+        diff: identical(diff, sdkOmittedValue) ? this.diff : diff as String,
+      );
 
-  factory BetaApplyPatchCreateFileOperation.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaApplyPatchCreateFileOperation(
-    type: sdkRequired<BetaApplyPatchCreateFileOperationType>(
-      json['type'] != null ? BetaApplyPatchCreateFileOperationType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    path: sdkRequired<String>(json['path'] as String?, 'path'),
-    diff: sdkRequired<String>(json['diff'] as String?, 'diff'),
-  ), json);
+  factory BetaApplyPatchCreateFileOperation.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaApplyPatchCreateFileOperation(
+            type: sdkRequired<BetaApplyPatchCreateFileOperationType>(
+              json['type'] != null
+                  ? BetaApplyPatchCreateFileOperationType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            path: sdkRequired<String>(json['path'] as String?, 'path'),
+            diff: sdkRequired<String>(json['diff'] as String?, 'diff'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'path': path,
-    'diff': diff,
-  };
+        'type': type.toJson(),
+        'path': path,
+        'diff': diff,
+      };
 }

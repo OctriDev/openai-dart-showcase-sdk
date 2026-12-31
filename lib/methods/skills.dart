@@ -24,16 +24,19 @@ Future<SkillResource> createSkill(ClientConfig config,
           body: {'files': SdkUtils.upload(files, 'files')},
           contentType: contentType ?? 'application/json',
           operationId: 'createSkill',
-          fromJsonRaw: (value) => SkillResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SkillResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Lists skills available in the current project. Use `limit` to control the number of results, `order` to sort them,
 /// and `after` to continue from a previous result.
@@ -57,16 +60,17 @@ Future<SkillListResource> listSkills(ClientConfig config,
           config: config,
           query: {'limit': limit, 'order': order, 'after': after},
           operationId: 'listSkills',
-          fromJsonRaw: (value) => SkillListResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SkillListResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Lists skills available in the current project. Use `limit` to control the number of results, `order` to sort them,
 /// and `after` to continue from a previous result.
@@ -77,22 +81,27 @@ Future<SkillListResource> listSkills(ClientConfig config,
 /// [order] Sort order of results by timestamp. Use `asc` for ascending order or
 ///   `desc` for descending order.
 /// [after] Identifier for the last item from the previous pagination request
-Stream<SkillResource> listSkillsPaginated(
-  ClientConfig config,
-  {int? limit, OrderEnum? order, String? after, RequestOptions? requestOptions}
-) async* {
-  await for (
-    final sdkPage in listSkillsPages(config, limit: limit, order: order, after: after, requestOptions: requestOptions)
-  ) {
+Stream<SkillResource> listSkillsPaginated(ClientConfig config,
+    {int? limit,
+    OrderEnum? order,
+    String? after,
+    RequestOptions? requestOptions}) async* {
+  await for (final sdkPage in listSkillsPages(config,
+      limit: limit,
+      order: order,
+      after: after,
+      requestOptions: requestOptions)) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listSkillsPaginated], each with the answer it came in.
 Stream<SdkPage<SkillListResource, SkillResource>> listSkillsPages(
-  ClientConfig config,
-  {int? limit, OrderEnum? order, String? after, RequestOptions? requestOptions}
-) async* {
+    ClientConfig config,
+    {int? limit,
+    OrderEnum? order,
+    String? after,
+    RequestOptions? requestOptions}) async* {
   var sdkCursor = after;
   while (true) {
     final sdkPage = await listSkills(
@@ -112,7 +121,6 @@ Stream<SdkPage<SkillListResource, SkillResource>> listSkillsPages(
   }
 }
 
-
 /// Deletes a skill by its identifier. Use `skill_id` to select the skill to remove. The response confirms whether the
 /// skill was deleted and includes its identifier.
 ///
@@ -125,15 +133,15 @@ Future<DeletedSkillResource> deleteSkill(ClientConfig config,
           'DELETE', '/skills/${SdkUtils.pathSegment('skill_id', skillId)}',
           config: config,
           operationId: 'deleteSkill',
-          fromJsonRaw: (value) => DeletedSkillResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DeletedSkillResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Retrieves a skill by its identifier. Use `skill_id` to select the skill whose details you need.
 ///
@@ -146,15 +154,15 @@ Future<SkillResource> getSkill(ClientConfig config,
           'GET', '/skills/${SdkUtils.pathSegment('skill_id', skillId)}',
           config: config,
           operationId: 'getSkill',
-          fromJsonRaw: (value) => SkillResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SkillResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Updates the default version pointer for a skill. Provide `default_version` to select the version that should be the
 /// skill's default. The response contains the updated skill details.
@@ -172,16 +180,19 @@ Future<SkillResource> updateSkillDefaultVersion(ClientConfig config,
           config: config,
           body: {'default_version': defaultVersion},
           operationId: 'updateSkillDefaultVersion',
-          fromJsonRaw: (value) => SkillResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SkillResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Retrieves the ZIP bundle for a skill. Use `skill_id` to select the skill whose files you want to download.
 ///
@@ -197,12 +208,11 @@ Future<List<int>> getSkillContent(ClientConfig config,
           operationId: 'getSkillContent',
           options: requestOptions,
           errors: {
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Creates a new immutable version of a skill from uploaded files or a ZIP archive. Include `files` with the version
 /// contents and optionally set `default` to make the new version the default. The response contains the created version
@@ -230,17 +240,21 @@ Future<SkillVersionResource> createSkillVersion(ClientConfig config,
           },
           contentType: contentType ?? 'application/json',
           operationId: 'createSkillVersion',
-          fromJsonRaw: (value) => SkillVersionResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SkillVersionResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Lists versions for a skill. Use `after` to continue from a skill version ID, `limit` to control the number of
 /// results, and `order` to sort by version number.
@@ -266,17 +280,19 @@ Future<SkillVersionListResource> listSkillVersions(ClientConfig config,
           config: config,
           query: {'limit': limit, 'order': order, 'after': after},
           operationId: 'listSkillVersions',
-          fromJsonRaw: (value) => SkillVersionListResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SkillVersionListResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Lists versions for a skill. Use `after` to continue from a skill version ID, `limit` to control the number of
 /// results, and `order` to sort by version number.
@@ -287,29 +303,32 @@ Future<SkillVersionListResource> listSkillVersions(ClientConfig config,
 /// [limit] Number of versions to retrieve.
 /// [order] Sort order of results by version number.
 /// [after] The skill version ID to start after.
-Stream<SkillVersionResource> listSkillVersionsPaginated(
-  ClientConfig config,
-  {required String skillId, int? limit, OrderEnum? order, String? after, RequestOptions? requestOptions}
-) async* {
-  await for (
-    final sdkPage in listSkillVersionsPages(
-      config,
-      skillId: skillId,
-      limit: limit,
-      order: order,
-      after: after,
-      requestOptions: requestOptions,
-    )
-  ) {
+Stream<SkillVersionResource> listSkillVersionsPaginated(ClientConfig config,
+    {required String skillId,
+    int? limit,
+    OrderEnum? order,
+    String? after,
+    RequestOptions? requestOptions}) async* {
+  await for (final sdkPage in listSkillVersionsPages(
+    config,
+    skillId: skillId,
+    limit: limit,
+    order: order,
+    after: after,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listSkillVersionsPaginated], each with the answer it came in.
-Stream<SdkPage<SkillVersionListResource, SkillVersionResource>> listSkillVersionsPages(
-  ClientConfig config,
-  {required String skillId, int? limit, OrderEnum? order, String? after, RequestOptions? requestOptions}
-) async* {
+Stream<SdkPage<SkillVersionListResource, SkillVersionResource>>
+    listSkillVersionsPages(ClientConfig config,
+        {required String skillId,
+        int? limit,
+        OrderEnum? order,
+        String? after,
+        RequestOptions? requestOptions}) async* {
   var sdkCursor = after;
   while (true) {
     final sdkPage = await listSkillVersions(
@@ -330,7 +349,6 @@ Stream<SdkPage<SkillVersionListResource, SkillVersionResource>> listSkillVersion
   }
 }
 
-
 /// Retrieves a specific version of a skill. Provide `skill_id` to identify the skill and `version` to select the
 /// version to retrieve.
 ///
@@ -342,21 +360,22 @@ Future<SkillVersionResource> getSkillVersion(ClientConfig config,
     {required String skillId,
     required String version,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<SkillVersionResource>('GET',
+  return (await sdkRequest<SkillVersionResource>(
+          'GET',
           '/skills/${SdkUtils.pathSegment('skill_id', skillId)}/versions'
-'/${SdkUtils.pathSegment('version', version)}',
+              '/${SdkUtils.pathSegment('version', version)}',
           config: config,
           operationId: 'getSkillVersion',
-          fromJsonRaw: (value) => SkillVersionResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SkillVersionResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Deletes a version of a skill. Use `skill_id` and `version` to select the version to remove. You cannot delete the
 /// default version while other versions remain.
@@ -369,21 +388,22 @@ Future<DeletedSkillVersionResource> deleteSkillVersion(ClientConfig config,
     {required String skillId,
     required String version,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<DeletedSkillVersionResource>('DELETE',
+  return (await sdkRequest<DeletedSkillVersionResource>(
+          'DELETE',
           '/skills/${SdkUtils.pathSegment('skill_id', skillId)}/versions'
-'/${SdkUtils.pathSegment('version', version)}',
+              '/${SdkUtils.pathSegment('version', version)}',
           config: config,
           operationId: 'deleteSkillVersion',
-          fromJsonRaw: (value) => DeletedSkillVersionResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => DeletedSkillVersionResource.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Retrieves the ZIP bundle for a specific skill version. Use `skill_id` and `version` to identify the skill and
 /// version whose content you need. The response provides the bundle as a downloadable binary file.
@@ -396,17 +416,18 @@ Future<List<int>> getSkillVersionContent(ClientConfig config,
     {required String skillId,
     required String version,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<int>>('GET',
+  return (await sdkRequest<List<int>>(
+          'GET',
           '/skills/${SdkUtils.pathSegment('skill_id', skillId)}/versions'
-'/${SdkUtils.pathSegment('version', version)}/content',
+              '/${SdkUtils.pathSegment('version', version)}/content',
           config: config,
           decoder: SdkResponseDecoder.bytes,
           operationId: 'getSkillVersionContent',
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

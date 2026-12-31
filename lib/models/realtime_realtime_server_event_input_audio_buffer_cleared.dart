@@ -9,10 +9,12 @@ part of 'realtime_realtime_server_event.dart';
 class RealtimeServerEventInputAudioBufferCleared implements SdkJsonModel {
   /// The unique ID of the server event.
   final String eventId;
+
   /// The event type, must be `input_audio_buffer.cleared`.
   final RealtimeServerEventInputAudioBufferClearedType type;
 
-  const RealtimeServerEventInputAudioBufferCleared({required this.eventId, required this.type});
+  const RealtimeServerEventInputAudioBufferCleared(
+      {required this.eventId, required this.type});
 
   RealtimeServerEventInputAudioBufferCleared Function({
     String eventId,
@@ -22,23 +24,35 @@ class RealtimeServerEventInputAudioBufferCleared implements SdkJsonModel {
   RealtimeServerEventInputAudioBufferCleared _copyWith({
     Object? eventId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => RealtimeServerEventInputAudioBufferCleared(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RealtimeServerEventInputAudioBufferClearedType,
-  );
+  }) =>
+      RealtimeServerEventInputAudioBufferCleared(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RealtimeServerEventInputAudioBufferClearedType,
+      );
 
-  factory RealtimeServerEventInputAudioBufferCleared.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeServerEventInputAudioBufferCleared(
-    eventId: sdkRequired<String>(json['event_id'] as String?, 'event_id'),
-    type: sdkRequired<RealtimeServerEventInputAudioBufferClearedType>(
-      json['type'] != null ? RealtimeServerEventInputAudioBufferClearedType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory RealtimeServerEventInputAudioBufferCleared.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeServerEventInputAudioBufferCleared(
+            eventId:
+                sdkRequired<String>(json['event_id'] as String?, 'event_id'),
+            type: sdkRequired<RealtimeServerEventInputAudioBufferClearedType>(
+              json['type'] != null
+                  ? RealtimeServerEventInputAudioBufferClearedType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event_id': eventId,
-    'type': type.toJson(),
-  };
+        'event_id': eventId,
+        'type': type.toJson(),
+      };
 }

@@ -7,24 +7,30 @@ part of 'fine_tuning_fine.dart';
 sealed class FineTuningJobHyperparametersNEpochs extends SdkUnion {
   const FineTuningJobHyperparametersNEpochs();
   factory FineTuningJobHyperparametersNEpochs.fromJson(Object? json) {
-    if (json is num) { return FineTuningJobHyperparametersNEpochsInt(json.toInt()); }
+    if (json is num) {
+      return FineTuningJobHyperparametersNEpochsInt(json.toInt());
+    }
     try {
       return FineTuningJobHyperparametersNEpochsAutoModel(
-        FineTuningJobHyperparametersNEpochsAuto.fromJson(json as String)
-      );
+          FineTuningJobHyperparametersNEpochsAuto.fromJson(json as String));
     } catch (_) {}
-    throw FormatException("No variant matched for FineTuningJobHyperparametersNEpochs");
+    throw FormatException(
+        "No variant matched for FineTuningJobHyperparametersNEpochs");
   }
 }
 
-final class FineTuningJobHyperparametersNEpochsAutoModel extends FineTuningJobHyperparametersNEpochs {
+final class FineTuningJobHyperparametersNEpochsAutoModel
+    extends FineTuningJobHyperparametersNEpochs {
   final FineTuningJobHyperparametersNEpochsAuto value;
   const FineTuningJobHyperparametersNEpochsAutoModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class FineTuningJobHyperparametersNEpochsInt extends FineTuningJobHyperparametersNEpochs {
+final class FineTuningJobHyperparametersNEpochsInt
+    extends FineTuningJobHyperparametersNEpochs {
   final int value;
   const FineTuningJobHyperparametersNEpochsInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

@@ -7,20 +7,29 @@ part of 'live_live_decision.dart';
 sealed class LiveDecisionChoiceParamValue extends SdkUnion {
   const LiveDecisionChoiceParamValue();
   factory LiveDecisionChoiceParamValue.fromJson(Object? json) {
-    if (json is String) { return LiveDecisionChoiceParamValueString(json); }
-    if (json is bool) { return LiveDecisionChoiceParamValueBool(json); }
-    throw FormatException("No variant matched for LiveDecisionChoiceParamValue");
+    if (json is String) {
+      return LiveDecisionChoiceParamValueString(json);
+    }
+    if (json is bool) {
+      return LiveDecisionChoiceParamValueBool(json);
+    }
+    throw FormatException(
+        "No variant matched for LiveDecisionChoiceParamValue");
   }
 }
 
-final class LiveDecisionChoiceParamValueString extends LiveDecisionChoiceParamValue {
+final class LiveDecisionChoiceParamValueString
+    extends LiveDecisionChoiceParamValue {
   final String value;
   const LiveDecisionChoiceParamValueString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class LiveDecisionChoiceParamValueBool extends LiveDecisionChoiceParamValue {
+final class LiveDecisionChoiceParamValueBool
+    extends LiveDecisionChoiceParamValue {
   final bool value;
   const LiveDecisionChoiceParamValueBool(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

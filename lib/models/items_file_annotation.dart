@@ -8,32 +8,48 @@ part of 'items.dart';
 class FileAnnotation implements SdkJsonModel {
   /// Type discriminator that is always `file` for this annotation.
   final FileAnnotationType type;
+
   /// File attachment referenced by the annotation.
   final FileAnnotationSource source;
 
   const FileAnnotation({required this.type, required this.source});
 
-  FileAnnotation Function({FileAnnotationType type, FileAnnotationSource source}) get copyWith => _copyWith;
+  FileAnnotation Function(
+      {FileAnnotationType type,
+      FileAnnotationSource source}) get copyWith => _copyWith;
 
-  FileAnnotation _copyWith({Object? type = sdkOmittedValue, Object? source = sdkOmittedValue}) => FileAnnotation(
-    type: identical(type, sdkOmittedValue) ? this.type : type as FileAnnotationType,
-    source: identical(source, sdkOmittedValue) ? this.source : source as FileAnnotationSource,
-  );
+  FileAnnotation _copyWith(
+          {Object? type = sdkOmittedValue, Object? source = sdkOmittedValue}) =>
+      FileAnnotation(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as FileAnnotationType,
+        source: identical(source, sdkOmittedValue)
+            ? this.source
+            : source as FileAnnotationSource,
+      );
 
-  factory FileAnnotation.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(FileAnnotation(
-    type: sdkRequired<FileAnnotationType>(
-      json['type'] != null ? FileAnnotationType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    source: sdkRequired<FileAnnotationSource>(
-      json['source'] != null ? FileAnnotationSource.fromJson(json['source'] as Map<String, dynamic>) : null,
-      'source',
-    ),
-  ), json);
+  factory FileAnnotation.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      FileAnnotation(
+        type: sdkRequired<FileAnnotationType>(
+          json['type'] != null
+              ? FileAnnotationType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+        source: sdkRequired<FileAnnotationSource>(
+          json['source'] != null
+              ? FileAnnotationSource.fromJson(
+                  json['source'] as Map<String, dynamic>)
+              : null,
+          'source',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'source': source.toJson(),
-  };
+        'type': type.toJson(),
+        'source': source.toJson(),
+      };
 }

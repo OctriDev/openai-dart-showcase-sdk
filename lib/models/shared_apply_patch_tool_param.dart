@@ -8,12 +8,15 @@ part of 'shared_apply.dart';
 class ApplyPatchToolParam implements SdkJsonModel {
   /// The type of the tool. Always `apply_patch`.
   final ApplyPatchToolParamType type;
+
   /// The tool invocation context(s).
   final List<CallableToolAllowedCaller>? allowedCallers;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const ApplyPatchToolParam({required this.type, this.allowedCallers, this.clear = const {}});
+  const ApplyPatchToolParam(
+      {required this.type, this.allowedCallers, this.clear = const {}});
 
   ApplyPatchToolParam Function({
     ApplyPatchToolParamType type,
@@ -23,29 +26,40 @@ class ApplyPatchToolParam implements SdkJsonModel {
   ApplyPatchToolParam _copyWith({
     Object? type = sdkOmittedValue,
     Object? allowedCallers = sdkOmittedValue,
-  }) => ApplyPatchToolParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ApplyPatchToolParamType,
-    allowedCallers: identical(
-      allowedCallers,
-      sdkOmittedValue,
-    ) ? this.allowedCallers : allowedCallers as List<CallableToolAllowedCaller>?,
-    clear: clear,
-  );
+  }) =>
+      ApplyPatchToolParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ApplyPatchToolParamType,
+        allowedCallers: identical(
+          allowedCallers,
+          sdkOmittedValue,
+        )
+            ? this.allowedCallers
+            : allowedCallers as List<CallableToolAllowedCaller>?,
+        clear: clear,
+      );
 
-  factory ApplyPatchToolParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApplyPatchToolParam(
-    type: sdkRequired<ApplyPatchToolParamType>(
-      json['type'] != null ? ApplyPatchToolParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    allowedCallers: (json['allowed_callers'] as List?)?.map(
-      (e) => CallableToolAllowedCaller.fromJson(e as String)
-    ).toList(),
-  ), json);
+  factory ApplyPatchToolParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApplyPatchToolParam(
+            type: sdkRequired<ApplyPatchToolParamType>(
+              json['type'] != null
+                  ? ApplyPatchToolParamType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            allowedCallers: (json['allowed_callers'] as List?)
+                ?.map((e) => CallableToolAllowedCaller.fromJson(e as String))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'allowed_callers'}),
-    'type': type.toJson(),
-    if (allowedCallers case final value?) 'allowed_callers': value.map((item) => item.toJson()).toList(),
-  };
+        ...sdkClearedFields(clear, const {'allowed_callers'}),
+        'type': type.toJson(),
+        if (allowedCallers case final value?)
+          'allowed_callers': value.map((item) => item.toJson()).toList(),
+      };
 }

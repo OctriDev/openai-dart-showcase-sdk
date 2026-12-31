@@ -7,10 +7,12 @@ part of 'assistants_run.dart';
 /// Occurs when a new [run](https://developers.openai.com/api/docs/assistants/migration) is created.
 class RunStreamEventThreadRunCreated implements SdkJsonModel {
   final RunStreamEventThreadRunCreatedEvent event;
+
   /// Represents an execution run on a [thread](https://developers.openai.com/api/docs/assistants/migration).
   final RunObject data;
 
-  const RunStreamEventThreadRunCreated({required this.event, required this.data});
+  const RunStreamEventThreadRunCreated(
+      {required this.event, required this.data});
 
   RunStreamEventThreadRunCreated Function({
     RunStreamEventThreadRunCreatedEvent event,
@@ -20,37 +22,49 @@ class RunStreamEventThreadRunCreated implements SdkJsonModel {
   RunStreamEventThreadRunCreated _copyWith({
     Object? event = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => RunStreamEventThreadRunCreated(
-    event: identical(event, sdkOmittedValue) ? this.event : event as RunStreamEventThreadRunCreatedEvent,
-    data: identical(data, sdkOmittedValue) ? this.data : data as RunObject,
-  );
+  }) =>
+      RunStreamEventThreadRunCreated(
+        event: identical(event, sdkOmittedValue)
+            ? this.event
+            : event as RunStreamEventThreadRunCreatedEvent,
+        data: identical(data, sdkOmittedValue) ? this.data : data as RunObject,
+      );
 
   factory RunStreamEventThreadRunCreated.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RunStreamEventThreadRunCreated(
-    event: sdkRequired<RunStreamEventThreadRunCreatedEvent>(
-      json['event'] != null ? RunStreamEventThreadRunCreatedEvent.fromJson(json['event'] as String) : null,
-      'event',
-    ),
-    data: sdkRequired<RunObject>(
-      json['data'] != null ? RunObject.fromJson(json['data'] as Map<String, dynamic>) : null,
-      'data',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          RunStreamEventThreadRunCreated(
+            event: sdkRequired<RunStreamEventThreadRunCreatedEvent>(
+              json['event'] != null
+                  ? RunStreamEventThreadRunCreatedEvent.fromJson(
+                      json['event'] as String)
+                  : null,
+              'event',
+            ),
+            data: sdkRequired<RunObject>(
+              json['data'] != null
+                  ? RunObject.fromJson(json['data'] as Map<String, dynamic>)
+                  : null,
+              'data',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event': event.toJson(),
-    'data': data.toJson(),
-  };
+        'event': event.toJson(),
+        'data': data.toJson(),
+      };
 }
 
 /// Occurs when a [run](https://developers.openai.com/api/docs/assistants/migration) moves to a `queued` status.
 class RunStreamEventThreadRunQueued implements SdkJsonModel {
   final RunStreamEventThreadRunQueuedEvent event;
+
   /// Represents an execution run on a [thread](https://developers.openai.com/api/docs/assistants/migration).
   final RunObject data;
 
-  const RunStreamEventThreadRunQueued({required this.event, required this.data});
+  const RunStreamEventThreadRunQueued(
+      {required this.event, required this.data});
 
   RunStreamEventThreadRunQueued Function({
     RunStreamEventThreadRunQueuedEvent event,
@@ -60,37 +74,49 @@ class RunStreamEventThreadRunQueued implements SdkJsonModel {
   RunStreamEventThreadRunQueued _copyWith({
     Object? event = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => RunStreamEventThreadRunQueued(
-    event: identical(event, sdkOmittedValue) ? this.event : event as RunStreamEventThreadRunQueuedEvent,
-    data: identical(data, sdkOmittedValue) ? this.data : data as RunObject,
-  );
+  }) =>
+      RunStreamEventThreadRunQueued(
+        event: identical(event, sdkOmittedValue)
+            ? this.event
+            : event as RunStreamEventThreadRunQueuedEvent,
+        data: identical(data, sdkOmittedValue) ? this.data : data as RunObject,
+      );
 
   factory RunStreamEventThreadRunQueued.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RunStreamEventThreadRunQueued(
-    event: sdkRequired<RunStreamEventThreadRunQueuedEvent>(
-      json['event'] != null ? RunStreamEventThreadRunQueuedEvent.fromJson(json['event'] as String) : null,
-      'event',
-    ),
-    data: sdkRequired<RunObject>(
-      json['data'] != null ? RunObject.fromJson(json['data'] as Map<String, dynamic>) : null,
-      'data',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          RunStreamEventThreadRunQueued(
+            event: sdkRequired<RunStreamEventThreadRunQueuedEvent>(
+              json['event'] != null
+                  ? RunStreamEventThreadRunQueuedEvent.fromJson(
+                      json['event'] as String)
+                  : null,
+              'event',
+            ),
+            data: sdkRequired<RunObject>(
+              json['data'] != null
+                  ? RunObject.fromJson(json['data'] as Map<String, dynamic>)
+                  : null,
+              'data',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event': event.toJson(),
-    'data': data.toJson(),
-  };
+        'event': event.toJson(),
+        'data': data.toJson(),
+      };
 }
 
 /// Occurs when a [run](https://developers.openai.com/api/docs/assistants/migration) moves to an `in_progress` status.
 class RunStreamEventThreadRunInProgress implements SdkJsonModel {
   final RunStreamEventThreadRunInProgressEvent event;
+
   /// Represents an execution run on a [thread](https://developers.openai.com/api/docs/assistants/migration).
   final RunObject data;
 
-  const RunStreamEventThreadRunInProgress({required this.event, required this.data});
+  const RunStreamEventThreadRunInProgress(
+      {required this.event, required this.data});
 
   RunStreamEventThreadRunInProgress Function({
     RunStreamEventThreadRunInProgressEvent event,
@@ -100,38 +126,51 @@ class RunStreamEventThreadRunInProgress implements SdkJsonModel {
   RunStreamEventThreadRunInProgress _copyWith({
     Object? event = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => RunStreamEventThreadRunInProgress(
-    event: identical(event, sdkOmittedValue) ? this.event : event as RunStreamEventThreadRunInProgressEvent,
-    data: identical(data, sdkOmittedValue) ? this.data : data as RunObject,
-  );
+  }) =>
+      RunStreamEventThreadRunInProgress(
+        event: identical(event, sdkOmittedValue)
+            ? this.event
+            : event as RunStreamEventThreadRunInProgressEvent,
+        data: identical(data, sdkOmittedValue) ? this.data : data as RunObject,
+      );
 
-  factory RunStreamEventThreadRunInProgress.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RunStreamEventThreadRunInProgress(
-    event: sdkRequired<RunStreamEventThreadRunInProgressEvent>(
-      json['event'] != null ? RunStreamEventThreadRunInProgressEvent.fromJson(json['event'] as String) : null,
-      'event',
-    ),
-    data: sdkRequired<RunObject>(
-      json['data'] != null ? RunObject.fromJson(json['data'] as Map<String, dynamic>) : null,
-      'data',
-    ),
-  ), json);
+  factory RunStreamEventThreadRunInProgress.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RunStreamEventThreadRunInProgress(
+            event: sdkRequired<RunStreamEventThreadRunInProgressEvent>(
+              json['event'] != null
+                  ? RunStreamEventThreadRunInProgressEvent.fromJson(
+                      json['event'] as String)
+                  : null,
+              'event',
+            ),
+            data: sdkRequired<RunObject>(
+              json['data'] != null
+                  ? RunObject.fromJson(json['data'] as Map<String, dynamic>)
+                  : null,
+              'data',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event': event.toJson(),
-    'data': data.toJson(),
-  };
+        'event': event.toJson(),
+        'data': data.toJson(),
+      };
 }
 
 /// Occurs when a [run](https://developers.openai.com/api/docs/assistants/migration) moves to a `requires_action`
 /// status.
 class RunStreamEventThreadRunRequiresAction implements SdkJsonModel {
   final RunStreamEventThreadRunRequiresActionEvent event;
+
   /// Represents an execution run on a [thread](https://developers.openai.com/api/docs/assistants/migration).
   final RunObject data;
 
-  const RunStreamEventThreadRunRequiresAction({required this.event, required this.data});
+  const RunStreamEventThreadRunRequiresAction(
+      {required this.event, required this.data});
 
   RunStreamEventThreadRunRequiresAction Function({
     RunStreamEventThreadRunRequiresActionEvent event,
@@ -141,37 +180,50 @@ class RunStreamEventThreadRunRequiresAction implements SdkJsonModel {
   RunStreamEventThreadRunRequiresAction _copyWith({
     Object? event = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => RunStreamEventThreadRunRequiresAction(
-    event: identical(event, sdkOmittedValue) ? this.event : event as RunStreamEventThreadRunRequiresActionEvent,
-    data: identical(data, sdkOmittedValue) ? this.data : data as RunObject,
-  );
+  }) =>
+      RunStreamEventThreadRunRequiresAction(
+        event: identical(event, sdkOmittedValue)
+            ? this.event
+            : event as RunStreamEventThreadRunRequiresActionEvent,
+        data: identical(data, sdkOmittedValue) ? this.data : data as RunObject,
+      );
 
-  factory RunStreamEventThreadRunRequiresAction.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RunStreamEventThreadRunRequiresAction(
-    event: sdkRequired<RunStreamEventThreadRunRequiresActionEvent>(
-      json['event'] != null ? RunStreamEventThreadRunRequiresActionEvent.fromJson(json['event'] as String) : null,
-      'event',
-    ),
-    data: sdkRequired<RunObject>(
-      json['data'] != null ? RunObject.fromJson(json['data'] as Map<String, dynamic>) : null,
-      'data',
-    ),
-  ), json);
+  factory RunStreamEventThreadRunRequiresAction.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RunStreamEventThreadRunRequiresAction(
+            event: sdkRequired<RunStreamEventThreadRunRequiresActionEvent>(
+              json['event'] != null
+                  ? RunStreamEventThreadRunRequiresActionEvent.fromJson(
+                      json['event'] as String)
+                  : null,
+              'event',
+            ),
+            data: sdkRequired<RunObject>(
+              json['data'] != null
+                  ? RunObject.fromJson(json['data'] as Map<String, dynamic>)
+                  : null,
+              'data',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event': event.toJson(),
-    'data': data.toJson(),
-  };
+        'event': event.toJson(),
+        'data': data.toJson(),
+      };
 }
 
 /// Occurs when a [run](https://developers.openai.com/api/docs/assistants/migration) is completed.
 class RunStreamEventThreadRunCompleted implements SdkJsonModel {
   final RunStreamEventThreadRunCompletedEvent event;
+
   /// Represents an execution run on a [thread](https://developers.openai.com/api/docs/assistants/migration).
   final RunObject data;
 
-  const RunStreamEventThreadRunCompleted({required this.event, required this.data});
+  const RunStreamEventThreadRunCompleted(
+      {required this.event, required this.data});
 
   RunStreamEventThreadRunCompleted Function({
     RunStreamEventThreadRunCompletedEvent event,
@@ -181,37 +233,50 @@ class RunStreamEventThreadRunCompleted implements SdkJsonModel {
   RunStreamEventThreadRunCompleted _copyWith({
     Object? event = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => RunStreamEventThreadRunCompleted(
-    event: identical(event, sdkOmittedValue) ? this.event : event as RunStreamEventThreadRunCompletedEvent,
-    data: identical(data, sdkOmittedValue) ? this.data : data as RunObject,
-  );
+  }) =>
+      RunStreamEventThreadRunCompleted(
+        event: identical(event, sdkOmittedValue)
+            ? this.event
+            : event as RunStreamEventThreadRunCompletedEvent,
+        data: identical(data, sdkOmittedValue) ? this.data : data as RunObject,
+      );
 
-  factory RunStreamEventThreadRunCompleted.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RunStreamEventThreadRunCompleted(
-    event: sdkRequired<RunStreamEventThreadRunCompletedEvent>(
-      json['event'] != null ? RunStreamEventThreadRunCompletedEvent.fromJson(json['event'] as String) : null,
-      'event',
-    ),
-    data: sdkRequired<RunObject>(
-      json['data'] != null ? RunObject.fromJson(json['data'] as Map<String, dynamic>) : null,
-      'data',
-    ),
-  ), json);
+  factory RunStreamEventThreadRunCompleted.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RunStreamEventThreadRunCompleted(
+            event: sdkRequired<RunStreamEventThreadRunCompletedEvent>(
+              json['event'] != null
+                  ? RunStreamEventThreadRunCompletedEvent.fromJson(
+                      json['event'] as String)
+                  : null,
+              'event',
+            ),
+            data: sdkRequired<RunObject>(
+              json['data'] != null
+                  ? RunObject.fromJson(json['data'] as Map<String, dynamic>)
+                  : null,
+              'data',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event': event.toJson(),
-    'data': data.toJson(),
-  };
+        'event': event.toJson(),
+        'data': data.toJson(),
+      };
 }
 
 /// Occurs when a [run](https://developers.openai.com/api/docs/assistants/migration) ends with status `incomplete`.
 class RunStreamEventThreadRunIncomplete implements SdkJsonModel {
   final RunStreamEventThreadRunIncompleteEvent event;
+
   /// Represents an execution run on a [thread](https://developers.openai.com/api/docs/assistants/migration).
   final RunObject data;
 
-  const RunStreamEventThreadRunIncomplete({required this.event, required this.data});
+  const RunStreamEventThreadRunIncomplete(
+      {required this.event, required this.data});
 
   RunStreamEventThreadRunIncomplete Function({
     RunStreamEventThreadRunIncompleteEvent event,
@@ -221,37 +286,50 @@ class RunStreamEventThreadRunIncomplete implements SdkJsonModel {
   RunStreamEventThreadRunIncomplete _copyWith({
     Object? event = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => RunStreamEventThreadRunIncomplete(
-    event: identical(event, sdkOmittedValue) ? this.event : event as RunStreamEventThreadRunIncompleteEvent,
-    data: identical(data, sdkOmittedValue) ? this.data : data as RunObject,
-  );
+  }) =>
+      RunStreamEventThreadRunIncomplete(
+        event: identical(event, sdkOmittedValue)
+            ? this.event
+            : event as RunStreamEventThreadRunIncompleteEvent,
+        data: identical(data, sdkOmittedValue) ? this.data : data as RunObject,
+      );
 
-  factory RunStreamEventThreadRunIncomplete.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RunStreamEventThreadRunIncomplete(
-    event: sdkRequired<RunStreamEventThreadRunIncompleteEvent>(
-      json['event'] != null ? RunStreamEventThreadRunIncompleteEvent.fromJson(json['event'] as String) : null,
-      'event',
-    ),
-    data: sdkRequired<RunObject>(
-      json['data'] != null ? RunObject.fromJson(json['data'] as Map<String, dynamic>) : null,
-      'data',
-    ),
-  ), json);
+  factory RunStreamEventThreadRunIncomplete.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RunStreamEventThreadRunIncomplete(
+            event: sdkRequired<RunStreamEventThreadRunIncompleteEvent>(
+              json['event'] != null
+                  ? RunStreamEventThreadRunIncompleteEvent.fromJson(
+                      json['event'] as String)
+                  : null,
+              'event',
+            ),
+            data: sdkRequired<RunObject>(
+              json['data'] != null
+                  ? RunObject.fromJson(json['data'] as Map<String, dynamic>)
+                  : null,
+              'data',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event': event.toJson(),
-    'data': data.toJson(),
-  };
+        'event': event.toJson(),
+        'data': data.toJson(),
+      };
 }
 
 /// Occurs when a [run](https://developers.openai.com/api/docs/assistants/migration) fails.
 class RunStreamEventThreadRunFailed implements SdkJsonModel {
   final RunStreamEventThreadRunFailedEvent event;
+
   /// Represents an execution run on a [thread](https://developers.openai.com/api/docs/assistants/migration).
   final RunObject data;
 
-  const RunStreamEventThreadRunFailed({required this.event, required this.data});
+  const RunStreamEventThreadRunFailed(
+      {required this.event, required this.data});
 
   RunStreamEventThreadRunFailed Function({
     RunStreamEventThreadRunFailedEvent event,
@@ -261,37 +339,49 @@ class RunStreamEventThreadRunFailed implements SdkJsonModel {
   RunStreamEventThreadRunFailed _copyWith({
     Object? event = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => RunStreamEventThreadRunFailed(
-    event: identical(event, sdkOmittedValue) ? this.event : event as RunStreamEventThreadRunFailedEvent,
-    data: identical(data, sdkOmittedValue) ? this.data : data as RunObject,
-  );
+  }) =>
+      RunStreamEventThreadRunFailed(
+        event: identical(event, sdkOmittedValue)
+            ? this.event
+            : event as RunStreamEventThreadRunFailedEvent,
+        data: identical(data, sdkOmittedValue) ? this.data : data as RunObject,
+      );
 
   factory RunStreamEventThreadRunFailed.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RunStreamEventThreadRunFailed(
-    event: sdkRequired<RunStreamEventThreadRunFailedEvent>(
-      json['event'] != null ? RunStreamEventThreadRunFailedEvent.fromJson(json['event'] as String) : null,
-      'event',
-    ),
-    data: sdkRequired<RunObject>(
-      json['data'] != null ? RunObject.fromJson(json['data'] as Map<String, dynamic>) : null,
-      'data',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          RunStreamEventThreadRunFailed(
+            event: sdkRequired<RunStreamEventThreadRunFailedEvent>(
+              json['event'] != null
+                  ? RunStreamEventThreadRunFailedEvent.fromJson(
+                      json['event'] as String)
+                  : null,
+              'event',
+            ),
+            data: sdkRequired<RunObject>(
+              json['data'] != null
+                  ? RunObject.fromJson(json['data'] as Map<String, dynamic>)
+                  : null,
+              'data',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event': event.toJson(),
-    'data': data.toJson(),
-  };
+        'event': event.toJson(),
+        'data': data.toJson(),
+      };
 }
 
 /// Occurs when a [run](https://developers.openai.com/api/docs/assistants/migration) moves to a `cancelling` status.
 class RunStreamEventThreadRunCancelling implements SdkJsonModel {
   final RunStreamEventThreadRunCancellingEvent event;
+
   /// Represents an execution run on a [thread](https://developers.openai.com/api/docs/assistants/migration).
   final RunObject data;
 
-  const RunStreamEventThreadRunCancelling({required this.event, required this.data});
+  const RunStreamEventThreadRunCancelling(
+      {required this.event, required this.data});
 
   RunStreamEventThreadRunCancelling Function({
     RunStreamEventThreadRunCancellingEvent event,
@@ -301,37 +391,50 @@ class RunStreamEventThreadRunCancelling implements SdkJsonModel {
   RunStreamEventThreadRunCancelling _copyWith({
     Object? event = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => RunStreamEventThreadRunCancelling(
-    event: identical(event, sdkOmittedValue) ? this.event : event as RunStreamEventThreadRunCancellingEvent,
-    data: identical(data, sdkOmittedValue) ? this.data : data as RunObject,
-  );
+  }) =>
+      RunStreamEventThreadRunCancelling(
+        event: identical(event, sdkOmittedValue)
+            ? this.event
+            : event as RunStreamEventThreadRunCancellingEvent,
+        data: identical(data, sdkOmittedValue) ? this.data : data as RunObject,
+      );
 
-  factory RunStreamEventThreadRunCancelling.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RunStreamEventThreadRunCancelling(
-    event: sdkRequired<RunStreamEventThreadRunCancellingEvent>(
-      json['event'] != null ? RunStreamEventThreadRunCancellingEvent.fromJson(json['event'] as String) : null,
-      'event',
-    ),
-    data: sdkRequired<RunObject>(
-      json['data'] != null ? RunObject.fromJson(json['data'] as Map<String, dynamic>) : null,
-      'data',
-    ),
-  ), json);
+  factory RunStreamEventThreadRunCancelling.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RunStreamEventThreadRunCancelling(
+            event: sdkRequired<RunStreamEventThreadRunCancellingEvent>(
+              json['event'] != null
+                  ? RunStreamEventThreadRunCancellingEvent.fromJson(
+                      json['event'] as String)
+                  : null,
+              'event',
+            ),
+            data: sdkRequired<RunObject>(
+              json['data'] != null
+                  ? RunObject.fromJson(json['data'] as Map<String, dynamic>)
+                  : null,
+              'data',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event': event.toJson(),
-    'data': data.toJson(),
-  };
+        'event': event.toJson(),
+        'data': data.toJson(),
+      };
 }
 
 /// Occurs when a [run](https://developers.openai.com/api/docs/assistants/migration) is cancelled.
 class RunStreamEventThreadRunCancelled implements SdkJsonModel {
   final RunStreamEventThreadRunCancelledEvent event;
+
   /// Represents an execution run on a [thread](https://developers.openai.com/api/docs/assistants/migration).
   final RunObject data;
 
-  const RunStreamEventThreadRunCancelled({required this.event, required this.data});
+  const RunStreamEventThreadRunCancelled(
+      {required this.event, required this.data});
 
   RunStreamEventThreadRunCancelled Function({
     RunStreamEventThreadRunCancelledEvent event,
@@ -341,37 +444,50 @@ class RunStreamEventThreadRunCancelled implements SdkJsonModel {
   RunStreamEventThreadRunCancelled _copyWith({
     Object? event = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => RunStreamEventThreadRunCancelled(
-    event: identical(event, sdkOmittedValue) ? this.event : event as RunStreamEventThreadRunCancelledEvent,
-    data: identical(data, sdkOmittedValue) ? this.data : data as RunObject,
-  );
+  }) =>
+      RunStreamEventThreadRunCancelled(
+        event: identical(event, sdkOmittedValue)
+            ? this.event
+            : event as RunStreamEventThreadRunCancelledEvent,
+        data: identical(data, sdkOmittedValue) ? this.data : data as RunObject,
+      );
 
-  factory RunStreamEventThreadRunCancelled.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RunStreamEventThreadRunCancelled(
-    event: sdkRequired<RunStreamEventThreadRunCancelledEvent>(
-      json['event'] != null ? RunStreamEventThreadRunCancelledEvent.fromJson(json['event'] as String) : null,
-      'event',
-    ),
-    data: sdkRequired<RunObject>(
-      json['data'] != null ? RunObject.fromJson(json['data'] as Map<String, dynamic>) : null,
-      'data',
-    ),
-  ), json);
+  factory RunStreamEventThreadRunCancelled.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RunStreamEventThreadRunCancelled(
+            event: sdkRequired<RunStreamEventThreadRunCancelledEvent>(
+              json['event'] != null
+                  ? RunStreamEventThreadRunCancelledEvent.fromJson(
+                      json['event'] as String)
+                  : null,
+              'event',
+            ),
+            data: sdkRequired<RunObject>(
+              json['data'] != null
+                  ? RunObject.fromJson(json['data'] as Map<String, dynamic>)
+                  : null,
+              'data',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event': event.toJson(),
-    'data': data.toJson(),
-  };
+        'event': event.toJson(),
+        'data': data.toJson(),
+      };
 }
 
 /// Occurs when a [run](https://developers.openai.com/api/docs/assistants/migration) expires.
 class RunStreamEventThreadRunExpired implements SdkJsonModel {
   final RunStreamEventThreadRunExpiredEvent event;
+
   /// Represents an execution run on a [thread](https://developers.openai.com/api/docs/assistants/migration).
   final RunObject data;
 
-  const RunStreamEventThreadRunExpired({required this.event, required this.data});
+  const RunStreamEventThreadRunExpired(
+      {required this.event, required this.data});
 
   RunStreamEventThreadRunExpired Function({
     RunStreamEventThreadRunExpiredEvent event,
@@ -381,26 +497,36 @@ class RunStreamEventThreadRunExpired implements SdkJsonModel {
   RunStreamEventThreadRunExpired _copyWith({
     Object? event = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => RunStreamEventThreadRunExpired(
-    event: identical(event, sdkOmittedValue) ? this.event : event as RunStreamEventThreadRunExpiredEvent,
-    data: identical(data, sdkOmittedValue) ? this.data : data as RunObject,
-  );
+  }) =>
+      RunStreamEventThreadRunExpired(
+        event: identical(event, sdkOmittedValue)
+            ? this.event
+            : event as RunStreamEventThreadRunExpiredEvent,
+        data: identical(data, sdkOmittedValue) ? this.data : data as RunObject,
+      );
 
   factory RunStreamEventThreadRunExpired.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RunStreamEventThreadRunExpired(
-    event: sdkRequired<RunStreamEventThreadRunExpiredEvent>(
-      json['event'] != null ? RunStreamEventThreadRunExpiredEvent.fromJson(json['event'] as String) : null,
-      'event',
-    ),
-    data: sdkRequired<RunObject>(
-      json['data'] != null ? RunObject.fromJson(json['data'] as Map<String, dynamic>) : null,
-      'data',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          RunStreamEventThreadRunExpired(
+            event: sdkRequired<RunStreamEventThreadRunExpiredEvent>(
+              json['event'] != null
+                  ? RunStreamEventThreadRunExpiredEvent.fromJson(
+                      json['event'] as String)
+                  : null,
+              'event',
+            ),
+            data: sdkRequired<RunObject>(
+              json['data'] != null
+                  ? RunObject.fromJson(json['data'] as Map<String, dynamic>)
+                  : null,
+              'data',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event': event.toJson(),
-    'data': data.toJson(),
-  };
+        'event': event.toJson(),
+        'data': data.toJson(),
+      };
 }

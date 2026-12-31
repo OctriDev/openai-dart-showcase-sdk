@@ -10,14 +10,18 @@ enum PersistedAgentToolResourceFunctionType {
 
   static PersistedAgentToolResourceFunctionType fromJson(String value) {
     switch (value) {
-      case 'function': return PersistedAgentToolResourceFunctionType.function;
-      default: throw ArgumentError('Unknown PersistedAgentToolResourceFunctionType: $value');
+      case 'function':
+        return PersistedAgentToolResourceFunctionType.function;
+      default:
+        throw ArgumentError(
+            'Unknown PersistedAgentToolResourceFunctionType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case PersistedAgentToolResourceFunctionType.function: return 'function';
+      case PersistedAgentToolResourceFunctionType.function:
+        return 'function';
     }
   }
 
@@ -31,14 +35,18 @@ enum PersistedAgentToolResourceMcpType {
 
   static PersistedAgentToolResourceMcpType fromJson(String value) {
     switch (value) {
-      case 'mcp': return PersistedAgentToolResourceMcpType.mcp;
-      default: throw ArgumentError('Unknown PersistedAgentToolResourceMcpType: $value');
+      case 'mcp':
+        return PersistedAgentToolResourceMcpType.mcp;
+      default:
+        throw ArgumentError(
+            'Unknown PersistedAgentToolResourceMcpType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case PersistedAgentToolResourceMcpType.mcp: return 'mcp';
+      case PersistedAgentToolResourceMcpType.mcp:
+        return 'mcp';
     }
   }
 
@@ -50,16 +58,23 @@ enum PersistedAgentToolResourceMcpType {
 enum PersistedAgentToolResourceProgrammaticToolCallingType {
   programmaticToolCalling;
 
-  static PersistedAgentToolResourceProgrammaticToolCallingType fromJson(String value) {
+  static PersistedAgentToolResourceProgrammaticToolCallingType fromJson(
+      String value) {
     switch (value) {
-      case 'programmatic_tool_calling': return PersistedAgentToolResourceProgrammaticToolCallingType.programmaticToolCalling;
-      default: throw ArgumentError('Unknown PersistedAgentToolResourceProgrammaticToolCallingType: $value');
+      case 'programmatic_tool_calling':
+        return PersistedAgentToolResourceProgrammaticToolCallingType
+            .programmaticToolCalling;
+      default:
+        throw ArgumentError(
+            'Unknown PersistedAgentToolResourceProgrammaticToolCallingType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case PersistedAgentToolResourceProgrammaticToolCallingType.programmaticToolCalling: return 'programmatic_tool_calling';
+      case PersistedAgentToolResourceProgrammaticToolCallingType
+            .programmaticToolCalling:
+        return 'programmatic_tool_calling';
     }
   }
 
@@ -73,14 +88,18 @@ enum PersistedAgentToolResourceToolSearchType {
 
   static PersistedAgentToolResourceToolSearchType fromJson(String value) {
     switch (value) {
-      case 'tool_search': return PersistedAgentToolResourceToolSearchType.toolSearch;
-      default: throw ArgumentError('Unknown PersistedAgentToolResourceToolSearchType: $value');
+      case 'tool_search':
+        return PersistedAgentToolResourceToolSearchType.toolSearch;
+      default:
+        throw ArgumentError(
+            'Unknown PersistedAgentToolResourceToolSearchType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case PersistedAgentToolResourceToolSearchType.toolSearch: return 'tool_search';
+      case PersistedAgentToolResourceToolSearchType.toolSearch:
+        return 'tool_search';
     }
   }
 
@@ -94,14 +113,18 @@ enum PersistedAgentToolResourceWebSearchType {
 
   static PersistedAgentToolResourceWebSearchType fromJson(String value) {
     switch (value) {
-      case 'web_search': return PersistedAgentToolResourceWebSearchType.webSearch;
-      default: throw ArgumentError('Unknown PersistedAgentToolResourceWebSearchType: $value');
+      case 'web_search':
+        return PersistedAgentToolResourceWebSearchType.webSearch;
+      default:
+        throw ArgumentError(
+            'Unknown PersistedAgentToolResourceWebSearchType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case PersistedAgentToolResourceWebSearchType.webSearch: return 'web_search';
+      case PersistedAgentToolResourceWebSearchType.webSearch:
+        return 'web_search';
     }
   }
 
@@ -115,14 +138,18 @@ enum PersistedMcpTransportConfigParamHttpType {
 
   static PersistedMcpTransportConfigParamHttpType fromJson(String value) {
     switch (value) {
-      case 'http': return PersistedMcpTransportConfigParamHttpType.http;
-      default: throw ArgumentError('Unknown PersistedMcpTransportConfigParamHttpType: $value');
+      case 'http':
+        return PersistedMcpTransportConfigParamHttpType.http;
+      default:
+        throw ArgumentError(
+            'Unknown PersistedMcpTransportConfigParamHttpType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case PersistedMcpTransportConfigParamHttpType.http: return 'http';
+      case PersistedMcpTransportConfigParamHttpType.http:
+        return 'http';
     }
   }
 
@@ -136,14 +163,18 @@ enum PersistedMcpTransportConfigParamStdioType {
 
   static PersistedMcpTransportConfigParamStdioType fromJson(String value) {
     switch (value) {
-      case 'stdio': return PersistedMcpTransportConfigParamStdioType.stdio;
-      default: throw ArgumentError('Unknown PersistedMcpTransportConfigParamStdioType: $value');
+      case 'stdio':
+        return PersistedMcpTransportConfigParamStdioType.stdio;
+      default:
+        throw ArgumentError(
+            'Unknown PersistedMcpTransportConfigParamStdioType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case PersistedMcpTransportConfigParamStdioType.stdio: return 'stdio';
+      case PersistedMcpTransportConfigParamStdioType.stdio:
+        return 'stdio';
     }
   }
 
@@ -157,14 +188,18 @@ enum PersistedMcpTransportResourceHttpType {
 
   static PersistedMcpTransportResourceHttpType fromJson(String value) {
     switch (value) {
-      case 'http': return PersistedMcpTransportResourceHttpType.http;
-      default: throw ArgumentError('Unknown PersistedMcpTransportResourceHttpType: $value');
+      case 'http':
+        return PersistedMcpTransportResourceHttpType.http;
+      default:
+        throw ArgumentError(
+            'Unknown PersistedMcpTransportResourceHttpType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case PersistedMcpTransportResourceHttpType.http: return 'http';
+      case PersistedMcpTransportResourceHttpType.http:
+        return 'http';
     }
   }
 
@@ -178,14 +213,18 @@ enum PersistedMcpTransportResourceStdioType {
 
   static PersistedMcpTransportResourceStdioType fromJson(String value) {
     switch (value) {
-      case 'stdio': return PersistedMcpTransportResourceStdioType.stdio;
-      default: throw ArgumentError('Unknown PersistedMcpTransportResourceStdioType: $value');
+      case 'stdio':
+        return PersistedMcpTransportResourceStdioType.stdio;
+      default:
+        throw ArgumentError(
+            'Unknown PersistedMcpTransportResourceStdioType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case PersistedMcpTransportResourceStdioType.stdio: return 'stdio';
+      case PersistedMcpTransportResourceStdioType.stdio:
+        return 'stdio';
     }
   }
 
@@ -196,23 +235,26 @@ enum PersistedMcpTransportResourceStdioType {
 /// The type of the predicted content you want to provide. This type is
 /// currently always `content`.
 final class PredictionContentType {
-
   final String value;
 
   const PredictionContentType._(this.value);
 
-  factory PredictionContentType.fromJson(String value) => PredictionContentType._(value);
+  factory PredictionContentType.fromJson(String value) =>
+      PredictionContentType._(value);
 
   static const content = PredictionContentType._('content');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PredictionContentType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PredictionContentType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the item. Always `program`.
@@ -221,14 +263,17 @@ enum ProgramType {
 
   static ProgramType fromJson(String value) {
     switch (value) {
-      case 'program': return ProgramType.program;
-      default: throw ArgumentError('Unknown ProgramType: $value');
+      case 'program':
+        return ProgramType.program;
+      default:
+        throw ArgumentError('Unknown ProgramType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ProgramType.program: return 'program';
+      case ProgramType.program:
+        return 'program';
     }
   }
 
@@ -242,14 +287,17 @@ enum ProgramItemParamType {
 
   static ProgramItemParamType fromJson(String value) {
     switch (value) {
-      case 'program': return ProgramItemParamType.program;
-      default: throw ArgumentError('Unknown ProgramItemParamType: $value');
+      case 'program':
+        return ProgramItemParamType.program;
+      default:
+        throw ArgumentError('Unknown ProgramItemParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ProgramItemParamType.program: return 'program';
+      case ProgramItemParamType.program:
+        return 'program';
     }
   }
 
@@ -263,14 +311,17 @@ enum ProgrammaticToolCallingParamType {
 
   static ProgrammaticToolCallingParamType fromJson(String value) {
     switch (value) {
-      case 'programmatic_tool_calling': return ProgrammaticToolCallingParamType.programmaticToolCalling;
-      default: throw ArgumentError('Unknown ProgrammaticToolCallingParamType: $value');
+      case 'programmatic_tool_calling':
+        return ProgrammaticToolCallingParamType.programmaticToolCalling;
+      default:
+        throw ArgumentError('Unknown ProgrammaticToolCallingParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ProgrammaticToolCallingParamType.programmaticToolCalling: return 'programmatic_tool_calling';
+      case ProgrammaticToolCallingParamType.programmaticToolCalling:
+        return 'programmatic_tool_calling';
     }
   }
 

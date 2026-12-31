@@ -8,32 +8,46 @@ part of 'items.dart';
 class FileAnnotationSource implements SdkJsonModel {
   /// Type discriminator that is always `file`.
   final FileAnnotationSourceType type;
+
   /// Filename referenced by the annotation.
   final String filename;
 
   const FileAnnotationSource({required this.type, required this.filename});
 
-  FileAnnotationSource Function({FileAnnotationSourceType type, String filename}) get copyWith => _copyWith;
+  FileAnnotationSource Function(
+      {FileAnnotationSourceType type,
+      String filename}) get copyWith => _copyWith;
 
   FileAnnotationSource _copyWith({
     Object? type = sdkOmittedValue,
     Object? filename = sdkOmittedValue,
-  }) => FileAnnotationSource(
-    type: identical(type, sdkOmittedValue) ? this.type : type as FileAnnotationSourceType,
-    filename: identical(filename, sdkOmittedValue) ? this.filename : filename as String,
-  );
+  }) =>
+      FileAnnotationSource(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as FileAnnotationSourceType,
+        filename: identical(filename, sdkOmittedValue)
+            ? this.filename
+            : filename as String,
+      );
 
-  factory FileAnnotationSource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(FileAnnotationSource(
-    type: sdkRequired<FileAnnotationSourceType>(
-      json['type'] != null ? FileAnnotationSourceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    filename: sdkRequired<String>(json['filename'] as String?, 'filename'),
-  ), json);
+  factory FileAnnotationSource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          FileAnnotationSource(
+            type: sdkRequired<FileAnnotationSourceType>(
+              json['type'] != null
+                  ? FileAnnotationSourceType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            filename:
+                sdkRequired<String>(json['filename'] as String?, 'filename'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'filename': filename,
-  };
+        'type': type.toJson(),
+        'filename': filename,
+      };
 }

@@ -10,239 +10,352 @@ sealed class BetaItemField extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = BetaMessage.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaItemFieldMessage(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaItemFieldMessage(value);
+        }
       } catch (_) {}
       try {
         final value = BetaProgram.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaItemFieldProgram(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaItemFieldProgram(value);
+        }
       } catch (_) {}
       try {
         final value = BetaProgramOutput.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaItemFieldProgramOutput(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaItemFieldProgramOutput(value);
+        }
       } catch (_) {}
       try {
         final value = BetaFunctionToolCall.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaItemFieldFunctionToolCall(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaItemFieldFunctionToolCall(value);
+        }
       } catch (_) {}
       try {
         final value = BetaMultiAgentCall.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaItemFieldMultiAgentCall(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaItemFieldMultiAgentCall(value);
+        }
       } catch (_) {}
       try {
         final value = BetaMultiAgentCallOutput.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaItemFieldMultiAgentCallOutput(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaItemFieldMultiAgentCallOutput(value);
+        }
       } catch (_) {}
       try {
         final value = BetaToolSearchCall.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaItemFieldToolSearchCall(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaItemFieldToolSearchCall(value);
+        }
       } catch (_) {}
       try {
         final value = BetaToolSearchOutput.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaItemFieldToolSearchOutput(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaItemFieldToolSearchOutput(value);
+        }
       } catch (_) {}
       try {
         final value = BetaAdditionalTools.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaItemFieldAdditionalTools(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaItemFieldAdditionalTools(value);
+        }
       } catch (_) {}
       try {
         final value = BetaAgentMessage.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaItemFieldAgentMessage(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaItemFieldAgentMessage(value);
+        }
       } catch (_) {}
       try {
         final value = BetaFunctionToolCallOutput.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaItemFieldFunctionToolCallOutput(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaItemFieldFunctionToolCallOutput(value);
+        }
       } catch (_) {}
       try {
         final value = BetaFileSearchToolCall.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaItemFieldFileSearchToolCall(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaItemFieldFileSearchToolCall(value);
+        }
       } catch (_) {}
       try {
         final value = BetaWebSearchToolCall.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaItemFieldWebSearchToolCall(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaItemFieldWebSearchToolCall(value);
+        }
       } catch (_) {}
       try {
         final value = BetaImageGenToolCall.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaItemFieldImageGenToolCall(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaItemFieldImageGenToolCall(value);
+        }
       } catch (_) {}
       try {
         final value = BetaComputerToolCall.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaItemFieldComputerToolCall(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaItemFieldComputerToolCall(value);
+        }
       } catch (_) {}
       try {
         final value = BetaComputerToolCallOutputResource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaItemFieldComputerToolCallOutputResource(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaItemFieldComputerToolCallOutputResource(value);
+        }
       } catch (_) {}
       try {
         final value = BetaReasoningItem.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaItemFieldReasoning(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaItemFieldReasoning(value);
+        }
       } catch (_) {}
       try {
         final value = BetaCompactionBody.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaItemFieldCompactionBody(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaItemFieldCompactionBody(value);
+        }
       } catch (_) {}
       try {
         final value = BetaCodeInterpreterToolCall.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaItemFieldCodeInterpreterToolCall(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaItemFieldCodeInterpreterToolCall(value);
+        }
       } catch (_) {}
       try {
         final value = BetaLocalShellToolCall.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaItemFieldLocalShellToolCall(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaItemFieldLocalShellToolCall(value);
+        }
       } catch (_) {}
       try {
         final value = BetaLocalShellToolCallOutput.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaItemFieldLocalShellToolCallOutput(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaItemFieldLocalShellToolCallOutput(value);
+        }
       } catch (_) {}
       try {
         final value = BetaFunctionShellCall.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaItemFieldFunctionShellCall(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaItemFieldFunctionShellCall(value);
+        }
       } catch (_) {}
       try {
         final value = BetaFunctionShellCallOutput.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaItemFieldFunctionShellCallOutput(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaItemFieldFunctionShellCallOutput(value);
+        }
       } catch (_) {}
       try {
         final value = BetaApplyPatchToolCall.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaItemFieldApplyPatchToolCall(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaItemFieldApplyPatchToolCall(value);
+        }
       } catch (_) {}
       try {
         final value = BetaApplyPatchToolCallOutput.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaItemFieldApplyPatchToolCallOutput(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaItemFieldApplyPatchToolCallOutput(value);
+        }
       } catch (_) {}
       try {
         final value = BetaMCPListTools.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaItemFieldMCPListTools(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaItemFieldMCPListTools(value);
+        }
       } catch (_) {}
       try {
         final value = BetaMCPApprovalRequest.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaItemFieldMCPApprovalRequest(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaItemFieldMCPApprovalRequest(value);
+        }
       } catch (_) {}
       try {
         final value = BetaMCPApprovalResponseResource.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaItemFieldMCPApprovalResponseResource(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaItemFieldMCPApprovalResponseResource(value);
+        }
       } catch (_) {}
       try {
         final value = BetaMCPToolCall.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaItemFieldMCPToolCall(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaItemFieldMCPToolCall(value);
+        }
       } catch (_) {}
       try {
         final value = BetaCustomToolCall.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaItemFieldCustomToolCall(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaItemFieldCustomToolCall(value);
+        }
       } catch (_) {}
       try {
         final value = BetaCustomToolCallOutput.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaItemFieldCustomToolCallOutput(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaItemFieldCustomToolCallOutput(value);
+        }
       } catch (_) {}
     }
-    try { return BetaItemFieldMessage(BetaMessage.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return BetaItemFieldProgram(BetaProgram.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return BetaItemFieldProgramOutput(BetaProgramOutput.fromJson(json as Map<String, dynamic>)); } catch (_) {}
     try {
-      return BetaItemFieldFunctionToolCall(BetaFunctionToolCall.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try { return BetaItemFieldMultiAgentCall(BetaMultiAgentCall.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try {
-      return BetaItemFieldMultiAgentCallOutput(BetaMultiAgentCallOutput.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try { return BetaItemFieldToolSearchCall(BetaToolSearchCall.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try {
-      return BetaItemFieldToolSearchOutput(BetaToolSearchOutput.fromJson(json as Map<String, dynamic>));
+      return BetaItemFieldMessage(
+          BetaMessage.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return BetaItemFieldAdditionalTools(BetaAdditionalTools.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try { return BetaItemFieldAgentMessage(BetaAgentMessage.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try {
-      return BetaItemFieldFunctionToolCallOutput(BetaFunctionToolCallOutput.fromJson(json as Map<String, dynamic>));
+      return BetaItemFieldProgram(
+          BetaProgram.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return BetaItemFieldFileSearchToolCall(BetaFileSearchToolCall.fromJson(json as Map<String, dynamic>));
+      return BetaItemFieldProgramOutput(
+          BetaProgramOutput.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return BetaItemFieldWebSearchToolCall(BetaWebSearchToolCall.fromJson(json as Map<String, dynamic>));
+      return BetaItemFieldFunctionToolCall(
+          BetaFunctionToolCall.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return BetaItemFieldImageGenToolCall(BetaImageGenToolCall.fromJson(json as Map<String, dynamic>));
+      return BetaItemFieldMultiAgentCall(
+          BetaMultiAgentCall.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return BetaItemFieldComputerToolCall(BetaComputerToolCall.fromJson(json as Map<String, dynamic>));
+      return BetaItemFieldMultiAgentCallOutput(
+          BetaMultiAgentCallOutput.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return BetaItemFieldToolSearchCall(
+          BetaToolSearchCall.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return BetaItemFieldToolSearchOutput(
+          BetaToolSearchOutput.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return BetaItemFieldAdditionalTools(
+          BetaAdditionalTools.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return BetaItemFieldAgentMessage(
+          BetaAgentMessage.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return BetaItemFieldFunctionToolCallOutput(
+          BetaFunctionToolCallOutput.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return BetaItemFieldFileSearchToolCall(
+          BetaFileSearchToolCall.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return BetaItemFieldWebSearchToolCall(
+          BetaWebSearchToolCall.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return BetaItemFieldImageGenToolCall(
+          BetaImageGenToolCall.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return BetaItemFieldComputerToolCall(
+          BetaComputerToolCall.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaItemFieldComputerToolCallOutputResource(
-        BetaComputerToolCallOutputResource.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try { return BetaItemFieldReasoning(BetaReasoningItem.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return BetaItemFieldCompactionBody(BetaCompactionBody.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try {
-      return BetaItemFieldCodeInterpreterToolCall(BetaCodeInterpreterToolCall.fromJson(json as Map<String, dynamic>));
+          BetaComputerToolCallOutputResource.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return BetaItemFieldLocalShellToolCall(BetaLocalShellToolCall.fromJson(json as Map<String, dynamic>));
+      return BetaItemFieldReasoning(
+          BetaReasoningItem.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return BetaItemFieldLocalShellToolCallOutput(BetaLocalShellToolCallOutput.fromJson(json as Map<String, dynamic>));
+      return BetaItemFieldCompactionBody(
+          BetaCompactionBody.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return BetaItemFieldFunctionShellCall(BetaFunctionShellCall.fromJson(json as Map<String, dynamic>));
+      return BetaItemFieldCodeInterpreterToolCall(
+          BetaCodeInterpreterToolCall.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return BetaItemFieldFunctionShellCallOutput(BetaFunctionShellCallOutput.fromJson(json as Map<String, dynamic>));
+      return BetaItemFieldLocalShellToolCall(
+          BetaLocalShellToolCall.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return BetaItemFieldApplyPatchToolCall(BetaApplyPatchToolCall.fromJson(json as Map<String, dynamic>));
+      return BetaItemFieldLocalShellToolCallOutput(
+          BetaLocalShellToolCallOutput.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return BetaItemFieldApplyPatchToolCallOutput(BetaApplyPatchToolCallOutput.fromJson(json as Map<String, dynamic>));
+      return BetaItemFieldFunctionShellCall(
+          BetaFunctionShellCall.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    try { return BetaItemFieldMCPListTools(BetaMCPListTools.fromJson(json as Map<String, dynamic>)); } catch (_) {}
     try {
-      return BetaItemFieldMCPApprovalRequest(BetaMCPApprovalRequest.fromJson(json as Map<String, dynamic>));
+      return BetaItemFieldFunctionShellCallOutput(
+          BetaFunctionShellCallOutput.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return BetaItemFieldApplyPatchToolCall(
+          BetaApplyPatchToolCall.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return BetaItemFieldApplyPatchToolCallOutput(
+          BetaApplyPatchToolCallOutput.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return BetaItemFieldMCPListTools(
+          BetaMCPListTools.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return BetaItemFieldMCPApprovalRequest(
+          BetaMCPApprovalRequest.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaItemFieldMCPApprovalResponseResource(
-        BetaMCPApprovalResponseResource.fromJson(json as Map<String, dynamic>)
-      );
+          BetaMCPApprovalResponseResource.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    try { return BetaItemFieldMCPToolCall(BetaMCPToolCall.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return BetaItemFieldCustomToolCall(BetaCustomToolCall.fromJson(json as Map<String, dynamic>)); } catch (_) {}
     try {
-      return BetaItemFieldCustomToolCallOutput(BetaCustomToolCallOutput.fromJson(json as Map<String, dynamic>));
+      return BetaItemFieldMCPToolCall(
+          BetaMCPToolCall.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "message",
-        "program",
-        "program_output",
-        "function_call",
-        "multi_agent_call",
-        "multi_agent_call_output",
-        "tool_search_call",
-        "tool_search_output",
-        "additional_tools",
-        "agent_message",
-        "function_call_output",
-        "file_search_call",
-        "web_search_call",
-        "image_generation_call",
-        "computer_call",
-        "computer_call_output",
-        "reasoning",
-        "compaction",
-        "code_interpreter_call",
-        "local_shell_call",
-        "local_shell_call_output",
-        "shell_call",
-        "shell_call_output",
-        "apply_patch_call",
-        "apply_patch_call_output",
-        "mcp_list_tools",
-        "mcp_approval_request",
-        "mcp_approval_response",
-        "mcp_call",
-        "custom_tool_call",
-        "custom_tool_call_output",
-      }.contains(json["type"])
-    ) {
+    try {
+      return BetaItemFieldCustomToolCall(
+          BetaCustomToolCall.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return BetaItemFieldCustomToolCallOutput(
+          BetaCustomToolCallOutput.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "message",
+          "program",
+          "program_output",
+          "function_call",
+          "multi_agent_call",
+          "multi_agent_call_output",
+          "tool_search_call",
+          "tool_search_output",
+          "additional_tools",
+          "agent_message",
+          "function_call_output",
+          "file_search_call",
+          "web_search_call",
+          "image_generation_call",
+          "computer_call",
+          "computer_call_output",
+          "reasoning",
+          "compaction",
+          "code_interpreter_call",
+          "local_shell_call",
+          "local_shell_call_output",
+          "shell_call",
+          "shell_call_output",
+          "apply_patch_call",
+          "apply_patch_call_output",
+          "mcp_list_tools",
+          "mcp_approval_request",
+          "mcp_approval_response",
+          "mcp_call",
+          "custom_tool_call",
+          "custom_tool_call_output",
+        }.contains(json["type"])) {
       return UnknownBetaItemField(json);
     }
     throw FormatException("No variant matched for BetaItemField");
@@ -252,193 +365,226 @@ sealed class BetaItemField extends SdkUnion {
 final class BetaItemFieldMessage extends BetaItemField {
   final BetaMessage value;
   const BetaItemFieldMessage(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaItemFieldProgram extends BetaItemField {
   final BetaProgram value;
   const BetaItemFieldProgram(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaItemFieldProgramOutput extends BetaItemField {
   final BetaProgramOutput value;
   const BetaItemFieldProgramOutput(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaItemFieldFunctionToolCall extends BetaItemField {
   final BetaFunctionToolCall value;
   const BetaItemFieldFunctionToolCall(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaItemFieldMultiAgentCall extends BetaItemField {
   final BetaMultiAgentCall value;
   const BetaItemFieldMultiAgentCall(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaItemFieldMultiAgentCallOutput extends BetaItemField {
   final BetaMultiAgentCallOutput value;
   const BetaItemFieldMultiAgentCallOutput(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaItemFieldToolSearchCall extends BetaItemField {
   final BetaToolSearchCall value;
   const BetaItemFieldToolSearchCall(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaItemFieldToolSearchOutput extends BetaItemField {
   final BetaToolSearchOutput value;
   const BetaItemFieldToolSearchOutput(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaItemFieldAdditionalTools extends BetaItemField {
   final BetaAdditionalTools value;
   const BetaItemFieldAdditionalTools(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaItemFieldAgentMessage extends BetaItemField {
   final BetaAgentMessage value;
   const BetaItemFieldAgentMessage(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaItemFieldFunctionToolCallOutput extends BetaItemField {
   final BetaFunctionToolCallOutput value;
   const BetaItemFieldFunctionToolCallOutput(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaItemFieldFileSearchToolCall extends BetaItemField {
   final BetaFileSearchToolCall value;
   const BetaItemFieldFileSearchToolCall(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaItemFieldWebSearchToolCall extends BetaItemField {
   final BetaWebSearchToolCall value;
   const BetaItemFieldWebSearchToolCall(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaItemFieldImageGenToolCall extends BetaItemField {
   final BetaImageGenToolCall value;
   const BetaItemFieldImageGenToolCall(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaItemFieldComputerToolCall extends BetaItemField {
   final BetaComputerToolCall value;
   const BetaItemFieldComputerToolCall(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaItemFieldComputerToolCallOutputResource extends BetaItemField {
   final BetaComputerToolCallOutputResource value;
   const BetaItemFieldComputerToolCallOutputResource(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaItemFieldReasoning extends BetaItemField {
   final BetaReasoningItem value;
   const BetaItemFieldReasoning(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaItemFieldCompactionBody extends BetaItemField {
   final BetaCompactionBody value;
   const BetaItemFieldCompactionBody(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaItemFieldCodeInterpreterToolCall extends BetaItemField {
   final BetaCodeInterpreterToolCall value;
   const BetaItemFieldCodeInterpreterToolCall(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaItemFieldLocalShellToolCall extends BetaItemField {
   final BetaLocalShellToolCall value;
   const BetaItemFieldLocalShellToolCall(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaItemFieldLocalShellToolCallOutput extends BetaItemField {
   final BetaLocalShellToolCallOutput value;
   const BetaItemFieldLocalShellToolCallOutput(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaItemFieldFunctionShellCall extends BetaItemField {
   final BetaFunctionShellCall value;
   const BetaItemFieldFunctionShellCall(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaItemFieldFunctionShellCallOutput extends BetaItemField {
   final BetaFunctionShellCallOutput value;
   const BetaItemFieldFunctionShellCallOutput(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaItemFieldApplyPatchToolCall extends BetaItemField {
   final BetaApplyPatchToolCall value;
   const BetaItemFieldApplyPatchToolCall(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaItemFieldApplyPatchToolCallOutput extends BetaItemField {
   final BetaApplyPatchToolCallOutput value;
   const BetaItemFieldApplyPatchToolCallOutput(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaItemFieldMCPListTools extends BetaItemField {
   final BetaMCPListTools value;
   const BetaItemFieldMCPListTools(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaItemFieldMCPApprovalRequest extends BetaItemField {
   final BetaMCPApprovalRequest value;
   const BetaItemFieldMCPApprovalRequest(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaItemFieldMCPApprovalResponseResource extends BetaItemField {
   final BetaMCPApprovalResponseResource value;
   const BetaItemFieldMCPApprovalResponseResource(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaItemFieldMCPToolCall extends BetaItemField {
   final BetaMCPToolCall value;
   const BetaItemFieldMCPToolCall(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaItemFieldCustomToolCall extends BetaItemField {
   final BetaCustomToolCall value;
   const BetaItemFieldCustomToolCall(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaItemFieldCustomToolCallOutput extends BetaItemField {
   final BetaCustomToolCallOutput value;
   const BetaItemFieldCustomToolCallOutput(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaItemField] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownBetaItemField extends BetaItemField {
   final Map<String, dynamic> raw;
   const UnknownBetaItemField(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

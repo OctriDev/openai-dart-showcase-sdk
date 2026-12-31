@@ -6,6 +6,7 @@ part of '../open_ai.dart';
 class GroupsNamespace {
   final ClientConfig _config;
   GroupsNamespace(ClientConfig config) : _config = config;
+
   /// Lists groups in the organization, with controls for page size, cursor position, and sort order. Use `after` with a
   /// group ID from the previous page to continue through the results.
   ///
@@ -15,7 +16,11 @@ class GroupsNamespace {
       String? after,
       ListGroupsOrder? order,
       RequestOptions? requestOptions}) async {
-    return groups_methods.listGroups(_config, limit: limit, after: after, order: order, requestOptions: requestOptions);
+    return groups_methods.listGroups(_config,
+        limit: limit,
+        after: after,
+        order: order,
+        requestOptions: requestOptions);
   }
 
   /// Lists groups in the organization, with controls for page size, cursor position, and sort order. Use `after` with a
@@ -43,7 +48,8 @@ class GroupsNamespace {
   /// Creates a new group in the organization.
   Future<GroupResponse> create(
       {required String name, RequestOptions? requestOptions}) async {
-    return groups_methods.createGroup(_config, name: name, requestOptions: requestOptions);
+    return groups_methods.createGroup(_config,
+        name: name, requestOptions: requestOptions);
   }
 
   /// Retrieves a group from the organization by its ID. Use `group_id` to identify the group whose name, creation time,
@@ -52,7 +58,8 @@ class GroupsNamespace {
   /// Retrieves a group.
   Future<GroupResponse> retrieve(
       {required String groupId, RequestOptions? requestOptions}) async {
-    return groups_methods.retrieveGroup(_config, groupId: groupId, requestOptions: requestOptions);
+    return groups_methods.retrieveGroup(_config,
+        groupId: groupId, requestOptions: requestOptions);
   }
 
   /// Updates a group's display name in the organization. Supply `name` as a string between 1 and 255 characters. The
@@ -63,7 +70,8 @@ class GroupsNamespace {
       {required String groupId,
       required String name,
       RequestOptions? requestOptions}) async {
-    return groups_methods.updateGroup(_config, groupId: groupId, name: name, requestOptions: requestOptions);
+    return groups_methods.updateGroup(_config,
+        groupId: groupId, name: name, requestOptions: requestOptions);
   }
 
   /// Deletes a group from the organization. Use the group's identifier to select which group to remove. The response
@@ -72,7 +80,7 @@ class GroupsNamespace {
   /// Deletes a group from the organization.
   Future<GroupDeletedResource> delete(
       {required String groupId, RequestOptions? requestOptions}) async {
-    return groups_methods.deleteGroup(_config, groupId: groupId, requestOptions: requestOptions);
+    return groups_methods.deleteGroup(_config,
+        groupId: groupId, requestOptions: requestOptions);
   }
-
 }

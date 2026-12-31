@@ -8,16 +8,25 @@ part of 'responses_beta_response_error.dart';
 class BetaResponseError implements SdkJsonModel {
   /// The original error type, or null if it was not recorded.
   final String? type;
+
   /// The request parameter associated with the error, or null if none was recorded.
   final String? param;
+
   /// The error code for the response.
   final BetaResponseErrorCode code;
+
   /// A human-readable description of the error.
   final String message;
+
   /// Optional object value serialized in the `misalignment` wire field.
   final BetaMisalignmentErrorDetailsResource? misalignment;
 
-  const BetaResponseError({this.type, this.param, required this.code, required this.message, this.misalignment});
+  const BetaResponseError(
+      {this.type,
+      this.param,
+      required this.code,
+      required this.message,
+      this.misalignment});
 
   BetaResponseError Function({
     String? type,
@@ -33,93 +42,126 @@ class BetaResponseError implements SdkJsonModel {
     Object? code = sdkOmittedValue,
     Object? message = sdkOmittedValue,
     Object? misalignment = sdkOmittedValue,
-  }) => BetaResponseError(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    param: identical(param, sdkOmittedValue) ? this.param : param as String?,
-    code: identical(code, sdkOmittedValue) ? this.code : code as BetaResponseErrorCode,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    misalignment: identical(
-      misalignment,
-      sdkOmittedValue,
-    ) ? this.misalignment : misalignment as BetaMisalignmentErrorDetailsResource?,
-  );
+  }) =>
+      BetaResponseError(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        param:
+            identical(param, sdkOmittedValue) ? this.param : param as String?,
+        code: identical(code, sdkOmittedValue)
+            ? this.code
+            : code as BetaResponseErrorCode,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        misalignment: identical(
+          misalignment,
+          sdkOmittedValue,
+        )
+            ? this.misalignment
+            : misalignment as BetaMisalignmentErrorDetailsResource?,
+      );
 
-  factory BetaResponseError.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaResponseError(
-    type: json['type'] as String?,
-    param: json['param'] as String?,
-    code: sdkRequired<BetaResponseErrorCode>(
-      json['code'] != null ? BetaResponseErrorCode.fromJson(json['code'] as String) : null,
-      'code',
-    ),
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    misalignment: json['misalignment'] != null ? BetaMisalignmentErrorDetailsResource.fromJson(
-      json['misalignment'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory BetaResponseError.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponseError(
+            type: json['type'] as String?,
+            param: json['param'] as String?,
+            code: sdkRequired<BetaResponseErrorCode>(
+              json['code'] != null
+                  ? BetaResponseErrorCode.fromJson(json['code'] as String)
+                  : null,
+              'code',
+            ),
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+            misalignment: json['misalignment'] != null
+                ? BetaMisalignmentErrorDetailsResource.fromJson(
+                    json['misalignment'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value,
-    if (param case final value?) 'param': value,
-    'code': code.toJson(),
-    'message': message,
-    if (misalignment case final value?) 'misalignment': value.toJson(),
-  };
+        if (type case final value?) 'type': value,
+        if (param case final value?) 'param': value,
+        'code': code.toJson(),
+        'message': message,
+        if (misalignment case final value?) 'misalignment': value.toJson(),
+      };
 }
 
 /// The error code for the response.
 final class BetaResponseErrorCode {
-
   final String value;
 
   const BetaResponseErrorCode._(this.value);
 
-  factory BetaResponseErrorCode.fromJson(String value) => BetaResponseErrorCode._(value);
+  factory BetaResponseErrorCode.fromJson(String value) =>
+      BetaResponseErrorCode._(value);
 
   static const serverError = BetaResponseErrorCode._('server_error');
-  static const rateLimitExceeded = BetaResponseErrorCode._('rate_limit_exceeded');
+  static const rateLimitExceeded =
+      BetaResponseErrorCode._('rate_limit_exceeded');
   static const invalidPrompt = BetaResponseErrorCode._('invalid_prompt');
-  static const dataResidencyMismatch = BetaResponseErrorCode._('data_residency_mismatch');
+  static const dataResidencyMismatch =
+      BetaResponseErrorCode._('data_residency_mismatch');
   static const bioPolicy = BetaResponseErrorCode._('bio_policy');
-  static const misalignmentPolicyViolation = BetaResponseErrorCode._('misalignment_policy_violation');
-  static const vectorStoreTimeout = BetaResponseErrorCode._('vector_store_timeout');
+  static const misalignmentPolicyViolation =
+      BetaResponseErrorCode._('misalignment_policy_violation');
+  static const vectorStoreTimeout =
+      BetaResponseErrorCode._('vector_store_timeout');
   static const invalidImage = BetaResponseErrorCode._('invalid_image');
-  static const invalidImageFormat = BetaResponseErrorCode._('invalid_image_format');
-  static const invalidBase64Image = BetaResponseErrorCode._('invalid_base64_image');
+  static const invalidImageFormat =
+      BetaResponseErrorCode._('invalid_image_format');
+  static const invalidBase64Image =
+      BetaResponseErrorCode._('invalid_base64_image');
   static const invalidImageUrl = BetaResponseErrorCode._('invalid_image_url');
   static const imageTooLarge = BetaResponseErrorCode._('image_too_large');
   static const imageTooSmall = BetaResponseErrorCode._('image_too_small');
   static const imageParseError = BetaResponseErrorCode._('image_parse_error');
-  static const imageContentPolicyViolation = BetaResponseErrorCode._('image_content_policy_violation');
+  static const imageContentPolicyViolation =
+      BetaResponseErrorCode._('image_content_policy_violation');
   static const invalidImageMode = BetaResponseErrorCode._('invalid_image_mode');
-  static const imageFileTooLarge = BetaResponseErrorCode._('image_file_too_large');
-  static const unsupportedImageMediaType = BetaResponseErrorCode._('unsupported_image_media_type');
+  static const imageFileTooLarge =
+      BetaResponseErrorCode._('image_file_too_large');
+  static const unsupportedImageMediaType =
+      BetaResponseErrorCode._('unsupported_image_media_type');
   static const emptyImageFile = BetaResponseErrorCode._('empty_image_file');
-  static const failedToDownloadImage = BetaResponseErrorCode._('failed_to_download_image');
-  static const imageFileNotFound = BetaResponseErrorCode._('image_file_not_found');
+  static const failedToDownloadImage =
+      BetaResponseErrorCode._('failed_to_download_image');
+  static const imageFileNotFound =
+      BetaResponseErrorCode._('image_file_not_found');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaResponseErrorCode && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaResponseErrorCode && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Emitted when an error occurs.
 class BetaResponseErrorEvent implements SdkJsonModel {
   /// The agent that owns this multi-agent streaming event.
   final BetaAgentTag? agent;
+
   /// The type of the event. Always `error`.
   final BetaResponseErrorEventType type;
+
   /// Required `string` value serialized in the `code` wire field.
   final String? code;
+
   /// The error message.
   final String message;
+
   /// Required `string` value serialized in the `param` wire field.
   final String? param;
+
   /// The sequence number of this event.
   final int sequenceNumber;
 
@@ -148,34 +190,52 @@ class BetaResponseErrorEvent implements SdkJsonModel {
     Object? message = sdkOmittedValue,
     Object? param = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
-  }) => BetaResponseErrorEvent(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as BetaAgentTag?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaResponseErrorEventType,
-    code: identical(code, sdkOmittedValue) ? this.code : code as String?,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    param: identical(param, sdkOmittedValue) ? this.param : param as String?,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-  );
+  }) =>
+      BetaResponseErrorEvent(
+        agent: identical(agent, sdkOmittedValue)
+            ? this.agent
+            : agent as BetaAgentTag?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaResponseErrorEventType,
+        code: identical(code, sdkOmittedValue) ? this.code : code as String?,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        param:
+            identical(param, sdkOmittedValue) ? this.param : param as String?,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+      );
 
-  factory BetaResponseErrorEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaResponseErrorEvent(
-    agent: json['agent'] != null ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>) : null,
-    type: sdkRequired<BetaResponseErrorEventType>(
-      json['type'] != null ? BetaResponseErrorEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    code: json['code'] as String?,
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    param: json['param'] as String?,
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-  ), json);
+  factory BetaResponseErrorEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponseErrorEvent(
+            agent: json['agent'] != null
+                ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>)
+                : null,
+            type: sdkRequired<BetaResponseErrorEventType>(
+              json['type'] != null
+                  ? BetaResponseErrorEventType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            code: json['code'] as String?,
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+            param: json['param'] as String?,
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (agent case final value?) 'agent': value.toJson(),
-    'type': type.toJson(),
-    'code': code,
-    'message': message,
-    'param': param,
-    'sequence_number': sequenceNumber,
-  };
+        if (agent case final value?) 'agent': value.toJson(),
+        'type': type.toJson(),
+        'code': code,
+        'message': message,
+        'param': param,
+        'sequence_number': sequenceNumber,
+      };
 }

@@ -13,19 +13,26 @@ class CreateSkillBody implements SdkJsonModel {
 
   CreateSkillBody Function({List<List<int>> files}) get copyWith => _copyWith;
 
-  CreateSkillBody _copyWith({Object? files = sdkOmittedValue}) => CreateSkillBody(
-    files: identical(files, sdkOmittedValue) ? this.files : files as List<List<int>>,
-  );
+  CreateSkillBody _copyWith({Object? files = sdkOmittedValue}) =>
+      CreateSkillBody(
+        files: identical(files, sdkOmittedValue)
+            ? this.files
+            : files as List<List<int>>,
+      );
 
-  factory CreateSkillBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateSkillBody(
-    files: sdkRequired<List<List<int>>>(
-      (json['files'] as List?)?.map((e) => base64Decode(e as String)).toList(),
-      'files',
-    ),
-  ), json);
+  factory CreateSkillBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      CreateSkillBody(
+        files: sdkRequired<List<List<int>>>(
+          (json['files'] as List?)
+              ?.map((e) => base64Decode(e as String))
+              .toList(),
+          'files',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'files': files.map(base64Encode).toList(),
-  };
+        'files': files.map(base64Encode).toList(),
+      };
 }

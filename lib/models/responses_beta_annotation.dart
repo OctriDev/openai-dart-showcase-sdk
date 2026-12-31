@@ -10,41 +10,53 @@ sealed class BetaAnnotation extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = BetaFileCitationBody.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaAnnotationFileCitationBody(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaAnnotationFileCitationBody(value);
+        }
       } catch (_) {}
       try {
         final value = BetaUrlCitationBody.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaAnnotationUrlCitationBody(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaAnnotationUrlCitationBody(value);
+        }
       } catch (_) {}
       try {
         final value = BetaContainerFileCitationBody.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaAnnotationContainerFileCitationBody(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaAnnotationContainerFileCitationBody(value);
+        }
       } catch (_) {}
       try {
         final value = BetaFilePath.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaAnnotationFilePath(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaAnnotationFilePath(value);
+        }
       } catch (_) {}
     }
     try {
-      return BetaAnnotationFileCitationBody(BetaFileCitationBody.fromJson(json as Map<String, dynamic>));
+      return BetaAnnotationFileCitationBody(
+          BetaFileCitationBody.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return BetaAnnotationUrlCitationBody(BetaUrlCitationBody.fromJson(json as Map<String, dynamic>));
+      return BetaAnnotationUrlCitationBody(
+          BetaUrlCitationBody.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaAnnotationContainerFileCitationBody(
-        BetaContainerFileCitationBody.fromJson(json as Map<String, dynamic>)
-      );
+          BetaContainerFileCitationBody.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    try { return BetaAnnotationFilePath(BetaFilePath.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "file_citation",
-        "url_citation",
-        "container_file_citation",
-        "file_path",
-      }.contains(json["type"])
-    ) {
+    try {
+      return BetaAnnotationFilePath(
+          BetaFilePath.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "file_citation",
+          "url_citation",
+          "container_file_citation",
+          "file_path",
+        }.contains(json["type"])) {
       return UnknownBetaAnnotation(json);
     }
     throw FormatException("No variant matched for BetaAnnotation");
@@ -54,31 +66,37 @@ sealed class BetaAnnotation extends SdkUnion {
 final class BetaAnnotationFileCitationBody extends BetaAnnotation {
   final BetaFileCitationBody value;
   const BetaAnnotationFileCitationBody(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaAnnotationUrlCitationBody extends BetaAnnotation {
   final BetaUrlCitationBody value;
   const BetaAnnotationUrlCitationBody(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaAnnotationContainerFileCitationBody extends BetaAnnotation {
   final BetaContainerFileCitationBody value;
   const BetaAnnotationContainerFileCitationBody(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaAnnotationFilePath extends BetaAnnotation {
   final BetaFilePath value;
   const BetaAnnotationFilePath(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaAnnotation] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownBetaAnnotation extends BetaAnnotation {
   final Map<String, dynamic> raw;
   const UnknownBetaAnnotation(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

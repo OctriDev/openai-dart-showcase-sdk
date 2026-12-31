@@ -8,12 +8,15 @@ part of 'responses_beta_container.dart';
 class BetaContainerNetworkPolicyDomainSecretParam implements SdkJsonModel {
   /// The domain associated with the secret.
   final String domain;
+
   /// The name of the secret to inject for the domain.
   final String name;
+
   /// The secret value to inject for the domain.
   final String value;
 
-  const BetaContainerNetworkPolicyDomainSecretParam({required this.domain, required this.name, required this.value});
+  const BetaContainerNetworkPolicyDomainSecretParam(
+      {required this.domain, required this.name, required this.value});
 
   BetaContainerNetworkPolicyDomainSecretParam Function({
     String domain,
@@ -25,23 +28,28 @@ class BetaContainerNetworkPolicyDomainSecretParam implements SdkJsonModel {
     Object? domain = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? value = sdkOmittedValue,
-  }) => BetaContainerNetworkPolicyDomainSecretParam(
-    domain: identical(domain, sdkOmittedValue) ? this.domain : domain as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    value: identical(value, sdkOmittedValue) ? this.value : value as String,
-  );
+  }) =>
+      BetaContainerNetworkPolicyDomainSecretParam(
+        domain:
+            identical(domain, sdkOmittedValue) ? this.domain : domain as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        value: identical(value, sdkOmittedValue) ? this.value : value as String,
+      );
 
-  factory BetaContainerNetworkPolicyDomainSecretParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaContainerNetworkPolicyDomainSecretParam(
-    domain: sdkRequired<String>(json['domain'] as String?, 'domain'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    value: sdkRequired<String>(json['value'] as String?, 'value'),
-  ), json);
+  factory BetaContainerNetworkPolicyDomainSecretParam.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaContainerNetworkPolicyDomainSecretParam(
+            domain: sdkRequired<String>(json['domain'] as String?, 'domain'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            value: sdkRequired<String>(json['value'] as String?, 'value'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'domain': domain,
-    'name': name,
-    'value': value,
-  };
+        'domain': domain,
+        'name': name,
+        'value': value,
+      };
 }

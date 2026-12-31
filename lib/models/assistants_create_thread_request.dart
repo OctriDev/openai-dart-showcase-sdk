@@ -12,39 +12,51 @@ class CreateThreadRequestToolResourcesCodeInterpreter implements SdkJsonModel {
 
   const CreateThreadRequestToolResourcesCodeInterpreter({this.fileIds});
 
-  CreateThreadRequestToolResourcesCodeInterpreter Function({List<String>? fileIds}) get copyWith => _copyWith;
+  CreateThreadRequestToolResourcesCodeInterpreter Function(
+      {List<String>? fileIds}) get copyWith => _copyWith;
 
   CreateThreadRequestToolResourcesCodeInterpreter _copyWith(
-    {Object? fileIds = sdkOmittedValue}
-  ) => CreateThreadRequestToolResourcesCodeInterpreter(
-    fileIds: identical(fileIds, sdkOmittedValue) ? this.fileIds : fileIds as List<String>?,
-  );
+          {Object? fileIds = sdkOmittedValue}) =>
+      CreateThreadRequestToolResourcesCodeInterpreter(
+        fileIds: identical(fileIds, sdkOmittedValue)
+            ? this.fileIds
+            : fileIds as List<String>?,
+      );
 
-  factory CreateThreadRequestToolResourcesCodeInterpreter.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateThreadRequestToolResourcesCodeInterpreter(
-    fileIds: (json['file_ids'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory CreateThreadRequestToolResourcesCodeInterpreter.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateThreadRequestToolResourcesCodeInterpreter(
+            fileIds:
+                (json['file_ids'] as List?)?.map((e) => e as String).toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (fileIds case final value?) 'file_ids': value,
-  };
+        if (fileIds case final value?) 'file_ids': value,
+      };
 }
 
 /// Required object value serialized in the `vector_stores[]` wire field.
-class CreateThreadRequestToolResourcesFileSearchVectorStoresItem implements SdkJsonModel {
+class CreateThreadRequestToolResourcesFileSearchVectorStoresItem
+    implements SdkJsonModel {
   /// A list of [file](https://developers.openai.com/api/reference/resources/files) IDs to add to the vector store. For
   /// vector stores created before Nov 2025, there can be a maximum of 10,000 files in a vector store. For vector stores
   /// created starting in Nov 2025, the limit is 100,000,000 files.
   final List<String>? fileIds;
+
   /// The chunking strategy used to chunk the file(s). If not set, will use the `auto` strategy.
-  final CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategy? chunkingStrategy;
+  final CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategy?
+      chunkingStrategy;
+
   /// Set of 16 key-value pairs that can be attached to an object. This can be
   /// useful for storing additional information about the object in a structured
   /// format, and querying for objects via API or the dashboard.
   /// Keys are strings with a maximum length of 64 characters. Values are strings
   /// with a maximum length of 512 characters.
   final Map<String, dynamic>? metadata;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -57,7 +69,8 @@ class CreateThreadRequestToolResourcesFileSearchVectorStoresItem implements SdkJ
 
   CreateThreadRequestToolResourcesFileSearchVectorStoresItem Function({
     List<String>? fileIds,
-    CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategy? chunkingStrategy,
+    CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategy?
+        chunkingStrategy,
     Map<String, dynamic>? metadata,
   }) get copyWith => _copyWith;
 
@@ -65,34 +78,48 @@ class CreateThreadRequestToolResourcesFileSearchVectorStoresItem implements SdkJ
     Object? fileIds = sdkOmittedValue,
     Object? chunkingStrategy = sdkOmittedValue,
     Object? metadata = sdkOmittedValue,
-  }) => CreateThreadRequestToolResourcesFileSearchVectorStoresItem(
-    fileIds: identical(fileIds, sdkOmittedValue) ? this.fileIds : fileIds as List<String>?,
-    chunkingStrategy: identical(
-      chunkingStrategy,
-      sdkOmittedValue,
-    )
-      ? this.chunkingStrategy
-      : chunkingStrategy as CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategy?,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as Map<String, dynamic>?,
-    clear: clear,
-  );
+  }) =>
+      CreateThreadRequestToolResourcesFileSearchVectorStoresItem(
+        fileIds: identical(fileIds, sdkOmittedValue)
+            ? this.fileIds
+            : fileIds as List<String>?,
+        chunkingStrategy: identical(
+          chunkingStrategy,
+          sdkOmittedValue,
+        )
+            ? this.chunkingStrategy
+            : chunkingStrategy
+                as CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategy?,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as Map<String, dynamic>?,
+        clear: clear,
+      );
 
-  factory CreateThreadRequestToolResourcesFileSearchVectorStoresItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateThreadRequestToolResourcesFileSearchVectorStoresItem(
-    fileIds: (json['file_ids'] as List?)?.map((e) => e as String).toList(),
-    chunkingStrategy: json['chunking_strategy'] != null
-      ? CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategy.fromJson(json['chunking_strategy'])
-      : null,
-    metadata: json['metadata'] == null ? null : json['metadata'] as Map<String, dynamic>,
-  ), json);
+  factory CreateThreadRequestToolResourcesFileSearchVectorStoresItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateThreadRequestToolResourcesFileSearchVectorStoresItem(
+            fileIds:
+                (json['file_ids'] as List?)?.map((e) => e as String).toList(),
+            chunkingStrategy: json['chunking_strategy'] != null
+                ? CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategy
+                    .fromJson(json['chunking_strategy'])
+                : null,
+            metadata: json['metadata'] == null
+                ? null
+                : json['metadata'] as Map<String, dynamic>,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'metadata'}),
-    if (fileIds case final value?) 'file_ids': value,
-    if (chunkingStrategy case final value?) 'chunking_strategy': value.toJson(),
-    if (metadata case final value?) 'metadata': value,
-  };
+        ...sdkClearedFields(clear, const {'metadata'}),
+        if (fileIds case final value?) 'file_ids': value,
+        if (chunkingStrategy case final value?)
+          'chunking_strategy': value.toJson(),
+        if (metadata case final value?) 'metadata': value,
+      };
 }
 
 /// Optional object value serialized in the `file_search` wire field.
@@ -100,41 +127,59 @@ class CreateThreadRequestToolResourcesFileSearch implements SdkJsonModel {
   /// The [vector store](https://developers.openai.com/api/reference/resources/vector_stores) attached to this thread.
   /// There can be a maximum of 1 vector store attached to the thread.
   final List<String>? vectorStoreIds;
+
   /// A helper to create a [vector store](https://developers.openai.com/api/reference/resources/vector_stores) with
   /// file_ids and attach it to this thread. There can be a maximum of 1 vector store attached to the thread.
-  final List<CreateThreadRequestToolResourcesFileSearchVectorStoresItem>? vectorStores;
+  final List<CreateThreadRequestToolResourcesFileSearchVectorStoresItem>?
+      vectorStores;
 
-  const CreateThreadRequestToolResourcesFileSearch({this.vectorStoreIds, this.vectorStores});
+  const CreateThreadRequestToolResourcesFileSearch(
+      {this.vectorStoreIds, this.vectorStores});
 
   CreateThreadRequestToolResourcesFileSearch Function({
     List<String>? vectorStoreIds,
-    List<CreateThreadRequestToolResourcesFileSearchVectorStoresItem>? vectorStores,
+    List<CreateThreadRequestToolResourcesFileSearchVectorStoresItem>?
+        vectorStores,
   }) get copyWith => _copyWith;
 
   CreateThreadRequestToolResourcesFileSearch _copyWith({
     Object? vectorStoreIds = sdkOmittedValue,
     Object? vectorStores = sdkOmittedValue,
-  }) => CreateThreadRequestToolResourcesFileSearch(
-    vectorStoreIds: identical(vectorStoreIds, sdkOmittedValue) ? this.vectorStoreIds : vectorStoreIds as List<String>?,
-    vectorStores: identical(
-      vectorStores,
-      sdkOmittedValue,
-    ) ? this.vectorStores : vectorStores as List<CreateThreadRequestToolResourcesFileSearchVectorStoresItem>?,
-  );
+  }) =>
+      CreateThreadRequestToolResourcesFileSearch(
+        vectorStoreIds: identical(vectorStoreIds, sdkOmittedValue)
+            ? this.vectorStoreIds
+            : vectorStoreIds as List<String>?,
+        vectorStores: identical(
+          vectorStores,
+          sdkOmittedValue,
+        )
+            ? this.vectorStores
+            : vectorStores as List<
+                CreateThreadRequestToolResourcesFileSearchVectorStoresItem>?,
+      );
 
-  factory CreateThreadRequestToolResourcesFileSearch.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateThreadRequestToolResourcesFileSearch(
-    vectorStoreIds: (json['vector_store_ids'] as List?)?.map((e) => e as String).toList(),
-    vectorStores: (json['vector_stores'] as List?)?.map(
-      (e) => CreateThreadRequestToolResourcesFileSearchVectorStoresItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory CreateThreadRequestToolResourcesFileSearch.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateThreadRequestToolResourcesFileSearch(
+            vectorStoreIds: (json['vector_store_ids'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            vectorStores: (json['vector_stores'] as List?)
+                ?.map((e) =>
+                    CreateThreadRequestToolResourcesFileSearchVectorStoresItem
+                        .fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (vectorStoreIds case final value?) 'vector_store_ids': value,
-    if (vectorStores case final value?) 'vector_stores': value.map((item) => item.toJson()).toList(),
-  };
+        if (vectorStoreIds case final value?) 'vector_store_ids': value,
+        if (vectorStores case final value?)
+          'vector_stores': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// A set of resources that are made available to the assistant's tools in this thread. The resources are specific to
@@ -143,10 +188,12 @@ class CreateThreadRequestToolResourcesFileSearch implements SdkJsonModel {
 class CreateThreadRequestToolResources implements SdkJsonModel {
   /// Optional object value serialized in the `code_interpreter` wire field.
   final CreateThreadRequestToolResourcesCodeInterpreter? codeInterpreter;
+
   /// Optional object value serialized in the `file_search` wire field.
   final CreateThreadRequestToolResourcesFileSearch? fileSearch;
 
-  const CreateThreadRequestToolResources({this.codeInterpreter, this.fileSearch});
+  const CreateThreadRequestToolResources(
+      {this.codeInterpreter, this.fileSearch});
 
   CreateThreadRequestToolResources Function({
     CreateThreadRequestToolResourcesCodeInterpreter? codeInterpreter,
@@ -156,32 +203,44 @@ class CreateThreadRequestToolResources implements SdkJsonModel {
   CreateThreadRequestToolResources _copyWith({
     Object? codeInterpreter = sdkOmittedValue,
     Object? fileSearch = sdkOmittedValue,
-  }) => CreateThreadRequestToolResources(
-    codeInterpreter: identical(
-      codeInterpreter,
-      sdkOmittedValue,
-    ) ? this.codeInterpreter : codeInterpreter as CreateThreadRequestToolResourcesCodeInterpreter?,
-    fileSearch: identical(
-      fileSearch,
-      sdkOmittedValue,
-    ) ? this.fileSearch : fileSearch as CreateThreadRequestToolResourcesFileSearch?,
-  );
+  }) =>
+      CreateThreadRequestToolResources(
+        codeInterpreter: identical(
+          codeInterpreter,
+          sdkOmittedValue,
+        )
+            ? this.codeInterpreter
+            : codeInterpreter
+                as CreateThreadRequestToolResourcesCodeInterpreter?,
+        fileSearch: identical(
+          fileSearch,
+          sdkOmittedValue,
+        )
+            ? this.fileSearch
+            : fileSearch as CreateThreadRequestToolResourcesFileSearch?,
+      );
 
-  factory CreateThreadRequestToolResources.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateThreadRequestToolResources(
-    codeInterpreter: json['code_interpreter'] != null ? CreateThreadRequestToolResourcesCodeInterpreter.fromJson(
-      json['code_interpreter'] as Map<String, dynamic>
-    ) : null,
-    fileSearch: json['file_search'] != null ? CreateThreadRequestToolResourcesFileSearch.fromJson(
-      json['file_search'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory CreateThreadRequestToolResources.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateThreadRequestToolResources(
+            codeInterpreter: json['code_interpreter'] != null
+                ? CreateThreadRequestToolResourcesCodeInterpreter.fromJson(
+                    json['code_interpreter'] as Map<String, dynamic>)
+                : null,
+            fileSearch: json['file_search'] != null
+                ? CreateThreadRequestToolResourcesFileSearch.fromJson(
+                    json['file_search'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (codeInterpreter case final value?) 'code_interpreter': value.toJson(),
-    if (fileSearch case final value?) 'file_search': value.toJson(),
-  };
+        if (codeInterpreter case final value?)
+          'code_interpreter': value.toJson(),
+        if (fileSearch case final value?) 'file_search': value.toJson(),
+      };
 }
 
 /// Options to create a new thread. If no thread is provided when running a
@@ -189,20 +248,27 @@ class CreateThreadRequestToolResources implements SdkJsonModel {
 class CreateThreadRequest implements SdkJsonModel {
   /// A list of [messages](https://developers.openai.com/api/docs/assistants/migration) to start the thread with.
   final List<CreateMessageRequest>? messages;
+
   /// A set of resources that are made available to the assistant's tools in this thread. The resources are specific to
   /// the type of tool. For example, the `code_interpreter` tool requires a list of file IDs, while the `file_search`
   /// tool requires a list of vector store IDs.
   final CreateThreadRequestToolResources? toolResources;
+
   /// Set of 16 key-value pairs that can be attached to an object. This can be
   /// useful for storing additional information about the object in a structured
   /// format, and querying for objects via API or the dashboard.
   /// Keys are strings with a maximum length of 64 characters. Values are strings
   /// with a maximum length of 512 characters.
   final Map<String, dynamic>? metadata;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const CreateThreadRequest({this.messages, this.toolResources, this.metadata, this.clear = const {}});
+  const CreateThreadRequest(
+      {this.messages,
+      this.toolResources,
+      this.metadata,
+      this.clear = const {}});
 
   CreateThreadRequest Function({
     List<CreateMessageRequest>? messages,
@@ -214,31 +280,46 @@ class CreateThreadRequest implements SdkJsonModel {
     Object? messages = sdkOmittedValue,
     Object? toolResources = sdkOmittedValue,
     Object? metadata = sdkOmittedValue,
-  }) => CreateThreadRequest(
-    messages: identical(messages, sdkOmittedValue) ? this.messages : messages as List<CreateMessageRequest>?,
-    toolResources: identical(
-      toolResources,
-      sdkOmittedValue,
-    ) ? this.toolResources : toolResources as CreateThreadRequestToolResources?,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as Map<String, dynamic>?,
-    clear: clear,
-  );
+  }) =>
+      CreateThreadRequest(
+        messages: identical(messages, sdkOmittedValue)
+            ? this.messages
+            : messages as List<CreateMessageRequest>?,
+        toolResources: identical(
+          toolResources,
+          sdkOmittedValue,
+        )
+            ? this.toolResources
+            : toolResources as CreateThreadRequestToolResources?,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as Map<String, dynamic>?,
+        clear: clear,
+      );
 
-  factory CreateThreadRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateThreadRequest(
-    messages: (json['messages'] as List?)?.map(
-      (e) => CreateMessageRequest.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    toolResources: json['tool_resources'] != null ? CreateThreadRequestToolResources.fromJson(
-      json['tool_resources'] as Map<String, dynamic>
-    ) : null,
-    metadata: json['metadata'] == null ? null : json['metadata'] as Map<String, dynamic>,
-  ), json);
+  factory CreateThreadRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateThreadRequest(
+            messages: (json['messages'] as List?)
+                ?.map((e) =>
+                    CreateMessageRequest.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            toolResources: json['tool_resources'] != null
+                ? CreateThreadRequestToolResources.fromJson(
+                    json['tool_resources'] as Map<String, dynamic>)
+                : null,
+            metadata: json['metadata'] == null
+                ? null
+                : json['metadata'] as Map<String, dynamic>,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'tool_resources', 'metadata'}),
-    if (messages case final value?) 'messages': value.map((item) => item.toJson()).toList(),
-    if (toolResources case final value?) 'tool_resources': value.toJson(),
-    if (metadata case final value?) 'metadata': value,
-  };
+        ...sdkClearedFields(clear, const {'tool_resources', 'metadata'}),
+        if (messages case final value?)
+          'messages': value.map((item) => item.toJson()).toList(),
+        if (toolResources case final value?) 'tool_resources': value.toJson(),
+        if (metadata case final value?) 'metadata': value,
+      };
 }

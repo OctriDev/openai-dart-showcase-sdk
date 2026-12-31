@@ -10,24 +10,47 @@ sealed class AssistantStreamEvent extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = ThreadStreamEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return AssistantStreamEventThread(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return AssistantStreamEventThread(value);
+        }
       } catch (_) {}
       try {
         final value = ErrorEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return AssistantStreamEventError(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return AssistantStreamEventError(value);
+        }
       } catch (_) {}
       try {
         final value = DoneEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return AssistantStreamEventDone(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return AssistantStreamEventDone(value);
+        }
       } catch (_) {}
     }
-    try { return AssistantStreamEventThread(ThreadStreamEvent.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return AssistantStreamEventRun(RunStreamEvent.fromJson(json)); } catch (_) {}
-    try { return AssistantStreamEventRunStep(RunStepStreamEvent.fromJson(json)); } catch (_) {}
-    try { return AssistantStreamEventMessage(MessageStreamEvent.fromJson(json)); } catch (_) {}
-    try { return AssistantStreamEventError(ErrorEvent.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return AssistantStreamEventDone(DoneEvent.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    if (json is Map<String, dynamic> && json["event"] is String && !const {"error", "done"}.contains(json["event"])) {
+    try {
+      return AssistantStreamEventThread(
+          ThreadStreamEvent.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return AssistantStreamEventRun(RunStreamEvent.fromJson(json));
+    } catch (_) {}
+    try {
+      return AssistantStreamEventRunStep(RunStepStreamEvent.fromJson(json));
+    } catch (_) {}
+    try {
+      return AssistantStreamEventMessage(MessageStreamEvent.fromJson(json));
+    } catch (_) {}
+    try {
+      return AssistantStreamEventError(
+          ErrorEvent.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return AssistantStreamEventDone(
+          DoneEvent.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    if (json is Map<String, dynamic> &&
+        json["event"] is String &&
+        !const {"error", "done"}.contains(json["event"])) {
       return UnknownAssistantStreamEvent(json);
     }
     throw FormatException("No variant matched for AssistantStreamEvent");
@@ -37,43 +60,51 @@ sealed class AssistantStreamEvent extends SdkUnion {
 final class AssistantStreamEventThread extends AssistantStreamEvent {
   final ThreadStreamEvent value;
   const AssistantStreamEventThread(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class AssistantStreamEventRun extends AssistantStreamEvent {
   final RunStreamEvent value;
   const AssistantStreamEventRun(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class AssistantStreamEventRunStep extends AssistantStreamEvent {
   final RunStepStreamEvent value;
   const AssistantStreamEventRunStep(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class AssistantStreamEventMessage extends AssistantStreamEvent {
   final MessageStreamEvent value;
   const AssistantStreamEventMessage(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class AssistantStreamEventError extends AssistantStreamEvent {
   final ErrorEvent value;
   const AssistantStreamEventError(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class AssistantStreamEventDone extends AssistantStreamEvent {
   final DoneEvent value;
   const AssistantStreamEventDone(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [AssistantStreamEvent] whose `event` names no branch this SDK knows, kept as received.
 final class UnknownAssistantStreamEvent extends AssistantStreamEvent {
   final Map<String, dynamic> raw;
   const UnknownAssistantStreamEvent(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

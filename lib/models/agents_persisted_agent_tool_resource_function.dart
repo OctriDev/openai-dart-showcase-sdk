@@ -8,12 +8,16 @@ part of 'agents_persisted.dart';
 class PersistedAgentToolResourceFunction implements SdkJsonModel {
   /// The type of the object. Always `function`.
   final PersistedAgentToolResourceFunctionType type;
+
   /// The name of the function.
   final String name;
+
   /// A description of what the function does.
   final String description;
+
   /// A JSON Schema object describing the function's arguments.
   final Map<String, dynamic> parameters;
+
   /// Whether the function is deferred and discovered through tool search.
   final bool deferLoading;
 
@@ -39,35 +43,54 @@ class PersistedAgentToolResourceFunction implements SdkJsonModel {
     Object? description = sdkOmittedValue,
     Object? parameters = sdkOmittedValue,
     Object? deferLoading = sdkOmittedValue,
-  }) => PersistedAgentToolResourceFunction(
-    type: identical(type, sdkOmittedValue) ? this.type : type as PersistedAgentToolResourceFunctionType,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String,
-    parameters: identical(parameters, sdkOmittedValue) ? this.parameters : parameters as Map<String, dynamic>,
-    deferLoading: identical(deferLoading, sdkOmittedValue) ? this.deferLoading : deferLoading as bool,
-  );
+  }) =>
+      PersistedAgentToolResourceFunction(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as PersistedAgentToolResourceFunctionType,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String,
+        parameters: identical(parameters, sdkOmittedValue)
+            ? this.parameters
+            : parameters as Map<String, dynamic>,
+        deferLoading: identical(deferLoading, sdkOmittedValue)
+            ? this.deferLoading
+            : deferLoading as bool,
+      );
 
-  factory PersistedAgentToolResourceFunction.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PersistedAgentToolResourceFunction(
-    type: sdkRequired<PersistedAgentToolResourceFunctionType>(
-      json['type'] != null ? PersistedAgentToolResourceFunctionType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    description: sdkRequired<String>(json['description'] as String?, 'description'),
-    parameters: sdkRequired<Map<String, dynamic>>(
-      json['parameters'] == null ? null : json['parameters'] as Map<String, dynamic>,
-      'parameters',
-    ),
-    deferLoading: sdkRequired<bool>(json['defer_loading'] as bool?, 'defer_loading'),
-  ), json);
+  factory PersistedAgentToolResourceFunction.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PersistedAgentToolResourceFunction(
+            type: sdkRequired<PersistedAgentToolResourceFunctionType>(
+              json['type'] != null
+                  ? PersistedAgentToolResourceFunctionType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            description: sdkRequired<String>(
+                json['description'] as String?, 'description'),
+            parameters: sdkRequired<Map<String, dynamic>>(
+              json['parameters'] == null
+                  ? null
+                  : json['parameters'] as Map<String, dynamic>,
+              'parameters',
+            ),
+            deferLoading: sdkRequired<bool>(
+                json['defer_loading'] as bool?, 'defer_loading'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'name': name,
-    'description': description,
-    'parameters': parameters,
-    'defer_loading': deferLoading,
-  };
+        'type': type.toJson(),
+        'name': name,
+        'description': description,
+        'parameters': parameters,
+        'defer_loading': deferLoading,
+      };
 }

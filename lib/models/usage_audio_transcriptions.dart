@@ -5,12 +5,12 @@ part of 'usage.dart';
 
 // usage domain models
 final class UsageAudioTranscriptionsBucketWidth {
-
   final String value;
 
   const UsageAudioTranscriptionsBucketWidth._(this.value);
 
-  factory UsageAudioTranscriptionsBucketWidth.fromJson(String value) => UsageAudioTranscriptionsBucketWidth._(value);
+  factory UsageAudioTranscriptionsBucketWidth.fromJson(String value) =>
+      UsageAudioTranscriptionsBucketWidth._(value);
 
   static const v1m = UsageAudioTranscriptionsBucketWidth._('1m');
   static const v1h = UsageAudioTranscriptionsBucketWidth._('1h');
@@ -18,21 +18,24 @@ final class UsageAudioTranscriptionsBucketWidth {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UsageAudioTranscriptionsBucketWidth && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UsageAudioTranscriptionsBucketWidth && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class UsageAudioTranscriptionsGroupBy {
-
   final String value;
 
   const UsageAudioTranscriptionsGroupBy._(this.value);
 
-  factory UsageAudioTranscriptionsGroupBy.fromJson(String value) => UsageAudioTranscriptionsGroupBy._(value);
+  factory UsageAudioTranscriptionsGroupBy.fromJson(String value) =>
+      UsageAudioTranscriptionsGroupBy._(value);
 
   static const projectId = UsageAudioTranscriptionsGroupBy._('project_id');
   static const userId = UsageAudioTranscriptionsGroupBy._('user_id');
@@ -41,10 +44,13 @@ final class UsageAudioTranscriptionsGroupBy {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UsageAudioTranscriptionsGroupBy && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UsageAudioTranscriptionsGroupBy && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

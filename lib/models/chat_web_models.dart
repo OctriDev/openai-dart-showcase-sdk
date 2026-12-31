@@ -7,12 +7,12 @@ part of 'chat_web.dart';
 /// High level guidance for the amount of context window space to use for the
 /// search. One of `low`, `medium`, or `high`. `medium` is the default.
 final class WebSearchContextSize {
-
   final String value;
 
   const WebSearchContextSize._(this.value);
 
-  factory WebSearchContextSize.fromJson(String value) => WebSearchContextSize._(value);
+  factory WebSearchContextSize.fromJson(String value) =>
+      WebSearchContextSize._(value);
 
   static const low = WebSearchContextSize._('low');
   static const medium = WebSearchContextSize._('medium');
@@ -20,12 +20,15 @@ final class WebSearchContextSize {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebSearchContextSize && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebSearchContextSize && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Approximate location parameters for the search.
@@ -34,15 +37,19 @@ class WebSearchLocation implements SdkJsonModel {
   /// [ISO country code](https://en.wikipedia.org/wiki/ISO_3166-1) of the user,
   /// e.g. `US`.
   final String? country;
+
   /// Free text input for the region of the user, e.g. `California`.
   final String? region;
+
   /// Free text input for the city of the user, e.g. `San Francisco`.
   final String? city;
+
   /// The [IANA timezone](https://timeapi.io/documentation/iana-timezones)
   /// of the user, e.g. `America/Los_Angeles`.
   final String? timezone;
 
-  const WebSearchLocation({this.country, this.region, this.city, this.timezone});
+  const WebSearchLocation(
+      {this.country, this.region, this.city, this.timezone});
 
   WebSearchLocation Function({
     String? country,
@@ -56,25 +63,35 @@ class WebSearchLocation implements SdkJsonModel {
     Object? region = sdkOmittedValue,
     Object? city = sdkOmittedValue,
     Object? timezone = sdkOmittedValue,
-  }) => WebSearchLocation(
-    country: identical(country, sdkOmittedValue) ? this.country : country as String?,
-    region: identical(region, sdkOmittedValue) ? this.region : region as String?,
-    city: identical(city, sdkOmittedValue) ? this.city : city as String?,
-    timezone: identical(timezone, sdkOmittedValue) ? this.timezone : timezone as String?,
-  );
+  }) =>
+      WebSearchLocation(
+        country: identical(country, sdkOmittedValue)
+            ? this.country
+            : country as String?,
+        region: identical(region, sdkOmittedValue)
+            ? this.region
+            : region as String?,
+        city: identical(city, sdkOmittedValue) ? this.city : city as String?,
+        timezone: identical(timezone, sdkOmittedValue)
+            ? this.timezone
+            : timezone as String?,
+      );
 
-  factory WebSearchLocation.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebSearchLocation(
-    country: json['country'] as String?,
-    region: json['region'] as String?,
-    city: json['city'] as String?,
-    timezone: json['timezone'] as String?,
-  ), json);
+  factory WebSearchLocation.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebSearchLocation(
+            country: json['country'] as String?,
+            region: json['region'] as String?,
+            city: json['city'] as String?,
+            timezone: json['timezone'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (country case final value?) 'country': value,
-    if (region case final value?) 'region': value,
-    if (city case final value?) 'city': value,
-    if (timezone case final value?) 'timezone': value,
-  };
+        if (country case final value?) 'country': value,
+        if (region case final value?) 'region': value,
+        if (city case final value?) 'city': value,
+        if (timezone case final value?) 'timezone': value,
+      };
 }

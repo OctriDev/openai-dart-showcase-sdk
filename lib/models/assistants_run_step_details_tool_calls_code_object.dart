@@ -8,11 +8,14 @@ part of 'assistants_run.dart';
 class RunStepDetailsToolCallsCodeObjectCodeInterpreter implements SdkJsonModel {
   /// The input to the Code Interpreter tool call.
   final String input;
+
   /// The outputs from the Code Interpreter tool call. Code Interpreter can output one or more items, including text
   /// (`logs`) or images (`image`). Each of these are represented by a different object type.
-  final List<RunStepDetailsToolCallsCodeObjectCodeInterpreterOutputsItem> outputs;
+  final List<RunStepDetailsToolCallsCodeObjectCodeInterpreterOutputsItem>
+      outputs;
 
-  const RunStepDetailsToolCallsCodeObjectCodeInterpreter({required this.input, required this.outputs});
+  const RunStepDetailsToolCallsCodeObjectCodeInterpreter(
+      {required this.input, required this.outputs});
 
   RunStepDetailsToolCallsCodeObjectCodeInterpreter Function({
     String input,
@@ -22,42 +25,56 @@ class RunStepDetailsToolCallsCodeObjectCodeInterpreter implements SdkJsonModel {
   RunStepDetailsToolCallsCodeObjectCodeInterpreter _copyWith({
     Object? input = sdkOmittedValue,
     Object? outputs = sdkOmittedValue,
-  }) => RunStepDetailsToolCallsCodeObjectCodeInterpreter(
-    input: identical(input, sdkOmittedValue) ? this.input : input as String,
-    outputs: identical(
-      outputs,
-      sdkOmittedValue,
-    ) ? this.outputs : outputs as List<RunStepDetailsToolCallsCodeObjectCodeInterpreterOutputsItem>,
-  );
+  }) =>
+      RunStepDetailsToolCallsCodeObjectCodeInterpreter(
+        input: identical(input, sdkOmittedValue) ? this.input : input as String,
+        outputs: identical(
+          outputs,
+          sdkOmittedValue,
+        )
+            ? this.outputs
+            : outputs as List<
+                RunStepDetailsToolCallsCodeObjectCodeInterpreterOutputsItem>,
+      );
 
-  factory RunStepDetailsToolCallsCodeObjectCodeInterpreter.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RunStepDetailsToolCallsCodeObjectCodeInterpreter(
-    input: sdkRequired<String>(json['input'] as String?, 'input'),
-    outputs: sdkRequired<List<RunStepDetailsToolCallsCodeObjectCodeInterpreterOutputsItem>>(
-      (json['outputs'] as List?)?.map(
-        (e) => RunStepDetailsToolCallsCodeObjectCodeInterpreterOutputsItem.fromJson(e)
-      ).toList(),
-      'outputs',
-    ),
-  ), json);
+  factory RunStepDetailsToolCallsCodeObjectCodeInterpreter.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RunStepDetailsToolCallsCodeObjectCodeInterpreter(
+            input: sdkRequired<String>(json['input'] as String?, 'input'),
+            outputs: sdkRequired<
+                List<
+                    RunStepDetailsToolCallsCodeObjectCodeInterpreterOutputsItem>>(
+              (json['outputs'] as List?)
+                  ?.map((e) =>
+                      RunStepDetailsToolCallsCodeObjectCodeInterpreterOutputsItem
+                          .fromJson(e))
+                  .toList(),
+              'outputs',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'input': input,
-    'outputs': outputs.map((item) => item.toJson()).toList(),
-  };
+        'input': input,
+        'outputs': outputs.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// Details of the Code Interpreter tool call the run step was involved in.
 class RunStepDetailsToolCallsCodeObject implements SdkJsonModel {
   /// The ID of the tool call.
   final String id;
+
   /// The type of tool call. This is always going to be `code_interpreter` for this type of tool call.
   final RunStepDetailsToolCallsCodeObjectType type;
+
   /// The Code Interpreter tool call definition.
   final RunStepDetailsToolCallsCodeObjectCodeInterpreter codeInterpreter;
 
-  const RunStepDetailsToolCallsCodeObject({required this.id, required this.type, required this.codeInterpreter});
+  const RunStepDetailsToolCallsCodeObject(
+      {required this.id, required this.type, required this.codeInterpreter});
 
   RunStepDetailsToolCallsCodeObject Function({
     String id,
@@ -69,34 +86,48 @@ class RunStepDetailsToolCallsCodeObject implements SdkJsonModel {
     Object? id = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? codeInterpreter = sdkOmittedValue,
-  }) => RunStepDetailsToolCallsCodeObject(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RunStepDetailsToolCallsCodeObjectType,
-    codeInterpreter: identical(
-      codeInterpreter,
-      sdkOmittedValue,
-    ) ? this.codeInterpreter : codeInterpreter as RunStepDetailsToolCallsCodeObjectCodeInterpreter,
-  );
+  }) =>
+      RunStepDetailsToolCallsCodeObject(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RunStepDetailsToolCallsCodeObjectType,
+        codeInterpreter: identical(
+          codeInterpreter,
+          sdkOmittedValue,
+        )
+            ? this.codeInterpreter
+            : codeInterpreter
+                as RunStepDetailsToolCallsCodeObjectCodeInterpreter,
+      );
 
-  factory RunStepDetailsToolCallsCodeObject.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RunStepDetailsToolCallsCodeObject(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    type: sdkRequired<RunStepDetailsToolCallsCodeObjectType>(
-      json['type'] != null ? RunStepDetailsToolCallsCodeObjectType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    codeInterpreter: sdkRequired<RunStepDetailsToolCallsCodeObjectCodeInterpreter>(
-      json['code_interpreter'] != null ? RunStepDetailsToolCallsCodeObjectCodeInterpreter.fromJson(
-        json['code_interpreter'] as Map<String, dynamic>
-      ) : null,
-      'code_interpreter',
-    ),
-  ), json);
+  factory RunStepDetailsToolCallsCodeObject.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RunStepDetailsToolCallsCodeObject(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            type: sdkRequired<RunStepDetailsToolCallsCodeObjectType>(
+              json['type'] != null
+                  ? RunStepDetailsToolCallsCodeObjectType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            codeInterpreter:
+                sdkRequired<RunStepDetailsToolCallsCodeObjectCodeInterpreter>(
+              json['code_interpreter'] != null
+                  ? RunStepDetailsToolCallsCodeObjectCodeInterpreter.fromJson(
+                      json['code_interpreter'] as Map<String, dynamic>)
+                  : null,
+              'code_interpreter',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'type': type.toJson(),
-    'code_interpreter': codeInterpreter.toJson(),
-  };
+        'id': id,
+        'type': type.toJson(),
+        'code_interpreter': codeInterpreter.toJson(),
+      };
 }

@@ -10,37 +10,45 @@ sealed class LiveInitialItem extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = LiveInitialDeveloperMessageItemParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return LiveInitialItemDeveloperMessageParam(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return LiveInitialItemDeveloperMessageParam(value);
+        }
       } catch (_) {}
       try {
         final value = LiveInitialUserMessageItemParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return LiveInitialItemUserMessageParam(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return LiveInitialItemUserMessageParam(value);
+        }
       } catch (_) {}
       try {
         final value = LiveInitialAssistantMessageItemParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return LiveInitialItemAssistantMessageParam(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return LiveInitialItemAssistantMessageParam(value);
+        }
       } catch (_) {}
     }
     try {
       return LiveInitialItemDeveloperMessageParam(
-        LiveInitialDeveloperMessageItemParam.fromJson(json as Map<String, dynamic>)
-      );
+          LiveInitialDeveloperMessageItemParam.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return LiveInitialItemUserMessageParam(LiveInitialUserMessageItemParam.fromJson(json as Map<String, dynamic>));
+      return LiveInitialItemUserMessageParam(
+          LiveInitialUserMessageItemParam.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return LiveInitialItemAssistantMessageParam(
-        LiveInitialAssistantMessageItemParam.fromJson(json as Map<String, dynamic>)
-      );
+          LiveInitialAssistantMessageItemParam.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["role"] is String && !const {
-        "developer",
-        "user",
-        "assistant",
-      }.contains(json["role"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["role"] is String &&
+        !const {
+          "developer",
+          "user",
+          "assistant",
+        }.contains(json["role"])) {
       return UnknownLiveInitialItem(json);
     }
     throw FormatException("No variant matched for LiveInitialItem");
@@ -50,25 +58,30 @@ sealed class LiveInitialItem extends SdkUnion {
 final class LiveInitialItemDeveloperMessageParam extends LiveInitialItem {
   final LiveInitialDeveloperMessageItemParam value;
   const LiveInitialItemDeveloperMessageParam(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class LiveInitialItemUserMessageParam extends LiveInitialItem {
   final LiveInitialUserMessageItemParam value;
   const LiveInitialItemUserMessageParam(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class LiveInitialItemAssistantMessageParam extends LiveInitialItem {
   final LiveInitialAssistantMessageItemParam value;
   const LiveInitialItemAssistantMessageParam(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [LiveInitialItem] whose `role` names no branch this SDK knows, kept as received.
 final class UnknownLiveInitialItem extends LiveInitialItem {
   final Map<String, dynamic> raw;
   const UnknownLiveInitialItem(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

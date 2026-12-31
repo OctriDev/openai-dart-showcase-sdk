@@ -8,14 +8,19 @@ part of 'responses_response_reasoning.dart';
 class ResponseReasoningTextDoneEvent implements SdkJsonModel {
   /// The type of the event. Always `response.reasoning_text.done`.
   final ResponseReasoningTextDoneEventType type;
+
   /// The ID of the item this reasoning text is associated with.
   final String itemId;
+
   /// The index of the output item this reasoning text is associated with.
   final int outputIndex;
+
   /// The index of the reasoning content part.
   final int contentIndex;
+
   /// The full text of the completed reasoning content.
   final String text;
+
   /// The sequence number of this event.
   final int sequenceNumber;
 
@@ -44,35 +49,53 @@ class ResponseReasoningTextDoneEvent implements SdkJsonModel {
     Object? contentIndex = sdkOmittedValue,
     Object? text = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
-  }) => ResponseReasoningTextDoneEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseReasoningTextDoneEventType,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    contentIndex: identical(contentIndex, sdkOmittedValue) ? this.contentIndex : contentIndex as int,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-  );
+  }) =>
+      ResponseReasoningTextDoneEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseReasoningTextDoneEventType,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        contentIndex: identical(contentIndex, sdkOmittedValue)
+            ? this.contentIndex
+            : contentIndex as int,
+        text: identical(text, sdkOmittedValue) ? this.text : text as String,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+      );
 
   factory ResponseReasoningTextDoneEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponseReasoningTextDoneEvent(
-    type: sdkRequired<ResponseReasoningTextDoneEventType>(
-      json['type'] != null ? ResponseReasoningTextDoneEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    contentIndex: sdkRequired<int>((json['content_index'] as num?)?.toInt(), 'content_index'),
-    text: sdkRequired<String>(json['text'] as String?, 'text'),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-  ), json);
+      sdkKeepRawJson(
+          ResponseReasoningTextDoneEvent(
+            type: sdkRequired<ResponseReasoningTextDoneEventType>(
+              json['type'] != null
+                  ? ResponseReasoningTextDoneEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            contentIndex: sdkRequired<int>(
+                (json['content_index'] as num?)?.toInt(), 'content_index'),
+            text: sdkRequired<String>(json['text'] as String?, 'text'),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'item_id': itemId,
-    'output_index': outputIndex,
-    'content_index': contentIndex,
-    'text': text,
-    'sequence_number': sequenceNumber,
-  };
+        'type': type.toJson(),
+        'item_id': itemId,
+        'output_index': outputIndex,
+        'content_index': contentIndex,
+        'text': text,
+        'sequence_number': sequenceNumber,
+      };
 }

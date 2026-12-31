@@ -12,12 +12,16 @@ part of 'realtime_realtime_server_event.dart';
 class RealtimeServerEventConversationItemTruncated implements SdkJsonModel {
   /// The unique ID of the server event.
   final String eventId;
+
   /// The event type, must be `conversation.item.truncated`.
   final RealtimeServerEventConversationItemTruncatedType type;
+
   /// The ID of the assistant message item that was truncated.
   final String itemId;
+
   /// The index of the content part that was truncated.
   final int contentIndex;
+
   /// The duration up to which the audio was truncated, in milliseconds.
   final int audioEndMs;
 
@@ -43,32 +47,51 @@ class RealtimeServerEventConversationItemTruncated implements SdkJsonModel {
     Object? itemId = sdkOmittedValue,
     Object? contentIndex = sdkOmittedValue,
     Object? audioEndMs = sdkOmittedValue,
-  }) => RealtimeServerEventConversationItemTruncated(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RealtimeServerEventConversationItemTruncatedType,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    contentIndex: identical(contentIndex, sdkOmittedValue) ? this.contentIndex : contentIndex as int,
-    audioEndMs: identical(audioEndMs, sdkOmittedValue) ? this.audioEndMs : audioEndMs as int,
-  );
+  }) =>
+      RealtimeServerEventConversationItemTruncated(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RealtimeServerEventConversationItemTruncatedType,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        contentIndex: identical(contentIndex, sdkOmittedValue)
+            ? this.contentIndex
+            : contentIndex as int,
+        audioEndMs: identical(audioEndMs, sdkOmittedValue)
+            ? this.audioEndMs
+            : audioEndMs as int,
+      );
 
-  factory RealtimeServerEventConversationItemTruncated.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeServerEventConversationItemTruncated(
-    eventId: sdkRequired<String>(json['event_id'] as String?, 'event_id'),
-    type: sdkRequired<RealtimeServerEventConversationItemTruncatedType>(
-      json['type'] != null ? RealtimeServerEventConversationItemTruncatedType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    contentIndex: sdkRequired<int>((json['content_index'] as num?)?.toInt(), 'content_index'),
-    audioEndMs: sdkRequired<int>((json['audio_end_ms'] as num?)?.toInt(), 'audio_end_ms'),
-  ), json);
+  factory RealtimeServerEventConversationItemTruncated.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeServerEventConversationItemTruncated(
+            eventId:
+                sdkRequired<String>(json['event_id'] as String?, 'event_id'),
+            type: sdkRequired<RealtimeServerEventConversationItemTruncatedType>(
+              json['type'] != null
+                  ? RealtimeServerEventConversationItemTruncatedType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            contentIndex: sdkRequired<int>(
+                (json['content_index'] as num?)?.toInt(), 'content_index'),
+            audioEndMs: sdkRequired<int>(
+                (json['audio_end_ms'] as num?)?.toInt(), 'audio_end_ms'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event_id': eventId,
-    'type': type.toJson(),
-    'item_id': itemId,
-    'content_index': contentIndex,
-    'audio_end_ms': audioEndMs,
-  };
+        'event_id': eventId,
+        'type': type.toJson(),
+        'item_id': itemId,
+        'content_index': contentIndex,
+        'audio_end_ms': audioEndMs,
+      };
 }

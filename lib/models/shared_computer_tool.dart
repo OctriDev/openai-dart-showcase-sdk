@@ -15,18 +15,24 @@ class ComputerTool implements SdkJsonModel {
   ComputerTool Function({ComputerToolType type}) get copyWith => _copyWith;
 
   ComputerTool _copyWith({Object? type = sdkOmittedValue}) => ComputerTool(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ComputerToolType,
-  );
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ComputerToolType,
+      );
 
-  factory ComputerTool.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ComputerTool(
-    type: sdkRequired<ComputerToolType>(
-      json['type'] != null ? ComputerToolType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory ComputerTool.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ComputerTool(
+        type: sdkRequired<ComputerToolType>(
+          json['type'] != null
+              ? ComputerToolType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

@@ -5,7 +5,9 @@ part of '../open_ai.dart';
 
 class GroupOrganizationRoleAssignmentsNamespace {
   final ClientConfig _config;
-  GroupOrganizationRoleAssignmentsNamespace(ClientConfig config) : _config = config;
+  GroupOrganizationRoleAssignmentsNamespace(ClientConfig config)
+      : _config = config;
+
   /// Lists the organization roles assigned to a group within the organization.
   Future<RoleListResource> listGroupRoleAssignments(
       {required String groupId,
@@ -31,7 +33,8 @@ class GroupOrganizationRoleAssignmentsNamespace {
     ListGroupRoleAssignmentsOrder? order,
     RequestOptions? requestOptions,
   }) async* {
-    yield* group_organization_role_assignments_methods.listGroupRoleAssignmentsPaginated(
+    yield* group_organization_role_assignments_methods
+        .listGroupRoleAssignmentsPaginated(
       _config,
       groupId: groupId,
       limit: limit,
@@ -79,5 +82,4 @@ class GroupOrganizationRoleAssignmentsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

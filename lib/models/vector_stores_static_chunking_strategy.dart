@@ -9,36 +9,52 @@ class StaticChunkingStrategy implements SdkJsonModel {
   /// The maximum number of tokens in each chunk. The default value is `800`. The minimum value is `100` and the maximum
   /// value is `4096`.
   final int maxChunkSizeTokens;
+
   /// The number of tokens that overlap between chunks. The default value is `400`.
   /// Note that the overlap must not exceed half of `max_chunk_size_tokens`.
   final int chunkOverlapTokens;
 
-  const StaticChunkingStrategy({required this.maxChunkSizeTokens, required this.chunkOverlapTokens});
+  const StaticChunkingStrategy(
+      {required this.maxChunkSizeTokens, required this.chunkOverlapTokens});
 
-  StaticChunkingStrategy Function({int maxChunkSizeTokens, int chunkOverlapTokens}) get copyWith => _copyWith;
+  StaticChunkingStrategy Function(
+      {int maxChunkSizeTokens,
+      int chunkOverlapTokens}) get copyWith => _copyWith;
 
   StaticChunkingStrategy _copyWith({
     Object? maxChunkSizeTokens = sdkOmittedValue,
     Object? chunkOverlapTokens = sdkOmittedValue,
-  }) => StaticChunkingStrategy(
-    maxChunkSizeTokens: identical(
-      maxChunkSizeTokens,
-      sdkOmittedValue,
-    ) ? this.maxChunkSizeTokens : maxChunkSizeTokens as int,
-    chunkOverlapTokens: identical(
-      chunkOverlapTokens,
-      sdkOmittedValue,
-    ) ? this.chunkOverlapTokens : chunkOverlapTokens as int,
-  );
+  }) =>
+      StaticChunkingStrategy(
+        maxChunkSizeTokens: identical(
+          maxChunkSizeTokens,
+          sdkOmittedValue,
+        )
+            ? this.maxChunkSizeTokens
+            : maxChunkSizeTokens as int,
+        chunkOverlapTokens: identical(
+          chunkOverlapTokens,
+          sdkOmittedValue,
+        )
+            ? this.chunkOverlapTokens
+            : chunkOverlapTokens as int,
+      );
 
-  factory StaticChunkingStrategy.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(StaticChunkingStrategy(
-    maxChunkSizeTokens: sdkRequired<int>((json['max_chunk_size_tokens'] as num?)?.toInt(), 'max_chunk_size_tokens'),
-    chunkOverlapTokens: sdkRequired<int>((json['chunk_overlap_tokens'] as num?)?.toInt(), 'chunk_overlap_tokens'),
-  ), json);
+  factory StaticChunkingStrategy.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          StaticChunkingStrategy(
+            maxChunkSizeTokens: sdkRequired<int>(
+                (json['max_chunk_size_tokens'] as num?)?.toInt(),
+                'max_chunk_size_tokens'),
+            chunkOverlapTokens: sdkRequired<int>(
+                (json['chunk_overlap_tokens'] as num?)?.toInt(),
+                'chunk_overlap_tokens'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'max_chunk_size_tokens': maxChunkSizeTokens,
-    'chunk_overlap_tokens': chunkOverlapTokens,
-  };
+        'max_chunk_size_tokens': maxChunkSizeTokens,
+        'chunk_overlap_tokens': chunkOverlapTokens,
+      };
 }

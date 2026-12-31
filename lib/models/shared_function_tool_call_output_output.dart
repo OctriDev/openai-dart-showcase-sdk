@@ -7,24 +7,31 @@ part of 'shared_function.dart';
 sealed class FunctionToolCallOutputOutput extends SdkUnion {
   const FunctionToolCallOutputOutput();
   factory FunctionToolCallOutputOutput.fromJson(Object? json) {
-    if (json is String) { return FunctionToolCallOutputOutputString(json); }
-    if (json is List) {
-      return FunctionToolCallOutputOutputList(
-        json.map((item) => FunctionAndCustomToolCallOutput.fromJson(item)).toList()
-      );
+    if (json is String) {
+      return FunctionToolCallOutputOutputString(json);
     }
-    throw FormatException("No variant matched for FunctionToolCallOutputOutput");
+    if (json is List) {
+      return FunctionToolCallOutputOutputList(json
+          .map((item) => FunctionAndCustomToolCallOutput.fromJson(item))
+          .toList());
+    }
+    throw FormatException(
+        "No variant matched for FunctionToolCallOutputOutput");
   }
 }
 
-final class FunctionToolCallOutputOutputString extends FunctionToolCallOutputOutput {
+final class FunctionToolCallOutputOutputString
+    extends FunctionToolCallOutputOutput {
   final String value;
   const FunctionToolCallOutputOutputString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class FunctionToolCallOutputOutputList extends FunctionToolCallOutputOutput {
+final class FunctionToolCallOutputOutputList
+    extends FunctionToolCallOutputOutput {
   final List<FunctionAndCustomToolCallOutput> value;
   const FunctionToolCallOutputOutputList(this.value);
-  @override Object? toJson() => value.map((item) => item.toJson()).toList();
+  @override
+  Object? toJson() => value.map((item) => item.toJson()).toList();
 }

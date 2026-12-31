@@ -8,12 +8,16 @@ part of 'vector_stores.dart';
 class VectorStoreFileBatchObjectFileCounts implements SdkJsonModel {
   /// The number of files that are currently being processed.
   final int inProgress;
+
   /// The number of files that have been processed.
   final int completed;
+
   /// The number of files that have failed to process.
   final int failed;
+
   /// The number of files that where cancelled.
   final int cancelled;
+
   /// The total number of files.
   final int total;
 
@@ -39,47 +43,67 @@ class VectorStoreFileBatchObjectFileCounts implements SdkJsonModel {
     Object? failed = sdkOmittedValue,
     Object? cancelled = sdkOmittedValue,
     Object? total = sdkOmittedValue,
-  }) => VectorStoreFileBatchObjectFileCounts(
-    inProgress: identical(inProgress, sdkOmittedValue) ? this.inProgress : inProgress as int,
-    completed: identical(completed, sdkOmittedValue) ? this.completed : completed as int,
-    failed: identical(failed, sdkOmittedValue) ? this.failed : failed as int,
-    cancelled: identical(cancelled, sdkOmittedValue) ? this.cancelled : cancelled as int,
-    total: identical(total, sdkOmittedValue) ? this.total : total as int,
-  );
+  }) =>
+      VectorStoreFileBatchObjectFileCounts(
+        inProgress: identical(inProgress, sdkOmittedValue)
+            ? this.inProgress
+            : inProgress as int,
+        completed: identical(completed, sdkOmittedValue)
+            ? this.completed
+            : completed as int,
+        failed:
+            identical(failed, sdkOmittedValue) ? this.failed : failed as int,
+        cancelled: identical(cancelled, sdkOmittedValue)
+            ? this.cancelled
+            : cancelled as int,
+        total: identical(total, sdkOmittedValue) ? this.total : total as int,
+      );
 
-  factory VectorStoreFileBatchObjectFileCounts.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(VectorStoreFileBatchObjectFileCounts(
-    inProgress: sdkRequired<int>((json['in_progress'] as num?)?.toInt(), 'in_progress'),
-    completed: sdkRequired<int>((json['completed'] as num?)?.toInt(), 'completed'),
-    failed: sdkRequired<int>((json['failed'] as num?)?.toInt(), 'failed'),
-    cancelled: sdkRequired<int>((json['cancelled'] as num?)?.toInt(), 'cancelled'),
-    total: sdkRequired<int>((json['total'] as num?)?.toInt(), 'total'),
-  ), json);
+  factory VectorStoreFileBatchObjectFileCounts.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          VectorStoreFileBatchObjectFileCounts(
+            inProgress: sdkRequired<int>(
+                (json['in_progress'] as num?)?.toInt(), 'in_progress'),
+            completed: sdkRequired<int>(
+                (json['completed'] as num?)?.toInt(), 'completed'),
+            failed:
+                sdkRequired<int>((json['failed'] as num?)?.toInt(), 'failed'),
+            cancelled: sdkRequired<int>(
+                (json['cancelled'] as num?)?.toInt(), 'cancelled'),
+            total: sdkRequired<int>((json['total'] as num?)?.toInt(), 'total'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'in_progress': inProgress,
-    'completed': completed,
-    'failed': failed,
-    'cancelled': cancelled,
-    'total': total,
-  };
+        'in_progress': inProgress,
+        'completed': completed,
+        'failed': failed,
+        'cancelled': cancelled,
+        'total': total,
+      };
 }
 
 /// A batch of files attached to a vector store.
 class VectorStoreFileBatchObject implements SdkJsonModel {
   /// The identifier, which can be referenced in API endpoints.
   final String id;
+
   /// The object type, which is always `vector_store.file_batch`.
   final VectorStoreFileBatchObjectObject object;
+
   /// The Unix timestamp (in seconds) for when the vector store files batch was created.
   final int createdAt;
+
   /// The ID of the [vector store](https://developers.openai.com/api/reference/resources/vector_stores) that the
   /// [File](https://developers.openai.com/api/reference/resources/files) is attached to.
   final String vectorStoreId;
+
   /// The status of the vector store files batch, which can be either `in_progress`, `completed`, `cancelled` or
   /// `failed`.
   final VectorStoreFileBatchObjectStatus status;
+
   /// Required object value serialized in the `file_counts` wire field.
   final VectorStoreFileBatchObjectFileCounts fileCounts;
 
@@ -108,45 +132,68 @@ class VectorStoreFileBatchObject implements SdkJsonModel {
     Object? vectorStoreId = sdkOmittedValue,
     Object? status = sdkOmittedValue,
     Object? fileCounts = sdkOmittedValue,
-  }) => VectorStoreFileBatchObject(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    object: identical(object, sdkOmittedValue) ? this.object : object as VectorStoreFileBatchObjectObject,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int,
-    vectorStoreId: identical(vectorStoreId, sdkOmittedValue) ? this.vectorStoreId : vectorStoreId as String,
-    status: identical(status, sdkOmittedValue) ? this.status : status as VectorStoreFileBatchObjectStatus,
-    fileCounts: identical(
-      fileCounts,
-      sdkOmittedValue,
-    ) ? this.fileCounts : fileCounts as VectorStoreFileBatchObjectFileCounts,
-  );
+  }) =>
+      VectorStoreFileBatchObject(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as VectorStoreFileBatchObjectObject,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int,
+        vectorStoreId: identical(vectorStoreId, sdkOmittedValue)
+            ? this.vectorStoreId
+            : vectorStoreId as String,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as VectorStoreFileBatchObjectStatus,
+        fileCounts: identical(
+          fileCounts,
+          sdkOmittedValue,
+        )
+            ? this.fileCounts
+            : fileCounts as VectorStoreFileBatchObjectFileCounts,
+      );
 
-  factory VectorStoreFileBatchObject.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(VectorStoreFileBatchObject(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    object: sdkRequired<VectorStoreFileBatchObjectObject>(
-      json['object'] != null ? VectorStoreFileBatchObjectObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    createdAt: sdkRequired<int>((json['created_at'] as num?)?.toInt(), 'created_at'),
-    vectorStoreId: sdkRequired<String>(json['vector_store_id'] as String?, 'vector_store_id'),
-    status: sdkRequired<VectorStoreFileBatchObjectStatus>(
-      json['status'] != null ? VectorStoreFileBatchObjectStatus.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    fileCounts: sdkRequired<VectorStoreFileBatchObjectFileCounts>(
-      json['file_counts'] != null ? VectorStoreFileBatchObjectFileCounts.fromJson(
-        json['file_counts'] as Map<String, dynamic>
-      ) : null,
-      'file_counts',
-    ),
-  ), json);
+  factory VectorStoreFileBatchObject.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          VectorStoreFileBatchObject(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            object: sdkRequired<VectorStoreFileBatchObjectObject>(
+              json['object'] != null
+                  ? VectorStoreFileBatchObjectObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            createdAt: sdkRequired<int>(
+                (json['created_at'] as num?)?.toInt(), 'created_at'),
+            vectorStoreId: sdkRequired<String>(
+                json['vector_store_id'] as String?, 'vector_store_id'),
+            status: sdkRequired<VectorStoreFileBatchObjectStatus>(
+              json['status'] != null
+                  ? VectorStoreFileBatchObjectStatus.fromJson(
+                      json['status'] as String)
+                  : null,
+              'status',
+            ),
+            fileCounts: sdkRequired<VectorStoreFileBatchObjectFileCounts>(
+              json['file_counts'] != null
+                  ? VectorStoreFileBatchObjectFileCounts.fromJson(
+                      json['file_counts'] as Map<String, dynamic>)
+                  : null,
+              'file_counts',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'object': object.toJson(),
-    'created_at': createdAt,
-    'vector_store_id': vectorStoreId,
-    'status': status.toJson(),
-    'file_counts': fileCounts.toJson(),
-  };
+        'id': id,
+        'object': object.toJson(),
+        'created_at': createdAt,
+        'vector_store_id': vectorStoreId,
+        'status': status.toJson(),
+        'file_counts': fileCounts.toJson(),
+      };
 }

@@ -9,41 +9,57 @@ part of 'responses_beta_prompt.dart';
 class BetaPrompt implements SdkJsonModel {
   /// The unique identifier of the prompt template to use.
   final String id;
+
   /// Optional `string` value serialized in the `version` wire field.
   final String? version;
+
   /// Optional map of values to substitute in for variables in your
   /// prompt. The substitution values can either be strings, or other
   /// Response input types like images or files.
   final Map<String, dynamic>? variables;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const BetaPrompt({required this.id, this.version, this.variables, this.clear = const {}});
+  const BetaPrompt(
+      {required this.id, this.version, this.variables, this.clear = const {}});
 
-  BetaPrompt Function({String id, String? version, Map<String, dynamic>? variables}) get copyWith => _copyWith;
+  BetaPrompt Function(
+      {String id,
+      String? version,
+      Map<String, dynamic>? variables}) get copyWith => _copyWith;
 
   BetaPrompt _copyWith({
     Object? id = sdkOmittedValue,
     Object? version = sdkOmittedValue,
     Object? variables = sdkOmittedValue,
-  }) => BetaPrompt(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    version: identical(version, sdkOmittedValue) ? this.version : version as String?,
-    variables: identical(variables, sdkOmittedValue) ? this.variables : variables as Map<String, dynamic>?,
-    clear: clear,
-  );
+  }) =>
+      BetaPrompt(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        version: identical(version, sdkOmittedValue)
+            ? this.version
+            : version as String?,
+        variables: identical(variables, sdkOmittedValue)
+            ? this.variables
+            : variables as Map<String, dynamic>?,
+        clear: clear,
+      );
 
-  factory BetaPrompt.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaPrompt(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    version: json['version'] as String?,
-    variables: json['variables'] == null ? null : json['variables'] as Map<String, dynamic>,
-  ), json);
+  factory BetaPrompt.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      BetaPrompt(
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        version: json['version'] as String?,
+        variables: json['variables'] == null
+            ? null
+            : json['variables'] as Map<String, dynamic>,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'version', 'variables'}),
-    'id': id,
-    if (version case final value?) 'version': value,
-    if (variables case final value?) 'variables': value,
-  };
+        ...sdkClearedFields(clear, const {'version', 'variables'}),
+        'id': id,
+        if (version case final value?) 'version': value,
+        if (variables case final value?) 'variables': value,
+      };
 }

@@ -8,10 +8,12 @@ part of 'agents_agent.dart';
 class AgentToolConfigParamComputerUse implements SdkJsonModel {
   /// The type of the object. Always `computer_use`.
   final AgentToolConfigParamComputerUseType type;
+
   /// Whether computer tool outputs include screenshots. Defaults to `false`.
   final bool? includeScreenshots;
 
-  const AgentToolConfigParamComputerUse({required this.type, this.includeScreenshots});
+  const AgentToolConfigParamComputerUse(
+      {required this.type, this.includeScreenshots});
 
   AgentToolConfigParamComputerUse Function({
     AgentToolConfigParamComputerUseType type,
@@ -21,26 +23,36 @@ class AgentToolConfigParamComputerUse implements SdkJsonModel {
   AgentToolConfigParamComputerUse _copyWith({
     Object? type = sdkOmittedValue,
     Object? includeScreenshots = sdkOmittedValue,
-  }) => AgentToolConfigParamComputerUse(
-    type: identical(type, sdkOmittedValue) ? this.type : type as AgentToolConfigParamComputerUseType,
-    includeScreenshots: identical(
-      includeScreenshots,
-      sdkOmittedValue,
-    ) ? this.includeScreenshots : includeScreenshots as bool?,
-  );
+  }) =>
+      AgentToolConfigParamComputerUse(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as AgentToolConfigParamComputerUseType,
+        includeScreenshots: identical(
+          includeScreenshots,
+          sdkOmittedValue,
+        )
+            ? this.includeScreenshots
+            : includeScreenshots as bool?,
+      );
 
   factory AgentToolConfigParamComputerUse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentToolConfigParamComputerUse(
-    type: sdkRequired<AgentToolConfigParamComputerUseType>(
-      json['type'] != null ? AgentToolConfigParamComputerUseType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    includeScreenshots: json['include_screenshots'] as bool?,
-  ), json);
+      sdkKeepRawJson(
+          AgentToolConfigParamComputerUse(
+            type: sdkRequired<AgentToolConfigParamComputerUseType>(
+              json['type'] != null
+                  ? AgentToolConfigParamComputerUseType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            includeScreenshots: json['include_screenshots'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (includeScreenshots case final value?) 'include_screenshots': value,
-  };
+        'type': type.toJson(),
+        if (includeScreenshots case final value?) 'include_screenshots': value,
+      };
 }

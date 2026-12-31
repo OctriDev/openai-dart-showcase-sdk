@@ -7,8 +7,12 @@ part of 'beta.dart';
 sealed class BetaContent extends SdkUnion {
   const BetaContent();
   factory BetaContent.fromJson(Object? json) {
-    try { return BetaContentInput(BetaInputContent.fromJson(json)); } catch (_) {}
-    try { return BetaContentOutput(BetaOutputContent.fromJson(json)); } catch (_) {}
+    try {
+      return BetaContentInput(BetaInputContent.fromJson(json));
+    } catch (_) {}
+    try {
+      return BetaContentOutput(BetaOutputContent.fromJson(json));
+    } catch (_) {}
     throw FormatException("No variant matched for BetaContent");
   }
 }
@@ -16,27 +20,34 @@ sealed class BetaContent extends SdkUnion {
 final class BetaContentInput extends BetaContent {
   final BetaInputContent value;
   const BetaContentInput(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaContentOutput extends BetaContent {
   final BetaOutputContent value;
   const BetaContentOutput(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// An error payload that was emitted for a streaming error event.
 class BetaErrorPayload implements SdkJsonModel {
   /// The error type that was emitted.
   final String type;
+
   /// Required `string` value serialized in the `code` wire field.
   final String? code;
+
   /// The human-readable error message that was emitted.
   final String message;
+
   /// Required `string` value serialized in the `param` wire field.
   final String? param;
+
   /// The response headers that were emitted with the error, if any.
   final Map<String, String>? headers;
+
   /// Optional object value serialized in the `misalignment` wire field.
   final BetaMisalignmentErrorDetailsResource? misalignment;
 
@@ -65,111 +76,151 @@ class BetaErrorPayload implements SdkJsonModel {
     Object? param = sdkOmittedValue,
     Object? headers = sdkOmittedValue,
     Object? misalignment = sdkOmittedValue,
-  }) => BetaErrorPayload(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String,
-    code: identical(code, sdkOmittedValue) ? this.code : code as String?,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    param: identical(param, sdkOmittedValue) ? this.param : param as String?,
-    headers: identical(headers, sdkOmittedValue) ? this.headers : headers as Map<String, String>?,
-    misalignment: identical(
-      misalignment,
-      sdkOmittedValue,
-    ) ? this.misalignment : misalignment as BetaMisalignmentErrorDetailsResource?,
-  );
+  }) =>
+      BetaErrorPayload(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String,
+        code: identical(code, sdkOmittedValue) ? this.code : code as String?,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        param:
+            identical(param, sdkOmittedValue) ? this.param : param as String?,
+        headers: identical(headers, sdkOmittedValue)
+            ? this.headers
+            : headers as Map<String, String>?,
+        misalignment: identical(
+          misalignment,
+          sdkOmittedValue,
+        )
+            ? this.misalignment
+            : misalignment as BetaMisalignmentErrorDetailsResource?,
+      );
 
-  factory BetaErrorPayload.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaErrorPayload(
-    type: sdkRequired<String>(json['type'] as String?, 'type'),
-    code: json['code'] as String?,
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    param: json['param'] as String?,
-    headers: json['headers'] == null ? null : Map<String, dynamic>.from(json['headers'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-    misalignment: json['misalignment'] != null ? BetaMisalignmentErrorDetailsResource.fromJson(
-      json['misalignment'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory BetaErrorPayload.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaErrorPayload(
+            type: sdkRequired<String>(json['type'] as String?, 'type'),
+            code: json['code'] as String?,
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+            param: json['param'] as String?,
+            headers: json['headers'] == null
+                ? null
+                : Map<String, dynamic>.from(json['headers'] as Map)
+                    .map((key, value) => MapEntry(key, value as String)),
+            misalignment: json['misalignment'] != null
+                ? BetaMisalignmentErrorDetailsResource.fromJson(
+                    json['misalignment'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type,
-    'code': code,
-    'message': message,
-    'param': param,
-    if (headers case final value?) 'headers': value,
-    if (misalignment case final value?) 'misalignment': value.toJson(),
-  };
+        'type': type,
+        'code': code,
+        'message': message,
+        'param': param,
+        if (headers case final value?) 'headers': value,
+        if (misalignment case final value?) 'misalignment': value.toJson(),
+      };
 }
 
 /// Required object value serialized in the `input_audio` wire field.
 class BetaInputAudioInputAudio implements SdkJsonModel {
   /// Base64-encoded audio data.
   final String data;
+
   /// The format of the audio data. Currently supported formats are `mp3` and
   /// `wav`.
   final BetaInputAudioInputAudioFormat format;
 
   const BetaInputAudioInputAudio({required this.data, required this.format});
 
-  BetaInputAudioInputAudio Function({String data, BetaInputAudioInputAudioFormat format}) get copyWith => _copyWith;
+  BetaInputAudioInputAudio Function(
+      {String data,
+      BetaInputAudioInputAudioFormat format}) get copyWith => _copyWith;
 
   BetaInputAudioInputAudio _copyWith({
     Object? data = sdkOmittedValue,
     Object? format = sdkOmittedValue,
-  }) => BetaInputAudioInputAudio(
-    data: identical(data, sdkOmittedValue) ? this.data : data as String,
-    format: identical(format, sdkOmittedValue) ? this.format : format as BetaInputAudioInputAudioFormat,
-  );
+  }) =>
+      BetaInputAudioInputAudio(
+        data: identical(data, sdkOmittedValue) ? this.data : data as String,
+        format: identical(format, sdkOmittedValue)
+            ? this.format
+            : format as BetaInputAudioInputAudioFormat,
+      );
 
-  factory BetaInputAudioInputAudio.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaInputAudioInputAudio(
-    data: sdkRequired<String>(json['data'] as String?, 'data'),
-    format: sdkRequired<BetaInputAudioInputAudioFormat>(
-      json['format'] != null ? BetaInputAudioInputAudioFormat.fromJson(json['format'] as String) : null,
-      'format',
-    ),
-  ), json);
+  factory BetaInputAudioInputAudio.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaInputAudioInputAudio(
+            data: sdkRequired<String>(json['data'] as String?, 'data'),
+            format: sdkRequired<BetaInputAudioInputAudioFormat>(
+              json['format'] != null
+                  ? BetaInputAudioInputAudioFormat.fromJson(
+                      json['format'] as String)
+                  : null,
+              'format',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'data': data,
-    'format': format.toJson(),
-  };
+        'data': data,
+        'format': format.toJson(),
+      };
 }
 
 /// An audio input to the model.
 class BetaInputAudio implements SdkJsonModel {
   /// The type of the input item. Always `input_audio`.
   final BetaInputAudioType type;
+
   /// Required object value serialized in the `input_audio` wire field.
   final BetaInputAudioInputAudio inputAudio;
 
   const BetaInputAudio({required this.type, required this.inputAudio});
 
-  BetaInputAudio Function({BetaInputAudioType type, BetaInputAudioInputAudio inputAudio}) get copyWith => _copyWith;
+  BetaInputAudio Function(
+      {BetaInputAudioType type,
+      BetaInputAudioInputAudio inputAudio}) get copyWith => _copyWith;
 
-  BetaInputAudio _copyWith({Object? type = sdkOmittedValue, Object? inputAudio = sdkOmittedValue}) => BetaInputAudio(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaInputAudioType,
-    inputAudio: identical(inputAudio, sdkOmittedValue) ? this.inputAudio : inputAudio as BetaInputAudioInputAudio,
-  );
+  BetaInputAudio _copyWith(
+          {Object? type = sdkOmittedValue,
+          Object? inputAudio = sdkOmittedValue}) =>
+      BetaInputAudio(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaInputAudioType,
+        inputAudio: identical(inputAudio, sdkOmittedValue)
+            ? this.inputAudio
+            : inputAudio as BetaInputAudioInputAudio,
+      );
 
-  factory BetaInputAudio.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaInputAudio(
-    type: sdkRequired<BetaInputAudioType>(
-      json['type'] != null ? BetaInputAudioType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    inputAudio: sdkRequired<BetaInputAudioInputAudio>(
-      json['input_audio'] != null ? BetaInputAudioInputAudio.fromJson(
-        json['input_audio'] as Map<String, dynamic>
-      ) : null,
-      'input_audio',
-    ),
-  ), json);
+  factory BetaInputAudio.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      BetaInputAudio(
+        type: sdkRequired<BetaInputAudioType>(
+          json['type'] != null
+              ? BetaInputAudioType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+        inputAudio: sdkRequired<BetaInputAudioInputAudio>(
+          json['input_audio'] != null
+              ? BetaInputAudioInputAudio.fromJson(
+                  json['input_audio'] as Map<String, dynamic>)
+              : null,
+          'input_audio',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'input_audio': inputAudio.toJson(),
-  };
+        'type': type.toJson(),
+        'input_audio': inputAudio.toJson(),
+      };
 }
 
 // BetaModelIdsShared = String
@@ -178,38 +229,54 @@ class BetaInputAudio implements SdkJsonModel {
 class BetaOutputAudio implements SdkJsonModel {
   /// The type of the output audio. Always `output_audio`.
   final BetaOutputAudioType type;
+
   /// Base64-encoded audio data from the model.
   final String data;
+
   /// The transcript of the audio data from the model.
   final String transcript;
 
-  const BetaOutputAudio({required this.type, required this.data, required this.transcript});
+  const BetaOutputAudio(
+      {required this.type, required this.data, required this.transcript});
 
-  BetaOutputAudio Function({BetaOutputAudioType type, String data, String transcript}) get copyWith => _copyWith;
+  BetaOutputAudio Function(
+      {BetaOutputAudioType type,
+      String data,
+      String transcript}) get copyWith => _copyWith;
 
   BetaOutputAudio _copyWith({
     Object? type = sdkOmittedValue,
     Object? data = sdkOmittedValue,
     Object? transcript = sdkOmittedValue,
-  }) => BetaOutputAudio(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaOutputAudioType,
-    data: identical(data, sdkOmittedValue) ? this.data : data as String,
-    transcript: identical(transcript, sdkOmittedValue) ? this.transcript : transcript as String,
-  );
+  }) =>
+      BetaOutputAudio(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaOutputAudioType,
+        data: identical(data, sdkOmittedValue) ? this.data : data as String,
+        transcript: identical(transcript, sdkOmittedValue)
+            ? this.transcript
+            : transcript as String,
+      );
 
-  factory BetaOutputAudio.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaOutputAudio(
-    type: sdkRequired<BetaOutputAudioType>(
-      json['type'] != null ? BetaOutputAudioType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    data: sdkRequired<String>(json['data'] as String?, 'data'),
-    transcript: sdkRequired<String>(json['transcript'] as String?, 'transcript'),
-  ), json);
+  factory BetaOutputAudio.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      BetaOutputAudio(
+        type: sdkRequired<BetaOutputAudioType>(
+          json['type'] != null
+              ? BetaOutputAudioType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+        data: sdkRequired<String>(json['data'] as String?, 'data'),
+        transcript:
+            sdkRequired<String>(json['transcript'] as String?, 'transcript'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'data': data,
-    'transcript': transcript,
-  };
+        'type': type.toJson(),
+        'data': data,
+        'transcript': transcript,
+      };
 }

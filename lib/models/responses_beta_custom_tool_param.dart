@@ -9,18 +9,25 @@ part of 'responses_beta_custom.dart';
 class BetaCustomToolParam implements SdkJsonModel {
   /// The type of the custom tool. Always `custom`.
   final BetaCustomToolParamType type;
+
   /// The name of the custom tool, used to identify it in tool calls.
   final String name;
+
   /// Whether the tool response can be returned asynchronously versus immediately returned on next response creation.
   final bool? async_;
+
   /// Optional description of the custom tool, used to provide more context.
   final String? description;
+
   /// The input format for the custom tool. Default is unconstrained text.
   final BetaCustomToolParamFormat? format;
+
   /// Whether this tool should be deferred and discovered via tool search.
   final bool? deferLoading;
+
   /// The tool invocation context(s).
   final List<BetaCallableToolAllowedCaller>? allowedCallers;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -53,44 +60,65 @@ class BetaCustomToolParam implements SdkJsonModel {
     Object? format = sdkOmittedValue,
     Object? deferLoading = sdkOmittedValue,
     Object? allowedCallers = sdkOmittedValue,
-  }) => BetaCustomToolParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaCustomToolParamType,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    async_: identical(async_, sdkOmittedValue) ? this.async_ : async_ as bool?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    format: identical(format, sdkOmittedValue) ? this.format : format as BetaCustomToolParamFormat?,
-    deferLoading: identical(deferLoading, sdkOmittedValue) ? this.deferLoading : deferLoading as bool?,
-    allowedCallers: identical(
-      allowedCallers,
-      sdkOmittedValue,
-    ) ? this.allowedCallers : allowedCallers as List<BetaCallableToolAllowedCaller>?,
-    clear: clear,
-  );
+  }) =>
+      BetaCustomToolParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaCustomToolParamType,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        async_:
+            identical(async_, sdkOmittedValue) ? this.async_ : async_ as bool?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        format: identical(format, sdkOmittedValue)
+            ? this.format
+            : format as BetaCustomToolParamFormat?,
+        deferLoading: identical(deferLoading, sdkOmittedValue)
+            ? this.deferLoading
+            : deferLoading as bool?,
+        allowedCallers: identical(
+          allowedCallers,
+          sdkOmittedValue,
+        )
+            ? this.allowedCallers
+            : allowedCallers as List<BetaCallableToolAllowedCaller>?,
+        clear: clear,
+      );
 
-  factory BetaCustomToolParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaCustomToolParam(
-    type: sdkRequired<BetaCustomToolParamType>(
-      json['type'] != null ? BetaCustomToolParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    async_: json['async'] as bool?,
-    description: json['description'] as String?,
-    format: json['format'] != null ? BetaCustomToolParamFormat.fromJson(json['format']) : null,
-    deferLoading: json['defer_loading'] as bool?,
-    allowedCallers: (json['allowed_callers'] as List?)?.map(
-      (e) => BetaCallableToolAllowedCaller.fromJson(e as String)
-    ).toList(),
-  ), json);
+  factory BetaCustomToolParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaCustomToolParam(
+            type: sdkRequired<BetaCustomToolParamType>(
+              json['type'] != null
+                  ? BetaCustomToolParamType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            async_: json['async'] as bool?,
+            description: json['description'] as String?,
+            format: json['format'] != null
+                ? BetaCustomToolParamFormat.fromJson(json['format'])
+                : null,
+            deferLoading: json['defer_loading'] as bool?,
+            allowedCallers: (json['allowed_callers'] as List?)
+                ?.map(
+                    (e) => BetaCallableToolAllowedCaller.fromJson(e as String))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'allowed_callers'}),
-    'type': type.toJson(),
-    'name': name,
-    if (async_ case final value?) 'async': value,
-    if (description case final value?) 'description': value,
-    if (format case final value?) 'format': value.toJson(),
-    if (deferLoading case final value?) 'defer_loading': value,
-    if (allowedCallers case final value?) 'allowed_callers': value.map((item) => item.toJson()).toList(),
-  };
+        ...sdkClearedFields(clear, const {'allowed_callers'}),
+        'type': type.toJson(),
+        'name': name,
+        if (async_ case final value?) 'async': value,
+        if (description case final value?) 'description': value,
+        if (format case final value?) 'format': value.toJson(),
+        if (deferLoading case final value?) 'defer_loading': value,
+        if (allowedCallers case final value?)
+          'allowed_callers': value.map((item) => item.toJson()).toList(),
+      };
 }

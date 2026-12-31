@@ -8,16 +8,21 @@ part of 'realtime_realtime_conversation.dart';
 class RealtimeConversationItemMessageUserContentItem implements SdkJsonModel {
   /// The content type (`input_text`, `input_audio`, or `input_image`).
   final RealtimeConversationItemMessageUserContentItemType? type;
+
   /// The text content (for `input_text`).
   final String? text;
+
   /// Base64-encoded audio bytes (for `input_audio`), these will be parsed as the format specified in the session input
   /// audio type configuration. This defaults to PCM 16-bit 24kHz mono if not specified.
   final String? audio;
+
   /// Base64-encoded image bytes (for `input_image`) as a data URI. For example
   /// `data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAA...`. Supported formats are PNG and JPEG.
   final String? imageUrl;
+
   /// The detail level of the image (for `input_image`). `auto` will default to `high`.
   final RealtimeConversationItemMessageUserContentItemDetail? detail;
+
   /// Transcript of the audio (for `input_audio`). This is not sent to the model, but will be attached to the message
   /// item for reference.
   final String? transcript;
@@ -47,55 +52,75 @@ class RealtimeConversationItemMessageUserContentItem implements SdkJsonModel {
     Object? imageUrl = sdkOmittedValue,
     Object? detail = sdkOmittedValue,
     Object? transcript = sdkOmittedValue,
-  }) => RealtimeConversationItemMessageUserContentItem(
-    type: identical(type, sdkOmittedValue) ? this.type : type as RealtimeConversationItemMessageUserContentItemType?,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String?,
-    audio: identical(audio, sdkOmittedValue) ? this.audio : audio as String?,
-    imageUrl: identical(imageUrl, sdkOmittedValue) ? this.imageUrl : imageUrl as String?,
-    detail: identical(
-      detail,
-      sdkOmittedValue,
-    ) ? this.detail : detail as RealtimeConversationItemMessageUserContentItemDetail?,
-    transcript: identical(transcript, sdkOmittedValue) ? this.transcript : transcript as String?,
-  );
+  }) =>
+      RealtimeConversationItemMessageUserContentItem(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RealtimeConversationItemMessageUserContentItemType?,
+        text: identical(text, sdkOmittedValue) ? this.text : text as String?,
+        audio:
+            identical(audio, sdkOmittedValue) ? this.audio : audio as String?,
+        imageUrl: identical(imageUrl, sdkOmittedValue)
+            ? this.imageUrl
+            : imageUrl as String?,
+        detail: identical(
+          detail,
+          sdkOmittedValue,
+        )
+            ? this.detail
+            : detail as RealtimeConversationItemMessageUserContentItemDetail?,
+        transcript: identical(transcript, sdkOmittedValue)
+            ? this.transcript
+            : transcript as String?,
+      );
 
-  factory RealtimeConversationItemMessageUserContentItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeConversationItemMessageUserContentItem(
-    type: json['type'] != null
-      ? RealtimeConversationItemMessageUserContentItemType.fromJson(json['type'] as String)
-      : null,
-    text: json['text'] as String?,
-    audio: json['audio'] as String?,
-    imageUrl: json['image_url'] as String?,
-    detail: json['detail'] != null
-      ? RealtimeConversationItemMessageUserContentItemDetail.fromJson(json['detail'] as String)
-      : null,
-    transcript: json['transcript'] as String?,
-  ), json);
+  factory RealtimeConversationItemMessageUserContentItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeConversationItemMessageUserContentItem(
+            type: json['type'] != null
+                ? RealtimeConversationItemMessageUserContentItemType.fromJson(
+                    json['type'] as String)
+                : null,
+            text: json['text'] as String?,
+            audio: json['audio'] as String?,
+            imageUrl: json['image_url'] as String?,
+            detail: json['detail'] != null
+                ? RealtimeConversationItemMessageUserContentItemDetail.fromJson(
+                    json['detail'] as String)
+                : null,
+            transcript: json['transcript'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (text case final value?) 'text': value,
-    if (audio case final value?) 'audio': value,
-    if (imageUrl case final value?) 'image_url': value,
-    if (detail case final value?) 'detail': value.toJson(),
-    if (transcript case final value?) 'transcript': value,
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (text case final value?) 'text': value,
+        if (audio case final value?) 'audio': value,
+        if (imageUrl case final value?) 'image_url': value,
+        if (detail case final value?) 'detail': value.toJson(),
+        if (transcript case final value?) 'transcript': value,
+      };
 }
 
 /// A user message item in a Realtime conversation.
 class RealtimeConversationItemMessageUser implements SdkJsonModel {
   /// The unique ID of the item. This may be provided by the client or generated by the server.
   final String? id;
+
   /// Identifier for the API object being returned - always `realtime.item`. Optional when creating a new item.
   final RealtimeConversationItemMessageUserObject? object;
+
   /// The type of the item. Always `message`.
   final RealtimeConversationItemMessageUserType type;
+
   /// The status of the item. Has no effect on the conversation.
   final RealtimeConversationItemMessageUserStatus? status;
+
   /// The role of the message sender. Always `user`.
   final RealtimeConversationItemMessageUserRole role;
+
   /// The content of the message.
   final List<RealtimeConversationItemMessageUserContentItem> content;
 
@@ -124,50 +149,75 @@ class RealtimeConversationItemMessageUser implements SdkJsonModel {
     Object? status = sdkOmittedValue,
     Object? role = sdkOmittedValue,
     Object? content = sdkOmittedValue,
-  }) => RealtimeConversationItemMessageUser(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    object: identical(object, sdkOmittedValue) ? this.object : object as RealtimeConversationItemMessageUserObject?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RealtimeConversationItemMessageUserType,
-    status: identical(status, sdkOmittedValue) ? this.status : status as RealtimeConversationItemMessageUserStatus?,
-    role: identical(role, sdkOmittedValue) ? this.role : role as RealtimeConversationItemMessageUserRole,
-    content: identical(
-      content,
-      sdkOmittedValue,
-    ) ? this.content : content as List<RealtimeConversationItemMessageUserContentItem>,
-  );
+  }) =>
+      RealtimeConversationItemMessageUser(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as RealtimeConversationItemMessageUserObject?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RealtimeConversationItemMessageUserType,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as RealtimeConversationItemMessageUserStatus?,
+        role: identical(role, sdkOmittedValue)
+            ? this.role
+            : role as RealtimeConversationItemMessageUserRole,
+        content: identical(
+          content,
+          sdkOmittedValue,
+        )
+            ? this.content
+            : content as List<RealtimeConversationItemMessageUserContentItem>,
+      );
 
-  factory RealtimeConversationItemMessageUser.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeConversationItemMessageUser(
-    id: json['id'] as String?,
-    object: json['object'] != null
-      ? RealtimeConversationItemMessageUserObject.fromJson(json['object'] as String)
-      : null,
-    type: sdkRequired<RealtimeConversationItemMessageUserType>(
-      json['type'] != null ? RealtimeConversationItemMessageUserType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    status: json['status'] != null
-      ? RealtimeConversationItemMessageUserStatus.fromJson(json['status'] as String)
-      : null,
-    role: sdkRequired<RealtimeConversationItemMessageUserRole>(
-      json['role'] != null ? RealtimeConversationItemMessageUserRole.fromJson(json['role'] as String) : null,
-      'role',
-    ),
-    content: sdkRequired<List<RealtimeConversationItemMessageUserContentItem>>(
-      (json['content'] as List?)?.map(
-        (e) => RealtimeConversationItemMessageUserContentItem.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'content',
-    ),
-  ), json);
+  factory RealtimeConversationItemMessageUser.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeConversationItemMessageUser(
+            id: json['id'] as String?,
+            object: json['object'] != null
+                ? RealtimeConversationItemMessageUserObject.fromJson(
+                    json['object'] as String)
+                : null,
+            type: sdkRequired<RealtimeConversationItemMessageUserType>(
+              json['type'] != null
+                  ? RealtimeConversationItemMessageUserType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            status: json['status'] != null
+                ? RealtimeConversationItemMessageUserStatus.fromJson(
+                    json['status'] as String)
+                : null,
+            role: sdkRequired<RealtimeConversationItemMessageUserRole>(
+              json['role'] != null
+                  ? RealtimeConversationItemMessageUserRole.fromJson(
+                      json['role'] as String)
+                  : null,
+              'role',
+            ),
+            content: sdkRequired<
+                List<RealtimeConversationItemMessageUserContentItem>>(
+              (json['content'] as List?)
+                  ?.map((e) =>
+                      RealtimeConversationItemMessageUserContentItem.fromJson(
+                          e as Map<String, dynamic>))
+                  .toList(),
+              'content',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (object case final value?) 'object': value.toJson(),
-    'type': type.toJson(),
-    if (status case final value?) 'status': value.toJson(),
-    'role': role.toJson(),
-    'content': content.map((item) => item.toJson()).toList(),
-  };
+        if (id case final value?) 'id': value,
+        if (object case final value?) 'object': value.toJson(),
+        'type': type.toJson(),
+        if (status case final value?) 'status': value.toJson(),
+        'role': role.toJson(),
+        'content': content.map((item) => item.toJson()).toList(),
+      };
 }

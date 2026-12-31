@@ -5,13 +5,16 @@ part of 'chat_create.dart';
 
 // chat_create domain models
 /// Log probability information for the choice.
-class CreateChatCompletionStreamResponseChoicesItemLogprobs implements SdkJsonModel {
+class CreateChatCompletionStreamResponseChoicesItemLogprobs
+    implements SdkJsonModel {
   /// A list of message content tokens with log probability information.
   final List<ChatCompletionTokenLogprob>? content;
+
   /// A list of message refusal tokens with log probability information.
   final List<ChatCompletionTokenLogprob>? refusal;
 
-  const CreateChatCompletionStreamResponseChoicesItemLogprobs({required this.content, required this.refusal});
+  const CreateChatCompletionStreamResponseChoicesItemLogprobs(
+      {required this.content, required this.refusal});
 
   CreateChatCompletionStreamResponseChoicesItemLogprobs Function({
     List<ChatCompletionTokenLogprob>? content,
@@ -21,26 +24,36 @@ class CreateChatCompletionStreamResponseChoicesItemLogprobs implements SdkJsonMo
   CreateChatCompletionStreamResponseChoicesItemLogprobs _copyWith({
     Object? content = sdkOmittedValue,
     Object? refusal = sdkOmittedValue,
-  }) => CreateChatCompletionStreamResponseChoicesItemLogprobs(
-    content: identical(content, sdkOmittedValue) ? this.content : content as List<ChatCompletionTokenLogprob>?,
-    refusal: identical(refusal, sdkOmittedValue) ? this.refusal : refusal as List<ChatCompletionTokenLogprob>?,
-  );
+  }) =>
+      CreateChatCompletionStreamResponseChoicesItemLogprobs(
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as List<ChatCompletionTokenLogprob>?,
+        refusal: identical(refusal, sdkOmittedValue)
+            ? this.refusal
+            : refusal as List<ChatCompletionTokenLogprob>?,
+      );
 
-  factory CreateChatCompletionStreamResponseChoicesItemLogprobs.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateChatCompletionStreamResponseChoicesItemLogprobs(
-    content: (json['content'] as List?)?.map(
-      (e) => ChatCompletionTokenLogprob.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    refusal: (json['refusal'] as List?)?.map(
-      (e) => ChatCompletionTokenLogprob.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory CreateChatCompletionStreamResponseChoicesItemLogprobs.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateChatCompletionStreamResponseChoicesItemLogprobs(
+            content: (json['content'] as List?)
+                ?.map((e) => ChatCompletionTokenLogprob.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            refusal: (json['refusal'] as List?)
+                ?.map((e) => ChatCompletionTokenLogprob.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'content': content?.map((item) => item.toJson()).toList(),
-    'refusal': refusal?.map((item) => item.toJson()).toList(),
-  };
+        'content': content?.map((item) => item.toJson()).toList(),
+        'refusal': refusal?.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// Required object value serialized in the `choices[]` wire field.
@@ -49,8 +62,10 @@ class CreateChatCompletionStreamResponseChoicesItem implements SdkJsonModel {
   /// Streamed audio can arrive in partial updates with an ID, base64 data, or
   /// transcript text. The final audio update contains only its expiry timestamp.
   final ChatCompletionStreamResponseDelta delta;
+
   /// Log probability information for the choice.
   final CreateChatCompletionStreamResponseChoicesItemLogprobs? logprobs;
+
   /// The reason the model stopped generating tokens. This will be `stop` if the model hit a natural stop point or a
   /// provided stop sequence,
   /// `length` if the maximum number of tokens specified in the request was reached,
@@ -58,6 +73,7 @@ class CreateChatCompletionStreamResponseChoicesItem implements SdkJsonModel {
   /// `tool_calls` if the model called a tool, or `function_call` (deprecated) if the model called a function.
   /// Omitted from the final audio update containing only `delta.audio.expires_at`.
   final CreateChatCompletionStreamResponseChoicesItemFinishReason? finishReason;
+
   /// The index of the choice in the list of choices.
   final int index;
 
@@ -80,41 +96,58 @@ class CreateChatCompletionStreamResponseChoicesItem implements SdkJsonModel {
     Object? logprobs = sdkOmittedValue,
     Object? finishReason = sdkOmittedValue,
     Object? index = sdkOmittedValue,
-  }) => CreateChatCompletionStreamResponseChoicesItem(
-    delta: identical(delta, sdkOmittedValue) ? this.delta : delta as ChatCompletionStreamResponseDelta,
-    logprobs: identical(
-      logprobs,
-      sdkOmittedValue,
-    ) ? this.logprobs : logprobs as CreateChatCompletionStreamResponseChoicesItemLogprobs?,
-    finishReason: identical(
-      finishReason,
-      sdkOmittedValue,
-    ) ? this.finishReason : finishReason as CreateChatCompletionStreamResponseChoicesItemFinishReason?,
-    index: identical(index, sdkOmittedValue) ? this.index : index as int,
-  );
+  }) =>
+      CreateChatCompletionStreamResponseChoicesItem(
+        delta: identical(delta, sdkOmittedValue)
+            ? this.delta
+            : delta as ChatCompletionStreamResponseDelta,
+        logprobs: identical(
+          logprobs,
+          sdkOmittedValue,
+        )
+            ? this.logprobs
+            : logprobs
+                as CreateChatCompletionStreamResponseChoicesItemLogprobs?,
+        finishReason: identical(
+          finishReason,
+          sdkOmittedValue,
+        )
+            ? this.finishReason
+            : finishReason
+                as CreateChatCompletionStreamResponseChoicesItemFinishReason?,
+        index: identical(index, sdkOmittedValue) ? this.index : index as int,
+      );
 
-  factory CreateChatCompletionStreamResponseChoicesItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateChatCompletionStreamResponseChoicesItem(
-    delta: sdkRequired<ChatCompletionStreamResponseDelta>(
-      json['delta'] != null ? ChatCompletionStreamResponseDelta.fromJson(json['delta'] as Map<String, dynamic>) : null,
-      'delta',
-    ),
-    logprobs: json['logprobs'] != null ? CreateChatCompletionStreamResponseChoicesItemLogprobs.fromJson(
-      json['logprobs'] as Map<String, dynamic>
-    ) : null,
-    finishReason: json['finish_reason'] != null
-      ? CreateChatCompletionStreamResponseChoicesItemFinishReason.fromJson(json['finish_reason'] as String)
-      : null,
-    index: sdkRequired<int>((json['index'] as num?)?.toInt(), 'index'),
-  ), json);
+  factory CreateChatCompletionStreamResponseChoicesItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateChatCompletionStreamResponseChoicesItem(
+            delta: sdkRequired<ChatCompletionStreamResponseDelta>(
+              json['delta'] != null
+                  ? ChatCompletionStreamResponseDelta.fromJson(
+                      json['delta'] as Map<String, dynamic>)
+                  : null,
+              'delta',
+            ),
+            logprobs: json['logprobs'] != null
+                ? CreateChatCompletionStreamResponseChoicesItemLogprobs
+                    .fromJson(json['logprobs'] as Map<String, dynamic>)
+                : null,
+            finishReason: json['finish_reason'] != null
+                ? CreateChatCompletionStreamResponseChoicesItemFinishReason
+                    .fromJson(json['finish_reason'] as String)
+                : null,
+            index: sdkRequired<int>((json['index'] as num?)?.toInt(), 'index'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'delta': delta.toJson(),
-    if (logprobs case final value?) 'logprobs': value.toJson(),
-    if (finishReason case final value?) 'finish_reason': value.toJson(),
-    'index': index,
-  };
+        'delta': delta.toJson(),
+        if (logprobs case final value?) 'logprobs': value.toJson(),
+        if (finishReason case final value?) 'finish_reason': value.toJson(),
+        'index': index,
+      };
 }
 
 /// Represents a streamed chunk of a chat completion response returned
@@ -123,26 +156,34 @@ class CreateChatCompletionStreamResponseChoicesItem implements SdkJsonModel {
 class CreateChatCompletionStreamResponse implements SdkJsonModel {
   /// A unique identifier for the chat completion. Each chunk has the same ID.
   final String id;
+
   /// A list of chat completion choices. Can contain more than one elements if `n` is greater than 1. Can also be empty
   /// for the
   /// last chunk if you set `stream_options: {"include_usage": true}`.
   final List<CreateChatCompletionStreamResponseChoicesItem> choices;
+
   /// The Unix timestamp (in seconds) of when the chat completion was created. Each chunk has the same timestamp.
   final int created;
+
   /// The model to generate the completion.
   final String model;
+
   /// An obfuscation string added to normalize the size of streamed chunks as a
   /// mitigation to certain side-channel attacks. The field is included by
   /// default and omitted when `stream_options.include_obfuscation` is `false`.
   final String? obfuscation;
+
   /// Optional API value serialized in the `service_tier` wire field.
   final ServiceTier? serviceTier;
+
   /// This fingerprint represents the backend configuration that the model runs with.
   /// Can be used in conjunction with the `seed` request parameter to understand when backend changes have been made
   /// that might impact determinism.
   final String? systemFingerprint;
+
   /// The object type, which is always `chat.completion.chunk`.
   final CreateChatCompletionStreamResponseObject object;
+
   /// An optional field that will only be present when you set
   /// `stream_options: {"include_usage": true}` in your request. When present, it
   /// contains a null value **except for the last chunk** which contains the
@@ -151,6 +192,7 @@ class CreateChatCompletionStreamResponse implements SdkJsonModel {
   /// receive the final usage chunk which contains the total token usage for
   /// the request.
   final CompletionUsage? usage;
+
   /// Optional API value serialized in the `moderation` wire field.
   final ChatCompletionModeration? moderation;
 
@@ -191,60 +233,92 @@ class CreateChatCompletionStreamResponse implements SdkJsonModel {
     Object? object = sdkOmittedValue,
     Object? usage = sdkOmittedValue,
     Object? moderation = sdkOmittedValue,
-  }) => CreateChatCompletionStreamResponse(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    choices: identical(
-      choices,
-      sdkOmittedValue,
-    ) ? this.choices : choices as List<CreateChatCompletionStreamResponseChoicesItem>,
-    created: identical(created, sdkOmittedValue) ? this.created : created as int,
-    model: identical(model, sdkOmittedValue) ? this.model : model as String,
-    obfuscation: identical(obfuscation, sdkOmittedValue) ? this.obfuscation : obfuscation as String?,
-    serviceTier: identical(serviceTier, sdkOmittedValue) ? this.serviceTier : serviceTier as ServiceTier?,
-    systemFingerprint: identical(
-      systemFingerprint,
-      sdkOmittedValue,
-    ) ? this.systemFingerprint : systemFingerprint as String?,
-    object: identical(object, sdkOmittedValue) ? this.object : object as CreateChatCompletionStreamResponseObject,
-    usage: identical(usage, sdkOmittedValue) ? this.usage : usage as CompletionUsage?,
-    moderation: identical(moderation, sdkOmittedValue) ? this.moderation : moderation as ChatCompletionModeration?,
-  );
+  }) =>
+      CreateChatCompletionStreamResponse(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        choices: identical(
+          choices,
+          sdkOmittedValue,
+        )
+            ? this.choices
+            : choices as List<CreateChatCompletionStreamResponseChoicesItem>,
+        created:
+            identical(created, sdkOmittedValue) ? this.created : created as int,
+        model: identical(model, sdkOmittedValue) ? this.model : model as String,
+        obfuscation: identical(obfuscation, sdkOmittedValue)
+            ? this.obfuscation
+            : obfuscation as String?,
+        serviceTier: identical(serviceTier, sdkOmittedValue)
+            ? this.serviceTier
+            : serviceTier as ServiceTier?,
+        systemFingerprint: identical(
+          systemFingerprint,
+          sdkOmittedValue,
+        )
+            ? this.systemFingerprint
+            : systemFingerprint as String?,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as CreateChatCompletionStreamResponseObject,
+        usage: identical(usage, sdkOmittedValue)
+            ? this.usage
+            : usage as CompletionUsage?,
+        moderation: identical(moderation, sdkOmittedValue)
+            ? this.moderation
+            : moderation as ChatCompletionModeration?,
+      );
 
-  factory CreateChatCompletionStreamResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateChatCompletionStreamResponse(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    choices: sdkRequired<List<CreateChatCompletionStreamResponseChoicesItem>>(
-      (json['choices'] as List?)?.map(
-        (e) => CreateChatCompletionStreamResponseChoicesItem.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'choices',
-    ),
-    created: sdkRequired<int>((json['created'] as num?)?.toInt(), 'created'),
-    model: sdkRequired<String>(json['model'] as String?, 'model'),
-    obfuscation: json['obfuscation'] as String?,
-    serviceTier: json['service_tier'] != null ? ServiceTier.fromJson(json['service_tier']) : null,
-    systemFingerprint: json['system_fingerprint'] as String?,
-    object: sdkRequired<CreateChatCompletionStreamResponseObject>(
-      json['object'] != null ? CreateChatCompletionStreamResponseObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    usage: json['usage'] != null ? CompletionUsage.fromJson(json['usage'] as Map<String, dynamic>) : null,
-    moderation: json['moderation'] != null ? ChatCompletionModeration.fromJson(
-      json['moderation'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory CreateChatCompletionStreamResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateChatCompletionStreamResponse(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            choices: sdkRequired<
+                List<CreateChatCompletionStreamResponseChoicesItem>>(
+              (json['choices'] as List?)
+                  ?.map((e) =>
+                      CreateChatCompletionStreamResponseChoicesItem.fromJson(
+                          e as Map<String, dynamic>))
+                  .toList(),
+              'choices',
+            ),
+            created:
+                sdkRequired<int>((json['created'] as num?)?.toInt(), 'created'),
+            model: sdkRequired<String>(json['model'] as String?, 'model'),
+            obfuscation: json['obfuscation'] as String?,
+            serviceTier: json['service_tier'] != null
+                ? ServiceTier.fromJson(json['service_tier'])
+                : null,
+            systemFingerprint: json['system_fingerprint'] as String?,
+            object: sdkRequired<CreateChatCompletionStreamResponseObject>(
+              json['object'] != null
+                  ? CreateChatCompletionStreamResponseObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            usage: json['usage'] != null
+                ? CompletionUsage.fromJson(
+                    json['usage'] as Map<String, dynamic>)
+                : null,
+            moderation: json['moderation'] != null
+                ? ChatCompletionModeration.fromJson(
+                    json['moderation'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'choices': choices.map((item) => item.toJson()).toList(),
-    'created': created,
-    'model': model,
-    if (obfuscation case final value?) 'obfuscation': value,
-    if (serviceTier case final value?) 'service_tier': value.toJson(),
-    if (systemFingerprint case final value?) 'system_fingerprint': value,
-    'object': object.toJson(),
-    if (usage case final value?) 'usage': value.toJson(),
-    if (moderation case final value?) 'moderation': value.toJson(),
-  };
+        'id': id,
+        'choices': choices.map((item) => item.toJson()).toList(),
+        'created': created,
+        'model': model,
+        if (obfuscation case final value?) 'obfuscation': value,
+        if (serviceTier case final value?) 'service_tier': value.toJson(),
+        if (systemFingerprint case final value?) 'system_fingerprint': value,
+        'object': object.toJson(),
+        if (usage case final value?) 'usage': value.toJson(),
+        if (moderation case final value?) 'moderation': value.toJson(),
+      };
 }

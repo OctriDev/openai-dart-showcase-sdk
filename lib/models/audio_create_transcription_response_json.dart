@@ -8,12 +8,15 @@ part of 'audio.dart';
 class CreateTranscriptionResponseJsonLogprobsItem implements SdkJsonModel {
   /// The token in the transcription.
   final String? token;
+
   /// The log probability of the token.
   final double? logprob;
+
   /// The bytes of the token.
   final List<double>? bytes;
 
-  const CreateTranscriptionResponseJsonLogprobsItem({this.token, this.logprob, this.bytes});
+  const CreateTranscriptionResponseJsonLogprobsItem(
+      {this.token, this.logprob, this.bytes});
 
   CreateTranscriptionResponseJsonLogprobsItem Function({
     String? token,
@@ -25,41 +28,56 @@ class CreateTranscriptionResponseJsonLogprobsItem implements SdkJsonModel {
     Object? token = sdkOmittedValue,
     Object? logprob = sdkOmittedValue,
     Object? bytes = sdkOmittedValue,
-  }) => CreateTranscriptionResponseJsonLogprobsItem(
-    token: identical(token, sdkOmittedValue) ? this.token : token as String?,
-    logprob: identical(logprob, sdkOmittedValue) ? this.logprob : logprob as double?,
-    bytes: identical(bytes, sdkOmittedValue) ? this.bytes : bytes as List<double>?,
-  );
+  }) =>
+      CreateTranscriptionResponseJsonLogprobsItem(
+        token:
+            identical(token, sdkOmittedValue) ? this.token : token as String?,
+        logprob: identical(logprob, sdkOmittedValue)
+            ? this.logprob
+            : logprob as double?,
+        bytes: identical(bytes, sdkOmittedValue)
+            ? this.bytes
+            : bytes as List<double>?,
+      );
 
-  factory CreateTranscriptionResponseJsonLogprobsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateTranscriptionResponseJsonLogprobsItem(
-    token: json['token'] as String?,
-    logprob: (json['logprob'] as num?)?.toDouble(),
-    bytes: (json['bytes'] as List?)?.map((e) => (e as num).toDouble()).toList(),
-  ), json);
+  factory CreateTranscriptionResponseJsonLogprobsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateTranscriptionResponseJsonLogprobsItem(
+            token: json['token'] as String?,
+            logprob: (json['logprob'] as num?)?.toDouble(),
+            bytes: (json['bytes'] as List?)
+                ?.map((e) => (e as num).toDouble())
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (token case final value?) 'token': value,
-    if (logprob case final value?) 'logprob': value,
-    if (bytes case final value?) 'bytes': value,
-  };
+        if (token case final value?) 'token': value,
+        if (logprob case final value?) 'logprob': value,
+        if (bytes case final value?) 'bytes': value,
+      };
 }
 
 /// Represents a transcription response returned by model, based on the provided input.
 class CreateTranscriptionResponseJson implements SdkJsonModel {
   /// The transcribed text.
   final String text;
+
   /// The languages detected in the audio. Returned by `gpt-transcribe`. An empty array indicates that no language could
   /// be reliably detected.
   final List<TranscriptionLanguage>? languages;
+
   /// The log probabilities of the tokens in the transcription. Only returned with the models `gpt-4o-transcribe` and
   /// `gpt-4o-mini-transcribe` if `logprobs` is added to the `include` array.
   final List<CreateTranscriptionResponseJsonLogprobsItem>? logprobs;
+
   /// Token usage statistics for the request.
   final CreateTranscriptionResponseJsonUsage? usage;
 
-  const CreateTranscriptionResponseJson({required this.text, this.languages, this.logprobs, this.usage});
+  const CreateTranscriptionResponseJson(
+      {required this.text, this.languages, this.logprobs, this.usage});
 
   CreateTranscriptionResponseJson Function({
     String text,
@@ -73,33 +91,49 @@ class CreateTranscriptionResponseJson implements SdkJsonModel {
     Object? languages = sdkOmittedValue,
     Object? logprobs = sdkOmittedValue,
     Object? usage = sdkOmittedValue,
-  }) => CreateTranscriptionResponseJson(
-    text: identical(text, sdkOmittedValue) ? this.text : text as String,
-    languages: identical(languages, sdkOmittedValue) ? this.languages : languages as List<TranscriptionLanguage>?,
-    logprobs: identical(
-      logprobs,
-      sdkOmittedValue,
-    ) ? this.logprobs : logprobs as List<CreateTranscriptionResponseJsonLogprobsItem>?,
-    usage: identical(usage, sdkOmittedValue) ? this.usage : usage as CreateTranscriptionResponseJsonUsage?,
-  );
+  }) =>
+      CreateTranscriptionResponseJson(
+        text: identical(text, sdkOmittedValue) ? this.text : text as String,
+        languages: identical(languages, sdkOmittedValue)
+            ? this.languages
+            : languages as List<TranscriptionLanguage>?,
+        logprobs: identical(
+          logprobs,
+          sdkOmittedValue,
+        )
+            ? this.logprobs
+            : logprobs as List<CreateTranscriptionResponseJsonLogprobsItem>?,
+        usage: identical(usage, sdkOmittedValue)
+            ? this.usage
+            : usage as CreateTranscriptionResponseJsonUsage?,
+      );
 
   factory CreateTranscriptionResponseJson.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateTranscriptionResponseJson(
-    text: sdkRequired<String>(json['text'] as String?, 'text'),
-    languages: (json['languages'] as List?)?.map(
-      (e) => TranscriptionLanguage.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    logprobs: (json['logprobs'] as List?)?.map(
-      (e) => CreateTranscriptionResponseJsonLogprobsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    usage: json['usage'] != null ? CreateTranscriptionResponseJsonUsage.fromJson(json['usage']) : null,
-  ), json);
+      sdkKeepRawJson(
+          CreateTranscriptionResponseJson(
+            text: sdkRequired<String>(json['text'] as String?, 'text'),
+            languages: (json['languages'] as List?)
+                ?.map((e) =>
+                    TranscriptionLanguage.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            logprobs: (json['logprobs'] as List?)
+                ?.map((e) =>
+                    CreateTranscriptionResponseJsonLogprobsItem.fromJson(
+                        e as Map<String, dynamic>))
+                .toList(),
+            usage: json['usage'] != null
+                ? CreateTranscriptionResponseJsonUsage.fromJson(json['usage'])
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'text': text,
-    if (languages case final value?) 'languages': value.map((item) => item.toJson()).toList(),
-    if (logprobs case final value?) 'logprobs': value.map((item) => item.toJson()).toList(),
-    if (usage case final value?) 'usage': value.toJson(),
-  };
+        'text': text,
+        if (languages case final value?)
+          'languages': value.map((item) => item.toJson()).toList(),
+        if (logprobs case final value?)
+          'logprobs': value.map((item) => item.toJson()).toList(),
+        if (usage case final value?) 'usage': value.toJson(),
+      };
 }

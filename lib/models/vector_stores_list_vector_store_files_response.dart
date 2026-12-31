@@ -8,12 +8,16 @@ part of 'vector_stores.dart';
 class ListVectorStoreFilesResponse implements SdkJsonModel {
   /// Required `string` value serialized in the `object` wire field.
   final String object;
+
   /// Required array value serialized in the `data` wire field.
   final List<VectorStoreFileObject> data;
+
   /// Required `string` value serialized in the `first_id` wire field.
   final String firstId;
+
   /// Required `string` value serialized in the `last_id` wire field.
   final String lastId;
+
   /// Required `boolean` value serialized in the `has_more` wire field.
   final bool hasMore;
 
@@ -39,32 +43,47 @@ class ListVectorStoreFilesResponse implements SdkJsonModel {
     Object? firstId = sdkOmittedValue,
     Object? lastId = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
-  }) => ListVectorStoreFilesResponse(
-    object: identical(object, sdkOmittedValue) ? this.object : object as String,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<VectorStoreFileObject>,
-    firstId: identical(firstId, sdkOmittedValue) ? this.firstId : firstId as String,
-    lastId: identical(lastId, sdkOmittedValue) ? this.lastId : lastId as String,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool,
-  );
+  }) =>
+      ListVectorStoreFilesResponse(
+        object:
+            identical(object, sdkOmittedValue) ? this.object : object as String,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<VectorStoreFileObject>,
+        firstId: identical(firstId, sdkOmittedValue)
+            ? this.firstId
+            : firstId as String,
+        lastId:
+            identical(lastId, sdkOmittedValue) ? this.lastId : lastId as String,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool,
+      );
 
   factory ListVectorStoreFilesResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListVectorStoreFilesResponse(
-    object: sdkRequired<String>(json['object'] as String?, 'object'),
-    data: sdkRequired<List<VectorStoreFileObject>>(
-      (json['data'] as List?)?.map((e) => VectorStoreFileObject.fromJson(e as Map<String, dynamic>)).toList(),
-      'data',
-    ),
-    firstId: sdkRequired<String>(json['first_id'] as String?, 'first_id'),
-    lastId: sdkRequired<String>(json['last_id'] as String?, 'last_id'),
-    hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
-  ), json);
+      sdkKeepRawJson(
+          ListVectorStoreFilesResponse(
+            object: sdkRequired<String>(json['object'] as String?, 'object'),
+            data: sdkRequired<List<VectorStoreFileObject>>(
+              (json['data'] as List?)
+                  ?.map((e) =>
+                      VectorStoreFileObject.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'data',
+            ),
+            firstId:
+                sdkRequired<String>(json['first_id'] as String?, 'first_id'),
+            lastId: sdkRequired<String>(json['last_id'] as String?, 'last_id'),
+            hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object,
-    'data': data.map((item) => item.toJson()).toList(),
-    'first_id': firstId,
-    'last_id': lastId,
-    'has_more': hasMore,
-  };
+        'object': object,
+        'data': data.map((item) => item.toJson()).toList(),
+        'first_id': firstId,
+        'last_id': lastId,
+        'has_more': hasMore,
+      };
 }

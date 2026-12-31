@@ -8,12 +8,15 @@ part of 'usage.dart';
 class UsageCodeInterpreterSessionsResult implements SdkJsonModel {
   /// Required enumerated value serialized in the `object` wire field.
   final UsageCodeInterpreterSessionsResultObject object;
+
   /// The number of code interpreter sessions.
   final int numSessions;
+
   /// Optional `string` value serialized in the `project_id` wire field.
   final String? projectId;
 
-  const UsageCodeInterpreterSessionsResult({required this.object, required this.numSessions, this.projectId});
+  const UsageCodeInterpreterSessionsResult(
+      {required this.object, required this.numSessions, this.projectId});
 
   UsageCodeInterpreterSessionsResult Function({
     UsageCodeInterpreterSessionsResultObject object,
@@ -25,26 +28,40 @@ class UsageCodeInterpreterSessionsResult implements SdkJsonModel {
     Object? object = sdkOmittedValue,
     Object? numSessions = sdkOmittedValue,
     Object? projectId = sdkOmittedValue,
-  }) => UsageCodeInterpreterSessionsResult(
-    object: identical(object, sdkOmittedValue) ? this.object : object as UsageCodeInterpreterSessionsResultObject,
-    numSessions: identical(numSessions, sdkOmittedValue) ? this.numSessions : numSessions as int,
-    projectId: identical(projectId, sdkOmittedValue) ? this.projectId : projectId as String?,
-  );
+  }) =>
+      UsageCodeInterpreterSessionsResult(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as UsageCodeInterpreterSessionsResultObject,
+        numSessions: identical(numSessions, sdkOmittedValue)
+            ? this.numSessions
+            : numSessions as int,
+        projectId: identical(projectId, sdkOmittedValue)
+            ? this.projectId
+            : projectId as String?,
+      );
 
-  factory UsageCodeInterpreterSessionsResult.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(UsageCodeInterpreterSessionsResult(
-    object: sdkRequired<UsageCodeInterpreterSessionsResultObject>(
-      json['object'] != null ? UsageCodeInterpreterSessionsResultObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    numSessions: sdkRequired<int>((json['num_sessions'] as num?)?.toInt(), 'num_sessions'),
-    projectId: json['project_id'] as String?,
-  ), json);
+  factory UsageCodeInterpreterSessionsResult.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UsageCodeInterpreterSessionsResult(
+            object: sdkRequired<UsageCodeInterpreterSessionsResultObject>(
+              json['object'] != null
+                  ? UsageCodeInterpreterSessionsResultObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            numSessions: sdkRequired<int>(
+                (json['num_sessions'] as num?)?.toInt(), 'num_sessions'),
+            projectId: json['project_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'num_sessions': numSessions,
-    if (projectId case final value?) 'project_id': value,
-  };
+        'object': object.toJson(),
+        'num_sessions': numSessions,
+        if (projectId case final value?) 'project_id': value,
+      };
 }

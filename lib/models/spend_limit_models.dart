@@ -8,10 +8,12 @@ part of 'spend_limit.dart';
 class OrganizationSpendLimitDeletedResource implements SdkJsonModel {
   /// The object type, which is always `organization.spend_limit.deleted`.
   final OrganizationSpendLimitDeletedResourceObject object;
+
   /// Whether the hard spend limit was deleted.
   final bool deleted;
 
-  const OrganizationSpendLimitDeletedResource({required this.object, required this.deleted});
+  const OrganizationSpendLimitDeletedResource(
+      {required this.object, required this.deleted});
 
   OrganizationSpendLimitDeletedResource Function({
     OrganizationSpendLimitDeletedResourceObject object,
@@ -21,37 +23,52 @@ class OrganizationSpendLimitDeletedResource implements SdkJsonModel {
   OrganizationSpendLimitDeletedResource _copyWith({
     Object? object = sdkOmittedValue,
     Object? deleted = sdkOmittedValue,
-  }) => OrganizationSpendLimitDeletedResource(
-    object: identical(object, sdkOmittedValue) ? this.object : object as OrganizationSpendLimitDeletedResourceObject,
-    deleted: identical(deleted, sdkOmittedValue) ? this.deleted : deleted as bool,
-  );
+  }) =>
+      OrganizationSpendLimitDeletedResource(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as OrganizationSpendLimitDeletedResourceObject,
+        deleted: identical(deleted, sdkOmittedValue)
+            ? this.deleted
+            : deleted as bool,
+      );
 
-  factory OrganizationSpendLimitDeletedResource.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(OrganizationSpendLimitDeletedResource(
-    object: sdkRequired<OrganizationSpendLimitDeletedResourceObject>(
-      json['object'] != null ? OrganizationSpendLimitDeletedResourceObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    deleted: sdkRequired<bool>(json['deleted'] as bool?, 'deleted'),
-  ), json);
+  factory OrganizationSpendLimitDeletedResource.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OrganizationSpendLimitDeletedResource(
+            object: sdkRequired<OrganizationSpendLimitDeletedResourceObject>(
+              json['object'] != null
+                  ? OrganizationSpendLimitDeletedResourceObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            deleted: sdkRequired<bool>(json['deleted'] as bool?, 'deleted'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'deleted': deleted,
-  };
+        'object': object.toJson(),
+        'deleted': deleted,
+      };
 }
 
 /// Represents a hard spend limit configured at the organization level.
 class OrganizationSpendLimitResource implements SdkJsonModel {
   /// The object type, which is always `organization.spend_limit`.
   final OrganizationSpendLimitResourceObject object;
+
   /// The hard spend limit amount, in cents.
   final int thresholdAmount;
+
   /// The currency for the threshold amount. Currently, only `USD` is supported.
   final String currency;
+
   /// The time interval for evaluating spend against the threshold. Currently, only `month` is supported.
   final String interval;
+
   /// The current enforcement state of the hard spend limit.
   final SpendLimitEnforcement enforcement;
 
@@ -77,47 +94,72 @@ class OrganizationSpendLimitResource implements SdkJsonModel {
     Object? currency = sdkOmittedValue,
     Object? interval = sdkOmittedValue,
     Object? enforcement = sdkOmittedValue,
-  }) => OrganizationSpendLimitResource(
-    object: identical(object, sdkOmittedValue) ? this.object : object as OrganizationSpendLimitResourceObject,
-    thresholdAmount: identical(thresholdAmount, sdkOmittedValue) ? this.thresholdAmount : thresholdAmount as int,
-    currency: identical(currency, sdkOmittedValue) ? this.currency : currency as String,
-    interval: identical(interval, sdkOmittedValue) ? this.interval : interval as String,
-    enforcement: identical(enforcement, sdkOmittedValue) ? this.enforcement : enforcement as SpendLimitEnforcement,
-  );
+  }) =>
+      OrganizationSpendLimitResource(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as OrganizationSpendLimitResourceObject,
+        thresholdAmount: identical(thresholdAmount, sdkOmittedValue)
+            ? this.thresholdAmount
+            : thresholdAmount as int,
+        currency: identical(currency, sdkOmittedValue)
+            ? this.currency
+            : currency as String,
+        interval: identical(interval, sdkOmittedValue)
+            ? this.interval
+            : interval as String,
+        enforcement: identical(enforcement, sdkOmittedValue)
+            ? this.enforcement
+            : enforcement as SpendLimitEnforcement,
+      );
 
   factory OrganizationSpendLimitResource.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(OrganizationSpendLimitResource(
-    object: sdkRequired<OrganizationSpendLimitResourceObject>(
-      json['object'] != null ? OrganizationSpendLimitResourceObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    thresholdAmount: sdkRequired<int>((json['threshold_amount'] as num?)?.toInt(), 'threshold_amount'),
-    currency: sdkRequired<String>(json['currency'] as String?, 'currency'),
-    interval: sdkRequired<String>(json['interval'] as String?, 'interval'),
-    enforcement: sdkRequired<SpendLimitEnforcement>(
-      json['enforcement'] != null ? SpendLimitEnforcement.fromJson(json['enforcement'] as Map<String, dynamic>) : null,
-      'enforcement',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          OrganizationSpendLimitResource(
+            object: sdkRequired<OrganizationSpendLimitResourceObject>(
+              json['object'] != null
+                  ? OrganizationSpendLimitResourceObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            thresholdAmount: sdkRequired<int>(
+                (json['threshold_amount'] as num?)?.toInt(),
+                'threshold_amount'),
+            currency:
+                sdkRequired<String>(json['currency'] as String?, 'currency'),
+            interval:
+                sdkRequired<String>(json['interval'] as String?, 'interval'),
+            enforcement: sdkRequired<SpendLimitEnforcement>(
+              json['enforcement'] != null
+                  ? SpendLimitEnforcement.fromJson(
+                      json['enforcement'] as Map<String, dynamic>)
+                  : null,
+              'enforcement',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'threshold_amount': thresholdAmount,
-    'currency': currency,
-    'interval': interval,
-    'enforcement': enforcement.toJson(),
-  };
+        'object': object.toJson(),
+        'threshold_amount': thresholdAmount,
+        'currency': currency,
+        'interval': interval,
+        'enforcement': enforcement.toJson(),
+      };
 }
 
 /// Confirmation payload returned after deleting a project hard spend limit.
 class ProjectSpendLimitDeletedResource implements SdkJsonModel {
   /// The object type, which is always `project.spend_limit.deleted`.
   final ProjectSpendLimitDeletedResourceObject object;
+
   /// Whether the hard spend limit was deleted.
   final bool deleted;
 
-  const ProjectSpendLimitDeletedResource({required this.object, required this.deleted});
+  const ProjectSpendLimitDeletedResource(
+      {required this.object, required this.deleted});
 
   ProjectSpendLimitDeletedResource Function({
     ProjectSpendLimitDeletedResourceObject object,
@@ -127,37 +169,52 @@ class ProjectSpendLimitDeletedResource implements SdkJsonModel {
   ProjectSpendLimitDeletedResource _copyWith({
     Object? object = sdkOmittedValue,
     Object? deleted = sdkOmittedValue,
-  }) => ProjectSpendLimitDeletedResource(
-    object: identical(object, sdkOmittedValue) ? this.object : object as ProjectSpendLimitDeletedResourceObject,
-    deleted: identical(deleted, sdkOmittedValue) ? this.deleted : deleted as bool,
-  );
+  }) =>
+      ProjectSpendLimitDeletedResource(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as ProjectSpendLimitDeletedResourceObject,
+        deleted: identical(deleted, sdkOmittedValue)
+            ? this.deleted
+            : deleted as bool,
+      );
 
-  factory ProjectSpendLimitDeletedResource.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ProjectSpendLimitDeletedResource(
-    object: sdkRequired<ProjectSpendLimitDeletedResourceObject>(
-      json['object'] != null ? ProjectSpendLimitDeletedResourceObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    deleted: sdkRequired<bool>(json['deleted'] as bool?, 'deleted'),
-  ), json);
+  factory ProjectSpendLimitDeletedResource.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ProjectSpendLimitDeletedResource(
+            object: sdkRequired<ProjectSpendLimitDeletedResourceObject>(
+              json['object'] != null
+                  ? ProjectSpendLimitDeletedResourceObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            deleted: sdkRequired<bool>(json['deleted'] as bool?, 'deleted'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'deleted': deleted,
-  };
+        'object': object.toJson(),
+        'deleted': deleted,
+      };
 }
 
 /// Represents a hard spend limit configured at the project level.
 class ProjectSpendLimitResource implements SdkJsonModel {
   /// The object type, which is always `project.spend_limit`.
   final ProjectSpendLimitResourceObject object;
+
   /// The hard spend limit amount, in cents.
   final int thresholdAmount;
+
   /// The currency for the threshold amount. Currently, only `USD` is supported.
   final String currency;
+
   /// The time interval for evaluating spend against the threshold. Currently, only `month` is supported.
   final String interval;
+
   /// The current enforcement state of the hard spend limit.
   final SpendLimitEnforcement enforcement;
 
@@ -183,36 +240,60 @@ class ProjectSpendLimitResource implements SdkJsonModel {
     Object? currency = sdkOmittedValue,
     Object? interval = sdkOmittedValue,
     Object? enforcement = sdkOmittedValue,
-  }) => ProjectSpendLimitResource(
-    object: identical(object, sdkOmittedValue) ? this.object : object as ProjectSpendLimitResourceObject,
-    thresholdAmount: identical(thresholdAmount, sdkOmittedValue) ? this.thresholdAmount : thresholdAmount as int,
-    currency: identical(currency, sdkOmittedValue) ? this.currency : currency as String,
-    interval: identical(interval, sdkOmittedValue) ? this.interval : interval as String,
-    enforcement: identical(enforcement, sdkOmittedValue) ? this.enforcement : enforcement as SpendLimitEnforcement,
-  );
+  }) =>
+      ProjectSpendLimitResource(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as ProjectSpendLimitResourceObject,
+        thresholdAmount: identical(thresholdAmount, sdkOmittedValue)
+            ? this.thresholdAmount
+            : thresholdAmount as int,
+        currency: identical(currency, sdkOmittedValue)
+            ? this.currency
+            : currency as String,
+        interval: identical(interval, sdkOmittedValue)
+            ? this.interval
+            : interval as String,
+        enforcement: identical(enforcement, sdkOmittedValue)
+            ? this.enforcement
+            : enforcement as SpendLimitEnforcement,
+      );
 
-  factory ProjectSpendLimitResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ProjectSpendLimitResource(
-    object: sdkRequired<ProjectSpendLimitResourceObject>(
-      json['object'] != null ? ProjectSpendLimitResourceObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    thresholdAmount: sdkRequired<int>((json['threshold_amount'] as num?)?.toInt(), 'threshold_amount'),
-    currency: sdkRequired<String>(json['currency'] as String?, 'currency'),
-    interval: sdkRequired<String>(json['interval'] as String?, 'interval'),
-    enforcement: sdkRequired<SpendLimitEnforcement>(
-      json['enforcement'] != null ? SpendLimitEnforcement.fromJson(json['enforcement'] as Map<String, dynamic>) : null,
-      'enforcement',
-    ),
-  ), json);
+  factory ProjectSpendLimitResource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ProjectSpendLimitResource(
+            object: sdkRequired<ProjectSpendLimitResourceObject>(
+              json['object'] != null
+                  ? ProjectSpendLimitResourceObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            thresholdAmount: sdkRequired<int>(
+                (json['threshold_amount'] as num?)?.toInt(),
+                'threshold_amount'),
+            currency:
+                sdkRequired<String>(json['currency'] as String?, 'currency'),
+            interval:
+                sdkRequired<String>(json['interval'] as String?, 'interval'),
+            enforcement: sdkRequired<SpendLimitEnforcement>(
+              json['enforcement'] != null
+                  ? SpendLimitEnforcement.fromJson(
+                      json['enforcement'] as Map<String, dynamic>)
+                  : null,
+              'enforcement',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'threshold_amount': thresholdAmount,
-    'currency': currency,
-    'interval': interval,
-    'enforcement': enforcement.toJson(),
-  };
+        'object': object.toJson(),
+        'threshold_amount': thresholdAmount,
+        'currency': currency,
+        'interval': interval,
+        'enforcement': enforcement.toJson(),
+      };
 }
 
 // SpendLimitCurrency = String
@@ -226,18 +307,23 @@ class SpendLimitEnforcement implements SdkJsonModel {
 
   SpendLimitEnforcement Function({String status}) get copyWith => _copyWith;
 
-  SpendLimitEnforcement _copyWith({Object? status = sdkOmittedValue}) => SpendLimitEnforcement(
-    status: identical(status, sdkOmittedValue) ? this.status : status as String,
-  );
+  SpendLimitEnforcement _copyWith({Object? status = sdkOmittedValue}) =>
+      SpendLimitEnforcement(
+        status:
+            identical(status, sdkOmittedValue) ? this.status : status as String,
+      );
 
-  factory SpendLimitEnforcement.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SpendLimitEnforcement(
-    status: sdkRequired<String>(json['status'] as String?, 'status'),
-  ), json);
+  factory SpendLimitEnforcement.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SpendLimitEnforcement(
+            status: sdkRequired<String>(json['status'] as String?, 'status'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'status': status,
-  };
+        'status': status,
+      };
 }
 
 // SpendLimitEnforcementStatus = String
@@ -248,8 +334,10 @@ class SpendLimitEnforcement implements SdkJsonModel {
 class UpdateOrganizationSpendLimitBody implements SdkJsonModel {
   /// The hard spend limit amount, in cents.
   final int thresholdAmount;
+
   /// The currency for the threshold amount. Currently, only `USD` is supported.
   final UpdateOrganizationSpendLimitBodyCurrency currency;
+
   /// The time interval for evaluating spend against the threshold. Currently, only `month` is supported.
   final UpdateOrganizationSpendLimitBodyInterval interval;
 
@@ -269,49 +357,72 @@ class UpdateOrganizationSpendLimitBody implements SdkJsonModel {
     Object? thresholdAmount = sdkOmittedValue,
     Object? currency = sdkOmittedValue,
     Object? interval = sdkOmittedValue,
-  }) => UpdateOrganizationSpendLimitBody(
-    thresholdAmount: identical(thresholdAmount, sdkOmittedValue) ? this.thresholdAmount : thresholdAmount as int,
-    currency: identical(
-      currency,
-      sdkOmittedValue,
-    ) ? this.currency : currency as UpdateOrganizationSpendLimitBodyCurrency,
-    interval: identical(
-      interval,
-      sdkOmittedValue,
-    ) ? this.interval : interval as UpdateOrganizationSpendLimitBodyInterval,
-  );
+  }) =>
+      UpdateOrganizationSpendLimitBody(
+        thresholdAmount: identical(thresholdAmount, sdkOmittedValue)
+            ? this.thresholdAmount
+            : thresholdAmount as int,
+        currency: identical(
+          currency,
+          sdkOmittedValue,
+        )
+            ? this.currency
+            : currency as UpdateOrganizationSpendLimitBodyCurrency,
+        interval: identical(
+          interval,
+          sdkOmittedValue,
+        )
+            ? this.interval
+            : interval as UpdateOrganizationSpendLimitBodyInterval,
+      );
 
-  factory UpdateOrganizationSpendLimitBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(UpdateOrganizationSpendLimitBody(
-    thresholdAmount: sdkRequired<int>((json['threshold_amount'] as num?)?.toInt(), 'threshold_amount'),
-    currency: sdkRequired<UpdateOrganizationSpendLimitBodyCurrency>(
-      json['currency'] != null ? UpdateOrganizationSpendLimitBodyCurrency.fromJson(json['currency'] as String) : null,
-      'currency',
-    ),
-    interval: sdkRequired<UpdateOrganizationSpendLimitBodyInterval>(
-      json['interval'] != null ? UpdateOrganizationSpendLimitBodyInterval.fromJson(json['interval'] as String) : null,
-      'interval',
-    ),
-  ), json);
+  factory UpdateOrganizationSpendLimitBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UpdateOrganizationSpendLimitBody(
+            thresholdAmount: sdkRequired<int>(
+                (json['threshold_amount'] as num?)?.toInt(),
+                'threshold_amount'),
+            currency: sdkRequired<UpdateOrganizationSpendLimitBodyCurrency>(
+              json['currency'] != null
+                  ? UpdateOrganizationSpendLimitBodyCurrency.fromJson(
+                      json['currency'] as String)
+                  : null,
+              'currency',
+            ),
+            interval: sdkRequired<UpdateOrganizationSpendLimitBodyInterval>(
+              json['interval'] != null
+                  ? UpdateOrganizationSpendLimitBodyInterval.fromJson(
+                      json['interval'] as String)
+                  : null,
+              'interval',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'threshold_amount': thresholdAmount,
-    'currency': currency.toJson(),
-    'interval': interval.toJson(),
-  };
+        'threshold_amount': thresholdAmount,
+        'currency': currency.toJson(),
+        'interval': interval.toJson(),
+      };
 }
 
 /// Parameters for the hard spend limit you want to create or replace.
 class UpdateProjectSpendLimitBody implements SdkJsonModel {
   /// The hard spend limit amount, in cents.
   final int thresholdAmount;
+
   /// The currency for the threshold amount. Currently, only `USD` is supported.
   final UpdateProjectSpendLimitBodyCurrency currency;
+
   /// The time interval for evaluating spend against the threshold. Currently, only `month` is supported.
   final UpdateProjectSpendLimitBodyInterval interval;
 
-  const UpdateProjectSpendLimitBody({required this.thresholdAmount, required this.currency, required this.interval});
+  const UpdateProjectSpendLimitBody(
+      {required this.thresholdAmount,
+      required this.currency,
+      required this.interval});
 
   UpdateProjectSpendLimitBody Function({
     int thresholdAmount,
@@ -323,28 +434,46 @@ class UpdateProjectSpendLimitBody implements SdkJsonModel {
     Object? thresholdAmount = sdkOmittedValue,
     Object? currency = sdkOmittedValue,
     Object? interval = sdkOmittedValue,
-  }) => UpdateProjectSpendLimitBody(
-    thresholdAmount: identical(thresholdAmount, sdkOmittedValue) ? this.thresholdAmount : thresholdAmount as int,
-    currency: identical(currency, sdkOmittedValue) ? this.currency : currency as UpdateProjectSpendLimitBodyCurrency,
-    interval: identical(interval, sdkOmittedValue) ? this.interval : interval as UpdateProjectSpendLimitBodyInterval,
-  );
+  }) =>
+      UpdateProjectSpendLimitBody(
+        thresholdAmount: identical(thresholdAmount, sdkOmittedValue)
+            ? this.thresholdAmount
+            : thresholdAmount as int,
+        currency: identical(currency, sdkOmittedValue)
+            ? this.currency
+            : currency as UpdateProjectSpendLimitBodyCurrency,
+        interval: identical(interval, sdkOmittedValue)
+            ? this.interval
+            : interval as UpdateProjectSpendLimitBodyInterval,
+      );
 
-  factory UpdateProjectSpendLimitBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(UpdateProjectSpendLimitBody(
-    thresholdAmount: sdkRequired<int>((json['threshold_amount'] as num?)?.toInt(), 'threshold_amount'),
-    currency: sdkRequired<UpdateProjectSpendLimitBodyCurrency>(
-      json['currency'] != null ? UpdateProjectSpendLimitBodyCurrency.fromJson(json['currency'] as String) : null,
-      'currency',
-    ),
-    interval: sdkRequired<UpdateProjectSpendLimitBodyInterval>(
-      json['interval'] != null ? UpdateProjectSpendLimitBodyInterval.fromJson(json['interval'] as String) : null,
-      'interval',
-    ),
-  ), json);
+  factory UpdateProjectSpendLimitBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UpdateProjectSpendLimitBody(
+            thresholdAmount: sdkRequired<int>(
+                (json['threshold_amount'] as num?)?.toInt(),
+                'threshold_amount'),
+            currency: sdkRequired<UpdateProjectSpendLimitBodyCurrency>(
+              json['currency'] != null
+                  ? UpdateProjectSpendLimitBodyCurrency.fromJson(
+                      json['currency'] as String)
+                  : null,
+              'currency',
+            ),
+            interval: sdkRequired<UpdateProjectSpendLimitBodyInterval>(
+              json['interval'] != null
+                  ? UpdateProjectSpendLimitBodyInterval.fromJson(
+                      json['interval'] as String)
+                  : null,
+              'interval',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'threshold_amount': thresholdAmount,
-    'currency': currency.toJson(),
-    'interval': interval.toJson(),
-  };
+        'threshold_amount': thresholdAmount,
+        'currency': currency.toJson(),
+        'interval': interval.toJson(),
+      };
 }

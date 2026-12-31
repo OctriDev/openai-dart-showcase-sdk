@@ -7,7 +7,10 @@ part of 'responses_response.dart';
 sealed class ResponseTruncation extends SdkUnion {
   const ResponseTruncation();
   factory ResponseTruncation.fromJson(Object? json) {
-    try { return ResponseTruncationPresetModel(ResponseTruncationPreset.fromJson(json as String)); } catch (_) {}
+    try {
+      return ResponseTruncationPresetModel(
+          ResponseTruncationPreset.fromJson(json as String));
+    } catch (_) {}
     throw FormatException("No variant matched for ResponseTruncation");
   }
 }
@@ -15,13 +18,16 @@ sealed class ResponseTruncation extends SdkUnion {
 final class ResponseTruncationPresetModel extends ResponseTruncation {
   final ResponseTruncationPreset value;
   const ResponseTruncationPresetModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 sealed class ResponseCompletedAt extends SdkUnion {
   const ResponseCompletedAt();
   factory ResponseCompletedAt.fromJson(Object? json) {
-    if (json is num) { return ResponseCompletedAtDouble(json.toDouble()); }
+    if (json is num) {
+      return ResponseCompletedAtDouble(json.toDouble());
+    }
     throw FormatException("No variant matched for ResponseCompletedAt");
   }
 }
@@ -29,7 +35,8 @@ sealed class ResponseCompletedAt extends SdkUnion {
 final class ResponseCompletedAtDouble extends ResponseCompletedAt {
   final double value;
   const ResponseCompletedAtDouble(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Details about why the response is incomplete.
@@ -42,26 +49,38 @@ class ResponseIncompleteDetails implements SdkJsonModel {
 
   const ResponseIncompleteDetails({this.reason});
 
-  ResponseIncompleteDetails Function({ResponseIncompleteDetailsReason? reason}) get copyWith => _copyWith;
+  ResponseIncompleteDetails Function({ResponseIncompleteDetailsReason? reason})
+      get copyWith => _copyWith;
 
-  ResponseIncompleteDetails _copyWith({Object? reason = sdkOmittedValue}) => ResponseIncompleteDetails(
-    reason: identical(reason, sdkOmittedValue) ? this.reason : reason as ResponseIncompleteDetailsReason?,
-  );
+  ResponseIncompleteDetails _copyWith({Object? reason = sdkOmittedValue}) =>
+      ResponseIncompleteDetails(
+        reason: identical(reason, sdkOmittedValue)
+            ? this.reason
+            : reason as ResponseIncompleteDetailsReason?,
+      );
 
-  factory ResponseIncompleteDetails.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ResponseIncompleteDetails(
-    reason: json['reason'] != null ? ResponseIncompleteDetailsReason.fromJson(json['reason'] as String) : null,
-  ), json);
+  factory ResponseIncompleteDetails.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseIncompleteDetails(
+            reason: json['reason'] != null
+                ? ResponseIncompleteDetailsReason.fromJson(
+                    json['reason'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (reason case final value?) 'reason': value.toJson(),
-  };
+        if (reason case final value?) 'reason': value.toJson(),
+      };
 }
 
 sealed class ResponseOutputTextData extends SdkUnion {
   const ResponseOutputTextData();
   factory ResponseOutputTextData.fromJson(Object? json) {
-    if (json is String) { return ResponseOutputTextDataString(json); }
+    if (json is String) {
+      return ResponseOutputTextDataString(json);
+    }
     throw FormatException("No variant matched for ResponseOutputTextData");
   }
 }
@@ -69,5 +88,6 @@ sealed class ResponseOutputTextData extends SdkUnion {
 final class ResponseOutputTextDataString extends ResponseOutputTextData {
   final String value;
   const ResponseOutputTextDataString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

@@ -11,63 +11,79 @@ class AuditLogServiceAccountDeleted implements SdkJsonModel {
 
   const AuditLogServiceAccountDeleted({this.id});
 
-  AuditLogServiceAccountDeleted Function({String? id}) get copyWith => _copyWith;
+  AuditLogServiceAccountDeleted Function({String? id}) get copyWith =>
+      _copyWith;
 
-  AuditLogServiceAccountDeleted _copyWith({Object? id = sdkOmittedValue}) => AuditLogServiceAccountDeleted(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-  );
+  AuditLogServiceAccountDeleted _copyWith({Object? id = sdkOmittedValue}) =>
+      AuditLogServiceAccountDeleted(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+      );
 
   factory AuditLogServiceAccountDeleted.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AuditLogServiceAccountDeleted(
-    id: json['id'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          AuditLogServiceAccountDeleted(
+            id: json['id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-  };
+        if (id case final value?) 'id': value,
+      };
 }
 
 /// The details for events with this `type`.
 class AuditLogWorkloadIdentityProviderCreated implements SdkJsonModel {
   /// The workload identity provider ID.
   final String? id;
+
   /// The payload used to create the workload identity provider.
   final Map<String, dynamic>? data;
 
   const AuditLogWorkloadIdentityProviderCreated({this.id, this.data});
 
-  AuditLogWorkloadIdentityProviderCreated Function({String? id, Map<String, dynamic>? data}) get copyWith => _copyWith;
+  AuditLogWorkloadIdentityProviderCreated Function(
+      {String? id, Map<String, dynamic>? data}) get copyWith => _copyWith;
 
   AuditLogWorkloadIdentityProviderCreated _copyWith({
     Object? id = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => AuditLogWorkloadIdentityProviderCreated(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    data: identical(data, sdkOmittedValue) ? this.data : data as Map<String, dynamic>?,
-  );
+  }) =>
+      AuditLogWorkloadIdentityProviderCreated(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as Map<String, dynamic>?,
+      );
 
-  factory AuditLogWorkloadIdentityProviderCreated.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AuditLogWorkloadIdentityProviderCreated(
-    id: json['id'] as String?,
-    data: json['data'] == null ? null : json['data'] as Map<String, dynamic>,
-  ), json);
+  factory AuditLogWorkloadIdentityProviderCreated.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AuditLogWorkloadIdentityProviderCreated(
+            id: json['id'] as String?,
+            data: json['data'] == null
+                ? null
+                : json['data'] as Map<String, dynamic>,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (data case final value?) 'data': value,
-  };
+        if (id case final value?) 'id': value,
+        if (data case final value?) 'data': value,
+      };
 }
 
 /// The details for events with this `type`.
 class AuditLogWorkloadIdentityProviderUpdated implements SdkJsonModel {
   /// The workload identity provider ID.
   final String? id;
+
   /// The payload used to update the workload identity provider.
   final Map<String, dynamic>? changesRequested;
 
-  const AuditLogWorkloadIdentityProviderUpdated({this.id, this.changesRequested});
+  const AuditLogWorkloadIdentityProviderUpdated(
+      {this.id, this.changesRequested});
 
   AuditLogWorkloadIdentityProviderUpdated Function({
     String? id,
@@ -77,69 +93,86 @@ class AuditLogWorkloadIdentityProviderUpdated implements SdkJsonModel {
   AuditLogWorkloadIdentityProviderUpdated _copyWith({
     Object? id = sdkOmittedValue,
     Object? changesRequested = sdkOmittedValue,
-  }) => AuditLogWorkloadIdentityProviderUpdated(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    changesRequested: identical(
-      changesRequested,
-      sdkOmittedValue,
-    ) ? this.changesRequested : changesRequested as Map<String, dynamic>?,
-  );
+  }) =>
+      AuditLogWorkloadIdentityProviderUpdated(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        changesRequested: identical(
+          changesRequested,
+          sdkOmittedValue,
+        )
+            ? this.changesRequested
+            : changesRequested as Map<String, dynamic>?,
+      );
 
-  factory AuditLogWorkloadIdentityProviderUpdated.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AuditLogWorkloadIdentityProviderUpdated(
-    id: json['id'] as String?,
-    changesRequested: json['changes_requested'] == null ? null : json['changes_requested'] as Map<String, dynamic>,
-  ), json);
+  factory AuditLogWorkloadIdentityProviderUpdated.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AuditLogWorkloadIdentityProviderUpdated(
+            id: json['id'] as String?,
+            changesRequested: json['changes_requested'] == null
+                ? null
+                : json['changes_requested'] as Map<String, dynamic>,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (changesRequested case final value?) 'changes_requested': value,
-  };
+        if (id case final value?) 'id': value,
+        if (changesRequested case final value?) 'changes_requested': value,
+      };
 }
 
 /// The details for events with this `type`.
 class AuditLogWorkloadIdentityProviderDeleted implements SdkJsonModel {
   /// The workload identity provider ID.
   final String? id;
+
   /// The workload identity provider name.
   final String? name;
 
   const AuditLogWorkloadIdentityProviderDeleted({this.id, this.name});
 
-  AuditLogWorkloadIdentityProviderDeleted Function({String? id, String? name}) get copyWith => _copyWith;
+  AuditLogWorkloadIdentityProviderDeleted Function({String? id, String? name})
+      get copyWith => _copyWith;
 
   AuditLogWorkloadIdentityProviderDeleted _copyWith({
     Object? id = sdkOmittedValue,
     Object? name = sdkOmittedValue,
-  }) => AuditLogWorkloadIdentityProviderDeleted(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-  );
+  }) =>
+      AuditLogWorkloadIdentityProviderDeleted(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+      );
 
-  factory AuditLogWorkloadIdentityProviderDeleted.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AuditLogWorkloadIdentityProviderDeleted(
-    id: json['id'] as String?,
-    name: json['name'] as String?,
-  ), json);
+  factory AuditLogWorkloadIdentityProviderDeleted.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AuditLogWorkloadIdentityProviderDeleted(
+            id: json['id'] as String?,
+            name: json['name'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-  };
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+      };
 }
 
 /// The details for events with this `type`.
 class AuditLogWorkloadIdentityProviderMappingCreated implements SdkJsonModel {
   /// The workload identity provider mapping ID.
   final String? id;
+
   /// The workload identity provider ID.
   final String? identityProviderId;
+
   /// The payload used to create the workload identity provider mapping.
   final Map<String, dynamic>? data;
 
-  const AuditLogWorkloadIdentityProviderMappingCreated({this.id, this.identityProviderId, this.data});
+  const AuditLogWorkloadIdentityProviderMappingCreated(
+      {this.id, this.identityProviderId, this.data});
 
   AuditLogWorkloadIdentityProviderMappingCreated Function({
     String? id,
@@ -151,40 +184,53 @@ class AuditLogWorkloadIdentityProviderMappingCreated implements SdkJsonModel {
     Object? id = sdkOmittedValue,
     Object? identityProviderId = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => AuditLogWorkloadIdentityProviderMappingCreated(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    identityProviderId: identical(
-      identityProviderId,
-      sdkOmittedValue,
-    ) ? this.identityProviderId : identityProviderId as String?,
-    data: identical(data, sdkOmittedValue) ? this.data : data as Map<String, dynamic>?,
-  );
+  }) =>
+      AuditLogWorkloadIdentityProviderMappingCreated(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        identityProviderId: identical(
+          identityProviderId,
+          sdkOmittedValue,
+        )
+            ? this.identityProviderId
+            : identityProviderId as String?,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as Map<String, dynamic>?,
+      );
 
-  factory AuditLogWorkloadIdentityProviderMappingCreated.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AuditLogWorkloadIdentityProviderMappingCreated(
-    id: json['id'] as String?,
-    identityProviderId: json['identity_provider_id'] as String?,
-    data: json['data'] == null ? null : json['data'] as Map<String, dynamic>,
-  ), json);
+  factory AuditLogWorkloadIdentityProviderMappingCreated.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AuditLogWorkloadIdentityProviderMappingCreated(
+            id: json['id'] as String?,
+            identityProviderId: json['identity_provider_id'] as String?,
+            data: json['data'] == null
+                ? null
+                : json['data'] as Map<String, dynamic>,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (identityProviderId case final value?) 'identity_provider_id': value,
-    if (data case final value?) 'data': value,
-  };
+        if (id case final value?) 'id': value,
+        if (identityProviderId case final value?) 'identity_provider_id': value,
+        if (data case final value?) 'data': value,
+      };
 }
 
 /// The details for events with this `type`.
 class AuditLogWorkloadIdentityProviderMappingUpdated implements SdkJsonModel {
   /// The workload identity provider mapping ID.
   final String? id;
+
   /// The workload identity provider ID.
   final String? identityProviderId;
+
   /// The payload used to update the workload identity provider mapping.
   final Map<String, dynamic>? changesRequested;
 
-  const AuditLogWorkloadIdentityProviderMappingUpdated({this.id, this.identityProviderId, this.changesRequested});
+  const AuditLogWorkloadIdentityProviderMappingUpdated(
+      {this.id, this.identityProviderId, this.changesRequested});
 
   AuditLogWorkloadIdentityProviderMappingUpdated Function({
     String? id,
@@ -196,41 +242,54 @@ class AuditLogWorkloadIdentityProviderMappingUpdated implements SdkJsonModel {
     Object? id = sdkOmittedValue,
     Object? identityProviderId = sdkOmittedValue,
     Object? changesRequested = sdkOmittedValue,
-  }) => AuditLogWorkloadIdentityProviderMappingUpdated(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    identityProviderId: identical(
-      identityProviderId,
-      sdkOmittedValue,
-    ) ? this.identityProviderId : identityProviderId as String?,
-    changesRequested: identical(
-      changesRequested,
-      sdkOmittedValue,
-    ) ? this.changesRequested : changesRequested as Map<String, dynamic>?,
-  );
+  }) =>
+      AuditLogWorkloadIdentityProviderMappingUpdated(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        identityProviderId: identical(
+          identityProviderId,
+          sdkOmittedValue,
+        )
+            ? this.identityProviderId
+            : identityProviderId as String?,
+        changesRequested: identical(
+          changesRequested,
+          sdkOmittedValue,
+        )
+            ? this.changesRequested
+            : changesRequested as Map<String, dynamic>?,
+      );
 
-  factory AuditLogWorkloadIdentityProviderMappingUpdated.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AuditLogWorkloadIdentityProviderMappingUpdated(
-    id: json['id'] as String?,
-    identityProviderId: json['identity_provider_id'] as String?,
-    changesRequested: json['changes_requested'] == null ? null : json['changes_requested'] as Map<String, dynamic>,
-  ), json);
+  factory AuditLogWorkloadIdentityProviderMappingUpdated.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AuditLogWorkloadIdentityProviderMappingUpdated(
+            id: json['id'] as String?,
+            identityProviderId: json['identity_provider_id'] as String?,
+            changesRequested: json['changes_requested'] == null
+                ? null
+                : json['changes_requested'] as Map<String, dynamic>,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (identityProviderId case final value?) 'identity_provider_id': value,
-    if (changesRequested case final value?) 'changes_requested': value,
-  };
+        if (id case final value?) 'id': value,
+        if (identityProviderId case final value?) 'identity_provider_id': value,
+        if (changesRequested case final value?) 'changes_requested': value,
+      };
 }
 
 /// The details for events with this `type`.
 class AuditLogWorkloadIdentityProviderMappingDeleted implements SdkJsonModel {
   /// The workload identity provider mapping ID.
   final String? id;
+
   /// The workload identity provider ID.
   final String? identityProviderId;
+
   /// The project ID.
   final String? projectId;
+
   /// The mapped service account ID.
   final String? serviceAccountId;
 
@@ -253,34 +312,44 @@ class AuditLogWorkloadIdentityProviderMappingDeleted implements SdkJsonModel {
     Object? identityProviderId = sdkOmittedValue,
     Object? projectId = sdkOmittedValue,
     Object? serviceAccountId = sdkOmittedValue,
-  }) => AuditLogWorkloadIdentityProviderMappingDeleted(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    identityProviderId: identical(
-      identityProviderId,
-      sdkOmittedValue,
-    ) ? this.identityProviderId : identityProviderId as String?,
-    projectId: identical(projectId, sdkOmittedValue) ? this.projectId : projectId as String?,
-    serviceAccountId: identical(
-      serviceAccountId,
-      sdkOmittedValue,
-    ) ? this.serviceAccountId : serviceAccountId as String?,
-  );
+  }) =>
+      AuditLogWorkloadIdentityProviderMappingDeleted(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        identityProviderId: identical(
+          identityProviderId,
+          sdkOmittedValue,
+        )
+            ? this.identityProviderId
+            : identityProviderId as String?,
+        projectId: identical(projectId, sdkOmittedValue)
+            ? this.projectId
+            : projectId as String?,
+        serviceAccountId: identical(
+          serviceAccountId,
+          sdkOmittedValue,
+        )
+            ? this.serviceAccountId
+            : serviceAccountId as String?,
+      );
 
-  factory AuditLogWorkloadIdentityProviderMappingDeleted.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AuditLogWorkloadIdentityProviderMappingDeleted(
-    id: json['id'] as String?,
-    identityProviderId: json['identity_provider_id'] as String?,
-    projectId: json['project_id'] as String?,
-    serviceAccountId: json['service_account_id'] as String?,
-  ), json);
+  factory AuditLogWorkloadIdentityProviderMappingDeleted.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AuditLogWorkloadIdentityProviderMappingDeleted(
+            id: json['id'] as String?,
+            identityProviderId: json['identity_provider_id'] as String?,
+            projectId: json['project_id'] as String?,
+            serviceAccountId: json['service_account_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (identityProviderId case final value?) 'identity_provider_id': value,
-    if (projectId case final value?) 'project_id': value,
-    if (serviceAccountId case final value?) 'service_account_id': value,
-  };
+        if (id case final value?) 'id': value,
+        if (identityProviderId case final value?) 'identity_provider_id': value,
+        if (projectId case final value?) 'project_id': value,
+        if (serviceAccountId case final value?) 'service_account_id': value,
+      };
 }
 
 /// The payload used to add the user to the project.
@@ -292,46 +361,62 @@ class AuditLogUserAddedData implements SdkJsonModel {
 
   AuditLogUserAddedData Function({String? role}) get copyWith => _copyWith;
 
-  AuditLogUserAddedData _copyWith({Object? role = sdkOmittedValue}) => AuditLogUserAddedData(
-    role: identical(role, sdkOmittedValue) ? this.role : role as String?,
-  );
+  AuditLogUserAddedData _copyWith({Object? role = sdkOmittedValue}) =>
+      AuditLogUserAddedData(
+        role: identical(role, sdkOmittedValue) ? this.role : role as String?,
+      );
 
-  factory AuditLogUserAddedData.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AuditLogUserAddedData(
-    role: json['role'] as String?,
-  ), json);
+  factory AuditLogUserAddedData.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AuditLogUserAddedData(
+            role: json['role'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (role case final value?) 'role': value,
-  };
+        if (role case final value?) 'role': value,
+      };
 }
 
 /// The details for events with this `type`.
 class AuditLogUserAdded implements SdkJsonModel {
   /// The user ID.
   final String? id;
+
   /// The payload used to add the user to the project.
   final AuditLogUserAddedData? data;
 
   const AuditLogUserAdded({this.id, this.data});
 
-  AuditLogUserAdded Function({String? id, AuditLogUserAddedData? data}) get copyWith => _copyWith;
+  AuditLogUserAdded Function({String? id, AuditLogUserAddedData? data})
+      get copyWith => _copyWith;
 
-  AuditLogUserAdded _copyWith({Object? id = sdkOmittedValue, Object? data = sdkOmittedValue}) => AuditLogUserAdded(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    data: identical(data, sdkOmittedValue) ? this.data : data as AuditLogUserAddedData?,
-  );
+  AuditLogUserAdded _copyWith(
+          {Object? id = sdkOmittedValue, Object? data = sdkOmittedValue}) =>
+      AuditLogUserAdded(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as AuditLogUserAddedData?,
+      );
 
-  factory AuditLogUserAdded.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AuditLogUserAdded(
-    id: json['id'] as String?,
-    data: json['data'] != null ? AuditLogUserAddedData.fromJson(json['data'] as Map<String, dynamic>) : null,
-  ), json);
+  factory AuditLogUserAdded.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AuditLogUserAdded(
+            id: json['id'] as String?,
+            data: json['data'] != null
+                ? AuditLogUserAddedData.fromJson(
+                    json['data'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (data case final value?) 'data': value.toJson(),
-  };
+        if (id case final value?) 'id': value,
+        if (data case final value?) 'data': value.toJson(),
+      };
 }
 
 /// The payload used to update the user.
@@ -341,21 +426,25 @@ class AuditLogUserUpdatedChangesRequested implements SdkJsonModel {
 
   const AuditLogUserUpdatedChangesRequested({this.role});
 
-  AuditLogUserUpdatedChangesRequested Function({String? role}) get copyWith => _copyWith;
+  AuditLogUserUpdatedChangesRequested Function({String? role}) get copyWith =>
+      _copyWith;
 
   AuditLogUserUpdatedChangesRequested _copyWith(
-    {Object? role = sdkOmittedValue}
-  ) => AuditLogUserUpdatedChangesRequested(
-    role: identical(role, sdkOmittedValue) ? this.role : role as String?,
-  );
+          {Object? role = sdkOmittedValue}) =>
+      AuditLogUserUpdatedChangesRequested(
+        role: identical(role, sdkOmittedValue) ? this.role : role as String?,
+      );
 
-  factory AuditLogUserUpdatedChangesRequested.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AuditLogUserUpdatedChangesRequested(
-    role: json['role'] as String?,
-  ), json);
+  factory AuditLogUserUpdatedChangesRequested.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AuditLogUserUpdatedChangesRequested(
+            role: json['role'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (role case final value?) 'role': value,
-  };
+        if (role case final value?) 'role': value,
+      };
 }

@@ -6,44 +6,50 @@ part of 'inline.dart';
 // Inline operation models
 /// The object type, which is always `thread`.
 final class ThreadObjectObject {
-
   final String value;
 
   const ThreadObjectObject._(this.value);
 
-  factory ThreadObjectObject.fromJson(String value) => ThreadObjectObject._(value);
+  factory ThreadObjectObject.fromJson(String value) =>
+      ThreadObjectObject._(value);
 
   static const thread = ThreadObjectObject._('thread');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ThreadObjectObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ThreadObjectObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Type discriminator that is always `chatkit.thread`.
 final class ThreadResourceObject {
-
   final String value;
 
   const ThreadResourceObject._(this.value);
 
-  factory ThreadResourceObject.fromJson(String value) => ThreadResourceObject._(value);
+  factory ThreadResourceObject.fromJson(String value) =>
+      ThreadResourceObject._(value);
 
   static const chatkitThread = ThreadResourceObject._('chatkit.thread');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ThreadResourceObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ThreadResourceObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `event` wire field.
@@ -52,14 +58,17 @@ enum ThreadStreamEventEvent {
 
   static ThreadStreamEventEvent fromJson(String value) {
     switch (value) {
-      case 'thread.created': return ThreadStreamEventEvent.threadCreated;
-      default: throw ArgumentError('Unknown ThreadStreamEventEvent: $value');
+      case 'thread.created':
+        return ThreadStreamEventEvent.threadCreated;
+      default:
+        throw ArgumentError('Unknown ThreadStreamEventEvent: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ThreadStreamEventEvent.threadCreated: return 'thread.created';
+      case ThreadStreamEventEvent.threadCreated:
+        return 'thread.created';
     }
   }
 
@@ -69,23 +78,27 @@ enum ThreadStreamEventEvent {
 
 /// Required enumerated value serialized in the `object` wire field.
 final class TokenCountsResourceObject {
-
   final String value;
 
   const TokenCountsResourceObject._(this.value);
 
-  factory TokenCountsResourceObject.fromJson(String value) => TokenCountsResourceObject._(value);
+  factory TokenCountsResourceObject.fromJson(String value) =>
+      TokenCountsResourceObject._(value);
 
-  static const responseInputTokens = TokenCountsResourceObject._('response.input_tokens');
+  static const responseInputTokens =
+      TokenCountsResourceObject._('response.input_tokens');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is TokenCountsResourceObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is TokenCountsResourceObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Constrains the tools available to the model to a pre-defined set.
@@ -93,24 +106,27 @@ final class TokenCountsResourceObject {
 /// message.
 /// `required` requires the model to call one or more of the allowed tools.
 final class ToolChoiceAllowedMode {
-
   final String value;
 
   const ToolChoiceAllowedMode._(this.value);
 
-  factory ToolChoiceAllowedMode.fromJson(String value) => ToolChoiceAllowedMode._(value);
+  factory ToolChoiceAllowedMode.fromJson(String value) =>
+      ToolChoiceAllowedMode._(value);
 
   static const auto = ToolChoiceAllowedMode._('auto');
   static const required_ = ToolChoiceAllowedMode._('required');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ToolChoiceAllowedMode && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ToolChoiceAllowedMode && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Allowed tool configuration type. Always `allowed_tools`.
@@ -119,14 +135,17 @@ enum ToolChoiceAllowedType {
 
   static ToolChoiceAllowedType fromJson(String value) {
     switch (value) {
-      case 'allowed_tools': return ToolChoiceAllowedType.allowedTools;
-      default: throw ArgumentError('Unknown ToolChoiceAllowedType: $value');
+      case 'allowed_tools':
+        return ToolChoiceAllowedType.allowedTools;
+      default:
+        throw ArgumentError('Unknown ToolChoiceAllowedType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ToolChoiceAllowedType.allowedTools: return 'allowed_tools';
+      case ToolChoiceAllowedType.allowedTools:
+        return 'allowed_tools';
     }
   }
 
@@ -140,14 +159,17 @@ enum ToolChoiceCustomType {
 
   static ToolChoiceCustomType fromJson(String value) {
     switch (value) {
-      case 'custom': return ToolChoiceCustomType.custom;
-      default: throw ArgumentError('Unknown ToolChoiceCustomType: $value');
+      case 'custom':
+        return ToolChoiceCustomType.custom;
+      default:
+        throw ArgumentError('Unknown ToolChoiceCustomType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ToolChoiceCustomType.custom: return 'custom';
+      case ToolChoiceCustomType.custom:
+        return 'custom';
     }
   }
 
@@ -161,14 +183,17 @@ enum ToolChoiceFunctionType {
 
   static ToolChoiceFunctionType fromJson(String value) {
     switch (value) {
-      case 'function': return ToolChoiceFunctionType.function;
-      default: throw ArgumentError('Unknown ToolChoiceFunctionType: $value');
+      case 'function':
+        return ToolChoiceFunctionType.function;
+      default:
+        throw ArgumentError('Unknown ToolChoiceFunctionType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ToolChoiceFunctionType.function: return 'function';
+      case ToolChoiceFunctionType.function:
+        return 'function';
     }
   }
 
@@ -182,14 +207,17 @@ enum ToolChoiceMCPType {
 
   static ToolChoiceMCPType fromJson(String value) {
     switch (value) {
-      case 'mcp': return ToolChoiceMCPType.mcp;
-      default: throw ArgumentError('Unknown ToolChoiceMCPType: $value');
+      case 'mcp':
+        return ToolChoiceMCPType.mcp;
+      default:
+        throw ArgumentError('Unknown ToolChoiceMCPType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ToolChoiceMCPType.mcp: return 'mcp';
+      case ToolChoiceMCPType.mcp:
+        return 'mcp';
     }
   }
 
@@ -219,28 +247,45 @@ enum ToolChoiceTypesType {
 
   static ToolChoiceTypesType fromJson(String value) {
     switch (value) {
-      case 'file_search': return ToolChoiceTypesType.fileSearch;
-      case 'web_search_preview': return ToolChoiceTypesType.webSearchPreview;
-      case 'computer': return ToolChoiceTypesType.computer;
-      case 'computer_use_preview': return ToolChoiceTypesType.computerUsePreview;
-      case 'computer_use': return ToolChoiceTypesType.computerUse;
-      case 'web_search_preview_2025_03_11': return ToolChoiceTypesType.webSearchPreview20250311;
-      case 'image_generation': return ToolChoiceTypesType.imageGeneration;
-      case 'code_interpreter': return ToolChoiceTypesType.codeInterpreter;
-      default: throw ArgumentError('Unknown ToolChoiceTypesType: $value');
+      case 'file_search':
+        return ToolChoiceTypesType.fileSearch;
+      case 'web_search_preview':
+        return ToolChoiceTypesType.webSearchPreview;
+      case 'computer':
+        return ToolChoiceTypesType.computer;
+      case 'computer_use_preview':
+        return ToolChoiceTypesType.computerUsePreview;
+      case 'computer_use':
+        return ToolChoiceTypesType.computerUse;
+      case 'web_search_preview_2025_03_11':
+        return ToolChoiceTypesType.webSearchPreview20250311;
+      case 'image_generation':
+        return ToolChoiceTypesType.imageGeneration;
+      case 'code_interpreter':
+        return ToolChoiceTypesType.codeInterpreter;
+      default:
+        throw ArgumentError('Unknown ToolChoiceTypesType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ToolChoiceTypesType.fileSearch: return 'file_search';
-      case ToolChoiceTypesType.webSearchPreview: return 'web_search_preview';
-      case ToolChoiceTypesType.computer: return 'computer';
-      case ToolChoiceTypesType.computerUsePreview: return 'computer_use_preview';
-      case ToolChoiceTypesType.computerUse: return 'computer_use';
-      case ToolChoiceTypesType.webSearchPreview20250311: return 'web_search_preview_2025_03_11';
-      case ToolChoiceTypesType.imageGeneration: return 'image_generation';
-      case ToolChoiceTypesType.codeInterpreter: return 'code_interpreter';
+      case ToolChoiceTypesType.fileSearch:
+        return 'file_search';
+      case ToolChoiceTypesType.webSearchPreview:
+        return 'web_search_preview';
+      case ToolChoiceTypesType.computer:
+        return 'computer';
+      case ToolChoiceTypesType.computerUsePreview:
+        return 'computer_use_preview';
+      case ToolChoiceTypesType.computerUse:
+        return 'computer_use';
+      case ToolChoiceTypesType.webSearchPreview20250311:
+        return 'web_search_preview_2025_03_11';
+      case ToolChoiceTypesType.imageGeneration:
+        return 'image_generation';
+      case ToolChoiceTypesType.codeInterpreter:
+        return 'code_interpreter';
     }
   }
 
@@ -254,14 +299,17 @@ enum ToolSearchCallType {
 
   static ToolSearchCallType fromJson(String value) {
     switch (value) {
-      case 'tool_search_call': return ToolSearchCallType.toolSearchCall;
-      default: throw ArgumentError('Unknown ToolSearchCallType: $value');
+      case 'tool_search_call':
+        return ToolSearchCallType.toolSearchCall;
+      default:
+        throw ArgumentError('Unknown ToolSearchCallType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ToolSearchCallType.toolSearchCall: return 'tool_search_call';
+      case ToolSearchCallType.toolSearchCall:
+        return 'tool_search_call';
     }
   }
 
@@ -275,14 +323,17 @@ enum ToolSearchCallItemParamType {
 
   static ToolSearchCallItemParamType fromJson(String value) {
     switch (value) {
-      case 'tool_search_call': return ToolSearchCallItemParamType.toolSearchCall;
-      default: throw ArgumentError('Unknown ToolSearchCallItemParamType: $value');
+      case 'tool_search_call':
+        return ToolSearchCallItemParamType.toolSearchCall;
+      default:
+        throw ArgumentError('Unknown ToolSearchCallItemParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ToolSearchCallItemParamType.toolSearchCall: return 'tool_search_call';
+      case ToolSearchCallItemParamType.toolSearchCall:
+        return 'tool_search_call';
     }
   }
 

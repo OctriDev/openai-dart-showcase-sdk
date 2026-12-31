@@ -7,51 +7,58 @@ part of 'assistants_create.dart';
 /// The default strategy. This strategy currently uses a `max_chunk_size_tokens` of `800` and `chunk_overlap_tokens` of
 /// `400`.
 class CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategy
-  implements SdkJsonModel {
+    implements SdkJsonModel {
   /// Always `auto`.
-  final CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategyType type;
+  final CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategyType
+      type;
 
   const CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategy(
-    {required this.type}
-  );
+      {required this.type});
 
-  CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategy Function({
-    CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategyType type
-  }) get copyWith => _copyWith;
+  CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategy Function(
+      {CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategyType
+          type}) get copyWith => _copyWith;
 
-  CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategy _copyWith(
-    {Object? type = sdkOmittedValue}
-  ) => CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategy(
-    type: identical(
-      type,
-      sdkOmittedValue,
-    )
-      ? this.type
-      : type as CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategyType,
-  );
+  CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategy
+      _copyWith({Object? type = sdkOmittedValue}) =>
+          CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategy(
+            type: identical(
+              type,
+              sdkOmittedValue,
+            )
+                ? this.type
+                : type
+                    as CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategyType,
+          );
 
-  factory CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategy.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategy(
-    type: sdkRequired<CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategyType>(
-      json['type'] != null
-        ? CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategyType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-  ), json);
+  factory CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategy.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategy(
+            type: sdkRequired<
+                CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategyType>(
+              json['type'] != null
+                  ? CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategyType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }
 
 /// Required object value serialized in the `static` wire field.
 class CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyStatic
-  implements SdkJsonModel {
+    implements SdkJsonModel {
   /// The maximum number of tokens in each chunk. The default value is `800`. The minimum value is `100` and the maximum
   /// value is `4096`.
   final int maxChunkSizeTokens;
+
   /// The number of tokens that overlap between chunks. The default value is `400`.
   /// Note that the overlap must not exceed half of `max_chunk_size_tokens`.
   final int chunkOverlapTokens;
@@ -61,140 +68,184 @@ class CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrat
     required this.chunkOverlapTokens,
   });
 
-  CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyStatic Function({
+  CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyStatic
+      Function({
     int maxChunkSizeTokens,
     int chunkOverlapTokens,
   }) get copyWith => _copyWith;
 
-  CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyStatic _copyWith({
+  CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyStatic
+      _copyWith({
     Object? maxChunkSizeTokens = sdkOmittedValue,
     Object? chunkOverlapTokens = sdkOmittedValue,
-  }) => CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyStatic(
-    maxChunkSizeTokens: identical(
-      maxChunkSizeTokens,
-      sdkOmittedValue,
-    ) ? this.maxChunkSizeTokens : maxChunkSizeTokens as int,
-    chunkOverlapTokens: identical(
-      chunkOverlapTokens,
-      sdkOmittedValue,
-    ) ? this.chunkOverlapTokens : chunkOverlapTokens as int,
-  );
+  }) =>
+          CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyStatic(
+            maxChunkSizeTokens: identical(
+              maxChunkSizeTokens,
+              sdkOmittedValue,
+            )
+                ? this.maxChunkSizeTokens
+                : maxChunkSizeTokens as int,
+            chunkOverlapTokens: identical(
+              chunkOverlapTokens,
+              sdkOmittedValue,
+            )
+                ? this.chunkOverlapTokens
+                : chunkOverlapTokens as int,
+          );
 
-  factory CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyStatic.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyStatic(
-    maxChunkSizeTokens: sdkRequired<int>((json['max_chunk_size_tokens'] as num?)?.toInt(), 'max_chunk_size_tokens'),
-    chunkOverlapTokens: sdkRequired<int>((json['chunk_overlap_tokens'] as num?)?.toInt(), 'chunk_overlap_tokens'),
-  ), json);
+  factory CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyStatic.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyStatic(
+            maxChunkSizeTokens: sdkRequired<int>(
+                (json['max_chunk_size_tokens'] as num?)?.toInt(),
+                'max_chunk_size_tokens'),
+            chunkOverlapTokens: sdkRequired<int>(
+                (json['chunk_overlap_tokens'] as num?)?.toInt(),
+                'chunk_overlap_tokens'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'max_chunk_size_tokens': maxChunkSizeTokens,
-    'chunk_overlap_tokens': chunkOverlapTokens,
-  };
+        'max_chunk_size_tokens': maxChunkSizeTokens,
+        'chunk_overlap_tokens': chunkOverlapTokens,
+      };
 }
 
 /// Optional object value serialized in the `chunking_strategy` wire field.
 class CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategy
-  implements SdkJsonModel {
+    implements SdkJsonModel {
   /// Always `static`.
-  final CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyType type;
+  final CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyType
+      type;
+
   /// Required object value serialized in the `static` wire field.
-  final CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyStatic static_;
+  final CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyStatic
+      static_;
 
   const CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategy({
     required this.type,
     required this.static_,
   });
 
-  CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategy Function({
-    CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyType type,
-    CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyStatic static_,
+  CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategy
+      Function({
+    CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyType
+        type,
+    CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyStatic
+        static_,
   }) get copyWith => _copyWith;
 
-  CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategy _copyWith({
+  CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategy
+      _copyWith({
     Object? type = sdkOmittedValue,
     Object? static_ = sdkOmittedValue,
-  }) => CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategy(
-    type: identical(
-      type,
-      sdkOmittedValue,
-    )
-      ? this.type
-      : type as CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyType,
-    static_: identical(
-      static_,
-      sdkOmittedValue,
-    )
-      ? this.static_
-      : static_ as CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyStatic,
-  );
+  }) =>
+          CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategy(
+            type: identical(
+              type,
+              sdkOmittedValue,
+            )
+                ? this.type
+                : type
+                    as CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyType,
+            static_: identical(
+              static_,
+              sdkOmittedValue,
+            )
+                ? this.static_
+                : static_
+                    as CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyStatic,
+          );
 
-  factory CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategy.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategy(
-    type: sdkRequired<CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyType>(
-      json['type'] != null
-        ? CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    static_: sdkRequired<CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyStatic>(
-      json['static'] != null
-        ? CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyStatic.fromJson(json['static'] as Map<String, dynamic>)
-        : null,
-      'static',
-    ),
-  ), json);
+  factory CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategy.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategy(
+            type: sdkRequired<
+                CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyType>(
+              json['type'] != null
+                  ? CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            static_: sdkRequired<
+                CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyStatic>(
+              json['static'] != null
+                  ? CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyStatic
+                      .fromJson(json['static'] as Map<String, dynamic>)
+                  : null,
+              'static',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'static': static_.toJson(),
-  };
+        'type': type.toJson(),
+        'static': static_.toJson(),
+      };
 }
 
-sealed class CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategy extends SdkUnion {
+sealed class CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategy
+    extends SdkUnion {
   const CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategy();
-  factory CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategy.fromJson(Object? json) {
+  factory CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategy.fromJson(
+      Object? json) {
     if (json is Map<String, dynamic>) {
       try {
-        final value = CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategy.fromJson(json);
+        final value =
+            CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategy
+                .fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAuto(value);
+          return CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAuto(
+              value);
         }
       } catch (_) {}
       try {
-        final value = CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategy.fromJson(json);
+        final value =
+            CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategy
+                .fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStatic(value);
+          return CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStatic(
+              value);
         }
       } catch (_) {}
     }
     try {
       return CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAuto(
-        CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategy.fromJson(json as Map<String, dynamic>)
-      );
+          CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategy
+              .fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStatic(
-        CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategy.fromJson(json as Map<String, dynamic>)
-      );
+          CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategy
+              .fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     throw FormatException(
-      "No variant matched for CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategy"
-    );
+        "No variant matched for CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategy");
   }
 }
 
 final class CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAuto
-  extends CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategy {
-  final CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategy value;
-  const CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAuto(this.value);
-  @override Object? toJson() => value.toJson();
+    extends CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategy {
+  final CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategy
+      value;
+  const CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAuto(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStatic
-  extends CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategy {
-  final CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategy value;
-  const CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStatic(this.value);
-  @override Object? toJson() => value.toJson();
+    extends CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategy {
+  final CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategy
+      value;
+  const CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStatic(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }

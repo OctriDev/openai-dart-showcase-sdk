@@ -11,10 +11,13 @@ part of 'realtime_realtime_server_event.dart';
 class RealtimeServerEventInputAudioBufferCommitted implements SdkJsonModel {
   /// The unique ID of the server event.
   final String eventId;
+
   /// The event type, must be `input_audio_buffer.committed`.
   final RealtimeServerEventInputAudioBufferCommittedType type;
+
   /// Optional `string` value serialized in the `previous_item_id` wire field.
   final String? previousItemId;
+
   /// The ID of the user message item that will be created.
   final String itemId;
 
@@ -37,29 +40,44 @@ class RealtimeServerEventInputAudioBufferCommitted implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? previousItemId = sdkOmittedValue,
     Object? itemId = sdkOmittedValue,
-  }) => RealtimeServerEventInputAudioBufferCommitted(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RealtimeServerEventInputAudioBufferCommittedType,
-    previousItemId: identical(previousItemId, sdkOmittedValue) ? this.previousItemId : previousItemId as String?,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-  );
+  }) =>
+      RealtimeServerEventInputAudioBufferCommitted(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RealtimeServerEventInputAudioBufferCommittedType,
+        previousItemId: identical(previousItemId, sdkOmittedValue)
+            ? this.previousItemId
+            : previousItemId as String?,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+      );
 
-  factory RealtimeServerEventInputAudioBufferCommitted.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeServerEventInputAudioBufferCommitted(
-    eventId: sdkRequired<String>(json['event_id'] as String?, 'event_id'),
-    type: sdkRequired<RealtimeServerEventInputAudioBufferCommittedType>(
-      json['type'] != null ? RealtimeServerEventInputAudioBufferCommittedType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    previousItemId: json['previous_item_id'] as String?,
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-  ), json);
+  factory RealtimeServerEventInputAudioBufferCommitted.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeServerEventInputAudioBufferCommitted(
+            eventId:
+                sdkRequired<String>(json['event_id'] as String?, 'event_id'),
+            type: sdkRequired<RealtimeServerEventInputAudioBufferCommittedType>(
+              json['type'] != null
+                  ? RealtimeServerEventInputAudioBufferCommittedType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            previousItemId: json['previous_item_id'] as String?,
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event_id': eventId,
-    'type': type.toJson(),
-    if (previousItemId case final value?) 'previous_item_id': value,
-    'item_id': itemId,
-  };
+        'event_id': eventId,
+        'type': type.toJson(),
+        if (previousItemId case final value?) 'previous_item_id': value,
+        'item_id': itemId,
+      };
 }

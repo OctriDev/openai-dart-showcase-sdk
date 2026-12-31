@@ -6,13 +6,15 @@ part of '../open_ai.dart';
 class SpendLimitsNamespace {
   final ClientConfig _config;
   SpendLimitsNamespace(ClientConfig config) : _config = config;
+
   /// Retrieves the hard spend limit configured for the organization. Use this operation to check the limit amount,
   /// currency, evaluation interval, and enforcement state.
   ///
   /// Get the organization's hard spend limit.
   Future<OrganizationSpendLimitResource> retrieveOrganization(
       {RequestOptions? requestOptions}) async {
-    return spend_limits_methods.retrieveSpendLimitsOrganization(_config, requestOptions: requestOptions);
+    return spend_limits_methods.retrieveSpendLimitsOrganization(_config,
+        requestOptions: requestOptions);
   }
 
   /// Create or replace the organization's hard spend limit.
@@ -36,7 +38,8 @@ class SpendLimitsNamespace {
   /// Delete the organization's hard spend limit.
   Future<OrganizationSpendLimitDeletedResource> deleteOrganization(
       {RequestOptions? requestOptions}) async {
-    return spend_limits_methods.deleteSpendLimitsOrganization(_config, requestOptions: requestOptions);
+    return spend_limits_methods.deleteSpendLimitsOrganization(_config,
+        requestOptions: requestOptions);
   }
 
   /// Retrieves the hard spend limit configured for a project. Use `project_id` to identify the project whose limit and
@@ -58,7 +61,8 @@ class SpendLimitsNamespace {
   /// Delete a project's hard spend limit.
   Future<ProjectSpendLimitDeletedResource> deleteProject(
       {required String projectId, RequestOptions? requestOptions}) async {
-    return spend_limits_methods.deleteSpendLimitsProject(_config, projectId: projectId, requestOptions: requestOptions);
+    return spend_limits_methods.deleteSpendLimitsProject(_config,
+        projectId: projectId, requestOptions: requestOptions);
   }
 
   /// Creates or replaces a project's hard spend limit. Supply `threshold_amount`, `currency`, and `interval` to set the
@@ -81,5 +85,4 @@ class SpendLimitsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

@@ -6,7 +6,6 @@ part of 'misc.dart';
 // misc domain models
 /// Typed representation of the `ModelIds` API schema.
 final class ModelIds {
-
   final String value;
 
   const ModelIds._(this.value);
@@ -18,11 +17,14 @@ final class ModelIds {
   static const o3Pro = ModelIds._('o3-pro');
   static const o3Pro20250610 = ModelIds._('o3-pro-2025-06-10');
   static const o3DeepResearch = ModelIds._('o3-deep-research');
-  static const o3DeepResearch20250626 = ModelIds._('o3-deep-research-2025-06-26');
+  static const o3DeepResearch20250626 =
+      ModelIds._('o3-deep-research-2025-06-26');
   static const o4MiniDeepResearch = ModelIds._('o4-mini-deep-research');
-  static const o4MiniDeepResearch20250626 = ModelIds._('o4-mini-deep-research-2025-06-26');
+  static const o4MiniDeepResearch20250626 =
+      ModelIds._('o4-mini-deep-research-2025-06-26');
   static const computerUsePreview = ModelIds._('computer-use-preview');
-  static const computerUsePreview20250311 = ModelIds._('computer-use-preview-2025-03-11');
+  static const computerUsePreview20250311 =
+      ModelIds._('computer-use-preview-2025-03-11');
   static const gpt55Pro = ModelIds._('gpt-5.5-pro');
   static const gpt55Pro20260423 = ModelIds._('gpt-5.5-pro-2026-04-23');
   static const gpt5Codex = ModelIds._('gpt-5-codex');
@@ -36,10 +38,12 @@ final class ModelIds {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ModelIds && other.value == value;
+  @override
+  bool operator ==(Object other) => other is ModelIds && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

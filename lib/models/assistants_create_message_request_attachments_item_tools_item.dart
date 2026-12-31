@@ -11,56 +11,64 @@ sealed class CreateMessageRequestAttachmentsItemToolsItem extends SdkUnion {
       try {
         final value = AssistantToolsCode.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return CreateMessageRequestAttachmentsItemToolsItemAssistantCode(value);
+          return CreateMessageRequestAttachmentsItemToolsItemAssistantCode(
+              value);
         }
       } catch (_) {}
       try {
         final value = AssistantToolsFileSearchTypeOnly.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return CreateMessageRequestAttachmentsItemToolsItemAssistantFileSearchTypeOnly(value);
+          return CreateMessageRequestAttachmentsItemToolsItemAssistantFileSearchTypeOnly(
+              value);
         }
       } catch (_) {}
     }
     try {
       return CreateMessageRequestAttachmentsItemToolsItemAssistantCode(
-        AssistantToolsCode.fromJson(json as Map<String, dynamic>)
-      );
+          AssistantToolsCode.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return CreateMessageRequestAttachmentsItemToolsItemAssistantFileSearchTypeOnly(
-        AssistantToolsFileSearchTypeOnly.fromJson(json as Map<String, dynamic>)
-      );
+          AssistantToolsFileSearchTypeOnly.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "code_interpreter",
-        "file_search",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "code_interpreter",
+          "file_search",
+        }.contains(json["type"])) {
       return UnknownCreateMessageRequestAttachmentsItemToolsItem(json);
     }
-    throw FormatException("No variant matched for CreateMessageRequestAttachmentsItemToolsItem");
+    throw FormatException(
+        "No variant matched for CreateMessageRequestAttachmentsItemToolsItem");
   }
 }
 
 final class CreateMessageRequestAttachmentsItemToolsItemAssistantCode
-  extends CreateMessageRequestAttachmentsItemToolsItem {
+    extends CreateMessageRequestAttachmentsItemToolsItem {
   final AssistantToolsCode value;
   const CreateMessageRequestAttachmentsItemToolsItemAssistantCode(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class CreateMessageRequestAttachmentsItemToolsItemAssistantFileSearchTypeOnly
-  extends CreateMessageRequestAttachmentsItemToolsItem {
+    extends CreateMessageRequestAttachmentsItemToolsItem {
   final AssistantToolsFileSearchTypeOnly value;
-  const CreateMessageRequestAttachmentsItemToolsItemAssistantFileSearchTypeOnly(this.value);
-  @override Object? toJson() => value.toJson();
+  const CreateMessageRequestAttachmentsItemToolsItemAssistantFileSearchTypeOnly(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [CreateMessageRequestAttachmentsItemToolsItem] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownCreateMessageRequestAttachmentsItemToolsItem extends CreateMessageRequestAttachmentsItemToolsItem {
+final class UnknownCreateMessageRequestAttachmentsItemToolsItem
+    extends CreateMessageRequestAttachmentsItemToolsItem {
   final Map<String, dynamic> raw;
   const UnknownCreateMessageRequestAttachmentsItemToolsItem(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

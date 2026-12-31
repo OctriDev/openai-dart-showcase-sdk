@@ -7,22 +7,30 @@ part of 'fine_tuning_fine.dart';
 sealed class FineTuneDPOHyperparametersNEpochs extends SdkUnion {
   const FineTuneDPOHyperparametersNEpochs();
   factory FineTuneDPOHyperparametersNEpochs.fromJson(Object? json) {
-    if (json is num) { return FineTuneDPOHyperparametersNEpochsInt(json.toInt()); }
+    if (json is num) {
+      return FineTuneDPOHyperparametersNEpochsInt(json.toInt());
+    }
     try {
-      return FineTuneDPOHyperparametersNEpochsAutoModel(FineTuneDPOHyperparametersNEpochsAuto.fromJson(json as String));
+      return FineTuneDPOHyperparametersNEpochsAutoModel(
+          FineTuneDPOHyperparametersNEpochsAuto.fromJson(json as String));
     } catch (_) {}
-    throw FormatException("No variant matched for FineTuneDPOHyperparametersNEpochs");
+    throw FormatException(
+        "No variant matched for FineTuneDPOHyperparametersNEpochs");
   }
 }
 
-final class FineTuneDPOHyperparametersNEpochsAutoModel extends FineTuneDPOHyperparametersNEpochs {
+final class FineTuneDPOHyperparametersNEpochsAutoModel
+    extends FineTuneDPOHyperparametersNEpochs {
   final FineTuneDPOHyperparametersNEpochsAuto value;
   const FineTuneDPOHyperparametersNEpochsAutoModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class FineTuneDPOHyperparametersNEpochsInt extends FineTuneDPOHyperparametersNEpochs {
+final class FineTuneDPOHyperparametersNEpochsInt
+    extends FineTuneDPOHyperparametersNEpochs {
   final int value;
   const FineTuneDPOHyperparametersNEpochsInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

@@ -8,10 +8,13 @@ part of 'responses_responses.dart';
 class ResponsesServerEventResponseAudioWsDelta implements SdkJsonModel {
   /// The type of the event. Always `response.audio.delta`.
   final ResponseAudioDeltaEventType type;
+
   /// A sequence number for this chunk of the stream response.
   final int sequenceNumber;
+
   /// A chunk of Base64 encoded response audio bytes.
   final String delta;
+
   /// The WebSocket lane that emitted this event. This field is present
   /// when the originating `response.create` event supplied a
   /// `stream_id`.
@@ -36,45 +39,61 @@ class ResponsesServerEventResponseAudioWsDelta implements SdkJsonModel {
     Object? sequenceNumber = sdkOmittedValue,
     Object? delta = sdkOmittedValue,
     Object? streamId = sdkOmittedValue,
-  }) => ResponsesServerEventResponseAudioWsDelta(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseAudioDeltaEventType,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-    delta: identical(delta, sdkOmittedValue) ? this.delta : delta as String,
-    streamId: identical(streamId, sdkOmittedValue) ? this.streamId : streamId as String?,
-  );
+  }) =>
+      ResponsesServerEventResponseAudioWsDelta(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseAudioDeltaEventType,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+        delta: identical(delta, sdkOmittedValue) ? this.delta : delta as String,
+        streamId: identical(streamId, sdkOmittedValue)
+            ? this.streamId
+            : streamId as String?,
+      );
 
-  factory ResponsesServerEventResponseAudioWsDelta.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponsesServerEventResponseAudioWsDelta(
-    type: sdkRequired<ResponseAudioDeltaEventType>(
-      json['type'] != null ? ResponseAudioDeltaEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-    delta: sdkRequired<String>(json['delta'] as String?, 'delta'),
-    streamId: json['stream_id'] as String?,
-  ), json);
+  factory ResponsesServerEventResponseAudioWsDelta.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponsesServerEventResponseAudioWsDelta(
+            type: sdkRequired<ResponseAudioDeltaEventType>(
+              json['type'] != null
+                  ? ResponseAudioDeltaEventType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+            delta: sdkRequired<String>(json['delta'] as String?, 'delta'),
+            streamId: json['stream_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'sequence_number': sequenceNumber,
-    'delta': delta,
-    if (streamId case final value?) 'stream_id': value,
-  };
+        'type': type.toJson(),
+        'sequence_number': sequenceNumber,
+        'delta': delta,
+        if (streamId case final value?) 'stream_id': value,
+      };
 }
 
 /// Emitted when the audio response is complete.
 class ResponsesServerEventResponseAudioWsDone implements SdkJsonModel {
   /// The type of the event. Always `response.audio.done`.
   final ResponseAudioDoneEventType type;
+
   /// The sequence number of the delta.
   final int sequenceNumber;
+
   /// The WebSocket lane that emitted this event. This field is present
   /// when the originating `response.create` event supplied a
   /// `stream_id`.
   final String? streamId;
 
-  const ResponsesServerEventResponseAudioWsDone({required this.type, required this.sequenceNumber, this.streamId});
+  const ResponsesServerEventResponseAudioWsDone(
+      {required this.type, required this.sequenceNumber, this.streamId});
 
   ResponsesServerEventResponseAudioWsDone Function({
     ResponseAudioDoneEventType type,
@@ -86,38 +105,55 @@ class ResponsesServerEventResponseAudioWsDone implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
     Object? streamId = sdkOmittedValue,
-  }) => ResponsesServerEventResponseAudioWsDone(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseAudioDoneEventType,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-    streamId: identical(streamId, sdkOmittedValue) ? this.streamId : streamId as String?,
-  );
+  }) =>
+      ResponsesServerEventResponseAudioWsDone(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseAudioDoneEventType,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+        streamId: identical(streamId, sdkOmittedValue)
+            ? this.streamId
+            : streamId as String?,
+      );
 
-  factory ResponsesServerEventResponseAudioWsDone.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponsesServerEventResponseAudioWsDone(
-    type: sdkRequired<ResponseAudioDoneEventType>(
-      json['type'] != null ? ResponseAudioDoneEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-    streamId: json['stream_id'] as String?,
-  ), json);
+  factory ResponsesServerEventResponseAudioWsDone.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponsesServerEventResponseAudioWsDone(
+            type: sdkRequired<ResponseAudioDoneEventType>(
+              json['type'] != null
+                  ? ResponseAudioDoneEventType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+            streamId: json['stream_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'sequence_number': sequenceNumber,
-    if (streamId case final value?) 'stream_id': value,
-  };
+        'type': type.toJson(),
+        'sequence_number': sequenceNumber,
+        if (streamId case final value?) 'stream_id': value,
+      };
 }
 
 /// Emitted when there is a partial transcript of audio.
-class ResponsesServerEventResponseAudioTranscriptWsDelta implements SdkJsonModel {
+class ResponsesServerEventResponseAudioTranscriptWsDelta
+    implements SdkJsonModel {
   /// The type of the event. Always `response.audio.transcript.delta`.
   final ResponseAudioTranscriptDeltaEventType type;
+
   /// The partial transcript of the audio response.
   final String delta;
+
   /// The sequence number of this event.
   final int sequenceNumber;
+
   /// The WebSocket lane that emitted this event. This field is present
   /// when the originating `response.create` event supplied a
   /// `stream_id`.
@@ -142,39 +178,56 @@ class ResponsesServerEventResponseAudioTranscriptWsDelta implements SdkJsonModel
     Object? delta = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
     Object? streamId = sdkOmittedValue,
-  }) => ResponsesServerEventResponseAudioTranscriptWsDelta(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseAudioTranscriptDeltaEventType,
-    delta: identical(delta, sdkOmittedValue) ? this.delta : delta as String,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-    streamId: identical(streamId, sdkOmittedValue) ? this.streamId : streamId as String?,
-  );
+  }) =>
+      ResponsesServerEventResponseAudioTranscriptWsDelta(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseAudioTranscriptDeltaEventType,
+        delta: identical(delta, sdkOmittedValue) ? this.delta : delta as String,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+        streamId: identical(streamId, sdkOmittedValue)
+            ? this.streamId
+            : streamId as String?,
+      );
 
-  factory ResponsesServerEventResponseAudioTranscriptWsDelta.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponsesServerEventResponseAudioTranscriptWsDelta(
-    type: sdkRequired<ResponseAudioTranscriptDeltaEventType>(
-      json['type'] != null ? ResponseAudioTranscriptDeltaEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    delta: sdkRequired<String>(json['delta'] as String?, 'delta'),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-    streamId: json['stream_id'] as String?,
-  ), json);
+  factory ResponsesServerEventResponseAudioTranscriptWsDelta.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponsesServerEventResponseAudioTranscriptWsDelta(
+            type: sdkRequired<ResponseAudioTranscriptDeltaEventType>(
+              json['type'] != null
+                  ? ResponseAudioTranscriptDeltaEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            delta: sdkRequired<String>(json['delta'] as String?, 'delta'),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+            streamId: json['stream_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'delta': delta,
-    'sequence_number': sequenceNumber,
-    if (streamId case final value?) 'stream_id': value,
-  };
+        'type': type.toJson(),
+        'delta': delta,
+        'sequence_number': sequenceNumber,
+        if (streamId case final value?) 'stream_id': value,
+      };
 }
 
 /// Emitted when the full audio transcript is completed.
-class ResponsesServerEventResponseAudioTranscriptWsDone implements SdkJsonModel {
+class ResponsesServerEventResponseAudioTranscriptWsDone
+    implements SdkJsonModel {
   /// The type of the event. Always `response.audio.transcript.done`.
   final ResponseAudioTranscriptDoneEventType type;
+
   /// The sequence number of this event.
   final int sequenceNumber;
+
   /// The WebSocket lane that emitted this event. This field is present
   /// when the originating `response.create` event supplied a
   /// `stream_id`.
@@ -196,42 +249,62 @@ class ResponsesServerEventResponseAudioTranscriptWsDone implements SdkJsonModel 
     Object? type = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
     Object? streamId = sdkOmittedValue,
-  }) => ResponsesServerEventResponseAudioTranscriptWsDone(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseAudioTranscriptDoneEventType,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-    streamId: identical(streamId, sdkOmittedValue) ? this.streamId : streamId as String?,
-  );
+  }) =>
+      ResponsesServerEventResponseAudioTranscriptWsDone(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseAudioTranscriptDoneEventType,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+        streamId: identical(streamId, sdkOmittedValue)
+            ? this.streamId
+            : streamId as String?,
+      );
 
-  factory ResponsesServerEventResponseAudioTranscriptWsDone.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponsesServerEventResponseAudioTranscriptWsDone(
-    type: sdkRequired<ResponseAudioTranscriptDoneEventType>(
-      json['type'] != null ? ResponseAudioTranscriptDoneEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-    streamId: json['stream_id'] as String?,
-  ), json);
+  factory ResponsesServerEventResponseAudioTranscriptWsDone.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponsesServerEventResponseAudioTranscriptWsDone(
+            type: sdkRequired<ResponseAudioTranscriptDoneEventType>(
+              json['type'] != null
+                  ? ResponseAudioTranscriptDoneEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+            streamId: json['stream_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'sequence_number': sequenceNumber,
-    if (streamId case final value?) 'stream_id': value,
-  };
+        'type': type.toJson(),
+        'sequence_number': sequenceNumber,
+        if (streamId case final value?) 'stream_id': value,
+      };
 }
 
 /// Emitted when a partial code snippet is streamed by the code interpreter.
-class ResponsesServerEventResponseCodeInterpreterCallCodeWsDelta implements SdkJsonModel {
+class ResponsesServerEventResponseCodeInterpreterCallCodeWsDelta
+    implements SdkJsonModel {
   /// The type of the event. Always `response.code_interpreter_call_code.delta`.
   final ResponseCodeInterpreterCallCodeDeltaEventType type;
+
   /// The index of the output item in the response for which the code is being streamed.
   final int outputIndex;
+
   /// The unique identifier of the code interpreter tool call item.
   final String itemId;
+
   /// The partial code snippet being streamed by the code interpreter.
   final String delta;
+
   /// The sequence number of this event, used to order streaming events.
   final int sequenceNumber;
+
   /// The WebSocket lane that emitted this event. This field is present
   /// when the originating `response.create` event supplied a
   /// `stream_id`.
@@ -262,51 +335,75 @@ class ResponsesServerEventResponseCodeInterpreterCallCodeWsDelta implements SdkJ
     Object? delta = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
     Object? streamId = sdkOmittedValue,
-  }) => ResponsesServerEventResponseCodeInterpreterCallCodeWsDelta(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseCodeInterpreterCallCodeDeltaEventType,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    delta: identical(delta, sdkOmittedValue) ? this.delta : delta as String,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-    streamId: identical(streamId, sdkOmittedValue) ? this.streamId : streamId as String?,
-  );
+  }) =>
+      ResponsesServerEventResponseCodeInterpreterCallCodeWsDelta(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseCodeInterpreterCallCodeDeltaEventType,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        delta: identical(delta, sdkOmittedValue) ? this.delta : delta as String,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+        streamId: identical(streamId, sdkOmittedValue)
+            ? this.streamId
+            : streamId as String?,
+      );
 
-  factory ResponsesServerEventResponseCodeInterpreterCallCodeWsDelta.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponsesServerEventResponseCodeInterpreterCallCodeWsDelta(
-    type: sdkRequired<ResponseCodeInterpreterCallCodeDeltaEventType>(
-      json['type'] != null ? ResponseCodeInterpreterCallCodeDeltaEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    delta: sdkRequired<String>(json['delta'] as String?, 'delta'),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-    streamId: json['stream_id'] as String?,
-  ), json);
+  factory ResponsesServerEventResponseCodeInterpreterCallCodeWsDelta.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponsesServerEventResponseCodeInterpreterCallCodeWsDelta(
+            type: sdkRequired<ResponseCodeInterpreterCallCodeDeltaEventType>(
+              json['type'] != null
+                  ? ResponseCodeInterpreterCallCodeDeltaEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            delta: sdkRequired<String>(json['delta'] as String?, 'delta'),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+            streamId: json['stream_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'output_index': outputIndex,
-    'item_id': itemId,
-    'delta': delta,
-    'sequence_number': sequenceNumber,
-    if (streamId case final value?) 'stream_id': value,
-  };
+        'type': type.toJson(),
+        'output_index': outputIndex,
+        'item_id': itemId,
+        'delta': delta,
+        'sequence_number': sequenceNumber,
+        if (streamId case final value?) 'stream_id': value,
+      };
 }
 
 /// Emitted when the code snippet is finalized by the code interpreter.
-class ResponsesServerEventResponseCodeInterpreterCallCodeWsDone implements SdkJsonModel {
+class ResponsesServerEventResponseCodeInterpreterCallCodeWsDone
+    implements SdkJsonModel {
   /// The type of the event. Always `response.code_interpreter_call_code.done`.
   final ResponseCodeInterpreterCallCodeDoneEventType type;
+
   /// The index of the output item in the response for which the code is finalized.
   final int outputIndex;
+
   /// The unique identifier of the code interpreter tool call item.
   final String itemId;
+
   /// The final code snippet output by the code interpreter.
   final String code;
+
   /// The sequence number of this event, used to order streaming events.
   final int sequenceNumber;
+
   /// The WebSocket lane that emitted this event. This field is present
   /// when the originating `response.create` event supplied a
   /// `stream_id`.
@@ -337,49 +434,72 @@ class ResponsesServerEventResponseCodeInterpreterCallCodeWsDone implements SdkJs
     Object? code = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
     Object? streamId = sdkOmittedValue,
-  }) => ResponsesServerEventResponseCodeInterpreterCallCodeWsDone(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseCodeInterpreterCallCodeDoneEventType,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    code: identical(code, sdkOmittedValue) ? this.code : code as String,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-    streamId: identical(streamId, sdkOmittedValue) ? this.streamId : streamId as String?,
-  );
+  }) =>
+      ResponsesServerEventResponseCodeInterpreterCallCodeWsDone(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseCodeInterpreterCallCodeDoneEventType,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        code: identical(code, sdkOmittedValue) ? this.code : code as String,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+        streamId: identical(streamId, sdkOmittedValue)
+            ? this.streamId
+            : streamId as String?,
+      );
 
-  factory ResponsesServerEventResponseCodeInterpreterCallCodeWsDone.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponsesServerEventResponseCodeInterpreterCallCodeWsDone(
-    type: sdkRequired<ResponseCodeInterpreterCallCodeDoneEventType>(
-      json['type'] != null ? ResponseCodeInterpreterCallCodeDoneEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    code: sdkRequired<String>(json['code'] as String?, 'code'),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-    streamId: json['stream_id'] as String?,
-  ), json);
+  factory ResponsesServerEventResponseCodeInterpreterCallCodeWsDone.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponsesServerEventResponseCodeInterpreterCallCodeWsDone(
+            type: sdkRequired<ResponseCodeInterpreterCallCodeDoneEventType>(
+              json['type'] != null
+                  ? ResponseCodeInterpreterCallCodeDoneEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            code: sdkRequired<String>(json['code'] as String?, 'code'),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+            streamId: json['stream_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'output_index': outputIndex,
-    'item_id': itemId,
-    'code': code,
-    'sequence_number': sequenceNumber,
-    if (streamId case final value?) 'stream_id': value,
-  };
+        'type': type.toJson(),
+        'output_index': outputIndex,
+        'item_id': itemId,
+        'code': code,
+        'sequence_number': sequenceNumber,
+        if (streamId case final value?) 'stream_id': value,
+      };
 }
 
 /// Emitted when the code interpreter call is completed.
-class ResponsesServerEventResponseCodeInterpreterCallWsCompleted implements SdkJsonModel {
+class ResponsesServerEventResponseCodeInterpreterCallWsCompleted
+    implements SdkJsonModel {
   /// The type of the event. Always `response.code_interpreter_call.completed`.
   final ResponseCodeInterpreterCallCompletedEventType type;
+
   /// The index of the output item in the response for which the code interpreter call is completed.
   final int outputIndex;
+
   /// The unique identifier of the code interpreter tool call item.
   final String itemId;
+
   /// The sequence number of this event, used to order streaming events.
   final int sequenceNumber;
+
   /// The WebSocket lane that emitted this event. This field is present
   /// when the originating `response.create` event supplied a
   /// `stream_id`.
@@ -407,32 +527,50 @@ class ResponsesServerEventResponseCodeInterpreterCallWsCompleted implements SdkJ
     Object? itemId = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
     Object? streamId = sdkOmittedValue,
-  }) => ResponsesServerEventResponseCodeInterpreterCallWsCompleted(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseCodeInterpreterCallCompletedEventType,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-    streamId: identical(streamId, sdkOmittedValue) ? this.streamId : streamId as String?,
-  );
+  }) =>
+      ResponsesServerEventResponseCodeInterpreterCallWsCompleted(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseCodeInterpreterCallCompletedEventType,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+        streamId: identical(streamId, sdkOmittedValue)
+            ? this.streamId
+            : streamId as String?,
+      );
 
-  factory ResponsesServerEventResponseCodeInterpreterCallWsCompleted.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponsesServerEventResponseCodeInterpreterCallWsCompleted(
-    type: sdkRequired<ResponseCodeInterpreterCallCompletedEventType>(
-      json['type'] != null ? ResponseCodeInterpreterCallCompletedEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-    streamId: json['stream_id'] as String?,
-  ), json);
+  factory ResponsesServerEventResponseCodeInterpreterCallWsCompleted.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponsesServerEventResponseCodeInterpreterCallWsCompleted(
+            type: sdkRequired<ResponseCodeInterpreterCallCompletedEventType>(
+              json['type'] != null
+                  ? ResponseCodeInterpreterCallCompletedEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+            streamId: json['stream_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'output_index': outputIndex,
-    'item_id': itemId,
-    'sequence_number': sequenceNumber,
-    if (streamId case final value?) 'stream_id': value,
-  };
+        'type': type.toJson(),
+        'output_index': outputIndex,
+        'item_id': itemId,
+        'sequence_number': sequenceNumber,
+        if (streamId case final value?) 'stream_id': value,
+      };
 }

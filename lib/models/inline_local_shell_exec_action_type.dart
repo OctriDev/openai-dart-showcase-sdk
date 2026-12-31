@@ -6,33 +6,36 @@ part of 'inline.dart';
 // Inline operation models
 /// The type of the local shell action. Always `exec`.
 final class LocalShellExecActionType {
-
   final String value;
 
   const LocalShellExecActionType._(this.value);
 
-  factory LocalShellExecActionType.fromJson(String value) => LocalShellExecActionType._(value);
+  factory LocalShellExecActionType.fromJson(String value) =>
+      LocalShellExecActionType._(value);
 
   static const exec = LocalShellExecActionType._('exec');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is LocalShellExecActionType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is LocalShellExecActionType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The status of the local shell call.
 final class LocalShellToolCallStatus {
-
   final String value;
 
   const LocalShellToolCallStatus._(this.value);
 
-  factory LocalShellToolCallStatus.fromJson(String value) => LocalShellToolCallStatus._(value);
+  factory LocalShellToolCallStatus.fromJson(String value) =>
+      LocalShellToolCallStatus._(value);
 
   static const inProgress = LocalShellToolCallStatus._('in_progress');
   static const completed = LocalShellToolCallStatus._('completed');
@@ -40,12 +43,15 @@ final class LocalShellToolCallStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is LocalShellToolCallStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is LocalShellToolCallStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the local shell call. Always `local_shell_call`.
@@ -54,14 +60,17 @@ enum LocalShellToolCallType {
 
   static LocalShellToolCallType fromJson(String value) {
     switch (value) {
-      case 'local_shell_call': return LocalShellToolCallType.localShellCall;
-      default: throw ArgumentError('Unknown LocalShellToolCallType: $value');
+      case 'local_shell_call':
+        return LocalShellToolCallType.localShellCall;
+      default:
+        throw ArgumentError('Unknown LocalShellToolCallType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LocalShellToolCallType.localShellCall: return 'local_shell_call';
+      case LocalShellToolCallType.localShellCall:
+        return 'local_shell_call';
     }
   }
 
@@ -71,25 +80,30 @@ enum LocalShellToolCallType {
 
 /// The status of the item. One of `in_progress`, `completed`, or `incomplete`.
 final class LocalShellToolCallOutputStatusPreset {
-
   final String value;
 
   const LocalShellToolCallOutputStatusPreset._(this.value);
 
-  factory LocalShellToolCallOutputStatusPreset.fromJson(String value) => LocalShellToolCallOutputStatusPreset._(value);
+  factory LocalShellToolCallOutputStatusPreset.fromJson(String value) =>
+      LocalShellToolCallOutputStatusPreset._(value);
 
-  static const inProgress = LocalShellToolCallOutputStatusPreset._('in_progress');
+  static const inProgress =
+      LocalShellToolCallOutputStatusPreset._('in_progress');
   static const completed = LocalShellToolCallOutputStatusPreset._('completed');
-  static const incomplete = LocalShellToolCallOutputStatusPreset._('incomplete');
+  static const incomplete =
+      LocalShellToolCallOutputStatusPreset._('incomplete');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is LocalShellToolCallOutputStatusPreset && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is LocalShellToolCallOutputStatusPreset && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the local shell tool call output. Always `local_shell_call_output`.
@@ -98,14 +112,17 @@ enum LocalShellToolCallOutputType {
 
   static LocalShellToolCallOutputType fromJson(String value) {
     switch (value) {
-      case 'local_shell_call_output': return LocalShellToolCallOutputType.localShellCallOutput;
-      default: throw ArgumentError('Unknown LocalShellToolCallOutputType: $value');
+      case 'local_shell_call_output':
+        return LocalShellToolCallOutputType.localShellCallOutput;
+      default:
+        throw ArgumentError('Unknown LocalShellToolCallOutputType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LocalShellToolCallOutputType.localShellCallOutput: return 'local_shell_call_output';
+      case LocalShellToolCallOutputType.localShellCallOutput:
+        return 'local_shell_call_output';
     }
   }
 
@@ -119,14 +136,17 @@ enum LocalShellToolParamType {
 
   static LocalShellToolParamType fromJson(String value) {
     switch (value) {
-      case 'local_shell': return LocalShellToolParamType.localShell;
-      default: throw ArgumentError('Unknown LocalShellToolParamType: $value');
+      case 'local_shell':
+        return LocalShellToolParamType.localShell;
+      default:
+        throw ArgumentError('Unknown LocalShellToolParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LocalShellToolParamType.localShell: return 'local_shell';
+      case LocalShellToolParamType.localShell:
+        return 'local_shell';
     }
   }
 
@@ -140,14 +160,17 @@ enum LockedStatusType {
 
   static LockedStatusType fromJson(String value) {
     switch (value) {
-      case 'locked': return LockedStatusType.locked;
-      default: throw ArgumentError('Unknown LockedStatusType: $value');
+      case 'locked':
+        return LockedStatusType.locked;
+      default:
+        throw ArgumentError('Unknown LockedStatusType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LockedStatusType.locked: return 'locked';
+      case LockedStatusType.locked:
+        return 'locked';
     }
   }
 
@@ -161,14 +184,17 @@ enum MCPApprovalRequestType {
 
   static MCPApprovalRequestType fromJson(String value) {
     switch (value) {
-      case 'mcp_approval_request': return MCPApprovalRequestType.mcpApprovalRequest;
-      default: throw ArgumentError('Unknown MCPApprovalRequestType: $value');
+      case 'mcp_approval_request':
+        return MCPApprovalRequestType.mcpApprovalRequest;
+      default:
+        throw ArgumentError('Unknown MCPApprovalRequestType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case MCPApprovalRequestType.mcpApprovalRequest: return 'mcp_approval_request';
+      case MCPApprovalRequestType.mcpApprovalRequest:
+        return 'mcp_approval_request';
     }
   }
 
@@ -182,14 +208,17 @@ enum MCPApprovalResponseType {
 
   static MCPApprovalResponseType fromJson(String value) {
     switch (value) {
-      case 'mcp_approval_response': return MCPApprovalResponseType.mcpApprovalResponse;
-      default: throw ArgumentError('Unknown MCPApprovalResponseType: $value');
+      case 'mcp_approval_response':
+        return MCPApprovalResponseType.mcpApprovalResponse;
+      default:
+        throw ArgumentError('Unknown MCPApprovalResponseType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case MCPApprovalResponseType.mcpApprovalResponse: return 'mcp_approval_response';
+      case MCPApprovalResponseType.mcpApprovalResponse:
+        return 'mcp_approval_response';
     }
   }
 
@@ -203,14 +232,17 @@ enum MCPApprovalResponseResourceType {
 
   static MCPApprovalResponseResourceType fromJson(String value) {
     switch (value) {
-      case 'mcp_approval_response': return MCPApprovalResponseResourceType.mcpApprovalResponse;
-      default: throw ArgumentError('Unknown MCPApprovalResponseResourceType: $value');
+      case 'mcp_approval_response':
+        return MCPApprovalResponseResourceType.mcpApprovalResponse;
+      default:
+        throw ArgumentError('Unknown MCPApprovalResponseResourceType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case MCPApprovalResponseResourceType.mcpApprovalResponse: return 'mcp_approval_response';
+      case MCPApprovalResponseResourceType.mcpApprovalResponse:
+        return 'mcp_approval_response';
     }
   }
 
@@ -224,14 +256,17 @@ enum McpCallItemResourceType {
 
   static McpCallItemResourceType fromJson(String value) {
     switch (value) {
-      case 'mcp_call': return McpCallItemResourceType.mcpCall;
-      default: throw ArgumentError('Unknown McpCallItemResourceType: $value');
+      case 'mcp_call':
+        return McpCallItemResourceType.mcpCall;
+      default:
+        throw ArgumentError('Unknown McpCallItemResourceType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case McpCallItemResourceType.mcpCall: return 'mcp_call';
+      case McpCallItemResourceType.mcpCall:
+        return 'mcp_call';
     }
   }
 
@@ -245,14 +280,17 @@ enum MCPListToolsType {
 
   static MCPListToolsType fromJson(String value) {
     switch (value) {
-      case 'mcp_list_tools': return MCPListToolsType.mcpListTools;
-      default: throw ArgumentError('Unknown MCPListToolsType: $value');
+      case 'mcp_list_tools':
+        return MCPListToolsType.mcpListTools;
+      default:
+        throw ArgumentError('Unknown MCPListToolsType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case MCPListToolsType.mcpListTools: return 'mcp_list_tools';
+      case MCPListToolsType.mcpListTools:
+        return 'mcp_list_tools';
     }
   }
 
@@ -264,16 +302,23 @@ enum MCPListToolsType {
 enum McpOauthTokenEndpointAuthResourceClientSecretBasicType {
   clientSecretBasic;
 
-  static McpOauthTokenEndpointAuthResourceClientSecretBasicType fromJson(String value) {
+  static McpOauthTokenEndpointAuthResourceClientSecretBasicType fromJson(
+      String value) {
     switch (value) {
-      case 'client_secret_basic': return McpOauthTokenEndpointAuthResourceClientSecretBasicType.clientSecretBasic;
-      default: throw ArgumentError('Unknown McpOauthTokenEndpointAuthResourceClientSecretBasicType: $value');
+      case 'client_secret_basic':
+        return McpOauthTokenEndpointAuthResourceClientSecretBasicType
+            .clientSecretBasic;
+      default:
+        throw ArgumentError(
+            'Unknown McpOauthTokenEndpointAuthResourceClientSecretBasicType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case McpOauthTokenEndpointAuthResourceClientSecretBasicType.clientSecretBasic: return 'client_secret_basic';
+      case McpOauthTokenEndpointAuthResourceClientSecretBasicType
+            .clientSecretBasic:
+        return 'client_secret_basic';
     }
   }
 

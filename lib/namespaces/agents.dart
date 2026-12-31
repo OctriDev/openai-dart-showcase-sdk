@@ -6,6 +6,7 @@ part of '../open_ai.dart';
 class AgentsNamespace {
   final ClientConfig _config;
   AgentsNamespace(ClientConfig config) : _config = config;
+
   /// Lists OpenAI-hosted environments owned by the authenticated principal. Requires access to the prewarming beta.
   Future<AgentEnvironmentListResource> listEnvironments(
       {int? limit,
@@ -308,7 +309,11 @@ class AgentsNamespace {
       ListOrderParam? order,
       String? after,
       RequestOptions? requestOptions}) async {
-    return agents_methods.listAgents(_config, limit: limit, order: order, after: after, requestOptions: requestOptions);
+    return agents_methods.listAgents(_config,
+        limit: limit,
+        order: order,
+        after: after,
+        requestOptions: requestOptions);
   }
 
   /// Lists reusable agents in the current project. See [agent
@@ -360,7 +365,8 @@ class AgentsNamespace {
   /// configuration](https://developers.openai.com/api/docs/guides/agents-api/configuration).
   Future<AgentResource> retrieve(
       {required String agentId, RequestOptions? requestOptions}) async {
-    return agents_methods.retrieveAgent(_config, agentId: agentId, requestOptions: requestOptions);
+    return agents_methods.retrieveAgent(_config,
+        agentId: agentId, requestOptions: requestOptions);
   }
 
   /// Updates a reusable agent. See [agent
@@ -397,7 +403,8 @@ class AgentsNamespace {
   /// configuration](https://developers.openai.com/api/docs/guides/agents-api/configuration).
   Future<DeletedAgentResource> delete(
       {required String agentId, RequestOptions? requestOptions}) async {
-    return agents_methods.deleteAgent(_config, agentId: agentId, requestOptions: requestOptions);
+    return agents_methods.deleteAgent(_config,
+        agentId: agentId, requestOptions: requestOptions);
   }
 
   /// Lists reusable environment templates without returning confidential values. See [reusing a hosted
@@ -612,7 +619,8 @@ class AgentsNamespace {
   /// sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage).
   Future<SessionResource> retrieveSession(
       {required String sessionId, RequestOptions? requestOptions}) async {
-    return agents_methods.retrieveAgentSession(_config, sessionId: sessionId, requestOptions: requestOptions);
+    return agents_methods.retrieveAgentSession(_config,
+        sessionId: sessionId, requestOptions: requestOptions);
   }
 
   /// Updates session metadata, model, reasoning effort, or service tier. Model settings apply to subsequent turns.
@@ -640,7 +648,8 @@ class AgentsNamespace {
   /// sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage).
   Future<DeletedSessionResource> deleteSession(
       {required String sessionId, RequestOptions? requestOptions}) async {
-    return agents_methods.deleteAgentSession(_config, sessionId: sessionId, requestOptions: requestOptions);
+    return agents_methods.deleteAgentSession(_config,
+        sessionId: sessionId, requestOptions: requestOptions);
   }
 
   /// Lists immutable artifacts published by completed hosted session turns. See [session
@@ -729,8 +738,10 @@ class AgentsNamespace {
 
   /// Streams live events for an agent session. See [session
   /// events](https://developers.openai.com/api/docs/guides/agents-api/sessions/events).
-  Stream<SessionEvent> listSessionEvents({required String sessionId, RequestOptions? requestOptions}) async* {
-    yield* agents_methods.listAgentSessionEvents(_config, sessionId: sessionId, requestOptions: requestOptions);
+  Stream<SessionEvent> listSessionEvents(
+      {required String sessionId, RequestOptions? requestOptions}) async* {
+    yield* agents_methods.listAgentSessionEvents(_config,
+        sessionId: sessionId, requestOptions: requestOptions);
   }
 
   /// Submits message, cancellation, tool-result, or computer-use approval-response events to a managed agent session.
@@ -922,5 +933,4 @@ class AgentsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

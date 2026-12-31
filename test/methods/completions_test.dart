@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_openai/octridev_openai.dart';
-import 'package:octridev_openai/methods/completions.dart' as completions_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_openai/methods/completions.dart'
+    as completions_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -26,7 +28,8 @@ void main() {
         seed: 1,
         stop: null,
         stream: false,
-        streamOptions: ChatCompletionStreamOptions.fromJson({'include_usage': false, 'include_obfuscation': false}),
+        streamOptions: ChatCompletionStreamOptions.fromJson(
+            {'include_usage': false, 'include_obfuscation': false}),
         suffix: 'test.',
         temperature: 1,
         topP: 1,
@@ -54,7 +57,8 @@ void main() {
           seed: 1,
           stop: null,
           stream: false,
-          streamOptions: ChatCompletionStreamOptions.fromJson({'include_usage': false, 'include_obfuscation': false}),
+          streamOptions: ChatCompletionStreamOptions.fromJson(
+              {'include_usage': false, 'include_obfuscation': false}),
           suffix: 'test.',
           temperature: 1,
           topP: 1,
@@ -64,27 +68,31 @@ void main() {
     });
 
     test('createCompletionStream', () async {
-      final example = MethodExample('createCompletion', 'createCompletionStream');
-      final actual = await completions_methods.createCompletionStream(
-        config,
-        model: 'model',
-        prompt: CreateCompletionRequestPrompt.fromJson('<|endoftext|>'),
-        bestOf: 1,
-        echo: false,
-        frequencyPenalty: 0,
-        logitBias: null,
-        logprobs: null,
-        maxTokens: 16,
-        n: 1,
-        presencePenalty: 0,
-        seed: 1,
-        stop: null,
-        streamOptions: ChatCompletionStreamOptions.fromJson({'include_usage': false, 'include_obfuscation': false}),
-        suffix: 'test.',
-        temperature: 1,
-        topP: 1,
-        user: 'user-1234',
-      ).first;
+      final example =
+          MethodExample('createCompletion', 'createCompletionStream');
+      final actual = await completions_methods
+          .createCompletionStream(
+            config,
+            model: 'model',
+            prompt: CreateCompletionRequestPrompt.fromJson('<|endoftext|>'),
+            bestOf: 1,
+            echo: false,
+            frequencyPenalty: 0,
+            logitBias: null,
+            logprobs: null,
+            maxTokens: 16,
+            n: 1,
+            presencePenalty: 0,
+            seed: 1,
+            stop: null,
+            streamOptions: ChatCompletionStreamOptions.fromJson(
+                {'include_usage': false, 'include_obfuscation': false}),
+            suffix: 'test.',
+            temperature: 1,
+            topP: 1,
+            user: 'user-1234',
+          )
+          .first;
       example.expectAnswer(actual);
     });
   });

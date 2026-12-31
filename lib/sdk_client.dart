@@ -28,7 +28,8 @@ const _operationServers = <String, String>{};
 
 // Paths start with `/`, so a base URL's trailing slash is trimmed rather than doubled.
 String _requestBaseUrl(ClientConfig cfg, String operationId) =>
-    (cfg.baseUrl ?? _operationServers[operationId] ?? SdkConfig.defaultBaseUrl).replaceFirst(RegExp(r'/+$'), '');
+    (cfg.baseUrl ?? _operationServers[operationId] ?? SdkConfig.defaultBaseUrl)
+        .replaceFirst(RegExp(r'/+$'), '');
 
 // The body flag that switches an operation's response to a stream: the stream
 // method sends it, the plain method drops it (its decoder cannot read events).
@@ -70,7 +71,8 @@ const _bracketFormFields = <String, Set<String>>{};
 Object? _withNulls(Object? body, RequestOptions? options) {
   final names = options?.nullFields ?? const <String>{};
   if (names.isEmpty) return body;
-  final fields = body is Map ? body.cast<String, Object?>() : const <String, Object?>{};
+  final fields =
+      body is Map ? body.cast<String, Object?>() : const <String, Object?>{};
   for (final name in names) {
     if (!identical(fields[name], sdkOmittedValue)) {
       throw SdkValidationError(
@@ -84,14 +86,20 @@ Object? _withNulls(Object? body, RequestOptions? options) {
 }
 
 /// [body] with its stream flag set for a stream call, or dropped for a plain one.
-Object? _withStreamSelector(Object? body, String operationId, String contentType) {
+Object? _withStreamSelector(
+    Object? body, String operationId, String contentType) {
   final selector = _streamSelectors[operationId];
-  if (selector == null || body == null || identical(body, sdkOmittedValue) || body is List<int>) {
+  if (selector == null ||
+      body == null ||
+      identical(body, sdkOmittedValue) ||
+      body is List<int>) {
     return body;
   }
   final (name, value, streaming) = selector;
   final wire = _formFields(body) ??
-      (contentType.contains('json') ? jsonDecode(SdkUtils.encodeJson(body)) : null);
+      (contentType.contains('json')
+          ? jsonDecode(SdkUtils.encodeJson(body))
+          : null);
   if (wire is! Map<String, Object?>) return body;
   final fields = Map<String, Object?>.of(wire);
   if (streaming) {
@@ -101,6 +109,7 @@ Object? _withStreamSelector(Object? body, String operationId, String contentType
   }
   return fields;
 }
+
 const _jsonSequenceMediaTypes = {
   'application/x-ndjson',
   'application/ndjson',
@@ -117,8 +126,9 @@ const _jsonSequenceMediaTypes = {
 String _encodeJsonBody(Object body, String contentType, String operationId) {
   final mediaType = contentType.split(';').first.trim().toLowerCase();
   if (body is String && !mediaType.contains('json')) return body;
-  final fields =
-      mediaType == 'application/x-www-form-urlencoded' ? _formFields(body) : null;
+  final fields = mediaType == 'application/x-www-form-urlencoded'
+      ? _formFields(body)
+      : null;
   if (fields != null) {
     return _encodeFormBody(fields, _bracketFormFields[operationId] ?? const {});
   }
@@ -132,13 +142,15 @@ String _encodeJsonBody(Object body, String contentType, String operationId) {
       .join();
 }
 
-String _encodeFormBody(Map<Object?, Object?> fields, Set<String> bracketFields) {
+String _encodeFormBody(
+    Map<Object?, Object?> fields, Set<String> bracketFields) {
   final pairs = <String>[];
   fields.forEach((key, value) {
     if (identical(value, sdkOmittedValue)) return;
     if (bracketFields.contains(key)) {
       for (final (name, text) in SdkUtils.bracketPairs('$key', value)) {
-        pairs.add('${Uri.encodeQueryComponent(name)}=${Uri.encodeQueryComponent(text)}');
+        pairs.add(
+            '${Uri.encodeQueryComponent(name)}=${Uri.encodeQueryComponent(text)}');
       }
       return;
     }
@@ -211,17 +223,18 @@ Future<SdkResponse<T>> sdkRequest<T>(
   final cfg = config ?? SdkConfig.getConfig();
   final retry = options?.retry ?? cfg.retry ?? RetryConfig();
   final idem = cfg.idempotency ?? IdempotencyConfig();
-  final timeout = options?.timeout ?? cfg.timeout ?? const Duration(seconds: 30);
+  final timeout =
+      options?.timeout ?? cfg.timeout ?? const Duration(seconds: 30);
   final rng = Random();
   final upperMethod = method.toUpperCase();
 
   var (url, foreign) = _requestTarget(cfg, operationId, path);
 
   // Pre-resolve auth (OAuth2 fetch happens here, once per request).
-  final authResolved = foreign ? _AuthResolved({}, {}) : await _resolveAuth(cfg, operationId);
-  final mergedQuery = authResolved.query.isEmpty
-      ? query
-      : {...?query, ...authResolved.query};
+  final authResolved =
+      foreign ? _AuthResolved({}, {}) : await _resolveAuth(cfg, operationId);
+  final mergedQuery =
+      authResolved.query.isEmpty ? query : {...?query, ...authResolved.query};
   url = _withQuery(url, mergedQuery);
 
   // Raw binary bodies (e.g. application/octet-stream) are sent verbatim;
@@ -229,7 +242,8 @@ Future<SdkResponse<T>> sdkRequest<T>(
   // else is JSON-encoded.
   List<int>? bodyBytes;
   String? bodyString;
-  body = _withStreamSelector(_withNulls(body, options), operationId, contentType);
+  body =
+      _withStreamSelector(_withNulls(body, options), operationId, contentType);
   if (identical(body, sdkOmittedValue)) {
     // No request body.
   } else if (_formFields(body) case final fields?
@@ -245,7 +259,8 @@ Future<SdkResponse<T>> sdkRequest<T>(
   }
 
   // One idempotency key per logical request — reused across retries.
-  final idempotencyKey = _resolveIdempotencyKey(options, extraHeaders, idem, upperMethod, rng);
+  final idempotencyKey =
+      _resolveIdempotencyKey(options, extraHeaders, idem, upperMethod, rng);
 
   // Compose middleware around the terminal HTTP handler.
   SdkNext dispatch = _composeMiddleware(cfg.middleware, (req) async {
@@ -264,7 +279,8 @@ Future<SdkResponse<T>> sdkRequest<T>(
       headers['content-type'] = contentType;
     }
     if (idempotencyKey != null) {
-      headers.removeWhere((name, _) => name.toLowerCase() == idem.headerName.toLowerCase());
+      headers.removeWhere(
+          (name, _) => name.toLowerCase() == idem.headerName.toLowerCase());
       headers[idem.headerName] = idempotencyKey;
     }
 
@@ -349,7 +365,8 @@ Future<SdkResponse<T>> sdkRequest<T>(
   }
 
   if (lastError != null) {
-    throw _logError(cfg, upperMethod, path, operationId, SdkNetworkError(lastError));
+    throw _logError(
+        cfg, upperMethod, path, operationId, SdkNetworkError(lastError));
   }
   throw _logError(
     cfg,
@@ -398,7 +415,8 @@ T _decodeSdkResponse<T>(
   }
 }
 
-void _raiseErrorEnvelope(SdkRawResponse raw, Object? decoded, String operationId) {
+void _raiseErrorEnvelope(
+    SdkRawResponse raw, Object? decoded, String operationId) {
   final envelope = _errorEnvelopes[operationId];
   if (envelope == null || decoded is! Map) return;
   final (field, equals, code) = envelope;
@@ -418,7 +436,8 @@ T sdkDecode<T>(T Function() decode) {
   try {
     return decode();
   } on SdkValidationError catch (error) {
-    throw SdkResponseDecodeError(error.message, statusCode: 200, field: error.field);
+    throw SdkResponseDecodeError(error.message,
+        statusCode: 200, field: error.field);
   } on SdkError {
     rethrow;
   } catch (error) {
@@ -468,8 +487,6 @@ SdkResponse<T> _withData<T>(List<SdkResponse<Object?>> responses, T data) {
 void _recordRawResponse(SdkResponse<Object?> response) =>
     (Zone.current[_rawResponseKey] as List<SdkResponse<Object?>>?)
         ?.add(response);
-
-
 
 /// Fires the error logger (when configured) and returns the error unchanged so
 /// terminal failures can be wrapped inline at each throw site. Delivery is
@@ -634,7 +651,9 @@ List<int> _encodeMultipart(Map<String, Object?> fields, String boundary) {
       value = SdkUploadFile(value.value, filename: key);
     } else if (value is SdkUnion) {
       value = value.toJson();
-      if (value is! Map && value is! Iterable && contentType == 'application/json') {
+      if (value is! Map &&
+          value is! Iterable &&
+          contentType == 'application/json') {
         contentType = null;
       }
     }
@@ -659,7 +678,9 @@ List<int> _encodeMultipart(Map<String, Object?> fields, String boundary) {
     } else {
       final wireValue = SdkUtils.toJsonValue(value);
       payload = utf8.encode(
-        wireValue is bool ? (wireValue ? 'true' : 'false') : wireValue.toString(),
+        wireValue is bool
+            ? (wireValue ? 'true' : 'false')
+            : wireValue.toString(),
       );
     }
     out.add(utf8.encode('$disposition\r\n'));
@@ -670,6 +691,7 @@ List<int> _encodeMultipart(Map<String, Object?> fields, String boundary) {
     out.add(payload);
     out.add(utf8.encode('\r\n'));
   }
+
   fields.forEach(append);
   out.add(utf8.encode('--$boundary--\r\n'));
   return out.takeBytes();
@@ -687,7 +709,8 @@ Future<List<int>> _readBytes(Stream<List<int>> source) async {
 /// Writes [source] to [file], which appears once it is complete and not at all
 /// when that fails.
 Future<void> _saveBytes(Stream<List<int>> source, File file) async {
-  final partial = File('${file.path}.part-${DateTime.now().microsecondsSinceEpoch}');
+  final partial =
+      File('${file.path}.part-${DateTime.now().microsecondsSinceEpoch}');
   try {
     final sink = partial.openWrite();
     try {
@@ -704,7 +727,8 @@ Future<void> _saveBytes(Stream<List<int>> source, File file) async {
   }
 }
 
-Future<SdkRawResponse> _coreTransport(SdkRequest req, Duration timeout, File? file) async {
+Future<SdkRawResponse> _coreTransport(
+    SdkRequest req, Duration timeout, File? file) async {
   final stopwatch = Stopwatch()..start();
   final client = HttpClient();
   client.connectionTimeout = timeout;
@@ -717,12 +741,14 @@ Future<SdkRawResponse> _coreTransport(SdkRequest req, Duration timeout, File? fi
       req.bodyBytes ?? (req.body != null ? utf8.encode(req.body!) : null),
       timeout,
     );
-    final saves = file != null && resp.statusCode >= 200 && resp.statusCode < 300;
+    final saves =
+        file != null && resp.statusCode >= 200 && resp.statusCode < 300;
     // A download to a file may take longer than one answer; its silence is limited.
     if (saves) {
       await _saveBytes(resp.timeout(timeout), file);
     }
-    final respBody = saves ? const <int>[] : await _readBytes(resp).timeout(timeout);
+    final respBody =
+        saves ? const <int>[] : await _readBytes(resp).timeout(timeout);
     stopwatch.stop();
     final respHeaders = _flatHeaders(resp);
     return SdkRawResponse(
@@ -756,11 +782,15 @@ const _credentialQuery = <String>{};
 bool _sameOrigin(
   Uri left,
   Uri right,
-) => left.scheme == right.scheme && left.host == right.host && left.port == right.port;
+) =>
+    left.scheme == right.scheme &&
+    left.host == right.host &&
+    left.port == right.port;
 
 Map<String, String> _withoutCredentialHeaders(Map<String, String> headers) => {
       for (final entry in headers.entries)
-        if (!_credentialHeaders.contains(entry.key.toLowerCase())) entry.key: entry.value,
+        if (!_credentialHeaders.contains(entry.key.toLowerCase()))
+          entry.key: entry.value,
     };
 
 /// [url] with [query] behind the one its path may have. Values that are null are
@@ -775,16 +805,19 @@ String _withQuery(String url, Map<String, dynamic>? query) {
 String _withoutCredentialQuery(String url) {
   final start = url.indexOf('?');
   if (start < 0) return url;
-  final kept = url
-      .substring(start + 1)
-      .split('&')
-      .where((pair) => pair.isNotEmpty && !_credentialQuery.contains(Uri.decodeQueryComponent(pair.split('=').first)));
-  return kept.isEmpty ? url.substring(0, start) : '${url.substring(0, start)}?${kept.join('&')}';
+  final kept = url.substring(start + 1).split('&').where((pair) =>
+      pair.isNotEmpty &&
+      !_credentialQuery
+          .contains(Uri.decodeQueryComponent(pair.split('=').first)));
+  return kept.isEmpty
+      ? url.substring(0, start)
+      : '${url.substring(0, start)}?${kept.join('&')}';
 }
 
 /// The URL of [path], and whether it is a link the API returned (a next page)
 /// that leaves its origin, which gets no credential.
-(String, bool) _requestTarget(ClientConfig cfg, String operationId, String path) {
+(String, bool) _requestTarget(
+    ClientConfig cfg, String operationId, String path) {
   final baseUrl = _requestBaseUrl(cfg, operationId);
   // Absolute URLs (url-style pagination follow links) bypass baseUrl.
   if (!path.startsWith('http://') && !path.startsWith('https://')) {
@@ -808,7 +841,9 @@ Future<(HttpClientResponse, Uri)> _sendFollowing(
   var resp = await _send(client, method, url, headers, body, timeout);
   for (var hops = 0; hops < _maxRedirects; hops++) {
     final location = resp.headers.value(HttpHeaders.locationHeader);
-    if (!_redirectStatuses.contains(resp.statusCode) || location == null || location.isEmpty) {
+    if (!_redirectStatuses.contains(resp.statusCode) ||
+        location == null ||
+        location.isEmpty) {
       break;
     }
     var target = url.resolve(location);
@@ -821,12 +856,15 @@ Future<(HttpClientResponse, Uri)> _sendFollowing(
     }
     // A 303 asks for a GET; a 301 or 302 turns only a POST into one.
     if ((resp.statusCode == 303 && method != 'GET' && method != 'HEAD') ||
-        ((resp.statusCode == 301 || resp.statusCode == 302) && method == 'POST')) {
+        ((resp.statusCode == 301 || resp.statusCode == 302) &&
+            method == 'POST')) {
       method = 'GET';
       body = null;
       headers = {
         for (final entry in headers.entries)
-          if (!const {'content-type', 'content-length'}.contains(entry.key.toLowerCase())) entry.key: entry.value,
+          if (!const {'content-type', 'content-length'}
+              .contains(entry.key.toLowerCase()))
+            entry.key: entry.value,
       };
     }
     await resp.drain<void>();
@@ -849,7 +887,8 @@ Future<HttpClientResponse> _send(
   httpReq.followRedirects = false;
   headers.forEach((name, value) => _setHeader(httpReq.headers, name, value));
   if (body != null) {
-    httpReq.headers.set(HttpHeaders.contentLengthHeader, body.length.toString());
+    httpReq.headers
+        .set(HttpHeaders.contentLengthHeader, body.length.toString());
     httpReq.add(body);
   }
   return httpReq.close().timeout(timeout);
@@ -900,7 +939,8 @@ String? _resolveIdempotencyKey(
       : null;
 }
 
-Map<String, String> _authHeadersFor(ClientConfig cfg, Map<String, String> resolved) {
+Map<String, String> _authHeadersFor(
+    ClientConfig cfg, Map<String, String> resolved) {
   final headers = <String, String>{};
   cfg.auth?.headers?.forEach((k, v) => headers[k] = v);
   resolved.forEach((k, v) => headers[k] = v);
@@ -924,13 +964,13 @@ class _AuthResolved {
   final Map<String, dynamic> query;
   _AuthResolved(this.headers, this.query);
 }
+
 Future<_AuthResolved> _resolveAuth(ClientConfig cfg, String operationId) async {
   final headers = <String, String>{};
   final query = <String, dynamic>{};
   final auth = cfg.auth;
 
   if (auth == null) return _AuthResolved(headers, query);
-
 
   if (auth.apiKeyAuth != null) {
     headers["Authorization"] = "Bearer ${auth.apiKeyAuth!}";
@@ -940,11 +980,8 @@ Future<_AuthResolved> _resolveAuth(ClientConfig cfg, String operationId) async {
     headers["Authorization"] = "Bearer ${auth.adminApiKeyAuth!}";
   }
 
-
   return _AuthResolved(headers, query);
 }
-
-
 
 bool _shouldRetry(String method, int statusCode, List<int> retryOn) {
   if (!retryOn.contains(statusCode)) return false;
@@ -987,8 +1024,6 @@ Future<void> _sleepBackoff(
   await Future<void>.delayed(delay);
 }
 
-
-
 /// One Server-Sent Event yielded by [sdkStream]. [data] is JSON-decoded when
 /// the payload looks like JSON ({...} or [...]) and stays a raw string
 /// otherwise — sentinels like `[DONE]` arrive as strings so consumers can
@@ -999,7 +1034,8 @@ class SdkStreamEvent {
   final String? id;
   final int? retry;
 
-  const SdkStreamEvent({required this.event, required this.data, this.id, this.retry});
+  const SdkStreamEvent(
+      {required this.event, required this.data, this.id, this.retry});
 }
 
 /// The text of an SSE event declared as a plain string. A JSON string literal
@@ -1039,19 +1075,21 @@ Stream<SdkStreamEvent> sdkStream(
   Map<String, Object? Function(Object?)> errors = const {},
 }) async* {
   final cfg = config ?? SdkConfig.getConfig();
-  final timeout = options?.timeout ?? cfg.timeout ?? const Duration(seconds: 30);
+  final timeout =
+      options?.timeout ?? cfg.timeout ?? const Duration(seconds: 30);
   var (url, foreign) = _requestTarget(cfg, operationId, path);
 
-  final authResolved = foreign ? _AuthResolved({}, {}) : await _resolveAuth(cfg, operationId);
-  final mergedQuery = authResolved.query.isEmpty
-      ? query
-      : {...?query, ...authResolved.query};
+  final authResolved =
+      foreign ? _AuthResolved({}, {}) : await _resolveAuth(cfg, operationId);
+  final mergedQuery =
+      authResolved.query.isEmpty ? query : {...?query, ...authResolved.query};
   url = _withQuery(url, mergedQuery);
 
   // Use the same body encoder as unary requests so multipart streams receive a
   // real boundary and binary bodies remain byte-faithful.
   List<int>? outBytes;
-  body = _withStreamSelector(_withNulls(body, options), operationId, contentType);
+  body =
+      _withStreamSelector(_withNulls(body, options), operationId, contentType);
   if (identical(body, sdkOmittedValue)) {
     // No request body.
   } else if (_formFields(body) case final fields?
@@ -1080,7 +1118,8 @@ Stream<SdkStreamEvent> sdkStream(
   client.connectionTimeout = timeout;
   try {
     // The timeout limits the wait for the answer to start, not a silence in it.
-    final (resp, _) = await _sendFollowing(client, method, Uri.parse(url), headers, outBytes, timeout);
+    final (resp, _) = await _sendFollowing(
+        client, method, Uri.parse(url), headers, outBytes, timeout);
     if (resp.statusCode < 200 || resp.statusCode >= 300) {
       final body = await _readBytes(resp);
       final respHeaders = _flatHeaders(resp);
@@ -1096,7 +1135,8 @@ Stream<SdkStreamEvent> sdkStream(
     // event parser would read as no events at all.
     final answerType = resp.headers.value(HttpHeaders.contentTypeHeader) ?? '';
     final mediaType = answerType.split(';').first.trim().toLowerCase();
-    if (streamFormat == 'sse' && (mediaType == 'application/json' || mediaType.endsWith('+json'))) {
+    if (streamFormat == 'sse' &&
+        (mediaType == 'application/json' || mediaType.endsWith('+json'))) {
       final body = await _readBytes(resp);
       final respHeaders = _flatHeaders(resp);
       throw SdkResponseDecodeError(
@@ -1119,7 +1159,8 @@ Stream<SdkStreamEvent> sdkStream(
     }
 
     if (streamFormat == 'ndjson') {
-      await for (final line in resp.transform(utf8.decoder).transform(const LineSplitter())) {
+      await for (final line
+          in resp.transform(utf8.decoder).transform(const LineSplitter())) {
         if (line.trim().isNotEmpty) {
           // A JSON text sequence record also starts with RS.
           yield SdkStreamEvent(
@@ -1172,7 +1213,8 @@ T sdkEventValue<T>(SdkStreamEvent event, T Function() read) {
   if (event.event != 'error') return read();
   try {
     final declared = read();
-    if (declared is SdkJsonModel || (declared is SdkUnion && !declared.isUnknown)) {
+    if (declared is SdkJsonModel ||
+        (declared is SdkUnion && !declared.isUnknown)) {
       return declared;
     }
   } on SdkResponseDecodeError {

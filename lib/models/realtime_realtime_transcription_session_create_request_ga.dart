@@ -8,38 +8,48 @@ part of 'realtime_realtime_transcription.dart';
 /// Noise reduction filters audio added to the input audio buffer before it is sent to VAD and the model.
 /// Filtering the audio can improve VAD and turn detection accuracy (reducing false positives) and model performance by
 /// improving perception of the input audio.
-class RealtimeTranscriptionSessionCreateRequestGAAudioInputNoiseReduction implements SdkJsonModel {
+class RealtimeTranscriptionSessionCreateRequestGAAudioInputNoiseReduction
+    implements SdkJsonModel {
   /// Type of noise reduction. `near_field` is for close-talking microphones such as headphones, `far_field` is for
   /// far-field microphones such as laptop or conference room microphones.
   final NoiseReductionType? type;
 
-  const RealtimeTranscriptionSessionCreateRequestGAAudioInputNoiseReduction({this.type});
+  const RealtimeTranscriptionSessionCreateRequestGAAudioInputNoiseReduction(
+      {this.type});
 
   RealtimeTranscriptionSessionCreateRequestGAAudioInputNoiseReduction Function(
-    {NoiseReductionType? type}
-  ) get copyWith => _copyWith;
+      {NoiseReductionType? type}) get copyWith => _copyWith;
 
   RealtimeTranscriptionSessionCreateRequestGAAudioInputNoiseReduction _copyWith(
-    {Object? type = sdkOmittedValue}
-  ) => RealtimeTranscriptionSessionCreateRequestGAAudioInputNoiseReduction(
-    type: identical(type, sdkOmittedValue) ? this.type : type as NoiseReductionType?,
-  );
+          {Object? type = sdkOmittedValue}) =>
+      RealtimeTranscriptionSessionCreateRequestGAAudioInputNoiseReduction(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as NoiseReductionType?,
+      );
 
-  factory RealtimeTranscriptionSessionCreateRequestGAAudioInputNoiseReduction.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeTranscriptionSessionCreateRequestGAAudioInputNoiseReduction(
-    type: json['type'] != null ? NoiseReductionType.fromJson(json['type'] as String) : null,
-  ), json);
+  factory RealtimeTranscriptionSessionCreateRequestGAAudioInputNoiseReduction.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeTranscriptionSessionCreateRequestGAAudioInputNoiseReduction(
+            type: json['type'] != null
+                ? NoiseReductionType.fromJson(json['type'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-  };
+        if (type case final value?) 'type': value.toJson(),
+      };
 }
 
 /// Optional object value serialized in the `input` wire field.
-class RealtimeTranscriptionSessionCreateRequestGAAudioInput implements SdkJsonModel {
+class RealtimeTranscriptionSessionCreateRequestGAAudioInput
+    implements SdkJsonModel {
   /// Optional API value serialized in the `format` wire field.
   final RealtimeAudioFormats? format;
+
   /// Configuration for input audio transcription, defaults to off and can be set to `null` to turn off once on. Input
   /// audio transcription is not native to the model, since the model consumes audio directly. Transcription runs
   /// asynchronously through [the /audio/transcriptions
@@ -48,11 +58,14 @@ class RealtimeTranscriptionSessionCreateRequestGAAudioInput implements SdkJsonMo
   /// can optionally set the language and prompt for transcription, these offer additional guidance to the transcription
   /// service.
   final AudioTranscription? transcription;
+
   /// Configuration for input audio noise reduction. This can be set to `null` to turn off.
   /// Noise reduction filters audio added to the input audio buffer before it is sent to VAD and the model.
   /// Filtering the audio can improve VAD and turn detection accuracy (reducing false positives) and model performance
   /// by improving perception of the input audio.
-  final RealtimeTranscriptionSessionCreateRequestGAAudioInputNoiseReduction? noiseReduction;
+  final RealtimeTranscriptionSessionCreateRequestGAAudioInputNoiseReduction?
+      noiseReduction;
+
   /// Configuration for turn detection, ether Server VAD or Semantic VAD. This can be set to `null` to turn off, in
   /// which case the client must manually trigger model response.
   /// Server VAD means that the model will detect the start and end of speech based on audio volume and respond at the
@@ -64,6 +77,7 @@ class RealtimeTranscriptionSessionCreateRequestGAAudioInput implements SdkJsonMo
   /// For `gpt-realtime-whisper` transcription sessions, turn detection must be
   /// set to `null`; VAD is not supported.
   final RealtimeTurnDetection? turnDetection;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -78,7 +92,8 @@ class RealtimeTranscriptionSessionCreateRequestGAAudioInput implements SdkJsonMo
   RealtimeTranscriptionSessionCreateRequestGAAudioInput Function({
     RealtimeAudioFormats? format,
     AudioTranscription? transcription,
-    RealtimeTranscriptionSessionCreateRequestGAAudioInputNoiseReduction? noiseReduction,
+    RealtimeTranscriptionSessionCreateRequestGAAudioInputNoiseReduction?
+        noiseReduction,
     RealtimeTurnDetection? turnDetection,
   }) get copyWith => _copyWith;
 
@@ -87,44 +102,62 @@ class RealtimeTranscriptionSessionCreateRequestGAAudioInput implements SdkJsonMo
     Object? transcription = sdkOmittedValue,
     Object? noiseReduction = sdkOmittedValue,
     Object? turnDetection = sdkOmittedValue,
-  }) => RealtimeTranscriptionSessionCreateRequestGAAudioInput(
-    format: identical(format, sdkOmittedValue) ? this.format : format as RealtimeAudioFormats?,
-    transcription: identical(
-      transcription,
-      sdkOmittedValue,
-    ) ? this.transcription : transcription as AudioTranscription?,
-    noiseReduction: identical(
-      noiseReduction,
-      sdkOmittedValue,
-    ) ? this.noiseReduction : noiseReduction as RealtimeTranscriptionSessionCreateRequestGAAudioInputNoiseReduction?,
-    turnDetection: identical(
-      turnDetection,
-      sdkOmittedValue,
-    ) ? this.turnDetection : turnDetection as RealtimeTurnDetection?,
-    clear: clear,
-  );
+  }) =>
+      RealtimeTranscriptionSessionCreateRequestGAAudioInput(
+        format: identical(format, sdkOmittedValue)
+            ? this.format
+            : format as RealtimeAudioFormats?,
+        transcription: identical(
+          transcription,
+          sdkOmittedValue,
+        )
+            ? this.transcription
+            : transcription as AudioTranscription?,
+        noiseReduction: identical(
+          noiseReduction,
+          sdkOmittedValue,
+        )
+            ? this.noiseReduction
+            : noiseReduction
+                as RealtimeTranscriptionSessionCreateRequestGAAudioInputNoiseReduction?,
+        turnDetection: identical(
+          turnDetection,
+          sdkOmittedValue,
+        )
+            ? this.turnDetection
+            : turnDetection as RealtimeTurnDetection?,
+        clear: clear,
+      );
 
-  factory RealtimeTranscriptionSessionCreateRequestGAAudioInput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeTranscriptionSessionCreateRequestGAAudioInput(
-    format: json['format'] != null ? RealtimeAudioFormats.fromJson(json['format']) : null,
-    transcription: json['transcription'] != null ? AudioTranscription.fromJson(
-      json['transcription'] as Map<String, dynamic>
-    ) : null,
-    noiseReduction: json['noise_reduction'] != null
-      ? RealtimeTranscriptionSessionCreateRequestGAAudioInputNoiseReduction.fromJson(
-      json['noise_reduction'] as Map<String, dynamic>
-    ) : null,
-    turnDetection: json['turn_detection'] != null ? RealtimeTurnDetection.fromJson(json['turn_detection']) : null,
-  ), json);
+  factory RealtimeTranscriptionSessionCreateRequestGAAudioInput.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeTranscriptionSessionCreateRequestGAAudioInput(
+            format: json['format'] != null
+                ? RealtimeAudioFormats.fromJson(json['format'])
+                : null,
+            transcription: json['transcription'] != null
+                ? AudioTranscription.fromJson(
+                    json['transcription'] as Map<String, dynamic>)
+                : null,
+            noiseReduction: json['noise_reduction'] != null
+                ? RealtimeTranscriptionSessionCreateRequestGAAudioInputNoiseReduction
+                    .fromJson(json['noise_reduction'] as Map<String, dynamic>)
+                : null,
+            turnDetection: json['turn_detection'] != null
+                ? RealtimeTurnDetection.fromJson(json['turn_detection'])
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'turn_detection'}),
-    if (format case final value?) 'format': value.toJson(),
-    if (transcription case final value?) 'transcription': value.toJson(),
-    if (noiseReduction case final value?) 'noise_reduction': value.toJson(),
-    if (turnDetection case final value?) 'turn_detection': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'turn_detection'}),
+        if (format case final value?) 'format': value.toJson(),
+        if (transcription case final value?) 'transcription': value.toJson(),
+        if (noiseReduction case final value?) 'noise_reduction': value.toJson(),
+        if (turnDetection case final value?) 'turn_detection': value.toJson(),
+      };
 }
 
 /// Configuration for input and output audio.
@@ -134,43 +167,52 @@ class RealtimeTranscriptionSessionCreateRequestGAAudio implements SdkJsonModel {
 
   const RealtimeTranscriptionSessionCreateRequestGAAudio({this.input});
 
-  RealtimeTranscriptionSessionCreateRequestGAAudio Function({
-    RealtimeTranscriptionSessionCreateRequestGAAudioInput? input
-  }) get copyWith => _copyWith;
+  RealtimeTranscriptionSessionCreateRequestGAAudio Function(
+          {RealtimeTranscriptionSessionCreateRequestGAAudioInput? input})
+      get copyWith => _copyWith;
 
   RealtimeTranscriptionSessionCreateRequestGAAudio _copyWith(
-    {Object? input = sdkOmittedValue}
-  ) => RealtimeTranscriptionSessionCreateRequestGAAudio(
-    input: identical(
-      input,
-      sdkOmittedValue,
-    ) ? this.input : input as RealtimeTranscriptionSessionCreateRequestGAAudioInput?,
-  );
+          {Object? input = sdkOmittedValue}) =>
+      RealtimeTranscriptionSessionCreateRequestGAAudio(
+        input: identical(
+          input,
+          sdkOmittedValue,
+        )
+            ? this.input
+            : input as RealtimeTranscriptionSessionCreateRequestGAAudioInput?,
+      );
 
-  factory RealtimeTranscriptionSessionCreateRequestGAAudio.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeTranscriptionSessionCreateRequestGAAudio(
-    input: json['input'] != null
-      ? RealtimeTranscriptionSessionCreateRequestGAAudioInput.fromJson(json['input'] as Map<String, dynamic>)
-      : null,
-  ), json);
+  factory RealtimeTranscriptionSessionCreateRequestGAAudio.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeTranscriptionSessionCreateRequestGAAudio(
+            input: json['input'] != null
+                ? RealtimeTranscriptionSessionCreateRequestGAAudioInput
+                    .fromJson(json['input'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (input case final value?) 'input': value.toJson(),
-  };
+        if (input case final value?) 'input': value.toJson(),
+      };
 }
 
 /// Realtime transcription session object configuration.
 class RealtimeTranscriptionSessionCreateRequestGA implements SdkJsonModel {
   /// The type of session to create. Always `transcription` for transcription sessions.
   final RealtimeTranscriptionSessionCreateRequestGAType type;
+
   /// Configuration for input and output audio.
   final RealtimeTranscriptionSessionCreateRequestGAAudio? audio;
+
   /// Additional fields to include in server outputs.
   /// `item.input_audio_transcription.logprobs`: Include logprobs for input audio transcription.
   final List<RealtimeTranscriptionSessionCreateRequestGAIncludeItem>? include;
 
-  const RealtimeTranscriptionSessionCreateRequestGA({required this.type, this.audio, this.include});
+  const RealtimeTranscriptionSessionCreateRequestGA(
+      {required this.type, this.audio, this.include});
 
   RealtimeTranscriptionSessionCreateRequestGA Function({
     RealtimeTranscriptionSessionCreateRequestGAType type,
@@ -182,33 +224,51 @@ class RealtimeTranscriptionSessionCreateRequestGA implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? audio = sdkOmittedValue,
     Object? include = sdkOmittedValue,
-  }) => RealtimeTranscriptionSessionCreateRequestGA(
-    type: identical(type, sdkOmittedValue) ? this.type : type as RealtimeTranscriptionSessionCreateRequestGAType,
-    audio: identical(audio, sdkOmittedValue) ? this.audio : audio as RealtimeTranscriptionSessionCreateRequestGAAudio?,
-    include: identical(
-      include,
-      sdkOmittedValue,
-    ) ? this.include : include as List<RealtimeTranscriptionSessionCreateRequestGAIncludeItem>?,
-  );
+  }) =>
+      RealtimeTranscriptionSessionCreateRequestGA(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RealtimeTranscriptionSessionCreateRequestGAType,
+        audio: identical(audio, sdkOmittedValue)
+            ? this.audio
+            : audio as RealtimeTranscriptionSessionCreateRequestGAAudio?,
+        include: identical(
+          include,
+          sdkOmittedValue,
+        )
+            ? this.include
+            : include as List<
+                RealtimeTranscriptionSessionCreateRequestGAIncludeItem>?,
+      );
 
-  factory RealtimeTranscriptionSessionCreateRequestGA.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeTranscriptionSessionCreateRequestGA(
-    type: sdkRequired<RealtimeTranscriptionSessionCreateRequestGAType>(
-      json['type'] != null ? RealtimeTranscriptionSessionCreateRequestGAType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    audio: json['audio'] != null
-      ? RealtimeTranscriptionSessionCreateRequestGAAudio.fromJson(json['audio'] as Map<String, dynamic>)
-      : null,
-    include: (json['include'] as List?)?.map(
-      (e) => RealtimeTranscriptionSessionCreateRequestGAIncludeItem.fromJson(e as String)
-    ).toList(),
-  ), json);
+  factory RealtimeTranscriptionSessionCreateRequestGA.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeTranscriptionSessionCreateRequestGA(
+            type: sdkRequired<RealtimeTranscriptionSessionCreateRequestGAType>(
+              json['type'] != null
+                  ? RealtimeTranscriptionSessionCreateRequestGAType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            audio: json['audio'] != null
+                ? RealtimeTranscriptionSessionCreateRequestGAAudio.fromJson(
+                    json['audio'] as Map<String, dynamic>)
+                : null,
+            include: (json['include'] as List?)
+                ?.map((e) =>
+                    RealtimeTranscriptionSessionCreateRequestGAIncludeItem
+                        .fromJson(e as String))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (audio case final value?) 'audio': value.toJson(),
-    if (include case final value?) 'include': value.map((item) => item.toJson()).toList(),
-  };
+        'type': type.toJson(),
+        if (audio case final value?) 'audio': value.toJson(),
+        if (include case final value?)
+          'include': value.map((item) => item.toJson()).toList(),
+      };
 }

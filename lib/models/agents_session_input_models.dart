@@ -9,88 +9,105 @@ sealed class SessionInputParam extends SdkUnion {
   factory SessionInputParam.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       try {
-        final value = SessionInputParamAgentSessionInputComputerUseApprovalRequestResult.fromJson(json);
+        final value =
+            SessionInputParamAgentSessionInputComputerUseApprovalRequestResult
+                .fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
           return SessionInputParamAgentComputerUseApprovalRequestResult(value);
         }
       } catch (_) {}
       try {
         final value = SessionInputParamAgentSessionInputMessage.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return SessionInputParamAgentMessage(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return SessionInputParamAgentMessage(value);
+        }
       } catch (_) {}
       try {
         final value = SessionInputParamAgentSessionInputCancel.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return SessionInputParamAgentCancel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return SessionInputParamAgentCancel(value);
+        }
       } catch (_) {}
       try {
-        final value = SessionInputParamAgentSessionInputToolResult.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return SessionInputParamAgentToolResult(value); }
+        final value =
+            SessionInputParamAgentSessionInputToolResult.fromJson(json);
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return SessionInputParamAgentToolResult(value);
+        }
       } catch (_) {}
     }
     try {
       return SessionInputParamAgentComputerUseApprovalRequestResult(
-        SessionInputParamAgentSessionInputComputerUseApprovalRequestResult.fromJson(json as Map<String, dynamic>)
-      );
+          SessionInputParamAgentSessionInputComputerUseApprovalRequestResult
+              .fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return SessionInputParamAgentMessage(
-        SessionInputParamAgentSessionInputMessage.fromJson(json as Map<String, dynamic>)
-      );
+          SessionInputParamAgentSessionInputMessage.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return SessionInputParamAgentCancel(
-        SessionInputParamAgentSessionInputCancel.fromJson(json as Map<String, dynamic>)
-      );
+          SessionInputParamAgentSessionInputCancel.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return SessionInputParamAgentToolResult(
-        SessionInputParamAgentSessionInputToolResult.fromJson(json as Map<String, dynamic>)
-      );
+          SessionInputParamAgentSessionInputToolResult.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "agent.session.input.computer_use_approval_request_result",
-        "agent.session.input.message",
-        "agent.session.input.cancel",
-        "agent.session.input.tool_result",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "agent.session.input.computer_use_approval_request_result",
+          "agent.session.input.message",
+          "agent.session.input.cancel",
+          "agent.session.input.tool_result",
+        }.contains(json["type"])) {
       return UnknownSessionInputParam(json);
     }
     throw FormatException("No variant matched for SessionInputParam");
   }
 }
 
-final class SessionInputParamAgentComputerUseApprovalRequestResult extends SessionInputParam {
-  final SessionInputParamAgentSessionInputComputerUseApprovalRequestResult value;
+final class SessionInputParamAgentComputerUseApprovalRequestResult
+    extends SessionInputParam {
+  final SessionInputParamAgentSessionInputComputerUseApprovalRequestResult
+      value;
   const SessionInputParamAgentComputerUseApprovalRequestResult(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class SessionInputParamAgentMessage extends SessionInputParam {
   final SessionInputParamAgentSessionInputMessage value;
   const SessionInputParamAgentMessage(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class SessionInputParamAgentCancel extends SessionInputParam {
   final SessionInputParamAgentSessionInputCancel value;
   const SessionInputParamAgentCancel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class SessionInputParamAgentToolResult extends SessionInputParam {
   final SessionInputParamAgentSessionInputToolResult value;
   const SessionInputParamAgentToolResult(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [SessionInputParam] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownSessionInputParam extends SessionInputParam {
   final Map<String, dynamic> raw;
   const UnknownSessionInputParam(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 /// Cancels the session's active turn.
@@ -100,36 +117,48 @@ class SessionInputParamAgentSessionInputCancel implements SdkJsonModel {
 
   const SessionInputParamAgentSessionInputCancel({required this.type});
 
-  SessionInputParamAgentSessionInputCancel Function({
-    SessionInputParamAgentSessionInputCancelType type
-  }) get copyWith => _copyWith;
+  SessionInputParamAgentSessionInputCancel Function(
+          {SessionInputParamAgentSessionInputCancelType type})
+      get copyWith => _copyWith;
 
   SessionInputParamAgentSessionInputCancel _copyWith(
-    {Object? type = sdkOmittedValue}
-  ) => SessionInputParamAgentSessionInputCancel(
-    type: identical(type, sdkOmittedValue) ? this.type : type as SessionInputParamAgentSessionInputCancelType,
-  );
+          {Object? type = sdkOmittedValue}) =>
+      SessionInputParamAgentSessionInputCancel(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as SessionInputParamAgentSessionInputCancelType,
+      );
 
-  factory SessionInputParamAgentSessionInputCancel.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SessionInputParamAgentSessionInputCancel(
-    type: sdkRequired<SessionInputParamAgentSessionInputCancelType>(
-      json['type'] != null ? SessionInputParamAgentSessionInputCancelType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory SessionInputParamAgentSessionInputCancel.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SessionInputParamAgentSessionInputCancel(
+            type: sdkRequired<SessionInputParamAgentSessionInputCancelType>(
+              json['type'] != null
+                  ? SessionInputParamAgentSessionInputCancelType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }
 
 /// Responds to a pending Computer Use approval request.
-class SessionInputParamAgentSessionInputComputerUseApprovalRequestResult implements SdkJsonModel {
+class SessionInputParamAgentSessionInputComputerUseApprovalRequestResult
+    implements SdkJsonModel {
   /// The type of the object. Always `agent.session.input.computer_use_approval_request_result`.
-  final SessionInputParamAgentSessionInputComputerUseApprovalRequestResultType type;
+  final SessionInputParamAgentSessionInputComputerUseApprovalRequestResultType
+      type;
+
   /// The registered request ID from the required action.
   final String requestId;
+
   /// The response for this request type.
   final ComputerUseApprovalResponseParam response;
 
@@ -149,46 +178,64 @@ class SessionInputParamAgentSessionInputComputerUseApprovalRequestResult impleme
     Object? type = sdkOmittedValue,
     Object? requestId = sdkOmittedValue,
     Object? response = sdkOmittedValue,
-  }) => SessionInputParamAgentSessionInputComputerUseApprovalRequestResult(
-    type: identical(
-      type,
-      sdkOmittedValue,
-    ) ? this.type : type as SessionInputParamAgentSessionInputComputerUseApprovalRequestResultType,
-    requestId: identical(requestId, sdkOmittedValue) ? this.requestId : requestId as String,
-    response: identical(response, sdkOmittedValue) ? this.response : response as ComputerUseApprovalResponseParam,
-  );
+  }) =>
+      SessionInputParamAgentSessionInputComputerUseApprovalRequestResult(
+        type: identical(
+          type,
+          sdkOmittedValue,
+        )
+            ? this.type
+            : type
+                as SessionInputParamAgentSessionInputComputerUseApprovalRequestResultType,
+        requestId: identical(requestId, sdkOmittedValue)
+            ? this.requestId
+            : requestId as String,
+        response: identical(response, sdkOmittedValue)
+            ? this.response
+            : response as ComputerUseApprovalResponseParam,
+      );
 
-  factory SessionInputParamAgentSessionInputComputerUseApprovalRequestResult.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SessionInputParamAgentSessionInputComputerUseApprovalRequestResult(
-    type: sdkRequired<SessionInputParamAgentSessionInputComputerUseApprovalRequestResultType>(
-      json['type'] != null
-        ? SessionInputParamAgentSessionInputComputerUseApprovalRequestResultType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    requestId: sdkRequired<String>(json['request_id'] as String?, 'request_id'),
-    response: sdkRequired<ComputerUseApprovalResponseParam>(
-      json['response'] != null ? ComputerUseApprovalResponseParam.fromJson(json['response']) : null,
-      'response',
-    ),
-  ), json);
+  factory SessionInputParamAgentSessionInputComputerUseApprovalRequestResult.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SessionInputParamAgentSessionInputComputerUseApprovalRequestResult(
+            type: sdkRequired<
+                SessionInputParamAgentSessionInputComputerUseApprovalRequestResultType>(
+              json['type'] != null
+                  ? SessionInputParamAgentSessionInputComputerUseApprovalRequestResultType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            requestId: sdkRequired<String>(
+                json['request_id'] as String?, 'request_id'),
+            response: sdkRequired<ComputerUseApprovalResponseParam>(
+              json['response'] != null
+                  ? ComputerUseApprovalResponseParam.fromJson(json['response'])
+                  : null,
+              'response',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'request_id': requestId,
-    'response': response.toJson(),
-  };
+        'type': type.toJson(),
+        'request_id': requestId,
+        'response': response.toJson(),
+      };
 }
 
 /// Adds one or more user messages and starts a turn.
 class SessionInputParamAgentSessionInputMessage implements SdkJsonModel {
   /// The type of the object. Always `agent.session.input.message`.
   final SessionInputParamAgentSessionInputMessageType type;
+
   /// The user messages to add to the session.
   final List<InputMessageParam> input;
 
-  const SessionInputParamAgentSessionInputMessage({required this.type, required this.input});
+  const SessionInputParamAgentSessionInputMessage(
+      {required this.type, required this.input});
 
   SessionInputParamAgentSessionInputMessage Function({
     SessionInputParamAgentSessionInputMessageType type,
@@ -198,44 +245,64 @@ class SessionInputParamAgentSessionInputMessage implements SdkJsonModel {
   SessionInputParamAgentSessionInputMessage _copyWith({
     Object? type = sdkOmittedValue,
     Object? input = sdkOmittedValue,
-  }) => SessionInputParamAgentSessionInputMessage(
-    type: identical(type, sdkOmittedValue) ? this.type : type as SessionInputParamAgentSessionInputMessageType,
-    input: identical(input, sdkOmittedValue) ? this.input : input as List<InputMessageParam>,
-  );
+  }) =>
+      SessionInputParamAgentSessionInputMessage(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as SessionInputParamAgentSessionInputMessageType,
+        input: identical(input, sdkOmittedValue)
+            ? this.input
+            : input as List<InputMessageParam>,
+      );
 
-  factory SessionInputParamAgentSessionInputMessage.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SessionInputParamAgentSessionInputMessage(
-    type: sdkRequired<SessionInputParamAgentSessionInputMessageType>(
-      json['type'] != null ? SessionInputParamAgentSessionInputMessageType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    input: sdkRequired<List<InputMessageParam>>(
-      (json['input'] as List?)?.map((e) => InputMessageParam.fromJson(e as Map<String, dynamic>)).toList(),
-      'input',
-    ),
-  ), json);
+  factory SessionInputParamAgentSessionInputMessage.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SessionInputParamAgentSessionInputMessage(
+            type: sdkRequired<SessionInputParamAgentSessionInputMessageType>(
+              json['type'] != null
+                  ? SessionInputParamAgentSessionInputMessageType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            input: sdkRequired<List<InputMessageParam>>(
+              (json['input'] as List?)
+                  ?.map((e) =>
+                      InputMessageParam.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'input',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'input': input.map((item) => item.toJson()).toList(),
-  };
+        'type': type.toJson(),
+        'input': input.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// Submits the result of a function call.
 class SessionInputParamAgentSessionInputToolResult implements SdkJsonModel {
   /// The type of the object. Always `agent.session.input.tool_result`.
   final SessionInputParamAgentSessionInputToolResultType type;
+
   /// The ID of the turn that requested the function call.
   final String turnId;
+
   /// The ID of the function call.
   final String callId;
+
   /// Whether the function call succeeded.
   final bool success;
+
   /// The function result when the call succeeded.
   final FunctionCallOutputParam? output;
+
   /// The error message when the call failed.
   final String? error;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -265,37 +332,55 @@ class SessionInputParamAgentSessionInputToolResult implements SdkJsonModel {
     Object? success = sdkOmittedValue,
     Object? output = sdkOmittedValue,
     Object? error = sdkOmittedValue,
-  }) => SessionInputParamAgentSessionInputToolResult(
-    type: identical(type, sdkOmittedValue) ? this.type : type as SessionInputParamAgentSessionInputToolResultType,
-    turnId: identical(turnId, sdkOmittedValue) ? this.turnId : turnId as String,
-    callId: identical(callId, sdkOmittedValue) ? this.callId : callId as String,
-    success: identical(success, sdkOmittedValue) ? this.success : success as bool,
-    output: identical(output, sdkOmittedValue) ? this.output : output as FunctionCallOutputParam?,
-    error: identical(error, sdkOmittedValue) ? this.error : error as String?,
-    clear: clear,
-  );
+  }) =>
+      SessionInputParamAgentSessionInputToolResult(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as SessionInputParamAgentSessionInputToolResultType,
+        turnId:
+            identical(turnId, sdkOmittedValue) ? this.turnId : turnId as String,
+        callId:
+            identical(callId, sdkOmittedValue) ? this.callId : callId as String,
+        success: identical(success, sdkOmittedValue)
+            ? this.success
+            : success as bool,
+        output: identical(output, sdkOmittedValue)
+            ? this.output
+            : output as FunctionCallOutputParam?,
+        error:
+            identical(error, sdkOmittedValue) ? this.error : error as String?,
+        clear: clear,
+      );
 
-  factory SessionInputParamAgentSessionInputToolResult.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SessionInputParamAgentSessionInputToolResult(
-    type: sdkRequired<SessionInputParamAgentSessionInputToolResultType>(
-      json['type'] != null ? SessionInputParamAgentSessionInputToolResultType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    turnId: sdkRequired<String>(json['turn_id'] as String?, 'turn_id'),
-    callId: sdkRequired<String>(json['call_id'] as String?, 'call_id'),
-    success: sdkRequired<bool>(json['success'] as bool?, 'success'),
-    output: json['output'] != null ? FunctionCallOutputParam.fromJson(json['output']) : null,
-    error: json['error'] as String?,
-  ), json);
+  factory SessionInputParamAgentSessionInputToolResult.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SessionInputParamAgentSessionInputToolResult(
+            type: sdkRequired<SessionInputParamAgentSessionInputToolResultType>(
+              json['type'] != null
+                  ? SessionInputParamAgentSessionInputToolResultType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            turnId: sdkRequired<String>(json['turn_id'] as String?, 'turn_id'),
+            callId: sdkRequired<String>(json['call_id'] as String?, 'call_id'),
+            success: sdkRequired<bool>(json['success'] as bool?, 'success'),
+            output: json['output'] != null
+                ? FunctionCallOutputParam.fromJson(json['output'])
+                : null,
+            error: json['error'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'output', 'error'}),
-    'type': type.toJson(),
-    'turn_id': turnId,
-    'call_id': callId,
-    'success': success,
-    if (output case final value?) 'output': value.toJson(),
-    if (error case final value?) 'error': value,
-  };
+        ...sdkClearedFields(clear, const {'output', 'error'}),
+        'type': type.toJson(),
+        'turn_id': turnId,
+        'call_id': callId,
+        'success': success,
+        if (output case final value?) 'output': value.toJson(),
+        if (error case final value?) 'error': value,
+      };
 }

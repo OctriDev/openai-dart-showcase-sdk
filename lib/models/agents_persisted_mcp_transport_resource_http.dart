@@ -8,12 +8,15 @@ part of 'agents_persisted.dart';
 class PersistedMcpTransportResourceHttp implements SdkJsonModel {
   /// The type of the object. Always `http`.
   final PersistedMcpTransportResourceHttpType type;
+
   /// The URL of the MCP server.
   final String serverUrl;
+
   /// Non-secret HTTP headers sent to the MCP server.
   final Map<String, String> headers;
 
-  const PersistedMcpTransportResourceHttp({required this.type, required this.serverUrl, required this.headers});
+  const PersistedMcpTransportResourceHttp(
+      {required this.type, required this.serverUrl, required this.headers});
 
   PersistedMcpTransportResourceHttp Function({
     PersistedMcpTransportResourceHttpType type,
@@ -25,31 +28,46 @@ class PersistedMcpTransportResourceHttp implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? serverUrl = sdkOmittedValue,
     Object? headers = sdkOmittedValue,
-  }) => PersistedMcpTransportResourceHttp(
-    type: identical(type, sdkOmittedValue) ? this.type : type as PersistedMcpTransportResourceHttpType,
-    serverUrl: identical(serverUrl, sdkOmittedValue) ? this.serverUrl : serverUrl as String,
-    headers: identical(headers, sdkOmittedValue) ? this.headers : headers as Map<String, String>,
-  );
+  }) =>
+      PersistedMcpTransportResourceHttp(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as PersistedMcpTransportResourceHttpType,
+        serverUrl: identical(serverUrl, sdkOmittedValue)
+            ? this.serverUrl
+            : serverUrl as String,
+        headers: identical(headers, sdkOmittedValue)
+            ? this.headers
+            : headers as Map<String, String>,
+      );
 
-  factory PersistedMcpTransportResourceHttp.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PersistedMcpTransportResourceHttp(
-    type: sdkRequired<PersistedMcpTransportResourceHttpType>(
-      json['type'] != null ? PersistedMcpTransportResourceHttpType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    serverUrl: sdkRequired<String>(json['server_url'] as String?, 'server_url'),
-    headers: sdkRequired<Map<String, String>>(
-      json['headers'] == null ? null : Map<String, dynamic>.from(json['headers'] as Map).map(
-        (key, value) => MapEntry(key, value as String)
-      ),
-      'headers',
-    ),
-  ), json);
+  factory PersistedMcpTransportResourceHttp.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PersistedMcpTransportResourceHttp(
+            type: sdkRequired<PersistedMcpTransportResourceHttpType>(
+              json['type'] != null
+                  ? PersistedMcpTransportResourceHttpType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            serverUrl: sdkRequired<String>(
+                json['server_url'] as String?, 'server_url'),
+            headers: sdkRequired<Map<String, String>>(
+              json['headers'] == null
+                  ? null
+                  : Map<String, dynamic>.from(json['headers'] as Map)
+                      .map((key, value) => MapEntry(key, value as String)),
+              'headers',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'server_url': serverUrl,
-    'headers': headers,
-  };
+        'type': type.toJson(),
+        'server_url': serverUrl,
+        'headers': headers,
+      };
 }

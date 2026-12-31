@@ -10,14 +10,17 @@ enum LiveThinkingAppendedType {
 
   static LiveThinkingAppendedType fromJson(String value) {
     switch (value) {
-      case 'session.thinking.appended': return LiveThinkingAppendedType.sessionThinkingAppended;
-      default: throw ArgumentError('Unknown LiveThinkingAppendedType: $value');
+      case 'session.thinking.appended':
+        return LiveThinkingAppendedType.sessionThinkingAppended;
+      default:
+        throw ArgumentError('Unknown LiveThinkingAppendedType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveThinkingAppendedType.sessionThinkingAppended: return 'session.thinking.appended';
+      case LiveThinkingAppendedType.sessionThinkingAppended:
+        return 'session.thinking.appended';
     }
   }
 
@@ -31,14 +34,17 @@ enum LiveThinkingAppendParamType {
 
   static LiveThinkingAppendParamType fromJson(String value) {
     switch (value) {
-      case 'session.thinking.append': return LiveThinkingAppendParamType.sessionThinkingAppend;
-      default: throw ArgumentError('Unknown LiveThinkingAppendParamType: $value');
+      case 'session.thinking.append':
+        return LiveThinkingAppendParamType.sessionThinkingAppend;
+      default:
+        throw ArgumentError('Unknown LiveThinkingAppendParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveThinkingAppendParamType.sessionThinkingAppend: return 'session.thinking.append';
+      case LiveThinkingAppendParamType.sessionThinkingAppend:
+        return 'session.thinking.append';
     }
   }
 
@@ -52,14 +58,17 @@ enum LiveToolSearchToolInputParamType {
 
   static LiveToolSearchToolInputParamType fromJson(String value) {
     switch (value) {
-      case 'tool_search': return LiveToolSearchToolInputParamType.toolSearch;
-      default: throw ArgumentError('Unknown LiveToolSearchToolInputParamType: $value');
+      case 'tool_search':
+        return LiveToolSearchToolInputParamType.toolSearch;
+      default:
+        throw ArgumentError('Unknown LiveToolSearchToolInputParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveToolSearchToolInputParamType.toolSearch: return 'tool_search';
+      case LiveToolSearchToolInputParamType.toolSearch:
+        return 'tool_search';
     }
   }
 
@@ -73,14 +82,17 @@ enum LiveTransportAnsweredType {
 
   static LiveTransportAnsweredType fromJson(String value) {
     switch (value) {
-      case 'transport.answered': return LiveTransportAnsweredType.transportAnswered;
-      default: throw ArgumentError('Unknown LiveTransportAnsweredType: $value');
+      case 'transport.answered':
+        return LiveTransportAnsweredType.transportAnswered;
+      default:
+        throw ArgumentError('Unknown LiveTransportAnsweredType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveTransportAnsweredType.transportAnswered: return 'transport.answered';
+      case LiveTransportAnsweredType.transportAnswered:
+        return 'transport.answered';
     }
   }
 
@@ -90,23 +102,26 @@ enum LiveTransportAnsweredType {
 
 /// Required enumerated value serialized in the `type` wire field.
 final class LiveTransportCallErrorType {
-
   final String value;
 
   const LiveTransportCallErrorType._(this.value);
 
-  factory LiveTransportCallErrorType.fromJson(String value) => LiveTransportCallErrorType._(value);
+  factory LiveTransportCallErrorType.fromJson(String value) =>
+      LiveTransportCallErrorType._(value);
 
   static const callError = LiveTransportCallErrorType._('call_error');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is LiveTransportCallErrorType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is LiveTransportCallErrorType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `type` wire field.
@@ -115,14 +130,17 @@ enum LiveTransportDTMFReceivedType {
 
   static LiveTransportDTMFReceivedType fromJson(String value) {
     switch (value) {
-      case 'transport.dtmf.received': return LiveTransportDTMFReceivedType.transportDtmfReceived;
-      default: throw ArgumentError('Unknown LiveTransportDTMFReceivedType: $value');
+      case 'transport.dtmf.received':
+        return LiveTransportDTMFReceivedType.transportDtmfReceived;
+      default:
+        throw ArgumentError('Unknown LiveTransportDTMFReceivedType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveTransportDTMFReceivedType.transportDtmfReceived: return 'transport.dtmf.received';
+      case LiveTransportDTMFReceivedType.transportDtmfReceived:
+        return 'transport.dtmf.received';
     }
   }
 
@@ -136,14 +154,17 @@ enum LiveTransportDTMFSendType {
 
   static LiveTransportDTMFSendType fromJson(String value) {
     switch (value) {
-      case 'transport.dtmf.send': return LiveTransportDTMFSendType.transportDtmfSend;
-      default: throw ArgumentError('Unknown LiveTransportDTMFSendType: $value');
+      case 'transport.dtmf.send':
+        return LiveTransportDTMFSendType.transportDtmfSend;
+      default:
+        throw ArgumentError('Unknown LiveTransportDTMFSendType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveTransportDTMFSendType.transportDtmfSend: return 'transport.dtmf.send';
+      case LiveTransportDTMFSendType.transportDtmfSend:
+        return 'transport.dtmf.send';
     }
   }
 
@@ -157,14 +178,17 @@ enum LiveTransportFailedType {
 
   static LiveTransportFailedType fromJson(String value) {
     switch (value) {
-      case 'transport.failed': return LiveTransportFailedType.transportFailed;
-      default: throw ArgumentError('Unknown LiveTransportFailedType: $value');
+      case 'transport.failed':
+        return LiveTransportFailedType.transportFailed;
+      default:
+        throw ArgumentError('Unknown LiveTransportFailedType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveTransportFailedType.transportFailed: return 'transport.failed';
+      case LiveTransportFailedType.transportFailed:
+        return 'transport.failed';
     }
   }
 
@@ -178,14 +202,17 @@ enum LiveTransportRingingType {
 
   static LiveTransportRingingType fromJson(String value) {
     switch (value) {
-      case 'transport.ringing': return LiveTransportRingingType.transportRinging;
-      default: throw ArgumentError('Unknown LiveTransportRingingType: $value');
+      case 'transport.ringing':
+        return LiveTransportRingingType.transportRinging;
+      default:
+        throw ArgumentError('Unknown LiveTransportRingingType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveTransportRingingType.transportRinging: return 'transport.ringing';
+      case LiveTransportRingingType.transportRinging:
+        return 'transport.ringing';
     }
   }
 
@@ -199,14 +226,17 @@ enum LiveWebRTCTransportType {
 
   static LiveWebRTCTransportType fromJson(String value) {
     switch (value) {
-      case 'webrtc': return LiveWebRTCTransportType.webrtc;
-      default: throw ArgumentError('Unknown LiveWebRTCTransportType: $value');
+      case 'webrtc':
+        return LiveWebRTCTransportType.webrtc;
+      default:
+        throw ArgumentError('Unknown LiveWebRTCTransportType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveWebRTCTransportType.webrtc: return 'webrtc';
+      case LiveWebRTCTransportType.webrtc:
+        return 'webrtc';
     }
   }
 
@@ -220,14 +250,17 @@ enum LiveWebSearchToolInputParamType {
 
   static LiveWebSearchToolInputParamType fromJson(String value) {
     switch (value) {
-      case 'web_search': return LiveWebSearchToolInputParamType.webSearch;
-      default: throw ArgumentError('Unknown LiveWebSearchToolInputParamType: $value');
+      case 'web_search':
+        return LiveWebSearchToolInputParamType.webSearch;
+      default:
+        throw ArgumentError('Unknown LiveWebSearchToolInputParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveWebSearchToolInputParamType.webSearch: return 'web_search';
+      case LiveWebSearchToolInputParamType.webSearch:
+        return 'web_search';
     }
   }
 
@@ -241,14 +274,17 @@ enum LocalEnvironmentParamType {
 
   static LocalEnvironmentParamType fromJson(String value) {
     switch (value) {
-      case 'local': return LocalEnvironmentParamType.local;
-      default: throw ArgumentError('Unknown LocalEnvironmentParamType: $value');
+      case 'local':
+        return LocalEnvironmentParamType.local;
+      default:
+        throw ArgumentError('Unknown LocalEnvironmentParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LocalEnvironmentParamType.local: return 'local';
+      case LocalEnvironmentParamType.local:
+        return 'local';
     }
   }
 
@@ -262,14 +298,17 @@ enum LocalEnvironmentResourceType {
 
   static LocalEnvironmentResourceType fromJson(String value) {
     switch (value) {
-      case 'local': return LocalEnvironmentResourceType.local;
-      default: throw ArgumentError('Unknown LocalEnvironmentResourceType: $value');
+      case 'local':
+        return LocalEnvironmentResourceType.local;
+      default:
+        throw ArgumentError('Unknown LocalEnvironmentResourceType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LocalEnvironmentResourceType.local: return 'local';
+      case LocalEnvironmentResourceType.local:
+        return 'local';
     }
   }
 

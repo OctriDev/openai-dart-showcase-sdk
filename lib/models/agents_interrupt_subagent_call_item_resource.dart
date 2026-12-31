@@ -8,14 +8,19 @@ part of 'agents.dart';
 class InterruptSubagentCallItemResource implements SdkJsonModel {
   /// The item type. Always `interrupt_subagent_call`.
   final InterruptSubagentCallItemResourceType type;
+
   /// The ID of the tool call item.
   final String id;
+
   /// The ID of the turn that contains this item.
   final String turnId;
+
   /// The status of the tool call.
   final FunctionCallStatusResource status;
+
   /// The ID of the agent requesting the interrupt.
   final String senderAgentId;
+
   /// The ID of the agent to interrupt.
   final String recipientAgentId;
 
@@ -44,38 +49,59 @@ class InterruptSubagentCallItemResource implements SdkJsonModel {
     Object? status = sdkOmittedValue,
     Object? senderAgentId = sdkOmittedValue,
     Object? recipientAgentId = sdkOmittedValue,
-  }) => InterruptSubagentCallItemResource(
-    type: identical(type, sdkOmittedValue) ? this.type : type as InterruptSubagentCallItemResourceType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    turnId: identical(turnId, sdkOmittedValue) ? this.turnId : turnId as String,
-    status: identical(status, sdkOmittedValue) ? this.status : status as FunctionCallStatusResource,
-    senderAgentId: identical(senderAgentId, sdkOmittedValue) ? this.senderAgentId : senderAgentId as String,
-    recipientAgentId: identical(recipientAgentId, sdkOmittedValue) ? this.recipientAgentId : recipientAgentId as String,
-  );
+  }) =>
+      InterruptSubagentCallItemResource(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as InterruptSubagentCallItemResourceType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        turnId:
+            identical(turnId, sdkOmittedValue) ? this.turnId : turnId as String,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as FunctionCallStatusResource,
+        senderAgentId: identical(senderAgentId, sdkOmittedValue)
+            ? this.senderAgentId
+            : senderAgentId as String,
+        recipientAgentId: identical(recipientAgentId, sdkOmittedValue)
+            ? this.recipientAgentId
+            : recipientAgentId as String,
+      );
 
-  factory InterruptSubagentCallItemResource.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(InterruptSubagentCallItemResource(
-    type: sdkRequired<InterruptSubagentCallItemResourceType>(
-      json['type'] != null ? InterruptSubagentCallItemResourceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    turnId: sdkRequired<String>(json['turn_id'] as String?, 'turn_id'),
-    status: sdkRequired<FunctionCallStatusResource>(
-      json['status'] != null ? FunctionCallStatusResource.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    senderAgentId: sdkRequired<String>(json['sender_agent_id'] as String?, 'sender_agent_id'),
-    recipientAgentId: sdkRequired<String>(json['recipient_agent_id'] as String?, 'recipient_agent_id'),
-  ), json);
+  factory InterruptSubagentCallItemResource.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          InterruptSubagentCallItemResource(
+            type: sdkRequired<InterruptSubagentCallItemResourceType>(
+              json['type'] != null
+                  ? InterruptSubagentCallItemResourceType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            turnId: sdkRequired<String>(json['turn_id'] as String?, 'turn_id'),
+            status: sdkRequired<FunctionCallStatusResource>(
+              json['status'] != null
+                  ? FunctionCallStatusResource.fromJson(
+                      json['status'] as String)
+                  : null,
+              'status',
+            ),
+            senderAgentId: sdkRequired<String>(
+                json['sender_agent_id'] as String?, 'sender_agent_id'),
+            recipientAgentId: sdkRequired<String>(
+                json['recipient_agent_id'] as String?, 'recipient_agent_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'turn_id': turnId,
-    'status': status.toJson(),
-    'sender_agent_id': senderAgentId,
-    'recipient_agent_id': recipientAgentId,
-  };
+        'type': type.toJson(),
+        'id': id,
+        'turn_id': turnId,
+        'status': status.toJson(),
+        'sender_agent_id': senderAgentId,
+        'recipient_agent_id': recipientAgentId,
+      };
 }

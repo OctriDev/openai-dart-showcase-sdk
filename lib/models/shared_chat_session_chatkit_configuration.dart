@@ -8,8 +8,10 @@ part of 'shared_chat.dart';
 class ChatSessionChatkitConfiguration implements SdkJsonModel {
   /// Automatic thread titling preferences.
   final ChatSessionAutomaticThreadTitling automaticThreadTitling;
+
   /// Upload settings for the session.
   final ChatSessionFileUpload fileUpload;
+
   /// History retention configuration.
   final ChatSessionHistory history;
 
@@ -29,37 +31,54 @@ class ChatSessionChatkitConfiguration implements SdkJsonModel {
     Object? automaticThreadTitling = sdkOmittedValue,
     Object? fileUpload = sdkOmittedValue,
     Object? history = sdkOmittedValue,
-  }) => ChatSessionChatkitConfiguration(
-    automaticThreadTitling: identical(
-      automaticThreadTitling,
-      sdkOmittedValue,
-    ) ? this.automaticThreadTitling : automaticThreadTitling as ChatSessionAutomaticThreadTitling,
-    fileUpload: identical(fileUpload, sdkOmittedValue) ? this.fileUpload : fileUpload as ChatSessionFileUpload,
-    history: identical(history, sdkOmittedValue) ? this.history : history as ChatSessionHistory,
-  );
+  }) =>
+      ChatSessionChatkitConfiguration(
+        automaticThreadTitling: identical(
+          automaticThreadTitling,
+          sdkOmittedValue,
+        )
+            ? this.automaticThreadTitling
+            : automaticThreadTitling as ChatSessionAutomaticThreadTitling,
+        fileUpload: identical(fileUpload, sdkOmittedValue)
+            ? this.fileUpload
+            : fileUpload as ChatSessionFileUpload,
+        history: identical(history, sdkOmittedValue)
+            ? this.history
+            : history as ChatSessionHistory,
+      );
 
   factory ChatSessionChatkitConfiguration.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ChatSessionChatkitConfiguration(
-    automaticThreadTitling: sdkRequired<ChatSessionAutomaticThreadTitling>(
-      json['automatic_thread_titling'] != null ? ChatSessionAutomaticThreadTitling.fromJson(
-        json['automatic_thread_titling'] as Map<String, dynamic>
-      ) : null,
-      'automatic_thread_titling',
-    ),
-    fileUpload: sdkRequired<ChatSessionFileUpload>(
-      json['file_upload'] != null ? ChatSessionFileUpload.fromJson(json['file_upload'] as Map<String, dynamic>) : null,
-      'file_upload',
-    ),
-    history: sdkRequired<ChatSessionHistory>(
-      json['history'] != null ? ChatSessionHistory.fromJson(json['history'] as Map<String, dynamic>) : null,
-      'history',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          ChatSessionChatkitConfiguration(
+            automaticThreadTitling:
+                sdkRequired<ChatSessionAutomaticThreadTitling>(
+              json['automatic_thread_titling'] != null
+                  ? ChatSessionAutomaticThreadTitling.fromJson(
+                      json['automatic_thread_titling'] as Map<String, dynamic>)
+                  : null,
+              'automatic_thread_titling',
+            ),
+            fileUpload: sdkRequired<ChatSessionFileUpload>(
+              json['file_upload'] != null
+                  ? ChatSessionFileUpload.fromJson(
+                      json['file_upload'] as Map<String, dynamic>)
+                  : null,
+              'file_upload',
+            ),
+            history: sdkRequired<ChatSessionHistory>(
+              json['history'] != null
+                  ? ChatSessionHistory.fromJson(
+                      json['history'] as Map<String, dynamic>)
+                  : null,
+              'history',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'automatic_thread_titling': automaticThreadTitling.toJson(),
-    'file_upload': fileUpload.toJson(),
-    'history': history.toJson(),
-  };
+        'automatic_thread_titling': automaticThreadTitling.toJson(),
+        'file_upload': fileUpload.toJson(),
+        'history': history.toJson(),
+      };
 }

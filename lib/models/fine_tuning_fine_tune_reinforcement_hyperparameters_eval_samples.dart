@@ -6,26 +6,33 @@ part of 'fine_tuning_fine.dart';
 // fine_tuning_fine domain models
 sealed class FineTuneReinforcementHyperparametersEvalSamples extends SdkUnion {
   const FineTuneReinforcementHyperparametersEvalSamples();
-  factory FineTuneReinforcementHyperparametersEvalSamples.fromJson(Object? json) {
-    if (json is num) { return FineTuneReinforcementHyperparametersEvalSamplesInt(json.toInt()); }
+  factory FineTuneReinforcementHyperparametersEvalSamples.fromJson(
+      Object? json) {
+    if (json is num) {
+      return FineTuneReinforcementHyperparametersEvalSamplesInt(json.toInt());
+    }
     try {
       return FineTuneReinforcementHyperparametersEvalSamplesAutoModel(
-        FineTuneReinforcementHyperparametersEvalSamplesAuto.fromJson(json as String)
-      );
+          FineTuneReinforcementHyperparametersEvalSamplesAuto.fromJson(
+              json as String));
     } catch (_) {}
-    throw FormatException("No variant matched for FineTuneReinforcementHyperparametersEvalSamples");
+    throw FormatException(
+        "No variant matched for FineTuneReinforcementHyperparametersEvalSamples");
   }
 }
 
 final class FineTuneReinforcementHyperparametersEvalSamplesAutoModel
-  extends FineTuneReinforcementHyperparametersEvalSamples {
+    extends FineTuneReinforcementHyperparametersEvalSamples {
   final FineTuneReinforcementHyperparametersEvalSamplesAuto value;
   const FineTuneReinforcementHyperparametersEvalSamplesAutoModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class FineTuneReinforcementHyperparametersEvalSamplesInt extends FineTuneReinforcementHyperparametersEvalSamples {
+final class FineTuneReinforcementHyperparametersEvalSamplesInt
+    extends FineTuneReinforcementHyperparametersEvalSamples {
   final int value;
   const FineTuneReinforcementHyperparametersEvalSamplesInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

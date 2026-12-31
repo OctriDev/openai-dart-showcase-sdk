@@ -12,8 +12,11 @@ Future<WebhookEventTypeListResource> listWebhookEventTypes(ClientConfig config,
           'GET', '/webhook_event_types',
           config: config,
           operationId: 'listWebhookEventTypes',
-          fromJsonRaw: (value) => WebhookEventTypeListResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => WebhookEventTypeListResource.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'401': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '401': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }

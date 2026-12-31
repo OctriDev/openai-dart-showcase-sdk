@@ -8,23 +8,30 @@ sealed class TranscriptionChunkingStrategy extends SdkUnion {
   const TranscriptionChunkingStrategy();
   factory TranscriptionChunkingStrategy.fromJson(Object? json) {
     try {
-      return TranscriptionChunkingStrategyAutoModel(TranscriptionChunkingStrategyAuto.fromJson(json as String));
+      return TranscriptionChunkingStrategyAutoModel(
+          TranscriptionChunkingStrategyAuto.fromJson(json as String));
     } catch (_) {}
     try {
-      return TranscriptionChunkingStrategyVadConfig(VadConfig.fromJson(json as Map<String, dynamic>));
+      return TranscriptionChunkingStrategyVadConfig(
+          VadConfig.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    throw FormatException("No variant matched for TranscriptionChunkingStrategy");
+    throw FormatException(
+        "No variant matched for TranscriptionChunkingStrategy");
   }
 }
 
-final class TranscriptionChunkingStrategyAutoModel extends TranscriptionChunkingStrategy {
+final class TranscriptionChunkingStrategyAutoModel
+    extends TranscriptionChunkingStrategy {
   final TranscriptionChunkingStrategyAuto value;
   const TranscriptionChunkingStrategyAutoModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class TranscriptionChunkingStrategyVadConfig extends TranscriptionChunkingStrategy {
+final class TranscriptionChunkingStrategyVadConfig
+    extends TranscriptionChunkingStrategy {
   final VadConfig value;
   const TranscriptionChunkingStrategyVadConfig(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

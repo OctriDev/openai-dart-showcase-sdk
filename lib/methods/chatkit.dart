@@ -13,21 +13,22 @@ import '../types.dart';
 /// [sessionId] Unique identifier for the ChatKit session to cancel.
 Future<ChatSessionResource> cancelChatkitSession(ClientConfig config,
     {required String sessionId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ChatSessionResource>('POST',
+  return (await sdkRequest<ChatSessionResource>(
+          'POST',
           '/chatkit/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/cancel',
+              '/cancel',
           config: config,
           operationId: 'cancelChatkitSession',
-          fromJsonRaw: (value) => ChatSessionResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ChatSessionResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Creates a ChatKit session powered by a specified workflow. Supply `workflow` with its required `id` and a non-empty
 /// `user` identifier; optionally configure expiration, rate limits, tracing, and ChatKit features. The response
@@ -63,16 +64,19 @@ Future<ChatSessionResource> createChatkitSession(ClientConfig config,
             'chatkit_configuration': SdkUtils.optional(chatkitConfiguration)
           },
           operationId: 'createChatkitSession',
-          fromJsonRaw: (value) => ChatSessionResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ChatSessionResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Lists items belonging to a ChatKit thread. Use `after` or `before` to select items relative to a thread item ID, and
 /// use `limit` and `order` to control the result set. The response includes pagination identifiers and a `has_more`
@@ -98,9 +102,10 @@ Future<ThreadItemListResource> listChatkitThreadItems(ClientConfig config,
     validateRange('limit', limit, min: 0, max: 100);
   }
 
-  return (await sdkRequest<ThreadItemListResource>('GET',
+  return (await sdkRequest<ThreadItemListResource>(
+          'GET',
           '/chatkit/threads/${SdkUtils.pathSegment('thread_id', threadId)}'
-'/items',
+              '/items',
           config: config,
           query: {
             'limit': limit,
@@ -109,17 +114,19 @@ Future<ThreadItemListResource> listChatkitThreadItems(ClientConfig config,
             'before': before
           },
           operationId: 'listChatkitThreadItems',
-          fromJsonRaw: (value) => ThreadItemListResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ThreadItemListResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Lists items belonging to a ChatKit thread. Use `after` or `before` to select items relative to a thread item ID, and
 /// use `limit` and `order` to control the result set. The response includes pagination identifiers and a `has_more`
@@ -135,43 +142,37 @@ Future<ThreadItemListResource> listChatkitThreadItems(ClientConfig config,
 /// [before] List items created before this thread item ID. Defaults to null for
 ///   the newest results.
 Stream<ThreadItem> listChatkitThreadItemsPaginated(
-  ClientConfig config,
-  {
-    required String threadId,
-    int? limit,
-    OrderEnum? order,
-    String? after,
-    String? before,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in listChatkitThreadItemsPages(
-      config,
-      threadId: threadId,
-      limit: limit,
-      order: order,
-      after: after,
-      before: before,
-      requestOptions: requestOptions,
-    )
-  ) {
+  ClientConfig config, {
+  required String threadId,
+  int? limit,
+  OrderEnum? order,
+  String? after,
+  String? before,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in listChatkitThreadItemsPages(
+    config,
+    threadId: threadId,
+    limit: limit,
+    order: order,
+    after: after,
+    before: before,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listChatkitThreadItemsPaginated], each with the answer it came in.
 Stream<SdkPage<ThreadItemListResource, ThreadItem>> listChatkitThreadItemsPages(
-  ClientConfig config,
-  {
-    required String threadId,
-    int? limit,
-    OrderEnum? order,
-    String? after,
-    String? before,
-    RequestOptions? requestOptions,
-  }
-) async* {
+  ClientConfig config, {
+  required String threadId,
+  int? limit,
+  OrderEnum? order,
+  String? after,
+  String? before,
+  RequestOptions? requestOptions,
+}) async* {
   var sdkCursor = after;
   while (true) {
     final sdkPage = await listChatkitThreadItems(
@@ -193,7 +194,6 @@ Stream<SdkPage<ThreadItemListResource, ThreadItem>> listChatkitThreadItemsPages(
   }
 }
 
-
 /// Retrieves a ChatKit thread by its identifier. Use `thread_id` to select the thread whose status and metadata you
 /// need.
 ///
@@ -206,16 +206,16 @@ Future<ThreadResource> retrieveChatkitThread(ClientConfig config,
           '/chatkit/threads/${SdkUtils.pathSegment('thread_id', threadId)}',
           config: config,
           operationId: 'retrieveChatkitThread',
-          fromJsonRaw: (value) => ThreadResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ThreadResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Delete a ChatKit thread along with its items and stored attachments.
 ///
@@ -226,16 +226,16 @@ Future<DeletedThreadResource> deleteChatkitThread(ClientConfig config,
           '/chatkit/threads/${SdkUtils.pathSegment('thread_id', threadId)}',
           config: config,
           operationId: 'deleteChatkitThread',
-          fromJsonRaw: (value) => DeletedThreadResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DeletedThreadResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// List ChatKit threads with optional pagination and user filters.
 ///
@@ -271,17 +271,19 @@ Future<ThreadListResource> listChatkitThreads(ClientConfig config,
             'user': user
           },
           operationId: 'listChatkitThreads',
-          fromJsonRaw: (value) => ThreadListResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ThreadListResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// List ChatKit threads with optional pagination and user filters.
 ///
@@ -293,30 +295,35 @@ Future<ThreadListResource> listChatkitThreads(ClientConfig config,
 ///   the newest results.
 /// [user] Filter threads that belong to this user identifier. Defaults to null
 ///   to return all users.
-Stream<ThreadResource> listChatkitThreadsPaginated(
-  ClientConfig config,
-  {int? limit, OrderEnum? order, String? after, String? before, String? user, RequestOptions? requestOptions}
-) async* {
-  await for (
-    final sdkPage in listChatkitThreadsPages(
-      config,
-      limit: limit,
-      order: order,
-      after: after,
-      before: before,
-      user: user,
-      requestOptions: requestOptions,
-    )
-  ) {
+Stream<ThreadResource> listChatkitThreadsPaginated(ClientConfig config,
+    {int? limit,
+    OrderEnum? order,
+    String? after,
+    String? before,
+    String? user,
+    RequestOptions? requestOptions}) async* {
+  await for (final sdkPage in listChatkitThreadsPages(
+    config,
+    limit: limit,
+    order: order,
+    after: after,
+    before: before,
+    user: user,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listChatkitThreadsPaginated], each with the answer it came in.
 Stream<SdkPage<ThreadListResource, ThreadResource>> listChatkitThreadsPages(
-  ClientConfig config,
-  {int? limit, OrderEnum? order, String? after, String? before, String? user, RequestOptions? requestOptions}
-) async* {
+    ClientConfig config,
+    {int? limit,
+    OrderEnum? order,
+    String? after,
+    String? before,
+    String? user,
+    RequestOptions? requestOptions}) async* {
   var sdkCursor = after;
   while (true) {
     final sdkPage = await listChatkitThreads(

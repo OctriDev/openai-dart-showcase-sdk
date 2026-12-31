@@ -7,49 +7,66 @@ part of 'responses_beta_input.dart';
 sealed class BetaInputFileContentParamFileData extends SdkUnion {
   const BetaInputFileContentParamFileData();
   factory BetaInputFileContentParamFileData.fromJson(Object? json) {
-    if (json is String) { return BetaInputFileContentParamFileDataString(json); }
-    throw FormatException("No variant matched for BetaInputFileContentParamFileData");
+    if (json is String) {
+      return BetaInputFileContentParamFileDataString(json);
+    }
+    throw FormatException(
+        "No variant matched for BetaInputFileContentParamFileData");
   }
 }
 
-final class BetaInputFileContentParamFileDataString extends BetaInputFileContentParamFileData {
+final class BetaInputFileContentParamFileDataString
+    extends BetaInputFileContentParamFileData {
   final String value;
   const BetaInputFileContentParamFileDataString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class BetaInputFileContentParamFileUrl extends SdkUnion {
   const BetaInputFileContentParamFileUrl();
   factory BetaInputFileContentParamFileUrl.fromJson(Object? json) {
-    if (json is String) { return BetaInputFileContentParamFileUrlString(json); }
-    throw FormatException("No variant matched for BetaInputFileContentParamFileUrl");
+    if (json is String) {
+      return BetaInputFileContentParamFileUrlString(json);
+    }
+    throw FormatException(
+        "No variant matched for BetaInputFileContentParamFileUrl");
   }
 }
 
-final class BetaInputFileContentParamFileUrlString extends BetaInputFileContentParamFileUrl {
+final class BetaInputFileContentParamFileUrlString
+    extends BetaInputFileContentParamFileUrl {
   final String value;
   const BetaInputFileContentParamFileUrlString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// A file input to the model.
 class BetaInputFileContentParam implements SdkJsonModel {
   /// The type of the input item. Always `input_file`.
   final BetaInputFileContentParamType type;
+
   /// Optional `string` value serialized in the `file_id` wire field.
   final String? fileId;
+
   /// Optional `string` value serialized in the `filename` wire field.
   final String? filename;
+
   /// Optional API value serialized in the `file_data` wire field.
   final String? fileData;
+
   /// Optional API value serialized in the `file_url` wire field.
   final String? fileUrl;
+
   /// The detail level of the file to be sent to the model. Use `auto` to let the system select the detail level; for
   /// GPT-5.6 and later models, `auto` uses high-quality rendering, which may increase input token usage. Use `low` for
   /// lower-cost rendering, or `high` to render the file at higher quality. Defaults to `auto`.
   final BetaFileDetailEnum? detail;
+
   /// Optional API value serialized in the `prompt_cache_breakpoint` wire field.
   final BetaPromptCacheBreakpointParam? promptCacheBreakpoint;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -82,44 +99,75 @@ class BetaInputFileContentParam implements SdkJsonModel {
     Object? fileUrl = sdkOmittedValue,
     Object? detail = sdkOmittedValue,
     Object? promptCacheBreakpoint = sdkOmittedValue,
-  }) => BetaInputFileContentParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaInputFileContentParamType,
-    fileId: identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String?,
-    filename: identical(filename, sdkOmittedValue) ? this.filename : filename as String?,
-    fileData: identical(fileData, sdkOmittedValue) ? this.fileData : fileData as String?,
-    fileUrl: identical(fileUrl, sdkOmittedValue) ? this.fileUrl : fileUrl as String?,
-    detail: identical(detail, sdkOmittedValue) ? this.detail : detail as BetaFileDetailEnum?,
-    promptCacheBreakpoint: identical(
-      promptCacheBreakpoint,
-      sdkOmittedValue,
-    ) ? this.promptCacheBreakpoint : promptCacheBreakpoint as BetaPromptCacheBreakpointParam?,
-    clear: clear,
-  );
+  }) =>
+      BetaInputFileContentParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaInputFileContentParamType,
+        fileId: identical(fileId, sdkOmittedValue)
+            ? this.fileId
+            : fileId as String?,
+        filename: identical(filename, sdkOmittedValue)
+            ? this.filename
+            : filename as String?,
+        fileData: identical(fileData, sdkOmittedValue)
+            ? this.fileData
+            : fileData as String?,
+        fileUrl: identical(fileUrl, sdkOmittedValue)
+            ? this.fileUrl
+            : fileUrl as String?,
+        detail: identical(detail, sdkOmittedValue)
+            ? this.detail
+            : detail as BetaFileDetailEnum?,
+        promptCacheBreakpoint: identical(
+          promptCacheBreakpoint,
+          sdkOmittedValue,
+        )
+            ? this.promptCacheBreakpoint
+            : promptCacheBreakpoint as BetaPromptCacheBreakpointParam?,
+        clear: clear,
+      );
 
-  factory BetaInputFileContentParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaInputFileContentParam(
-    type: sdkRequired<BetaInputFileContentParamType>(
-      json['type'] != null ? BetaInputFileContentParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    fileId: json['file_id'] as String?,
-    filename: json['filename'] as String?,
-    fileData: json['file_data'] as String?,
-    fileUrl: json['file_url'] as String?,
-    detail: json['detail'] != null ? BetaFileDetailEnum.fromJson(json['detail'] as String) : null,
-    promptCacheBreakpoint: json['prompt_cache_breakpoint'] != null ? BetaPromptCacheBreakpointParam.fromJson(
-      json['prompt_cache_breakpoint'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory BetaInputFileContentParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaInputFileContentParam(
+            type: sdkRequired<BetaInputFileContentParamType>(
+              json['type'] != null
+                  ? BetaInputFileContentParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            fileId: json['file_id'] as String?,
+            filename: json['filename'] as String?,
+            fileData: json['file_data'] as String?,
+            fileUrl: json['file_url'] as String?,
+            detail: json['detail'] != null
+                ? BetaFileDetailEnum.fromJson(json['detail'] as String)
+                : null,
+            promptCacheBreakpoint: json['prompt_cache_breakpoint'] != null
+                ? BetaPromptCacheBreakpointParam.fromJson(
+                    json['prompt_cache_breakpoint'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'file_id', 'filename', 'file_data', 'file_url', 'prompt_cache_breakpoint'}),
-    'type': type.toJson(),
-    if (fileId case final value?) 'file_id': value,
-    if (filename case final value?) 'filename': value,
-    if (fileData case final value?) 'file_data': value,
-    if (fileUrl case final value?) 'file_url': value,
-    if (detail case final value?) 'detail': value.toJson(),
-    if (promptCacheBreakpoint case final value?) 'prompt_cache_breakpoint': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {
+          'file_id',
+          'filename',
+          'file_data',
+          'file_url',
+          'prompt_cache_breakpoint'
+        }),
+        'type': type.toJson(),
+        if (fileId case final value?) 'file_id': value,
+        if (filename case final value?) 'filename': value,
+        if (fileData case final value?) 'file_data': value,
+        if (fileUrl case final value?) 'file_url': value,
+        if (detail case final value?) 'detail': value.toJson(),
+        if (promptCacheBreakpoint case final value?)
+          'prompt_cache_breakpoint': value.toJson(),
+      };
 }

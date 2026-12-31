@@ -8,15 +8,20 @@ part of 'shared_message.dart';
 class Message implements SdkJsonModel {
   /// The type of the message. Always set to `message`.
   final MessageType type;
+
   /// The unique ID of the message.
   final String id;
+
   /// The status of item. One of `in_progress`, `completed`, or `incomplete`. Populated when items are returned via API.
   final MessageStatus status;
+
   /// The role of the message. One of `unknown`, `user`, `assistant`, `system`, `critic`, `discriminator`, `developer`,
   /// or `tool`.
   final MessageRole role;
+
   /// The content of the message
   final List<MessageContentItem> content;
+
   /// Optional API value serialized in the `phase` wire field.
   final MessagePhase2? phase;
 
@@ -45,39 +50,64 @@ class Message implements SdkJsonModel {
     Object? role = sdkOmittedValue,
     Object? content = sdkOmittedValue,
     Object? phase = sdkOmittedValue,
-  }) => Message(
-    type: identical(type, sdkOmittedValue) ? this.type : type as MessageType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    status: identical(status, sdkOmittedValue) ? this.status : status as MessageStatus,
-    role: identical(role, sdkOmittedValue) ? this.role : role as MessageRole,
-    content: identical(content, sdkOmittedValue) ? this.content : content as List<MessageContentItem>,
-    phase: identical(phase, sdkOmittedValue) ? this.phase : phase as MessagePhase2?,
-  );
+  }) =>
+      Message(
+        type:
+            identical(type, sdkOmittedValue) ? this.type : type as MessageType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as MessageStatus,
+        role:
+            identical(role, sdkOmittedValue) ? this.role : role as MessageRole,
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as List<MessageContentItem>,
+        phase: identical(phase, sdkOmittedValue)
+            ? this.phase
+            : phase as MessagePhase2?,
+      );
 
-  factory Message.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Message(
-    type: sdkRequired<MessageType>(json['type'] != null ? MessageType.fromJson(json['type'] as String) : null, 'type'),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    status: sdkRequired<MessageStatus>(
-      json['status'] != null ? MessageStatus.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    role: sdkRequired<MessageRole>(json['role'] != null ? MessageRole.fromJson(json['role'] as String) : null, 'role'),
-    content: sdkRequired<List<MessageContentItem>>(
-      (json['content'] as List?)?.map((e) => MessageContentItem.fromJson(e)).toList(),
-      'content',
-    ),
-    phase: json['phase'] != null ? MessagePhase2.fromJson(json['phase'] as String) : null,
-  ), json);
+  factory Message.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Message(
+        type: sdkRequired<MessageType>(
+            json['type'] != null
+                ? MessageType.fromJson(json['type'] as String)
+                : null,
+            'type'),
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        status: sdkRequired<MessageStatus>(
+          json['status'] != null
+              ? MessageStatus.fromJson(json['status'] as String)
+              : null,
+          'status',
+        ),
+        role: sdkRequired<MessageRole>(
+            json['role'] != null
+                ? MessageRole.fromJson(json['role'] as String)
+                : null,
+            'role'),
+        content: sdkRequired<List<MessageContentItem>>(
+          (json['content'] as List?)
+              ?.map((e) => MessageContentItem.fromJson(e))
+              .toList(),
+          'content',
+        ),
+        phase: json['phase'] != null
+            ? MessagePhase2.fromJson(json['phase'] as String)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'status': status.toJson(),
-    'role': role.toJson(),
-    'content': content.map((item) => item.toJson()).toList(),
-    if (phase case final value?) 'phase': value.toJson(),
-  };
+        'type': type.toJson(),
+        'id': id,
+        'status': status.toJson(),
+        'role': role.toJson(),
+        'content': content.map((item) => item.toJson()).toList(),
+        if (phase case final value?) 'phase': value.toJson(),
+      };
 }
 
 sealed class MessageContentItem extends SdkUnion {
@@ -86,69 +116,108 @@ sealed class MessageContentItem extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = InputTextContent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return MessageContentItemInputText(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return MessageContentItemInputText(value);
+        }
       } catch (_) {}
       try {
         final value = OutputTextContent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return MessageContentItemOutputText(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return MessageContentItemOutputText(value);
+        }
       } catch (_) {}
       try {
         final value = TextContent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return MessageContentItemText(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return MessageContentItemText(value);
+        }
       } catch (_) {}
       try {
         final value = SummaryTextContent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return MessageContentItemSummaryText(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return MessageContentItemSummaryText(value);
+        }
       } catch (_) {}
       try {
         final value = ReasoningTextContent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return MessageContentItemReasoningText(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return MessageContentItemReasoningText(value);
+        }
       } catch (_) {}
       try {
         final value = RefusalContent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return MessageContentItemRefusal(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return MessageContentItemRefusal(value);
+        }
       } catch (_) {}
       try {
         final value = InputImageContent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return MessageContentItemInputImage(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return MessageContentItemInputImage(value);
+        }
       } catch (_) {}
       try {
         final value = ComputerScreenshotContent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return MessageContentItemComputerScreenshot(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return MessageContentItemComputerScreenshot(value);
+        }
       } catch (_) {}
       try {
         final value = InputFileContent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return MessageContentItemInputFile(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return MessageContentItemInputFile(value);
+        }
       } catch (_) {}
     }
-    try { return MessageContentItemInputText(InputTextContent.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return MessageContentItemOutputText(OutputTextContent.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return MessageContentItemText(TextContent.fromJson(json as Map<String, dynamic>)); } catch (_) {}
     try {
-      return MessageContentItemSummaryText(SummaryTextContent.fromJson(json as Map<String, dynamic>));
+      return MessageContentItemInputText(
+          InputTextContent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return MessageContentItemReasoningText(ReasoningTextContent.fromJson(json as Map<String, dynamic>));
+      return MessageContentItemOutputText(
+          OutputTextContent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    try { return MessageContentItemRefusal(RefusalContent.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return MessageContentItemInputImage(InputImageContent.fromJson(json as Map<String, dynamic>)); } catch (_) {}
     try {
-      return MessageContentItemComputerScreenshot(ComputerScreenshotContent.fromJson(json as Map<String, dynamic>));
+      return MessageContentItemText(
+          TextContent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    try { return MessageContentItemInputFile(InputFileContent.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "input_text",
-        "output_text",
-        "text",
-        "summary_text",
-        "reasoning_text",
-        "refusal",
-        "input_image",
-        "computer_screenshot",
-        "input_file",
-      }.contains(json["type"])
-    ) {
+    try {
+      return MessageContentItemSummaryText(
+          SummaryTextContent.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return MessageContentItemReasoningText(
+          ReasoningTextContent.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return MessageContentItemRefusal(
+          RefusalContent.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return MessageContentItemInputImage(
+          InputImageContent.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return MessageContentItemComputerScreenshot(
+          ComputerScreenshotContent.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return MessageContentItemInputFile(
+          InputFileContent.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "input_text",
+          "output_text",
+          "text",
+          "summary_text",
+          "reasoning_text",
+          "refusal",
+          "input_image",
+          "computer_screenshot",
+          "input_file",
+        }.contains(json["type"])) {
       return UnknownMessageContentItem(json);
     }
     throw FormatException("No variant matched for MessageContentItem");
@@ -158,70 +227,80 @@ sealed class MessageContentItem extends SdkUnion {
 final class MessageContentItemInputText extends MessageContentItem {
   final InputTextContent value;
   const MessageContentItemInputText(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class MessageContentItemOutputText extends MessageContentItem {
   final OutputTextContent value;
   const MessageContentItemOutputText(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class MessageContentItemText extends MessageContentItem {
   final TextContent value;
   const MessageContentItemText(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class MessageContentItemSummaryText extends MessageContentItem {
   final SummaryTextContent value;
   const MessageContentItemSummaryText(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class MessageContentItemReasoningText extends MessageContentItem {
   final ReasoningTextContent value;
   const MessageContentItemReasoningText(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class MessageContentItemRefusal extends MessageContentItem {
   final RefusalContent value;
   const MessageContentItemRefusal(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class MessageContentItemInputImage extends MessageContentItem {
   final InputImageContent value;
   const MessageContentItemInputImage(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class MessageContentItemComputerScreenshot extends MessageContentItem {
   final ComputerScreenshotContent value;
   const MessageContentItemComputerScreenshot(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class MessageContentItemInputFile extends MessageContentItem {
   final InputFileContent value;
   const MessageContentItemInputFile(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [MessageContentItem] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownMessageContentItem extends MessageContentItem {
   final Map<String, dynamic> raw;
   const UnknownMessageContentItem(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 /// Labels an `assistant` message as intermediate commentary (`commentary`) or the final answer (`final_answer`).
 /// For models like `gpt-5.3-codex` and beyond, when sending follow-up requests, preserve and resend
 /// phase on all assistant messages — dropping it can degrade performance. Not used for user messages.
 final class MessagePhase {
-
   final String value;
 
   const MessagePhase._(this.value);
@@ -233,17 +312,19 @@ final class MessagePhase {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is MessagePhase && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is MessagePhase && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Typed representation of the `MessagePhase2` API schema.
 final class MessagePhase2 {
-
   final String value;
 
   const MessagePhase2._(this.value);
@@ -255,17 +336,19 @@ final class MessagePhase2 {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is MessagePhase2 && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is MessagePhase2 && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Typed representation of the `MessageRole` API schema.
 final class MessageRole {
-
   final String value;
 
   const MessageRole._(this.value);
@@ -283,17 +366,19 @@ final class MessageRole {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is MessageRole && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is MessageRole && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Typed representation of the `MessageStatus` API schema.
 final class MessageStatus {
-
   final String value;
 
   const MessageStatus._(this.value);
@@ -306,10 +391,13 @@ final class MessageStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is MessageStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is MessageStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

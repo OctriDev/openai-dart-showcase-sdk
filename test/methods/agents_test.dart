@@ -3,7 +3,8 @@
 
 import 'package:octridev_openai/octridev_openai.dart';
 import 'package:octridev_openai/methods/agents.dart' as agents_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -16,14 +17,20 @@ void main() {
         model: 'model',
         metadata: {'key': 'key'},
         name: 'Example Name',
-        reasoning: ReasoningParam.fromJson({'effort': 'none', 'summary': 'concise'}),
-        text: TextParam.fromJson({'format': {'type': 'text'}, 'verbosity': 'low'}),
+        reasoning:
+            ReasoningParam.fromJson({'effort': 'none', 'summary': 'concise'}),
+        text: TextParam.fromJson({
+          'format': {'type': 'text'},
+          'verbosity': 'low'
+        }),
         serviceTier: ServiceTierParam.fromJson('auto'),
         instructions: 'instructions',
-        tools: (example.argument('tools') as List).map(
-          (element) => PersistedAgentToolConfigParam.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
-        multiAgent: MultiAgentConfigCurrentParam.fromJson({'enabled': false, 'max_concurrent_subagents': 1}),
+        tools: (example.argument('tools') as List)
+            .map((element) => PersistedAgentToolConfigParam.fromJson(
+                (element as Map).cast<String, dynamic>()))
+            .toList(),
+        multiAgent: MultiAgentConfigCurrentParam.fromJson(
+            {'enabled': false, 'max_concurrent_subagents': 1}),
       );
       example.expectAnswer(actual);
     });
@@ -37,14 +44,20 @@ void main() {
           model: 'model',
           metadata: {'key': 'key'},
           name: 'Example Name',
-          reasoning: ReasoningParam.fromJson({'effort': 'none', 'summary': 'concise'}),
-          text: TextParam.fromJson({'format': {'type': 'text'}, 'verbosity': 'low'}),
+          reasoning:
+              ReasoningParam.fromJson({'effort': 'none', 'summary': 'concise'}),
+          text: TextParam.fromJson({
+            'format': {'type': 'text'},
+            'verbosity': 'low'
+          }),
           serviceTier: ServiceTierParam.fromJson('auto'),
           instructions: 'instructions',
-          tools: (example.argument('tools') as List).map(
-            (element) => PersistedAgentToolConfigParam.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
-          multiAgent: MultiAgentConfigCurrentParam.fromJson({'enabled': false, 'max_concurrent_subagents': 1}),
+          tools: (example.argument('tools') as List)
+              .map((element) => PersistedAgentToolConfigParam.fromJson(
+                  (element as Map).cast<String, dynamic>()))
+              .toList(),
+          multiAgent: MultiAgentConfigCurrentParam.fromJson(
+              {'enabled': false, 'max_concurrent_subagents': 1}),
         ),
       );
     });
@@ -53,22 +66,23 @@ void main() {
       final example = MethodExample('createAgentEnvironment');
       final actual = await agents_methods.createAgentEnvironment(
         config,
-        environment: CreateEnvironmentParam.fromJson((example.argument('environment') as Map).cast<String, dynamic>()),
+        environment: CreateEnvironmentParam.fromJson(
+            (example.argument('environment') as Map).cast<String, dynamic>()),
         idempotencyKey: 'x',
         vaultIds: ['vault_ids'],
       );
       example.expectAnswer(actual);
     });
 
-    test('createAgentEnvironment answers 400 with its declared error body', () async {
+    test('createAgentEnvironment answers 400 with its declared error body',
+        () async {
       final example = MethodExample('createAgentEnvironment', '400');
       await example.expectError(
         400,
         () => agents_methods.createAgentEnvironment(
           config,
           environment: CreateEnvironmentParam.fromJson(
-            (example.argument('environment') as Map).cast<String, dynamic>()
-          ),
+              (example.argument('environment') as Map).cast<String, dynamic>()),
           idempotencyKey: 'x',
           vaultIds: ['vault_ids'],
         ),
@@ -80,19 +94,22 @@ void main() {
       final actual = await agents_methods.createAgentEnvironmentFile(
         config,
         environmentId: 'environment-1',
-        body: HostedEnvironmentFileParam.fromJson({'type': 'file_id', 'file_id': 'file-1', 'path': 'x'}),
+        body: HostedEnvironmentFileParam.fromJson(
+            {'type': 'file_id', 'file_id': 'file-1', 'path': 'x'}),
       );
       example.expectAnswer(actual);
     });
 
-    test('createAgentEnvironmentFile answers 400 with its declared error body', () async {
+    test('createAgentEnvironmentFile answers 400 with its declared error body',
+        () async {
       final example = MethodExample('createAgentEnvironmentFile', '400');
       await example.expectError(
         400,
         () => agents_methods.createAgentEnvironmentFile(
           config,
           environmentId: 'environment-1',
-          body: HostedEnvironmentFileParam.fromJson({'type': 'file_id', 'file_id': 'file-1', 'path': 'x'}),
+          body: HostedEnvironmentFileParam.fromJson(
+              {'type': 'file_id', 'file_id': 'file-1', 'path': 'x'}),
         ),
       );
     });
@@ -101,39 +118,75 @@ void main() {
       final example = MethodExample('createAgentEnvironmentTemplate');
       final actual = await agents_methods.createAgentEnvironmentTemplate(
         config,
-        packages: EnvironmentPackagesParam.fromJson({'python': ['python'], 'system': ['system'], 'npm': ['npm']}),
-        setupCommands: [SetupCommandParam.fromJson({'command': 'command', 'cwd': 'cwd'})],
-        network: NetworkPolicyParam.fromJson((example.argument('network') as Map).cast<String, dynamic>()),
+        packages: EnvironmentPackagesParam.fromJson({
+          'python': ['python'],
+          'system': ['system'],
+          'npm': ['npm']
+        }),
+        setupCommands: [
+          SetupCommandParam.fromJson({'command': 'command', 'cwd': 'cwd'})
+        ],
+        network: NetworkPolicyParam.fromJson(
+            (example.argument('network') as Map).cast<String, dynamic>()),
         desktop: DesktopParam.fromJson({'enabled': false}),
         env: {'key': 'key'},
         capabilityDirectories: ['capability_directories'],
-        skills: [HostedSkillParam.fromJson({'type': 'skill_reference', 'skill_id': 'skill-1', 'version': 'version'})],
-        plugins: (example.argument('plugins') as List).map(
-          (element) => HostedPluginParam.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
-        files: [HostedEnvironmentFileParam.fromJson({'type': 'file_id', 'file_id': 'file-1', 'path': 'x'})],
+        skills: [
+          HostedSkillParam.fromJson({
+            'type': 'skill_reference',
+            'skill_id': 'skill-1',
+            'version': 'version'
+          })
+        ],
+        plugins: (example.argument('plugins') as List)
+            .map((element) => HostedPluginParam.fromJson(
+                (element as Map).cast<String, dynamic>()))
+            .toList(),
+        files: [
+          HostedEnvironmentFileParam.fromJson(
+              {'type': 'file_id', 'file_id': 'file-1', 'path': 'x'})
+        ],
         name: 'Example Name',
       );
       example.expectAnswer(actual);
     });
 
-    test('createAgentEnvironmentTemplate answers 400 with its declared error body', () async {
+    test(
+        'createAgentEnvironmentTemplate answers 400 with its declared error body',
+        () async {
       final example = MethodExample('createAgentEnvironmentTemplate', '400');
       await example.expectError(
         400,
         () => agents_methods.createAgentEnvironmentTemplate(
           config,
-          packages: EnvironmentPackagesParam.fromJson({'python': ['python'], 'system': ['system'], 'npm': ['npm']}),
-          setupCommands: [SetupCommandParam.fromJson({'command': 'command', 'cwd': 'cwd'})],
-          network: NetworkPolicyParam.fromJson((example.argument('network') as Map).cast<String, dynamic>()),
+          packages: EnvironmentPackagesParam.fromJson({
+            'python': ['python'],
+            'system': ['system'],
+            'npm': ['npm']
+          }),
+          setupCommands: [
+            SetupCommandParam.fromJson({'command': 'command', 'cwd': 'cwd'})
+          ],
+          network: NetworkPolicyParam.fromJson(
+              (example.argument('network') as Map).cast<String, dynamic>()),
           desktop: DesktopParam.fromJson({'enabled': false}),
           env: {'key': 'key'},
           capabilityDirectories: ['capability_directories'],
-          skills: [HostedSkillParam.fromJson({'type': 'skill_reference', 'skill_id': 'skill-1', 'version': 'version'})],
-          plugins: (example.argument('plugins') as List).map(
-            (element) => HostedPluginParam.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
-          files: [HostedEnvironmentFileParam.fromJson({'type': 'file_id', 'file_id': 'file-1', 'path': 'x'})],
+          skills: [
+            HostedSkillParam.fromJson({
+              'type': 'skill_reference',
+              'skill_id': 'skill-1',
+              'version': 'version'
+            })
+          ],
+          plugins: (example.argument('plugins') as List)
+              .map((element) => HostedPluginParam.fromJson(
+                  (element as Map).cast<String, dynamic>()))
+              .toList(),
+          files: [
+            HostedEnvironmentFileParam.fromJson(
+                {'type': 'file_id', 'file_id': 'file-1', 'path': 'x'})
+          ],
           name: 'Example Name',
         ),
       );
@@ -146,7 +199,8 @@ void main() {
         environment: EnvironmentParam.fromJson({'type': 'none'}),
         spendControl: SessionSpendControlParam.fromJson({'limit': 1}),
         metadata: {'key': 'key'},
-        agent: SessionAgentConfigParam.fromJson((example.argument('agent') as Map).cast<String, dynamic>()),
+        agent: SessionAgentConfigParam.fromJson(
+            (example.argument('agent') as Map).cast<String, dynamic>()),
         agentId: 'agent-1',
         vaultIds: ['vault_ids'],
         input: CreateSessionInputParam.fromJson('x'),
@@ -155,7 +209,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('createAgentSession answers 400 with its declared error body', () async {
+    test('createAgentSession answers 400 with its declared error body',
+        () async {
       final example = MethodExample('createAgentSession', '400');
       await example.expectError(
         400,
@@ -164,7 +219,8 @@ void main() {
           environment: EnvironmentParam.fromJson({'type': 'none'}),
           spendControl: SessionSpendControlParam.fromJson({'limit': 1}),
           metadata: {'key': 'key'},
-          agent: SessionAgentConfigParam.fromJson((example.argument('agent') as Map).cast<String, dynamic>()),
+          agent: SessionAgentConfigParam.fromJson(
+              (example.argument('agent') as Map).cast<String, dynamic>()),
           agentId: 'agent-1',
           vaultIds: ['vault_ids'],
           input: CreateSessionInputParam.fromJson('x'),
@@ -178,52 +234,61 @@ void main() {
       await agents_methods.createAgentSessionEvents(
         config,
         sessionId: 'session-1',
-        events: (example.argument('events') as List).map(
-          (element) => SessionInputParam.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
+        events: (example.argument('events') as List)
+            .map((element) => SessionInputParam.fromJson(
+                (element as Map).cast<String, dynamic>()))
+            .toList(),
         idempotencyKey: 'x',
       );
     });
 
-    test('createAgentSessionEvents answers 400 with its declared error body', () async {
+    test('createAgentSessionEvents answers 400 with its declared error body',
+        () async {
       final example = MethodExample('createAgentSessionEvents', '400');
       await example.expectError(
         400,
         () => agents_methods.createAgentSessionEvents(
           config,
           sessionId: 'session-1',
-          events: (example.argument('events') as List).map(
-            (element) => SessionInputParam.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
+          events: (example.argument('events') as List)
+              .map((element) => SessionInputParam.fromJson(
+                  (element as Map).cast<String, dynamic>()))
+              .toList(),
           idempotencyKey: 'x',
         ),
       );
     });
 
     test('createAgentSessionStream', () async {
-      final example = MethodExample('createAgentSession', 'createAgentSessionStream');
-      final actual = await agents_methods.createAgentSessionStream(
-        config,
-        environment: EnvironmentParam.fromJson({'type': 'none'}),
-        spendControl: SessionSpendControlParam.fromJson({'limit': 1}),
-        metadata: {'key': 'key'},
-        agent: SessionAgentConfigParam.fromJson((example.argument('agent') as Map).cast<String, dynamic>()),
-        agentId: 'agent-1',
-        vaultIds: ['vault_ids'],
-        input: CreateSessionInputParam.fromJson('x'),
-      ).first;
+      final example =
+          MethodExample('createAgentSession', 'createAgentSessionStream');
+      final actual = await agents_methods
+          .createAgentSessionStream(
+            config,
+            environment: EnvironmentParam.fromJson({'type': 'none'}),
+            spendControl: SessionSpendControlParam.fromJson({'limit': 1}),
+            metadata: {'key': 'key'},
+            agent: SessionAgentConfigParam.fromJson(
+                (example.argument('agent') as Map).cast<String, dynamic>()),
+            agentId: 'agent-1',
+            vaultIds: ['vault_ids'],
+            input: CreateSessionInputParam.fromJson('x'),
+          )
+          .first;
       example.expectAnswer(actual);
     });
 
     test('deleteAgent', () async {
       final example = MethodExample('deleteAgent');
-      final actual = await agents_methods.deleteAgent(config, agentId: 'agent-1');
+      final actual =
+          await agents_methods.deleteAgent(config, agentId: 'agent-1');
       example.expectAnswer(actual);
     });
 
     test('deleteAgent answers 400 with its declared error body', () async {
       final example = MethodExample('deleteAgent', '400');
-      await example.expectError(400, () => agents_methods.deleteAgent(config, agentId: 'agent-1'));
+      await example.expectError(
+          400, () => agents_methods.deleteAgent(config, agentId: 'agent-1'));
     });
 
     test('deleteAgentEnvironmentTemplate', () async {
@@ -235,23 +300,31 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('deleteAgentEnvironmentTemplate answers 400 with its declared error body', () async {
+    test(
+        'deleteAgentEnvironmentTemplate answers 400 with its declared error body',
+        () async {
       final example = MethodExample('deleteAgentEnvironmentTemplate', '400');
       await example.expectError(
         400,
-        () => agents_methods.deleteAgentEnvironmentTemplate(config, environmentTemplateId: 'environment_template-1'),
+        () => agents_methods.deleteAgentEnvironmentTemplate(config,
+            environmentTemplateId: 'environment_template-1'),
       );
     });
 
     test('deleteAgentSession', () async {
       final example = MethodExample('deleteAgentSession');
-      final actual = await agents_methods.deleteAgentSession(config, sessionId: 'session-1');
+      final actual = await agents_methods.deleteAgentSession(config,
+          sessionId: 'session-1');
       example.expectAnswer(actual);
     });
 
-    test('deleteAgentSession answers 400 with its declared error body', () async {
+    test('deleteAgentSession answers 400 with its declared error body',
+        () async {
       final example = MethodExample('deleteAgentSession', '400');
-      await example.expectError(400, () => agents_methods.deleteAgentSession(config, sessionId: 'session-1'));
+      await example.expectError(
+          400,
+          () => agents_methods.deleteAgentSession(config,
+              sessionId: 'session-1'));
     });
 
     test('deleteAgentSessionArtifact', () async {
@@ -264,11 +337,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('deleteAgentSessionArtifact answers 400 with its declared error body', () async {
+    test('deleteAgentSessionArtifact answers 400 with its declared error body',
+        () async {
       final example = MethodExample('deleteAgentSessionArtifact', '400');
       await example.expectError(
         400,
-        () => agents_methods.deleteAgentSessionArtifact(config, sessionId: 'session-1', artifactId: 'artifact-1'),
+        () => agents_methods.deleteAgentSessionArtifact(config,
+            sessionId: 'session-1', artifactId: 'artifact-1'),
       );
     });
 
@@ -285,7 +360,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listAgentEnvironmentFiles answers 400 with its declared error body', () async {
+    test('listAgentEnvironmentFiles answers 400 with its declared error body',
+        () async {
       final example = MethodExample('listAgentEnvironmentFiles', '400');
       await example.expectError(
         400,
@@ -312,7 +388,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listAgentEnvironments answers 400 with its declared error body', () async {
+    test('listAgentEnvironments answers 400 with its declared error body',
+        () async {
       final example = MethodExample('listAgentEnvironments', '400');
       await example.expectError(
         400,
@@ -337,7 +414,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listAgentEnvironmentTemplates answers 400 with its declared error body', () async {
+    test(
+        'listAgentEnvironmentTemplates answers 400 with its declared error body',
+        () async {
       final example = MethodExample('listAgentEnvironmentTemplates', '400');
       await example.expectError(
         400,
@@ -365,7 +444,8 @@ void main() {
       final example = MethodExample('listAgents', '400');
       await example.expectError(
         400,
-        () => agents_methods.listAgents(config, limit: 20, order: ListOrderParam.fromJson('desc'), after: 'after'),
+        () => agents_methods.listAgents(config,
+            limit: 20, order: ListOrderParam.fromJson('desc'), after: 'after'),
       );
     });
 
@@ -382,7 +462,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listAgentSessionArtifacts answers 400 with its declared error body', () async {
+    test('listAgentSessionArtifacts answers 400 with its declared error body',
+        () async {
       final example = MethodExample('listAgentSessionArtifacts', '400');
       await example.expectError(
         400,
@@ -399,7 +480,9 @@ void main() {
 
     test('listAgentSessionEvents', () async {
       final example = MethodExample('listAgentSessionEvents');
-      final actual = await agents_methods.listAgentSessionEvents(config, sessionId: 'session-1').first;
+      final actual = await agents_methods
+          .listAgentSessionEvents(config, sessionId: 'session-1')
+          .first;
       example.expectAnswer(actual);
     });
 
@@ -415,7 +498,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listAgentSessionItems answers 400 with its declared error body', () async {
+    test('listAgentSessionItems answers 400 with its declared error body',
+        () async {
       final example = MethodExample('listAgentSessionItems', '400');
       await example.expectError(
         400,
@@ -441,7 +525,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listAgentSessions answers 400 with its declared error body', () async {
+    test('listAgentSessions answers 400 with its declared error body',
+        () async {
       final example = MethodExample('listAgentSessions', '400');
       await example.expectError(
         400,
@@ -468,7 +553,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listAgentSessionSubagentItems answers 400 with its declared error body', () async {
+    test(
+        'listAgentSessionSubagentItems answers 400 with its declared error body',
+        () async {
       final example = MethodExample('listAgentSessionSubagentItems', '400');
       await example.expectError(
         400,
@@ -495,7 +582,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listAgentSessionSubagents answers 400 with its declared error body', () async {
+    test('listAgentSessionSubagents answers 400 with its declared error body',
+        () async {
       final example = MethodExample('listAgentSessionSubagents', '400');
       await example.expectError(
         400,
@@ -523,7 +611,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listAgentSessionSubagentTurnItems answers 400 with its declared error body', () async {
+    test(
+        'listAgentSessionSubagentTurnItems answers 400 with its declared error body',
+        () async {
       final example = MethodExample('listAgentSessionSubagentTurnItems', '400');
       await example.expectError(
         400,
@@ -552,7 +642,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listAgentSessionSubagentTurns answers 400 with its declared error body', () async {
+    test(
+        'listAgentSessionSubagentTurns answers 400 with its declared error body',
+        () async {
       final example = MethodExample('listAgentSessionSubagentTurns', '400');
       await example.expectError(
         400,
@@ -579,7 +671,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listAgentSessionTraces answers 400 with its declared error body', () async {
+    test('listAgentSessionTraces answers 400 with its declared error body',
+        () async {
       final example = MethodExample('listAgentSessionTraces', '400');
       await example.expectError(
         400,
@@ -606,7 +699,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listAgentSessionTurnItems answers 400 with its declared error body', () async {
+    test('listAgentSessionTurnItems answers 400 with its declared error body',
+        () async {
       final example = MethodExample('listAgentSessionTurnItems', '400');
       await example.expectError(
         400,
@@ -633,7 +727,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listAgentSessionTurns answers 400 with its declared error body', () async {
+    test('listAgentSessionTurns answers 400 with its declared error body',
+        () async {
       final example = MethodExample('listAgentSessionTurns', '400');
       await example.expectError(
         400,
@@ -649,26 +744,31 @@ void main() {
 
     test('retrieveAgent', () async {
       final example = MethodExample('retrieveAgent');
-      final actual = await agents_methods.retrieveAgent(config, agentId: 'agent-1');
+      final actual =
+          await agents_methods.retrieveAgent(config, agentId: 'agent-1');
       example.expectAnswer(actual);
     });
 
     test('retrieveAgent answers 400 with its declared error body', () async {
       final example = MethodExample('retrieveAgent', '400');
-      await example.expectError(400, () => agents_methods.retrieveAgent(config, agentId: 'agent-1'));
+      await example.expectError(
+          400, () => agents_methods.retrieveAgent(config, agentId: 'agent-1'));
     });
 
     test('retrieveAgentEnvironment', () async {
       final example = MethodExample('retrieveAgentEnvironment');
-      final actual = await agents_methods.retrieveAgentEnvironment(config, environmentId: 'environment-1');
+      final actual = await agents_methods.retrieveAgentEnvironment(config,
+          environmentId: 'environment-1');
       example.expectAnswer(actual);
     });
 
-    test('retrieveAgentEnvironment answers 400 with its declared error body', () async {
+    test('retrieveAgentEnvironment answers 400 with its declared error body',
+        () async {
       final example = MethodExample('retrieveAgentEnvironment', '400');
       await example.expectError(
         400,
-        () => agents_methods.retrieveAgentEnvironment(config, environmentId: 'environment-1'),
+        () => agents_methods.retrieveAgentEnvironment(config,
+            environmentId: 'environment-1'),
       );
     });
 
@@ -681,23 +781,31 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('retrieveAgentEnvironmentTemplate answers 400 with its declared error body', () async {
+    test(
+        'retrieveAgentEnvironmentTemplate answers 400 with its declared error body',
+        () async {
       final example = MethodExample('retrieveAgentEnvironmentTemplate', '400');
       await example.expectError(
         400,
-        () => agents_methods.retrieveAgentEnvironmentTemplate(config, environmentTemplateId: 'environment_template-1'),
+        () => agents_methods.retrieveAgentEnvironmentTemplate(config,
+            environmentTemplateId: 'environment_template-1'),
       );
     });
 
     test('retrieveAgentSession', () async {
       final example = MethodExample('retrieveAgentSession');
-      final actual = await agents_methods.retrieveAgentSession(config, sessionId: 'session-1');
+      final actual = await agents_methods.retrieveAgentSession(config,
+          sessionId: 'session-1');
       example.expectAnswer(actual);
     });
 
-    test('retrieveAgentSession answers 400 with its declared error body', () async {
+    test('retrieveAgentSession answers 400 with its declared error body',
+        () async {
       final example = MethodExample('retrieveAgentSession', '400');
-      await example.expectError(400, () => agents_methods.retrieveAgentSession(config, sessionId: 'session-1'));
+      await example.expectError(
+          400,
+          () => agents_methods.retrieveAgentSession(config,
+              sessionId: 'session-1'));
     });
 
     test('retrieveAgentSessionArtifact', () async {
@@ -710,11 +818,14 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('retrieveAgentSessionArtifact answers 400 with its declared error body', () async {
+    test(
+        'retrieveAgentSessionArtifact answers 400 with its declared error body',
+        () async {
       final example = MethodExample('retrieveAgentSessionArtifact', '400');
       await example.expectError(
         400,
-        () => agents_methods.retrieveAgentSessionArtifact(config, sessionId: 'session-1', artifactId: 'artifact-1'),
+        () => agents_methods.retrieveAgentSessionArtifact(config,
+            sessionId: 'session-1', artifactId: 'artifact-1'),
       );
     });
 
@@ -727,8 +838,11 @@ void main() {
       expect(actual.length, 12);
     });
 
-    test('retrieveAgentSessionArtifactContent answers 400 with its declared error body', () async {
-      final example = MethodExample('retrieveAgentSessionArtifactContent', '400');
+    test(
+        'retrieveAgentSessionArtifactContent answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('retrieveAgentSessionArtifactContent', '400');
       await example.expectError(
         400,
         () => agents_methods.retrieveAgentSessionArtifactContent(
@@ -749,11 +863,14 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('retrieveAgentSessionSubagent answers 400 with its declared error body', () async {
+    test(
+        'retrieveAgentSessionSubagent answers 400 with its declared error body',
+        () async {
       final example = MethodExample('retrieveAgentSessionSubagent', '400');
       await example.expectError(
         400,
-        () => agents_methods.retrieveAgentSessionSubagent(config, sessionId: 'session-1', subagentId: 'subagent-1'),
+        () => agents_methods.retrieveAgentSessionSubagent(config,
+            sessionId: 'session-1', subagentId: 'subagent-1'),
       );
     });
 
@@ -768,7 +885,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('retrieveAgentSessionSubagentTurn answers 400 with its declared error body', () async {
+    test(
+        'retrieveAgentSessionSubagentTurn answers 400 with its declared error body',
+        () async {
       final example = MethodExample('retrieveAgentSessionSubagentTurn', '400');
       await example.expectError(
         400,
@@ -783,15 +902,18 @@ void main() {
 
     test('retrieveAgentSessionTurn', () async {
       final example = MethodExample('retrieveAgentSessionTurn');
-      final actual = await agents_methods.retrieveAgentSessionTurn(config, sessionId: 'session-1', turnId: 'turn-1');
+      final actual = await agents_methods.retrieveAgentSessionTurn(config,
+          sessionId: 'session-1', turnId: 'turn-1');
       example.expectAnswer(actual);
     });
 
-    test('retrieveAgentSessionTurn answers 400 with its declared error body', () async {
+    test('retrieveAgentSessionTurn answers 400 with its declared error body',
+        () async {
       final example = MethodExample('retrieveAgentSessionTurn', '400');
       await example.expectError(
         400,
-        () => agents_methods.retrieveAgentSessionTurn(config, sessionId: 'session-1', turnId: 'turn-1'),
+        () => agents_methods.retrieveAgentSessionTurn(config,
+            sessionId: 'session-1', turnId: 'turn-1'),
       );
     });
 
@@ -801,16 +923,22 @@ void main() {
         config,
         agentId: 'agent-1',
         model: 'model',
-        reasoning: ReasoningParam.fromJson({'effort': 'none', 'summary': 'concise'}),
-        text: TextParam.fromJson({'format': {'type': 'text'}, 'verbosity': 'low'}),
+        reasoning:
+            ReasoningParam.fromJson({'effort': 'none', 'summary': 'concise'}),
+        text: TextParam.fromJson({
+          'format': {'type': 'text'},
+          'verbosity': 'low'
+        }),
         serviceTier: ServiceTierParam.fromJson('auto'),
         instructions: 'instructions',
-        multiAgent: MultiAgentConfigCurrentParam.fromJson({'enabled': false, 'max_concurrent_subagents': 1}),
+        multiAgent: MultiAgentConfigCurrentParam.fromJson(
+            {'enabled': false, 'max_concurrent_subagents': 1}),
         metadata: {'key': 'key'},
         name: 'Example Name',
-        tools: (example.argument('tools') as List).map(
-          (element) => PersistedAgentToolConfigParam.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
+        tools: (example.argument('tools') as List)
+            .map((element) => PersistedAgentToolConfigParam.fromJson(
+                (element as Map).cast<String, dynamic>()))
+            .toList(),
       );
       example.expectAnswer(actual);
     });
@@ -823,16 +951,22 @@ void main() {
           config,
           agentId: 'agent-1',
           model: 'model',
-          reasoning: ReasoningParam.fromJson({'effort': 'none', 'summary': 'concise'}),
-          text: TextParam.fromJson({'format': {'type': 'text'}, 'verbosity': 'low'}),
+          reasoning:
+              ReasoningParam.fromJson({'effort': 'none', 'summary': 'concise'}),
+          text: TextParam.fromJson({
+            'format': {'type': 'text'},
+            'verbosity': 'low'
+          }),
           serviceTier: ServiceTierParam.fromJson('auto'),
           instructions: 'instructions',
-          multiAgent: MultiAgentConfigCurrentParam.fromJson({'enabled': false, 'max_concurrent_subagents': 1}),
+          multiAgent: MultiAgentConfigCurrentParam.fromJson(
+              {'enabled': false, 'max_concurrent_subagents': 1}),
           metadata: {'key': 'key'},
           name: 'Example Name',
-          tools: (example.argument('tools') as List).map(
-            (element) => PersistedAgentToolConfigParam.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
+          tools: (example.argument('tools') as List)
+              .map((element) => PersistedAgentToolConfigParam.fromJson(
+                  (element as Map).cast<String, dynamic>()))
+              .toList(),
         ),
       );
     });
@@ -843,22 +977,41 @@ void main() {
         config,
         environmentTemplateId: 'environment_template-1',
         name: 'Example Name',
-        packages: EnvironmentPackagesParam.fromJson({'python': ['python'], 'system': ['system'], 'npm': ['npm']}),
-        setupCommands: [SetupCommandParam.fromJson({'command': 'command', 'cwd': 'cwd'})],
-        network: NetworkPolicyParam.fromJson((example.argument('network') as Map).cast<String, dynamic>()),
+        packages: EnvironmentPackagesParam.fromJson({
+          'python': ['python'],
+          'system': ['system'],
+          'npm': ['npm']
+        }),
+        setupCommands: [
+          SetupCommandParam.fromJson({'command': 'command', 'cwd': 'cwd'})
+        ],
+        network: NetworkPolicyParam.fromJson(
+            (example.argument('network') as Map).cast<String, dynamic>()),
         desktop: DesktopParam.fromJson({'enabled': false}),
         env: {'key': 'key'},
         capabilityDirectories: ['capability_directories'],
-        skills: [HostedSkillParam.fromJson({'type': 'skill_reference', 'skill_id': 'skill-1', 'version': 'version'})],
-        plugins: (example.argument('plugins') as List).map(
-          (element) => HostedPluginParam.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
-        files: [HostedEnvironmentFileParam.fromJson({'type': 'file_id', 'file_id': 'file-1', 'path': 'x'})],
+        skills: [
+          HostedSkillParam.fromJson({
+            'type': 'skill_reference',
+            'skill_id': 'skill-1',
+            'version': 'version'
+          })
+        ],
+        plugins: (example.argument('plugins') as List)
+            .map((element) => HostedPluginParam.fromJson(
+                (element as Map).cast<String, dynamic>()))
+            .toList(),
+        files: [
+          HostedEnvironmentFileParam.fromJson(
+              {'type': 'file_id', 'file_id': 'file-1', 'path': 'x'})
+        ],
       );
       example.expectAnswer(actual);
     });
 
-    test('updateAgentEnvironmentTemplate answers 400 with its declared error body', () async {
+    test(
+        'updateAgentEnvironmentTemplate answers 400 with its declared error body',
+        () async {
       final example = MethodExample('updateAgentEnvironmentTemplate', '400');
       await example.expectError(
         400,
@@ -866,17 +1019,34 @@ void main() {
           config,
           environmentTemplateId: 'environment_template-1',
           name: 'Example Name',
-          packages: EnvironmentPackagesParam.fromJson({'python': ['python'], 'system': ['system'], 'npm': ['npm']}),
-          setupCommands: [SetupCommandParam.fromJson({'command': 'command', 'cwd': 'cwd'})],
-          network: NetworkPolicyParam.fromJson((example.argument('network') as Map).cast<String, dynamic>()),
+          packages: EnvironmentPackagesParam.fromJson({
+            'python': ['python'],
+            'system': ['system'],
+            'npm': ['npm']
+          }),
+          setupCommands: [
+            SetupCommandParam.fromJson({'command': 'command', 'cwd': 'cwd'})
+          ],
+          network: NetworkPolicyParam.fromJson(
+              (example.argument('network') as Map).cast<String, dynamic>()),
           desktop: DesktopParam.fromJson({'enabled': false}),
           env: {'key': 'key'},
           capabilityDirectories: ['capability_directories'],
-          skills: [HostedSkillParam.fromJson({'type': 'skill_reference', 'skill_id': 'skill-1', 'version': 'version'})],
-          plugins: (example.argument('plugins') as List).map(
-            (element) => HostedPluginParam.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
-          files: [HostedEnvironmentFileParam.fromJson({'type': 'file_id', 'file_id': 'file-1', 'path': 'x'})],
+          skills: [
+            HostedSkillParam.fromJson({
+              'type': 'skill_reference',
+              'skill_id': 'skill-1',
+              'version': 'version'
+            })
+          ],
+          plugins: (example.argument('plugins') as List)
+              .map((element) => HostedPluginParam.fromJson(
+                  (element as Map).cast<String, dynamic>()))
+              .toList(),
+          files: [
+            HostedEnvironmentFileParam.fromJson(
+                {'type': 'file_id', 'file_id': 'file-1', 'path': 'x'})
+          ],
         ),
       );
     });
@@ -897,7 +1067,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('updateAgentSession answers 400 with its declared error body', () async {
+    test('updateAgentSession answers 400 with its declared error body',
+        () async {
       final example = MethodExample('updateAgentSession', '400');
       await example.expectError(
         400,

@@ -8,21 +8,29 @@ part of 'shared.dart';
 class WebhookEndpointWithSecretResource implements SdkJsonModel {
   /// The unique ID of the webhook endpoint.
   final String id;
+
   /// The object type, which is always webhook_endpoint.
   final WebhookEndpointWithSecretResourceObject object;
+
   /// The Unix timestamp when the endpoint was created.
   final int createdAt;
+
   /// The Unix timestamp of the last endpoint configuration or signing-secret change. Initialized at creation; tests and
   /// unchanged updates do not advance it.
   final int? updatedAt;
+
   /// The human-readable name of the endpoint.
   final String name;
+
   /// The HTTPS URL that receives webhook deliveries.
   final String url;
+
   /// The event types that trigger deliveries to this endpoint.
   final List<String> eventTypes;
+
   /// Required `string` value serialized in the `signing_secret_hint` wire field.
   final String? signingSecretHint;
+
   /// The endpoint's signing secret. This is returned only when the endpoint is created or the secret is rotated.
   final String signingSecret;
 
@@ -60,50 +68,71 @@ class WebhookEndpointWithSecretResource implements SdkJsonModel {
     Object? eventTypes = sdkOmittedValue,
     Object? signingSecretHint = sdkOmittedValue,
     Object? signingSecret = sdkOmittedValue,
-  }) => WebhookEndpointWithSecretResource(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    object: identical(object, sdkOmittedValue) ? this.object : object as WebhookEndpointWithSecretResourceObject,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as int?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    eventTypes: identical(eventTypes, sdkOmittedValue) ? this.eventTypes : eventTypes as List<String>,
-    signingSecretHint: identical(
-      signingSecretHint,
-      sdkOmittedValue,
-    ) ? this.signingSecretHint : signingSecretHint as String?,
-    signingSecret: identical(signingSecret, sdkOmittedValue) ? this.signingSecret : signingSecret as String,
-  );
+  }) =>
+      WebhookEndpointWithSecretResource(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as WebhookEndpointWithSecretResourceObject,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as int?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        eventTypes: identical(eventTypes, sdkOmittedValue)
+            ? this.eventTypes
+            : eventTypes as List<String>,
+        signingSecretHint: identical(
+          signingSecretHint,
+          sdkOmittedValue,
+        )
+            ? this.signingSecretHint
+            : signingSecretHint as String?,
+        signingSecret: identical(signingSecret, sdkOmittedValue)
+            ? this.signingSecret
+            : signingSecret as String,
+      );
 
-  factory WebhookEndpointWithSecretResource.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookEndpointWithSecretResource(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    object: sdkRequired<WebhookEndpointWithSecretResourceObject>(
-      json['object'] != null ? WebhookEndpointWithSecretResourceObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    createdAt: sdkRequired<int>((json['created_at'] as num?)?.toInt(), 'created_at'),
-    updatedAt: (json['updated_at'] as num?)?.toInt(),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    eventTypes: sdkRequired<List<String>>(
-      (json['event_types'] as List?)?.map((e) => e as String).toList(),
-      'event_types',
-    ),
-    signingSecretHint: json['signing_secret_hint'] as String?,
-    signingSecret: sdkRequired<String>(json['signing_secret'] as String?, 'signing_secret'),
-  ), json);
+  factory WebhookEndpointWithSecretResource.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookEndpointWithSecretResource(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            object: sdkRequired<WebhookEndpointWithSecretResourceObject>(
+              json['object'] != null
+                  ? WebhookEndpointWithSecretResourceObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            createdAt: sdkRequired<int>(
+                (json['created_at'] as num?)?.toInt(), 'created_at'),
+            updatedAt: (json['updated_at'] as num?)?.toInt(),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            eventTypes: sdkRequired<List<String>>(
+              (json['event_types'] as List?)?.map((e) => e as String).toList(),
+              'event_types',
+            ),
+            signingSecretHint: json['signing_secret_hint'] as String?,
+            signingSecret: sdkRequired<String>(
+                json['signing_secret'] as String?, 'signing_secret'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'object': object.toJson(),
-    'created_at': createdAt,
-    if (updatedAt case final value?) 'updated_at': value,
-    'name': name,
-    'url': url,
-    'event_types': eventTypes,
-    'signing_secret_hint': signingSecretHint,
-    'signing_secret': signingSecret,
-  };
+        'id': id,
+        'object': object.toJson(),
+        'created_at': createdAt,
+        if (updatedAt case final value?) 'updated_at': value,
+        'name': name,
+        'url': url,
+        'event_types': eventTypes,
+        'signing_secret_hint': signingSecretHint,
+        'signing_secret': signingSecret,
+      };
 }

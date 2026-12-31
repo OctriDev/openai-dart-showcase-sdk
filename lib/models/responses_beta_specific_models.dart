@@ -11,23 +11,33 @@ class BetaSpecificApplyPatchParam implements SdkJsonModel {
 
   const BetaSpecificApplyPatchParam({required this.type});
 
-  BetaSpecificApplyPatchParam Function({BetaSpecificApplyPatchParamType type}) get copyWith => _copyWith;
+  BetaSpecificApplyPatchParam Function({BetaSpecificApplyPatchParamType type})
+      get copyWith => _copyWith;
 
-  BetaSpecificApplyPatchParam _copyWith({Object? type = sdkOmittedValue}) => BetaSpecificApplyPatchParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaSpecificApplyPatchParamType,
-  );
+  BetaSpecificApplyPatchParam _copyWith({Object? type = sdkOmittedValue}) =>
+      BetaSpecificApplyPatchParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaSpecificApplyPatchParamType,
+      );
 
-  factory BetaSpecificApplyPatchParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaSpecificApplyPatchParam(
-    type: sdkRequired<BetaSpecificApplyPatchParamType>(
-      json['type'] != null ? BetaSpecificApplyPatchParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaSpecificApplyPatchParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaSpecificApplyPatchParam(
+            type: sdkRequired<BetaSpecificApplyPatchParamType>(
+              json['type'] != null
+                  ? BetaSpecificApplyPatchParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }
 
 /// Forces the model to call the shell tool when a tool call is required.
@@ -37,24 +47,33 @@ class BetaSpecificFunctionShellParam implements SdkJsonModel {
 
   const BetaSpecificFunctionShellParam({required this.type});
 
-  BetaSpecificFunctionShellParam Function({BetaSpecificFunctionShellParamType type}) get copyWith => _copyWith;
+  BetaSpecificFunctionShellParam Function(
+      {BetaSpecificFunctionShellParamType type}) get copyWith => _copyWith;
 
-  BetaSpecificFunctionShellParam _copyWith({Object? type = sdkOmittedValue}) => BetaSpecificFunctionShellParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaSpecificFunctionShellParamType,
-  );
+  BetaSpecificFunctionShellParam _copyWith({Object? type = sdkOmittedValue}) =>
+      BetaSpecificFunctionShellParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaSpecificFunctionShellParamType,
+      );
 
   factory BetaSpecificFunctionShellParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaSpecificFunctionShellParam(
-    type: sdkRequired<BetaSpecificFunctionShellParamType>(
-      json['type'] != null ? BetaSpecificFunctionShellParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          BetaSpecificFunctionShellParam(
+            type: sdkRequired<BetaSpecificFunctionShellParamType>(
+              json['type'] != null
+                  ? BetaSpecificFunctionShellParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }
 
 /// Typed representation of the `BetaSpecificProgrammaticToolCallingParam` API schema.
@@ -64,26 +83,34 @@ class BetaSpecificProgrammaticToolCallingParam implements SdkJsonModel {
 
   const BetaSpecificProgrammaticToolCallingParam({required this.type});
 
-  BetaSpecificProgrammaticToolCallingParam Function({
-    BetaSpecificProgrammaticToolCallingParamType type
-  }) get copyWith => _copyWith;
+  BetaSpecificProgrammaticToolCallingParam Function(
+          {BetaSpecificProgrammaticToolCallingParamType type})
+      get copyWith => _copyWith;
 
   BetaSpecificProgrammaticToolCallingParam _copyWith(
-    {Object? type = sdkOmittedValue}
-  ) => BetaSpecificProgrammaticToolCallingParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaSpecificProgrammaticToolCallingParamType,
-  );
+          {Object? type = sdkOmittedValue}) =>
+      BetaSpecificProgrammaticToolCallingParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaSpecificProgrammaticToolCallingParamType,
+      );
 
-  factory BetaSpecificProgrammaticToolCallingParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaSpecificProgrammaticToolCallingParam(
-    type: sdkRequired<BetaSpecificProgrammaticToolCallingParamType>(
-      json['type'] != null ? BetaSpecificProgrammaticToolCallingParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaSpecificProgrammaticToolCallingParam.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaSpecificProgrammaticToolCallingParam(
+            type: sdkRequired<BetaSpecificProgrammaticToolCallingParamType>(
+              json['type'] != null
+                  ? BetaSpecificProgrammaticToolCallingParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

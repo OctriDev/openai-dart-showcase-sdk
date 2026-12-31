@@ -10,111 +10,143 @@ sealed class ChatCompletionRequestMessage extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = ChatCompletionRequestDeveloperMessage.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ChatCompletionRequestMessageDeveloper(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ChatCompletionRequestMessageDeveloper(value);
+        }
       } catch (_) {}
       try {
         final value = ChatCompletionRequestSystemMessage.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ChatCompletionRequestMessageSystem(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ChatCompletionRequestMessageSystem(value);
+        }
       } catch (_) {}
       try {
         final value = ChatCompletionRequestUserMessage.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ChatCompletionRequestMessageUser(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ChatCompletionRequestMessageUser(value);
+        }
       } catch (_) {}
       try {
         final value = ChatCompletionRequestAssistantMessage.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ChatCompletionRequestMessageAssistant(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ChatCompletionRequestMessageAssistant(value);
+        }
       } catch (_) {}
       try {
         final value = ChatCompletionRequestToolMessage.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ChatCompletionRequestMessageTool(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ChatCompletionRequestMessageTool(value);
+        }
       } catch (_) {}
       try {
         final value = ChatCompletionRequestFunctionMessage.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ChatCompletionRequestMessageFunction(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ChatCompletionRequestMessageFunction(value);
+        }
       } catch (_) {}
     }
     try {
       return ChatCompletionRequestMessageDeveloper(
-        ChatCompletionRequestDeveloperMessage.fromJson(json as Map<String, dynamic>)
-      );
+          ChatCompletionRequestDeveloperMessage.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ChatCompletionRequestMessageSystem(
-        ChatCompletionRequestSystemMessage.fromJson(json as Map<String, dynamic>)
-      );
+          ChatCompletionRequestSystemMessage.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return ChatCompletionRequestMessageUser(ChatCompletionRequestUserMessage.fromJson(json as Map<String, dynamic>));
+      return ChatCompletionRequestMessageUser(
+          ChatCompletionRequestUserMessage.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ChatCompletionRequestMessageAssistant(
-        ChatCompletionRequestAssistantMessage.fromJson(json as Map<String, dynamic>)
-      );
+          ChatCompletionRequestAssistantMessage.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return ChatCompletionRequestMessageTool(ChatCompletionRequestToolMessage.fromJson(json as Map<String, dynamic>));
+      return ChatCompletionRequestMessageTool(
+          ChatCompletionRequestToolMessage.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ChatCompletionRequestMessageFunction(
-        ChatCompletionRequestFunctionMessage.fromJson(json as Map<String, dynamic>)
-      );
+          ChatCompletionRequestFunctionMessage.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["role"] is String && !const {
-        "developer",
-        "system",
-        "user",
-        "assistant",
-        "tool",
-        "function",
-      }.contains(json["role"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["role"] is String &&
+        !const {
+          "developer",
+          "system",
+          "user",
+          "assistant",
+          "tool",
+          "function",
+        }.contains(json["role"])) {
       return UnknownChatCompletionRequestMessage(json);
     }
-    throw FormatException("No variant matched for ChatCompletionRequestMessage");
+    throw FormatException(
+        "No variant matched for ChatCompletionRequestMessage");
   }
 }
 
-final class ChatCompletionRequestMessageDeveloper extends ChatCompletionRequestMessage {
+final class ChatCompletionRequestMessageDeveloper
+    extends ChatCompletionRequestMessage {
   final ChatCompletionRequestDeveloperMessage value;
   const ChatCompletionRequestMessageDeveloper(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ChatCompletionRequestMessageSystem extends ChatCompletionRequestMessage {
+final class ChatCompletionRequestMessageSystem
+    extends ChatCompletionRequestMessage {
   final ChatCompletionRequestSystemMessage value;
   const ChatCompletionRequestMessageSystem(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ChatCompletionRequestMessageUser extends ChatCompletionRequestMessage {
+final class ChatCompletionRequestMessageUser
+    extends ChatCompletionRequestMessage {
   final ChatCompletionRequestUserMessage value;
   const ChatCompletionRequestMessageUser(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ChatCompletionRequestMessageAssistant extends ChatCompletionRequestMessage {
+final class ChatCompletionRequestMessageAssistant
+    extends ChatCompletionRequestMessage {
   final ChatCompletionRequestAssistantMessage value;
   const ChatCompletionRequestMessageAssistant(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ChatCompletionRequestMessageTool extends ChatCompletionRequestMessage {
+final class ChatCompletionRequestMessageTool
+    extends ChatCompletionRequestMessage {
   final ChatCompletionRequestToolMessage value;
   const ChatCompletionRequestMessageTool(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ChatCompletionRequestMessageFunction extends ChatCompletionRequestMessage {
+final class ChatCompletionRequestMessageFunction
+    extends ChatCompletionRequestMessage {
   final ChatCompletionRequestFunctionMessage value;
   const ChatCompletionRequestMessageFunction(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [ChatCompletionRequestMessage] whose `role` names no branch this SDK knows, kept as received.
-final class UnknownChatCompletionRequestMessage extends ChatCompletionRequestMessage {
+final class UnknownChatCompletionRequestMessage
+    extends ChatCompletionRequestMessage {
   final Map<String, dynamic> raw;
   const UnknownChatCompletionRequestMessage(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

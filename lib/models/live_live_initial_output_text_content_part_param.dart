@@ -8,10 +8,12 @@ part of 'live_live_initial.dart';
 class LiveInitialOutputTextContentPartParam implements SdkJsonModel {
   /// The text content type. Always `output_text`.
   final LiveInitialOutputTextContentPartParamType type;
+
   /// The message text to include in the Live session’s initial conversation history.
   final String text;
 
-  const LiveInitialOutputTextContentPartParam({required this.type, required this.text});
+  const LiveInitialOutputTextContentPartParam(
+      {required this.type, required this.text});
 
   LiveInitialOutputTextContentPartParam Function({
     LiveInitialOutputTextContentPartParamType type,
@@ -21,23 +23,32 @@ class LiveInitialOutputTextContentPartParam implements SdkJsonModel {
   LiveInitialOutputTextContentPartParam _copyWith({
     Object? type = sdkOmittedValue,
     Object? text = sdkOmittedValue,
-  }) => LiveInitialOutputTextContentPartParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveInitialOutputTextContentPartParamType,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String,
-  );
+  }) =>
+      LiveInitialOutputTextContentPartParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveInitialOutputTextContentPartParamType,
+        text: identical(text, sdkOmittedValue) ? this.text : text as String,
+      );
 
-  factory LiveInitialOutputTextContentPartParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(LiveInitialOutputTextContentPartParam(
-    type: sdkRequired<LiveInitialOutputTextContentPartParamType>(
-      json['type'] != null ? LiveInitialOutputTextContentPartParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    text: sdkRequired<String>(json['text'] as String?, 'text'),
-  ), json);
+  factory LiveInitialOutputTextContentPartParam.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveInitialOutputTextContentPartParam(
+            type: sdkRequired<LiveInitialOutputTextContentPartParamType>(
+              json['type'] != null
+                  ? LiveInitialOutputTextContentPartParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            text: sdkRequired<String>(json['text'] as String?, 'text'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'text': text,
-  };
+        'type': type.toJson(),
+        'text': text,
+      };
 }

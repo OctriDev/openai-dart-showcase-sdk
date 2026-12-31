@@ -6,6 +6,7 @@ part of '../open_ai.dart';
 class GroupUsersNamespace {
   final ClientConfig _config;
   GroupUsersNamespace(ClientConfig config) : _config = config;
+
   /// Lists the users assigned to a group. Use `after` to continue from the last user's identifier in a previous
   /// response, and use `limit` and `order` to control the page size and sort order. The response indicates whether more
   /// users are available and provides the cursor for the next page.
@@ -57,7 +58,8 @@ class GroupUsersNamespace {
       {required String groupId,
       required String userId,
       RequestOptions? requestOptions}) async {
-    return group_users_methods.addGroupUser(_config, groupId: groupId, userId: userId, requestOptions: requestOptions);
+    return group_users_methods.addGroupUser(_config,
+        groupId: groupId, userId: userId, requestOptions: requestOptions);
   }
 
   /// Retrieves a user's membership details for a group. Provide both `group_id` and `user_id` to identify the
@@ -92,5 +94,4 @@ class GroupUsersNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

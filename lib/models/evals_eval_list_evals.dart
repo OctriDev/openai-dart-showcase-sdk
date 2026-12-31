@@ -8,12 +8,16 @@ part of 'evals_eval.dart';
 class EvalList implements SdkJsonModel {
   /// The type of this object. It is always set to "list".
   final EvalListObject object;
+
   /// An array of eval objects.
   final List<Eval> data;
+
   /// The identifier of the first eval in the data array.
   final String firstId;
+
   /// The identifier of the last eval in the data array.
   final String lastId;
+
   /// Indicates whether there are more evals available.
   final bool hasMore;
 
@@ -39,34 +43,48 @@ class EvalList implements SdkJsonModel {
     Object? firstId = sdkOmittedValue,
     Object? lastId = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
-  }) => EvalList(
-    object: identical(object, sdkOmittedValue) ? this.object : object as EvalListObject,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<Eval>,
-    firstId: identical(firstId, sdkOmittedValue) ? this.firstId : firstId as String,
-    lastId: identical(lastId, sdkOmittedValue) ? this.lastId : lastId as String,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool,
-  );
+  }) =>
+      EvalList(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as EvalListObject,
+        data: identical(data, sdkOmittedValue) ? this.data : data as List<Eval>,
+        firstId: identical(firstId, sdkOmittedValue)
+            ? this.firstId
+            : firstId as String,
+        lastId:
+            identical(lastId, sdkOmittedValue) ? this.lastId : lastId as String,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool,
+      );
 
-  factory EvalList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(EvalList(
-    object: sdkRequired<EvalListObject>(
-      json['object'] != null ? EvalListObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    data: sdkRequired<List<Eval>>(
-      (json['data'] as List?)?.map((e) => Eval.fromJson(e as Map<String, dynamic>)).toList(),
-      'data',
-    ),
-    firstId: sdkRequired<String>(json['first_id'] as String?, 'first_id'),
-    lastId: sdkRequired<String>(json['last_id'] as String?, 'last_id'),
-    hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
-  ), json);
+  factory EvalList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      EvalList(
+        object: sdkRequired<EvalListObject>(
+          json['object'] != null
+              ? EvalListObject.fromJson(json['object'] as String)
+              : null,
+          'object',
+        ),
+        data: sdkRequired<List<Eval>>(
+          (json['data'] as List?)
+              ?.map((e) => Eval.fromJson(e as Map<String, dynamic>))
+              .toList(),
+          'data',
+        ),
+        firstId: sdkRequired<String>(json['first_id'] as String?, 'first_id'),
+        lastId: sdkRequired<String>(json['last_id'] as String?, 'last_id'),
+        hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'data': data.map((item) => item.toJson()).toList(),
-    'first_id': firstId,
-    'last_id': lastId,
-    'has_more': hasMore,
-  };
+        'object': object.toJson(),
+        'data': data.map((item) => item.toJson()).toList(),
+        'first_id': firstId,
+        'last_id': lastId,
+        'has_more': hasMore,
+      };
 }

@@ -8,12 +8,16 @@ part of 'responses_response_custom.dart';
 class ResponseCustomToolCallInputDeltaEvent implements SdkJsonModel {
   /// The event type identifier.
   final ResponseCustomToolCallInputDeltaEventType type;
+
   /// The sequence number of this event.
   final int sequenceNumber;
+
   /// The index of the output this delta applies to.
   final int outputIndex;
+
   /// Unique identifier for the API item associated with this event.
   final String itemId;
+
   /// The incremental input data (delta) for the custom tool call.
   final String delta;
 
@@ -39,46 +43,66 @@ class ResponseCustomToolCallInputDeltaEvent implements SdkJsonModel {
     Object? outputIndex = sdkOmittedValue,
     Object? itemId = sdkOmittedValue,
     Object? delta = sdkOmittedValue,
-  }) => ResponseCustomToolCallInputDeltaEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseCustomToolCallInputDeltaEventType,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    delta: identical(delta, sdkOmittedValue) ? this.delta : delta as String,
-  );
+  }) =>
+      ResponseCustomToolCallInputDeltaEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseCustomToolCallInputDeltaEventType,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        delta: identical(delta, sdkOmittedValue) ? this.delta : delta as String,
+      );
 
-  factory ResponseCustomToolCallInputDeltaEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponseCustomToolCallInputDeltaEvent(
-    type: sdkRequired<ResponseCustomToolCallInputDeltaEventType>(
-      json['type'] != null ? ResponseCustomToolCallInputDeltaEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    delta: sdkRequired<String>(json['delta'] as String?, 'delta'),
-  ), json);
+  factory ResponseCustomToolCallInputDeltaEvent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseCustomToolCallInputDeltaEvent(
+            type: sdkRequired<ResponseCustomToolCallInputDeltaEventType>(
+              json['type'] != null
+                  ? ResponseCustomToolCallInputDeltaEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            delta: sdkRequired<String>(json['delta'] as String?, 'delta'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'sequence_number': sequenceNumber,
-    'output_index': outputIndex,
-    'item_id': itemId,
-    'delta': delta,
-  };
+        'type': type.toJson(),
+        'sequence_number': sequenceNumber,
+        'output_index': outputIndex,
+        'item_id': itemId,
+        'delta': delta,
+      };
 }
 
 /// Event indicating that input for a custom tool call is complete.
 class ResponseCustomToolCallInputDoneEvent implements SdkJsonModel {
   /// The event type identifier.
   final ResponseCustomToolCallInputDoneEventType type;
+
   /// The sequence number of this event.
   final int sequenceNumber;
+
   /// The index of the output this event applies to.
   final int outputIndex;
+
   /// Unique identifier for the API item associated with this event.
   final String itemId;
+
   /// The complete input data for the custom tool call.
   final String input;
 
@@ -104,32 +128,48 @@ class ResponseCustomToolCallInputDoneEvent implements SdkJsonModel {
     Object? outputIndex = sdkOmittedValue,
     Object? itemId = sdkOmittedValue,
     Object? input = sdkOmittedValue,
-  }) => ResponseCustomToolCallInputDoneEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseCustomToolCallInputDoneEventType,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    input: identical(input, sdkOmittedValue) ? this.input : input as String,
-  );
+  }) =>
+      ResponseCustomToolCallInputDoneEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseCustomToolCallInputDoneEventType,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        input: identical(input, sdkOmittedValue) ? this.input : input as String,
+      );
 
-  factory ResponseCustomToolCallInputDoneEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponseCustomToolCallInputDoneEvent(
-    type: sdkRequired<ResponseCustomToolCallInputDoneEventType>(
-      json['type'] != null ? ResponseCustomToolCallInputDoneEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    input: sdkRequired<String>(json['input'] as String?, 'input'),
-  ), json);
+  factory ResponseCustomToolCallInputDoneEvent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseCustomToolCallInputDoneEvent(
+            type: sdkRequired<ResponseCustomToolCallInputDoneEventType>(
+              json['type'] != null
+                  ? ResponseCustomToolCallInputDoneEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            input: sdkRequired<String>(json['input'] as String?, 'input'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'sequence_number': sequenceNumber,
-    'output_index': outputIndex,
-    'item_id': itemId,
-    'input': input,
-  };
+        'type': type.toJson(),
+        'sequence_number': sequenceNumber,
+        'output_index': outputIndex,
+        'item_id': itemId,
+        'input': input,
+      };
 }

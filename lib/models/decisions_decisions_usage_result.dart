@@ -8,52 +8,75 @@ part of 'decisions_decisions.dart';
 class DecisionsUsageResult implements SdkJsonModel {
   /// Optional API value serialized in the `api_source` wire field.
   final DecisionsUsageApiSource? apiSource;
+
   /// Required enumerated value serialized in the `object` wire field.
   final DecisionsUsageResultObject object;
+
   /// The aggregated number of input tokens used, including cached and cache-write tokens. This includes text, audio,
   /// and image tokens. For customers subscribed to Scale Tier, this includes Scale Tier tokens.
   final int inputTokens;
+
   /// Optional `integer` value serialized in the `input_cached_tokens` wire field.
   final int? inputCachedTokens;
+
   /// Optional `integer` value serialized in the `input_cache_write_tokens` wire field.
   final int? inputCacheWriteTokens;
+
   /// Optional `integer` value serialized in the `input_cache_write_12h_tokens` wire field.
   final int? inputCacheWrite12hTokens;
+
   /// Optional `integer` value serialized in the `input_uncached_tokens` wire field.
   final int? inputUncachedTokens;
+
   /// The aggregated number of output tokens used across text, audio, and image outputs. For customers subscribed to
   /// Scale Tier, this includes Scale Tier tokens.
   final int outputTokens;
+
   /// Optional `integer` value serialized in the `input_text_tokens` wire field.
   final int? inputTextTokens;
+
   /// Optional `integer` value serialized in the `output_text_tokens` wire field.
   final int? outputTextTokens;
+
   /// Optional `integer` value serialized in the `input_cached_text_tokens` wire field.
   final int? inputCachedTextTokens;
+
   /// Optional `integer` value serialized in the `input_audio_tokens` wire field.
   final int? inputAudioTokens;
+
   /// Optional `integer` value serialized in the `input_cached_audio_tokens` wire field.
   final int? inputCachedAudioTokens;
+
   /// Optional `integer` value serialized in the `output_audio_tokens` wire field.
   final int? outputAudioTokens;
+
   /// Optional `integer` value serialized in the `input_image_tokens` wire field.
   final int? inputImageTokens;
+
   /// Optional `integer` value serialized in the `input_cached_image_tokens` wire field.
   final int? inputCachedImageTokens;
+
   /// Optional `integer` value serialized in the `output_image_tokens` wire field.
   final int? outputImageTokens;
+
   /// The count of requests made to the model.
   final int numModelRequests;
+
   /// Optional `string` value serialized in the `project_id` wire field.
   final String? projectId;
+
   /// Optional `string` value serialized in the `user_id` wire field.
   final String? userId;
+
   /// Optional `string` value serialized in the `api_key_id` wire field.
   final String? apiKeyId;
+
   /// Optional `string` value serialized in the `model` wire field.
   final String? model;
+
   /// Optional `boolean` value serialized in the `batch` wire field.
   final bool? batch;
+
   /// Optional `string` value serialized in the `service_tier` wire field.
   final String? serviceTier;
 
@@ -136,115 +159,185 @@ class DecisionsUsageResult implements SdkJsonModel {
     Object? model = sdkOmittedValue,
     Object? batch = sdkOmittedValue,
     Object? serviceTier = sdkOmittedValue,
-  }) => DecisionsUsageResult(
-    apiSource: identical(apiSource, sdkOmittedValue) ? this.apiSource : apiSource as DecisionsUsageApiSource?,
-    object: identical(object, sdkOmittedValue) ? this.object : object as DecisionsUsageResultObject,
-    inputTokens: identical(inputTokens, sdkOmittedValue) ? this.inputTokens : inputTokens as int,
-    inputCachedTokens: identical(
-      inputCachedTokens,
-      sdkOmittedValue,
-    ) ? this.inputCachedTokens : inputCachedTokens as int?,
-    inputCacheWriteTokens: identical(
-      inputCacheWriteTokens,
-      sdkOmittedValue,
-    ) ? this.inputCacheWriteTokens : inputCacheWriteTokens as int?,
-    inputCacheWrite12hTokens: identical(
-      inputCacheWrite12hTokens,
-      sdkOmittedValue,
-    ) ? this.inputCacheWrite12hTokens : inputCacheWrite12hTokens as int?,
-    inputUncachedTokens: identical(
-      inputUncachedTokens,
-      sdkOmittedValue,
-    ) ? this.inputUncachedTokens : inputUncachedTokens as int?,
-    outputTokens: identical(outputTokens, sdkOmittedValue) ? this.outputTokens : outputTokens as int,
-    inputTextTokens: identical(inputTextTokens, sdkOmittedValue) ? this.inputTextTokens : inputTextTokens as int?,
-    outputTextTokens: identical(outputTextTokens, sdkOmittedValue) ? this.outputTextTokens : outputTextTokens as int?,
-    inputCachedTextTokens: identical(
-      inputCachedTextTokens,
-      sdkOmittedValue,
-    ) ? this.inputCachedTextTokens : inputCachedTextTokens as int?,
-    inputAudioTokens: identical(inputAudioTokens, sdkOmittedValue) ? this.inputAudioTokens : inputAudioTokens as int?,
-    inputCachedAudioTokens: identical(
-      inputCachedAudioTokens,
-      sdkOmittedValue,
-    ) ? this.inputCachedAudioTokens : inputCachedAudioTokens as int?,
-    outputAudioTokens: identical(
-      outputAudioTokens,
-      sdkOmittedValue,
-    ) ? this.outputAudioTokens : outputAudioTokens as int?,
-    inputImageTokens: identical(inputImageTokens, sdkOmittedValue) ? this.inputImageTokens : inputImageTokens as int?,
-    inputCachedImageTokens: identical(
-      inputCachedImageTokens,
-      sdkOmittedValue,
-    ) ? this.inputCachedImageTokens : inputCachedImageTokens as int?,
-    outputImageTokens: identical(
-      outputImageTokens,
-      sdkOmittedValue,
-    ) ? this.outputImageTokens : outputImageTokens as int?,
-    numModelRequests: identical(numModelRequests, sdkOmittedValue) ? this.numModelRequests : numModelRequests as int,
-    projectId: identical(projectId, sdkOmittedValue) ? this.projectId : projectId as String?,
-    userId: identical(userId, sdkOmittedValue) ? this.userId : userId as String?,
-    apiKeyId: identical(apiKeyId, sdkOmittedValue) ? this.apiKeyId : apiKeyId as String?,
-    model: identical(model, sdkOmittedValue) ? this.model : model as String?,
-    batch: identical(batch, sdkOmittedValue) ? this.batch : batch as bool?,
-    serviceTier: identical(serviceTier, sdkOmittedValue) ? this.serviceTier : serviceTier as String?,
-  );
+  }) =>
+      DecisionsUsageResult(
+        apiSource: identical(apiSource, sdkOmittedValue)
+            ? this.apiSource
+            : apiSource as DecisionsUsageApiSource?,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as DecisionsUsageResultObject,
+        inputTokens: identical(inputTokens, sdkOmittedValue)
+            ? this.inputTokens
+            : inputTokens as int,
+        inputCachedTokens: identical(
+          inputCachedTokens,
+          sdkOmittedValue,
+        )
+            ? this.inputCachedTokens
+            : inputCachedTokens as int?,
+        inputCacheWriteTokens: identical(
+          inputCacheWriteTokens,
+          sdkOmittedValue,
+        )
+            ? this.inputCacheWriteTokens
+            : inputCacheWriteTokens as int?,
+        inputCacheWrite12hTokens: identical(
+          inputCacheWrite12hTokens,
+          sdkOmittedValue,
+        )
+            ? this.inputCacheWrite12hTokens
+            : inputCacheWrite12hTokens as int?,
+        inputUncachedTokens: identical(
+          inputUncachedTokens,
+          sdkOmittedValue,
+        )
+            ? this.inputUncachedTokens
+            : inputUncachedTokens as int?,
+        outputTokens: identical(outputTokens, sdkOmittedValue)
+            ? this.outputTokens
+            : outputTokens as int,
+        inputTextTokens: identical(inputTextTokens, sdkOmittedValue)
+            ? this.inputTextTokens
+            : inputTextTokens as int?,
+        outputTextTokens: identical(outputTextTokens, sdkOmittedValue)
+            ? this.outputTextTokens
+            : outputTextTokens as int?,
+        inputCachedTextTokens: identical(
+          inputCachedTextTokens,
+          sdkOmittedValue,
+        )
+            ? this.inputCachedTextTokens
+            : inputCachedTextTokens as int?,
+        inputAudioTokens: identical(inputAudioTokens, sdkOmittedValue)
+            ? this.inputAudioTokens
+            : inputAudioTokens as int?,
+        inputCachedAudioTokens: identical(
+          inputCachedAudioTokens,
+          sdkOmittedValue,
+        )
+            ? this.inputCachedAudioTokens
+            : inputCachedAudioTokens as int?,
+        outputAudioTokens: identical(
+          outputAudioTokens,
+          sdkOmittedValue,
+        )
+            ? this.outputAudioTokens
+            : outputAudioTokens as int?,
+        inputImageTokens: identical(inputImageTokens, sdkOmittedValue)
+            ? this.inputImageTokens
+            : inputImageTokens as int?,
+        inputCachedImageTokens: identical(
+          inputCachedImageTokens,
+          sdkOmittedValue,
+        )
+            ? this.inputCachedImageTokens
+            : inputCachedImageTokens as int?,
+        outputImageTokens: identical(
+          outputImageTokens,
+          sdkOmittedValue,
+        )
+            ? this.outputImageTokens
+            : outputImageTokens as int?,
+        numModelRequests: identical(numModelRequests, sdkOmittedValue)
+            ? this.numModelRequests
+            : numModelRequests as int,
+        projectId: identical(projectId, sdkOmittedValue)
+            ? this.projectId
+            : projectId as String?,
+        userId: identical(userId, sdkOmittedValue)
+            ? this.userId
+            : userId as String?,
+        apiKeyId: identical(apiKeyId, sdkOmittedValue)
+            ? this.apiKeyId
+            : apiKeyId as String?,
+        model:
+            identical(model, sdkOmittedValue) ? this.model : model as String?,
+        batch: identical(batch, sdkOmittedValue) ? this.batch : batch as bool?,
+        serviceTier: identical(serviceTier, sdkOmittedValue)
+            ? this.serviceTier
+            : serviceTier as String?,
+      );
 
-  factory DecisionsUsageResult.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DecisionsUsageResult(
-    apiSource: json['api_source'] != null ? DecisionsUsageApiSource.fromJson(json['api_source'] as String) : null,
-    object: sdkRequired<DecisionsUsageResultObject>(
-      json['object'] != null ? DecisionsUsageResultObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    inputTokens: sdkRequired<int>((json['input_tokens'] as num?)?.toInt(), 'input_tokens'),
-    inputCachedTokens: (json['input_cached_tokens'] as num?)?.toInt(),
-    inputCacheWriteTokens: (json['input_cache_write_tokens'] as num?)?.toInt(),
-    inputCacheWrite12hTokens: (json['input_cache_write_12h_tokens'] as num?)?.toInt(),
-    inputUncachedTokens: (json['input_uncached_tokens'] as num?)?.toInt(),
-    outputTokens: sdkRequired<int>((json['output_tokens'] as num?)?.toInt(), 'output_tokens'),
-    inputTextTokens: (json['input_text_tokens'] as num?)?.toInt(),
-    outputTextTokens: (json['output_text_tokens'] as num?)?.toInt(),
-    inputCachedTextTokens: (json['input_cached_text_tokens'] as num?)?.toInt(),
-    inputAudioTokens: (json['input_audio_tokens'] as num?)?.toInt(),
-    inputCachedAudioTokens: (json['input_cached_audio_tokens'] as num?)?.toInt(),
-    outputAudioTokens: (json['output_audio_tokens'] as num?)?.toInt(),
-    inputImageTokens: (json['input_image_tokens'] as num?)?.toInt(),
-    inputCachedImageTokens: (json['input_cached_image_tokens'] as num?)?.toInt(),
-    outputImageTokens: (json['output_image_tokens'] as num?)?.toInt(),
-    numModelRequests: sdkRequired<int>((json['num_model_requests'] as num?)?.toInt(), 'num_model_requests'),
-    projectId: json['project_id'] as String?,
-    userId: json['user_id'] as String?,
-    apiKeyId: json['api_key_id'] as String?,
-    model: json['model'] as String?,
-    batch: json['batch'] as bool?,
-    serviceTier: json['service_tier'] as String?,
-  ), json);
+  factory DecisionsUsageResult.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DecisionsUsageResult(
+            apiSource: json['api_source'] != null
+                ? DecisionsUsageApiSource.fromJson(json['api_source'] as String)
+                : null,
+            object: sdkRequired<DecisionsUsageResultObject>(
+              json['object'] != null
+                  ? DecisionsUsageResultObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            inputTokens: sdkRequired<int>(
+                (json['input_tokens'] as num?)?.toInt(), 'input_tokens'),
+            inputCachedTokens: (json['input_cached_tokens'] as num?)?.toInt(),
+            inputCacheWriteTokens:
+                (json['input_cache_write_tokens'] as num?)?.toInt(),
+            inputCacheWrite12hTokens:
+                (json['input_cache_write_12h_tokens'] as num?)?.toInt(),
+            inputUncachedTokens:
+                (json['input_uncached_tokens'] as num?)?.toInt(),
+            outputTokens: sdkRequired<int>(
+                (json['output_tokens'] as num?)?.toInt(), 'output_tokens'),
+            inputTextTokens: (json['input_text_tokens'] as num?)?.toInt(),
+            outputTextTokens: (json['output_text_tokens'] as num?)?.toInt(),
+            inputCachedTextTokens:
+                (json['input_cached_text_tokens'] as num?)?.toInt(),
+            inputAudioTokens: (json['input_audio_tokens'] as num?)?.toInt(),
+            inputCachedAudioTokens:
+                (json['input_cached_audio_tokens'] as num?)?.toInt(),
+            outputAudioTokens: (json['output_audio_tokens'] as num?)?.toInt(),
+            inputImageTokens: (json['input_image_tokens'] as num?)?.toInt(),
+            inputCachedImageTokens:
+                (json['input_cached_image_tokens'] as num?)?.toInt(),
+            outputImageTokens: (json['output_image_tokens'] as num?)?.toInt(),
+            numModelRequests: sdkRequired<int>(
+                (json['num_model_requests'] as num?)?.toInt(),
+                'num_model_requests'),
+            projectId: json['project_id'] as String?,
+            userId: json['user_id'] as String?,
+            apiKeyId: json['api_key_id'] as String?,
+            model: json['model'] as String?,
+            batch: json['batch'] as bool?,
+            serviceTier: json['service_tier'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (apiSource case final value?) 'api_source': value.toJson(),
-    'object': object.toJson(),
-    'input_tokens': inputTokens,
-    if (inputCachedTokens case final value?) 'input_cached_tokens': value,
-    if (inputCacheWriteTokens case final value?) 'input_cache_write_tokens': value,
-    if (inputCacheWrite12hTokens case final value?) 'input_cache_write_12h_tokens': value,
-    if (inputUncachedTokens case final value?) 'input_uncached_tokens': value,
-    'output_tokens': outputTokens,
-    if (inputTextTokens case final value?) 'input_text_tokens': value,
-    if (outputTextTokens case final value?) 'output_text_tokens': value,
-    if (inputCachedTextTokens case final value?) 'input_cached_text_tokens': value,
-    if (inputAudioTokens case final value?) 'input_audio_tokens': value,
-    if (inputCachedAudioTokens case final value?) 'input_cached_audio_tokens': value,
-    if (outputAudioTokens case final value?) 'output_audio_tokens': value,
-    if (inputImageTokens case final value?) 'input_image_tokens': value,
-    if (inputCachedImageTokens case final value?) 'input_cached_image_tokens': value,
-    if (outputImageTokens case final value?) 'output_image_tokens': value,
-    'num_model_requests': numModelRequests,
-    if (projectId case final value?) 'project_id': value,
-    if (userId case final value?) 'user_id': value,
-    if (apiKeyId case final value?) 'api_key_id': value,
-    if (model case final value?) 'model': value,
-    if (batch case final value?) 'batch': value,
-    if (serviceTier case final value?) 'service_tier': value,
-  };
+        if (apiSource case final value?) 'api_source': value.toJson(),
+        'object': object.toJson(),
+        'input_tokens': inputTokens,
+        if (inputCachedTokens case final value?) 'input_cached_tokens': value,
+        if (inputCacheWriteTokens case final value?)
+          'input_cache_write_tokens': value,
+        if (inputCacheWrite12hTokens case final value?)
+          'input_cache_write_12h_tokens': value,
+        if (inputUncachedTokens case final value?)
+          'input_uncached_tokens': value,
+        'output_tokens': outputTokens,
+        if (inputTextTokens case final value?) 'input_text_tokens': value,
+        if (outputTextTokens case final value?) 'output_text_tokens': value,
+        if (inputCachedTextTokens case final value?)
+          'input_cached_text_tokens': value,
+        if (inputAudioTokens case final value?) 'input_audio_tokens': value,
+        if (inputCachedAudioTokens case final value?)
+          'input_cached_audio_tokens': value,
+        if (outputAudioTokens case final value?) 'output_audio_tokens': value,
+        if (inputImageTokens case final value?) 'input_image_tokens': value,
+        if (inputCachedImageTokens case final value?)
+          'input_cached_image_tokens': value,
+        if (outputImageTokens case final value?) 'output_image_tokens': value,
+        'num_model_requests': numModelRequests,
+        if (projectId case final value?) 'project_id': value,
+        if (userId case final value?) 'user_id': value,
+        if (apiKeyId case final value?) 'api_key_id': value,
+        if (model case final value?) 'model': value,
+        if (batch case final value?) 'batch': value,
+        if (serviceTier case final value?) 'service_tier': value,
+      };
 }

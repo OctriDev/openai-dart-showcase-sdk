@@ -8,6 +8,7 @@ part of 'data_retention.dart';
 class OrganizationDataRetention implements SdkJsonModel {
   /// The object type, which is always `organization.data_retention`.
   final OrganizationDataRetentionObject object;
+
   /// The configured organization data retention type.
   final OrganizationDataRetentionType type;
 
@@ -21,33 +22,48 @@ class OrganizationDataRetention implements SdkJsonModel {
   OrganizationDataRetention _copyWith({
     Object? object = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => OrganizationDataRetention(
-    object: identical(object, sdkOmittedValue) ? this.object : object as OrganizationDataRetentionObject,
-    type: identical(type, sdkOmittedValue) ? this.type : type as OrganizationDataRetentionType,
-  );
+  }) =>
+      OrganizationDataRetention(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as OrganizationDataRetentionObject,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as OrganizationDataRetentionType,
+      );
 
-  factory OrganizationDataRetention.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(OrganizationDataRetention(
-    object: sdkRequired<OrganizationDataRetentionObject>(
-      json['object'] != null ? OrganizationDataRetentionObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    type: sdkRequired<OrganizationDataRetentionType>(
-      json['type'] != null ? OrganizationDataRetentionType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory OrganizationDataRetention.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OrganizationDataRetention(
+            object: sdkRequired<OrganizationDataRetentionObject>(
+              json['object'] != null
+                  ? OrganizationDataRetentionObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            type: sdkRequired<OrganizationDataRetentionType>(
+              json['type'] != null
+                  ? OrganizationDataRetentionType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'type': type.toJson(),
-  };
+        'object': object.toJson(),
+        'type': type.toJson(),
+      };
 }
 
 /// Represents a project's data retention control setting.
 class ProjectDataRetention implements SdkJsonModel {
   /// The object type, which is always `project.data_retention`.
   final ProjectDataRetentionObject object;
+
   /// The configured project data retention type.
   final ProjectDataRetentionType type;
 
@@ -61,27 +77,40 @@ class ProjectDataRetention implements SdkJsonModel {
   ProjectDataRetention _copyWith({
     Object? object = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => ProjectDataRetention(
-    object: identical(object, sdkOmittedValue) ? this.object : object as ProjectDataRetentionObject,
-    type: identical(type, sdkOmittedValue) ? this.type : type as ProjectDataRetentionType,
-  );
+  }) =>
+      ProjectDataRetention(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as ProjectDataRetentionObject,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ProjectDataRetentionType,
+      );
 
-  factory ProjectDataRetention.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ProjectDataRetention(
-    object: sdkRequired<ProjectDataRetentionObject>(
-      json['object'] != null ? ProjectDataRetentionObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    type: sdkRequired<ProjectDataRetentionType>(
-      json['type'] != null ? ProjectDataRetentionType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory ProjectDataRetention.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ProjectDataRetention(
+            object: sdkRequired<ProjectDataRetentionObject>(
+              json['object'] != null
+                  ? ProjectDataRetentionObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            type: sdkRequired<ProjectDataRetentionType>(
+              json['type'] != null
+                  ? ProjectDataRetentionType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'type': type.toJson(),
-  };
+        'object': object.toJson(),
+        'type': type.toJson(),
+      };
 }
 
 /// Parameters for updating organization data retention controls.
@@ -91,33 +120,40 @@ class UpdateOrganizationDataRetentionBody implements SdkJsonModel {
 
   const UpdateOrganizationDataRetentionBody({required this.retentionType});
 
-  UpdateOrganizationDataRetentionBody Function({
-    UpdateOrganizationDataRetentionBodyRetentionType retentionType
-  }) get copyWith => _copyWith;
+  UpdateOrganizationDataRetentionBody Function(
+          {UpdateOrganizationDataRetentionBodyRetentionType retentionType})
+      get copyWith => _copyWith;
 
   UpdateOrganizationDataRetentionBody _copyWith(
-    {Object? retentionType = sdkOmittedValue}
-  ) => UpdateOrganizationDataRetentionBody(
-    retentionType: identical(
-      retentionType,
-      sdkOmittedValue,
-    ) ? this.retentionType : retentionType as UpdateOrganizationDataRetentionBodyRetentionType,
-  );
+          {Object? retentionType = sdkOmittedValue}) =>
+      UpdateOrganizationDataRetentionBody(
+        retentionType: identical(
+          retentionType,
+          sdkOmittedValue,
+        )
+            ? this.retentionType
+            : retentionType as UpdateOrganizationDataRetentionBodyRetentionType,
+      );
 
-  factory UpdateOrganizationDataRetentionBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(UpdateOrganizationDataRetentionBody(
-    retentionType: sdkRequired<UpdateOrganizationDataRetentionBodyRetentionType>(
-      json['retention_type'] != null
-        ? UpdateOrganizationDataRetentionBodyRetentionType.fromJson(json['retention_type'] as String)
-        : null,
-      'retention_type',
-    ),
-  ), json);
+  factory UpdateOrganizationDataRetentionBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UpdateOrganizationDataRetentionBody(
+            retentionType:
+                sdkRequired<UpdateOrganizationDataRetentionBodyRetentionType>(
+              json['retention_type'] != null
+                  ? UpdateOrganizationDataRetentionBodyRetentionType.fromJson(
+                      json['retention_type'] as String)
+                  : null,
+              'retention_type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'retention_type': retentionType.toJson(),
-  };
+        'retention_type': retentionType.toJson(),
+      };
 }
 
 /// Parameters for updating project data retention controls.
@@ -127,29 +163,37 @@ class UpdateProjectDataRetentionBody implements SdkJsonModel {
 
   const UpdateProjectDataRetentionBody({required this.retentionType});
 
-  UpdateProjectDataRetentionBody Function({
-    UpdateProjectDataRetentionBodyRetentionType retentionType
-  }) get copyWith => _copyWith;
+  UpdateProjectDataRetentionBody Function(
+          {UpdateProjectDataRetentionBodyRetentionType retentionType})
+      get copyWith => _copyWith;
 
-  UpdateProjectDataRetentionBody _copyWith({Object? retentionType = sdkOmittedValue}) => UpdateProjectDataRetentionBody(
-    retentionType: identical(
-      retentionType,
-      sdkOmittedValue,
-    ) ? this.retentionType : retentionType as UpdateProjectDataRetentionBodyRetentionType,
-  );
+  UpdateProjectDataRetentionBody _copyWith(
+          {Object? retentionType = sdkOmittedValue}) =>
+      UpdateProjectDataRetentionBody(
+        retentionType: identical(
+          retentionType,
+          sdkOmittedValue,
+        )
+            ? this.retentionType
+            : retentionType as UpdateProjectDataRetentionBodyRetentionType,
+      );
 
   factory UpdateProjectDataRetentionBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(UpdateProjectDataRetentionBody(
-    retentionType: sdkRequired<UpdateProjectDataRetentionBodyRetentionType>(
-      json['retention_type'] != null
-        ? UpdateProjectDataRetentionBodyRetentionType.fromJson(json['retention_type'] as String)
-        : null,
-      'retention_type',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          UpdateProjectDataRetentionBody(
+            retentionType:
+                sdkRequired<UpdateProjectDataRetentionBodyRetentionType>(
+              json['retention_type'] != null
+                  ? UpdateProjectDataRetentionBodyRetentionType.fromJson(
+                      json['retention_type'] as String)
+                  : null,
+              'retention_type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'retention_type': retentionType.toJson(),
-  };
+        'retention_type': retentionType.toJson(),
+      };
 }

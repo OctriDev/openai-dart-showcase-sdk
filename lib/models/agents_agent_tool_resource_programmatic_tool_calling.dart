@@ -8,10 +8,12 @@ part of 'agents_agent.dart';
 class AgentToolResourceProgrammaticToolCalling implements SdkJsonModel {
   /// The type of the object. Always `programmatic_tool_calling`.
   final AgentToolResourceProgrammaticToolCallingType type;
+
   /// Whether tools can be called from model-generated code.
   final bool enabled;
 
-  const AgentToolResourceProgrammaticToolCalling({required this.type, required this.enabled});
+  const AgentToolResourceProgrammaticToolCalling(
+      {required this.type, required this.enabled});
 
   AgentToolResourceProgrammaticToolCalling Function({
     AgentToolResourceProgrammaticToolCallingType type,
@@ -21,23 +23,34 @@ class AgentToolResourceProgrammaticToolCalling implements SdkJsonModel {
   AgentToolResourceProgrammaticToolCalling _copyWith({
     Object? type = sdkOmittedValue,
     Object? enabled = sdkOmittedValue,
-  }) => AgentToolResourceProgrammaticToolCalling(
-    type: identical(type, sdkOmittedValue) ? this.type : type as AgentToolResourceProgrammaticToolCallingType,
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool,
-  );
+  }) =>
+      AgentToolResourceProgrammaticToolCalling(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as AgentToolResourceProgrammaticToolCallingType,
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool,
+      );
 
-  factory AgentToolResourceProgrammaticToolCalling.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentToolResourceProgrammaticToolCalling(
-    type: sdkRequired<AgentToolResourceProgrammaticToolCallingType>(
-      json['type'] != null ? AgentToolResourceProgrammaticToolCallingType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
-  ), json);
+  factory AgentToolResourceProgrammaticToolCalling.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentToolResourceProgrammaticToolCalling(
+            type: sdkRequired<AgentToolResourceProgrammaticToolCallingType>(
+              json['type'] != null
+                  ? AgentToolResourceProgrammaticToolCallingType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'enabled': enabled,
-  };
+        'type': type.toJson(),
+        'enabled': enabled,
+      };
 }

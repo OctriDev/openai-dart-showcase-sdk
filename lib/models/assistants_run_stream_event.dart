@@ -10,76 +10,112 @@ sealed class RunStreamEvent extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = RunStreamEventThreadRunCreated.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RunStreamEventThreadCreated(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RunStreamEventThreadCreated(value);
+        }
       } catch (_) {}
       try {
         final value = RunStreamEventThreadRunQueued.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RunStreamEventThreadQueued(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RunStreamEventThreadQueued(value);
+        }
       } catch (_) {}
       try {
         final value = RunStreamEventThreadRunInProgress.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RunStreamEventThreadInProgress(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RunStreamEventThreadInProgress(value);
+        }
       } catch (_) {}
       try {
         final value = RunStreamEventThreadRunRequiresAction.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RunStreamEventThreadRequiresAction(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RunStreamEventThreadRequiresAction(value);
+        }
       } catch (_) {}
       try {
         final value = RunStreamEventThreadRunCompleted.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RunStreamEventThreadCompleted(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RunStreamEventThreadCompleted(value);
+        }
       } catch (_) {}
       try {
         final value = RunStreamEventThreadRunIncomplete.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RunStreamEventThreadIncomplete(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RunStreamEventThreadIncomplete(value);
+        }
       } catch (_) {}
       try {
         final value = RunStreamEventThreadRunFailed.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RunStreamEventThreadFailed(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RunStreamEventThreadFailed(value);
+        }
       } catch (_) {}
       try {
         final value = RunStreamEventThreadRunCancelling.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RunStreamEventThreadCancelling(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RunStreamEventThreadCancelling(value);
+        }
       } catch (_) {}
       try {
         final value = RunStreamEventThreadRunCancelled.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RunStreamEventThreadCancelled(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RunStreamEventThreadCancelled(value);
+        }
       } catch (_) {}
       try {
         final value = RunStreamEventThreadRunExpired.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RunStreamEventThreadExpired(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RunStreamEventThreadExpired(value);
+        }
       } catch (_) {}
     }
     try {
-      return RunStreamEventThreadCreated(RunStreamEventThreadRunCreated.fromJson(json as Map<String, dynamic>));
+      return RunStreamEventThreadCreated(
+          RunStreamEventThreadRunCreated.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return RunStreamEventThreadQueued(RunStreamEventThreadRunQueued.fromJson(json as Map<String, dynamic>));
+      return RunStreamEventThreadQueued(
+          RunStreamEventThreadRunQueued.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return RunStreamEventThreadInProgress(RunStreamEventThreadRunInProgress.fromJson(json as Map<String, dynamic>));
+      return RunStreamEventThreadInProgress(
+          RunStreamEventThreadRunInProgress.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return RunStreamEventThreadRequiresAction(
-        RunStreamEventThreadRunRequiresAction.fromJson(json as Map<String, dynamic>)
-      );
+          RunStreamEventThreadRunRequiresAction.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return RunStreamEventThreadCompleted(RunStreamEventThreadRunCompleted.fromJson(json as Map<String, dynamic>));
+      return RunStreamEventThreadCompleted(
+          RunStreamEventThreadRunCompleted.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return RunStreamEventThreadIncomplete(RunStreamEventThreadRunIncomplete.fromJson(json as Map<String, dynamic>));
+      return RunStreamEventThreadIncomplete(
+          RunStreamEventThreadRunIncomplete.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return RunStreamEventThreadFailed(RunStreamEventThreadRunFailed.fromJson(json as Map<String, dynamic>));
+      return RunStreamEventThreadFailed(
+          RunStreamEventThreadRunFailed.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return RunStreamEventThreadCancelling(RunStreamEventThreadRunCancelling.fromJson(json as Map<String, dynamic>));
+      return RunStreamEventThreadCancelling(
+          RunStreamEventThreadRunCancelling.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return RunStreamEventThreadCancelled(RunStreamEventThreadRunCancelled.fromJson(json as Map<String, dynamic>));
+      return RunStreamEventThreadCancelled(
+          RunStreamEventThreadRunCancelled.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return RunStreamEventThreadExpired(RunStreamEventThreadRunExpired.fromJson(json as Map<String, dynamic>));
+      return RunStreamEventThreadExpired(
+          RunStreamEventThreadRunExpired.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     throw FormatException("No variant matched for RunStreamEvent");
   }
@@ -88,59 +124,69 @@ sealed class RunStreamEvent extends SdkUnion {
 final class RunStreamEventThreadCreated extends RunStreamEvent {
   final RunStreamEventThreadRunCreated value;
   const RunStreamEventThreadCreated(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RunStreamEventThreadQueued extends RunStreamEvent {
   final RunStreamEventThreadRunQueued value;
   const RunStreamEventThreadQueued(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RunStreamEventThreadInProgress extends RunStreamEvent {
   final RunStreamEventThreadRunInProgress value;
   const RunStreamEventThreadInProgress(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RunStreamEventThreadRequiresAction extends RunStreamEvent {
   final RunStreamEventThreadRunRequiresAction value;
   const RunStreamEventThreadRequiresAction(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RunStreamEventThreadCompleted extends RunStreamEvent {
   final RunStreamEventThreadRunCompleted value;
   const RunStreamEventThreadCompleted(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RunStreamEventThreadIncomplete extends RunStreamEvent {
   final RunStreamEventThreadRunIncomplete value;
   const RunStreamEventThreadIncomplete(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RunStreamEventThreadFailed extends RunStreamEvent {
   final RunStreamEventThreadRunFailed value;
   const RunStreamEventThreadFailed(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RunStreamEventThreadCancelling extends RunStreamEvent {
   final RunStreamEventThreadRunCancelling value;
   const RunStreamEventThreadCancelling(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RunStreamEventThreadCancelled extends RunStreamEvent {
   final RunStreamEventThreadRunCancelled value;
   const RunStreamEventThreadCancelled(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RunStreamEventThreadExpired extends RunStreamEvent {
   final RunStreamEventThreadRunExpired value;
   const RunStreamEventThreadExpired(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

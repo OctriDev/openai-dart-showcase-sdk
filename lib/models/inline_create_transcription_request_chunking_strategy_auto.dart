@@ -6,86 +6,95 @@ part of 'inline.dart';
 // Inline operation models
 /// Automatically set chunking parameters based on the audio. Must be set to `"auto"`.
 final class CreateTranscriptionRequestChunkingStrategyAuto {
-
   final String value;
 
   const CreateTranscriptionRequestChunkingStrategyAuto._(this.value);
 
-  factory CreateTranscriptionRequestChunkingStrategyAuto.fromJson(String value) =>
-    CreateTranscriptionRequestChunkingStrategyAuto._(value);
+  factory CreateTranscriptionRequestChunkingStrategyAuto.fromJson(
+          String value) =>
+      CreateTranscriptionRequestChunkingStrategyAuto._(value);
 
   static const auto = CreateTranscriptionRequestChunkingStrategyAuto._('auto');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is CreateTranscriptionRequestChunkingStrategyAuto && other.value == value;
+  bool operator ==(Object other) =>
+      other is CreateTranscriptionRequestChunkingStrategyAuto &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of task that was run. Always `transcribe`.
 final class CreateTranscriptionResponseDiarizedJsonTask {
-
   final String value;
 
   const CreateTranscriptionResponseDiarizedJsonTask._(this.value);
 
   factory CreateTranscriptionResponseDiarizedJsonTask.fromJson(String value) =>
-    CreateTranscriptionResponseDiarizedJsonTask._(value);
+      CreateTranscriptionResponseDiarizedJsonTask._(value);
 
-  static const transcribe = CreateTranscriptionResponseDiarizedJsonTask._('transcribe');
+  static const transcribe =
+      CreateTranscriptionResponseDiarizedJsonTask._('transcribe');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is CreateTranscriptionResponseDiarizedJsonTask && other.value == value;
+  bool operator ==(Object other) =>
+      other is CreateTranscriptionResponseDiarizedJsonTask &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The format of the output, in one of these options: `json`, `text`, `srt`, `verbose_json`, or `vtt`.
 final class CreateTranslationRequestResponseFormat {
-
   final String value;
 
   const CreateTranslationRequestResponseFormat._(this.value);
 
   factory CreateTranslationRequestResponseFormat.fromJson(String value) =>
-    CreateTranslationRequestResponseFormat._(value);
+      CreateTranslationRequestResponseFormat._(value);
 
   static const json = CreateTranslationRequestResponseFormat._('json');
   static const text = CreateTranslationRequestResponseFormat._('text');
   static const srt = CreateTranslationRequestResponseFormat._('srt');
-  static const verboseJson = CreateTranslationRequestResponseFormat._('verbose_json');
+  static const verboseJson =
+      CreateTranslationRequestResponseFormat._('verbose_json');
   static const vtt = CreateTranslationRequestResponseFormat._('vtt');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CreateTranslationRequestResponseFormat && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CreateTranslationRequestResponseFormat && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The intended purpose of the uploaded file.
 /// See the [documentation on File
 /// purposes](https://developers.openai.com/api/reference/resources/files/methods/create#%28resource%29%20files%20%3E%20%28method%29%20create%20%3E%20%28params%29%200%20%3E%20%28param%29%20purpose%20%3E%20%28schema%29).
 final class CreateUploadRequestPurpose {
-
   final String value;
 
   const CreateUploadRequestPurpose._(this.value);
 
-  factory CreateUploadRequestPurpose.fromJson(String value) => CreateUploadRequestPurpose._(value);
+  factory CreateUploadRequestPurpose.fromJson(String value) =>
+      CreateUploadRequestPurpose._(value);
 
   static const assistants = CreateUploadRequestPurpose._('assistants');
   static const batch = CreateUploadRequestPurpose._('batch');
@@ -94,28 +103,38 @@ final class CreateUploadRequestPurpose {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CreateUploadRequestPurpose && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CreateUploadRequestPurpose && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the object. Always `environment_variable`.
 enum CreateVaultCredentialAuthParamEnvironmentVariableType {
   environmentVariable;
 
-  static CreateVaultCredentialAuthParamEnvironmentVariableType fromJson(String value) {
+  static CreateVaultCredentialAuthParamEnvironmentVariableType fromJson(
+      String value) {
     switch (value) {
-      case 'environment_variable': return CreateVaultCredentialAuthParamEnvironmentVariableType.environmentVariable;
-      default: throw ArgumentError('Unknown CreateVaultCredentialAuthParamEnvironmentVariableType: $value');
+      case 'environment_variable':
+        return CreateVaultCredentialAuthParamEnvironmentVariableType
+            .environmentVariable;
+      default:
+        throw ArgumentError(
+            'Unknown CreateVaultCredentialAuthParamEnvironmentVariableType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case CreateVaultCredentialAuthParamEnvironmentVariableType.environmentVariable: return 'environment_variable';
+      case CreateVaultCredentialAuthParamEnvironmentVariableType
+            .environmentVariable:
+        return 'environment_variable';
     }
   }
 
@@ -129,14 +148,18 @@ enum CreateVaultCredentialAuthParamMcpOauthType {
 
   static CreateVaultCredentialAuthParamMcpOauthType fromJson(String value) {
     switch (value) {
-      case 'mcp_oauth': return CreateVaultCredentialAuthParamMcpOauthType.mcpOauth;
-      default: throw ArgumentError('Unknown CreateVaultCredentialAuthParamMcpOauthType: $value');
+      case 'mcp_oauth':
+        return CreateVaultCredentialAuthParamMcpOauthType.mcpOauth;
+      default:
+        throw ArgumentError(
+            'Unknown CreateVaultCredentialAuthParamMcpOauthType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case CreateVaultCredentialAuthParamMcpOauthType.mcpOauth: return 'mcp_oauth';
+      case CreateVaultCredentialAuthParamMcpOauthType.mcpOauth:
+        return 'mcp_oauth';
     }
   }
 
@@ -150,14 +173,18 @@ enum CreateVaultCredentialAuthParamStaticBearerType {
 
   static CreateVaultCredentialAuthParamStaticBearerType fromJson(String value) {
     switch (value) {
-      case 'static_bearer': return CreateVaultCredentialAuthParamStaticBearerType.staticBearer;
-      default: throw ArgumentError('Unknown CreateVaultCredentialAuthParamStaticBearerType: $value');
+      case 'static_bearer':
+        return CreateVaultCredentialAuthParamStaticBearerType.staticBearer;
+      default:
+        throw ArgumentError(
+            'Unknown CreateVaultCredentialAuthParamStaticBearerType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case CreateVaultCredentialAuthParamStaticBearerType.staticBearer: return 'static_bearer';
+      case CreateVaultCredentialAuthParamStaticBearerType.staticBearer:
+        return 'static_bearer';
     }
   }
 
@@ -171,14 +198,18 @@ enum CreateVoiceFromConsentRequestType {
 
   static CreateVoiceFromConsentRequestType fromJson(String value) {
     switch (value) {
-      case 'audio_sample': return CreateVoiceFromConsentRequestType.audioSample;
-      default: throw ArgumentError('Unknown CreateVoiceFromConsentRequestType: $value');
+      case 'audio_sample':
+        return CreateVoiceFromConsentRequestType.audioSample;
+      default:
+        throw ArgumentError(
+            'Unknown CreateVoiceFromConsentRequestType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case CreateVoiceFromConsentRequestType.audioSample: return 'audio_sample';
+      case CreateVoiceFromConsentRequestType.audioSample:
+        return 'audio_sample';
     }
   }
 
@@ -192,14 +223,17 @@ enum CustomGrammarFormatParamType {
 
   static CustomGrammarFormatParamType fromJson(String value) {
     switch (value) {
-      case 'grammar': return CustomGrammarFormatParamType.grammar;
-      default: throw ArgumentError('Unknown CustomGrammarFormatParamType: $value');
+      case 'grammar':
+        return CustomGrammarFormatParamType.grammar;
+      default:
+        throw ArgumentError('Unknown CustomGrammarFormatParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case CustomGrammarFormatParamType.grammar: return 'grammar';
+      case CustomGrammarFormatParamType.grammar:
+        return 'grammar';
     }
   }
 
@@ -213,14 +247,17 @@ enum CustomTextFormatParamType {
 
   static CustomTextFormatParamType fromJson(String value) {
     switch (value) {
-      case 'text': return CustomTextFormatParamType.text;
-      default: throw ArgumentError('Unknown CustomTextFormatParamType: $value');
+      case 'text':
+        return CustomTextFormatParamType.text;
+      default:
+        throw ArgumentError('Unknown CustomTextFormatParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case CustomTextFormatParamType.text: return 'text';
+      case CustomTextFormatParamType.text:
+        return 'text';
     }
   }
 
@@ -234,14 +271,17 @@ enum CustomToolCallType {
 
   static CustomToolCallType fromJson(String value) {
     switch (value) {
-      case 'custom_tool_call': return CustomToolCallType.customToolCall;
-      default: throw ArgumentError('Unknown CustomToolCallType: $value');
+      case 'custom_tool_call':
+        return CustomToolCallType.customToolCall;
+      default:
+        throw ArgumentError('Unknown CustomToolCallType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case CustomToolCallType.customToolCall: return 'custom_tool_call';
+      case CustomToolCallType.customToolCall:
+        return 'custom_tool_call';
     }
   }
 
@@ -255,14 +295,17 @@ enum CustomToolCallOutputType {
 
   static CustomToolCallOutputType fromJson(String value) {
     switch (value) {
-      case 'custom_tool_call_output': return CustomToolCallOutputType.customToolCallOutput;
-      default: throw ArgumentError('Unknown CustomToolCallOutputType: $value');
+      case 'custom_tool_call_output':
+        return CustomToolCallOutputType.customToolCallOutput;
+      default:
+        throw ArgumentError('Unknown CustomToolCallOutputType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case CustomToolCallOutputType.customToolCallOutput: return 'custom_tool_call_output';
+      case CustomToolCallOutputType.customToolCallOutput:
+        return 'custom_tool_call_output';
     }
   }
 
@@ -276,14 +319,17 @@ enum CustomToolChatCompletionsType {
 
   static CustomToolChatCompletionsType fromJson(String value) {
     switch (value) {
-      case 'custom': return CustomToolChatCompletionsType.custom;
-      default: throw ArgumentError('Unknown CustomToolChatCompletionsType: $value');
+      case 'custom':
+        return CustomToolChatCompletionsType.custom;
+      default:
+        throw ArgumentError('Unknown CustomToolChatCompletionsType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case CustomToolChatCompletionsType.custom: return 'custom';
+      case CustomToolChatCompletionsType.custom:
+        return 'custom';
     }
   }
 

@@ -9,29 +9,39 @@ class LiveSessionResourceParam implements SdkJsonModel {
   /// The Live model. Required in the session configuration for every transport; do not pass it as a URL query
   /// parameter.
   final String model;
+
   /// Optional `string` value serialized in the `instructions` wire field.
   final String? instructions;
+
   /// Ordered text-only history supplied before startup. Supports developer, user, and assistant messages with one text
   /// part each; at most 128 messages and a configured rendered-token limit (8,192 by default).
   final List<LiveInitialItem>? input;
+
   /// Startup audio configuration. Only primary WebSockets accept audio.format; WebRTC and SIP negotiate their media
   /// format. Voice and format are immutable after startup.
   final LiveInitialSessionAudioParam? audio;
+
   /// Who handles tasks delegated by the Live model. Omitted or null selects your application; use `responses` or
   /// `decisions` to delegate to the corresponding API.
   final LiveSessionResourceParamDelegation? delegation;
+
   /// At most one Decisions trigger per transcript event type. Triggers run independently of delegation. On update, omit
   /// triggers to keep the current configuration, send a list to replace it, or send an empty list to disable triggers.
   final List<LiveDecisionTriggerInputParam2>? triggers;
+
   /// Whether to store the session for later forking and recording download. Defaults to false for new sessions.
   final bool? store;
+
   /// Startup-only capabilities for an untrusted frontend attached to a unified WebRTC session. Trusted sideband
   /// connections are unaffected.
   final LiveClientConfigParam? client;
+
   /// The unique ID of the Live session. Use this ID for sideband connections, forking, and recording download.
   final String id;
+
   /// The Unix timestamp, in seconds, at which the Live session expires.
   final int expiresAt;
+
   /// The status of the session snapshot. Always `active`, including the final snapshot in session.closed; use the event
   /// type to determine that the session has closed.
   final LiveSessionResourceParamStatus status;
@@ -76,54 +86,92 @@ class LiveSessionResourceParam implements SdkJsonModel {
     Object? id = sdkOmittedValue,
     Object? expiresAt = sdkOmittedValue,
     Object? status = sdkOmittedValue,
-  }) => LiveSessionResourceParam(
-    model: identical(model, sdkOmittedValue) ? this.model : model as String,
-    instructions: identical(instructions, sdkOmittedValue) ? this.instructions : instructions as String?,
-    input: identical(input, sdkOmittedValue) ? this.input : input as List<LiveInitialItem>?,
-    audio: identical(audio, sdkOmittedValue) ? this.audio : audio as LiveInitialSessionAudioParam?,
-    delegation: identical(
-      delegation,
-      sdkOmittedValue,
-    ) ? this.delegation : delegation as LiveSessionResourceParamDelegation?,
-    triggers: identical(triggers, sdkOmittedValue) ? this.triggers : triggers as List<LiveDecisionTriggerInputParam2>?,
-    store: identical(store, sdkOmittedValue) ? this.store : store as bool?,
-    client: identical(client, sdkOmittedValue) ? this.client : client as LiveClientConfigParam?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    expiresAt: identical(expiresAt, sdkOmittedValue) ? this.expiresAt : expiresAt as int,
-    status: identical(status, sdkOmittedValue) ? this.status : status as LiveSessionResourceParamStatus,
-  );
+  }) =>
+      LiveSessionResourceParam(
+        model: identical(model, sdkOmittedValue) ? this.model : model as String,
+        instructions: identical(instructions, sdkOmittedValue)
+            ? this.instructions
+            : instructions as String?,
+        input: identical(input, sdkOmittedValue)
+            ? this.input
+            : input as List<LiveInitialItem>?,
+        audio: identical(audio, sdkOmittedValue)
+            ? this.audio
+            : audio as LiveInitialSessionAudioParam?,
+        delegation: identical(
+          delegation,
+          sdkOmittedValue,
+        )
+            ? this.delegation
+            : delegation as LiveSessionResourceParamDelegation?,
+        triggers: identical(triggers, sdkOmittedValue)
+            ? this.triggers
+            : triggers as List<LiveDecisionTriggerInputParam2>?,
+        store: identical(store, sdkOmittedValue) ? this.store : store as bool?,
+        client: identical(client, sdkOmittedValue)
+            ? this.client
+            : client as LiveClientConfigParam?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        expiresAt: identical(expiresAt, sdkOmittedValue)
+            ? this.expiresAt
+            : expiresAt as int,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as LiveSessionResourceParamStatus,
+      );
 
-  factory LiveSessionResourceParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveSessionResourceParam(
-    model: sdkRequired<String>(json['model'] as String?, 'model'),
-    instructions: json['instructions'] as String?,
-    input: (json['input'] as List?)?.map((e) => LiveInitialItem.fromJson(e)).toList(),
-    audio: json['audio'] != null ? LiveInitialSessionAudioParam.fromJson(json['audio'] as Map<String, dynamic>) : null,
-    delegation: json['delegation'] != null ? LiveSessionResourceParamDelegation.fromJson(json['delegation']) : null,
-    triggers: (json['triggers'] as List?)?.map(
-      (e) => LiveDecisionTriggerInputParam2.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    store: json['store'] as bool?,
-    client: json['client'] != null ? LiveClientConfigParam.fromJson(json['client'] as Map<String, dynamic>) : null,
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    expiresAt: sdkRequired<int>((json['expires_at'] as num?)?.toInt(), 'expires_at'),
-    status: sdkRequired<LiveSessionResourceParamStatus>(
-      json['status'] != null ? LiveSessionResourceParamStatus.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-  ), json);
+  factory LiveSessionResourceParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveSessionResourceParam(
+            model: sdkRequired<String>(json['model'] as String?, 'model'),
+            instructions: json['instructions'] as String?,
+            input: (json['input'] as List?)
+                ?.map((e) => LiveInitialItem.fromJson(e))
+                .toList(),
+            audio: json['audio'] != null
+                ? LiveInitialSessionAudioParam.fromJson(
+                    json['audio'] as Map<String, dynamic>)
+                : null,
+            delegation: json['delegation'] != null
+                ? LiveSessionResourceParamDelegation.fromJson(
+                    json['delegation'])
+                : null,
+            triggers: (json['triggers'] as List?)
+                ?.map((e) => LiveDecisionTriggerInputParam2.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            store: json['store'] as bool?,
+            client: json['client'] != null
+                ? LiveClientConfigParam.fromJson(
+                    json['client'] as Map<String, dynamic>)
+                : null,
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            expiresAt: sdkRequired<int>(
+                (json['expires_at'] as num?)?.toInt(), 'expires_at'),
+            status: sdkRequired<LiveSessionResourceParamStatus>(
+              json['status'] != null
+                  ? LiveSessionResourceParamStatus.fromJson(
+                      json['status'] as String)
+                  : null,
+              'status',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'model': model,
-    if (instructions case final value?) 'instructions': value,
-    if (input case final value?) 'input': value.map((item) => item.toJson()).toList(),
-    if (audio case final value?) 'audio': value.toJson(),
-    if (delegation case final value?) 'delegation': value.toJson(),
-    if (triggers case final value?) 'triggers': value.map((item) => item.toJson()).toList(),
-    if (store case final value?) 'store': value,
-    if (client case final value?) 'client': value.toJson(),
-    'id': id,
-    'expires_at': expiresAt,
-    'status': status.toJson(),
-  };
+        'model': model,
+        if (instructions case final value?) 'instructions': value,
+        if (input case final value?)
+          'input': value.map((item) => item.toJson()).toList(),
+        if (audio case final value?) 'audio': value.toJson(),
+        if (delegation case final value?) 'delegation': value.toJson(),
+        if (triggers case final value?)
+          'triggers': value.map((item) => item.toJson()).toList(),
+        if (store case final value?) 'store': value,
+        if (client case final value?) 'client': value.toJson(),
+        'id': id,
+        'expires_at': expiresAt,
+        'status': status.toJson(),
+      };
 }

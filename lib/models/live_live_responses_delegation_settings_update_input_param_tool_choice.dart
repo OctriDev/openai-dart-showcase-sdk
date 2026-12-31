@@ -4,43 +4,52 @@
 part of 'live_live_responses.dart';
 
 // live_live_responses domain models
-sealed class LiveResponsesDelegationSettingsUpdateInputParamToolChoice extends SdkUnion {
+sealed class LiveResponsesDelegationSettingsUpdateInputParamToolChoice
+    extends SdkUnion {
   const LiveResponsesDelegationSettingsUpdateInputParamToolChoice();
-  factory LiveResponsesDelegationSettingsUpdateInputParamToolChoice.fromJson(Object? json) {
+  factory LiveResponsesDelegationSettingsUpdateInputParamToolChoice.fromJson(
+      Object? json) {
     try {
-      return LiveResponsesDelegationSettingsUpdateInputParamToolChoiceEnum(LiveToolChoiceEnum.fromJson(json as String));
+      return LiveResponsesDelegationSettingsUpdateInputParamToolChoiceEnum(
+          LiveToolChoiceEnum.fromJson(json as String));
     } catch (_) {}
     try {
       return LiveResponsesDelegationSettingsUpdateInputParamToolChoiceLiveResponsesDelegationSettingsUpdateInputParamToolChoiceChoice(
-        LiveResponsesDelegationSettingsUpdateInputParamToolChoiceChoice.fromJson(json)
-      );
+          LiveResponsesDelegationSettingsUpdateInputParamToolChoiceChoice
+              .fromJson(json));
     } catch (_) {}
     try {
       return LiveResponsesDelegationSettingsUpdateInputParamToolChoiceAllowedTools(
-        LiveAllowedToolsChoiceParam.fromJson(json as Map<String, dynamic>)
-      );
+          LiveAllowedToolsChoiceParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    throw FormatException("No variant matched for LiveResponsesDelegationSettingsUpdateInputParamToolChoice");
+    throw FormatException(
+        "No variant matched for LiveResponsesDelegationSettingsUpdateInputParamToolChoice");
   }
 }
 
 final class LiveResponsesDelegationSettingsUpdateInputParamToolChoiceEnum
-  extends LiveResponsesDelegationSettingsUpdateInputParamToolChoice {
+    extends LiveResponsesDelegationSettingsUpdateInputParamToolChoice {
   final LiveToolChoiceEnum value;
-  const LiveResponsesDelegationSettingsUpdateInputParamToolChoiceEnum(this.value);
-  @override Object? toJson() => value.toJson();
+  const LiveResponsesDelegationSettingsUpdateInputParamToolChoiceEnum(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class LiveResponsesDelegationSettingsUpdateInputParamToolChoiceLiveResponsesDelegationSettingsUpdateInputParamToolChoiceChoice
-  extends LiveResponsesDelegationSettingsUpdateInputParamToolChoice {
+    extends LiveResponsesDelegationSettingsUpdateInputParamToolChoice {
   final LiveResponsesDelegationSettingsUpdateInputParamToolChoiceChoice value;
-  const LiveResponsesDelegationSettingsUpdateInputParamToolChoiceLiveResponsesDelegationSettingsUpdateInputParamToolChoiceChoice(this.value);
-  @override Object? toJson() => value.toJson();
+  const LiveResponsesDelegationSettingsUpdateInputParamToolChoiceLiveResponsesDelegationSettingsUpdateInputParamToolChoiceChoice(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class LiveResponsesDelegationSettingsUpdateInputParamToolChoiceAllowedTools
-  extends LiveResponsesDelegationSettingsUpdateInputParamToolChoice {
+    extends LiveResponsesDelegationSettingsUpdateInputParamToolChoice {
   final LiveAllowedToolsChoiceParam value;
-  const LiveResponsesDelegationSettingsUpdateInputParamToolChoiceAllowedTools(this.value);
-  @override Object? toJson() => value.toJson();
+  const LiveResponsesDelegationSettingsUpdateInputParamToolChoiceAllowedTools(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }

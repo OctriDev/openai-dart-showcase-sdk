@@ -6,6 +6,7 @@ part of '../open_ai.dart';
 class BatchNamespace {
   final ClientConfig _config;
   BatchNamespace(ClientConfig config) : _config = config;
+
   /// Creates and executes a batch from an uploaded file of requests. Supply the required `input_file_id`, `endpoint`,
   /// and `completion_window`; the batch endpoint must be one of the supported API paths, and the only supported
   /// completion window is `24h`. The response includes the batch status so you can track processing.
@@ -35,15 +36,18 @@ class BatchNamespace {
   /// List your organization's batches.
   Future<ListBatchesResponse> list(
       {String? after, int? limit, RequestOptions? requestOptions}) async {
-    return batch_methods.listBatch(_config, after: after, limit: limit, requestOptions: requestOptions);
+    return batch_methods.listBatch(_config,
+        after: after, limit: limit, requestOptions: requestOptions);
   }
 
   /// Lists batches created by your organization. Use `after` to continue from a batch ID and `limit` to set the number
   /// of results, from 1 to 100.
   ///
   /// List your organization's batches.
-  Stream<Batch> listPaginated({String? after, int? limit, RequestOptions? requestOptions}) async* {
-    yield* batch_methods.listBatchPaginated(_config, after: after, limit: limit, requestOptions: requestOptions);
+  Stream<Batch> listPaginated(
+      {String? after, int? limit, RequestOptions? requestOptions}) async* {
+    yield* batch_methods.listBatchPaginated(_config,
+        after: after, limit: limit, requestOptions: requestOptions);
   }
 
   /// Retrieves a batch by its identifier. Use `batch_id` to inspect the batch configuration, status, and available
@@ -52,14 +56,15 @@ class BatchNamespace {
   /// Retrieves a batch.
   Future<Batch> retrieve(
       {required String batchId, RequestOptions? requestOptions}) async {
-    return batch_methods.retrieveBatch(_config, batchId: batchId, requestOptions: requestOptions);
+    return batch_methods.retrieveBatch(_config,
+        batchId: batchId, requestOptions: requestOptions);
   }
 
   /// Cancels an in-progress batch. The batch will be in status `cancelling` for up to 10 minutes, before changing to
   /// `cancelled`, where it will have partial results (if any) available in the output file.
   Future<Batch> cancel(
       {required String batchId, RequestOptions? requestOptions}) async {
-    return batch_methods.cancelBatch(_config, batchId: batchId, requestOptions: requestOptions);
+    return batch_methods.cancelBatch(_config,
+        batchId: batchId, requestOptions: requestOptions);
   }
-
 }

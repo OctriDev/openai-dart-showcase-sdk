@@ -2,7 +2,8 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_openai/methods/models.dart' as models_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -10,7 +11,8 @@ void main() {
   groupMethodTests('models', (config) {
     test('deleteModel', () async {
       final example = MethodExample('deleteModel');
-      final actual = await models_methods.deleteModel(config, model: 'ft:gpt-4o-mini:acemeco:suffix:abc123');
+      final actual = await models_methods.deleteModel(config,
+          model: 'ft:gpt-4o-mini:acemeco:suffix:abc123');
       example.expectAnswer(actual);
     });
 
@@ -18,7 +20,8 @@ void main() {
       final example = MethodExample('deleteModel', '403');
       await example.expectError(
         403,
-        () => models_methods.deleteModel(config, model: 'ft:gpt-4o-mini:acemeco:suffix:abc123'),
+        () => models_methods.deleteModel(config,
+            model: 'ft:gpt-4o-mini:acemeco:suffix:abc123'),
       );
     });
 
@@ -35,13 +38,15 @@ void main() {
 
     test('retrieveModel', () async {
       final example = MethodExample('retrieveModel');
-      final actual = await models_methods.retrieveModel(config, model: 'gpt-6-astra');
+      final actual =
+          await models_methods.retrieveModel(config, model: 'gpt-6-astra');
       example.expectAnswer(actual);
     });
 
     test('retrieveModel answers 403 with its declared error body', () async {
       final example = MethodExample('retrieveModel', '403');
-      await example.expectError(403, () => models_methods.retrieveModel(config, model: 'gpt-6-astra'));
+      await example.expectError(403,
+          () => models_methods.retrieveModel(config, model: 'gpt-6-astra'));
     });
   });
 }

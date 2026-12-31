@@ -8,13 +8,16 @@ part of 'responses_beta_input.dart';
 class BetaInputTextContent implements SdkJsonModel {
   /// The type of the input item. Always `input_text`.
   final BetaInputTextContentType type;
+
   /// The text input to the model.
   final String text;
+
   /// Marks the exact end of a reusable prompt prefix. The breakpoint inherits its TTL from the request's
   /// `prompt_cache_options.ttl`; the boundary is not rounded to a token block.
   final BetaPromptCacheBreakpointConfig? promptCacheBreakpoint;
 
-  const BetaInputTextContent({required this.type, required this.text, this.promptCacheBreakpoint});
+  const BetaInputTextContent(
+      {required this.type, required this.text, this.promptCacheBreakpoint});
 
   BetaInputTextContent Function({
     BetaInputTextContentType type,
@@ -26,30 +29,42 @@ class BetaInputTextContent implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? text = sdkOmittedValue,
     Object? promptCacheBreakpoint = sdkOmittedValue,
-  }) => BetaInputTextContent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaInputTextContentType,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String,
-    promptCacheBreakpoint: identical(
-      promptCacheBreakpoint,
-      sdkOmittedValue,
-    ) ? this.promptCacheBreakpoint : promptCacheBreakpoint as BetaPromptCacheBreakpointConfig?,
-  );
+  }) =>
+      BetaInputTextContent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaInputTextContentType,
+        text: identical(text, sdkOmittedValue) ? this.text : text as String,
+        promptCacheBreakpoint: identical(
+          promptCacheBreakpoint,
+          sdkOmittedValue,
+        )
+            ? this.promptCacheBreakpoint
+            : promptCacheBreakpoint as BetaPromptCacheBreakpointConfig?,
+      );
 
-  factory BetaInputTextContent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaInputTextContent(
-    type: sdkRequired<BetaInputTextContentType>(
-      json['type'] != null ? BetaInputTextContentType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    text: sdkRequired<String>(json['text'] as String?, 'text'),
-    promptCacheBreakpoint: json['prompt_cache_breakpoint'] != null ? BetaPromptCacheBreakpointConfig.fromJson(
-      json['prompt_cache_breakpoint'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory BetaInputTextContent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaInputTextContent(
+            type: sdkRequired<BetaInputTextContentType>(
+              json['type'] != null
+                  ? BetaInputTextContentType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            text: sdkRequired<String>(json['text'] as String?, 'text'),
+            promptCacheBreakpoint: json['prompt_cache_breakpoint'] != null
+                ? BetaPromptCacheBreakpointConfig.fromJson(
+                    json['prompt_cache_breakpoint'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'text': text,
-    if (promptCacheBreakpoint case final value?) 'prompt_cache_breakpoint': value.toJson(),
-  };
+        'type': type.toJson(),
+        'text': text,
+        if (promptCacheBreakpoint case final value?)
+          'prompt_cache_breakpoint': value.toJson(),
+      };
 }

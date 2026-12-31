@@ -6,320 +6,421 @@ part of 'inline.dart';
 // Inline operation models
 /// Required enumerated value serialized in the `harassment[]` wire field.
 final class CreateModerationResponseResultsItemCategoryAppliedInputTypesHarassmentItem {
-
   final String value;
 
-  const CreateModerationResponseResultsItemCategoryAppliedInputTypesHarassmentItem._(this.value);
+  const CreateModerationResponseResultsItemCategoryAppliedInputTypesHarassmentItem._(
+      this.value);
 
-  factory CreateModerationResponseResultsItemCategoryAppliedInputTypesHarassmentItem.fromJson(String value) =>
-    CreateModerationResponseResultsItemCategoryAppliedInputTypesHarassmentItem._(value);
+  factory CreateModerationResponseResultsItemCategoryAppliedInputTypesHarassmentItem.fromJson(
+          String value) =>
+      CreateModerationResponseResultsItemCategoryAppliedInputTypesHarassmentItem
+          ._(value);
 
-  static const text = CreateModerationResponseResultsItemCategoryAppliedInputTypesHarassmentItem._('text');
+  static const text =
+      CreateModerationResponseResultsItemCategoryAppliedInputTypesHarassmentItem
+          ._('text');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is CreateModerationResponseResultsItemCategoryAppliedInputTypesHarassmentItem && other.value == value;
+      other
+          is CreateModerationResponseResultsItemCategoryAppliedInputTypesHarassmentItem &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `harassment/threatening[]` wire field.
 final class CreateModerationResponseResultsItemCategoryAppliedInputTypesHarassmentThreateningItem {
-
   final String value;
 
-  const CreateModerationResponseResultsItemCategoryAppliedInputTypesHarassmentThreateningItem._(this.value);
+  const CreateModerationResponseResultsItemCategoryAppliedInputTypesHarassmentThreateningItem._(
+      this.value);
 
-  factory CreateModerationResponseResultsItemCategoryAppliedInputTypesHarassmentThreateningItem.fromJson(String value) =>
-    CreateModerationResponseResultsItemCategoryAppliedInputTypesHarassmentThreateningItem._(value);
+  factory CreateModerationResponseResultsItemCategoryAppliedInputTypesHarassmentThreateningItem.fromJson(
+          String value) =>
+      CreateModerationResponseResultsItemCategoryAppliedInputTypesHarassmentThreateningItem
+          ._(value);
 
-  static const text = CreateModerationResponseResultsItemCategoryAppliedInputTypesHarassmentThreateningItem._('text');
+  static const text =
+      CreateModerationResponseResultsItemCategoryAppliedInputTypesHarassmentThreateningItem
+          ._('text');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is CreateModerationResponseResultsItemCategoryAppliedInputTypesHarassmentThreateningItem
-      && other.value == value;
+      other
+          is CreateModerationResponseResultsItemCategoryAppliedInputTypesHarassmentThreateningItem &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `hate[]` wire field.
 final class CreateModerationResponseResultsItemCategoryAppliedInputTypesHateItem {
-
   final String value;
 
-  const CreateModerationResponseResultsItemCategoryAppliedInputTypesHateItem._(this.value);
+  const CreateModerationResponseResultsItemCategoryAppliedInputTypesHateItem._(
+      this.value);
 
-  factory CreateModerationResponseResultsItemCategoryAppliedInputTypesHateItem.fromJson(String value) =>
-    CreateModerationResponseResultsItemCategoryAppliedInputTypesHateItem._(value);
+  factory CreateModerationResponseResultsItemCategoryAppliedInputTypesHateItem.fromJson(
+          String value) =>
+      CreateModerationResponseResultsItemCategoryAppliedInputTypesHateItem._(
+          value);
 
-  static const text = CreateModerationResponseResultsItemCategoryAppliedInputTypesHateItem._('text');
+  static const text =
+      CreateModerationResponseResultsItemCategoryAppliedInputTypesHateItem._(
+          'text');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is CreateModerationResponseResultsItemCategoryAppliedInputTypesHateItem && other.value == value;
+      other
+          is CreateModerationResponseResultsItemCategoryAppliedInputTypesHateItem &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `hate/threatening[]` wire field.
 final class CreateModerationResponseResultsItemCategoryAppliedInputTypesHateThreateningItem {
-
   final String value;
 
-  const CreateModerationResponseResultsItemCategoryAppliedInputTypesHateThreateningItem._(this.value);
+  const CreateModerationResponseResultsItemCategoryAppliedInputTypesHateThreateningItem._(
+      this.value);
 
-  factory CreateModerationResponseResultsItemCategoryAppliedInputTypesHateThreateningItem.fromJson(String value) =>
-    CreateModerationResponseResultsItemCategoryAppliedInputTypesHateThreateningItem._(value);
+  factory CreateModerationResponseResultsItemCategoryAppliedInputTypesHateThreateningItem.fromJson(
+          String value) =>
+      CreateModerationResponseResultsItemCategoryAppliedInputTypesHateThreateningItem
+          ._(value);
 
-  static const text = CreateModerationResponseResultsItemCategoryAppliedInputTypesHateThreateningItem._('text');
+  static const text =
+      CreateModerationResponseResultsItemCategoryAppliedInputTypesHateThreateningItem
+          ._('text');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is CreateModerationResponseResultsItemCategoryAppliedInputTypesHateThreateningItem && other.value == value;
+      other
+          is CreateModerationResponseResultsItemCategoryAppliedInputTypesHateThreateningItem &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `illicit[]` wire field.
 final class CreateModerationResponseResultsItemCategoryAppliedInputTypesIllicitItem {
-
   final String value;
 
-  const CreateModerationResponseResultsItemCategoryAppliedInputTypesIllicitItem._(this.value);
+  const CreateModerationResponseResultsItemCategoryAppliedInputTypesIllicitItem._(
+      this.value);
 
-  factory CreateModerationResponseResultsItemCategoryAppliedInputTypesIllicitItem.fromJson(String value) =>
-    CreateModerationResponseResultsItemCategoryAppliedInputTypesIllicitItem._(value);
+  factory CreateModerationResponseResultsItemCategoryAppliedInputTypesIllicitItem.fromJson(
+          String value) =>
+      CreateModerationResponseResultsItemCategoryAppliedInputTypesIllicitItem._(
+          value);
 
-  static const text = CreateModerationResponseResultsItemCategoryAppliedInputTypesIllicitItem._('text');
+  static const text =
+      CreateModerationResponseResultsItemCategoryAppliedInputTypesIllicitItem._(
+          'text');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is CreateModerationResponseResultsItemCategoryAppliedInputTypesIllicitItem && other.value == value;
+      other
+          is CreateModerationResponseResultsItemCategoryAppliedInputTypesIllicitItem &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `illicit/violent[]` wire field.
 final class CreateModerationResponseResultsItemCategoryAppliedInputTypesIllicitViolentItem {
-
   final String value;
 
-  const CreateModerationResponseResultsItemCategoryAppliedInputTypesIllicitViolentItem._(this.value);
+  const CreateModerationResponseResultsItemCategoryAppliedInputTypesIllicitViolentItem._(
+      this.value);
 
-  factory CreateModerationResponseResultsItemCategoryAppliedInputTypesIllicitViolentItem.fromJson(String value) =>
-    CreateModerationResponseResultsItemCategoryAppliedInputTypesIllicitViolentItem._(value);
+  factory CreateModerationResponseResultsItemCategoryAppliedInputTypesIllicitViolentItem.fromJson(
+          String value) =>
+      CreateModerationResponseResultsItemCategoryAppliedInputTypesIllicitViolentItem
+          ._(value);
 
-  static const text = CreateModerationResponseResultsItemCategoryAppliedInputTypesIllicitViolentItem._('text');
+  static const text =
+      CreateModerationResponseResultsItemCategoryAppliedInputTypesIllicitViolentItem
+          ._('text');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is CreateModerationResponseResultsItemCategoryAppliedInputTypesIllicitViolentItem && other.value == value;
+      other
+          is CreateModerationResponseResultsItemCategoryAppliedInputTypesIllicitViolentItem &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `self-harm[]` wire field.
 final class CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmItem {
-
   final String value;
 
-  const CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmItem._(this.value);
+  const CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmItem._(
+      this.value);
 
-  factory CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmItem.fromJson(String value) =>
-    CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmItem._(value);
+  factory CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmItem.fromJson(
+          String value) =>
+      CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmItem
+          ._(value);
 
-  static const text = CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmItem._('text');
-  static const image = CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmItem._('image');
+  static const text =
+      CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmItem
+          ._('text');
+  static const image =
+      CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmItem
+          ._('image');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmItem && other.value == value;
+      other
+          is CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmItem &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `self-harm/instructions[]` wire field.
 final class CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmInstructionsItem {
-
   final String value;
 
-  const CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmInstructionsItem._(this.value);
+  const CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmInstructionsItem._(
+      this.value);
 
-  factory CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmInstructionsItem.fromJson(String value) =>
-    CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmInstructionsItem._(value);
+  factory CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmInstructionsItem.fromJson(
+          String value) =>
+      CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmInstructionsItem
+          ._(value);
 
-  static const text = CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmInstructionsItem._('text');
-  static const image = CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmInstructionsItem._('image');
+  static const text =
+      CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmInstructionsItem
+          ._('text');
+  static const image =
+      CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmInstructionsItem
+          ._('image');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmInstructionsItem
-      && other.value == value;
+      other
+          is CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmInstructionsItem &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `self-harm/intent[]` wire field.
 final class CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmIntentItem {
-
   final String value;
 
-  const CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmIntentItem._(this.value);
+  const CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmIntentItem._(
+      this.value);
 
-  factory CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmIntentItem.fromJson(String value) =>
-    CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmIntentItem._(value);
+  factory CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmIntentItem.fromJson(
+          String value) =>
+      CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmIntentItem
+          ._(value);
 
-  static const text = CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmIntentItem._('text');
-  static const image = CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmIntentItem._('image');
+  static const text =
+      CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmIntentItem
+          ._('text');
+  static const image =
+      CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmIntentItem
+          ._('image');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmIntentItem && other.value == value;
+      other
+          is CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmIntentItem &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `sexual[]` wire field.
 final class CreateModerationResponseResultsItemCategoryAppliedInputTypesSexualItem {
-
   final String value;
 
-  const CreateModerationResponseResultsItemCategoryAppliedInputTypesSexualItem._(this.value);
+  const CreateModerationResponseResultsItemCategoryAppliedInputTypesSexualItem._(
+      this.value);
 
-  factory CreateModerationResponseResultsItemCategoryAppliedInputTypesSexualItem.fromJson(String value) =>
-    CreateModerationResponseResultsItemCategoryAppliedInputTypesSexualItem._(value);
+  factory CreateModerationResponseResultsItemCategoryAppliedInputTypesSexualItem.fromJson(
+          String value) =>
+      CreateModerationResponseResultsItemCategoryAppliedInputTypesSexualItem._(
+          value);
 
-  static const text = CreateModerationResponseResultsItemCategoryAppliedInputTypesSexualItem._('text');
-  static const image = CreateModerationResponseResultsItemCategoryAppliedInputTypesSexualItem._('image');
+  static const text =
+      CreateModerationResponseResultsItemCategoryAppliedInputTypesSexualItem._(
+          'text');
+  static const image =
+      CreateModerationResponseResultsItemCategoryAppliedInputTypesSexualItem._(
+          'image');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is CreateModerationResponseResultsItemCategoryAppliedInputTypesSexualItem && other.value == value;
+      other
+          is CreateModerationResponseResultsItemCategoryAppliedInputTypesSexualItem &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `sexual/minors[]` wire field.
 final class CreateModerationResponseResultsItemCategoryAppliedInputTypesSexualMinorsItem {
-
   final String value;
 
-  const CreateModerationResponseResultsItemCategoryAppliedInputTypesSexualMinorsItem._(this.value);
+  const CreateModerationResponseResultsItemCategoryAppliedInputTypesSexualMinorsItem._(
+      this.value);
 
-  factory CreateModerationResponseResultsItemCategoryAppliedInputTypesSexualMinorsItem.fromJson(String value) =>
-    CreateModerationResponseResultsItemCategoryAppliedInputTypesSexualMinorsItem._(value);
+  factory CreateModerationResponseResultsItemCategoryAppliedInputTypesSexualMinorsItem.fromJson(
+          String value) =>
+      CreateModerationResponseResultsItemCategoryAppliedInputTypesSexualMinorsItem
+          ._(value);
 
-  static const text = CreateModerationResponseResultsItemCategoryAppliedInputTypesSexualMinorsItem._('text');
+  static const text =
+      CreateModerationResponseResultsItemCategoryAppliedInputTypesSexualMinorsItem
+          ._('text');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is CreateModerationResponseResultsItemCategoryAppliedInputTypesSexualMinorsItem && other.value == value;
+      other
+          is CreateModerationResponseResultsItemCategoryAppliedInputTypesSexualMinorsItem &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `violence[]` wire field.
 final class CreateModerationResponseResultsItemCategoryAppliedInputTypesViolenceItem {
-
   final String value;
 
-  const CreateModerationResponseResultsItemCategoryAppliedInputTypesViolenceItem._(this.value);
+  const CreateModerationResponseResultsItemCategoryAppliedInputTypesViolenceItem._(
+      this.value);
 
-  factory CreateModerationResponseResultsItemCategoryAppliedInputTypesViolenceItem.fromJson(String value) =>
-    CreateModerationResponseResultsItemCategoryAppliedInputTypesViolenceItem._(value);
+  factory CreateModerationResponseResultsItemCategoryAppliedInputTypesViolenceItem.fromJson(
+          String value) =>
+      CreateModerationResponseResultsItemCategoryAppliedInputTypesViolenceItem
+          ._(value);
 
-  static const text = CreateModerationResponseResultsItemCategoryAppliedInputTypesViolenceItem._('text');
-  static const image = CreateModerationResponseResultsItemCategoryAppliedInputTypesViolenceItem._('image');
+  static const text =
+      CreateModerationResponseResultsItemCategoryAppliedInputTypesViolenceItem
+          ._('text');
+  static const image =
+      CreateModerationResponseResultsItemCategoryAppliedInputTypesViolenceItem
+          ._('image');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is CreateModerationResponseResultsItemCategoryAppliedInputTypesViolenceItem && other.value == value;
+      other
+          is CreateModerationResponseResultsItemCategoryAppliedInputTypesViolenceItem &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `violence/graphic[]` wire field.
 final class CreateModerationResponseResultsItemCategoryAppliedInputTypesViolenceGraphicItem {
-
   final String value;
 
-  const CreateModerationResponseResultsItemCategoryAppliedInputTypesViolenceGraphicItem._(this.value);
+  const CreateModerationResponseResultsItemCategoryAppliedInputTypesViolenceGraphicItem._(
+      this.value);
 
-  factory CreateModerationResponseResultsItemCategoryAppliedInputTypesViolenceGraphicItem.fromJson(String value) =>
-    CreateModerationResponseResultsItemCategoryAppliedInputTypesViolenceGraphicItem._(value);
+  factory CreateModerationResponseResultsItemCategoryAppliedInputTypesViolenceGraphicItem.fromJson(
+          String value) =>
+      CreateModerationResponseResultsItemCategoryAppliedInputTypesViolenceGraphicItem
+          ._(value);
 
-  static const text = CreateModerationResponseResultsItemCategoryAppliedInputTypesViolenceGraphicItem._('text');
-  static const image = CreateModerationResponseResultsItemCategoryAppliedInputTypesViolenceGraphicItem._('image');
+  static const text =
+      CreateModerationResponseResultsItemCategoryAppliedInputTypesViolenceGraphicItem
+          ._('text');
+  static const image =
+      CreateModerationResponseResultsItemCategoryAppliedInputTypesViolenceGraphicItem
+          ._('image');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is CreateModerationResponseResultsItemCategoryAppliedInputTypesViolenceGraphicItem && other.value == value;
+      other
+          is CreateModerationResponseResultsItemCategoryAppliedInputTypesViolenceGraphicItem &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

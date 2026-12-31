@@ -10,64 +10,78 @@ sealed class VaultCredentialNetworkingParam extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = VaultCredentialNetworkingParamUnrestricted.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return VaultCredentialNetworkingParamUnrestrictedModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return VaultCredentialNetworkingParamUnrestrictedModel(value);
+        }
       } catch (_) {}
       try {
         final value = VaultCredentialNetworkingParamLimited.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return VaultCredentialNetworkingParamLimitedModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return VaultCredentialNetworkingParamLimitedModel(value);
+        }
       } catch (_) {}
     }
     try {
       return VaultCredentialNetworkingParamUnrestrictedModel(
-        VaultCredentialNetworkingParamUnrestricted.fromJson(json as Map<String, dynamic>)
-      );
+          VaultCredentialNetworkingParamUnrestricted.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return VaultCredentialNetworkingParamLimitedModel(
-        VaultCredentialNetworkingParamLimited.fromJson(json as Map<String, dynamic>)
-      );
+          VaultCredentialNetworkingParamLimited.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "unrestricted",
-        "limited",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "unrestricted",
+          "limited",
+        }.contains(json["type"])) {
       return UnknownVaultCredentialNetworkingParam(json);
     }
-    throw FormatException("No variant matched for VaultCredentialNetworkingParam");
+    throw FormatException(
+        "No variant matched for VaultCredentialNetworkingParam");
   }
 }
 
-final class VaultCredentialNetworkingParamUnrestrictedModel extends VaultCredentialNetworkingParam {
+final class VaultCredentialNetworkingParamUnrestrictedModel
+    extends VaultCredentialNetworkingParam {
   final VaultCredentialNetworkingParamUnrestricted value;
   const VaultCredentialNetworkingParamUnrestrictedModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class VaultCredentialNetworkingParamLimitedModel extends VaultCredentialNetworkingParam {
+final class VaultCredentialNetworkingParamLimitedModel
+    extends VaultCredentialNetworkingParam {
   final VaultCredentialNetworkingParamLimited value;
   const VaultCredentialNetworkingParamLimitedModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [VaultCredentialNetworkingParam] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownVaultCredentialNetworkingParam extends VaultCredentialNetworkingParam {
+final class UnknownVaultCredentialNetworkingParam
+    extends VaultCredentialNetworkingParam {
   final Map<String, dynamic> raw;
   const UnknownVaultCredentialNetworkingParam(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 /// Allows substitution only for the listed hosts. The environment network policy must also allow these hosts.
 class VaultCredentialNetworkingParamLimited implements SdkJsonModel {
   /// The type of the object. Always `limited`.
   final VaultCredentialNetworkingParamLimitedType type;
+
   /// The 1 to 16 distinct allowed hostnames or IPv4 addresses, normalized to lowercase. Entries contain no scheme,
   /// path, port, or wildcard. IPv6 addresses are not supported.
   final List<String> allowedHosts;
 
-  const VaultCredentialNetworkingParamLimited({required this.type, required this.allowedHosts});
+  const VaultCredentialNetworkingParamLimited(
+      {required this.type, required this.allowedHosts});
 
   VaultCredentialNetworkingParamLimited Function({
     VaultCredentialNetworkingParamLimitedType type,
@@ -77,28 +91,41 @@ class VaultCredentialNetworkingParamLimited implements SdkJsonModel {
   VaultCredentialNetworkingParamLimited _copyWith({
     Object? type = sdkOmittedValue,
     Object? allowedHosts = sdkOmittedValue,
-  }) => VaultCredentialNetworkingParamLimited(
-    type: identical(type, sdkOmittedValue) ? this.type : type as VaultCredentialNetworkingParamLimitedType,
-    allowedHosts: identical(allowedHosts, sdkOmittedValue) ? this.allowedHosts : allowedHosts as List<String>,
-  );
+  }) =>
+      VaultCredentialNetworkingParamLimited(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as VaultCredentialNetworkingParamLimitedType,
+        allowedHosts: identical(allowedHosts, sdkOmittedValue)
+            ? this.allowedHosts
+            : allowedHosts as List<String>,
+      );
 
-  factory VaultCredentialNetworkingParamLimited.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(VaultCredentialNetworkingParamLimited(
-    type: sdkRequired<VaultCredentialNetworkingParamLimitedType>(
-      json['type'] != null ? VaultCredentialNetworkingParamLimitedType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    allowedHosts: sdkRequired<List<String>>(
-      (json['allowed_hosts'] as List?)?.map((e) => e as String).toList(),
-      'allowed_hosts',
-    ),
-  ), json);
+  factory VaultCredentialNetworkingParamLimited.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          VaultCredentialNetworkingParamLimited(
+            type: sdkRequired<VaultCredentialNetworkingParamLimitedType>(
+              json['type'] != null
+                  ? VaultCredentialNetworkingParamLimitedType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            allowedHosts: sdkRequired<List<String>>(
+              (json['allowed_hosts'] as List?)
+                  ?.map((e) => e as String)
+                  .toList(),
+              'allowed_hosts',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'allowed_hosts': allowedHosts,
-  };
+        'type': type.toJson(),
+        'allowed_hosts': allowedHosts,
+      };
 }
 
 /// Allows substitution for destinations permitted by the environment network policy. Requires
@@ -109,26 +136,34 @@ class VaultCredentialNetworkingParamUnrestricted implements SdkJsonModel {
 
   const VaultCredentialNetworkingParamUnrestricted({required this.type});
 
-  VaultCredentialNetworkingParamUnrestricted Function({
-    VaultCredentialNetworkingParamUnrestrictedType type
-  }) get copyWith => _copyWith;
+  VaultCredentialNetworkingParamUnrestricted Function(
+          {VaultCredentialNetworkingParamUnrestrictedType type})
+      get copyWith => _copyWith;
 
   VaultCredentialNetworkingParamUnrestricted _copyWith(
-    {Object? type = sdkOmittedValue}
-  ) => VaultCredentialNetworkingParamUnrestricted(
-    type: identical(type, sdkOmittedValue) ? this.type : type as VaultCredentialNetworkingParamUnrestrictedType,
-  );
+          {Object? type = sdkOmittedValue}) =>
+      VaultCredentialNetworkingParamUnrestricted(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as VaultCredentialNetworkingParamUnrestrictedType,
+      );
 
-  factory VaultCredentialNetworkingParamUnrestricted.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(VaultCredentialNetworkingParamUnrestricted(
-    type: sdkRequired<VaultCredentialNetworkingParamUnrestrictedType>(
-      json['type'] != null ? VaultCredentialNetworkingParamUnrestrictedType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory VaultCredentialNetworkingParamUnrestricted.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          VaultCredentialNetworkingParamUnrestricted(
+            type: sdkRequired<VaultCredentialNetworkingParamUnrestrictedType>(
+              json['type'] != null
+                  ? VaultCredentialNetworkingParamUnrestrictedType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

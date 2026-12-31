@@ -14,14 +14,17 @@ part of 'realtime_realtime_client.dart';
 class RealtimeClientEventConversationItemCreate implements SdkJsonModel {
   /// Optional client-generated ID used to identify this event.
   final String? eventId;
+
   /// The event type, must be `conversation.item.create`.
   final RealtimeClientEventConversationItemCreateType type;
+
   /// The ID of the preceding item after which the new item will be inserted. If not set, the new item will be appended
   /// to the end of the conversation.
   /// If set to `root`, the new item will be added to the beginning of the conversation.
   /// If set to an existing ID, it allows an item to be inserted mid-conversation. If the ID cannot be found, an error
   /// will be returned and the item will not be added.
   final String? previousItemId;
+
   /// A single item within a Realtime conversation.
   final RealtimeConversationItem item;
 
@@ -44,32 +47,49 @@ class RealtimeClientEventConversationItemCreate implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? previousItemId = sdkOmittedValue,
     Object? item = sdkOmittedValue,
-  }) => RealtimeClientEventConversationItemCreate(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RealtimeClientEventConversationItemCreateType,
-    previousItemId: identical(previousItemId, sdkOmittedValue) ? this.previousItemId : previousItemId as String?,
-    item: identical(item, sdkOmittedValue) ? this.item : item as RealtimeConversationItem,
-  );
+  }) =>
+      RealtimeClientEventConversationItemCreate(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RealtimeClientEventConversationItemCreateType,
+        previousItemId: identical(previousItemId, sdkOmittedValue)
+            ? this.previousItemId
+            : previousItemId as String?,
+        item: identical(item, sdkOmittedValue)
+            ? this.item
+            : item as RealtimeConversationItem,
+      );
 
-  factory RealtimeClientEventConversationItemCreate.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeClientEventConversationItemCreate(
-    eventId: json['event_id'] as String?,
-    type: sdkRequired<RealtimeClientEventConversationItemCreateType>(
-      json['type'] != null ? RealtimeClientEventConversationItemCreateType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    previousItemId: json['previous_item_id'] as String?,
-    item: sdkRequired<RealtimeConversationItem>(
-      json['item'] != null ? RealtimeConversationItem.fromJson(json['item']) : null,
-      'item',
-    ),
-  ), json);
+  factory RealtimeClientEventConversationItemCreate.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeClientEventConversationItemCreate(
+            eventId: json['event_id'] as String?,
+            type: sdkRequired<RealtimeClientEventConversationItemCreateType>(
+              json['type'] != null
+                  ? RealtimeClientEventConversationItemCreateType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            previousItemId: json['previous_item_id'] as String?,
+            item: sdkRequired<RealtimeConversationItem>(
+              json['item'] != null
+                  ? RealtimeConversationItem.fromJson(json['item'])
+                  : null,
+              'item',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (eventId case final value?) 'event_id': value,
-    'type': type.toJson(),
-    if (previousItemId case final value?) 'previous_item_id': value,
-    'item': item.toJson(),
-  };
+        if (eventId case final value?) 'event_id': value,
+        'type': type.toJson(),
+        if (previousItemId case final value?) 'previous_item_id': value,
+        'item': item.toJson(),
+      };
 }

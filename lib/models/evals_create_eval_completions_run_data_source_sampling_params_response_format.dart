@@ -4,84 +4,97 @@
 part of 'evals_create.dart';
 
 // evals_create domain models
-sealed class CreateEvalCompletionsRunDataSourceSamplingParamsResponseFormat extends SdkUnion {
+sealed class CreateEvalCompletionsRunDataSourceSamplingParamsResponseFormat
+    extends SdkUnion {
   const CreateEvalCompletionsRunDataSourceSamplingParamsResponseFormat();
-  factory CreateEvalCompletionsRunDataSourceSamplingParamsResponseFormat.fromJson(Object? json) {
+  factory CreateEvalCompletionsRunDataSourceSamplingParamsResponseFormat.fromJson(
+      Object? json) {
     if (json is Map<String, dynamic>) {
       try {
         final value = ResponseFormatText.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return CreateEvalCompletionsRunDataSourceSamplingParamsResponseFormatText(value);
+          return CreateEvalCompletionsRunDataSourceSamplingParamsResponseFormatText(
+              value);
         }
       } catch (_) {}
       try {
         final value = ResponseFormatJsonSchema.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return CreateEvalCompletionsRunDataSourceSamplingParamsResponseFormatJsonSchema(value);
+          return CreateEvalCompletionsRunDataSourceSamplingParamsResponseFormatJsonSchema(
+              value);
         }
       } catch (_) {}
       try {
         final value = ResponseFormatJsonObject.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return CreateEvalCompletionsRunDataSourceSamplingParamsResponseFormatJsonObject(value);
+          return CreateEvalCompletionsRunDataSourceSamplingParamsResponseFormatJsonObject(
+              value);
         }
       } catch (_) {}
     }
     try {
       return CreateEvalCompletionsRunDataSourceSamplingParamsResponseFormatText(
-        ResponseFormatText.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseFormatText.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return CreateEvalCompletionsRunDataSourceSamplingParamsResponseFormatJsonSchema(
-        ResponseFormatJsonSchema.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseFormatJsonSchema.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return CreateEvalCompletionsRunDataSourceSamplingParamsResponseFormatJsonObject(
-        ResponseFormatJsonObject.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseFormatJsonObject.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "text",
-        "json_schema",
-        "json_object",
-      }.contains(json["type"])
-    ) {
-      return UnknownCreateEvalCompletionsRunDataSourceSamplingParamsResponseFormat(json);
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "text",
+          "json_schema",
+          "json_object",
+        }.contains(json["type"])) {
+      return UnknownCreateEvalCompletionsRunDataSourceSamplingParamsResponseFormat(
+          json);
     }
-    throw FormatException("No variant matched for CreateEvalCompletionsRunDataSourceSamplingParamsResponseFormat");
+    throw FormatException(
+        "No variant matched for CreateEvalCompletionsRunDataSourceSamplingParamsResponseFormat");
   }
 }
 
 final class CreateEvalCompletionsRunDataSourceSamplingParamsResponseFormatText
-  extends CreateEvalCompletionsRunDataSourceSamplingParamsResponseFormat {
+    extends CreateEvalCompletionsRunDataSourceSamplingParamsResponseFormat {
   final ResponseFormatText value;
-  const CreateEvalCompletionsRunDataSourceSamplingParamsResponseFormatText(this.value);
-  @override Object? toJson() => value.toJson();
+  const CreateEvalCompletionsRunDataSourceSamplingParamsResponseFormatText(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class CreateEvalCompletionsRunDataSourceSamplingParamsResponseFormatJsonSchema
-  extends CreateEvalCompletionsRunDataSourceSamplingParamsResponseFormat {
+    extends CreateEvalCompletionsRunDataSourceSamplingParamsResponseFormat {
   final ResponseFormatJsonSchema value;
-  const CreateEvalCompletionsRunDataSourceSamplingParamsResponseFormatJsonSchema(this.value);
-  @override Object? toJson() => value.toJson();
+  const CreateEvalCompletionsRunDataSourceSamplingParamsResponseFormatJsonSchema(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class CreateEvalCompletionsRunDataSourceSamplingParamsResponseFormatJsonObject
-  extends CreateEvalCompletionsRunDataSourceSamplingParamsResponseFormat {
+    extends CreateEvalCompletionsRunDataSourceSamplingParamsResponseFormat {
   final ResponseFormatJsonObject value;
-  const CreateEvalCompletionsRunDataSourceSamplingParamsResponseFormatJsonObject(this.value);
-  @override Object? toJson() => value.toJson();
+  const CreateEvalCompletionsRunDataSourceSamplingParamsResponseFormatJsonObject(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [CreateEvalCompletionsRunDataSourceSamplingParamsResponseFormat] whose `type` names no branch this SDK knows, kept
 /// as received.
 final class UnknownCreateEvalCompletionsRunDataSourceSamplingParamsResponseFormat
-  extends CreateEvalCompletionsRunDataSourceSamplingParamsResponseFormat {
+    extends CreateEvalCompletionsRunDataSourceSamplingParamsResponseFormat {
   final Map<String, dynamic> raw;
-  const UnknownCreateEvalCompletionsRunDataSourceSamplingParamsResponseFormat(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  const UnknownCreateEvalCompletionsRunDataSourceSamplingParamsResponseFormat(
+      this.raw);
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

@@ -10,49 +10,61 @@ sealed class BetaContainerAutoParamSkillsItem extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = BetaSkillReferenceParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaContainerAutoParamSkillsItemSkillReference(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaContainerAutoParamSkillsItemSkillReference(value);
+        }
       } catch (_) {}
       try {
         final value = BetaInlineSkillParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaContainerAutoParamSkillsItemInlineSkill(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaContainerAutoParamSkillsItemInlineSkill(value);
+        }
       } catch (_) {}
     }
     try {
       return BetaContainerAutoParamSkillsItemSkillReference(
-        BetaSkillReferenceParam.fromJson(json as Map<String, dynamic>)
-      );
+          BetaSkillReferenceParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return BetaContainerAutoParamSkillsItemInlineSkill(BetaInlineSkillParam.fromJson(json as Map<String, dynamic>));
+      return BetaContainerAutoParamSkillsItemInlineSkill(
+          BetaInlineSkillParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "skill_reference",
-        "inline",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "skill_reference",
+          "inline",
+        }.contains(json["type"])) {
       return UnknownBetaContainerAutoParamSkillsItem(json);
     }
-    throw FormatException("No variant matched for BetaContainerAutoParamSkillsItem");
+    throw FormatException(
+        "No variant matched for BetaContainerAutoParamSkillsItem");
   }
 }
 
-final class BetaContainerAutoParamSkillsItemSkillReference extends BetaContainerAutoParamSkillsItem {
+final class BetaContainerAutoParamSkillsItemSkillReference
+    extends BetaContainerAutoParamSkillsItem {
   final BetaSkillReferenceParam value;
   const BetaContainerAutoParamSkillsItemSkillReference(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaContainerAutoParamSkillsItemInlineSkill extends BetaContainerAutoParamSkillsItem {
+final class BetaContainerAutoParamSkillsItemInlineSkill
+    extends BetaContainerAutoParamSkillsItem {
   final BetaInlineSkillParam value;
   const BetaContainerAutoParamSkillsItemInlineSkill(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaContainerAutoParamSkillsItem] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaContainerAutoParamSkillsItem extends BetaContainerAutoParamSkillsItem {
+final class UnknownBetaContainerAutoParamSkillsItem
+    extends BetaContainerAutoParamSkillsItem {
   final Map<String, dynamic> raw;
   const UnknownBetaContainerAutoParamSkillsItem(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

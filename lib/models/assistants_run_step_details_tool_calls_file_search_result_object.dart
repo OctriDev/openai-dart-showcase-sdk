@@ -5,13 +5,16 @@ part of 'assistants_run.dart';
 
 // assistants_run domain models
 /// Required object value serialized in the `content[]` wire field.
-class RunStepDetailsToolCallsFileSearchResultObjectContentItem implements SdkJsonModel {
+class RunStepDetailsToolCallsFileSearchResultObjectContentItem
+    implements SdkJsonModel {
   /// The type of the content.
   final RunStepDetailsToolCallsFileSearchResultObjectContentItemType? type;
+
   /// The text content of the file.
   final String? text;
 
-  const RunStepDetailsToolCallsFileSearchResultObjectContentItem({this.type, this.text});
+  const RunStepDetailsToolCallsFileSearchResultObjectContentItem(
+      {this.type, this.text});
 
   RunStepDetailsToolCallsFileSearchResultObjectContentItem Function({
     RunStepDetailsToolCallsFileSearchResultObjectContentItemType? type,
@@ -21,37 +24,48 @@ class RunStepDetailsToolCallsFileSearchResultObjectContentItem implements SdkJso
   RunStepDetailsToolCallsFileSearchResultObjectContentItem _copyWith({
     Object? type = sdkOmittedValue,
     Object? text = sdkOmittedValue,
-  }) => RunStepDetailsToolCallsFileSearchResultObjectContentItem(
-    type: identical(
-      type,
-      sdkOmittedValue,
-    ) ? this.type : type as RunStepDetailsToolCallsFileSearchResultObjectContentItemType?,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String?,
-  );
+  }) =>
+      RunStepDetailsToolCallsFileSearchResultObjectContentItem(
+        type: identical(
+          type,
+          sdkOmittedValue,
+        )
+            ? this.type
+            : type
+                as RunStepDetailsToolCallsFileSearchResultObjectContentItemType?,
+        text: identical(text, sdkOmittedValue) ? this.text : text as String?,
+      );
 
-  factory RunStepDetailsToolCallsFileSearchResultObjectContentItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RunStepDetailsToolCallsFileSearchResultObjectContentItem(
-    type: json['type'] != null
-      ? RunStepDetailsToolCallsFileSearchResultObjectContentItemType.fromJson(json['type'] as String)
-      : null,
-    text: json['text'] as String?,
-  ), json);
+  factory RunStepDetailsToolCallsFileSearchResultObjectContentItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RunStepDetailsToolCallsFileSearchResultObjectContentItem(
+            type: json['type'] != null
+                ? RunStepDetailsToolCallsFileSearchResultObjectContentItemType
+                    .fromJson(json['type'] as String)
+                : null,
+            text: json['text'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (text case final value?) 'text': value,
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (text case final value?) 'text': value,
+      };
 }
 
 /// A result instance of the file search.
 class RunStepDetailsToolCallsFileSearchResultObject implements SdkJsonModel {
   /// The ID of the file that result was found in.
   final String fileId;
+
   /// The name of the file that result was found in.
   final String fileName;
+
   /// The score of the result. All values must be a floating point number between 0 and 1.
   final double score;
+
   /// The content of the result that was found. The content is only included if requested via the include query
   /// parameter.
   final List<RunStepDetailsToolCallsFileSearchResultObjectContentItem>? content;
@@ -75,31 +89,46 @@ class RunStepDetailsToolCallsFileSearchResultObject implements SdkJsonModel {
     Object? fileName = sdkOmittedValue,
     Object? score = sdkOmittedValue,
     Object? content = sdkOmittedValue,
-  }) => RunStepDetailsToolCallsFileSearchResultObject(
-    fileId: identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String,
-    fileName: identical(fileName, sdkOmittedValue) ? this.fileName : fileName as String,
-    score: identical(score, sdkOmittedValue) ? this.score : score as double,
-    content: identical(
-      content,
-      sdkOmittedValue,
-    ) ? this.content : content as List<RunStepDetailsToolCallsFileSearchResultObjectContentItem>?,
-  );
+  }) =>
+      RunStepDetailsToolCallsFileSearchResultObject(
+        fileId:
+            identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String,
+        fileName: identical(fileName, sdkOmittedValue)
+            ? this.fileName
+            : fileName as String,
+        score: identical(score, sdkOmittedValue) ? this.score : score as double,
+        content: identical(
+          content,
+          sdkOmittedValue,
+        )
+            ? this.content
+            : content as List<
+                RunStepDetailsToolCallsFileSearchResultObjectContentItem>?,
+      );
 
-  factory RunStepDetailsToolCallsFileSearchResultObject.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RunStepDetailsToolCallsFileSearchResultObject(
-    fileId: sdkRequired<String>(json['file_id'] as String?, 'file_id'),
-    fileName: sdkRequired<String>(json['file_name'] as String?, 'file_name'),
-    score: sdkRequired<double>((json['score'] as num?)?.toDouble(), 'score'),
-    content: (json['content'] as List?)?.map(
-      (e) => RunStepDetailsToolCallsFileSearchResultObjectContentItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory RunStepDetailsToolCallsFileSearchResultObject.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RunStepDetailsToolCallsFileSearchResultObject(
+            fileId: sdkRequired<String>(json['file_id'] as String?, 'file_id'),
+            fileName:
+                sdkRequired<String>(json['file_name'] as String?, 'file_name'),
+            score: sdkRequired<double>(
+                (json['score'] as num?)?.toDouble(), 'score'),
+            content: (json['content'] as List?)
+                ?.map((e) =>
+                    RunStepDetailsToolCallsFileSearchResultObjectContentItem
+                        .fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'file_id': fileId,
-    'file_name': fileName,
-    'score': score,
-    if (content case final value?) 'content': value.map((item) => item.toJson()).toList(),
-  };
+        'file_id': fileId,
+        'file_name': fileName,
+        'score': score,
+        if (content case final value?)
+          'content': value.map((item) => item.toJson()).toList(),
+      };
 }

@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_openai/octridev_openai.dart';
-import 'package:octridev_openai/methods/conversations.dart' as conversations_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_openai/methods/conversations.dart'
+    as conversations_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -14,23 +16,26 @@ void main() {
       final actual = await conversations_methods.createConversation(
         config,
         metadata: {'key': 'key'},
-        items: (example.argument('items') as List).map(
-          (element) => InputItem.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
+        items: (example.argument('items') as List)
+            .map((element) =>
+                InputItem.fromJson((element as Map).cast<String, dynamic>()))
+            .toList(),
       );
       example.expectAnswer(actual);
     });
 
-    test('createConversation answers 400 with its declared error body', () async {
+    test('createConversation answers 400 with its declared error body',
+        () async {
       final example = MethodExample('createConversation', '400');
       await example.expectError(
         400,
         () => conversations_methods.createConversation(
           config,
           metadata: {'key': 'key'},
-          items: (example.argument('items') as List).map(
-            (element) => InputItem.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
+          items: (example.argument('items') as List)
+              .map((element) =>
+                  InputItem.fromJson((element as Map).cast<String, dynamic>()))
+              .toList(),
         ),
       );
     });
@@ -40,24 +45,27 @@ void main() {
       final actual = await conversations_methods.createConversationItems(
         config,
         conversationId: 'conv_123',
-        items: (example.argument('items') as List).map(
-          (element) => InputItem.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
+        items: (example.argument('items') as List)
+            .map((element) =>
+                InputItem.fromJson((element as Map).cast<String, dynamic>()))
+            .toList(),
         include: [IncludeEnum.fromJson('file_search_call.results')],
       );
       example.expectAnswer(actual);
     });
 
-    test('createConversationItems answers 400 with its declared error body', () async {
+    test('createConversationItems answers 400 with its declared error body',
+        () async {
       final example = MethodExample('createConversationItems', '400');
       await example.expectError(
         400,
         () => conversations_methods.createConversationItems(
           config,
           conversationId: 'conv_123',
-          items: (example.argument('items') as List).map(
-            (element) => InputItem.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
+          items: (example.argument('items') as List)
+              .map((element) =>
+                  InputItem.fromJson((element as Map).cast<String, dynamic>()))
+              .toList(),
           include: [IncludeEnum.fromJson('file_search_call.results')],
         ),
       );
@@ -65,15 +73,18 @@ void main() {
 
     test('deleteConversation', () async {
       final example = MethodExample('deleteConversation');
-      final actual = await conversations_methods.deleteConversation(config, conversationId: 'conv_123');
+      final actual = await conversations_methods.deleteConversation(config,
+          conversationId: 'conv_123');
       example.expectAnswer(actual);
     });
 
-    test('deleteConversation answers 404 with its declared error body', () async {
+    test('deleteConversation answers 404 with its declared error body',
+        () async {
       final example = MethodExample('deleteConversation', '404');
       await example.expectError(
         404,
-        () => conversations_methods.deleteConversation(config, conversationId: 'conv_123'),
+        () => conversations_methods.deleteConversation(config,
+            conversationId: 'conv_123'),
       );
     });
 
@@ -87,23 +98,29 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('deleteConversationItem answers 400 with its declared error body', () async {
+    test('deleteConversationItem answers 400 with its declared error body',
+        () async {
       final example = MethodExample('deleteConversationItem', '400');
       await example.expectError(
         400,
-        () => conversations_methods.deleteConversationItem(config, conversationId: 'conv_123', itemId: 'msg_abc'),
+        () => conversations_methods.deleteConversationItem(config,
+            conversationId: 'conv_123', itemId: 'msg_abc'),
       );
     });
 
     test('getConversation', () async {
       final example = MethodExample('getConversation');
-      final actual = await conversations_methods.getConversation(config, conversationId: 'conv_123');
+      final actual = await conversations_methods.getConversation(config,
+          conversationId: 'conv_123');
       example.expectAnswer(actual);
     });
 
     test('getConversation answers 404 with its declared error body', () async {
       final example = MethodExample('getConversation', '404');
-      await example.expectError(404, () => conversations_methods.getConversation(config, conversationId: 'conv_123'));
+      await example.expectError(
+          404,
+          () => conversations_methods.getConversation(config,
+              conversationId: 'conv_123'));
     });
 
     test('getConversationItem', () async {
@@ -117,7 +134,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('getConversationItem answers 404 with its declared error body', () async {
+    test('getConversationItem answers 404 with its declared error body',
+        () async {
       final example = MethodExample('getConversationItem', '404');
       await example.expectError(
         404,
@@ -143,7 +161,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listConversationItems answers 400 with its declared error body', () async {
+    test('listConversationItems answers 400 with its declared error body',
+        () async {
       final example = MethodExample('listConversationItems', '400');
       await example.expectError(
         400,
@@ -168,11 +187,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('updateConversation answers 400 with its declared error body', () async {
+    test('updateConversation answers 400 with its declared error body',
+        () async {
       final example = MethodExample('updateConversation', '400');
       await example.expectError(
         400,
-        () => conversations_methods.updateConversation(config, conversationId: 'conv_123', metadata: {'key': 'key'}),
+        () => conversations_methods.updateConversation(config,
+            conversationId: 'conv_123', metadata: {'key': 'key'}),
       );
     });
   });

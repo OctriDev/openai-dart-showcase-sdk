@@ -10,21 +10,23 @@ import '../types.dart';
 /// such as zero data retention or modified abuse monitoring.
 ///
 /// Retrieves organization data retention controls.
-Future<OrganizationDataRetention> retrieveOrganizationDataRetention(ClientConfig config,
+Future<OrganizationDataRetention> retrieveOrganizationDataRetention(
+    ClientConfig config,
     {RequestOptions? requestOptions}) async {
   return (await sdkRequest<OrganizationDataRetention>(
           'GET', '/organization/data_retention',
           config: config,
           operationId: 'retrieveOrganizationDataRetention',
-          fromJsonRaw: (value) => OrganizationDataRetention.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              OrganizationDataRetention.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) =>
+            PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Updates the organization's data retention controls. Set `retention_type` to one of the supported retention modes;
 /// the requested setting or transition must be valid for the organization.
@@ -32,25 +34,28 @@ Future<OrganizationDataRetention> retrieveOrganizationDataRetention(ClientConfig
 /// Updates organization data retention controls.
 ///
 /// [retentionType] The desired organization data retention type.
-Future<OrganizationDataRetention>
-    updateOrganizationDataRetention(ClientConfig config,
-        {required UpdateOrganizationDataRetentionBodyRetentionType retentionType,
-        RequestOptions? requestOptions}) async {
+Future<OrganizationDataRetention> updateOrganizationDataRetention(
+    ClientConfig config,
+    {required UpdateOrganizationDataRetentionBodyRetentionType retentionType,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<OrganizationDataRetention>(
           'POST', '/organization/data_retention',
           config: config,
           body: {'retention_type': retentionType},
           operationId: 'updateOrganizationDataRetention',
-          fromJsonRaw: (value) => OrganizationDataRetention.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              OrganizationDataRetention.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Retrieves the data retention controls configured for a project. Use this operation to inspect the project's current
 /// retention type before changing its settings.
@@ -60,21 +65,23 @@ Future<OrganizationDataRetention>
 /// [projectId] The ID of the project to inspect.
 Future<ProjectDataRetention> retrieveProjectDataRetention(ClientConfig config,
     {required String projectId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ProjectDataRetention>('GET',
+  return (await sdkRequest<ProjectDataRetention>(
+          'GET',
           '/organization/projects'
-'/${SdkUtils.pathSegment('project_id', projectId)}/data_retention',
+              '/${SdkUtils.pathSegment('project_id', projectId)}/data_retention',
           config: config,
           operationId: 'retrieveProjectDataRetention',
-          fromJsonRaw: (value) => ProjectDataRetention.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ProjectDataRetention.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '403': (value) =>
+            PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Updates the data retention controls for a project. Set `retention_type` to one of the supported retention settings
 /// to configure the project.
@@ -87,18 +94,23 @@ Future<ProjectDataRetention> updateProjectDataRetention(ClientConfig config,
     {required String projectId,
     required UpdateProjectDataRetentionBodyRetentionType retentionType,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ProjectDataRetention>('POST',
+  return (await sdkRequest<ProjectDataRetention>(
+          'POST',
           '/organization/projects'
-'/${SdkUtils.pathSegment('project_id', projectId)}/data_retention',
+              '/${SdkUtils.pathSegment('project_id', projectId)}/data_retention',
           config: config,
           body: {'retention_type': retentionType},
           operationId: 'updateProjectDataRetention',
-          fromJsonRaw: (value) => ProjectDataRetention.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ProjectDataRetention.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }

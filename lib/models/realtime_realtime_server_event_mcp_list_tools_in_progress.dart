@@ -8,12 +8,15 @@ part of 'realtime_realtime_server_event.dart';
 class RealtimeServerEventMCPListToolsInProgress implements SdkJsonModel {
   /// The unique ID of the server event.
   final String eventId;
+
   /// The event type, must be `mcp_list_tools.in_progress`.
   final RealtimeServerEventMCPListToolsInProgressType type;
+
   /// The ID of the MCP list tools item.
   final String itemId;
 
-  const RealtimeServerEventMCPListToolsInProgress({required this.eventId, required this.type, required this.itemId});
+  const RealtimeServerEventMCPListToolsInProgress(
+      {required this.eventId, required this.type, required this.itemId});
 
   RealtimeServerEventMCPListToolsInProgress Function({
     String eventId,
@@ -25,26 +28,39 @@ class RealtimeServerEventMCPListToolsInProgress implements SdkJsonModel {
     Object? eventId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? itemId = sdkOmittedValue,
-  }) => RealtimeServerEventMCPListToolsInProgress(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RealtimeServerEventMCPListToolsInProgressType,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-  );
+  }) =>
+      RealtimeServerEventMCPListToolsInProgress(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RealtimeServerEventMCPListToolsInProgressType,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+      );
 
-  factory RealtimeServerEventMCPListToolsInProgress.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeServerEventMCPListToolsInProgress(
-    eventId: sdkRequired<String>(json['event_id'] as String?, 'event_id'),
-    type: sdkRequired<RealtimeServerEventMCPListToolsInProgressType>(
-      json['type'] != null ? RealtimeServerEventMCPListToolsInProgressType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-  ), json);
+  factory RealtimeServerEventMCPListToolsInProgress.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeServerEventMCPListToolsInProgress(
+            eventId:
+                sdkRequired<String>(json['event_id'] as String?, 'event_id'),
+            type: sdkRequired<RealtimeServerEventMCPListToolsInProgressType>(
+              json['type'] != null
+                  ? RealtimeServerEventMCPListToolsInProgressType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event_id': eventId,
-    'type': type.toJson(),
-    'item_id': itemId,
-  };
+        'event_id': eventId,
+        'type': type.toJson(),
+        'item_id': itemId,
+      };
 }

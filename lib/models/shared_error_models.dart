@@ -8,43 +8,61 @@ part of 'shared_error.dart';
 class ErrorBodyResource implements SdkJsonModel {
   /// The error type.
   final String type;
+
   /// A machine-readable error code.
   final String code;
+
   /// A human-readable error message.
   final String message;
+
   /// The request parameter that caused the error, or null for a request-wide error.
   final String? param;
 
-  const ErrorBodyResource({required this.type, required this.code, required this.message, required this.param});
+  const ErrorBodyResource(
+      {required this.type,
+      required this.code,
+      required this.message,
+      required this.param});
 
-  ErrorBodyResource Function({String type, String code, String message, String? param}) get copyWith => _copyWith;
+  ErrorBodyResource Function(
+      {String type,
+      String code,
+      String message,
+      String? param}) get copyWith => _copyWith;
 
   ErrorBodyResource _copyWith({
     Object? type = sdkOmittedValue,
     Object? code = sdkOmittedValue,
     Object? message = sdkOmittedValue,
     Object? param = sdkOmittedValue,
-  }) => ErrorBodyResource(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String,
-    code: identical(code, sdkOmittedValue) ? this.code : code as String,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    param: identical(param, sdkOmittedValue) ? this.param : param as String?,
-  );
+  }) =>
+      ErrorBodyResource(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String,
+        code: identical(code, sdkOmittedValue) ? this.code : code as String,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        param:
+            identical(param, sdkOmittedValue) ? this.param : param as String?,
+      );
 
-  factory ErrorBodyResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ErrorBodyResource(
-    type: sdkRequired<String>(json['type'] as String?, 'type'),
-    code: sdkRequired<String>(json['code'] as String?, 'code'),
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    param: json['param'] as String?,
-  ), json);
+  factory ErrorBodyResource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ErrorBodyResource(
+            type: sdkRequired<String>(json['type'] as String?, 'type'),
+            code: sdkRequired<String>(json['code'] as String?, 'code'),
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+            param: json['param'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type,
-    'code': code,
-    'message': message,
-    'param': param,
-  };
+        'type': type,
+        'code': code,
+        'message': message,
+        'param': param,
+      };
 }
 
 /// Typed representation of the `ErrorResponse` API schema.
@@ -57,20 +75,25 @@ class ErrorResponse implements SdkJsonModel {
   ErrorResponse Function({ApiError error}) get copyWith => _copyWith;
 
   ErrorResponse _copyWith({Object? error = sdkOmittedValue}) => ErrorResponse(
-    error: identical(error, sdkOmittedValue) ? this.error : error as ApiError,
-  );
+        error:
+            identical(error, sdkOmittedValue) ? this.error : error as ApiError,
+      );
 
-  factory ErrorResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ErrorResponse(
-    error: sdkRequired<ApiError>(
-      json['error'] != null ? ApiError.fromJson(json['error'] as Map<String, dynamic>) : null,
-      'error',
-    ),
-  ), json);
+  factory ErrorResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ErrorResponse(
+        error: sdkRequired<ApiError>(
+          json['error'] != null
+              ? ApiError.fromJson(json['error'] as Map<String, dynamic>)
+              : null,
+          'error',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'error': error.toJson(),
-  };
+        'error': error.toJson(),
+      };
 }
 
 /// An API error response.
@@ -83,18 +106,25 @@ class ErrorResponse2 implements SdkJsonModel {
   ErrorResponse2 Function({ErrorBodyResource error}) get copyWith => _copyWith;
 
   ErrorResponse2 _copyWith({Object? error = sdkOmittedValue}) => ErrorResponse2(
-    error: identical(error, sdkOmittedValue) ? this.error : error as ErrorBodyResource,
-  );
+        error: identical(error, sdkOmittedValue)
+            ? this.error
+            : error as ErrorBodyResource,
+      );
 
-  factory ErrorResponse2.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ErrorResponse2(
-    error: sdkRequired<ErrorBodyResource>(
-      json['error'] != null ? ErrorBodyResource.fromJson(json['error'] as Map<String, dynamic>) : null,
-      'error',
-    ),
-  ), json);
+  factory ErrorResponse2.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ErrorResponse2(
+        error: sdkRequired<ErrorBodyResource>(
+          json['error'] != null
+              ? ErrorBodyResource.fromJson(
+                  json['error'] as Map<String, dynamic>)
+              : null,
+          'error',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'error': error.toJson(),
-  };
+        'error': error.toJson(),
+      };
 }

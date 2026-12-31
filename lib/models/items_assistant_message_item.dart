@@ -8,14 +8,19 @@ part of 'items.dart';
 class AssistantMessageItem implements SdkJsonModel {
   /// Identifier of the thread item.
   final String id;
+
   /// Type discriminator that is always `chatkit.thread_item`.
   final AssistantMessageItemObject object;
+
   /// Unix timestamp (in seconds) for when the item was created.
   final int createdAt;
+
   /// Identifier of the parent thread.
   final String threadId;
+
   /// Type discriminator that is always `chatkit.assistant_message`.
   final AssistantMessageItemType type;
+
   /// Ordered assistant response segments.
   final List<ResponseOutputText> content;
 
@@ -44,40 +49,64 @@ class AssistantMessageItem implements SdkJsonModel {
     Object? threadId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? content = sdkOmittedValue,
-  }) => AssistantMessageItem(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    object: identical(object, sdkOmittedValue) ? this.object : object as AssistantMessageItemObject,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int,
-    threadId: identical(threadId, sdkOmittedValue) ? this.threadId : threadId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as AssistantMessageItemType,
-    content: identical(content, sdkOmittedValue) ? this.content : content as List<ResponseOutputText>,
-  );
+  }) =>
+      AssistantMessageItem(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as AssistantMessageItemObject,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int,
+        threadId: identical(threadId, sdkOmittedValue)
+            ? this.threadId
+            : threadId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as AssistantMessageItemType,
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as List<ResponseOutputText>,
+      );
 
-  factory AssistantMessageItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AssistantMessageItem(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    object: sdkRequired<AssistantMessageItemObject>(
-      json['object'] != null ? AssistantMessageItemObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    createdAt: sdkRequired<int>((json['created_at'] as num?)?.toInt(), 'created_at'),
-    threadId: sdkRequired<String>(json['thread_id'] as String?, 'thread_id'),
-    type: sdkRequired<AssistantMessageItemType>(
-      json['type'] != null ? AssistantMessageItemType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    content: sdkRequired<List<ResponseOutputText>>(
-      (json['content'] as List?)?.map((e) => ResponseOutputText.fromJson(e as Map<String, dynamic>)).toList(),
-      'content',
-    ),
-  ), json);
+  factory AssistantMessageItem.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AssistantMessageItem(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            object: sdkRequired<AssistantMessageItemObject>(
+              json['object'] != null
+                  ? AssistantMessageItemObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            createdAt: sdkRequired<int>(
+                (json['created_at'] as num?)?.toInt(), 'created_at'),
+            threadId:
+                sdkRequired<String>(json['thread_id'] as String?, 'thread_id'),
+            type: sdkRequired<AssistantMessageItemType>(
+              json['type'] != null
+                  ? AssistantMessageItemType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            content: sdkRequired<List<ResponseOutputText>>(
+              (json['content'] as List?)
+                  ?.map((e) =>
+                      ResponseOutputText.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'content',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'object': object.toJson(),
-    'created_at': createdAt,
-    'thread_id': threadId,
-    'type': type.toJson(),
-    'content': content.map((item) => item.toJson()).toList(),
-  };
+        'id': id,
+        'object': object.toJson(),
+        'created_at': createdAt,
+        'thread_id': threadId,
+        'type': type.toJson(),
+        'content': content.map((item) => item.toJson()).toList(),
+      };
 }

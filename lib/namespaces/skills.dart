@@ -6,6 +6,7 @@ part of '../open_ai.dart';
 class SkillsNamespace {
   final ClientConfig _config;
   SkillsNamespace(ClientConfig config) : _config = config;
+
   /// Creates a new skill from uploaded files or a ZIP archive. Include `files` with the skill contents, either as a
   /// directory upload or a single ZIP file. The response includes the created skill and its version identifiers.
   ///
@@ -14,7 +15,8 @@ class SkillsNamespace {
       {required List<List<int>> files,
       String? contentType,
       RequestOptions? requestOptions}) async {
-    return skills_methods.createSkill(_config, files: files, contentType: contentType, requestOptions: requestOptions);
+    return skills_methods.createSkill(_config,
+        files: files, contentType: contentType, requestOptions: requestOptions);
   }
 
   /// Lists skills available in the current project. Use `limit` to control the number of results, `order` to sort them,
@@ -26,7 +28,11 @@ class SkillsNamespace {
       OrderEnum? order,
       String? after,
       RequestOptions? requestOptions}) async {
-    return skills_methods.listSkills(_config, limit: limit, order: order, after: after, requestOptions: requestOptions);
+    return skills_methods.listSkills(_config,
+        limit: limit,
+        order: order,
+        after: after,
+        requestOptions: requestOptions);
   }
 
   /// Lists skills available in the current project. Use `limit` to control the number of results, `order` to sort them,
@@ -54,7 +60,8 @@ class SkillsNamespace {
   /// Delete a skill by its ID.
   Future<DeletedSkillResource> delete(
       {required String skillId, RequestOptions? requestOptions}) async {
-    return skills_methods.deleteSkill(_config, skillId: skillId, requestOptions: requestOptions);
+    return skills_methods.deleteSkill(_config,
+        skillId: skillId, requestOptions: requestOptions);
   }
 
   /// Retrieves a skill by its identifier. Use `skill_id` to select the skill whose details you need.
@@ -62,7 +69,8 @@ class SkillsNamespace {
   /// Get a skill by its ID.
   Future<SkillResource> get(
       {required String skillId, RequestOptions? requestOptions}) async {
-    return skills_methods.getSkill(_config, skillId: skillId, requestOptions: requestOptions);
+    return skills_methods.getSkill(_config,
+        skillId: skillId, requestOptions: requestOptions);
   }
 
   /// Updates the default version pointer for a skill. Provide `default_version` to select the version that should be
@@ -86,7 +94,8 @@ class SkillsNamespace {
   /// Download a skill zip bundle by its ID.
   Future<List<int>> getContent(
       {required String skillId, RequestOptions? requestOptions}) async {
-    return skills_methods.getSkillContent(_config, skillId: skillId, requestOptions: requestOptions);
+    return skills_methods.getSkillContent(_config,
+        skillId: skillId, requestOptions: requestOptions);
   }
 
   /// Creates a new immutable version of a skill from uploaded files or a ZIP archive. Include `files` with the version
@@ -159,7 +168,8 @@ class SkillsNamespace {
       {required String skillId,
       required String version,
       RequestOptions? requestOptions}) async {
-    return skills_methods.getSkillVersion(_config, skillId: skillId, version: version, requestOptions: requestOptions);
+    return skills_methods.getSkillVersion(_config,
+        skillId: skillId, version: version, requestOptions: requestOptions);
   }
 
   /// Deletes a version of a skill. Use `skill_id` and `version` to select the version to remove. You cannot delete the
@@ -193,5 +203,4 @@ class SkillsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

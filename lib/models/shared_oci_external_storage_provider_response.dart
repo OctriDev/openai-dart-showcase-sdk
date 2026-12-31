@@ -8,10 +8,13 @@ part of 'shared.dart';
 class OciExternalStorageProviderResponse implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final OciExternalStorageProviderResponseType type;
+
   /// Required `string` value serialized in the `tenancy_ocid` wire field.
   final String tenancyOcid;
+
   /// Required `string` value serialized in the `region` wire field.
   final String region;
+
   /// Required `string` value serialized in the `bucket` wire field.
   final String bucket;
 
@@ -34,29 +37,43 @@ class OciExternalStorageProviderResponse implements SdkJsonModel {
     Object? tenancyOcid = sdkOmittedValue,
     Object? region = sdkOmittedValue,
     Object? bucket = sdkOmittedValue,
-  }) => OciExternalStorageProviderResponse(
-    type: identical(type, sdkOmittedValue) ? this.type : type as OciExternalStorageProviderResponseType,
-    tenancyOcid: identical(tenancyOcid, sdkOmittedValue) ? this.tenancyOcid : tenancyOcid as String,
-    region: identical(region, sdkOmittedValue) ? this.region : region as String,
-    bucket: identical(bucket, sdkOmittedValue) ? this.bucket : bucket as String,
-  );
+  }) =>
+      OciExternalStorageProviderResponse(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as OciExternalStorageProviderResponseType,
+        tenancyOcid: identical(tenancyOcid, sdkOmittedValue)
+            ? this.tenancyOcid
+            : tenancyOcid as String,
+        region:
+            identical(region, sdkOmittedValue) ? this.region : region as String,
+        bucket:
+            identical(bucket, sdkOmittedValue) ? this.bucket : bucket as String,
+      );
 
-  factory OciExternalStorageProviderResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(OciExternalStorageProviderResponse(
-    type: sdkRequired<OciExternalStorageProviderResponseType>(
-      json['type'] != null ? OciExternalStorageProviderResponseType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    tenancyOcid: sdkRequired<String>(json['tenancy_ocid'] as String?, 'tenancy_ocid'),
-    region: sdkRequired<String>(json['region'] as String?, 'region'),
-    bucket: sdkRequired<String>(json['bucket'] as String?, 'bucket'),
-  ), json);
+  factory OciExternalStorageProviderResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OciExternalStorageProviderResponse(
+            type: sdkRequired<OciExternalStorageProviderResponseType>(
+              json['type'] != null
+                  ? OciExternalStorageProviderResponseType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            tenancyOcid: sdkRequired<String>(
+                json['tenancy_ocid'] as String?, 'tenancy_ocid'),
+            region: sdkRequired<String>(json['region'] as String?, 'region'),
+            bucket: sdkRequired<String>(json['bucket'] as String?, 'bucket'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'tenancy_ocid': tenancyOcid,
-    'region': region,
-    'bucket': bucket,
-  };
+        'type': type.toJson(),
+        'tenancy_ocid': tenancyOcid,
+        'region': region,
+        'bucket': bucket,
+      };
 }

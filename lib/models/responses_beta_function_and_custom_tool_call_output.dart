@@ -29,54 +29,61 @@ sealed class BetaFunctionAndCustomToolCallOutput extends SdkUnion {
     }
     try {
       return BetaFunctionAndCustomToolCallOutputInputTextContent(
-        BetaInputTextContent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaInputTextContent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaFunctionAndCustomToolCallOutputInputImageContent(
-        BetaInputImageContent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaInputImageContent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaFunctionAndCustomToolCallOutputInputFileContent(
-        BetaInputFileContent.fromJson(json as Map<String, dynamic>)
-      );
+          BetaInputFileContent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "input_text",
-        "input_image",
-        "input_file",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "input_text",
+          "input_image",
+          "input_file",
+        }.contains(json["type"])) {
       return UnknownBetaFunctionAndCustomToolCallOutput(json);
     }
-    throw FormatException("No variant matched for BetaFunctionAndCustomToolCallOutput");
+    throw FormatException(
+        "No variant matched for BetaFunctionAndCustomToolCallOutput");
   }
 }
 
-final class BetaFunctionAndCustomToolCallOutputInputTextContent extends BetaFunctionAndCustomToolCallOutput {
+final class BetaFunctionAndCustomToolCallOutputInputTextContent
+    extends BetaFunctionAndCustomToolCallOutput {
   final BetaInputTextContent value;
   const BetaFunctionAndCustomToolCallOutputInputTextContent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaFunctionAndCustomToolCallOutputInputImageContent extends BetaFunctionAndCustomToolCallOutput {
+final class BetaFunctionAndCustomToolCallOutputInputImageContent
+    extends BetaFunctionAndCustomToolCallOutput {
   final BetaInputImageContent value;
   const BetaFunctionAndCustomToolCallOutputInputImageContent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaFunctionAndCustomToolCallOutputInputFileContent extends BetaFunctionAndCustomToolCallOutput {
+final class BetaFunctionAndCustomToolCallOutputInputFileContent
+    extends BetaFunctionAndCustomToolCallOutput {
   final BetaInputFileContent value;
   const BetaFunctionAndCustomToolCallOutputInputFileContent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaFunctionAndCustomToolCallOutput] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaFunctionAndCustomToolCallOutput extends BetaFunctionAndCustomToolCallOutput {
+final class UnknownBetaFunctionAndCustomToolCallOutput
+    extends BetaFunctionAndCustomToolCallOutput {
   final Map<String, dynamic> raw;
   const UnknownBetaFunctionAndCustomToolCallOutput(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

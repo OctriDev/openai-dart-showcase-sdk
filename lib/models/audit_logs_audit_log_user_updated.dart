@@ -8,6 +8,7 @@ part of 'audit_logs.dart';
 class AuditLogUserUpdated implements SdkJsonModel {
   /// The project ID.
   final String? id;
+
   /// The payload used to update the user.
   final AuditLogUserUpdatedChangesRequested? changesRequested;
 
@@ -21,26 +22,34 @@ class AuditLogUserUpdated implements SdkJsonModel {
   AuditLogUserUpdated _copyWith({
     Object? id = sdkOmittedValue,
     Object? changesRequested = sdkOmittedValue,
-  }) => AuditLogUserUpdated(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    changesRequested: identical(
-      changesRequested,
-      sdkOmittedValue,
-    ) ? this.changesRequested : changesRequested as AuditLogUserUpdatedChangesRequested?,
-  );
+  }) =>
+      AuditLogUserUpdated(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        changesRequested: identical(
+          changesRequested,
+          sdkOmittedValue,
+        )
+            ? this.changesRequested
+            : changesRequested as AuditLogUserUpdatedChangesRequested?,
+      );
 
-  factory AuditLogUserUpdated.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AuditLogUserUpdated(
-    id: json['id'] as String?,
-    changesRequested: json['changes_requested'] != null ? AuditLogUserUpdatedChangesRequested.fromJson(
-      json['changes_requested'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory AuditLogUserUpdated.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AuditLogUserUpdated(
+            id: json['id'] as String?,
+            changesRequested: json['changes_requested'] != null
+                ? AuditLogUserUpdatedChangesRequested.fromJson(
+                    json['changes_requested'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (changesRequested case final value?) 'changes_requested': value.toJson(),
-  };
+        if (id case final value?) 'id': value,
+        if (changesRequested case final value?)
+          'changes_requested': value.toJson(),
+      };
 }
 
 /// The details for events with this `type`.
@@ -52,149 +61,182 @@ class AuditLogUserDeleted implements SdkJsonModel {
 
   AuditLogUserDeleted Function({String? id}) get copyWith => _copyWith;
 
-  AuditLogUserDeleted _copyWith({Object? id = sdkOmittedValue}) => AuditLogUserDeleted(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-  );
+  AuditLogUserDeleted _copyWith({Object? id = sdkOmittedValue}) =>
+      AuditLogUserDeleted(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+      );
 
-  factory AuditLogUserDeleted.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AuditLogUserDeleted(
-    id: json['id'] as String?,
-  ), json);
+  factory AuditLogUserDeleted.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AuditLogUserDeleted(
+            id: json['id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-  };
+        if (id case final value?) 'id': value,
+      };
 }
 
 /// The details for events with this `type`.
 class AuditLogCertificateCreated implements SdkJsonModel {
   /// The certificate ID.
   final String? id;
+
   /// The name of the certificate.
   final String? name;
 
   const AuditLogCertificateCreated({this.id, this.name});
 
-  AuditLogCertificateCreated Function({String? id, String? name}) get copyWith => _copyWith;
+  AuditLogCertificateCreated Function({String? id, String? name})
+      get copyWith => _copyWith;
 
   AuditLogCertificateCreated _copyWith({
     Object? id = sdkOmittedValue,
     Object? name = sdkOmittedValue,
-  }) => AuditLogCertificateCreated(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-  );
+  }) =>
+      AuditLogCertificateCreated(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+      );
 
-  factory AuditLogCertificateCreated.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AuditLogCertificateCreated(
-    id: json['id'] as String?,
-    name: json['name'] as String?,
-  ), json);
+  factory AuditLogCertificateCreated.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AuditLogCertificateCreated(
+            id: json['id'] as String?,
+            name: json['name'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-  };
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+      };
 }
 
 /// The details for events with this `type`.
 class AuditLogCertificateUpdated implements SdkJsonModel {
   /// The certificate ID.
   final String? id;
+
   /// The name of the certificate.
   final String? name;
 
   const AuditLogCertificateUpdated({this.id, this.name});
 
-  AuditLogCertificateUpdated Function({String? id, String? name}) get copyWith => _copyWith;
+  AuditLogCertificateUpdated Function({String? id, String? name})
+      get copyWith => _copyWith;
 
   AuditLogCertificateUpdated _copyWith({
     Object? id = sdkOmittedValue,
     Object? name = sdkOmittedValue,
-  }) => AuditLogCertificateUpdated(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-  );
+  }) =>
+      AuditLogCertificateUpdated(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+      );
 
-  factory AuditLogCertificateUpdated.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AuditLogCertificateUpdated(
-    id: json['id'] as String?,
-    name: json['name'] as String?,
-  ), json);
+  factory AuditLogCertificateUpdated.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AuditLogCertificateUpdated(
+            id: json['id'] as String?,
+            name: json['name'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-  };
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+      };
 }
 
 /// The details for events with this `type`.
 class AuditLogCertificateDeleted implements SdkJsonModel {
   /// The certificate ID.
   final String? id;
+
   /// The name of the certificate.
   final String? name;
+
   /// The certificate content in PEM format.
   final String? certificate;
 
   const AuditLogCertificateDeleted({this.id, this.name, this.certificate});
 
-  AuditLogCertificateDeleted Function({String? id, String? name, String? certificate}) get copyWith => _copyWith;
+  AuditLogCertificateDeleted Function(
+      {String? id,
+      String? name,
+      String? certificate}) get copyWith => _copyWith;
 
   AuditLogCertificateDeleted _copyWith({
     Object? id = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? certificate = sdkOmittedValue,
-  }) => AuditLogCertificateDeleted(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    certificate: identical(certificate, sdkOmittedValue) ? this.certificate : certificate as String?,
-  );
+  }) =>
+      AuditLogCertificateDeleted(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        certificate: identical(certificate, sdkOmittedValue)
+            ? this.certificate
+            : certificate as String?,
+      );
 
-  factory AuditLogCertificateDeleted.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AuditLogCertificateDeleted(
-    id: json['id'] as String?,
-    name: json['name'] as String?,
-    certificate: json['certificate'] as String?,
-  ), json);
+  factory AuditLogCertificateDeleted.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AuditLogCertificateDeleted(
+            id: json['id'] as String?,
+            name: json['name'] as String?,
+            certificate: json['certificate'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-    if (certificate case final value?) 'certificate': value,
-  };
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+        if (certificate case final value?) 'certificate': value,
+      };
 }
 
 /// Required object value serialized in the `certificates[]` wire field.
 class AuditLogCertificatesActivatedCertificatesItem implements SdkJsonModel {
   /// The certificate ID.
   final String? id;
+
   /// The name of the certificate.
   final String? name;
 
   const AuditLogCertificatesActivatedCertificatesItem({this.id, this.name});
 
-  AuditLogCertificatesActivatedCertificatesItem Function({String? id, String? name}) get copyWith => _copyWith;
+  AuditLogCertificatesActivatedCertificatesItem Function(
+      {String? id, String? name}) get copyWith => _copyWith;
 
   AuditLogCertificatesActivatedCertificatesItem _copyWith({
     Object? id = sdkOmittedValue,
     Object? name = sdkOmittedValue,
-  }) => AuditLogCertificatesActivatedCertificatesItem(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-  );
+  }) =>
+      AuditLogCertificatesActivatedCertificatesItem(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+      );
 
-  factory AuditLogCertificatesActivatedCertificatesItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AuditLogCertificatesActivatedCertificatesItem(
-    id: json['id'] as String?,
-    name: json['name'] as String?,
-  ), json);
+  factory AuditLogCertificatesActivatedCertificatesItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AuditLogCertificatesActivatedCertificatesItem(
+            id: json['id'] as String?,
+            name: json['name'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-  };
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+      };
 }
 
 /// The details for events with this `type`.
@@ -204,60 +246,76 @@ class AuditLogCertificatesActivated implements SdkJsonModel {
 
   const AuditLogCertificatesActivated({this.certificates});
 
-  AuditLogCertificatesActivated Function({
-    List<AuditLogCertificatesActivatedCertificatesItem>? certificates
-  }) get copyWith => _copyWith;
+  AuditLogCertificatesActivated Function(
+          {List<AuditLogCertificatesActivatedCertificatesItem>? certificates})
+      get copyWith => _copyWith;
 
-  AuditLogCertificatesActivated _copyWith({Object? certificates = sdkOmittedValue}) => AuditLogCertificatesActivated(
-    certificates: identical(
-      certificates,
-      sdkOmittedValue,
-    ) ? this.certificates : certificates as List<AuditLogCertificatesActivatedCertificatesItem>?,
-  );
+  AuditLogCertificatesActivated _copyWith(
+          {Object? certificates = sdkOmittedValue}) =>
+      AuditLogCertificatesActivated(
+        certificates: identical(
+          certificates,
+          sdkOmittedValue,
+        )
+            ? this.certificates
+            : certificates
+                as List<AuditLogCertificatesActivatedCertificatesItem>?,
+      );
 
   factory AuditLogCertificatesActivated.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AuditLogCertificatesActivated(
-    certificates: (json['certificates'] as List?)?.map(
-      (e) => AuditLogCertificatesActivatedCertificatesItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+      sdkKeepRawJson(
+          AuditLogCertificatesActivated(
+            certificates: (json['certificates'] as List?)
+                ?.map((e) =>
+                    AuditLogCertificatesActivatedCertificatesItem.fromJson(
+                        e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (certificates case final value?) 'certificates': value.map((item) => item.toJson()).toList(),
-  };
+        if (certificates case final value?)
+          'certificates': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// Required object value serialized in the `certificates[]` wire field.
 class AuditLogCertificatesDeactivatedCertificatesItem implements SdkJsonModel {
   /// The certificate ID.
   final String? id;
+
   /// The name of the certificate.
   final String? name;
 
   const AuditLogCertificatesDeactivatedCertificatesItem({this.id, this.name});
 
-  AuditLogCertificatesDeactivatedCertificatesItem Function({String? id, String? name}) get copyWith => _copyWith;
+  AuditLogCertificatesDeactivatedCertificatesItem Function(
+      {String? id, String? name}) get copyWith => _copyWith;
 
   AuditLogCertificatesDeactivatedCertificatesItem _copyWith({
     Object? id = sdkOmittedValue,
     Object? name = sdkOmittedValue,
-  }) => AuditLogCertificatesDeactivatedCertificatesItem(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-  );
+  }) =>
+      AuditLogCertificatesDeactivatedCertificatesItem(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+      );
 
-  factory AuditLogCertificatesDeactivatedCertificatesItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AuditLogCertificatesDeactivatedCertificatesItem(
-    id: json['id'] as String?,
-    name: json['name'] as String?,
-  ), json);
+  factory AuditLogCertificatesDeactivatedCertificatesItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AuditLogCertificatesDeactivatedCertificatesItem(
+            id: json['id'] as String?,
+            name: json['name'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-  };
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+      };
 }
 
 /// The details for events with this `type`.
@@ -267,28 +325,36 @@ class AuditLogCertificatesDeactivated implements SdkJsonModel {
 
   const AuditLogCertificatesDeactivated({this.certificates});
 
-  AuditLogCertificatesDeactivated Function({
-    List<AuditLogCertificatesDeactivatedCertificatesItem>? certificates
-  }) get copyWith => _copyWith;
+  AuditLogCertificatesDeactivated Function(
+          {List<AuditLogCertificatesDeactivatedCertificatesItem>? certificates})
+      get copyWith => _copyWith;
 
   AuditLogCertificatesDeactivated _copyWith(
-    {Object? certificates = sdkOmittedValue}
-  ) => AuditLogCertificatesDeactivated(
-    certificates: identical(
-      certificates,
-      sdkOmittedValue,
-    ) ? this.certificates : certificates as List<AuditLogCertificatesDeactivatedCertificatesItem>?,
-  );
+          {Object? certificates = sdkOmittedValue}) =>
+      AuditLogCertificatesDeactivated(
+        certificates: identical(
+          certificates,
+          sdkOmittedValue,
+        )
+            ? this.certificates
+            : certificates
+                as List<AuditLogCertificatesDeactivatedCertificatesItem>?,
+      );
 
   factory AuditLogCertificatesDeactivated.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AuditLogCertificatesDeactivated(
-    certificates: (json['certificates'] as List?)?.map(
-      (e) => AuditLogCertificatesDeactivatedCertificatesItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+      sdkKeepRawJson(
+          AuditLogCertificatesDeactivated(
+            certificates: (json['certificates'] as List?)
+                ?.map((e) =>
+                    AuditLogCertificatesDeactivatedCertificatesItem.fromJson(
+                        e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (certificates case final value?) 'certificates': value.map((item) => item.toJson()).toList(),
-  };
+        if (certificates case final value?)
+          'certificates': value.map((item) => item.toJson()).toList(),
+      };
 }

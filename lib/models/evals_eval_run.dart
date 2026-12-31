@@ -8,57 +8,80 @@ part of 'evals_eval.dart';
 class EvalRunResultCounts implements SdkJsonModel {
   /// Total number of executed output items.
   final int total;
+
   /// Number of output items that resulted in an error.
   final int errored;
+
   /// Number of output items that failed to pass the evaluation.
   final int failed;
+
   /// Number of output items that passed the evaluation.
   final int passed;
 
-  const EvalRunResultCounts({required this.total, required this.errored, required this.failed, required this.passed});
+  const EvalRunResultCounts(
+      {required this.total,
+      required this.errored,
+      required this.failed,
+      required this.passed});
 
-  EvalRunResultCounts Function({int total, int errored, int failed, int passed}) get copyWith => _copyWith;
+  EvalRunResultCounts Function({int total, int errored, int failed, int passed})
+      get copyWith => _copyWith;
 
   EvalRunResultCounts _copyWith({
     Object? total = sdkOmittedValue,
     Object? errored = sdkOmittedValue,
     Object? failed = sdkOmittedValue,
     Object? passed = sdkOmittedValue,
-  }) => EvalRunResultCounts(
-    total: identical(total, sdkOmittedValue) ? this.total : total as int,
-    errored: identical(errored, sdkOmittedValue) ? this.errored : errored as int,
-    failed: identical(failed, sdkOmittedValue) ? this.failed : failed as int,
-    passed: identical(passed, sdkOmittedValue) ? this.passed : passed as int,
-  );
+  }) =>
+      EvalRunResultCounts(
+        total: identical(total, sdkOmittedValue) ? this.total : total as int,
+        errored:
+            identical(errored, sdkOmittedValue) ? this.errored : errored as int,
+        failed:
+            identical(failed, sdkOmittedValue) ? this.failed : failed as int,
+        passed:
+            identical(passed, sdkOmittedValue) ? this.passed : passed as int,
+      );
 
-  factory EvalRunResultCounts.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(EvalRunResultCounts(
-    total: sdkRequired<int>((json['total'] as num?)?.toInt(), 'total'),
-    errored: sdkRequired<int>((json['errored'] as num?)?.toInt(), 'errored'),
-    failed: sdkRequired<int>((json['failed'] as num?)?.toInt(), 'failed'),
-    passed: sdkRequired<int>((json['passed'] as num?)?.toInt(), 'passed'),
-  ), json);
+  factory EvalRunResultCounts.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          EvalRunResultCounts(
+            total: sdkRequired<int>((json['total'] as num?)?.toInt(), 'total'),
+            errored:
+                sdkRequired<int>((json['errored'] as num?)?.toInt(), 'errored'),
+            failed:
+                sdkRequired<int>((json['failed'] as num?)?.toInt(), 'failed'),
+            passed:
+                sdkRequired<int>((json['passed'] as num?)?.toInt(), 'passed'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'total': total,
-    'errored': errored,
-    'failed': failed,
-    'passed': passed,
-  };
+        'total': total,
+        'errored': errored,
+        'failed': failed,
+        'passed': passed,
+      };
 }
 
 /// Required object value serialized in the `per_model_usage[]` wire field.
 class EvalRunPerModelUsageItem implements SdkJsonModel {
   /// The name of the model.
   final String modelName;
+
   /// The number of invocations.
   final int invocationCount;
+
   /// The number of prompt tokens used.
   final int promptTokens;
+
   /// The number of completion tokens generated.
   final int completionTokens;
+
   /// The total number of tokens used.
   final int totalTokens;
+
   /// The number of tokens retrieved from cache.
   final int cachedTokens;
 
@@ -87,41 +110,67 @@ class EvalRunPerModelUsageItem implements SdkJsonModel {
     Object? completionTokens = sdkOmittedValue,
     Object? totalTokens = sdkOmittedValue,
     Object? cachedTokens = sdkOmittedValue,
-  }) => EvalRunPerModelUsageItem(
-    modelName: identical(modelName, sdkOmittedValue) ? this.modelName : modelName as String,
-    invocationCount: identical(invocationCount, sdkOmittedValue) ? this.invocationCount : invocationCount as int,
-    promptTokens: identical(promptTokens, sdkOmittedValue) ? this.promptTokens : promptTokens as int,
-    completionTokens: identical(completionTokens, sdkOmittedValue) ? this.completionTokens : completionTokens as int,
-    totalTokens: identical(totalTokens, sdkOmittedValue) ? this.totalTokens : totalTokens as int,
-    cachedTokens: identical(cachedTokens, sdkOmittedValue) ? this.cachedTokens : cachedTokens as int,
-  );
+  }) =>
+      EvalRunPerModelUsageItem(
+        modelName: identical(modelName, sdkOmittedValue)
+            ? this.modelName
+            : modelName as String,
+        invocationCount: identical(invocationCount, sdkOmittedValue)
+            ? this.invocationCount
+            : invocationCount as int,
+        promptTokens: identical(promptTokens, sdkOmittedValue)
+            ? this.promptTokens
+            : promptTokens as int,
+        completionTokens: identical(completionTokens, sdkOmittedValue)
+            ? this.completionTokens
+            : completionTokens as int,
+        totalTokens: identical(totalTokens, sdkOmittedValue)
+            ? this.totalTokens
+            : totalTokens as int,
+        cachedTokens: identical(cachedTokens, sdkOmittedValue)
+            ? this.cachedTokens
+            : cachedTokens as int,
+      );
 
-  factory EvalRunPerModelUsageItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(EvalRunPerModelUsageItem(
-    modelName: sdkRequired<String>(json['model_name'] as String?, 'model_name'),
-    invocationCount: sdkRequired<int>((json['invocation_count'] as num?)?.toInt(), 'invocation_count'),
-    promptTokens: sdkRequired<int>((json['prompt_tokens'] as num?)?.toInt(), 'prompt_tokens'),
-    completionTokens: sdkRequired<int>((json['completion_tokens'] as num?)?.toInt(), 'completion_tokens'),
-    totalTokens: sdkRequired<int>((json['total_tokens'] as num?)?.toInt(), 'total_tokens'),
-    cachedTokens: sdkRequired<int>((json['cached_tokens'] as num?)?.toInt(), 'cached_tokens'),
-  ), json);
+  factory EvalRunPerModelUsageItem.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          EvalRunPerModelUsageItem(
+            modelName: sdkRequired<String>(
+                json['model_name'] as String?, 'model_name'),
+            invocationCount: sdkRequired<int>(
+                (json['invocation_count'] as num?)?.toInt(),
+                'invocation_count'),
+            promptTokens: sdkRequired<int>(
+                (json['prompt_tokens'] as num?)?.toInt(), 'prompt_tokens'),
+            completionTokens: sdkRequired<int>(
+                (json['completion_tokens'] as num?)?.toInt(),
+                'completion_tokens'),
+            totalTokens: sdkRequired<int>(
+                (json['total_tokens'] as num?)?.toInt(), 'total_tokens'),
+            cachedTokens: sdkRequired<int>(
+                (json['cached_tokens'] as num?)?.toInt(), 'cached_tokens'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'model_name': modelName,
-    'invocation_count': invocationCount,
-    'prompt_tokens': promptTokens,
-    'completion_tokens': completionTokens,
-    'total_tokens': totalTokens,
-    'cached_tokens': cachedTokens,
-  };
+        'model_name': modelName,
+        'invocation_count': invocationCount,
+        'prompt_tokens': promptTokens,
+        'completion_tokens': completionTokens,
+        'total_tokens': totalTokens,
+        'cached_tokens': cachedTokens,
+      };
 }
 
 /// Required object value serialized in the `per_testing_criteria_results[]` wire field.
 class EvalRunPerTestingCriteriaResultsItem implements SdkJsonModel {
   /// A description of the testing criteria.
   final String testingCriteria;
+
   /// Number of tests passed for this criteria.
   final int passed;
+
   /// Number of tests failed for this criteria.
   final int failed;
 
@@ -141,59 +190,83 @@ class EvalRunPerTestingCriteriaResultsItem implements SdkJsonModel {
     Object? testingCriteria = sdkOmittedValue,
     Object? passed = sdkOmittedValue,
     Object? failed = sdkOmittedValue,
-  }) => EvalRunPerTestingCriteriaResultsItem(
-    testingCriteria: identical(testingCriteria, sdkOmittedValue) ? this.testingCriteria : testingCriteria as String,
-    passed: identical(passed, sdkOmittedValue) ? this.passed : passed as int,
-    failed: identical(failed, sdkOmittedValue) ? this.failed : failed as int,
-  );
+  }) =>
+      EvalRunPerTestingCriteriaResultsItem(
+        testingCriteria: identical(testingCriteria, sdkOmittedValue)
+            ? this.testingCriteria
+            : testingCriteria as String,
+        passed:
+            identical(passed, sdkOmittedValue) ? this.passed : passed as int,
+        failed:
+            identical(failed, sdkOmittedValue) ? this.failed : failed as int,
+      );
 
-  factory EvalRunPerTestingCriteriaResultsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(EvalRunPerTestingCriteriaResultsItem(
-    testingCriteria: sdkRequired<String>(json['testing_criteria'] as String?, 'testing_criteria'),
-    passed: sdkRequired<int>((json['passed'] as num?)?.toInt(), 'passed'),
-    failed: sdkRequired<int>((json['failed'] as num?)?.toInt(), 'failed'),
-  ), json);
+  factory EvalRunPerTestingCriteriaResultsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          EvalRunPerTestingCriteriaResultsItem(
+            testingCriteria: sdkRequired<String>(
+                json['testing_criteria'] as String?, 'testing_criteria'),
+            passed:
+                sdkRequired<int>((json['passed'] as num?)?.toInt(), 'passed'),
+            failed:
+                sdkRequired<int>((json['failed'] as num?)?.toInt(), 'failed'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'testing_criteria': testingCriteria,
-    'passed': passed,
-    'failed': failed,
-  };
+        'testing_criteria': testingCriteria,
+        'passed': passed,
+        'failed': failed,
+      };
 }
 
 /// A schema representing an evaluation run.
 class EvalRun implements SdkJsonModel {
   /// The type of the object. Always "eval.run".
   final EvalRunObject object;
+
   /// Unique identifier for the evaluation run.
   final String id;
+
   /// The identifier of the associated evaluation.
   final String evalId;
+
   /// The status of the evaluation run.
   final String status;
+
   /// The model that is evaluated, if applicable.
   final String? model;
+
   /// The name of the evaluation run.
   final String? name;
+
   /// Unix timestamp (in seconds) when the evaluation run was created.
   final int createdAt;
+
   /// The URL to the rendered evaluation run report on the UI dashboard.
   final String reportUrl;
+
   /// Counters summarizing the outcomes of the evaluation run.
   final EvalRunResultCounts resultCounts;
+
   /// Usage statistics for each model during the evaluation run.
   final List<EvalRunPerModelUsageItem>? perModelUsage;
+
   /// Results per testing criteria applied during the evaluation run.
   final List<EvalRunPerTestingCriteriaResultsItem>? perTestingCriteriaResults;
+
   /// Information about the run's data source.
   final EvalRunDataSource dataSource;
+
   /// Set of 16 key-value pairs that can be attached to an object. This can be
   /// useful for storing additional information about the object in a structured
   /// format, and querying for objects via API or the dashboard.
   /// Keys are strings with a maximum length of 64 characters. Values are strings
   /// with a maximum length of 512 characters.
   final Map<String, dynamic>? metadata;
+
   /// Required API value serialized in the `error` wire field.
   final EvalApiError? error;
 
@@ -246,76 +319,116 @@ class EvalRun implements SdkJsonModel {
     Object? dataSource = sdkOmittedValue,
     Object? metadata = sdkOmittedValue,
     Object? error = sdkOmittedValue,
-  }) => EvalRun(
-    object: identical(object, sdkOmittedValue) ? this.object : object as EvalRunObject,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    evalId: identical(evalId, sdkOmittedValue) ? this.evalId : evalId as String,
-    status: identical(status, sdkOmittedValue) ? this.status : status as String,
-    model: identical(model, sdkOmittedValue) ? this.model : model as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int,
-    reportUrl: identical(reportUrl, sdkOmittedValue) ? this.reportUrl : reportUrl as String,
-    resultCounts: identical(resultCounts, sdkOmittedValue) ? this.resultCounts : resultCounts as EvalRunResultCounts,
-    perModelUsage: identical(
-      perModelUsage,
-      sdkOmittedValue,
-    ) ? this.perModelUsage : perModelUsage as List<EvalRunPerModelUsageItem>?,
-    perTestingCriteriaResults: identical(
-      perTestingCriteriaResults,
-      sdkOmittedValue,
-    ) ? this.perTestingCriteriaResults : perTestingCriteriaResults as List<EvalRunPerTestingCriteriaResultsItem>?,
-    dataSource: identical(dataSource, sdkOmittedValue) ? this.dataSource : dataSource as EvalRunDataSource,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as Map<String, dynamic>?,
-    error: identical(error, sdkOmittedValue) ? this.error : error as EvalApiError?,
-  );
+  }) =>
+      EvalRun(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as EvalRunObject,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        evalId:
+            identical(evalId, sdkOmittedValue) ? this.evalId : evalId as String,
+        status:
+            identical(status, sdkOmittedValue) ? this.status : status as String,
+        model:
+            identical(model, sdkOmittedValue) ? this.model : model as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int,
+        reportUrl: identical(reportUrl, sdkOmittedValue)
+            ? this.reportUrl
+            : reportUrl as String,
+        resultCounts: identical(resultCounts, sdkOmittedValue)
+            ? this.resultCounts
+            : resultCounts as EvalRunResultCounts,
+        perModelUsage: identical(
+          perModelUsage,
+          sdkOmittedValue,
+        )
+            ? this.perModelUsage
+            : perModelUsage as List<EvalRunPerModelUsageItem>?,
+        perTestingCriteriaResults: identical(
+          perTestingCriteriaResults,
+          sdkOmittedValue,
+        )
+            ? this.perTestingCriteriaResults
+            : perTestingCriteriaResults
+                as List<EvalRunPerTestingCriteriaResultsItem>?,
+        dataSource: identical(dataSource, sdkOmittedValue)
+            ? this.dataSource
+            : dataSource as EvalRunDataSource,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as Map<String, dynamic>?,
+        error: identical(error, sdkOmittedValue)
+            ? this.error
+            : error as EvalApiError?,
+      );
 
-  factory EvalRun.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(EvalRun(
-    object: sdkRequired<EvalRunObject>(
-      json['object'] != null ? EvalRunObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    evalId: sdkRequired<String>(json['eval_id'] as String?, 'eval_id'),
-    status: sdkRequired<String>(json['status'] as String?, 'status'),
-    model: json['model'] as String?,
-    name: json['name'] as String?,
-    createdAt: sdkRequired<int>((json['created_at'] as num?)?.toInt(), 'created_at'),
-    reportUrl: sdkRequired<String>(json['report_url'] as String?, 'report_url'),
-    resultCounts: sdkRequired<EvalRunResultCounts>(
-      json['result_counts'] != null ? EvalRunResultCounts.fromJson(
-        json['result_counts'] as Map<String, dynamic>
-      ) : null,
-      'result_counts',
-    ),
-    perModelUsage: (json['per_model_usage'] as List?)?.map(
-      (e) => EvalRunPerModelUsageItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    perTestingCriteriaResults: (json['per_testing_criteria_results'] as List?)?.map(
-      (e) => EvalRunPerTestingCriteriaResultsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    dataSource: sdkRequired<EvalRunDataSource>(
-      json['data_source'] != null ? EvalRunDataSource.fromJson(json['data_source']) : null,
-      'data_source',
-    ),
-    metadata: json['metadata'] == null ? null : json['metadata'] as Map<String, dynamic>,
-    error: json['error'] != null ? EvalApiError.fromJson(json['error'] as Map<String, dynamic>) : null,
-  ), json);
+  factory EvalRun.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      EvalRun(
+        object: sdkRequired<EvalRunObject>(
+          json['object'] != null
+              ? EvalRunObject.fromJson(json['object'] as String)
+              : null,
+          'object',
+        ),
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        evalId: sdkRequired<String>(json['eval_id'] as String?, 'eval_id'),
+        status: sdkRequired<String>(json['status'] as String?, 'status'),
+        model: json['model'] as String?,
+        name: json['name'] as String?,
+        createdAt: sdkRequired<int>(
+            (json['created_at'] as num?)?.toInt(), 'created_at'),
+        reportUrl:
+            sdkRequired<String>(json['report_url'] as String?, 'report_url'),
+        resultCounts: sdkRequired<EvalRunResultCounts>(
+          json['result_counts'] != null
+              ? EvalRunResultCounts.fromJson(
+                  json['result_counts'] as Map<String, dynamic>)
+              : null,
+          'result_counts',
+        ),
+        perModelUsage: (json['per_model_usage'] as List?)
+            ?.map((e) =>
+                EvalRunPerModelUsageItem.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        perTestingCriteriaResults:
+            (json['per_testing_criteria_results'] as List?)
+                ?.map((e) => EvalRunPerTestingCriteriaResultsItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+        dataSource: sdkRequired<EvalRunDataSource>(
+          json['data_source'] != null
+              ? EvalRunDataSource.fromJson(json['data_source'])
+              : null,
+          'data_source',
+        ),
+        metadata: json['metadata'] == null
+            ? null
+            : json['metadata'] as Map<String, dynamic>,
+        error: json['error'] != null
+            ? EvalApiError.fromJson(json['error'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'id': id,
-    'eval_id': evalId,
-    'status': status,
-    'model': model,
-    'name': name,
-    'created_at': createdAt,
-    'report_url': reportUrl,
-    'result_counts': resultCounts.toJson(),
-    'per_model_usage': perModelUsage?.map((item) => item.toJson()).toList(),
-    'per_testing_criteria_results': perTestingCriteriaResults?.map((item) => item.toJson()).toList(),
-    'data_source': dataSource.toJson(),
-    'metadata': metadata,
-    'error': error?.toJson(),
-  };
+        'object': object.toJson(),
+        'id': id,
+        'eval_id': evalId,
+        'status': status,
+        'model': model,
+        'name': name,
+        'created_at': createdAt,
+        'report_url': reportUrl,
+        'result_counts': resultCounts.toJson(),
+        'per_model_usage': perModelUsage?.map((item) => item.toJson()).toList(),
+        'per_testing_criteria_results':
+            perTestingCriteriaResults?.map((item) => item.toJson()).toList(),
+        'data_source': dataSource.toJson(),
+        'metadata': metadata,
+        'error': error?.toJson(),
+      };
 }

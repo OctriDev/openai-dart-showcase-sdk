@@ -8,12 +8,15 @@ part of 'agents_hosted.dart';
 class HostedEnvironmentFileParamInline implements SdkJsonModel {
   /// The type of the object. Always `inline`.
   final HostedEnvironmentFileParamInlineType type;
+
   /// The standard-base64-encoded file contents.
   final String data;
+
   /// The absolute destination path inside `/workspace`.
   final String path;
 
-  const HostedEnvironmentFileParamInline({required this.type, required this.data, required this.path});
+  const HostedEnvironmentFileParamInline(
+      {required this.type, required this.data, required this.path});
 
   HostedEnvironmentFileParamInline Function({
     HostedEnvironmentFileParamInlineType type,
@@ -25,26 +28,35 @@ class HostedEnvironmentFileParamInline implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? data = sdkOmittedValue,
     Object? path = sdkOmittedValue,
-  }) => HostedEnvironmentFileParamInline(
-    type: identical(type, sdkOmittedValue) ? this.type : type as HostedEnvironmentFileParamInlineType,
-    data: identical(data, sdkOmittedValue) ? this.data : data as String,
-    path: identical(path, sdkOmittedValue) ? this.path : path as String,
-  );
+  }) =>
+      HostedEnvironmentFileParamInline(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as HostedEnvironmentFileParamInlineType,
+        data: identical(data, sdkOmittedValue) ? this.data : data as String,
+        path: identical(path, sdkOmittedValue) ? this.path : path as String,
+      );
 
-  factory HostedEnvironmentFileParamInline.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(HostedEnvironmentFileParamInline(
-    type: sdkRequired<HostedEnvironmentFileParamInlineType>(
-      json['type'] != null ? HostedEnvironmentFileParamInlineType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    data: sdkRequired<String>(json['data'] as String?, 'data'),
-    path: sdkRequired<String>(json['path'] as String?, 'path'),
-  ), json);
+  factory HostedEnvironmentFileParamInline.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          HostedEnvironmentFileParamInline(
+            type: sdkRequired<HostedEnvironmentFileParamInlineType>(
+              json['type'] != null
+                  ? HostedEnvironmentFileParamInlineType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            data: sdkRequired<String>(json['data'] as String?, 'data'),
+            path: sdkRequired<String>(json['path'] as String?, 'path'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'data': data,
-    'path': path,
-  };
+        'type': type.toJson(),
+        'data': data,
+        'path': path,
+      };
 }

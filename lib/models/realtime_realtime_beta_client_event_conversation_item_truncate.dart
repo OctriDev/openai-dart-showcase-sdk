@@ -16,13 +16,17 @@ part of 'realtime_realtime_beta_client.dart';
 class RealtimeBetaClientEventConversationItemTruncate implements SdkJsonModel {
   /// Optional client-generated ID used to identify this event.
   final String? eventId;
+
   /// The event type, must be `conversation.item.truncate`.
   final RealtimeBetaClientEventConversationItemTruncateType type;
+
   /// The ID of the assistant message item to truncate. Only assistant message
   /// items can be truncated.
   final String itemId;
+
   /// The index of the content part to truncate. Set this to 0.
   final int contentIndex;
+
   /// Inclusive duration up to which audio is truncated, in milliseconds. If
   /// the audio_end_ms is greater than the actual audio duration, the server
   /// will respond with an error.
@@ -50,34 +54,51 @@ class RealtimeBetaClientEventConversationItemTruncate implements SdkJsonModel {
     Object? itemId = sdkOmittedValue,
     Object? contentIndex = sdkOmittedValue,
     Object? audioEndMs = sdkOmittedValue,
-  }) => RealtimeBetaClientEventConversationItemTruncate(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RealtimeBetaClientEventConversationItemTruncateType,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    contentIndex: identical(contentIndex, sdkOmittedValue) ? this.contentIndex : contentIndex as int,
-    audioEndMs: identical(audioEndMs, sdkOmittedValue) ? this.audioEndMs : audioEndMs as int,
-  );
+  }) =>
+      RealtimeBetaClientEventConversationItemTruncate(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RealtimeBetaClientEventConversationItemTruncateType,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        contentIndex: identical(contentIndex, sdkOmittedValue)
+            ? this.contentIndex
+            : contentIndex as int,
+        audioEndMs: identical(audioEndMs, sdkOmittedValue)
+            ? this.audioEndMs
+            : audioEndMs as int,
+      );
 
-  factory RealtimeBetaClientEventConversationItemTruncate.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeBetaClientEventConversationItemTruncate(
-    eventId: json['event_id'] as String?,
-    type: sdkRequired<RealtimeBetaClientEventConversationItemTruncateType>(
-      json['type'] != null
-        ? RealtimeBetaClientEventConversationItemTruncateType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    contentIndex: sdkRequired<int>((json['content_index'] as num?)?.toInt(), 'content_index'),
-    audioEndMs: sdkRequired<int>((json['audio_end_ms'] as num?)?.toInt(), 'audio_end_ms'),
-  ), json);
+  factory RealtimeBetaClientEventConversationItemTruncate.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeBetaClientEventConversationItemTruncate(
+            eventId: json['event_id'] as String?,
+            type: sdkRequired<
+                RealtimeBetaClientEventConversationItemTruncateType>(
+              json['type'] != null
+                  ? RealtimeBetaClientEventConversationItemTruncateType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            contentIndex: sdkRequired<int>(
+                (json['content_index'] as num?)?.toInt(), 'content_index'),
+            audioEndMs: sdkRequired<int>(
+                (json['audio_end_ms'] as num?)?.toInt(), 'audio_end_ms'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (eventId case final value?) 'event_id': value,
-    'type': type.toJson(),
-    'item_id': itemId,
-    'content_index': contentIndex,
-    'audio_end_ms': audioEndMs,
-  };
+        if (eventId case final value?) 'event_id': value,
+        'type': type.toJson(),
+        'item_id': itemId,
+        'content_index': contentIndex,
+        'audio_end_ms': audioEndMs,
+      };
 }

@@ -10,34 +10,57 @@ sealed class InputItem extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = EasyInputMessage.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return InputItemEasyMessage(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return InputItemEasyMessage(value);
+        }
       } catch (_) {}
       try {
         final value = CompactionTriggerItemParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return InputItemCompactionTriggerParam(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return InputItemCompactionTriggerParam(value);
+        }
       } catch (_) {}
       try {
         final value = ItemReferenceParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return InputItemReferenceParam(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return InputItemReferenceParam(value);
+        }
       } catch (_) {}
       try {
         final value = ProgramItemParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return InputItemProgramParam(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return InputItemProgramParam(value);
+        }
       } catch (_) {}
       try {
         final value = ProgramOutputItemParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return InputItemProgramOutputParam(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return InputItemProgramOutputParam(value);
+        }
       } catch (_) {}
     }
-    try { return InputItemEasyMessage(EasyInputMessage.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return InputItemItem(Item.fromJson(json)); } catch (_) {}
     try {
-      return InputItemCompactionTriggerParam(CompactionTriggerItemParam.fromJson(json as Map<String, dynamic>));
+      return InputItemEasyMessage(
+          EasyInputMessage.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    try { return InputItemReferenceParam(ItemReferenceParam.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return InputItemProgramParam(ProgramItemParam.fromJson(json as Map<String, dynamic>)); } catch (_) {}
     try {
-      return InputItemProgramOutputParam(ProgramOutputItemParam.fromJson(json as Map<String, dynamic>));
+      return InputItemItem(Item.fromJson(json));
+    } catch (_) {}
+    try {
+      return InputItemCompactionTriggerParam(
+          CompactionTriggerItemParam.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return InputItemReferenceParam(
+          ItemReferenceParam.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return InputItemProgramParam(
+          ProgramItemParam.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return InputItemProgramOutputParam(
+          ProgramOutputItemParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     throw FormatException("No variant matched for InputItem");
   }
@@ -46,35 +69,41 @@ sealed class InputItem extends SdkUnion {
 final class InputItemEasyMessage extends InputItem {
   final EasyInputMessage value;
   const InputItemEasyMessage(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class InputItemItem extends InputItem {
   final Item value;
   const InputItemItem(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class InputItemCompactionTriggerParam extends InputItem {
   final CompactionTriggerItemParam value;
   const InputItemCompactionTriggerParam(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class InputItemReferenceParam extends InputItem {
   final ItemReferenceParam value;
   const InputItemReferenceParam(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class InputItemProgramParam extends InputItem {
   final ProgramItemParam value;
   const InputItemProgramParam(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class InputItemProgramOutputParam extends InputItem {
   final ProgramOutputItemParam value;
   const InputItemProgramOutputParam(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

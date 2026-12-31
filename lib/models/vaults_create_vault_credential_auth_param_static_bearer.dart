@@ -8,8 +8,10 @@ part of 'vaults_create.dart';
 class CreateVaultCredentialAuthParamStaticBearer implements SdkJsonModel {
   /// The type of the object. Always `static_bearer`.
   final CreateVaultCredentialAuthParamStaticBearerType type;
+
   /// The HTTPS MCP server URL authorized by this credential.
   final String mcpServerUrl;
+
   /// The bearer token to store. This secret is never returned in credential resources.
   final String token;
 
@@ -29,26 +31,38 @@ class CreateVaultCredentialAuthParamStaticBearer implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? mcpServerUrl = sdkOmittedValue,
     Object? token = sdkOmittedValue,
-  }) => CreateVaultCredentialAuthParamStaticBearer(
-    type: identical(type, sdkOmittedValue) ? this.type : type as CreateVaultCredentialAuthParamStaticBearerType,
-    mcpServerUrl: identical(mcpServerUrl, sdkOmittedValue) ? this.mcpServerUrl : mcpServerUrl as String,
-    token: identical(token, sdkOmittedValue) ? this.token : token as String,
-  );
+  }) =>
+      CreateVaultCredentialAuthParamStaticBearer(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as CreateVaultCredentialAuthParamStaticBearerType,
+        mcpServerUrl: identical(mcpServerUrl, sdkOmittedValue)
+            ? this.mcpServerUrl
+            : mcpServerUrl as String,
+        token: identical(token, sdkOmittedValue) ? this.token : token as String,
+      );
 
-  factory CreateVaultCredentialAuthParamStaticBearer.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateVaultCredentialAuthParamStaticBearer(
-    type: sdkRequired<CreateVaultCredentialAuthParamStaticBearerType>(
-      json['type'] != null ? CreateVaultCredentialAuthParamStaticBearerType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    mcpServerUrl: sdkRequired<String>(json['mcp_server_url'] as String?, 'mcp_server_url'),
-    token: sdkRequired<String>(json['token'] as String?, 'token'),
-  ), json);
+  factory CreateVaultCredentialAuthParamStaticBearer.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateVaultCredentialAuthParamStaticBearer(
+            type: sdkRequired<CreateVaultCredentialAuthParamStaticBearerType>(
+              json['type'] != null
+                  ? CreateVaultCredentialAuthParamStaticBearerType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            mcpServerUrl: sdkRequired<String>(
+                json['mcp_server_url'] as String?, 'mcp_server_url'),
+            token: sdkRequired<String>(json['token'] as String?, 'token'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'mcp_server_url': mcpServerUrl,
-    'token': token,
-  };
+        'type': type.toJson(),
+        'mcp_server_url': mcpServerUrl,
+        'token': token,
+      };
 }

@@ -8,15 +8,18 @@ part of 'realtime_realtime_translation.dart';
 /// a client secret will no longer be valid for creating sessions. The session itself may
 /// continue after that time once started. A secret can be used to create multiple sessions
 /// until it expires.
-class RealtimeTranslationClientSecretCreateRequestExpiresAfter implements SdkJsonModel {
+class RealtimeTranslationClientSecretCreateRequestExpiresAfter
+    implements SdkJsonModel {
   /// The anchor point for the client secret expiration, meaning that `seconds` will be added to the `created_at` time
   /// of the client secret to produce an expiration timestamp. Only `created_at` is currently supported.
   final RealtimeTranslationClientSecretCreateRequestExpiresAfterAnchor? anchor;
+
   /// The number of seconds from the anchor point to the expiration. Select a value between `10` and `7200` (2 hours).
   /// This default to 600 seconds (10 minutes) if not specified.
   final int? seconds;
 
-  const RealtimeTranslationClientSecretCreateRequestExpiresAfter({this.anchor, this.seconds});
+  const RealtimeTranslationClientSecretCreateRequestExpiresAfter(
+      {this.anchor, this.seconds});
 
   RealtimeTranslationClientSecretCreateRequestExpiresAfter Function({
     RealtimeTranslationClientSecretCreateRequestExpiresAfterAnchor? anchor,
@@ -26,27 +29,37 @@ class RealtimeTranslationClientSecretCreateRequestExpiresAfter implements SdkJso
   RealtimeTranslationClientSecretCreateRequestExpiresAfter _copyWith({
     Object? anchor = sdkOmittedValue,
     Object? seconds = sdkOmittedValue,
-  }) => RealtimeTranslationClientSecretCreateRequestExpiresAfter(
-    anchor: identical(
-      anchor,
-      sdkOmittedValue,
-    ) ? this.anchor : anchor as RealtimeTranslationClientSecretCreateRequestExpiresAfterAnchor?,
-    seconds: identical(seconds, sdkOmittedValue) ? this.seconds : seconds as int?,
-  );
+  }) =>
+      RealtimeTranslationClientSecretCreateRequestExpiresAfter(
+        anchor: identical(
+          anchor,
+          sdkOmittedValue,
+        )
+            ? this.anchor
+            : anchor
+                as RealtimeTranslationClientSecretCreateRequestExpiresAfterAnchor?,
+        seconds: identical(seconds, sdkOmittedValue)
+            ? this.seconds
+            : seconds as int?,
+      );
 
-  factory RealtimeTranslationClientSecretCreateRequestExpiresAfter.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeTranslationClientSecretCreateRequestExpiresAfter(
-    anchor: json['anchor'] != null
-      ? RealtimeTranslationClientSecretCreateRequestExpiresAfterAnchor.fromJson(json['anchor'] as String)
-      : null,
-    seconds: (json['seconds'] as num?)?.toInt(),
-  ), json);
+  factory RealtimeTranslationClientSecretCreateRequestExpiresAfter.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeTranslationClientSecretCreateRequestExpiresAfter(
+            anchor: json['anchor'] != null
+                ? RealtimeTranslationClientSecretCreateRequestExpiresAfterAnchor
+                    .fromJson(json['anchor'] as String)
+                : null,
+            seconds: (json['seconds'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (anchor case final value?) 'anchor': value.toJson(),
-    if (seconds case final value?) 'seconds': value,
-  };
+        if (anchor case final value?) 'anchor': value.toJson(),
+        if (seconds case final value?) 'seconds': value,
+      };
 }
 
 /// Create a translation session and client secret for the Realtime API.
@@ -56,11 +69,13 @@ class RealtimeTranslationClientSecretCreateRequest implements SdkJsonModel {
   /// continue after that time once started. A secret can be used to create multiple sessions
   /// until it expires.
   final RealtimeTranslationClientSecretCreateRequestExpiresAfter? expiresAfter;
+
   /// Realtime translation session configuration. Translation sessions stream source
   /// audio in and translated audio plus transcript deltas out continuously.
   final RealtimeTranslationSessionCreateRequest session;
 
-  const RealtimeTranslationClientSecretCreateRequest({this.expiresAfter, required this.session});
+  const RealtimeTranslationClientSecretCreateRequest(
+      {this.expiresAfter, required this.session});
 
   RealtimeTranslationClientSecretCreateRequest Function({
     RealtimeTranslationClientSecretCreateRequestExpiresAfter? expiresAfter,
@@ -70,30 +85,41 @@ class RealtimeTranslationClientSecretCreateRequest implements SdkJsonModel {
   RealtimeTranslationClientSecretCreateRequest _copyWith({
     Object? expiresAfter = sdkOmittedValue,
     Object? session = sdkOmittedValue,
-  }) => RealtimeTranslationClientSecretCreateRequest(
-    expiresAfter: identical(
-      expiresAfter,
-      sdkOmittedValue,
-    ) ? this.expiresAfter : expiresAfter as RealtimeTranslationClientSecretCreateRequestExpiresAfter?,
-    session: identical(session, sdkOmittedValue) ? this.session : session as RealtimeTranslationSessionCreateRequest,
-  );
+  }) =>
+      RealtimeTranslationClientSecretCreateRequest(
+        expiresAfter: identical(
+          expiresAfter,
+          sdkOmittedValue,
+        )
+            ? this.expiresAfter
+            : expiresAfter
+                as RealtimeTranslationClientSecretCreateRequestExpiresAfter?,
+        session: identical(session, sdkOmittedValue)
+            ? this.session
+            : session as RealtimeTranslationSessionCreateRequest,
+      );
 
-  factory RealtimeTranslationClientSecretCreateRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeTranslationClientSecretCreateRequest(
-    expiresAfter: json['expires_after'] != null ? RealtimeTranslationClientSecretCreateRequestExpiresAfter.fromJson(
-      json['expires_after'] as Map<String, dynamic>
-    ) : null,
-    session: sdkRequired<RealtimeTranslationSessionCreateRequest>(
-      json['session'] != null
-        ? RealtimeTranslationSessionCreateRequest.fromJson(json['session'] as Map<String, dynamic>)
-        : null,
-      'session',
-    ),
-  ), json);
+  factory RealtimeTranslationClientSecretCreateRequest.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeTranslationClientSecretCreateRequest(
+            expiresAfter: json['expires_after'] != null
+                ? RealtimeTranslationClientSecretCreateRequestExpiresAfter
+                    .fromJson(json['expires_after'] as Map<String, dynamic>)
+                : null,
+            session: sdkRequired<RealtimeTranslationSessionCreateRequest>(
+              json['session'] != null
+                  ? RealtimeTranslationSessionCreateRequest.fromJson(
+                      json['session'] as Map<String, dynamic>)
+                  : null,
+              'session',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (expiresAfter case final value?) 'expires_after': value.toJson(),
-    'session': session.toJson(),
-  };
+        if (expiresAfter case final value?) 'expires_after': value.toJson(),
+        'session': session.toJson(),
+      };
 }

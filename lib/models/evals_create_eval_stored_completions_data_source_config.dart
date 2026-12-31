@@ -8,10 +8,12 @@ part of 'evals_create.dart';
 class CreateEvalStoredCompletionsDataSourceConfig implements SdkJsonModel {
   /// The type of data source. Always `stored_completions`.
   final CreateEvalStoredCompletionsDataSourceConfigType type;
+
   /// Metadata filters for the stored completions data source.
   final Map<String, Object?>? metadata;
 
-  const CreateEvalStoredCompletionsDataSourceConfig({required this.type, this.metadata});
+  const CreateEvalStoredCompletionsDataSourceConfig(
+      {required this.type, this.metadata});
 
   CreateEvalStoredCompletionsDataSourceConfig Function({
     CreateEvalStoredCompletionsDataSourceConfigType type,
@@ -21,25 +23,37 @@ class CreateEvalStoredCompletionsDataSourceConfig implements SdkJsonModel {
   CreateEvalStoredCompletionsDataSourceConfig _copyWith({
     Object? type = sdkOmittedValue,
     Object? metadata = sdkOmittedValue,
-  }) => CreateEvalStoredCompletionsDataSourceConfig(
-    type: identical(type, sdkOmittedValue) ? this.type : type as CreateEvalStoredCompletionsDataSourceConfigType,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as Map<String, Object?>?,
-  );
+  }) =>
+      CreateEvalStoredCompletionsDataSourceConfig(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as CreateEvalStoredCompletionsDataSourceConfigType,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as Map<String, Object?>?,
+      );
 
-  factory CreateEvalStoredCompletionsDataSourceConfig.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateEvalStoredCompletionsDataSourceConfig(
-    type: sdkRequired<CreateEvalStoredCompletionsDataSourceConfigType>(
-      json['type'] != null ? CreateEvalStoredCompletionsDataSourceConfigType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    metadata: json['metadata'] == null
-      ? null
-      : Map<String, dynamic>.from(json['metadata'] as Map).map((key, value) => MapEntry(key, value)),
-  ), json);
+  factory CreateEvalStoredCompletionsDataSourceConfig.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateEvalStoredCompletionsDataSourceConfig(
+            type: sdkRequired<CreateEvalStoredCompletionsDataSourceConfigType>(
+              json['type'] != null
+                  ? CreateEvalStoredCompletionsDataSourceConfigType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            metadata: json['metadata'] == null
+                ? null
+                : Map<String, dynamic>.from(json['metadata'] as Map)
+                    .map((key, value) => MapEntry(key, value)),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (metadata case final value?) 'metadata': value,
-  };
+        'type': type.toJson(),
+        if (metadata case final value?) 'metadata': value,
+      };
 }

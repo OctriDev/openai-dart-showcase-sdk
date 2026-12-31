@@ -5,7 +5,6 @@ part of 'roles.dart';
 
 // roles domain models
 final class ListRolesOrder {
-
   final String value;
 
   const ListRolesOrder._(this.value);
@@ -17,43 +16,52 @@ final class ListRolesOrder {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ListRolesOrder && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ListRolesOrder && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class ListRolesProjectRolesOrder {
-
   final String value;
 
   const ListRolesProjectRolesOrder._(this.value);
 
-  factory ListRolesProjectRolesOrder.fromJson(String value) => ListRolesProjectRolesOrder._(value);
+  factory ListRolesProjectRolesOrder.fromJson(String value) =>
+      ListRolesProjectRolesOrder._(value);
 
   static const asc = ListRolesProjectRolesOrder._('asc');
   static const desc = ListRolesProjectRolesOrder._('desc');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ListRolesProjectRolesOrder && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ListRolesProjectRolesOrder && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Request payload for creating a custom role.
 class PublicCreateOrganizationRoleBody implements SdkJsonModel {
   /// Unique name for the role.
   final String roleName;
+
   /// Permissions to grant to the role.
   final List<String> permissions;
+
   /// Optional description of the role.
   final String? description;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -74,44 +82,62 @@ class PublicCreateOrganizationRoleBody implements SdkJsonModel {
     Object? roleName = sdkOmittedValue,
     Object? permissions = sdkOmittedValue,
     Object? description = sdkOmittedValue,
-  }) => PublicCreateOrganizationRoleBody(
-    roleName: identical(roleName, sdkOmittedValue) ? this.roleName : roleName as String,
-    permissions: identical(permissions, sdkOmittedValue) ? this.permissions : permissions as List<String>,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    clear: clear,
-  );
+  }) =>
+      PublicCreateOrganizationRoleBody(
+        roleName: identical(roleName, sdkOmittedValue)
+            ? this.roleName
+            : roleName as String,
+        permissions: identical(permissions, sdkOmittedValue)
+            ? this.permissions
+            : permissions as List<String>,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        clear: clear,
+      );
 
-  factory PublicCreateOrganizationRoleBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PublicCreateOrganizationRoleBody(
-    roleName: sdkRequired<String>(json['role_name'] as String?, 'role_name'),
-    permissions: sdkRequired<List<String>>(
-      (json['permissions'] as List?)?.map((e) => e as String).toList(),
-      'permissions',
-    ),
-    description: json['description'] as String?,
-  ), json);
+  factory PublicCreateOrganizationRoleBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PublicCreateOrganizationRoleBody(
+            roleName:
+                sdkRequired<String>(json['role_name'] as String?, 'role_name'),
+            permissions: sdkRequired<List<String>>(
+              (json['permissions'] as List?)?.map((e) => e as String).toList(),
+              'permissions',
+            ),
+            description: json['description'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'description'}),
-    'role_name': roleName,
-    'permissions': permissions,
-    if (description case final value?) 'description': value,
-  };
+        ...sdkClearedFields(clear, const {'description'}),
+        'role_name': roleName,
+        'permissions': permissions,
+        if (description case final value?) 'description': value,
+      };
 }
 
 /// Paginated list of roles available on an organization or project.
 class PublicRoleListResource implements SdkJsonModel {
   /// Always `list`.
   final PublicRoleListResourceObject object;
+
   /// Roles returned in the current page.
   final List<Role> data;
+
   /// Whether more roles are available when paginating.
   final bool hasMore;
+
   /// Cursor to fetch the next page of results, or `null` when there are no additional roles.
   final String? next;
 
-  const PublicRoleListResource({required this.object, required this.data, required this.hasMore, required this.next});
+  const PublicRoleListResource(
+      {required this.object,
+      required this.data,
+      required this.hasMore,
+      required this.next});
 
   PublicRoleListResource Function({
     PublicRoleListResourceObject object,
@@ -125,47 +151,67 @@ class PublicRoleListResource implements SdkJsonModel {
     Object? data = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
     Object? next = sdkOmittedValue,
-  }) => PublicRoleListResource(
-    object: identical(object, sdkOmittedValue) ? this.object : object as PublicRoleListResourceObject,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<Role>,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool,
-    next: identical(next, sdkOmittedValue) ? this.next : next as String?,
-  );
+  }) =>
+      PublicRoleListResource(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as PublicRoleListResourceObject,
+        data: identical(data, sdkOmittedValue) ? this.data : data as List<Role>,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool,
+        next: identical(next, sdkOmittedValue) ? this.next : next as String?,
+      );
 
-  factory PublicRoleListResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PublicRoleListResource(
-    object: sdkRequired<PublicRoleListResourceObject>(
-      json['object'] != null ? PublicRoleListResourceObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    data: sdkRequired<List<Role>>(
-      (json['data'] as List?)?.map((e) => Role.fromJson(e as Map<String, dynamic>)).toList(),
-      'data',
-    ),
-    hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
-    next: json['next'] as String?,
-  ), json);
+  factory PublicRoleListResource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PublicRoleListResource(
+            object: sdkRequired<PublicRoleListResourceObject>(
+              json['object'] != null
+                  ? PublicRoleListResourceObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            data: sdkRequired<List<Role>>(
+              (json['data'] as List?)
+                  ?.map((e) => Role.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'data',
+            ),
+            hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
+            next: json['next'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'data': data.map((item) => item.toJson()).toList(),
-    'has_more': hasMore,
-    'next': next,
-  };
+        'object': object.toJson(),
+        'data': data.map((item) => item.toJson()).toList(),
+        'has_more': hasMore,
+        'next': next,
+      };
 }
 
 /// Request payload for updating an existing role.
 class PublicUpdateOrganizationRoleBody implements SdkJsonModel {
   /// Updated set of permissions for the role.
   final List<String>? permissions;
+
   /// New description for the role.
   final String? description;
+
   /// New name for the role.
   final String? roleName;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const PublicUpdateOrganizationRoleBody({this.permissions, this.description, this.roleName, this.clear = const {}});
+  const PublicUpdateOrganizationRoleBody(
+      {this.permissions,
+      this.description,
+      this.roleName,
+      this.clear = const {}});
 
   PublicUpdateOrganizationRoleBody Function({
     List<String>? permissions,
@@ -177,65 +223,94 @@ class PublicUpdateOrganizationRoleBody implements SdkJsonModel {
     Object? permissions = sdkOmittedValue,
     Object? description = sdkOmittedValue,
     Object? roleName = sdkOmittedValue,
-  }) => PublicUpdateOrganizationRoleBody(
-    permissions: identical(permissions, sdkOmittedValue) ? this.permissions : permissions as List<String>?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    roleName: identical(roleName, sdkOmittedValue) ? this.roleName : roleName as String?,
-    clear: clear,
-  );
+  }) =>
+      PublicUpdateOrganizationRoleBody(
+        permissions: identical(permissions, sdkOmittedValue)
+            ? this.permissions
+            : permissions as List<String>?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        roleName: identical(roleName, sdkOmittedValue)
+            ? this.roleName
+            : roleName as String?,
+        clear: clear,
+      );
 
-  factory PublicUpdateOrganizationRoleBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PublicUpdateOrganizationRoleBody(
-    permissions: (json['permissions'] as List?)?.map((e) => e as String).toList(),
-    description: json['description'] as String?,
-    roleName: json['role_name'] as String?,
-  ), json);
+  factory PublicUpdateOrganizationRoleBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PublicUpdateOrganizationRoleBody(
+            permissions: (json['permissions'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            description: json['description'] as String?,
+            roleName: json['role_name'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'permissions', 'description', 'role_name'}),
-    if (permissions case final value?) 'permissions': value,
-    if (description case final value?) 'description': value,
-    if (roleName case final value?) 'role_name': value,
-  };
+        ...sdkClearedFields(
+            clear, const {'permissions', 'description', 'role_name'}),
+        if (permissions case final value?) 'permissions': value,
+        if (description case final value?) 'description': value,
+        if (roleName case final value?) 'role_name': value,
+      };
 }
 
 /// Confirmation payload returned after deleting a role.
 class RoleDeletedResource implements SdkJsonModel {
   /// Always `role.deleted`.
   final RoleDeletedResourceObject object;
+
   /// Identifier of the deleted role.
   final String id;
+
   /// Whether the role was deleted.
   final bool deleted;
 
-  const RoleDeletedResource({required this.object, required this.id, required this.deleted});
+  const RoleDeletedResource(
+      {required this.object, required this.id, required this.deleted});
 
-  RoleDeletedResource Function({RoleDeletedResourceObject object, String id, bool deleted}) get copyWith => _copyWith;
+  RoleDeletedResource Function(
+      {RoleDeletedResourceObject object,
+      String id,
+      bool deleted}) get copyWith => _copyWith;
 
   RoleDeletedResource _copyWith({
     Object? object = sdkOmittedValue,
     Object? id = sdkOmittedValue,
     Object? deleted = sdkOmittedValue,
-  }) => RoleDeletedResource(
-    object: identical(object, sdkOmittedValue) ? this.object : object as RoleDeletedResourceObject,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    deleted: identical(deleted, sdkOmittedValue) ? this.deleted : deleted as bool,
-  );
+  }) =>
+      RoleDeletedResource(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as RoleDeletedResourceObject,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        deleted: identical(deleted, sdkOmittedValue)
+            ? this.deleted
+            : deleted as bool,
+      );
 
-  factory RoleDeletedResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RoleDeletedResource(
-    object: sdkRequired<RoleDeletedResourceObject>(
-      json['object'] != null ? RoleDeletedResourceObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    deleted: sdkRequired<bool>(json['deleted'] as bool?, 'deleted'),
-  ), json);
+  factory RoleDeletedResource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RoleDeletedResource(
+            object: sdkRequired<RoleDeletedResourceObject>(
+              json['object'] != null
+                  ? RoleDeletedResourceObject.fromJson(json['object'] as String)
+                  : null,
+              'object',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            deleted: sdkRequired<bool>(json['deleted'] as bool?, 'deleted'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'id': id,
-    'deleted': deleted,
-  };
+        'object': object.toJson(),
+        'id': id,
+        'deleted': deleted,
+      };
 }

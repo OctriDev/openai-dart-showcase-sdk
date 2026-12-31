@@ -13,16 +13,22 @@ class WorkflowTracingParam implements SdkJsonModel {
 
   WorkflowTracingParam Function({bool? enabled}) get copyWith => _copyWith;
 
-  WorkflowTracingParam _copyWith({Object? enabled = sdkOmittedValue}) => WorkflowTracingParam(
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool?,
-  );
+  WorkflowTracingParam _copyWith({Object? enabled = sdkOmittedValue}) =>
+      WorkflowTracingParam(
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool?,
+      );
 
-  factory WorkflowTracingParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WorkflowTracingParam(
-    enabled: json['enabled'] as bool?,
-  ), json);
+  factory WorkflowTracingParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WorkflowTracingParam(
+            enabled: json['enabled'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (enabled case final value?) 'enabled': value,
-  };
+        if (enabled case final value?) 'enabled': value,
+      };
 }

@@ -10,14 +10,17 @@ enum ToolSearchOutputType {
 
   static ToolSearchOutputType fromJson(String value) {
     switch (value) {
-      case 'tool_search_output': return ToolSearchOutputType.toolSearchOutput;
-      default: throw ArgumentError('Unknown ToolSearchOutputType: $value');
+      case 'tool_search_output':
+        return ToolSearchOutputType.toolSearchOutput;
+      default:
+        throw ArgumentError('Unknown ToolSearchOutputType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ToolSearchOutputType.toolSearchOutput: return 'tool_search_output';
+      case ToolSearchOutputType.toolSearchOutput:
+        return 'tool_search_output';
     }
   }
 
@@ -31,14 +34,18 @@ enum ToolSearchOutputFunctionToolParamType {
 
   static ToolSearchOutputFunctionToolParamType fromJson(String value) {
     switch (value) {
-      case 'function': return ToolSearchOutputFunctionToolParamType.function;
-      default: throw ArgumentError('Unknown ToolSearchOutputFunctionToolParamType: $value');
+      case 'function':
+        return ToolSearchOutputFunctionToolParamType.function;
+      default:
+        throw ArgumentError(
+            'Unknown ToolSearchOutputFunctionToolParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ToolSearchOutputFunctionToolParamType.function: return 'function';
+      case ToolSearchOutputFunctionToolParamType.function:
+        return 'function';
     }
   }
 
@@ -52,14 +59,17 @@ enum ToolSearchOutputItemParamType {
 
   static ToolSearchOutputItemParamType fromJson(String value) {
     switch (value) {
-      case 'tool_search_output': return ToolSearchOutputItemParamType.toolSearchOutput;
-      default: throw ArgumentError('Unknown ToolSearchOutputItemParamType: $value');
+      case 'tool_search_output':
+        return ToolSearchOutputItemParamType.toolSearchOutput;
+      default:
+        throw ArgumentError('Unknown ToolSearchOutputItemParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ToolSearchOutputItemParamType.toolSearchOutput: return 'tool_search_output';
+      case ToolSearchOutputItemParamType.toolSearchOutput:
+        return 'tool_search_output';
     }
   }
 
@@ -73,14 +83,18 @@ enum ToolSearchOutputNamespaceToolParamType {
 
   static ToolSearchOutputNamespaceToolParamType fromJson(String value) {
     switch (value) {
-      case 'namespace': return ToolSearchOutputNamespaceToolParamType.namespace;
-      default: throw ArgumentError('Unknown ToolSearchOutputNamespaceToolParamType: $value');
+      case 'namespace':
+        return ToolSearchOutputNamespaceToolParamType.namespace;
+      default:
+        throw ArgumentError(
+            'Unknown ToolSearchOutputNamespaceToolParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ToolSearchOutputNamespaceToolParamType.namespace: return 'namespace';
+      case ToolSearchOutputNamespaceToolParamType.namespace:
+        return 'namespace';
     }
   }
 
@@ -94,14 +108,17 @@ enum ToolSearchToolParamType {
 
   static ToolSearchToolParamType fromJson(String value) {
     switch (value) {
-      case 'tool_search': return ToolSearchToolParamType.toolSearch;
-      default: throw ArgumentError('Unknown ToolSearchToolParamType: $value');
+      case 'tool_search':
+        return ToolSearchToolParamType.toolSearch;
+      default:
+        throw ArgumentError('Unknown ToolSearchToolParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ToolSearchToolParamType.toolSearch: return 'tool_search';
+      case ToolSearchToolParamType.toolSearch:
+        return 'tool_search';
     }
   }
 
@@ -111,44 +128,51 @@ enum ToolSearchToolParamType {
 
 /// Automatically set chunking parameters based on the audio. Must be set to `"auto"`.
 final class TranscriptionChunkingStrategyAuto {
-
   final String value;
 
   const TranscriptionChunkingStrategyAuto._(this.value);
 
-  factory TranscriptionChunkingStrategyAuto.fromJson(String value) => TranscriptionChunkingStrategyAuto._(value);
+  factory TranscriptionChunkingStrategyAuto.fromJson(String value) =>
+      TranscriptionChunkingStrategyAuto._(value);
 
   static const auto = TranscriptionChunkingStrategyAuto._('auto');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is TranscriptionChunkingStrategyAuto && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is TranscriptionChunkingStrategyAuto && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the segment. Always `transcript.text.segment`.
 final class TranscriptionDiarizedSegmentType {
-
   final String value;
 
   const TranscriptionDiarizedSegmentType._(this.value);
 
-  factory TranscriptionDiarizedSegmentType.fromJson(String value) => TranscriptionDiarizedSegmentType._(value);
+  factory TranscriptionDiarizedSegmentType.fromJson(String value) =>
+      TranscriptionDiarizedSegmentType._(value);
 
-  static const transcriptTextSegment = TranscriptionDiarizedSegmentType._('transcript.text.segment');
+  static const transcriptTextSegment =
+      TranscriptionDiarizedSegmentType._('transcript.text.segment');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is TranscriptionDiarizedSegmentType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is TranscriptionDiarizedSegmentType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the event. Always `transcript.text.delta`.
@@ -157,14 +181,17 @@ enum TranscriptTextDeltaEventType {
 
   static TranscriptTextDeltaEventType fromJson(String value) {
     switch (value) {
-      case 'transcript.text.delta': return TranscriptTextDeltaEventType.transcriptTextDelta;
-      default: throw ArgumentError('Unknown TranscriptTextDeltaEventType: $value');
+      case 'transcript.text.delta':
+        return TranscriptTextDeltaEventType.transcriptTextDelta;
+      default:
+        throw ArgumentError('Unknown TranscriptTextDeltaEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case TranscriptTextDeltaEventType.transcriptTextDelta: return 'transcript.text.delta';
+      case TranscriptTextDeltaEventType.transcriptTextDelta:
+        return 'transcript.text.delta';
     }
   }
 
@@ -178,14 +205,17 @@ enum TranscriptTextDoneEventType {
 
   static TranscriptTextDoneEventType fromJson(String value) {
     switch (value) {
-      case 'transcript.text.done': return TranscriptTextDoneEventType.transcriptTextDone;
-      default: throw ArgumentError('Unknown TranscriptTextDoneEventType: $value');
+      case 'transcript.text.done':
+        return TranscriptTextDoneEventType.transcriptTextDone;
+      default:
+        throw ArgumentError('Unknown TranscriptTextDoneEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case TranscriptTextDoneEventType.transcriptTextDone: return 'transcript.text.done';
+      case TranscriptTextDoneEventType.transcriptTextDone:
+        return 'transcript.text.done';
     }
   }
 
@@ -199,14 +229,17 @@ enum TranscriptTextSegmentEventType {
 
   static TranscriptTextSegmentEventType fromJson(String value) {
     switch (value) {
-      case 'transcript.text.segment': return TranscriptTextSegmentEventType.transcriptTextSegment;
-      default: throw ArgumentError('Unknown TranscriptTextSegmentEventType: $value');
+      case 'transcript.text.segment':
+        return TranscriptTextSegmentEventType.transcriptTextSegment;
+      default:
+        throw ArgumentError('Unknown TranscriptTextSegmentEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case TranscriptTextSegmentEventType.transcriptTextSegment: return 'transcript.text.segment';
+      case TranscriptTextSegmentEventType.transcriptTextSegment:
+        return 'transcript.text.segment';
     }
   }
 
@@ -220,14 +253,17 @@ enum TranscriptTextUsageDurationType {
 
   static TranscriptTextUsageDurationType fromJson(String value) {
     switch (value) {
-      case 'duration': return TranscriptTextUsageDurationType.duration;
-      default: throw ArgumentError('Unknown TranscriptTextUsageDurationType: $value');
+      case 'duration':
+        return TranscriptTextUsageDurationType.duration;
+      default:
+        throw ArgumentError('Unknown TranscriptTextUsageDurationType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case TranscriptTextUsageDurationType.duration: return 'duration';
+      case TranscriptTextUsageDurationType.duration:
+        return 'duration';
     }
   }
 
@@ -241,14 +277,17 @@ enum TranscriptTextUsageTokensType {
 
   static TranscriptTextUsageTokensType fromJson(String value) {
     switch (value) {
-      case 'tokens': return TranscriptTextUsageTokensType.tokens;
-      default: throw ArgumentError('Unknown TranscriptTextUsageTokensType: $value');
+      case 'tokens':
+        return TranscriptTextUsageTokensType.tokens;
+      default:
+        throw ArgumentError('Unknown TranscriptTextUsageTokensType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case TranscriptTextUsageTokensType.tokens: return 'tokens';
+      case TranscriptTextUsageTokensType.tokens:
+        return 'tokens';
     }
   }
 
@@ -260,22 +299,25 @@ enum TranscriptTextUsageTokensType {
 /// truncated to the n most recent messages in the thread. When set to `auto`, messages in the middle of the thread will
 /// be dropped to fit the context length of the model, `max_prompt_tokens`.
 final class TruncationObjectType {
-
   final String value;
 
   const TruncationObjectType._(this.value);
 
-  factory TruncationObjectType.fromJson(String value) => TruncationObjectType._(value);
+  factory TruncationObjectType.fromJson(String value) =>
+      TruncationObjectType._(value);
 
   static const auto = TruncationObjectType._('auto');
   static const lastMessages = TruncationObjectType._('last_messages');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is TruncationObjectType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is TruncationObjectType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

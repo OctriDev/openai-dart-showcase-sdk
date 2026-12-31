@@ -10,14 +10,18 @@ enum BetaPromptCacheMissDiagnosticsBodyType {
 
   static BetaPromptCacheMissDiagnosticsBodyType fromJson(String value) {
     switch (value) {
-      case 'cache_miss': return BetaPromptCacheMissDiagnosticsBodyType.cacheMiss;
-      default: throw ArgumentError('Unknown BetaPromptCacheMissDiagnosticsBodyType: $value');
+      case 'cache_miss':
+        return BetaPromptCacheMissDiagnosticsBodyType.cacheMiss;
+      default:
+        throw ArgumentError(
+            'Unknown BetaPromptCacheMissDiagnosticsBodyType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaPromptCacheMissDiagnosticsBodyType.cacheMiss: return 'cache_miss';
+      case BetaPromptCacheMissDiagnosticsBodyType.cacheMiss:
+        return 'cache_miss';
     }
   }
 
@@ -31,14 +35,18 @@ enum BetaPromptCacheUnavailableDiagnosticsBodyType {
 
   static BetaPromptCacheUnavailableDiagnosticsBodyType fromJson(String value) {
     switch (value) {
-      case 'unavailable': return BetaPromptCacheUnavailableDiagnosticsBodyType.unavailable;
-      default: throw ArgumentError('Unknown BetaPromptCacheUnavailableDiagnosticsBodyType: $value');
+      case 'unavailable':
+        return BetaPromptCacheUnavailableDiagnosticsBodyType.unavailable;
+      default:
+        throw ArgumentError(
+            'Unknown BetaPromptCacheUnavailableDiagnosticsBodyType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaPromptCacheUnavailableDiagnosticsBodyType.unavailable: return 'unavailable';
+      case BetaPromptCacheUnavailableDiagnosticsBodyType.unavailable:
+        return 'unavailable';
     }
   }
 
@@ -53,12 +61,12 @@ enum BetaPromptCacheUnavailableDiagnosticsBodyType {
 /// When returned on a response, this is the effective reasoning context mode
 /// used for the response.
 final class BetaReasoningContextPreset {
-
   final String value;
 
   const BetaReasoningContextPreset._(this.value);
 
-  factory BetaReasoningContextPreset.fromJson(String value) => BetaReasoningContextPreset._(value);
+  factory BetaReasoningContextPreset.fromJson(String value) =>
+      BetaReasoningContextPreset._(value);
 
   static const auto = BetaReasoningContextPreset._('auto');
   static const currentTurn = BetaReasoningContextPreset._('current_turn');
@@ -66,12 +74,15 @@ final class BetaReasoningContextPreset {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaReasoningContextPreset && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaReasoningContextPreset && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// **Deprecated:** use `summary` instead.
@@ -79,12 +90,12 @@ final class BetaReasoningContextPreset {
 /// useful for debugging and understanding the model's reasoning process.
 /// One of `auto`, `concise`, or `detailed`.
 final class BetaReasoningGenerateSummaryPreset {
-
   final String value;
 
   const BetaReasoningGenerateSummaryPreset._(this.value);
 
-  factory BetaReasoningGenerateSummaryPreset.fromJson(String value) => BetaReasoningGenerateSummaryPreset._(value);
+  factory BetaReasoningGenerateSummaryPreset.fromJson(String value) =>
+      BetaReasoningGenerateSummaryPreset._(value);
 
   static const auto = BetaReasoningGenerateSummaryPreset._('auto');
   static const concise = BetaReasoningGenerateSummaryPreset._('concise');
@@ -92,12 +103,15 @@ final class BetaReasoningGenerateSummaryPreset {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaReasoningGenerateSummaryPreset && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaReasoningGenerateSummaryPreset && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// A summary of the reasoning performed by the model. This can be
@@ -105,12 +119,12 @@ final class BetaReasoningGenerateSummaryPreset {
 /// One of `auto`, `concise`, or `detailed`.
 /// `concise` is supported for `computer-use-preview` models and all reasoning models after `gpt-5`.
 final class BetaReasoningSummaryPreset {
-
   final String value;
 
   const BetaReasoningSummaryPreset._(this.value);
 
-  factory BetaReasoningSummaryPreset.fromJson(String value) => BetaReasoningSummaryPreset._(value);
+  factory BetaReasoningSummaryPreset.fromJson(String value) =>
+      BetaReasoningSummaryPreset._(value);
 
   static const auto = BetaReasoningSummaryPreset._('auto');
   static const concise = BetaReasoningSummaryPreset._('concise');
@@ -118,12 +132,15 @@ final class BetaReasoningSummaryPreset {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaReasoningSummaryPreset && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaReasoningSummaryPreset && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Constrains effort on reasoning for reasoning models. Currently supported
@@ -134,12 +151,12 @@ final class BetaReasoningSummaryPreset {
 /// [reasoning guide](https://developers.openai.com/api/docs/guides/reasoning)
 /// for model-specific support.
 final class BetaReasoningEffortPreset {
-
   final String value;
 
   const BetaReasoningEffortPreset._(this.value);
 
-  factory BetaReasoningEffortPreset.fromJson(String value) => BetaReasoningEffortPreset._(value);
+  factory BetaReasoningEffortPreset.fromJson(String value) =>
+      BetaReasoningEffortPreset._(value);
 
   static const none = BetaReasoningEffortPreset._('none');
   static const minimal = BetaReasoningEffortPreset._('minimal');
@@ -151,23 +168,26 @@ final class BetaReasoningEffortPreset {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaReasoningEffortPreset && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaReasoningEffortPreset && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The status of the item. One of `in_progress`, `completed`, or
 /// `incomplete`. Populated when items are returned via API.
 final class BetaReasoningItemStatus {
-
   final String value;
 
   const BetaReasoningItemStatus._(this.value);
 
-  factory BetaReasoningItemStatus.fromJson(String value) => BetaReasoningItemStatus._(value);
+  factory BetaReasoningItemStatus.fromJson(String value) =>
+      BetaReasoningItemStatus._(value);
 
   static const inProgress = BetaReasoningItemStatus._('in_progress');
   static const completed = BetaReasoningItemStatus._('completed');
@@ -175,12 +195,15 @@ final class BetaReasoningItemStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaReasoningItemStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaReasoningItemStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the object. Always `reasoning`.
@@ -189,14 +212,17 @@ enum BetaReasoningItemType {
 
   static BetaReasoningItemType fromJson(String value) {
     switch (value) {
-      case 'reasoning': return BetaReasoningItemType.reasoning;
-      default: throw ArgumentError('Unknown BetaReasoningItemType: $value');
+      case 'reasoning':
+        return BetaReasoningItemType.reasoning;
+      default:
+        throw ArgumentError('Unknown BetaReasoningItemType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaReasoningItemType.reasoning: return 'reasoning';
+      case BetaReasoningItemType.reasoning:
+        return 'reasoning';
     }
   }
 
@@ -210,14 +236,17 @@ enum BetaReasoningTextContentType {
 
   static BetaReasoningTextContentType fromJson(String value) {
     switch (value) {
-      case 'reasoning_text': return BetaReasoningTextContentType.reasoningText;
-      default: throw ArgumentError('Unknown BetaReasoningTextContentType: $value');
+      case 'reasoning_text':
+        return BetaReasoningTextContentType.reasoningText;
+      default:
+        throw ArgumentError('Unknown BetaReasoningTextContentType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaReasoningTextContentType.reasoningText: return 'reasoning_text';
+      case BetaReasoningTextContentType.reasoningText:
+        return 'reasoning_text';
     }
   }
 
@@ -231,14 +260,17 @@ enum BetaRefusalContentType {
 
   static BetaRefusalContentType fromJson(String value) {
     switch (value) {
-      case 'refusal': return BetaRefusalContentType.refusal;
-      default: throw ArgumentError('Unknown BetaRefusalContentType: $value');
+      case 'refusal':
+        return BetaRefusalContentType.refusal;
+      default:
+        throw ArgumentError('Unknown BetaRefusalContentType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaRefusalContentType.refusal: return 'refusal';
+      case BetaRefusalContentType.refusal:
+        return 'refusal';
     }
   }
 
@@ -251,45 +283,54 @@ enum BetaRefusalContentType {
 /// WebSocket `response.steer` event. The server can then create
 /// a successor response automatically with the queued input.
 final class BetaResponseIncompleteDetailsReason {
-
   final String value;
 
   const BetaResponseIncompleteDetailsReason._(this.value);
 
-  factory BetaResponseIncompleteDetailsReason.fromJson(String value) => BetaResponseIncompleteDetailsReason._(value);
+  factory BetaResponseIncompleteDetailsReason.fromJson(String value) =>
+      BetaResponseIncompleteDetailsReason._(value);
 
-  static const maxOutputTokens = BetaResponseIncompleteDetailsReason._('max_output_tokens');
-  static const maxMessages = BetaResponseIncompleteDetailsReason._('max_messages');
-  static const contentFilter = BetaResponseIncompleteDetailsReason._('content_filter');
+  static const maxOutputTokens =
+      BetaResponseIncompleteDetailsReason._('max_output_tokens');
+  static const maxMessages =
+      BetaResponseIncompleteDetailsReason._('max_messages');
+  static const contentFilter =
+      BetaResponseIncompleteDetailsReason._('content_filter');
   static const steered = BetaResponseIncompleteDetailsReason._('steered');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaResponseIncompleteDetailsReason && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaResponseIncompleteDetailsReason && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The object type of this resource - always set to `response`.
 final class BetaResponseObject {
-
   final String value;
 
   const BetaResponseObject._(this.value);
 
-  factory BetaResponseObject.fromJson(String value) => BetaResponseObject._(value);
+  factory BetaResponseObject.fromJson(String value) =>
+      BetaResponseObject._(value);
 
   static const response = BetaResponseObject._('response');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaResponseObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaResponseObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

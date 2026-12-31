@@ -8,12 +8,16 @@ part of 'projects.dart';
 class ProjectApiKeyOwnerUser implements SdkJsonModel {
   /// The identifier, which can be referenced in API endpoints
   final String id;
+
   /// The email address of the user.
   final String email;
+
   /// The name of the user.
   final String name;
+
   /// The Unix timestamp (in seconds) of when the user was created.
   final int createdAt;
+
   /// The user's project role.
   final String role;
 
@@ -39,28 +43,35 @@ class ProjectApiKeyOwnerUser implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? role = sdkOmittedValue,
-  }) => ProjectApiKeyOwnerUser(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int,
-    role: identical(role, sdkOmittedValue) ? this.role : role as String,
-  );
+  }) =>
+      ProjectApiKeyOwnerUser(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        email: identical(email, sdkOmittedValue) ? this.email : email as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int,
+        role: identical(role, sdkOmittedValue) ? this.role : role as String,
+      );
 
-  factory ProjectApiKeyOwnerUser.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ProjectApiKeyOwnerUser(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    email: sdkRequired<String>(json['email'] as String?, 'email'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    createdAt: sdkRequired<int>((json['created_at'] as num?)?.toInt(), 'created_at'),
-    role: sdkRequired<String>(json['role'] as String?, 'role'),
-  ), json);
+  factory ProjectApiKeyOwnerUser.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ProjectApiKeyOwnerUser(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            email: sdkRequired<String>(json['email'] as String?, 'email'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            createdAt: sdkRequired<int>(
+                (json['created_at'] as num?)?.toInt(), 'created_at'),
+            role: sdkRequired<String>(json['role'] as String?, 'role'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'email': email,
-    'name': name,
-    'created_at': createdAt,
-    'role': role,
-  };
+        'id': id,
+        'email': email,
+        'name': name,
+        'created_at': createdAt,
+        'role': role,
+      };
 }

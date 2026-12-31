@@ -8,6 +8,7 @@ part of 'realtime_realtime_response.dart';
 class RealtimeResponseCreateParamsAudioOutput implements SdkJsonModel {
   /// The format of the output audio.
   final RealtimeAudioFormats? format;
+
   /// The voice the model uses to respond. Supported built-in voices are
   /// `alloy`, `ash`, `ballad`, `coral`, `echo`, `sage`, `shimmer`, `verse`,
   /// `marin`, and `cedar`. You may also provide a custom voice object with
@@ -27,22 +28,34 @@ class RealtimeResponseCreateParamsAudioOutput implements SdkJsonModel {
   RealtimeResponseCreateParamsAudioOutput _copyWith({
     Object? format = sdkOmittedValue,
     Object? voice = sdkOmittedValue,
-  }) => RealtimeResponseCreateParamsAudioOutput(
-    format: identical(format, sdkOmittedValue) ? this.format : format as RealtimeAudioFormats?,
-    voice: identical(voice, sdkOmittedValue) ? this.voice : voice as VoiceIdsOrCustomVoice?,
-  );
+  }) =>
+      RealtimeResponseCreateParamsAudioOutput(
+        format: identical(format, sdkOmittedValue)
+            ? this.format
+            : format as RealtimeAudioFormats?,
+        voice: identical(voice, sdkOmittedValue)
+            ? this.voice
+            : voice as VoiceIdsOrCustomVoice?,
+      );
 
-  factory RealtimeResponseCreateParamsAudioOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeResponseCreateParamsAudioOutput(
-    format: json['format'] != null ? RealtimeAudioFormats.fromJson(json['format']) : null,
-    voice: json['voice'] != null ? VoiceIdsOrCustomVoice.fromJson(json['voice']) : null,
-  ), json);
+  factory RealtimeResponseCreateParamsAudioOutput.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeResponseCreateParamsAudioOutput(
+            format: json['format'] != null
+                ? RealtimeAudioFormats.fromJson(json['format'])
+                : null,
+            voice: json['voice'] != null
+                ? VoiceIdsOrCustomVoice.fromJson(json['voice'])
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (format case final value?) 'format': value.toJson(),
-    if (voice case final value?) 'voice': value.toJson(),
-  };
+        if (format case final value?) 'format': value.toJson(),
+        if (voice case final value?) 'voice': value.toJson(),
+      };
 }
 
 /// Configuration for audio input and output.
@@ -52,25 +65,33 @@ class RealtimeResponseCreateParamsAudio implements SdkJsonModel {
 
   const RealtimeResponseCreateParamsAudio({this.output});
 
-  RealtimeResponseCreateParamsAudio Function({
-    RealtimeResponseCreateParamsAudioOutput? output
-  }) get copyWith => _copyWith;
+  RealtimeResponseCreateParamsAudio Function(
+          {RealtimeResponseCreateParamsAudioOutput? output})
+      get copyWith => _copyWith;
 
-  RealtimeResponseCreateParamsAudio _copyWith({Object? output = sdkOmittedValue}) => RealtimeResponseCreateParamsAudio(
-    output: identical(output, sdkOmittedValue) ? this.output : output as RealtimeResponseCreateParamsAudioOutput?,
-  );
+  RealtimeResponseCreateParamsAudio _copyWith(
+          {Object? output = sdkOmittedValue}) =>
+      RealtimeResponseCreateParamsAudio(
+        output: identical(output, sdkOmittedValue)
+            ? this.output
+            : output as RealtimeResponseCreateParamsAudioOutput?,
+      );
 
-  factory RealtimeResponseCreateParamsAudio.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeResponseCreateParamsAudio(
-    output: json['output'] != null
-      ? RealtimeResponseCreateParamsAudioOutput.fromJson(json['output'] as Map<String, dynamic>)
-      : null,
-  ), json);
+  factory RealtimeResponseCreateParamsAudio.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeResponseCreateParamsAudio(
+            output: json['output'] != null
+                ? RealtimeResponseCreateParamsAudioOutput.fromJson(
+                    json['output'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (output case final value?) 'output': value.toJson(),
-  };
+        if (output case final value?) 'output': value.toJson(),
+      };
 }
 
 /// Create a new Realtime response with these parameters
@@ -78,7 +99,9 @@ class RealtimeResponseCreateParams implements SdkJsonModel {
   /// The set of modalities the model used to respond, currently the only possible values are
   /// `[\"audio\"]`, `[\"text\"]`. Audio output always include a text transcript. Setting the
   /// output to mode `text` will disable audio output from the model.
-  final List<RealtimeResponseCreateParamsOutputModalitiesItem>? outputModalities;
+  final List<RealtimeResponseCreateParamsOutputModalitiesItem>?
+      outputModalities;
+
   /// The default system instructions (i.e. system message) prepended to model calls. This field allows the client to
   /// guide the model on desired responses. The model can be instructed on response content and format, (e.g. "be
   /// extremely succinct", "act friendly", "here are examples of good responses") and on audio behavior (e.g. "talk
@@ -87,38 +110,48 @@ class RealtimeResponseCreateParams implements SdkJsonModel {
   /// Note that the server sets default instructions which will be used if this field is not set and are visible in the
   /// `session.created` event at the start of the session.
   final String? instructions;
+
   /// Configuration for audio input and output.
   final RealtimeResponseCreateParamsAudio? audio;
+
   /// Tools available to the model.
   final List<RealtimeResponseCreateParamsToolsItem>? tools;
+
   /// How the model chooses tools. Provide one of the string modes or force a specific
   /// function/MCP tool.
   final RealtimeResponseCreateParamsToolChoice? toolChoice;
+
   /// Whether the model may call multiple tools in parallel. Only supported by
   /// reasoning Realtime models such as `gpt-realtime-2`.
   final bool? parallelToolCalls;
+
   /// Configuration for reasoning-capable Realtime models such as `gpt-realtime-2`.
   final RealtimeReasoning? reasoning;
+
   /// Maximum number of output tokens for a single assistant response,
   /// inclusive of tool calls. Provide an integer between 1 and 4096 to
   /// limit output tokens, or `inf` for the maximum available tokens for a
   /// given model. Defaults to `inf`.
   final RealtimeResponseCreateParamsMaxOutputTokens? maxOutputTokens;
+
   /// Controls which conversation the response is added to. Currently supports
   /// `auto` and `none`, with `auto` as the default value. The `auto` value
   /// means that the contents of the response will be added to the default
   /// conversation. Set this to `none` to create an out-of-band response which
   /// will not add items to default conversation.
   final RealtimeResponseCreateParamsConversation? conversation;
+
   /// Set of 16 key-value pairs that can be attached to an object. This can be
   /// useful for storing additional information about the object in a structured
   /// format, and querying for objects via API or the dashboard.
   /// Keys are strings with a maximum length of 64 characters. Values are strings
   /// with a maximum length of 512 characters.
   final Map<String, dynamic>? metadata;
+
   /// Reference to a prompt template and its variables.
   /// [Learn more](https://developers.openai.com/api/docs/guides/text?api-mode=responses#version-prompts-in-code).
   final Prompt? prompt;
+
   /// Input items to include in the prompt for the model. Using this field
   /// creates a new context for this Response instead of using the default
   /// conversation. An empty array `[]` will clear the context for this Response.
@@ -169,75 +202,124 @@ class RealtimeResponseCreateParams implements SdkJsonModel {
     Object? metadata = sdkOmittedValue,
     Object? prompt = sdkOmittedValue,
     Object? input = sdkOmittedValue,
-  }) => RealtimeResponseCreateParams(
-    outputModalities: identical(
-      outputModalities,
-      sdkOmittedValue,
-    ) ? this.outputModalities : outputModalities as List<RealtimeResponseCreateParamsOutputModalitiesItem>?,
-    instructions: identical(instructions, sdkOmittedValue) ? this.instructions : instructions as String?,
-    audio: identical(audio, sdkOmittedValue) ? this.audio : audio as RealtimeResponseCreateParamsAudio?,
-    tools: identical(tools, sdkOmittedValue) ? this.tools : tools as List<RealtimeResponseCreateParamsToolsItem>?,
-    toolChoice: identical(
-      toolChoice,
-      sdkOmittedValue,
-    ) ? this.toolChoice : toolChoice as RealtimeResponseCreateParamsToolChoice?,
-    parallelToolCalls: identical(
-      parallelToolCalls,
-      sdkOmittedValue,
-    ) ? this.parallelToolCalls : parallelToolCalls as bool?,
-    reasoning: identical(reasoning, sdkOmittedValue) ? this.reasoning : reasoning as RealtimeReasoning?,
-    maxOutputTokens: identical(
-      maxOutputTokens,
-      sdkOmittedValue,
-    ) ? this.maxOutputTokens : maxOutputTokens as RealtimeResponseCreateParamsMaxOutputTokens?,
-    conversation: identical(
-      conversation,
-      sdkOmittedValue,
-    ) ? this.conversation : conversation as RealtimeResponseCreateParamsConversation?,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as Map<String, dynamic>?,
-    prompt: identical(prompt, sdkOmittedValue) ? this.prompt : prompt as Prompt?,
-    input: identical(input, sdkOmittedValue) ? this.input : input as List<RealtimeConversationItem>?,
-  );
+  }) =>
+      RealtimeResponseCreateParams(
+        outputModalities: identical(
+          outputModalities,
+          sdkOmittedValue,
+        )
+            ? this.outputModalities
+            : outputModalities
+                as List<RealtimeResponseCreateParamsOutputModalitiesItem>?,
+        instructions: identical(instructions, sdkOmittedValue)
+            ? this.instructions
+            : instructions as String?,
+        audio: identical(audio, sdkOmittedValue)
+            ? this.audio
+            : audio as RealtimeResponseCreateParamsAudio?,
+        tools: identical(tools, sdkOmittedValue)
+            ? this.tools
+            : tools as List<RealtimeResponseCreateParamsToolsItem>?,
+        toolChoice: identical(
+          toolChoice,
+          sdkOmittedValue,
+        )
+            ? this.toolChoice
+            : toolChoice as RealtimeResponseCreateParamsToolChoice?,
+        parallelToolCalls: identical(
+          parallelToolCalls,
+          sdkOmittedValue,
+        )
+            ? this.parallelToolCalls
+            : parallelToolCalls as bool?,
+        reasoning: identical(reasoning, sdkOmittedValue)
+            ? this.reasoning
+            : reasoning as RealtimeReasoning?,
+        maxOutputTokens: identical(
+          maxOutputTokens,
+          sdkOmittedValue,
+        )
+            ? this.maxOutputTokens
+            : maxOutputTokens as RealtimeResponseCreateParamsMaxOutputTokens?,
+        conversation: identical(
+          conversation,
+          sdkOmittedValue,
+        )
+            ? this.conversation
+            : conversation as RealtimeResponseCreateParamsConversation?,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as Map<String, dynamic>?,
+        prompt: identical(prompt, sdkOmittedValue)
+            ? this.prompt
+            : prompt as Prompt?,
+        input: identical(input, sdkOmittedValue)
+            ? this.input
+            : input as List<RealtimeConversationItem>?,
+      );
 
   factory RealtimeResponseCreateParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeResponseCreateParams(
-    outputModalities: (json['output_modalities'] as List?)?.map(
-      (e) => RealtimeResponseCreateParamsOutputModalitiesItem.fromJson(e as String)
-    ).toList(),
-    instructions: json['instructions'] as String?,
-    audio: json['audio'] != null
-      ? RealtimeResponseCreateParamsAudio.fromJson(json['audio'] as Map<String, dynamic>)
-      : null,
-    tools: (json['tools'] as List?)?.map((e) => RealtimeResponseCreateParamsToolsItem.fromJson(e)).toList(),
-    toolChoice: json['tool_choice'] != null
-      ? RealtimeResponseCreateParamsToolChoice.fromJson(json['tool_choice'])
-      : null,
-    parallelToolCalls: json['parallel_tool_calls'] as bool?,
-    reasoning: json['reasoning'] != null ? RealtimeReasoning.fromJson(json['reasoning'] as Map<String, dynamic>) : null,
-    maxOutputTokens: json['max_output_tokens'] != null
-      ? RealtimeResponseCreateParamsMaxOutputTokens.fromJson(json['max_output_tokens'])
-      : null,
-    conversation: json['conversation'] != null
-      ? RealtimeResponseCreateParamsConversation.fromJson(json['conversation'] as String)
-      : null,
-    metadata: json['metadata'] == null ? null : json['metadata'] as Map<String, dynamic>,
-    prompt: json['prompt'] != null ? Prompt.fromJson(json['prompt'] as Map<String, dynamic>) : null,
-    input: (json['input'] as List?)?.map((e) => RealtimeConversationItem.fromJson(e)).toList(),
-  ), json);
+      sdkKeepRawJson(
+          RealtimeResponseCreateParams(
+            outputModalities: (json['output_modalities'] as List?)
+                ?.map((e) =>
+                    RealtimeResponseCreateParamsOutputModalitiesItem.fromJson(
+                        e as String))
+                .toList(),
+            instructions: json['instructions'] as String?,
+            audio: json['audio'] != null
+                ? RealtimeResponseCreateParamsAudio.fromJson(
+                    json['audio'] as Map<String, dynamic>)
+                : null,
+            tools: (json['tools'] as List?)
+                ?.map((e) => RealtimeResponseCreateParamsToolsItem.fromJson(e))
+                .toList(),
+            toolChoice: json['tool_choice'] != null
+                ? RealtimeResponseCreateParamsToolChoice.fromJson(
+                    json['tool_choice'])
+                : null,
+            parallelToolCalls: json['parallel_tool_calls'] as bool?,
+            reasoning: json['reasoning'] != null
+                ? RealtimeReasoning.fromJson(
+                    json['reasoning'] as Map<String, dynamic>)
+                : null,
+            maxOutputTokens: json['max_output_tokens'] != null
+                ? RealtimeResponseCreateParamsMaxOutputTokens.fromJson(
+                    json['max_output_tokens'])
+                : null,
+            conversation: json['conversation'] != null
+                ? RealtimeResponseCreateParamsConversation.fromJson(
+                    json['conversation'] as String)
+                : null,
+            metadata: json['metadata'] == null
+                ? null
+                : json['metadata'] as Map<String, dynamic>,
+            prompt: json['prompt'] != null
+                ? Prompt.fromJson(json['prompt'] as Map<String, dynamic>)
+                : null,
+            input: (json['input'] as List?)
+                ?.map((e) => RealtimeConversationItem.fromJson(e))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (outputModalities case final value?) 'output_modalities': value.map((item) => item.toJson()).toList(),
-    if (instructions case final value?) 'instructions': value,
-    if (audio case final value?) 'audio': value.toJson(),
-    if (tools case final value?) 'tools': value.map((item) => item.toJson()).toList(),
-    if (toolChoice case final value?) 'tool_choice': value.toJson(),
-    if (parallelToolCalls case final value?) 'parallel_tool_calls': value,
-    if (reasoning case final value?) 'reasoning': value.toJson(),
-    if (maxOutputTokens case final value?) 'max_output_tokens': value.toJson(),
-    if (conversation case final value?) 'conversation': value.toJson(),
-    if (metadata case final value?) 'metadata': value,
-    if (prompt case final value?) 'prompt': value.toJson(),
-    if (input case final value?) 'input': value.map((item) => item.toJson()).toList(),
-  };
+        if (outputModalities case final value?)
+          'output_modalities': value.map((item) => item.toJson()).toList(),
+        if (instructions case final value?) 'instructions': value,
+        if (audio case final value?) 'audio': value.toJson(),
+        if (tools case final value?)
+          'tools': value.map((item) => item.toJson()).toList(),
+        if (toolChoice case final value?) 'tool_choice': value.toJson(),
+        if (parallelToolCalls case final value?) 'parallel_tool_calls': value,
+        if (reasoning case final value?) 'reasoning': value.toJson(),
+        if (maxOutputTokens case final value?)
+          'max_output_tokens': value.toJson(),
+        if (conversation case final value?) 'conversation': value.toJson(),
+        if (metadata case final value?) 'metadata': value,
+        if (prompt case final value?) 'prompt': value.toJson(),
+        if (input case final value?)
+          'input': value.map((item) => item.toJson()).toList(),
+      };
 }

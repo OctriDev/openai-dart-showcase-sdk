@@ -8,12 +8,15 @@ part of 'live_live_decision.dart';
 class LiveDecisionInputImageParam implements SdkJsonModel {
   /// The type of the input item. Always `input_image`.
   final LiveDecisionInputImageParamType type;
+
   /// An inline image encoded as a data URL.
   final String imageUrl;
+
   /// Optional API value serialized in the `detail` wire field.
   final LiveDetailEnum? detail;
 
-  const LiveDecisionInputImageParam({required this.type, required this.imageUrl, this.detail});
+  const LiveDecisionInputImageParam(
+      {required this.type, required this.imageUrl, this.detail});
 
   LiveDecisionInputImageParam Function({
     LiveDecisionInputImageParamType type,
@@ -25,25 +28,41 @@ class LiveDecisionInputImageParam implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? imageUrl = sdkOmittedValue,
     Object? detail = sdkOmittedValue,
-  }) => LiveDecisionInputImageParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveDecisionInputImageParamType,
-    imageUrl: identical(imageUrl, sdkOmittedValue) ? this.imageUrl : imageUrl as String,
-    detail: identical(detail, sdkOmittedValue) ? this.detail : detail as LiveDetailEnum?,
-  );
+  }) =>
+      LiveDecisionInputImageParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveDecisionInputImageParamType,
+        imageUrl: identical(imageUrl, sdkOmittedValue)
+            ? this.imageUrl
+            : imageUrl as String,
+        detail: identical(detail, sdkOmittedValue)
+            ? this.detail
+            : detail as LiveDetailEnum?,
+      );
 
-  factory LiveDecisionInputImageParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveDecisionInputImageParam(
-    type: sdkRequired<LiveDecisionInputImageParamType>(
-      json['type'] != null ? LiveDecisionInputImageParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    imageUrl: sdkRequired<String>(json['image_url'] as String?, 'image_url'),
-    detail: json['detail'] != null ? LiveDetailEnum.fromJson(json['detail'] as String) : null,
-  ), json);
+  factory LiveDecisionInputImageParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveDecisionInputImageParam(
+            type: sdkRequired<LiveDecisionInputImageParamType>(
+              json['type'] != null
+                  ? LiveDecisionInputImageParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            imageUrl:
+                sdkRequired<String>(json['image_url'] as String?, 'image_url'),
+            detail: json['detail'] != null
+                ? LiveDetailEnum.fromJson(json['detail'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'image_url': imageUrl,
-    if (detail case final value?) 'detail': value.toJson(),
-  };
+        'type': type.toJson(),
+        'image_url': imageUrl,
+        if (detail case final value?) 'detail': value.toJson(),
+      };
 }

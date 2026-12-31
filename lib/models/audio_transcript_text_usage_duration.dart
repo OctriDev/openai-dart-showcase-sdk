@@ -8,10 +8,12 @@ part of 'audio.dart';
 class TranscriptTextUsageDuration implements SdkJsonModel {
   /// The type of the usage object. Always `duration` for this variant.
   final TranscriptTextUsageDurationType type;
+
   /// Duration of the input audio in seconds.
   final double seconds;
 
-  const TranscriptTextUsageDuration({required this.type, required this.seconds});
+  const TranscriptTextUsageDuration(
+      {required this.type, required this.seconds});
 
   TranscriptTextUsageDuration Function({
     TranscriptTextUsageDurationType type,
@@ -21,22 +23,34 @@ class TranscriptTextUsageDuration implements SdkJsonModel {
   TranscriptTextUsageDuration _copyWith({
     Object? type = sdkOmittedValue,
     Object? seconds = sdkOmittedValue,
-  }) => TranscriptTextUsageDuration(
-    type: identical(type, sdkOmittedValue) ? this.type : type as TranscriptTextUsageDurationType,
-    seconds: identical(seconds, sdkOmittedValue) ? this.seconds : seconds as double,
-  );
+  }) =>
+      TranscriptTextUsageDuration(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as TranscriptTextUsageDurationType,
+        seconds: identical(seconds, sdkOmittedValue)
+            ? this.seconds
+            : seconds as double,
+      );
 
-  factory TranscriptTextUsageDuration.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TranscriptTextUsageDuration(
-    type: sdkRequired<TranscriptTextUsageDurationType>(
-      json['type'] != null ? TranscriptTextUsageDurationType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    seconds: sdkRequired<double>((json['seconds'] as num?)?.toDouble(), 'seconds'),
-  ), json);
+  factory TranscriptTextUsageDuration.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          TranscriptTextUsageDuration(
+            type: sdkRequired<TranscriptTextUsageDurationType>(
+              json['type'] != null
+                  ? TranscriptTextUsageDurationType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            seconds: sdkRequired<double>(
+                (json['seconds'] as num?)?.toDouble(), 'seconds'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'seconds': seconds,
-  };
+        'type': type.toJson(),
+        'seconds': seconds,
+      };
 }

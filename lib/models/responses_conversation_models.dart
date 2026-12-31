@@ -7,8 +7,13 @@ part of 'responses_conversation.dart';
 sealed class ConversationParam extends SdkUnion {
   const ConversationParam();
   factory ConversationParam.fromJson(Object? json) {
-    if (json is String) { return ConversationParamString(json); }
-    try { return ConversationParamParam2(ConversationParam2.fromJson(json as Map<String, dynamic>)); } catch (_) {}
+    if (json is String) {
+      return ConversationParamString(json);
+    }
+    try {
+      return ConversationParamParam2(
+          ConversationParam2.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
     throw FormatException("No variant matched for ConversationParam");
   }
 }
@@ -16,13 +21,15 @@ sealed class ConversationParam extends SdkUnion {
 final class ConversationParamString extends ConversationParam {
   final String value;
   const ConversationParamString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class ConversationParamParam2 extends ConversationParam {
   final ConversationParam2 value;
   const ConversationParamParam2(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// The conversation that this response belongs to.
@@ -34,16 +41,20 @@ class ConversationParam2 implements SdkJsonModel {
 
   ConversationParam2 Function({String id}) get copyWith => _copyWith;
 
-  ConversationParam2 _copyWith({Object? id = sdkOmittedValue}) => ConversationParam2(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-  );
+  ConversationParam2 _copyWith({Object? id = sdkOmittedValue}) =>
+      ConversationParam2(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+      );
 
-  factory ConversationParam2.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ConversationParam2(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-  ), json);
+  factory ConversationParam2.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ConversationParam2(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-  };
+        'id': id,
+      };
 }

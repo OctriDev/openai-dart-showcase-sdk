@@ -8,16 +8,22 @@ part of 'shared_tool.dart';
 class ToolSearchCall implements SdkJsonModel {
   /// The type of the item. Always `tool_search_call`.
   final ToolSearchCallType type;
+
   /// The unique ID of the tool search call item.
   final String id;
+
   /// Required `string` value serialized in the `call_id` wire field.
   final String? callId;
+
   /// Whether tool search was executed by the server or by the client.
   final ToolSearchExecutionType execution;
+
   /// Arguments used for the tool search call.
   final dynamic arguments;
+
   /// The status of the tool search call item that was recorded.
   final FunctionCallStatus status;
+
   /// The identifier of the actor that created the item.
   final String? createdBy;
 
@@ -49,43 +55,64 @@ class ToolSearchCall implements SdkJsonModel {
     Object? arguments = sdkOmittedValue,
     Object? status = sdkOmittedValue,
     Object? createdBy = sdkOmittedValue,
-  }) => ToolSearchCall(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ToolSearchCallType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    callId: identical(callId, sdkOmittedValue) ? this.callId : callId as String?,
-    execution: identical(execution, sdkOmittedValue) ? this.execution : execution as ToolSearchExecutionType,
-    arguments: identical(arguments, sdkOmittedValue) ? this.arguments : arguments as dynamic,
-    status: identical(status, sdkOmittedValue) ? this.status : status as FunctionCallStatus,
-    createdBy: identical(createdBy, sdkOmittedValue) ? this.createdBy : createdBy as String?,
-  );
+  }) =>
+      ToolSearchCall(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ToolSearchCallType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        callId: identical(callId, sdkOmittedValue)
+            ? this.callId
+            : callId as String?,
+        execution: identical(execution, sdkOmittedValue)
+            ? this.execution
+            : execution as ToolSearchExecutionType,
+        arguments: identical(arguments, sdkOmittedValue)
+            ? this.arguments
+            : arguments as dynamic,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as FunctionCallStatus,
+        createdBy: identical(createdBy, sdkOmittedValue)
+            ? this.createdBy
+            : createdBy as String?,
+      );
 
-  factory ToolSearchCall.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ToolSearchCall(
-    type: sdkRequired<ToolSearchCallType>(
-      json['type'] != null ? ToolSearchCallType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    callId: json['call_id'] as String?,
-    execution: sdkRequired<ToolSearchExecutionType>(
-      json['execution'] != null ? ToolSearchExecutionType.fromJson(json['execution'] as String) : null,
-      'execution',
-    ),
-    arguments: json['arguments'],
-    status: sdkRequired<FunctionCallStatus>(
-      json['status'] != null ? FunctionCallStatus.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    createdBy: json['created_by'] as String?,
-  ), json);
+  factory ToolSearchCall.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ToolSearchCall(
+        type: sdkRequired<ToolSearchCallType>(
+          json['type'] != null
+              ? ToolSearchCallType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        callId: json['call_id'] as String?,
+        execution: sdkRequired<ToolSearchExecutionType>(
+          json['execution'] != null
+              ? ToolSearchExecutionType.fromJson(json['execution'] as String)
+              : null,
+          'execution',
+        ),
+        arguments: json['arguments'],
+        status: sdkRequired<FunctionCallStatus>(
+          json['status'] != null
+              ? FunctionCallStatus.fromJson(json['status'] as String)
+              : null,
+          'status',
+        ),
+        createdBy: json['created_by'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'call_id': callId,
-    'execution': execution.toJson(),
-    'arguments': arguments,
-    'status': status.toJson(),
-    if (createdBy case final value?) 'created_by': value,
-  };
+        'type': type.toJson(),
+        'id': id,
+        'call_id': callId,
+        'execution': execution.toJson(),
+        'arguments': arguments,
+        'status': status.toJson(),
+        if (createdBy case final value?) 'created_by': value,
+      };
 }

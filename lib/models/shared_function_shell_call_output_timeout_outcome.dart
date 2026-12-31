@@ -11,26 +11,34 @@ class FunctionShellCallOutputTimeoutOutcome implements SdkJsonModel {
 
   const FunctionShellCallOutputTimeoutOutcome({required this.type});
 
-  FunctionShellCallOutputTimeoutOutcome Function({
-    FunctionShellCallOutputTimeoutOutcomeType type
-  }) get copyWith => _copyWith;
+  FunctionShellCallOutputTimeoutOutcome Function(
+          {FunctionShellCallOutputTimeoutOutcomeType type})
+      get copyWith => _copyWith;
 
   FunctionShellCallOutputTimeoutOutcome _copyWith(
-    {Object? type = sdkOmittedValue}
-  ) => FunctionShellCallOutputTimeoutOutcome(
-    type: identical(type, sdkOmittedValue) ? this.type : type as FunctionShellCallOutputTimeoutOutcomeType,
-  );
+          {Object? type = sdkOmittedValue}) =>
+      FunctionShellCallOutputTimeoutOutcome(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as FunctionShellCallOutputTimeoutOutcomeType,
+      );
 
-  factory FunctionShellCallOutputTimeoutOutcome.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(FunctionShellCallOutputTimeoutOutcome(
-    type: sdkRequired<FunctionShellCallOutputTimeoutOutcomeType>(
-      json['type'] != null ? FunctionShellCallOutputTimeoutOutcomeType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory FunctionShellCallOutputTimeoutOutcome.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          FunctionShellCallOutputTimeoutOutcome(
+            type: sdkRequired<FunctionShellCallOutputTimeoutOutcomeType>(
+              json['type'] != null
+                  ? FunctionShellCallOutputTimeoutOutcomeType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

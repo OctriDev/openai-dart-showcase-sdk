@@ -13,21 +13,27 @@ class BetaResponsesWebSocketStreamEvent implements SdkJsonModel {
 
   const BetaResponsesWebSocketStreamEvent({this.streamId});
 
-  BetaResponsesWebSocketStreamEvent Function({String? streamId}) get copyWith => _copyWith;
+  BetaResponsesWebSocketStreamEvent Function({String? streamId}) get copyWith =>
+      _copyWith;
 
   BetaResponsesWebSocketStreamEvent _copyWith(
-    {Object? streamId = sdkOmittedValue}
-  ) => BetaResponsesWebSocketStreamEvent(
-    streamId: identical(streamId, sdkOmittedValue) ? this.streamId : streamId as String?,
-  );
+          {Object? streamId = sdkOmittedValue}) =>
+      BetaResponsesWebSocketStreamEvent(
+        streamId: identical(streamId, sdkOmittedValue)
+            ? this.streamId
+            : streamId as String?,
+      );
 
-  factory BetaResponsesWebSocketStreamEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaResponsesWebSocketStreamEvent(
-    streamId: json['stream_id'] as String?,
-  ), json);
+  factory BetaResponsesWebSocketStreamEvent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponsesWebSocketStreamEvent(
+            streamId: json['stream_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (streamId case final value?) 'stream_id': value,
-  };
+        if (streamId case final value?) 'stream_id': value,
+      };
 }

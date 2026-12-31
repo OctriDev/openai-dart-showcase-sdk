@@ -11,22 +11,33 @@ class AssistantToolsFileSearchTypeOnly implements SdkJsonModel {
 
   const AssistantToolsFileSearchTypeOnly({required this.type});
 
-  AssistantToolsFileSearchTypeOnly Function({AssistantToolsFileSearchTypeOnlyType type}) get copyWith => _copyWith;
+  AssistantToolsFileSearchTypeOnly Function(
+      {AssistantToolsFileSearchTypeOnlyType type}) get copyWith => _copyWith;
 
-  AssistantToolsFileSearchTypeOnly _copyWith({Object? type = sdkOmittedValue}) => AssistantToolsFileSearchTypeOnly(
-    type: identical(type, sdkOmittedValue) ? this.type : type as AssistantToolsFileSearchTypeOnlyType,
-  );
+  AssistantToolsFileSearchTypeOnly _copyWith(
+          {Object? type = sdkOmittedValue}) =>
+      AssistantToolsFileSearchTypeOnly(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as AssistantToolsFileSearchTypeOnlyType,
+      );
 
-  factory AssistantToolsFileSearchTypeOnly.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AssistantToolsFileSearchTypeOnly(
-    type: sdkRequired<AssistantToolsFileSearchTypeOnlyType>(
-      json['type'] != null ? AssistantToolsFileSearchTypeOnlyType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory AssistantToolsFileSearchTypeOnly.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AssistantToolsFileSearchTypeOnly(
+            type: sdkRequired<AssistantToolsFileSearchTypeOnlyType>(
+              json['type'] != null
+                  ? AssistantToolsFileSearchTypeOnlyType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

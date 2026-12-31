@@ -8,12 +8,15 @@ part of 'agents_hosted.dart';
 class HostedTemplateSkillResourceInline implements SdkJsonModel {
   /// The type of the object. Always `inline`.
   final HostedTemplateSkillResourceInlineType type;
+
   /// The skill name declared in `SKILL.md`.
   final String name;
+
   /// The skill description declared in `SKILL.md`.
   final String description;
 
-  const HostedTemplateSkillResourceInline({required this.type, required this.name, required this.description});
+  const HostedTemplateSkillResourceInline(
+      {required this.type, required this.name, required this.description});
 
   HostedTemplateSkillResourceInline Function({
     HostedTemplateSkillResourceInlineType type,
@@ -25,26 +28,38 @@ class HostedTemplateSkillResourceInline implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? description = sdkOmittedValue,
-  }) => HostedTemplateSkillResourceInline(
-    type: identical(type, sdkOmittedValue) ? this.type : type as HostedTemplateSkillResourceInlineType,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String,
-  );
+  }) =>
+      HostedTemplateSkillResourceInline(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as HostedTemplateSkillResourceInlineType,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String,
+      );
 
-  factory HostedTemplateSkillResourceInline.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(HostedTemplateSkillResourceInline(
-    type: sdkRequired<HostedTemplateSkillResourceInlineType>(
-      json['type'] != null ? HostedTemplateSkillResourceInlineType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    description: sdkRequired<String>(json['description'] as String?, 'description'),
-  ), json);
+  factory HostedTemplateSkillResourceInline.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          HostedTemplateSkillResourceInline(
+            type: sdkRequired<HostedTemplateSkillResourceInlineType>(
+              json['type'] != null
+                  ? HostedTemplateSkillResourceInlineType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            description: sdkRequired<String>(
+                json['description'] as String?, 'description'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'name': name,
-    'description': description,
-  };
+        'type': type.toJson(),
+        'name': name,
+        'description': description,
+      };
 }

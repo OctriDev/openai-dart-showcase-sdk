@@ -10,10 +10,12 @@ part of 'live_live_session.dart';
 class LiveSessionCreateRequest implements SdkJsonModel {
   /// Startup configuration for the Live session.
   final LiveMediaSessionCreateParams session;
+
   /// WebRTC transport with an SDP offer, or SIP transport with a destination and per-call trunk credentials.
   final LiveSessionCreateRequestTransport transport;
 
-  const LiveSessionCreateRequest({required this.session, required this.transport});
+  const LiveSessionCreateRequest(
+      {required this.session, required this.transport});
 
   LiveSessionCreateRequest Function({
     LiveMediaSessionCreateParams session,
@@ -23,25 +25,39 @@ class LiveSessionCreateRequest implements SdkJsonModel {
   LiveSessionCreateRequest _copyWith({
     Object? session = sdkOmittedValue,
     Object? transport = sdkOmittedValue,
-  }) => LiveSessionCreateRequest(
-    session: identical(session, sdkOmittedValue) ? this.session : session as LiveMediaSessionCreateParams,
-    transport: identical(transport, sdkOmittedValue) ? this.transport : transport as LiveSessionCreateRequestTransport,
-  );
+  }) =>
+      LiveSessionCreateRequest(
+        session: identical(session, sdkOmittedValue)
+            ? this.session
+            : session as LiveMediaSessionCreateParams,
+        transport: identical(transport, sdkOmittedValue)
+            ? this.transport
+            : transport as LiveSessionCreateRequestTransport,
+      );
 
-  factory LiveSessionCreateRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveSessionCreateRequest(
-    session: sdkRequired<LiveMediaSessionCreateParams>(
-      json['session'] != null ? LiveMediaSessionCreateParams.fromJson(json['session'] as Map<String, dynamic>) : null,
-      'session',
-    ),
-    transport: sdkRequired<LiveSessionCreateRequestTransport>(
-      json['transport'] != null ? LiveSessionCreateRequestTransport.fromJson(json['transport']) : null,
-      'transport',
-    ),
-  ), json);
+  factory LiveSessionCreateRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveSessionCreateRequest(
+            session: sdkRequired<LiveMediaSessionCreateParams>(
+              json['session'] != null
+                  ? LiveMediaSessionCreateParams.fromJson(
+                      json['session'] as Map<String, dynamic>)
+                  : null,
+              'session',
+            ),
+            transport: sdkRequired<LiveSessionCreateRequestTransport>(
+              json['transport'] != null
+                  ? LiveSessionCreateRequestTransport.fromJson(
+                      json['transport'])
+                  : null,
+              'transport',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'session': session.toJson(),
-    'transport': transport.toJson(),
-  };
+        'session': session.toJson(),
+        'transport': transport.toJson(),
+      };
 }

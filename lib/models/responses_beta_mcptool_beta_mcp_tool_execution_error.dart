@@ -8,32 +8,46 @@ part of 'responses_beta_mcptool.dart';
 class BetaMCPToolExecutionError implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaMCPToolExecutionErrorType type;
+
   /// Required API value serialized in the `content` wire field.
   final dynamic content;
 
   const BetaMCPToolExecutionError({required this.type, required this.content});
 
-  BetaMCPToolExecutionError Function({BetaMCPToolExecutionErrorType type, dynamic content}) get copyWith => _copyWith;
+  BetaMCPToolExecutionError Function(
+      {BetaMCPToolExecutionErrorType type,
+      dynamic content}) get copyWith => _copyWith;
 
   BetaMCPToolExecutionError _copyWith({
     Object? type = sdkOmittedValue,
     Object? content = sdkOmittedValue,
-  }) => BetaMCPToolExecutionError(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaMCPToolExecutionErrorType,
-    content: identical(content, sdkOmittedValue) ? this.content : content as dynamic,
-  );
+  }) =>
+      BetaMCPToolExecutionError(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaMCPToolExecutionErrorType,
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as dynamic,
+      );
 
-  factory BetaMCPToolExecutionError.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaMCPToolExecutionError(
-    type: sdkRequired<BetaMCPToolExecutionErrorType>(
-      json['type'] != null ? BetaMCPToolExecutionErrorType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    content: json['content'],
-  ), json);
+  factory BetaMCPToolExecutionError.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaMCPToolExecutionError(
+            type: sdkRequired<BetaMCPToolExecutionErrorType>(
+              json['type'] != null
+                  ? BetaMCPToolExecutionErrorType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            content: json['content'],
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'content': content,
-  };
+        'type': type.toJson(),
+        'content': content,
+      };
 }

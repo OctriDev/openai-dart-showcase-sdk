@@ -8,12 +8,15 @@ part of 'spend_alerts.dart';
 class ProjectSpendAlertDeletedResource implements SdkJsonModel {
   /// The deleted spend alert ID.
   final String id;
+
   /// Always `project.spend_alert.deleted`.
   final ProjectSpendAlertDeletedResourceObject object;
+
   /// Whether the spend alert was deleted.
   final bool deleted;
 
-  const ProjectSpendAlertDeletedResource({required this.id, required this.object, required this.deleted});
+  const ProjectSpendAlertDeletedResource(
+      {required this.id, required this.object, required this.deleted});
 
   ProjectSpendAlertDeletedResource Function({
     String id,
@@ -25,26 +28,37 @@ class ProjectSpendAlertDeletedResource implements SdkJsonModel {
     Object? id = sdkOmittedValue,
     Object? object = sdkOmittedValue,
     Object? deleted = sdkOmittedValue,
-  }) => ProjectSpendAlertDeletedResource(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    object: identical(object, sdkOmittedValue) ? this.object : object as ProjectSpendAlertDeletedResourceObject,
-    deleted: identical(deleted, sdkOmittedValue) ? this.deleted : deleted as bool,
-  );
+  }) =>
+      ProjectSpendAlertDeletedResource(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as ProjectSpendAlertDeletedResourceObject,
+        deleted: identical(deleted, sdkOmittedValue)
+            ? this.deleted
+            : deleted as bool,
+      );
 
-  factory ProjectSpendAlertDeletedResource.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ProjectSpendAlertDeletedResource(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    object: sdkRequired<ProjectSpendAlertDeletedResourceObject>(
-      json['object'] != null ? ProjectSpendAlertDeletedResourceObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    deleted: sdkRequired<bool>(json['deleted'] as bool?, 'deleted'),
-  ), json);
+  factory ProjectSpendAlertDeletedResource.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ProjectSpendAlertDeletedResource(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            object: sdkRequired<ProjectSpendAlertDeletedResourceObject>(
+              json['object'] != null
+                  ? ProjectSpendAlertDeletedResourceObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            deleted: sdkRequired<bool>(json['deleted'] as bool?, 'deleted'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'object': object.toJson(),
-    'deleted': deleted,
-  };
+        'id': id,
+        'object': object.toJson(),
+        'deleted': deleted,
+      };
 }

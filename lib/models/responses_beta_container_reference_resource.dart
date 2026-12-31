@@ -8,10 +8,12 @@ part of 'responses_beta_container.dart';
 class BetaContainerReferenceResource implements SdkJsonModel {
   /// The environment type. Always `container_reference`.
   final BetaContainerReferenceResourceType type;
+
   /// Required `string` value serialized in the `container_id` wire field.
   final String containerId;
 
-  const BetaContainerReferenceResource({required this.type, required this.containerId});
+  const BetaContainerReferenceResource(
+      {required this.type, required this.containerId});
 
   BetaContainerReferenceResource Function({
     BetaContainerReferenceResourceType type,
@@ -21,23 +23,34 @@ class BetaContainerReferenceResource implements SdkJsonModel {
   BetaContainerReferenceResource _copyWith({
     Object? type = sdkOmittedValue,
     Object? containerId = sdkOmittedValue,
-  }) => BetaContainerReferenceResource(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaContainerReferenceResourceType,
-    containerId: identical(containerId, sdkOmittedValue) ? this.containerId : containerId as String,
-  );
+  }) =>
+      BetaContainerReferenceResource(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaContainerReferenceResourceType,
+        containerId: identical(containerId, sdkOmittedValue)
+            ? this.containerId
+            : containerId as String,
+      );
 
   factory BetaContainerReferenceResource.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaContainerReferenceResource(
-    type: sdkRequired<BetaContainerReferenceResourceType>(
-      json['type'] != null ? BetaContainerReferenceResourceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    containerId: sdkRequired<String>(json['container_id'] as String?, 'container_id'),
-  ), json);
+      sdkKeepRawJson(
+          BetaContainerReferenceResource(
+            type: sdkRequired<BetaContainerReferenceResourceType>(
+              json['type'] != null
+                  ? BetaContainerReferenceResourceType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            containerId: sdkRequired<String>(
+                json['container_id'] as String?, 'container_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'container_id': containerId,
-  };
+        'type': type.toJson(),
+        'container_id': containerId,
+      };
 }

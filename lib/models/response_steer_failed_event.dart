@@ -8,8 +8,10 @@ part of 'response_steer.dart';
 class ResponseSteerFailedEventSteer implements SdkJsonModel {
   /// The ID assigned to the steering submission, if one was allocated.
   final String? id;
+
   /// The ID of the response that was targeted for steering.
   final String previousResponseId;
+
   /// Input to queue for a continuation of the response. Uses the same string or
   /// input-item shape as `response.create.input`, with a non-empty array when
   /// supplying input items.
@@ -20,7 +22,8 @@ class ResponseSteerFailedEventSteer implements SdkJsonModel {
   /// supported for steering.
   final ResponseSteerInput input;
 
-  const ResponseSteerFailedEventSteer({this.id, required this.previousResponseId, required this.input});
+  const ResponseSteerFailedEventSteer(
+      {this.id, required this.previousResponseId, required this.input});
 
   ResponseSteerFailedEventSteer Function({
     String? id,
@@ -32,37 +35,49 @@ class ResponseSteerFailedEventSteer implements SdkJsonModel {
     Object? id = sdkOmittedValue,
     Object? previousResponseId = sdkOmittedValue,
     Object? input = sdkOmittedValue,
-  }) => ResponseSteerFailedEventSteer(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    previousResponseId: identical(
-      previousResponseId,
-      sdkOmittedValue,
-    ) ? this.previousResponseId : previousResponseId as String,
-    input: identical(input, sdkOmittedValue) ? this.input : input as ResponseSteerInput,
-  );
+  }) =>
+      ResponseSteerFailedEventSteer(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        previousResponseId: identical(
+          previousResponseId,
+          sdkOmittedValue,
+        )
+            ? this.previousResponseId
+            : previousResponseId as String,
+        input: identical(input, sdkOmittedValue)
+            ? this.input
+            : input as ResponseSteerInput,
+      );
 
   factory ResponseSteerFailedEventSteer.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponseSteerFailedEventSteer(
-    id: json['id'] as String?,
-    previousResponseId: sdkRequired<String>(json['previous_response_id'] as String?, 'previous_response_id'),
-    input: sdkRequired<ResponseSteerInput>(
-      json['input'] != null ? ResponseSteerInput.fromJson(json['input']) : null,
-      'input',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          ResponseSteerFailedEventSteer(
+            id: json['id'] as String?,
+            previousResponseId: sdkRequired<String>(
+                json['previous_response_id'] as String?,
+                'previous_response_id'),
+            input: sdkRequired<ResponseSteerInput>(
+              json['input'] != null
+                  ? ResponseSteerInput.fromJson(json['input'])
+                  : null,
+              'input',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    'previous_response_id': previousResponseId,
-    'input': input.toJson(),
-  };
+        if (id case final value?) 'id': value,
+        'previous_response_id': previousResponseId,
+        'input': input.toJson(),
+      };
 }
 
 /// Information about why the input could not be committed.
 class ResponseSteerFailedEventError implements SdkJsonModel {
   /// The error type. Always `invalid_request_error`.
   final ResponseSteerFailedEventErrorType type;
+
   /// A machine-readable steering error code. Clients should handle unknown
   /// values because additional codes may be introduced. Known values include:
   /// - `response_not_found`: The target response is not available on this connection.
@@ -73,10 +88,12 @@ class ResponseSteerFailedEventError implements SdkJsonModel {
   /// - `response_not_active`: The response is no longer accepting steering input.
   /// - `successor_creation_failed`: The successor response could not be created.
   final String code;
+
   /// A human-readable description of the error.
   final String message;
 
-  const ResponseSteerFailedEventError({required this.type, required this.code, required this.message});
+  const ResponseSteerFailedEventError(
+      {required this.type, required this.code, required this.message});
 
   ResponseSteerFailedEventError Function({
     ResponseSteerFailedEventErrorType type,
@@ -88,28 +105,38 @@ class ResponseSteerFailedEventError implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? code = sdkOmittedValue,
     Object? message = sdkOmittedValue,
-  }) => ResponseSteerFailedEventError(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseSteerFailedEventErrorType,
-    code: identical(code, sdkOmittedValue) ? this.code : code as String,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-  );
+  }) =>
+      ResponseSteerFailedEventError(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseSteerFailedEventErrorType,
+        code: identical(code, sdkOmittedValue) ? this.code : code as String,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+      );
 
   factory ResponseSteerFailedEventError.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponseSteerFailedEventError(
-    type: sdkRequired<ResponseSteerFailedEventErrorType>(
-      json['type'] != null ? ResponseSteerFailedEventErrorType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    code: sdkRequired<String>(json['code'] as String?, 'code'),
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-  ), json);
+      sdkKeepRawJson(
+          ResponseSteerFailedEventError(
+            type: sdkRequired<ResponseSteerFailedEventErrorType>(
+              json['type'] != null
+                  ? ResponseSteerFailedEventErrorType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            code: sdkRequired<String>(json['code'] as String?, 'code'),
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'code': code,
-    'message': message,
-  };
+        'type': type.toJson(),
+        'code': code,
+        'message': message,
+      };
 }
 
 /// Emitted when steering input is rejected or cannot be committed to a
@@ -122,12 +149,16 @@ class ResponseSteerFailedEventError implements SdkJsonModel {
 class ResponseSteerFailedEvent implements SdkJsonModel {
   /// The event discriminator. Always `response.steer.failed`.
   final ResponseSteerFailedEventType type;
+
   /// The sequence number for this event.
   final int sequenceNumber;
+
   /// The steering submission that could not be committed.
   final ResponseSteerFailedEventSteer steer;
+
   /// Information about why the input could not be committed.
   final ResponseSteerFailedEventError error;
+
   /// The WebSocket lane that emitted this event, when the target response is
   /// available and its `response.create` event supplied a `stream_id`.
   final String? streamId;
@@ -154,37 +185,61 @@ class ResponseSteerFailedEvent implements SdkJsonModel {
     Object? steer = sdkOmittedValue,
     Object? error = sdkOmittedValue,
     Object? streamId = sdkOmittedValue,
-  }) => ResponseSteerFailedEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseSteerFailedEventType,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-    steer: identical(steer, sdkOmittedValue) ? this.steer : steer as ResponseSteerFailedEventSteer,
-    error: identical(error, sdkOmittedValue) ? this.error : error as ResponseSteerFailedEventError,
-    streamId: identical(streamId, sdkOmittedValue) ? this.streamId : streamId as String?,
-  );
+  }) =>
+      ResponseSteerFailedEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseSteerFailedEventType,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+        steer: identical(steer, sdkOmittedValue)
+            ? this.steer
+            : steer as ResponseSteerFailedEventSteer,
+        error: identical(error, sdkOmittedValue)
+            ? this.error
+            : error as ResponseSteerFailedEventError,
+        streamId: identical(streamId, sdkOmittedValue)
+            ? this.streamId
+            : streamId as String?,
+      );
 
-  factory ResponseSteerFailedEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ResponseSteerFailedEvent(
-    type: sdkRequired<ResponseSteerFailedEventType>(
-      json['type'] != null ? ResponseSteerFailedEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-    steer: sdkRequired<ResponseSteerFailedEventSteer>(
-      json['steer'] != null ? ResponseSteerFailedEventSteer.fromJson(json['steer'] as Map<String, dynamic>) : null,
-      'steer',
-    ),
-    error: sdkRequired<ResponseSteerFailedEventError>(
-      json['error'] != null ? ResponseSteerFailedEventError.fromJson(json['error'] as Map<String, dynamic>) : null,
-      'error',
-    ),
-    streamId: json['stream_id'] as String?,
-  ), json);
+  factory ResponseSteerFailedEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseSteerFailedEvent(
+            type: sdkRequired<ResponseSteerFailedEventType>(
+              json['type'] != null
+                  ? ResponseSteerFailedEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+            steer: sdkRequired<ResponseSteerFailedEventSteer>(
+              json['steer'] != null
+                  ? ResponseSteerFailedEventSteer.fromJson(
+                      json['steer'] as Map<String, dynamic>)
+                  : null,
+              'steer',
+            ),
+            error: sdkRequired<ResponseSteerFailedEventError>(
+              json['error'] != null
+                  ? ResponseSteerFailedEventError.fromJson(
+                      json['error'] as Map<String, dynamic>)
+                  : null,
+              'error',
+            ),
+            streamId: json['stream_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'sequence_number': sequenceNumber,
-    'steer': steer.toJson(),
-    'error': error.toJson(),
-    if (streamId case final value?) 'stream_id': value,
-  };
+        'type': type.toJson(),
+        'sequence_number': sequenceNumber,
+        'steer': steer.toJson(),
+        'error': error.toJson(),
+        if (streamId case final value?) 'stream_id': value,
+      };
 }

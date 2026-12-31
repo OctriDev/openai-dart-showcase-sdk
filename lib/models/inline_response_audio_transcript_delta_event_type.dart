@@ -10,14 +10,19 @@ enum ResponseAudioTranscriptDeltaEventType {
 
   static ResponseAudioTranscriptDeltaEventType fromJson(String value) {
     switch (value) {
-      case 'response.audio.transcript.delta': return ResponseAudioTranscriptDeltaEventType.responseAudioTranscriptDelta;
-      default: throw ArgumentError('Unknown ResponseAudioTranscriptDeltaEventType: $value');
+      case 'response.audio.transcript.delta':
+        return ResponseAudioTranscriptDeltaEventType
+            .responseAudioTranscriptDelta;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseAudioTranscriptDeltaEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseAudioTranscriptDeltaEventType.responseAudioTranscriptDelta: return 'response.audio.transcript.delta';
+      case ResponseAudioTranscriptDeltaEventType.responseAudioTranscriptDelta:
+        return 'response.audio.transcript.delta';
     }
   }
 
@@ -31,14 +36,18 @@ enum ResponseAudioTranscriptDoneEventType {
 
   static ResponseAudioTranscriptDoneEventType fromJson(String value) {
     switch (value) {
-      case 'response.audio.transcript.done': return ResponseAudioTranscriptDoneEventType.responseAudioTranscriptDone;
-      default: throw ArgumentError('Unknown ResponseAudioTranscriptDoneEventType: $value');
+      case 'response.audio.transcript.done':
+        return ResponseAudioTranscriptDoneEventType.responseAudioTranscriptDone;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseAudioTranscriptDoneEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseAudioTranscriptDoneEventType.responseAudioTranscriptDone: return 'response.audio.transcript.done';
+      case ResponseAudioTranscriptDoneEventType.responseAudioTranscriptDone:
+        return 'response.audio.transcript.done';
     }
   }
 
@@ -52,14 +61,20 @@ enum ResponseCodeInterpreterCallCodeDeltaEventType {
 
   static ResponseCodeInterpreterCallCodeDeltaEventType fromJson(String value) {
     switch (value) {
-      case 'response.code_interpreter_call_code.delta': return ResponseCodeInterpreterCallCodeDeltaEventType.responseCodeInterpreterCallCodeDelta;
-      default: throw ArgumentError('Unknown ResponseCodeInterpreterCallCodeDeltaEventType: $value');
+      case 'response.code_interpreter_call_code.delta':
+        return ResponseCodeInterpreterCallCodeDeltaEventType
+            .responseCodeInterpreterCallCodeDelta;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseCodeInterpreterCallCodeDeltaEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseCodeInterpreterCallCodeDeltaEventType.responseCodeInterpreterCallCodeDelta: return 'response.code_interpreter_call_code.delta';
+      case ResponseCodeInterpreterCallCodeDeltaEventType
+            .responseCodeInterpreterCallCodeDelta:
+        return 'response.code_interpreter_call_code.delta';
     }
   }
 
@@ -73,14 +88,20 @@ enum ResponseCodeInterpreterCallCodeDoneEventType {
 
   static ResponseCodeInterpreterCallCodeDoneEventType fromJson(String value) {
     switch (value) {
-      case 'response.code_interpreter_call_code.done': return ResponseCodeInterpreterCallCodeDoneEventType.responseCodeInterpreterCallCodeDone;
-      default: throw ArgumentError('Unknown ResponseCodeInterpreterCallCodeDoneEventType: $value');
+      case 'response.code_interpreter_call_code.done':
+        return ResponseCodeInterpreterCallCodeDoneEventType
+            .responseCodeInterpreterCallCodeDone;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseCodeInterpreterCallCodeDoneEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseCodeInterpreterCallCodeDoneEventType.responseCodeInterpreterCallCodeDone: return 'response.code_interpreter_call_code.done';
+      case ResponseCodeInterpreterCallCodeDoneEventType
+            .responseCodeInterpreterCallCodeDone:
+        return 'response.code_interpreter_call_code.done';
     }
   }
 
@@ -94,14 +115,20 @@ enum ResponseCodeInterpreterCallCompletedEventType {
 
   static ResponseCodeInterpreterCallCompletedEventType fromJson(String value) {
     switch (value) {
-      case 'response.code_interpreter_call.completed': return ResponseCodeInterpreterCallCompletedEventType.responseCodeInterpreterCallCompleted;
-      default: throw ArgumentError('Unknown ResponseCodeInterpreterCallCompletedEventType: $value');
+      case 'response.code_interpreter_call.completed':
+        return ResponseCodeInterpreterCallCompletedEventType
+            .responseCodeInterpreterCallCompleted;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseCodeInterpreterCallCompletedEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseCodeInterpreterCallCompletedEventType.responseCodeInterpreterCallCompleted: return 'response.code_interpreter_call.completed';
+      case ResponseCodeInterpreterCallCompletedEventType
+            .responseCodeInterpreterCallCompleted:
+        return 'response.code_interpreter_call.completed';
     }
   }
 
@@ -115,14 +142,20 @@ enum ResponseCodeInterpreterCallInProgressEventType {
 
   static ResponseCodeInterpreterCallInProgressEventType fromJson(String value) {
     switch (value) {
-      case 'response.code_interpreter_call.in_progress': return ResponseCodeInterpreterCallInProgressEventType.responseCodeInterpreterCallInProgress;
-      default: throw ArgumentError('Unknown ResponseCodeInterpreterCallInProgressEventType: $value');
+      case 'response.code_interpreter_call.in_progress':
+        return ResponseCodeInterpreterCallInProgressEventType
+            .responseCodeInterpreterCallInProgress;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseCodeInterpreterCallInProgressEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseCodeInterpreterCallInProgressEventType.responseCodeInterpreterCallInProgress: return 'response.code_interpreter_call.in_progress';
+      case ResponseCodeInterpreterCallInProgressEventType
+            .responseCodeInterpreterCallInProgress:
+        return 'response.code_interpreter_call.in_progress';
     }
   }
 
@@ -134,16 +167,23 @@ enum ResponseCodeInterpreterCallInProgressEventType {
 enum ResponseCodeInterpreterCallInterpretingEventType {
   responseCodeInterpreterCallInterpreting;
 
-  static ResponseCodeInterpreterCallInterpretingEventType fromJson(String value) {
+  static ResponseCodeInterpreterCallInterpretingEventType fromJson(
+      String value) {
     switch (value) {
-      case 'response.code_interpreter_call.interpreting': return ResponseCodeInterpreterCallInterpretingEventType.responseCodeInterpreterCallInterpreting;
-      default: throw ArgumentError('Unknown ResponseCodeInterpreterCallInterpretingEventType: $value');
+      case 'response.code_interpreter_call.interpreting':
+        return ResponseCodeInterpreterCallInterpretingEventType
+            .responseCodeInterpreterCallInterpreting;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseCodeInterpreterCallInterpretingEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseCodeInterpreterCallInterpretingEventType.responseCodeInterpreterCallInterpreting: return 'response.code_interpreter_call.interpreting';
+      case ResponseCodeInterpreterCallInterpretingEventType
+            .responseCodeInterpreterCallInterpreting:
+        return 'response.code_interpreter_call.interpreting';
     }
   }
 
@@ -157,14 +197,20 @@ enum ResponseCompactionCompactingStreamingEventType {
 
   static ResponseCompactionCompactingStreamingEventType fromJson(String value) {
     switch (value) {
-      case 'response.compaction.compacting': return ResponseCompactionCompactingStreamingEventType.responseCompactionCompacting;
-      default: throw ArgumentError('Unknown ResponseCompactionCompactingStreamingEventType: $value');
+      case 'response.compaction.compacting':
+        return ResponseCompactionCompactingStreamingEventType
+            .responseCompactionCompacting;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseCompactionCompactingStreamingEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseCompactionCompactingStreamingEventType.responseCompactionCompacting: return 'response.compaction.compacting';
+      case ResponseCompactionCompactingStreamingEventType
+            .responseCompactionCompacting:
+        return 'response.compaction.compacting';
     }
   }
 
@@ -178,14 +224,17 @@ enum ResponseCompletedEventType {
 
   static ResponseCompletedEventType fromJson(String value) {
     switch (value) {
-      case 'response.completed': return ResponseCompletedEventType.responseCompleted;
-      default: throw ArgumentError('Unknown ResponseCompletedEventType: $value');
+      case 'response.completed':
+        return ResponseCompletedEventType.responseCompleted;
+      default:
+        throw ArgumentError('Unknown ResponseCompletedEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseCompletedEventType.responseCompleted: return 'response.completed';
+      case ResponseCompletedEventType.responseCompleted:
+        return 'response.completed';
     }
   }
 
@@ -199,14 +248,17 @@ enum ResponseConfigurationUpdateType {
 
   static ResponseConfigurationUpdateType fromJson(String value) {
     switch (value) {
-      case 'configuration_update': return ResponseConfigurationUpdateType.configurationUpdate;
-      default: throw ArgumentError('Unknown ResponseConfigurationUpdateType: $value');
+      case 'configuration_update':
+        return ResponseConfigurationUpdateType.configurationUpdate;
+      default:
+        throw ArgumentError('Unknown ResponseConfigurationUpdateType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseConfigurationUpdateType.configurationUpdate: return 'configuration_update';
+      case ResponseConfigurationUpdateType.configurationUpdate:
+        return 'configuration_update';
     }
   }
 
@@ -220,14 +272,18 @@ enum ResponseConfigurationUpdateItemParamType {
 
   static ResponseConfigurationUpdateItemParamType fromJson(String value) {
     switch (value) {
-      case 'configuration_update': return ResponseConfigurationUpdateItemParamType.configurationUpdate;
-      default: throw ArgumentError('Unknown ResponseConfigurationUpdateItemParamType: $value');
+      case 'configuration_update':
+        return ResponseConfigurationUpdateItemParamType.configurationUpdate;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseConfigurationUpdateItemParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseConfigurationUpdateItemParamType.configurationUpdate: return 'configuration_update';
+      case ResponseConfigurationUpdateItemParamType.configurationUpdate:
+        return 'configuration_update';
     }
   }
 
@@ -241,14 +297,18 @@ enum ResponseContentPartAddedEventType {
 
   static ResponseContentPartAddedEventType fromJson(String value) {
     switch (value) {
-      case 'response.content_part.added': return ResponseContentPartAddedEventType.responseContentPartAdded;
-      default: throw ArgumentError('Unknown ResponseContentPartAddedEventType: $value');
+      case 'response.content_part.added':
+        return ResponseContentPartAddedEventType.responseContentPartAdded;
+      default:
+        throw ArgumentError(
+            'Unknown ResponseContentPartAddedEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseContentPartAddedEventType.responseContentPartAdded: return 'response.content_part.added';
+      case ResponseContentPartAddedEventType.responseContentPartAdded:
+        return 'response.content_part.added';
     }
   }
 
@@ -262,14 +322,17 @@ enum ResponseContentPartDoneEventType {
 
   static ResponseContentPartDoneEventType fromJson(String value) {
     switch (value) {
-      case 'response.content_part.done': return ResponseContentPartDoneEventType.responseContentPartDone;
-      default: throw ArgumentError('Unknown ResponseContentPartDoneEventType: $value');
+      case 'response.content_part.done':
+        return ResponseContentPartDoneEventType.responseContentPartDone;
+      default:
+        throw ArgumentError('Unknown ResponseContentPartDoneEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseContentPartDoneEventType.responseContentPartDone: return 'response.content_part.done';
+      case ResponseContentPartDoneEventType.responseContentPartDone:
+        return 'response.content_part.done';
     }
   }
 

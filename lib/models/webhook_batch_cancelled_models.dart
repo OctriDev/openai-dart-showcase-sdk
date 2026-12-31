@@ -13,30 +13,38 @@ class WebhookBatchCancelledData implements SdkJsonModel {
 
   WebhookBatchCancelledData Function({String id}) get copyWith => _copyWith;
 
-  WebhookBatchCancelledData _copyWith({Object? id = sdkOmittedValue}) => WebhookBatchCancelledData(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-  );
+  WebhookBatchCancelledData _copyWith({Object? id = sdkOmittedValue}) =>
+      WebhookBatchCancelledData(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+      );
 
-  factory WebhookBatchCancelledData.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhookBatchCancelledData(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-  ), json);
+  factory WebhookBatchCancelledData.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookBatchCancelledData(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-  };
+        'id': id,
+      };
 }
 
 /// Sent when a batch API request has been cancelled.
 class WebhookBatchCancelled implements SdkJsonModel {
   /// The Unix timestamp (in seconds) of when the batch API request was cancelled.
   final int createdAt;
+
   /// The unique ID of the event.
   final String id;
+
   /// Event data payload.
   final WebhookBatchCancelledData data;
+
   /// The object of the event. Always `event`.
   final WebhookBatchCancelledObject? object;
+
   /// The type of the event. Always `batch.cancelled`.
   final WebhookBatchCancelledType type;
 
@@ -62,34 +70,54 @@ class WebhookBatchCancelled implements SdkJsonModel {
     Object? data = sdkOmittedValue,
     Object? object = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => WebhookBatchCancelled(
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    data: identical(data, sdkOmittedValue) ? this.data : data as WebhookBatchCancelledData,
-    object: identical(object, sdkOmittedValue) ? this.object : object as WebhookBatchCancelledObject?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as WebhookBatchCancelledType,
-  );
+  }) =>
+      WebhookBatchCancelled(
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as WebhookBatchCancelledData,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as WebhookBatchCancelledObject?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as WebhookBatchCancelledType,
+      );
 
-  factory WebhookBatchCancelled.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhookBatchCancelled(
-    createdAt: sdkRequired<int>((json['created_at'] as num?)?.toInt(), 'created_at'),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    data: sdkRequired<WebhookBatchCancelledData>(
-      json['data'] != null ? WebhookBatchCancelledData.fromJson(json['data'] as Map<String, dynamic>) : null,
-      'data',
-    ),
-    object: json['object'] != null ? WebhookBatchCancelledObject.fromJson(json['object'] as String) : null,
-    type: sdkRequired<WebhookBatchCancelledType>(
-      json['type'] != null ? WebhookBatchCancelledType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory WebhookBatchCancelled.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookBatchCancelled(
+            createdAt: sdkRequired<int>(
+                (json['created_at'] as num?)?.toInt(), 'created_at'),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            data: sdkRequired<WebhookBatchCancelledData>(
+              json['data'] != null
+                  ? WebhookBatchCancelledData.fromJson(
+                      json['data'] as Map<String, dynamic>)
+                  : null,
+              'data',
+            ),
+            object: json['object'] != null
+                ? WebhookBatchCancelledObject.fromJson(json['object'] as String)
+                : null,
+            type: sdkRequired<WebhookBatchCancelledType>(
+              json['type'] != null
+                  ? WebhookBatchCancelledType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'created_at': createdAt,
-    'id': id,
-    'data': data.toJson(),
-    if (object case final value?) 'object': value.toJson(),
-    'type': type.toJson(),
-  };
+        'created_at': createdAt,
+        'id': id,
+        'data': data.toJson(),
+        if (object case final value?) 'object': value.toJson(),
+        'type': type.toJson(),
+      };
 }

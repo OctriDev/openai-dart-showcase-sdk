@@ -8,16 +8,20 @@ part of 'vaults_create.dart';
 /// placeholder, not the secret. Use the placeholder unchanged in outgoing requests. The egress proxy replaces the
 /// placeholder with the secret for allowed HTTPS destinations on ports 443 and 8443. Sandbox code cannot read the real
 /// secret or use it for local computation, such as signing a request.
-class CreateVaultCredentialAuthParamEnvironmentVariable implements SdkJsonModel {
+class CreateVaultCredentialAuthParamEnvironmentVariable
+    implements SdkJsonModel {
   /// The type of the object. Always `environment_variable`.
   final CreateVaultCredentialAuthParamEnvironmentVariableType type;
+
   /// The environment variable name that receives the placeholder, such as `SERVICE_API_KEY`. Use ASCII letters, digits,
   /// and underscores, starting with a letter or underscore. Names starting with `CODEX_` and managed proxy or
   /// certificate variable names are reserved.
   final String secretName;
+
   /// The write-only secret to store. Never returned in credential resources or supplied directly to sandbox code. Must
   /// be nonempty and must not contain carriage returns, newlines, or NUL bytes.
   final String secretValue;
+
   /// The destinations where the proxy can substitute this secret. The environment network policy must also allow them.
   final VaultCredentialNetworkingParam networking;
 
@@ -40,34 +44,52 @@ class CreateVaultCredentialAuthParamEnvironmentVariable implements SdkJsonModel 
     Object? secretName = sdkOmittedValue,
     Object? secretValue = sdkOmittedValue,
     Object? networking = sdkOmittedValue,
-  }) => CreateVaultCredentialAuthParamEnvironmentVariable(
-    type: identical(type, sdkOmittedValue) ? this.type : type as CreateVaultCredentialAuthParamEnvironmentVariableType,
-    secretName: identical(secretName, sdkOmittedValue) ? this.secretName : secretName as String,
-    secretValue: identical(secretValue, sdkOmittedValue) ? this.secretValue : secretValue as String,
-    networking: identical(networking, sdkOmittedValue) ? this.networking : networking as VaultCredentialNetworkingParam,
-  );
+  }) =>
+      CreateVaultCredentialAuthParamEnvironmentVariable(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as CreateVaultCredentialAuthParamEnvironmentVariableType,
+        secretName: identical(secretName, sdkOmittedValue)
+            ? this.secretName
+            : secretName as String,
+        secretValue: identical(secretValue, sdkOmittedValue)
+            ? this.secretValue
+            : secretValue as String,
+        networking: identical(networking, sdkOmittedValue)
+            ? this.networking
+            : networking as VaultCredentialNetworkingParam,
+      );
 
-  factory CreateVaultCredentialAuthParamEnvironmentVariable.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateVaultCredentialAuthParamEnvironmentVariable(
-    type: sdkRequired<CreateVaultCredentialAuthParamEnvironmentVariableType>(
-      json['type'] != null
-        ? CreateVaultCredentialAuthParamEnvironmentVariableType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    secretName: sdkRequired<String>(json['secret_name'] as String?, 'secret_name'),
-    secretValue: sdkRequired<String>(json['secret_value'] as String?, 'secret_value'),
-    networking: sdkRequired<VaultCredentialNetworkingParam>(
-      json['networking'] != null ? VaultCredentialNetworkingParam.fromJson(json['networking']) : null,
-      'networking',
-    ),
-  ), json);
+  factory CreateVaultCredentialAuthParamEnvironmentVariable.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateVaultCredentialAuthParamEnvironmentVariable(
+            type: sdkRequired<
+                CreateVaultCredentialAuthParamEnvironmentVariableType>(
+              json['type'] != null
+                  ? CreateVaultCredentialAuthParamEnvironmentVariableType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            secretName: sdkRequired<String>(
+                json['secret_name'] as String?, 'secret_name'),
+            secretValue: sdkRequired<String>(
+                json['secret_value'] as String?, 'secret_value'),
+            networking: sdkRequired<VaultCredentialNetworkingParam>(
+              json['networking'] != null
+                  ? VaultCredentialNetworkingParam.fromJson(json['networking'])
+                  : null,
+              'networking',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'secret_name': secretName,
-    'secret_value': secretValue,
-    'networking': networking.toJson(),
-  };
+        'type': type.toJson(),
+        'secret_name': secretName,
+        'secret_value': secretValue,
+        'networking': networking.toJson(),
+      };
 }

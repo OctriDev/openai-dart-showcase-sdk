@@ -14,24 +14,33 @@ class BetaResponseFormatJsonObject implements SdkJsonModel {
 
   const BetaResponseFormatJsonObject({required this.type});
 
-  BetaResponseFormatJsonObject Function({BetaResponseFormatJsonObjectType type}) get copyWith => _copyWith;
+  BetaResponseFormatJsonObject Function({BetaResponseFormatJsonObjectType type})
+      get copyWith => _copyWith;
 
-  BetaResponseFormatJsonObject _copyWith({Object? type = sdkOmittedValue}) => BetaResponseFormatJsonObject(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaResponseFormatJsonObjectType,
-  );
+  BetaResponseFormatJsonObject _copyWith({Object? type = sdkOmittedValue}) =>
+      BetaResponseFormatJsonObject(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaResponseFormatJsonObjectType,
+      );
 
   factory BetaResponseFormatJsonObject.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaResponseFormatJsonObject(
-    type: sdkRequired<BetaResponseFormatJsonObjectType>(
-      json['type'] != null ? BetaResponseFormatJsonObjectType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          BetaResponseFormatJsonObject(
+            type: sdkRequired<BetaResponseFormatJsonObjectType>(
+              json['type'] != null
+                  ? BetaResponseFormatJsonObjectType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }
 
 /// The schema for the response format, described as a JSON Schema object.
@@ -39,15 +48,18 @@ class BetaResponseFormatJsonObject implements SdkJsonModel {
 class BetaResponseFormatJsonSchemaSchema {
   final Map<String, dynamic> value;
 
-  const BetaResponseFormatJsonSchemaSchema({this.value = const <String, dynamic>{}});
+  const BetaResponseFormatJsonSchemaSchema(
+      {this.value = const <String, dynamic>{}});
 
-  factory BetaResponseFormatJsonSchemaSchema.fromJson(Map<String, dynamic> json) => BetaResponseFormatJsonSchemaSchema(
-    value: json.map((key, value) => MapEntry(key, value)),
-  );
+  factory BetaResponseFormatJsonSchemaSchema.fromJson(
+          Map<String, dynamic> json) =>
+      BetaResponseFormatJsonSchemaSchema(
+        value: json.map((key, value) => MapEntry(key, value)),
+      );
 
   Map<String, dynamic> toJson() => value.map(
-    (key, value) => MapEntry(key, value),
-  );
+        (key, value) => MapEntry(key, value),
+      );
 
   dynamic operator [](String key) => value[key];
   Iterable<String> get keys => value.keys;
@@ -60,21 +72,30 @@ class BetaResponseFormatText implements SdkJsonModel {
 
   const BetaResponseFormatText({required this.type});
 
-  BetaResponseFormatText Function({BetaResponseFormatTextType type}) get copyWith => _copyWith;
+  BetaResponseFormatText Function({BetaResponseFormatTextType type})
+      get copyWith => _copyWith;
 
-  BetaResponseFormatText _copyWith({Object? type = sdkOmittedValue}) => BetaResponseFormatText(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaResponseFormatTextType,
-  );
+  BetaResponseFormatText _copyWith({Object? type = sdkOmittedValue}) =>
+      BetaResponseFormatText(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaResponseFormatTextType,
+      );
 
-  factory BetaResponseFormatText.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaResponseFormatText(
-    type: sdkRequired<BetaResponseFormatTextType>(
-      json['type'] != null ? BetaResponseFormatTextType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaResponseFormatText.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponseFormatText(
+            type: sdkRequired<BetaResponseFormatTextType>(
+              json['type'] != null
+                  ? BetaResponseFormatTextType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

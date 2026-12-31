@@ -5,42 +5,49 @@ part of 'responses_beta_responses.dart';
 
 // responses_beta_responses domain models
 final class BetaResponsesCompactOpenaiBeta {
-
   final String value;
 
   const BetaResponsesCompactOpenaiBeta._(this.value);
 
-  factory BetaResponsesCompactOpenaiBeta.fromJson(String value) => BetaResponsesCompactOpenaiBeta._(value);
+  factory BetaResponsesCompactOpenaiBeta.fromJson(String value) =>
+      BetaResponsesCompactOpenaiBeta._(value);
 
-  static const responsesMultiAgentV1 = BetaResponsesCompactOpenaiBeta._('responses_multi_agent=v1');
+  static const responsesMultiAgentV1 =
+      BetaResponsesCompactOpenaiBeta._('responses_multi_agent=v1');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaResponsesCompactOpenaiBeta && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaResponsesCompactOpenaiBeta && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class BetaResponsesCountInputTokensOpenaiBeta {
-
   final String value;
 
   const BetaResponsesCountInputTokensOpenaiBeta._(this.value);
 
   factory BetaResponsesCountInputTokensOpenaiBeta.fromJson(String value) =>
-    BetaResponsesCountInputTokensOpenaiBeta._(value);
+      BetaResponsesCountInputTokensOpenaiBeta._(value);
 
-  static const responsesMultiAgentV1 = BetaResponsesCountInputTokensOpenaiBeta._('responses_multi_agent=v1');
+  static const responsesMultiAgentV1 =
+      BetaResponsesCountInputTokensOpenaiBeta._('responses_multi_agent=v1');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaResponsesCountInputTokensOpenaiBeta && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaResponsesCountInputTokensOpenaiBeta && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

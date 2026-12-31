@@ -10,54 +10,62 @@ sealed class BetaFunctionShellCallItemParamEnvironment extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = BetaLocalEnvironmentParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaFunctionShellCallItemParamEnvironmentLocal(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaFunctionShellCallItemParamEnvironmentLocal(value);
+        }
       } catch (_) {}
       try {
         final value = BetaContainerReferenceParam.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaFunctionShellCallItemParamEnvironmentContainerReference(value);
+          return BetaFunctionShellCallItemParamEnvironmentContainerReference(
+              value);
         }
       } catch (_) {}
     }
     try {
       return BetaFunctionShellCallItemParamEnvironmentLocal(
-        BetaLocalEnvironmentParam.fromJson(json as Map<String, dynamic>)
-      );
+          BetaLocalEnvironmentParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaFunctionShellCallItemParamEnvironmentContainerReference(
-        BetaContainerReferenceParam.fromJson(json as Map<String, dynamic>)
-      );
+          BetaContainerReferenceParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "local",
-        "container_reference",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "local",
+          "container_reference",
+        }.contains(json["type"])) {
       return UnknownBetaFunctionShellCallItemParamEnvironment(json);
     }
-    throw FormatException("No variant matched for BetaFunctionShellCallItemParamEnvironment");
+    throw FormatException(
+        "No variant matched for BetaFunctionShellCallItemParamEnvironment");
   }
 }
 
-final class BetaFunctionShellCallItemParamEnvironmentLocal extends BetaFunctionShellCallItemParamEnvironment {
+final class BetaFunctionShellCallItemParamEnvironmentLocal
+    extends BetaFunctionShellCallItemParamEnvironment {
   final BetaLocalEnvironmentParam value;
   const BetaFunctionShellCallItemParamEnvironmentLocal(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaFunctionShellCallItemParamEnvironmentContainerReference
-  extends BetaFunctionShellCallItemParamEnvironment {
+    extends BetaFunctionShellCallItemParamEnvironment {
   final BetaContainerReferenceParam value;
   const BetaFunctionShellCallItemParamEnvironmentContainerReference(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaFunctionShellCallItemParamEnvironment] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaFunctionShellCallItemParamEnvironment extends BetaFunctionShellCallItemParamEnvironment {
+final class UnknownBetaFunctionShellCallItemParamEnvironment
+    extends BetaFunctionShellCallItemParamEnvironment {
   final Map<String, dynamic> raw;
   const UnknownBetaFunctionShellCallItemParamEnvironment(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

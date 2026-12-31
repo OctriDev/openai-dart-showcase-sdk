@@ -6,16 +6,19 @@ part of 'chat_chat_completion_request.dart';
 // chat_chat_completion_request domain models
 sealed class ChatCompletionRequestAssistantMessageContentPart extends SdkUnion {
   const ChatCompletionRequestAssistantMessageContentPart();
-  factory ChatCompletionRequestAssistantMessageContentPart.fromJson(Object? json) {
+  factory ChatCompletionRequestAssistantMessageContentPart.fromJson(
+      Object? json) {
     if (json is Map<String, dynamic>) {
       try {
-        final value = ChatCompletionRequestMessageContentPartText.fromJson(json);
+        final value =
+            ChatCompletionRequestMessageContentPartText.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
           return ChatCompletionRequestAssistantMessageContentPartText(value);
         }
       } catch (_) {}
       try {
-        final value = ChatCompletionRequestMessageContentPartRefusal.fromJson(json);
+        final value =
+            ChatCompletionRequestMessageContentPartRefusal.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
           return ChatCompletionRequestAssistantMessageContentPartRefusal(value);
         }
@@ -23,40 +26,47 @@ sealed class ChatCompletionRequestAssistantMessageContentPart extends SdkUnion {
     }
     try {
       return ChatCompletionRequestAssistantMessageContentPartText(
-        ChatCompletionRequestMessageContentPartText.fromJson(json as Map<String, dynamic>)
-      );
+          ChatCompletionRequestMessageContentPartText.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ChatCompletionRequestAssistantMessageContentPartRefusal(
-        ChatCompletionRequestMessageContentPartRefusal.fromJson(json as Map<String, dynamic>)
-      );
+          ChatCompletionRequestMessageContentPartRefusal.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"text", "refusal"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"text", "refusal"}.contains(json["type"])) {
       return UnknownChatCompletionRequestAssistantMessageContentPart(json);
     }
-    throw FormatException("No variant matched for ChatCompletionRequestAssistantMessageContentPart");
+    throw FormatException(
+        "No variant matched for ChatCompletionRequestAssistantMessageContentPart");
   }
 }
 
 final class ChatCompletionRequestAssistantMessageContentPartText
-  extends ChatCompletionRequestAssistantMessageContentPart {
+    extends ChatCompletionRequestAssistantMessageContentPart {
   final ChatCompletionRequestMessageContentPartText value;
   const ChatCompletionRequestAssistantMessageContentPartText(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ChatCompletionRequestAssistantMessageContentPartRefusal
-  extends ChatCompletionRequestAssistantMessageContentPart {
+    extends ChatCompletionRequestAssistantMessageContentPart {
   final ChatCompletionRequestMessageContentPartRefusal value;
   const ChatCompletionRequestAssistantMessageContentPartRefusal(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [ChatCompletionRequestAssistantMessageContentPart] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownChatCompletionRequestAssistantMessageContentPart
-  extends ChatCompletionRequestAssistantMessageContentPart {
+    extends ChatCompletionRequestAssistantMessageContentPart {
   final Map<String, dynamic> raw;
   const UnknownChatCompletionRequestAssistantMessageContentPart(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

@@ -8,12 +8,15 @@ part of 'webhook_agent_session_envelope.dart';
 class WebhookAgentSessionEnvelope implements SdkJsonModel {
   /// The unique ID of the event.
   final String id;
+
   /// The object type. Always `event`.
   final WebhookAgentSessionEnvelopeObject object;
+
   /// The Unix timestamp, in seconds, when the event was created.
   final int createdAt;
 
-  const WebhookAgentSessionEnvelope({required this.id, required this.object, required this.createdAt});
+  const WebhookAgentSessionEnvelope(
+      {required this.id, required this.object, required this.createdAt});
 
   WebhookAgentSessionEnvelope Function({
     String id,
@@ -25,25 +28,37 @@ class WebhookAgentSessionEnvelope implements SdkJsonModel {
     Object? id = sdkOmittedValue,
     Object? object = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
-  }) => WebhookAgentSessionEnvelope(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    object: identical(object, sdkOmittedValue) ? this.object : object as WebhookAgentSessionEnvelopeObject,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int,
-  );
+  }) =>
+      WebhookAgentSessionEnvelope(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as WebhookAgentSessionEnvelopeObject,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int,
+      );
 
-  factory WebhookAgentSessionEnvelope.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhookAgentSessionEnvelope(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    object: sdkRequired<WebhookAgentSessionEnvelopeObject>(
-      json['object'] != null ? WebhookAgentSessionEnvelopeObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    createdAt: sdkRequired<int>((json['created_at'] as num?)?.toInt(), 'created_at'),
-  ), json);
+  factory WebhookAgentSessionEnvelope.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookAgentSessionEnvelope(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            object: sdkRequired<WebhookAgentSessionEnvelopeObject>(
+              json['object'] != null
+                  ? WebhookAgentSessionEnvelopeObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            createdAt: sdkRequired<int>(
+                (json['created_at'] as num?)?.toInt(), 'created_at'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'object': object.toJson(),
-    'created_at': createdAt,
-  };
+        'id': id,
+        'object': object.toJson(),
+        'created_at': createdAt,
+      };
 }

@@ -168,19 +168,25 @@ Future<CreateCompletionResponse> createCompletion(ClientConfig config,
             'user': SdkUtils.optional(user)
           },
           operationId: 'createCompletion',
-          fromJsonRaw: (value) => CreateCompletionResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CreateCompletionResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Creates a completion from a prompt using the specified model and generation parameters. Supply `model` and `prompt`;
 /// use `stream` to receive partial results as server-sent events instead of a single response. The response contains
@@ -270,51 +276,49 @@ Future<CreateCompletionResponse> createCompletion(ClientConfig config,
 ///   more](https://developers.openai.com/api/docs/guides/safety-best-practices#im
 ///   plement-safety-identifiers).
 Stream<CreateCompletionResponse> createCompletionStream(
-  ClientConfig config,
-  {
-    required String model,
-    required CreateCompletionRequestPrompt? prompt,
-    int? bestOf,
-    bool? echo,
-    double? frequencyPenalty,
-    Map<String, int>? logitBias,
-    int? logprobs,
-    int? maxTokens,
-    int? n,
-    double? presencePenalty,
-    int? seed,
-    StopConfiguration? stop,
-    ChatCompletionStreamOptions? streamOptions,
-    String? suffix,
-    double? temperature,
-    double? topP,
-    String? user,
-    RequestOptions? requestOptions,
-  }
-) async* {
+  ClientConfig config, {
+  required String model,
+  required CreateCompletionRequestPrompt? prompt,
+  int? bestOf,
+  bool? echo,
+  double? frequencyPenalty,
+  Map<String, int>? logitBias,
+  int? logprobs,
+  int? maxTokens,
+  int? n,
+  double? presencePenalty,
+  int? seed,
+  StopConfiguration? stop,
+  ChatCompletionStreamOptions? streamOptions,
+  String? suffix,
+  double? temperature,
+  double? topP,
+  String? user,
+  RequestOptions? requestOptions,
+}) async* {
   await for (final event in sdkStream(
     'POST',
     '/completions',
     config: config,
     body: {
-    'model': model,
-    'prompt': prompt,
-    'best_of': SdkUtils.optional(bestOf),
-    'echo': SdkUtils.optional(echo),
-    'frequency_penalty': SdkUtils.optional(frequencyPenalty),
-    'logit_bias': SdkUtils.optional(logitBias),
-    'logprobs': SdkUtils.optional(logprobs),
-    'max_tokens': SdkUtils.optional(maxTokens),
-    'n': SdkUtils.optional(n),
-    'presence_penalty': SdkUtils.optional(presencePenalty),
-    'seed': SdkUtils.optional(seed),
-    'stop': SdkUtils.optional(stop),
-    'stream_options': SdkUtils.optional(streamOptions),
-    'suffix': SdkUtils.optional(suffix),
-    'temperature': SdkUtils.optional(temperature),
-    'top_p': SdkUtils.optional(topP),
-    'user': SdkUtils.optional(user),
-  },
+      'model': model,
+      'prompt': prompt,
+      'best_of': SdkUtils.optional(bestOf),
+      'echo': SdkUtils.optional(echo),
+      'frequency_penalty': SdkUtils.optional(frequencyPenalty),
+      'logit_bias': SdkUtils.optional(logitBias),
+      'logprobs': SdkUtils.optional(logprobs),
+      'max_tokens': SdkUtils.optional(maxTokens),
+      'n': SdkUtils.optional(n),
+      'presence_penalty': SdkUtils.optional(presencePenalty),
+      'seed': SdkUtils.optional(seed),
+      'stop': SdkUtils.optional(stop),
+      'stream_options': SdkUtils.optional(streamOptions),
+      'suffix': SdkUtils.optional(suffix),
+      'temperature': SdkUtils.optional(temperature),
+      'top_p': SdkUtils.optional(topP),
+      'user': SdkUtils.optional(user),
+    },
     operationId: 'createCompletionStream',
     streamFormat: 'sse',
     streamMediaType: 'text/event-stream',
@@ -332,7 +336,8 @@ Stream<CreateCompletionResponse> createCompletionStream(
     if (event.data == '[DONE]') return;
     yield sdkEventValue(
       event,
-      () => sdkDecode(() => CreateCompletionResponse.fromJson(event.data as Map<String, dynamic>)),
+      () => sdkDecode(() => CreateCompletionResponse.fromJson(
+          event.data as Map<String, dynamic>)),
     );
   }
 }

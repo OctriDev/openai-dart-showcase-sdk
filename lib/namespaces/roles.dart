@@ -6,6 +6,7 @@ part of '../open_ai.dart';
 class RolesNamespace {
   final ClientConfig _config;
   RolesNamespace(ClientConfig config) : _config = config;
+
   /// Lists roles configured for the organization. Use `limit` to control the number of roles returned and `order` to
   /// choose the sort direction. Continue through the results with the `after` cursor from the previous response's
   /// `next` field.
@@ -16,7 +17,11 @@ class RolesNamespace {
       String? after,
       ListRolesOrder? order,
       RequestOptions? requestOptions}) async {
-    return roles_methods.listRoles(_config, limit: limit, after: after, order: order, requestOptions: requestOptions);
+    return roles_methods.listRoles(_config,
+        limit: limit,
+        after: after,
+        order: order,
+        requestOptions: requestOptions);
   }
 
   /// Lists roles configured for the organization. Use `limit` to control the number of roles returned and `order` to
@@ -63,7 +68,8 @@ class RolesNamespace {
   /// Retrieves an organization role.
   Future<Role> retrieve(
       {required String roleId, RequestOptions? requestOptions}) async {
-    return roles_methods.retrieveRole(_config, roleId: roleId, requestOptions: requestOptions);
+    return roles_methods.retrieveRole(_config,
+        roleId: roleId, requestOptions: requestOptions);
   }
 
   /// Updates an existing organization role. Use `role_id` to identify the role and provide any of `permissions`,
@@ -92,7 +98,8 @@ class RolesNamespace {
   /// Deletes a custom role from the organization.
   Future<RoleDeletedResource> delete(
       {required String roleId, RequestOptions? requestOptions}) async {
-    return roles_methods.deleteRole(_config, roleId: roleId, requestOptions: requestOptions);
+    return roles_methods.deleteRole(_config,
+        roleId: roleId, requestOptions: requestOptions);
   }
 
   /// Lists the roles configured for a project in a paginated response. Use `limit` to set the page size, `after` to
@@ -209,5 +216,4 @@ class RolesNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

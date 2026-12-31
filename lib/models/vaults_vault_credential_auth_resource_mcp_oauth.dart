@@ -8,10 +8,13 @@ part of 'vaults_vault.dart';
 class VaultCredentialAuthResourceMcpOauth implements SdkJsonModel {
   /// The type of the object. Always `mcp_oauth`.
   final VaultCredentialAuthResourceMcpOauthType type;
+
   /// The HTTPS MCP server URL authorized by this credential.
   final String mcpServerUrl;
+
   /// When the OAuth access token expires, as an RFC 3339 timestamp, if known.
   final String? expiresAt;
+
   /// Public refresh metadata without refresh tokens or OAuth client secrets.
   final McpOauthRefreshResource? refresh;
 
@@ -34,29 +37,48 @@ class VaultCredentialAuthResourceMcpOauth implements SdkJsonModel {
     Object? mcpServerUrl = sdkOmittedValue,
     Object? expiresAt = sdkOmittedValue,
     Object? refresh = sdkOmittedValue,
-  }) => VaultCredentialAuthResourceMcpOauth(
-    type: identical(type, sdkOmittedValue) ? this.type : type as VaultCredentialAuthResourceMcpOauthType,
-    mcpServerUrl: identical(mcpServerUrl, sdkOmittedValue) ? this.mcpServerUrl : mcpServerUrl as String,
-    expiresAt: identical(expiresAt, sdkOmittedValue) ? this.expiresAt : expiresAt as String?,
-    refresh: identical(refresh, sdkOmittedValue) ? this.refresh : refresh as McpOauthRefreshResource?,
-  );
+  }) =>
+      VaultCredentialAuthResourceMcpOauth(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as VaultCredentialAuthResourceMcpOauthType,
+        mcpServerUrl: identical(mcpServerUrl, sdkOmittedValue)
+            ? this.mcpServerUrl
+            : mcpServerUrl as String,
+        expiresAt: identical(expiresAt, sdkOmittedValue)
+            ? this.expiresAt
+            : expiresAt as String?,
+        refresh: identical(refresh, sdkOmittedValue)
+            ? this.refresh
+            : refresh as McpOauthRefreshResource?,
+      );
 
-  factory VaultCredentialAuthResourceMcpOauth.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(VaultCredentialAuthResourceMcpOauth(
-    type: sdkRequired<VaultCredentialAuthResourceMcpOauthType>(
-      json['type'] != null ? VaultCredentialAuthResourceMcpOauthType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    mcpServerUrl: sdkRequired<String>(json['mcp_server_url'] as String?, 'mcp_server_url'),
-    expiresAt: json['expires_at'] as String?,
-    refresh: json['refresh'] != null ? McpOauthRefreshResource.fromJson(json['refresh'] as Map<String, dynamic>) : null,
-  ), json);
+  factory VaultCredentialAuthResourceMcpOauth.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          VaultCredentialAuthResourceMcpOauth(
+            type: sdkRequired<VaultCredentialAuthResourceMcpOauthType>(
+              json['type'] != null
+                  ? VaultCredentialAuthResourceMcpOauthType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            mcpServerUrl: sdkRequired<String>(
+                json['mcp_server_url'] as String?, 'mcp_server_url'),
+            expiresAt: json['expires_at'] as String?,
+            refresh: json['refresh'] != null
+                ? McpOauthRefreshResource.fromJson(
+                    json['refresh'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'mcp_server_url': mcpServerUrl,
-    'expires_at': expiresAt,
-    'refresh': refresh?.toJson(),
-  };
+        'type': type.toJson(),
+        'mcp_server_url': mcpServerUrl,
+        'expires_at': expiresAt,
+        'refresh': refresh?.toJson(),
+      };
 }

@@ -8,32 +8,44 @@ part of 'sessions.dart';
 class ExpiresAfterParam implements SdkJsonModel {
   /// Base timestamp used to calculate expiration. Currently fixed to `created_at`.
   final ExpiresAfterParamAnchor anchor;
+
   /// Number of seconds after the anchor when the session expires.
   final int seconds;
 
   const ExpiresAfterParam({required this.anchor, required this.seconds});
 
-  ExpiresAfterParam Function({ExpiresAfterParamAnchor anchor, int seconds}) get copyWith => _copyWith;
+  ExpiresAfterParam Function({ExpiresAfterParamAnchor anchor, int seconds})
+      get copyWith => _copyWith;
 
   ExpiresAfterParam _copyWith({
     Object? anchor = sdkOmittedValue,
     Object? seconds = sdkOmittedValue,
-  }) => ExpiresAfterParam(
-    anchor: identical(anchor, sdkOmittedValue) ? this.anchor : anchor as ExpiresAfterParamAnchor,
-    seconds: identical(seconds, sdkOmittedValue) ? this.seconds : seconds as int,
-  );
+  }) =>
+      ExpiresAfterParam(
+        anchor: identical(anchor, sdkOmittedValue)
+            ? this.anchor
+            : anchor as ExpiresAfterParamAnchor,
+        seconds:
+            identical(seconds, sdkOmittedValue) ? this.seconds : seconds as int,
+      );
 
-  factory ExpiresAfterParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ExpiresAfterParam(
-    anchor: sdkRequired<ExpiresAfterParamAnchor>(
-      json['anchor'] != null ? ExpiresAfterParamAnchor.fromJson(json['anchor'] as String) : null,
-      'anchor',
-    ),
-    seconds: sdkRequired<int>((json['seconds'] as num?)?.toInt(), 'seconds'),
-  ), json);
+  factory ExpiresAfterParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ExpiresAfterParam(
+            anchor: sdkRequired<ExpiresAfterParamAnchor>(
+              json['anchor'] != null
+                  ? ExpiresAfterParamAnchor.fromJson(json['anchor'] as String)
+                  : null,
+              'anchor',
+            ),
+            seconds:
+                sdkRequired<int>((json['seconds'] as num?)?.toInt(), 'seconds'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'anchor': anchor.toJson(),
-    'seconds': seconds,
-  };
+        'anchor': anchor.toJson(),
+        'seconds': seconds,
+      };
 }

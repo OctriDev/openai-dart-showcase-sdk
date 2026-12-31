@@ -8,29 +8,40 @@ part of 'shared.dart';
 class SummaryTextContent implements SdkJsonModel {
   /// The type of the object. Always `summary_text`.
   final SummaryTextContentType type;
+
   /// A summary of the reasoning output from the model so far.
   final String text;
 
   const SummaryTextContent({required this.type, required this.text});
 
-  SummaryTextContent Function({SummaryTextContentType type, String text}) get copyWith => _copyWith;
+  SummaryTextContent Function({SummaryTextContentType type, String text})
+      get copyWith => _copyWith;
 
-  SummaryTextContent _copyWith({Object? type = sdkOmittedValue, Object? text = sdkOmittedValue}) => SummaryTextContent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as SummaryTextContentType,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String,
-  );
+  SummaryTextContent _copyWith(
+          {Object? type = sdkOmittedValue, Object? text = sdkOmittedValue}) =>
+      SummaryTextContent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as SummaryTextContentType,
+        text: identical(text, sdkOmittedValue) ? this.text : text as String,
+      );
 
-  factory SummaryTextContent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SummaryTextContent(
-    type: sdkRequired<SummaryTextContentType>(
-      json['type'] != null ? SummaryTextContentType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    text: sdkRequired<String>(json['text'] as String?, 'text'),
-  ), json);
+  factory SummaryTextContent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SummaryTextContent(
+            type: sdkRequired<SummaryTextContentType>(
+              json['type'] != null
+                  ? SummaryTextContentType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            text: sdkRequired<String>(json['text'] as String?, 'text'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'text': text,
-  };
+        'type': type.toJson(),
+        'text': text,
+      };
 }

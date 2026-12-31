@@ -8,16 +8,22 @@ part of 'usage.dart';
 class UsageAudioSpeechesResult implements SdkJsonModel {
   /// Required enumerated value serialized in the `object` wire field.
   final UsageAudioSpeechesResultObject object;
+
   /// The number of characters processed.
   final int characters;
+
   /// The count of requests made to the model.
   final int numModelRequests;
+
   /// Optional `string` value serialized in the `project_id` wire field.
   final String? projectId;
+
   /// Optional `string` value serialized in the `user_id` wire field.
   final String? userId;
+
   /// Optional `string` value serialized in the `api_key_id` wire field.
   final String? apiKeyId;
+
   /// Optional `string` value serialized in the `model` wire field.
   final String? model;
 
@@ -49,37 +55,60 @@ class UsageAudioSpeechesResult implements SdkJsonModel {
     Object? userId = sdkOmittedValue,
     Object? apiKeyId = sdkOmittedValue,
     Object? model = sdkOmittedValue,
-  }) => UsageAudioSpeechesResult(
-    object: identical(object, sdkOmittedValue) ? this.object : object as UsageAudioSpeechesResultObject,
-    characters: identical(characters, sdkOmittedValue) ? this.characters : characters as int,
-    numModelRequests: identical(numModelRequests, sdkOmittedValue) ? this.numModelRequests : numModelRequests as int,
-    projectId: identical(projectId, sdkOmittedValue) ? this.projectId : projectId as String?,
-    userId: identical(userId, sdkOmittedValue) ? this.userId : userId as String?,
-    apiKeyId: identical(apiKeyId, sdkOmittedValue) ? this.apiKeyId : apiKeyId as String?,
-    model: identical(model, sdkOmittedValue) ? this.model : model as String?,
-  );
+  }) =>
+      UsageAudioSpeechesResult(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as UsageAudioSpeechesResultObject,
+        characters: identical(characters, sdkOmittedValue)
+            ? this.characters
+            : characters as int,
+        numModelRequests: identical(numModelRequests, sdkOmittedValue)
+            ? this.numModelRequests
+            : numModelRequests as int,
+        projectId: identical(projectId, sdkOmittedValue)
+            ? this.projectId
+            : projectId as String?,
+        userId: identical(userId, sdkOmittedValue)
+            ? this.userId
+            : userId as String?,
+        apiKeyId: identical(apiKeyId, sdkOmittedValue)
+            ? this.apiKeyId
+            : apiKeyId as String?,
+        model:
+            identical(model, sdkOmittedValue) ? this.model : model as String?,
+      );
 
-  factory UsageAudioSpeechesResult.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(UsageAudioSpeechesResult(
-    object: sdkRequired<UsageAudioSpeechesResultObject>(
-      json['object'] != null ? UsageAudioSpeechesResultObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    characters: sdkRequired<int>((json['characters'] as num?)?.toInt(), 'characters'),
-    numModelRequests: sdkRequired<int>((json['num_model_requests'] as num?)?.toInt(), 'num_model_requests'),
-    projectId: json['project_id'] as String?,
-    userId: json['user_id'] as String?,
-    apiKeyId: json['api_key_id'] as String?,
-    model: json['model'] as String?,
-  ), json);
+  factory UsageAudioSpeechesResult.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UsageAudioSpeechesResult(
+            object: sdkRequired<UsageAudioSpeechesResultObject>(
+              json['object'] != null
+                  ? UsageAudioSpeechesResultObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            characters: sdkRequired<int>(
+                (json['characters'] as num?)?.toInt(), 'characters'),
+            numModelRequests: sdkRequired<int>(
+                (json['num_model_requests'] as num?)?.toInt(),
+                'num_model_requests'),
+            projectId: json['project_id'] as String?,
+            userId: json['user_id'] as String?,
+            apiKeyId: json['api_key_id'] as String?,
+            model: json['model'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'characters': characters,
-    'num_model_requests': numModelRequests,
-    if (projectId case final value?) 'project_id': value,
-    if (userId case final value?) 'user_id': value,
-    if (apiKeyId case final value?) 'api_key_id': value,
-    if (model case final value?) 'model': value,
-  };
+        'object': object.toJson(),
+        'characters': characters,
+        'num_model_requests': numModelRequests,
+        if (projectId case final value?) 'project_id': value,
+        if (userId case final value?) 'user_id': value,
+        if (apiKeyId case final value?) 'api_key_id': value,
+        if (model case final value?) 'model': value,
+      };
 }

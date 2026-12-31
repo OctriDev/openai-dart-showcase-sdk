@@ -8,46 +8,65 @@ part of 'responses_beta_moderation.dart';
 class BetaModeration implements SdkJsonModel {
   /// Moderation for the response input.
   final BetaModerationInput input;
+
   /// Moderation for the response output.
   final BetaModerationOutput output;
 
   const BetaModeration({required this.input, required this.output});
 
-  BetaModeration Function({BetaModerationInput input, BetaModerationOutput output}) get copyWith => _copyWith;
+  BetaModeration Function(
+      {BetaModerationInput input,
+      BetaModerationOutput output}) get copyWith => _copyWith;
 
-  BetaModeration _copyWith({Object? input = sdkOmittedValue, Object? output = sdkOmittedValue}) => BetaModeration(
-    input: identical(input, sdkOmittedValue) ? this.input : input as BetaModerationInput,
-    output: identical(output, sdkOmittedValue) ? this.output : output as BetaModerationOutput,
-  );
+  BetaModeration _copyWith(
+          {Object? input = sdkOmittedValue,
+          Object? output = sdkOmittedValue}) =>
+      BetaModeration(
+        input: identical(input, sdkOmittedValue)
+            ? this.input
+            : input as BetaModerationInput,
+        output: identical(output, sdkOmittedValue)
+            ? this.output
+            : output as BetaModerationOutput,
+      );
 
-  factory BetaModeration.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaModeration(
-    input: sdkRequired<BetaModerationInput>(
-      json['input'] != null ? BetaModerationInput.fromJson(json['input']) : null,
-      'input',
-    ),
-    output: sdkRequired<BetaModerationOutput>(
-      json['output'] != null ? BetaModerationOutput.fromJson(json['output']) : null,
-      'output',
-    ),
-  ), json);
+  factory BetaModeration.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      BetaModeration(
+        input: sdkRequired<BetaModerationInput>(
+          json['input'] != null
+              ? BetaModerationInput.fromJson(json['input'])
+              : null,
+          'input',
+        ),
+        output: sdkRequired<BetaModerationOutput>(
+          json['output'] != null
+              ? BetaModerationOutput.fromJson(json['output'])
+              : null,
+          'output',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'input': input.toJson(),
-    'output': output.toJson(),
-  };
+        'input': input.toJson(),
+        'output': output.toJson(),
+      };
 }
 
 /// An error produced while attempting moderation for the response input or output.
 class BetaModerationErrorBody implements SdkJsonModel {
   /// The object type, which was always `error` for moderation failures.
   final BetaModerationErrorBodyType type;
+
   /// The error code.
   final String code;
+
   /// The error message.
   final String message;
 
-  const BetaModerationErrorBody({required this.type, required this.code, required this.message});
+  const BetaModerationErrorBody(
+      {required this.type, required this.code, required this.message});
 
   BetaModerationErrorBody Function({
     BetaModerationErrorBodyType type,
@@ -59,27 +78,37 @@ class BetaModerationErrorBody implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? code = sdkOmittedValue,
     Object? message = sdkOmittedValue,
-  }) => BetaModerationErrorBody(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaModerationErrorBodyType,
-    code: identical(code, sdkOmittedValue) ? this.code : code as String,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-  );
+  }) =>
+      BetaModerationErrorBody(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaModerationErrorBodyType,
+        code: identical(code, sdkOmittedValue) ? this.code : code as String,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+      );
 
-  factory BetaModerationErrorBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaModerationErrorBody(
-    type: sdkRequired<BetaModerationErrorBodyType>(
-      json['type'] != null ? BetaModerationErrorBodyType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    code: sdkRequired<String>(json['code'] as String?, 'code'),
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-  ), json);
+  factory BetaModerationErrorBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaModerationErrorBody(
+            type: sdkRequired<BetaModerationErrorBodyType>(
+              json['type'] != null
+                  ? BetaModerationErrorBodyType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            code: sdkRequired<String>(json['code'] as String?, 'code'),
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'code': code,
-    'message': message,
-  };
+        'type': type.toJson(),
+        'code': code,
+        'message': message,
+      };
 }
 
 sealed class BetaModerationInput extends SdkUnion {
@@ -88,25 +117,31 @@ sealed class BetaModerationInput extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = BetaModerationResultBody.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaModerationInputResultBody(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaModerationInputResultBody(value);
+        }
       } catch (_) {}
       try {
         final value = BetaModerationErrorBody.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaModerationInputErrorBody(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaModerationInputErrorBody(value);
+        }
       } catch (_) {}
     }
     try {
-      return BetaModerationInputResultBody(BetaModerationResultBody.fromJson(json as Map<String, dynamic>));
+      return BetaModerationInputResultBody(
+          BetaModerationResultBody.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return BetaModerationInputErrorBody(BetaModerationErrorBody.fromJson(json as Map<String, dynamic>));
+      return BetaModerationInputErrorBody(
+          BetaModerationErrorBody.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "moderation_result",
-        "error",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "moderation_result",
+          "error",
+        }.contains(json["type"])) {
       return UnknownBetaModerationInput(json);
     }
     throw FormatException("No variant matched for BetaModerationInput");
@@ -116,43 +151,50 @@ sealed class BetaModerationInput extends SdkUnion {
 final class BetaModerationInputResultBody extends BetaModerationInput {
   final BetaModerationResultBody value;
   const BetaModerationInputResultBody(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaModerationInputErrorBody extends BetaModerationInput {
   final BetaModerationErrorBody value;
   const BetaModerationInputErrorBody(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaModerationInput] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownBetaModerationInput extends BetaModerationInput {
   final Map<String, dynamic> raw;
   const UnknownBetaModerationInput(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 /// Typed representation of the `BetaModerationInputType` API schema.
 final class BetaModerationInputType {
-
   final String value;
 
   const BetaModerationInputType._(this.value);
 
-  factory BetaModerationInputType.fromJson(String value) => BetaModerationInputType._(value);
+  factory BetaModerationInputType.fromJson(String value) =>
+      BetaModerationInputType._(value);
 
   static const text = BetaModerationInputType._('text');
   static const image = BetaModerationInputType._('image');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaModerationInputType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaModerationInputType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 sealed class BetaModerationOutput extends SdkUnion {
@@ -161,25 +203,31 @@ sealed class BetaModerationOutput extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = BetaModerationResultBody.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaModerationOutputResultBody(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaModerationOutputResultBody(value);
+        }
       } catch (_) {}
       try {
         final value = BetaModerationErrorBody.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaModerationOutputErrorBody(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaModerationOutputErrorBody(value);
+        }
       } catch (_) {}
     }
     try {
-      return BetaModerationOutputResultBody(BetaModerationResultBody.fromJson(json as Map<String, dynamic>));
+      return BetaModerationOutputResultBody(
+          BetaModerationResultBody.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return BetaModerationOutputErrorBody(BetaModerationErrorBody.fromJson(json as Map<String, dynamic>));
+      return BetaModerationOutputErrorBody(
+          BetaModerationErrorBody.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "moderation_result",
-        "error",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "moderation_result",
+          "error",
+        }.contains(json["type"])) {
       return UnknownBetaModerationOutput(json);
     }
     throw FormatException("No variant matched for BetaModerationOutput");
@@ -189,35 +237,44 @@ sealed class BetaModerationOutput extends SdkUnion {
 final class BetaModerationOutputResultBody extends BetaModerationOutput {
   final BetaModerationResultBody value;
   const BetaModerationOutputResultBody(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaModerationOutputErrorBody extends BetaModerationOutput {
   final BetaModerationErrorBody value;
   const BetaModerationOutputErrorBody(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaModerationOutput] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownBetaModerationOutput extends BetaModerationOutput {
   final Map<String, dynamic> raw;
   const UnknownBetaModerationOutput(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 /// A moderation result produced for the response input or output.
 class BetaModerationResultBody implements SdkJsonModel {
   /// The object type, which was always `moderation_result` for successful moderation results.
   final BetaModerationResultBodyType type;
+
   /// The moderation model that produced this result.
   final String model;
+
   /// A boolean indicating whether the content was flagged by any category.
   final bool flagged;
+
   /// A dictionary of moderation categories to booleans, True if the input is flagged under this category.
   final Map<String, bool> categories;
+
   /// A dictionary of moderation categories to scores.
   final Map<String, double> categoryScores;
+
   /// Which modalities of input are reflected by the score for each category.
   final Map<String, List<BetaModerationInputType>> categoryAppliedInputTypes;
 
@@ -246,62 +303,87 @@ class BetaModerationResultBody implements SdkJsonModel {
     Object? categories = sdkOmittedValue,
     Object? categoryScores = sdkOmittedValue,
     Object? categoryAppliedInputTypes = sdkOmittedValue,
-  }) => BetaModerationResultBody(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaModerationResultBodyType,
-    model: identical(model, sdkOmittedValue) ? this.model : model as String,
-    flagged: identical(flagged, sdkOmittedValue) ? this.flagged : flagged as bool,
-    categories: identical(categories, sdkOmittedValue) ? this.categories : categories as Map<String, bool>,
-    categoryScores: identical(
-      categoryScores,
-      sdkOmittedValue,
-    ) ? this.categoryScores : categoryScores as Map<String, double>,
-    categoryAppliedInputTypes: identical(
-      categoryAppliedInputTypes,
-      sdkOmittedValue,
-    ) ? this.categoryAppliedInputTypes : categoryAppliedInputTypes as Map<String, List<BetaModerationInputType>>,
-  );
-
-  factory BetaModerationResultBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaModerationResultBody(
-    type: sdkRequired<BetaModerationResultBodyType>(
-      json['type'] != null ? BetaModerationResultBodyType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    model: sdkRequired<String>(json['model'] as String?, 'model'),
-    flagged: sdkRequired<bool>(json['flagged'] as bool?, 'flagged'),
-    categories: sdkRequired<Map<String, bool>>(
-      json['categories'] == null ? null : Map<String, dynamic>.from(json['categories'] as Map).map(
-        (key, value) => MapEntry(key, value as bool)
-      ),
-      'categories',
-    ),
-    categoryScores: sdkRequired<Map<String, double>>(
-      json['category_scores'] == null ? null : Map<String, dynamic>.from(json['category_scores'] as Map).map(
-        (key, value) => MapEntry(key, (value as num).toDouble())
-      ),
-      'category_scores',
-    ),
-    categoryAppliedInputTypes: sdkRequired<Map<String, List<BetaModerationInputType>>>(
-      json['category_applied_input_types'] == null ? null : Map<String, dynamic>.from(
-        json['category_applied_input_types'] as Map
-      ).map(
-        (key, value) => MapEntry(
-          key,
-          (value as List).map((item) => BetaModerationInputType.fromJson(item as String)).toList(),
+  }) =>
+      BetaModerationResultBody(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaModerationResultBodyType,
+        model: identical(model, sdkOmittedValue) ? this.model : model as String,
+        flagged: identical(flagged, sdkOmittedValue)
+            ? this.flagged
+            : flagged as bool,
+        categories: identical(categories, sdkOmittedValue)
+            ? this.categories
+            : categories as Map<String, bool>,
+        categoryScores: identical(
+          categoryScores,
+          sdkOmittedValue,
         )
-      ),
-      'category_applied_input_types',
-    ),
-  ), json);
+            ? this.categoryScores
+            : categoryScores as Map<String, double>,
+        categoryAppliedInputTypes: identical(
+          categoryAppliedInputTypes,
+          sdkOmittedValue,
+        )
+            ? this.categoryAppliedInputTypes
+            : categoryAppliedInputTypes
+                as Map<String, List<BetaModerationInputType>>,
+      );
+
+  factory BetaModerationResultBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaModerationResultBody(
+            type: sdkRequired<BetaModerationResultBodyType>(
+              json['type'] != null
+                  ? BetaModerationResultBodyType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            model: sdkRequired<String>(json['model'] as String?, 'model'),
+            flagged: sdkRequired<bool>(json['flagged'] as bool?, 'flagged'),
+            categories: sdkRequired<Map<String, bool>>(
+              json['categories'] == null
+                  ? null
+                  : Map<String, dynamic>.from(json['categories'] as Map)
+                      .map((key, value) => MapEntry(key, value as bool)),
+              'categories',
+            ),
+            categoryScores: sdkRequired<Map<String, double>>(
+              json['category_scores'] == null
+                  ? null
+                  : Map<String, dynamic>.from(json['category_scores'] as Map)
+                      .map((key, value) =>
+                          MapEntry(key, (value as num).toDouble())),
+              'category_scores',
+            ),
+            categoryAppliedInputTypes:
+                sdkRequired<Map<String, List<BetaModerationInputType>>>(
+              json['category_applied_input_types'] == null
+                  ? null
+                  : Map<String, dynamic>.from(
+                          json['category_applied_input_types'] as Map)
+                      .map((key, value) => MapEntry(
+                            key,
+                            (value as List)
+                                .map((item) => BetaModerationInputType.fromJson(
+                                    item as String))
+                                .toList(),
+                          )),
+              'category_applied_input_types',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'model': model,
-    'flagged': flagged,
-    'categories': categories,
-    'category_scores': categoryScores,
-    'category_applied_input_types': categoryAppliedInputTypes.map(
-      (key, value) => MapEntry(key, value.map((item) => item.toJson()).toList())
-    ),
-  };
+        'type': type.toJson(),
+        'model': model,
+        'flagged': flagged,
+        'categories': categories,
+        'category_scores': categoryScores,
+        'category_applied_input_types': categoryAppliedInputTypes.map(
+            (key, value) =>
+                MapEntry(key, value.map((item) => item.toJson()).toList())),
+      };
 }

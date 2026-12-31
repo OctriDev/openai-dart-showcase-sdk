@@ -8,18 +8,23 @@ part of 'responses_beta_file.dart';
 class BetaFileSearchToolCallResultsItem implements SdkJsonModel {
   /// The unique ID of the file.
   final String? fileId;
+
   /// The text that was retrieved from the file.
   final String? text;
+
   /// The name of the file.
   final String? filename;
+
   /// Set of 16 key-value pairs that can be attached to an object. This can be
   /// useful for storing additional information about the object in a structured
   /// format, and querying for objects via API or the dashboard. Keys are strings
   /// with a maximum length of 64 characters. Values are strings with a maximum
   /// length of 512 characters, booleans, or numbers.
   final Map<String, dynamic>? attributes;
+
   /// The relevance score of the file - a value between 0 and 1.
   final double? score;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -46,33 +51,46 @@ class BetaFileSearchToolCallResultsItem implements SdkJsonModel {
     Object? filename = sdkOmittedValue,
     Object? attributes = sdkOmittedValue,
     Object? score = sdkOmittedValue,
-  }) => BetaFileSearchToolCallResultsItem(
-    fileId: identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String?,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String?,
-    filename: identical(filename, sdkOmittedValue) ? this.filename : filename as String?,
-    attributes: identical(attributes, sdkOmittedValue) ? this.attributes : attributes as Map<String, dynamic>?,
-    score: identical(score, sdkOmittedValue) ? this.score : score as double?,
-    clear: clear,
-  );
+  }) =>
+      BetaFileSearchToolCallResultsItem(
+        fileId: identical(fileId, sdkOmittedValue)
+            ? this.fileId
+            : fileId as String?,
+        text: identical(text, sdkOmittedValue) ? this.text : text as String?,
+        filename: identical(filename, sdkOmittedValue)
+            ? this.filename
+            : filename as String?,
+        attributes: identical(attributes, sdkOmittedValue)
+            ? this.attributes
+            : attributes as Map<String, dynamic>?,
+        score:
+            identical(score, sdkOmittedValue) ? this.score : score as double?,
+        clear: clear,
+      );
 
-  factory BetaFileSearchToolCallResultsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaFileSearchToolCallResultsItem(
-    fileId: json['file_id'] as String?,
-    text: json['text'] as String?,
-    filename: json['filename'] as String?,
-    attributes: json['attributes'] == null ? null : json['attributes'] as Map<String, dynamic>,
-    score: (json['score'] as num?)?.toDouble(),
-  ), json);
+  factory BetaFileSearchToolCallResultsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaFileSearchToolCallResultsItem(
+            fileId: json['file_id'] as String?,
+            text: json['text'] as String?,
+            filename: json['filename'] as String?,
+            attributes: json['attributes'] == null
+                ? null
+                : json['attributes'] as Map<String, dynamic>,
+            score: (json['score'] as num?)?.toDouble(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'attributes'}),
-    if (fileId case final value?) 'file_id': value,
-    if (text case final value?) 'text': value,
-    if (filename case final value?) 'filename': value,
-    if (attributes case final value?) 'attributes': value,
-    if (score case final value?) 'score': value,
-  };
+        ...sdkClearedFields(clear, const {'attributes'}),
+        if (fileId case final value?) 'file_id': value,
+        if (text case final value?) 'text': value,
+        if (filename case final value?) 'filename': value,
+        if (attributes case final value?) 'attributes': value,
+        if (score case final value?) 'score': value,
+      };
 }
 
 /// The results of a file search tool call. See the
@@ -80,17 +98,23 @@ class BetaFileSearchToolCallResultsItem implements SdkJsonModel {
 class BetaFileSearchToolCall implements SdkJsonModel {
   /// The agent that produced this item.
   final BetaAgentTag? agent;
+
   /// The unique ID of the file search tool call.
   final String id;
+
   /// The type of the file search tool call. Always `file_search_call`.
   final BetaFileSearchToolCallType type;
+
   /// The status of the file search tool call. One of `in_progress`,
   /// `searching`, `incomplete` or `failed`,
   final BetaFileSearchToolCallStatus status;
+
   /// The queries used to search for files.
   final List<String> queries;
+
   /// The results of the file search tool call.
   final List<BetaFileSearchToolCallResultsItem>? results;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -120,41 +144,66 @@ class BetaFileSearchToolCall implements SdkJsonModel {
     Object? status = sdkOmittedValue,
     Object? queries = sdkOmittedValue,
     Object? results = sdkOmittedValue,
-  }) => BetaFileSearchToolCall(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as BetaAgentTag?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaFileSearchToolCallType,
-    status: identical(status, sdkOmittedValue) ? this.status : status as BetaFileSearchToolCallStatus,
-    queries: identical(queries, sdkOmittedValue) ? this.queries : queries as List<String>,
-    results: identical(results, sdkOmittedValue) ? this.results : results as List<BetaFileSearchToolCallResultsItem>?,
-    clear: clear,
-  );
+  }) =>
+      BetaFileSearchToolCall(
+        agent: identical(agent, sdkOmittedValue)
+            ? this.agent
+            : agent as BetaAgentTag?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaFileSearchToolCallType,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as BetaFileSearchToolCallStatus,
+        queries: identical(queries, sdkOmittedValue)
+            ? this.queries
+            : queries as List<String>,
+        results: identical(results, sdkOmittedValue)
+            ? this.results
+            : results as List<BetaFileSearchToolCallResultsItem>?,
+        clear: clear,
+      );
 
-  factory BetaFileSearchToolCall.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaFileSearchToolCall(
-    agent: json['agent'] != null ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>) : null,
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    type: sdkRequired<BetaFileSearchToolCallType>(
-      json['type'] != null ? BetaFileSearchToolCallType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    status: sdkRequired<BetaFileSearchToolCallStatus>(
-      json['status'] != null ? BetaFileSearchToolCallStatus.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    queries: sdkRequired<List<String>>((json['queries'] as List?)?.map((e) => e as String).toList(), 'queries'),
-    results: (json['results'] as List?)?.map(
-      (e) => BetaFileSearchToolCallResultsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory BetaFileSearchToolCall.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaFileSearchToolCall(
+            agent: json['agent'] != null
+                ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>)
+                : null,
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            type: sdkRequired<BetaFileSearchToolCallType>(
+              json['type'] != null
+                  ? BetaFileSearchToolCallType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            status: sdkRequired<BetaFileSearchToolCallStatus>(
+              json['status'] != null
+                  ? BetaFileSearchToolCallStatus.fromJson(
+                      json['status'] as String)
+                  : null,
+              'status',
+            ),
+            queries: sdkRequired<List<String>>(
+                (json['queries'] as List?)?.map((e) => e as String).toList(),
+                'queries'),
+            results: (json['results'] as List?)
+                ?.map((e) => BetaFileSearchToolCallResultsItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'agent', 'results'}),
-    if (agent case final value?) 'agent': value.toJson(),
-    'id': id,
-    'type': type.toJson(),
-    'status': status.toJson(),
-    'queries': queries,
-    if (results case final value?) 'results': value.map((item) => item.toJson()).toList(),
-  };
+        ...sdkClearedFields(clear, const {'agent', 'results'}),
+        if (agent case final value?) 'agent': value.toJson(),
+        'id': id,
+        'type': type.toJson(),
+        'status': status.toJson(),
+        'queries': queries,
+        if (results case final value?)
+          'results': value.map((item) => item.toJson()).toList(),
+      };
 }

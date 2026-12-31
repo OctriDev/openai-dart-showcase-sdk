@@ -8,16 +8,23 @@ part of 'inline.dart';
 enum BetaResponseShellCallCommandDeltaStreamingEventType {
   responseShellCallCommandDelta;
 
-  static BetaResponseShellCallCommandDeltaStreamingEventType fromJson(String value) {
+  static BetaResponseShellCallCommandDeltaStreamingEventType fromJson(
+      String value) {
     switch (value) {
-      case 'response.shell_call_command.delta': return BetaResponseShellCallCommandDeltaStreamingEventType.responseShellCallCommandDelta;
-      default: throw ArgumentError('Unknown BetaResponseShellCallCommandDeltaStreamingEventType: $value');
+      case 'response.shell_call_command.delta':
+        return BetaResponseShellCallCommandDeltaStreamingEventType
+            .responseShellCallCommandDelta;
+      default:
+        throw ArgumentError(
+            'Unknown BetaResponseShellCallCommandDeltaStreamingEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaResponseShellCallCommandDeltaStreamingEventType.responseShellCallCommandDelta: return 'response.shell_call_command.delta';
+      case BetaResponseShellCallCommandDeltaStreamingEventType
+            .responseShellCallCommandDelta:
+        return 'response.shell_call_command.delta';
     }
   }
 
@@ -29,16 +36,23 @@ enum BetaResponseShellCallCommandDeltaStreamingEventType {
 enum BetaResponseShellCallCommandDoneStreamingEventType {
   responseShellCallCommandDone;
 
-  static BetaResponseShellCallCommandDoneStreamingEventType fromJson(String value) {
+  static BetaResponseShellCallCommandDoneStreamingEventType fromJson(
+      String value) {
     switch (value) {
-      case 'response.shell_call_command.done': return BetaResponseShellCallCommandDoneStreamingEventType.responseShellCallCommandDone;
-      default: throw ArgumentError('Unknown BetaResponseShellCallCommandDoneStreamingEventType: $value');
+      case 'response.shell_call_command.done':
+        return BetaResponseShellCallCommandDoneStreamingEventType
+            .responseShellCallCommandDone;
+      default:
+        throw ArgumentError(
+            'Unknown BetaResponseShellCallCommandDoneStreamingEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaResponseShellCallCommandDoneStreamingEventType.responseShellCallCommandDone: return 'response.shell_call_command.done';
+      case BetaResponseShellCallCommandDoneStreamingEventType
+            .responseShellCallCommandDone:
+        return 'response.shell_call_command.done';
     }
   }
 
@@ -50,16 +64,23 @@ enum BetaResponseShellCallCommandDoneStreamingEventType {
 enum BetaResponseShellCallOutputContentDeltaStreamingEventType {
   responseShellCallOutputContentDelta;
 
-  static BetaResponseShellCallOutputContentDeltaStreamingEventType fromJson(String value) {
+  static BetaResponseShellCallOutputContentDeltaStreamingEventType fromJson(
+      String value) {
     switch (value) {
-      case 'response.shell_call_output_content.delta': return BetaResponseShellCallOutputContentDeltaStreamingEventType.responseShellCallOutputContentDelta;
-      default: throw ArgumentError('Unknown BetaResponseShellCallOutputContentDeltaStreamingEventType: $value');
+      case 'response.shell_call_output_content.delta':
+        return BetaResponseShellCallOutputContentDeltaStreamingEventType
+            .responseShellCallOutputContentDelta;
+      default:
+        throw ArgumentError(
+            'Unknown BetaResponseShellCallOutputContentDeltaStreamingEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaResponseShellCallOutputContentDeltaStreamingEventType.responseShellCallOutputContentDelta: return 'response.shell_call_output_content.delta';
+      case BetaResponseShellCallOutputContentDeltaStreamingEventType
+            .responseShellCallOutputContentDelta:
+        return 'response.shell_call_output_content.delta';
     }
   }
 
@@ -71,16 +92,23 @@ enum BetaResponseShellCallOutputContentDeltaStreamingEventType {
 enum BetaResponseShellCallOutputContentDoneStreamingEventType {
   responseShellCallOutputContentDone;
 
-  static BetaResponseShellCallOutputContentDoneStreamingEventType fromJson(String value) {
+  static BetaResponseShellCallOutputContentDoneStreamingEventType fromJson(
+      String value) {
     switch (value) {
-      case 'response.shell_call_output_content.done': return BetaResponseShellCallOutputContentDoneStreamingEventType.responseShellCallOutputContentDone;
-      default: throw ArgumentError('Unknown BetaResponseShellCallOutputContentDoneStreamingEventType: $value');
+      case 'response.shell_call_output_content.done':
+        return BetaResponseShellCallOutputContentDoneStreamingEventType
+            .responseShellCallOutputContentDone;
+      default:
+        throw ArgumentError(
+            'Unknown BetaResponseShellCallOutputContentDoneStreamingEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaResponseShellCallOutputContentDoneStreamingEventType.responseShellCallOutputContentDone: return 'response.shell_call_output_content.done';
+      case BetaResponseShellCallOutputContentDoneStreamingEventType
+            .responseShellCallOutputContentDone:
+        return 'response.shell_call_output_content.done';
     }
   }
 
@@ -94,14 +122,18 @@ enum BetaResponseSteerAcceptedEventType {
 
   static BetaResponseSteerAcceptedEventType fromJson(String value) {
     switch (value) {
-      case 'response.steer.accepted': return BetaResponseSteerAcceptedEventType.responseSteerAccepted;
-      default: throw ArgumentError('Unknown BetaResponseSteerAcceptedEventType: $value');
+      case 'response.steer.accepted':
+        return BetaResponseSteerAcceptedEventType.responseSteerAccepted;
+      default:
+        throw ArgumentError(
+            'Unknown BetaResponseSteerAcceptedEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaResponseSteerAcceptedEventType.responseSteerAccepted: return 'response.steer.accepted';
+      case BetaResponseSteerAcceptedEventType.responseSteerAccepted:
+        return 'response.steer.accepted';
     }
   }
 
@@ -115,14 +147,17 @@ enum BetaResponseSteerEventType {
 
   static BetaResponseSteerEventType fromJson(String value) {
     switch (value) {
-      case 'response.steer': return BetaResponseSteerEventType.responseSteer;
-      default: throw ArgumentError('Unknown BetaResponseSteerEventType: $value');
+      case 'response.steer':
+        return BetaResponseSteerEventType.responseSteer;
+      default:
+        throw ArgumentError('Unknown BetaResponseSteerEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaResponseSteerEventType.responseSteer: return 'response.steer';
+      case BetaResponseSteerEventType.responseSteer:
+        return 'response.steer';
     }
   }
 
@@ -132,24 +167,27 @@ enum BetaResponseSteerEventType {
 
 /// The error type. Always `invalid_request_error`.
 final class BetaResponseSteerFailedEventErrorType {
-
   final String value;
 
   const BetaResponseSteerFailedEventErrorType._(this.value);
 
   factory BetaResponseSteerFailedEventErrorType.fromJson(String value) =>
-    BetaResponseSteerFailedEventErrorType._(value);
+      BetaResponseSteerFailedEventErrorType._(value);
 
-  static const invalidRequestError = BetaResponseSteerFailedEventErrorType._('invalid_request_error');
+  static const invalidRequestError =
+      BetaResponseSteerFailedEventErrorType._('invalid_request_error');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaResponseSteerFailedEventErrorType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaResponseSteerFailedEventErrorType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The event discriminator. Always `response.steer.failed`.
@@ -158,14 +196,17 @@ enum BetaResponseSteerFailedEventType {
 
   static BetaResponseSteerFailedEventType fromJson(String value) {
     switch (value) {
-      case 'response.steer.failed': return BetaResponseSteerFailedEventType.responseSteerFailed;
-      default: throw ArgumentError('Unknown BetaResponseSteerFailedEventType: $value');
+      case 'response.steer.failed':
+        return BetaResponseSteerFailedEventType.responseSteerFailed;
+      default:
+        throw ArgumentError('Unknown BetaResponseSteerFailedEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaResponseSteerFailedEventType.responseSteerFailed: return 'response.steer.failed';
+      case BetaResponseSteerFailedEventType.responseSteerFailed:
+        return 'response.steer.failed';
     }
   }
 
@@ -179,14 +220,18 @@ enum BetaResponseSteerPendingEventType {
 
   static BetaResponseSteerPendingEventType fromJson(String value) {
     switch (value) {
-      case 'response.steer.pending': return BetaResponseSteerPendingEventType.responseSteerPending;
-      default: throw ArgumentError('Unknown BetaResponseSteerPendingEventType: $value');
+      case 'response.steer.pending':
+        return BetaResponseSteerPendingEventType.responseSteerPending;
+      default:
+        throw ArgumentError(
+            'Unknown BetaResponseSteerPendingEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaResponseSteerPendingEventType.responseSteerPending: return 'response.steer.pending';
+      case BetaResponseSteerPendingEventType.responseSteerPending:
+        return 'response.steer.pending';
     }
   }
 
@@ -198,16 +243,23 @@ enum BetaResponseSteerPendingEventType {
 enum BetaResponseSteerRequiredInputRequiredFunctionToolCallOutputType {
   functionCallOutput;
 
-  static BetaResponseSteerRequiredInputRequiredFunctionToolCallOutputType fromJson(String value) {
+  static BetaResponseSteerRequiredInputRequiredFunctionToolCallOutputType
+      fromJson(String value) {
     switch (value) {
-      case 'function_call_output': return BetaResponseSteerRequiredInputRequiredFunctionToolCallOutputType.functionCallOutput;
-      default: throw ArgumentError('Unknown BetaResponseSteerRequiredInputRequiredFunctionToolCallOutputType: $value');
+      case 'function_call_output':
+        return BetaResponseSteerRequiredInputRequiredFunctionToolCallOutputType
+            .functionCallOutput;
+      default:
+        throw ArgumentError(
+            'Unknown BetaResponseSteerRequiredInputRequiredFunctionToolCallOutputType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaResponseSteerRequiredInputRequiredFunctionToolCallOutputType.functionCallOutput: return 'function_call_output';
+      case BetaResponseSteerRequiredInputRequiredFunctionToolCallOutputType
+            .functionCallOutput:
+        return 'function_call_output';
     }
   }
 
@@ -219,16 +271,23 @@ enum BetaResponseSteerRequiredInputRequiredFunctionToolCallOutputType {
 enum BetaResponseSteerRequiredInputRequiredCustomToolCallOutputType {
   customToolCallOutput;
 
-  static BetaResponseSteerRequiredInputRequiredCustomToolCallOutputType fromJson(String value) {
+  static BetaResponseSteerRequiredInputRequiredCustomToolCallOutputType
+      fromJson(String value) {
     switch (value) {
-      case 'custom_tool_call_output': return BetaResponseSteerRequiredInputRequiredCustomToolCallOutputType.customToolCallOutput;
-      default: throw ArgumentError('Unknown BetaResponseSteerRequiredInputRequiredCustomToolCallOutputType: $value');
+      case 'custom_tool_call_output':
+        return BetaResponseSteerRequiredInputRequiredCustomToolCallOutputType
+            .customToolCallOutput;
+      default:
+        throw ArgumentError(
+            'Unknown BetaResponseSteerRequiredInputRequiredCustomToolCallOutputType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaResponseSteerRequiredInputRequiredCustomToolCallOutputType.customToolCallOutput: return 'custom_tool_call_output';
+      case BetaResponseSteerRequiredInputRequiredCustomToolCallOutputType
+            .customToolCallOutput:
+        return 'custom_tool_call_output';
     }
   }
 
@@ -240,16 +299,23 @@ enum BetaResponseSteerRequiredInputRequiredCustomToolCallOutputType {
 enum BetaResponseSteerRequiredInputRequiredComputerToolCallOutputType {
   computerCallOutput;
 
-  static BetaResponseSteerRequiredInputRequiredComputerToolCallOutputType fromJson(String value) {
+  static BetaResponseSteerRequiredInputRequiredComputerToolCallOutputType
+      fromJson(String value) {
     switch (value) {
-      case 'computer_call_output': return BetaResponseSteerRequiredInputRequiredComputerToolCallOutputType.computerCallOutput;
-      default: throw ArgumentError('Unknown BetaResponseSteerRequiredInputRequiredComputerToolCallOutputType: $value');
+      case 'computer_call_output':
+        return BetaResponseSteerRequiredInputRequiredComputerToolCallOutputType
+            .computerCallOutput;
+      default:
+        throw ArgumentError(
+            'Unknown BetaResponseSteerRequiredInputRequiredComputerToolCallOutputType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaResponseSteerRequiredInputRequiredComputerToolCallOutputType.computerCallOutput: return 'computer_call_output';
+      case BetaResponseSteerRequiredInputRequiredComputerToolCallOutputType
+            .computerCallOutput:
+        return 'computer_call_output';
     }
   }
 
@@ -261,16 +327,23 @@ enum BetaResponseSteerRequiredInputRequiredComputerToolCallOutputType {
 enum BetaResponseSteerRequiredInputRequiredShellToolCallOutputType {
   shellCallOutput;
 
-  static BetaResponseSteerRequiredInputRequiredShellToolCallOutputType fromJson(String value) {
+  static BetaResponseSteerRequiredInputRequiredShellToolCallOutputType fromJson(
+      String value) {
     switch (value) {
-      case 'shell_call_output': return BetaResponseSteerRequiredInputRequiredShellToolCallOutputType.shellCallOutput;
-      default: throw ArgumentError('Unknown BetaResponseSteerRequiredInputRequiredShellToolCallOutputType: $value');
+      case 'shell_call_output':
+        return BetaResponseSteerRequiredInputRequiredShellToolCallOutputType
+            .shellCallOutput;
+      default:
+        throw ArgumentError(
+            'Unknown BetaResponseSteerRequiredInputRequiredShellToolCallOutputType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaResponseSteerRequiredInputRequiredShellToolCallOutputType.shellCallOutput: return 'shell_call_output';
+      case BetaResponseSteerRequiredInputRequiredShellToolCallOutputType
+            .shellCallOutput:
+        return 'shell_call_output';
     }
   }
 

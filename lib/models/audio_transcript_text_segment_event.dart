@@ -11,14 +11,19 @@ part of 'audio.dart';
 class TranscriptTextSegmentEvent implements SdkJsonModel {
   /// The type of the event. Always `transcript.text.segment`.
   final TranscriptTextSegmentEventType type;
+
   /// Unique identifier for the segment.
   final String id;
+
   /// Start timestamp of the segment in seconds.
   final double start;
+
   /// End timestamp of the segment in seconds.
   final double end;
+
   /// Transcript text for this segment.
   final String text;
+
   /// Speaker label for this segment.
   final String speaker;
 
@@ -47,34 +52,46 @@ class TranscriptTextSegmentEvent implements SdkJsonModel {
     Object? end = sdkOmittedValue,
     Object? text = sdkOmittedValue,
     Object? speaker = sdkOmittedValue,
-  }) => TranscriptTextSegmentEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as TranscriptTextSegmentEventType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    start: identical(start, sdkOmittedValue) ? this.start : start as double,
-    end: identical(end, sdkOmittedValue) ? this.end : end as double,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String,
-    speaker: identical(speaker, sdkOmittedValue) ? this.speaker : speaker as String,
-  );
+  }) =>
+      TranscriptTextSegmentEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as TranscriptTextSegmentEventType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        start: identical(start, sdkOmittedValue) ? this.start : start as double,
+        end: identical(end, sdkOmittedValue) ? this.end : end as double,
+        text: identical(text, sdkOmittedValue) ? this.text : text as String,
+        speaker: identical(speaker, sdkOmittedValue)
+            ? this.speaker
+            : speaker as String,
+      );
 
-  factory TranscriptTextSegmentEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TranscriptTextSegmentEvent(
-    type: sdkRequired<TranscriptTextSegmentEventType>(
-      json['type'] != null ? TranscriptTextSegmentEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    start: sdkRequired<double>((json['start'] as num?)?.toDouble(), 'start'),
-    end: sdkRequired<double>((json['end'] as num?)?.toDouble(), 'end'),
-    text: sdkRequired<String>(json['text'] as String?, 'text'),
-    speaker: sdkRequired<String>(json['speaker'] as String?, 'speaker'),
-  ), json);
+  factory TranscriptTextSegmentEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          TranscriptTextSegmentEvent(
+            type: sdkRequired<TranscriptTextSegmentEventType>(
+              json['type'] != null
+                  ? TranscriptTextSegmentEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            start: sdkRequired<double>(
+                (json['start'] as num?)?.toDouble(), 'start'),
+            end: sdkRequired<double>((json['end'] as num?)?.toDouble(), 'end'),
+            text: sdkRequired<String>(json['text'] as String?, 'text'),
+            speaker: sdkRequired<String>(json['speaker'] as String?, 'speaker'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'start': start,
-    'end': end,
-    'text': text,
-    'speaker': speaker,
-  };
+        'type': type.toJson(),
+        'id': id,
+        'start': start,
+        'end': end,
+        'text': text,
+        'speaker': speaker,
+      };
 }

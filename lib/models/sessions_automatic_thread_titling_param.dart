@@ -11,18 +11,25 @@ class AutomaticThreadTitlingParam implements SdkJsonModel {
 
   const AutomaticThreadTitlingParam({this.enabled});
 
-  AutomaticThreadTitlingParam Function({bool? enabled}) get copyWith => _copyWith;
+  AutomaticThreadTitlingParam Function({bool? enabled}) get copyWith =>
+      _copyWith;
 
-  AutomaticThreadTitlingParam _copyWith({Object? enabled = sdkOmittedValue}) => AutomaticThreadTitlingParam(
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool?,
-  );
+  AutomaticThreadTitlingParam _copyWith({Object? enabled = sdkOmittedValue}) =>
+      AutomaticThreadTitlingParam(
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool?,
+      );
 
-  factory AutomaticThreadTitlingParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AutomaticThreadTitlingParam(
-    enabled: json['enabled'] as bool?,
-  ), json);
+  factory AutomaticThreadTitlingParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AutomaticThreadTitlingParam(
+            enabled: json['enabled'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (enabled case final value?) 'enabled': value,
-  };
+        if (enabled case final value?) 'enabled': value,
+      };
 }

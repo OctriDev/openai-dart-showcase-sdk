@@ -8,18 +8,29 @@ part of 'videos.dart';
 class Error2 implements SdkJsonModel {
   /// A machine-readable error code that was returned.
   final String code;
+
   /// Optional `string` value serialized in the `type` wire field.
   final String? type;
+
   /// Optional `string` value serialized in the `param` wire field.
   final String? param;
+
   /// A human-readable description of the error that was returned.
   final String message;
+
   /// The Retry-After and Retry-After-Ms headers returned with the original error, if any.
   final Map<String, String>? headers;
+
   /// Optional object value serialized in the `misalignment` wire field.
   final MisalignmentErrorDetailsResource? misalignment;
 
-  const Error2({required this.code, this.type, this.param, required this.message, this.headers, this.misalignment});
+  const Error2(
+      {required this.code,
+      this.type,
+      this.param,
+      required this.message,
+      this.headers,
+      this.misalignment});
 
   Error2 Function({
     String code,
@@ -37,77 +48,100 @@ class Error2 implements SdkJsonModel {
     Object? message = sdkOmittedValue,
     Object? headers = sdkOmittedValue,
     Object? misalignment = sdkOmittedValue,
-  }) => Error2(
-    code: identical(code, sdkOmittedValue) ? this.code : code as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    param: identical(param, sdkOmittedValue) ? this.param : param as String?,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    headers: identical(headers, sdkOmittedValue) ? this.headers : headers as Map<String, String>?,
-    misalignment: identical(
-      misalignment,
-      sdkOmittedValue,
-    ) ? this.misalignment : misalignment as MisalignmentErrorDetailsResource?,
-  );
+  }) =>
+      Error2(
+        code: identical(code, sdkOmittedValue) ? this.code : code as String,
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        param:
+            identical(param, sdkOmittedValue) ? this.param : param as String?,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        headers: identical(headers, sdkOmittedValue)
+            ? this.headers
+            : headers as Map<String, String>?,
+        misalignment: identical(
+          misalignment,
+          sdkOmittedValue,
+        )
+            ? this.misalignment
+            : misalignment as MisalignmentErrorDetailsResource?,
+      );
 
-  factory Error2.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Error2(
-    code: sdkRequired<String>(json['code'] as String?, 'code'),
-    type: json['type'] as String?,
-    param: json['param'] as String?,
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    headers: json['headers'] == null ? null : Map<String, dynamic>.from(json['headers'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-    misalignment: json['misalignment'] != null ? MisalignmentErrorDetailsResource.fromJson(
-      json['misalignment'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory Error2.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Error2(
+        code: sdkRequired<String>(json['code'] as String?, 'code'),
+        type: json['type'] as String?,
+        param: json['param'] as String?,
+        message: sdkRequired<String>(json['message'] as String?, 'message'),
+        headers: json['headers'] == null
+            ? null
+            : Map<String, dynamic>.from(json['headers'] as Map)
+                .map((key, value) => MapEntry(key, value as String)),
+        misalignment: json['misalignment'] != null
+            ? MisalignmentErrorDetailsResource.fromJson(
+                json['misalignment'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'code': code,
-    if (type case final value?) 'type': value,
-    if (param case final value?) 'param': value,
-    'message': message,
-    if (headers case final value?) 'headers': value,
-    if (misalignment case final value?) 'misalignment': value.toJson(),
-  };
+        'code': code,
+        if (type case final value?) 'type': value,
+        if (param case final value?) 'param': value,
+        'message': message,
+        if (headers case final value?) 'headers': value,
+        if (misalignment case final value?) 'misalignment': value.toJson(),
+      };
 }
 
 /// Typed representation of the `VideoCharacterResource` API schema.
 class VideoCharacterResource implements SdkJsonModel {
   /// Required `string` value serialized in the `id` wire field.
   final String? id;
+
   /// Required `string` value serialized in the `name` wire field.
   final String? name;
+
   /// Unix timestamp (in seconds) when the character was created.
   final int createdAt;
 
-  const VideoCharacterResource({required this.id, required this.name, required this.createdAt});
+  const VideoCharacterResource(
+      {required this.id, required this.name, required this.createdAt});
 
-  VideoCharacterResource Function({String? id, String? name, int createdAt}) get copyWith => _copyWith;
+  VideoCharacterResource Function({String? id, String? name, int createdAt})
+      get copyWith => _copyWith;
 
   VideoCharacterResource _copyWith({
     Object? id = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
-  }) => VideoCharacterResource(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int,
-  );
+  }) =>
+      VideoCharacterResource(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int,
+      );
 
-  factory VideoCharacterResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(VideoCharacterResource(
-    id: json['id'] as String?,
-    name: json['name'] as String?,
-    createdAt: sdkRequired<int>((json['created_at'] as num?)?.toInt(), 'created_at'),
-  ), json);
+  factory VideoCharacterResource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          VideoCharacterResource(
+            id: json['id'] as String?,
+            name: json['name'] as String?,
+            createdAt: sdkRequired<int>(
+                (json['created_at'] as num?)?.toInt(), 'created_at'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'name': name,
-    'created_at': createdAt,
-  };
+        'id': id,
+        'name': name,
+        'created_at': createdAt,
+      };
 }
 
 // VideoModel = String
@@ -121,24 +155,30 @@ class VideoReferenceInputParam implements SdkJsonModel {
 
   VideoReferenceInputParam Function({String id}) get copyWith => _copyWith;
 
-  VideoReferenceInputParam _copyWith({Object? id = sdkOmittedValue}) => VideoReferenceInputParam(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-  );
+  VideoReferenceInputParam _copyWith({Object? id = sdkOmittedValue}) =>
+      VideoReferenceInputParam(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+      );
 
-  factory VideoReferenceInputParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(VideoReferenceInputParam(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-  ), json);
+  factory VideoReferenceInputParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          VideoReferenceInputParam(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-  };
+        'id': id,
+      };
 }
 
 sealed class VideoResourceCompletedAt extends SdkUnion {
   const VideoResourceCompletedAt();
   factory VideoResourceCompletedAt.fromJson(Object? json) {
-    if (json is num) { return VideoResourceCompletedAtInt(json.toInt()); }
+    if (json is num) {
+      return VideoResourceCompletedAtInt(json.toInt());
+    }
     throw FormatException("No variant matched for VideoResourceCompletedAt");
   }
 }
@@ -146,13 +186,16 @@ sealed class VideoResourceCompletedAt extends SdkUnion {
 final class VideoResourceCompletedAtInt extends VideoResourceCompletedAt {
   final int value;
   const VideoResourceCompletedAtInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class VideoResourceExpiresAt extends SdkUnion {
   const VideoResourceExpiresAt();
   factory VideoResourceExpiresAt.fromJson(Object? json) {
-    if (json is num) { return VideoResourceExpiresAtInt(json.toInt()); }
+    if (json is num) {
+      return VideoResourceExpiresAtInt(json.toInt());
+    }
     throw FormatException("No variant matched for VideoResourceExpiresAt");
   }
 }
@@ -160,35 +203,48 @@ sealed class VideoResourceExpiresAt extends SdkUnion {
 final class VideoResourceExpiresAtInt extends VideoResourceExpiresAt {
   final int value;
   const VideoResourceExpiresAtInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Structured information describing a generated video job.
 class VideoResource implements SdkJsonModel {
   /// Unique identifier for the video job.
   final String id;
+
   /// The object type, which is always `video`.
   final VideoResourceObject object;
+
   /// The video generation model that produced the job.
   final String model;
+
   /// Current lifecycle status of the video job.
   final VideoStatus status;
+
   /// Approximate completion percentage for the generation task.
   final int progress;
+
   /// Unix timestamp (seconds) for when the job was created.
   final int createdAt;
+
   /// Required API value serialized in the `completed_at` wire field.
   final int? completedAt;
+
   /// Required API value serialized in the `expires_at` wire field.
   final int? expiresAt;
+
   /// Required `string` value serialized in the `prompt` wire field.
   final String? prompt;
+
   /// The resolution of the generated video.
   final VideoSize size;
+
   /// Duration of the generated clip in seconds. For extensions, this is the stitched total duration.
   final String seconds;
+
   /// Required `string` value serialized in the `remixed_from_video_id` wire field.
   final String? remixedFromVideoId;
+
   /// Required API value serialized in the `error` wire field.
   final Error2? error;
 
@@ -238,68 +294,101 @@ class VideoResource implements SdkJsonModel {
     Object? seconds = sdkOmittedValue,
     Object? remixedFromVideoId = sdkOmittedValue,
     Object? error = sdkOmittedValue,
-  }) => VideoResource(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    object: identical(object, sdkOmittedValue) ? this.object : object as VideoResourceObject,
-    model: identical(model, sdkOmittedValue) ? this.model : model as String,
-    status: identical(status, sdkOmittedValue) ? this.status : status as VideoStatus,
-    progress: identical(progress, sdkOmittedValue) ? this.progress : progress as int,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int,
-    completedAt: identical(completedAt, sdkOmittedValue) ? this.completedAt : completedAt as int?,
-    expiresAt: identical(expiresAt, sdkOmittedValue) ? this.expiresAt : expiresAt as int?,
-    prompt: identical(prompt, sdkOmittedValue) ? this.prompt : prompt as String?,
-    size: identical(size, sdkOmittedValue) ? this.size : size as VideoSize,
-    seconds: identical(seconds, sdkOmittedValue) ? this.seconds : seconds as String,
-    remixedFromVideoId: identical(
-      remixedFromVideoId,
-      sdkOmittedValue,
-    ) ? this.remixedFromVideoId : remixedFromVideoId as String?,
-    error: identical(error, sdkOmittedValue) ? this.error : error as Error2?,
-  );
+  }) =>
+      VideoResource(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as VideoResourceObject,
+        model: identical(model, sdkOmittedValue) ? this.model : model as String,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as VideoStatus,
+        progress: identical(progress, sdkOmittedValue)
+            ? this.progress
+            : progress as int,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int,
+        completedAt: identical(completedAt, sdkOmittedValue)
+            ? this.completedAt
+            : completedAt as int?,
+        expiresAt: identical(expiresAt, sdkOmittedValue)
+            ? this.expiresAt
+            : expiresAt as int?,
+        prompt: identical(prompt, sdkOmittedValue)
+            ? this.prompt
+            : prompt as String?,
+        size: identical(size, sdkOmittedValue) ? this.size : size as VideoSize,
+        seconds: identical(seconds, sdkOmittedValue)
+            ? this.seconds
+            : seconds as String,
+        remixedFromVideoId: identical(
+          remixedFromVideoId,
+          sdkOmittedValue,
+        )
+            ? this.remixedFromVideoId
+            : remixedFromVideoId as String?,
+        error:
+            identical(error, sdkOmittedValue) ? this.error : error as Error2?,
+      );
 
-  factory VideoResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(VideoResource(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    object: sdkRequired<VideoResourceObject>(
-      json['object'] != null ? VideoResourceObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    model: sdkRequired<String>(json['model'] as String?, 'model'),
-    status: sdkRequired<VideoStatus>(
-      json['status'] != null ? VideoStatus.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    progress: sdkRequired<int>((json['progress'] as num?)?.toInt(), 'progress'),
-    createdAt: sdkRequired<int>((json['created_at'] as num?)?.toInt(), 'created_at'),
-    completedAt: (json['completed_at'] as num?)?.toInt(),
-    expiresAt: (json['expires_at'] as num?)?.toInt(),
-    prompt: json['prompt'] as String?,
-    size: sdkRequired<VideoSize>(json['size'] != null ? VideoSize.fromJson(json['size'] as String) : null, 'size'),
-    seconds: sdkRequired<String>(json['seconds'] as String?, 'seconds'),
-    remixedFromVideoId: json['remixed_from_video_id'] as String?,
-    error: json['error'] != null ? Error2.fromJson(json['error'] as Map<String, dynamic>) : null,
-  ), json);
+  factory VideoResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      VideoResource(
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        object: sdkRequired<VideoResourceObject>(
+          json['object'] != null
+              ? VideoResourceObject.fromJson(json['object'] as String)
+              : null,
+          'object',
+        ),
+        model: sdkRequired<String>(json['model'] as String?, 'model'),
+        status: sdkRequired<VideoStatus>(
+          json['status'] != null
+              ? VideoStatus.fromJson(json['status'] as String)
+              : null,
+          'status',
+        ),
+        progress:
+            sdkRequired<int>((json['progress'] as num?)?.toInt(), 'progress'),
+        createdAt: sdkRequired<int>(
+            (json['created_at'] as num?)?.toInt(), 'created_at'),
+        completedAt: (json['completed_at'] as num?)?.toInt(),
+        expiresAt: (json['expires_at'] as num?)?.toInt(),
+        prompt: json['prompt'] as String?,
+        size: sdkRequired<VideoSize>(
+            json['size'] != null
+                ? VideoSize.fromJson(json['size'] as String)
+                : null,
+            'size'),
+        seconds: sdkRequired<String>(json['seconds'] as String?, 'seconds'),
+        remixedFromVideoId: json['remixed_from_video_id'] as String?,
+        error: json['error'] != null
+            ? Error2.fromJson(json['error'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'object': object.toJson(),
-    'model': model,
-    'status': status.toJson(),
-    'progress': progress,
-    'created_at': createdAt,
-    'completed_at': completedAt,
-    'expires_at': expiresAt,
-    'prompt': prompt,
-    'size': size.toJson(),
-    'seconds': seconds,
-    'remixed_from_video_id': remixedFromVideoId,
-    'error': error?.toJson(),
-  };
+        'id': id,
+        'object': object.toJson(),
+        'model': model,
+        'status': status.toJson(),
+        'progress': progress,
+        'created_at': createdAt,
+        'completed_at': completedAt,
+        'expires_at': expiresAt,
+        'prompt': prompt,
+        'size': size.toJson(),
+        'seconds': seconds,
+        'remixed_from_video_id': remixedFromVideoId,
+        'error': error?.toJson(),
+      };
 }
 
 /// Typed representation of the `VideoSeconds` API schema.
 final class VideoSeconds {
-
   final String value;
 
   const VideoSeconds._(this.value);
@@ -312,17 +401,19 @@ final class VideoSeconds {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is VideoSeconds && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is VideoSeconds && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Typed representation of the `VideoSize` API schema.
 final class VideoSize {
-
   final String value;
 
   const VideoSize._(this.value);
@@ -336,17 +427,18 @@ final class VideoSize {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is VideoSize && other.value == value;
+  @override
+  bool operator ==(Object other) => other is VideoSize && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Typed representation of the `VideoStatus` API schema.
 final class VideoStatus {
-
   final String value;
 
   const VideoStatus._(this.value);
@@ -360,10 +452,13 @@ final class VideoStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is VideoStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is VideoStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

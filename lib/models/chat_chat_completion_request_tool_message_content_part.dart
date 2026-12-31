@@ -9,15 +9,18 @@ sealed class ChatCompletionRequestToolMessageContentPart extends SdkUnion {
   factory ChatCompletionRequestToolMessageContentPart.fromJson(Object? json) {
     try {
       return ChatCompletionRequestToolMessageContentPartText(
-        ChatCompletionRequestMessageContentPartText.fromJson(json as Map<String, dynamic>)
-      );
+          ChatCompletionRequestMessageContentPartText.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    throw FormatException("No variant matched for ChatCompletionRequestToolMessageContentPart");
+    throw FormatException(
+        "No variant matched for ChatCompletionRequestToolMessageContentPart");
   }
 }
 
-final class ChatCompletionRequestToolMessageContentPartText extends ChatCompletionRequestToolMessageContentPart {
+final class ChatCompletionRequestToolMessageContentPartText
+    extends ChatCompletionRequestToolMessageContentPart {
   final ChatCompletionRequestMessageContentPartText value;
   const ChatCompletionRequestToolMessageContentPartText(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

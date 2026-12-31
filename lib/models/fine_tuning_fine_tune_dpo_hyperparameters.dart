@@ -9,15 +9,20 @@ class FineTuneDPOHyperparameters implements SdkJsonModel {
   /// The beta value for the DPO method. A higher beta value will increase the weight of the penalty between the policy
   /// and reference model.
   final FineTuneDPOHyperparametersBeta? beta;
+
   /// Number of examples in each batch. A larger batch size means that model parameters are updated less frequently, but
   /// with lower variance.
   final FineTuneDPOHyperparametersBatchSize? batchSize;
+
   /// Scaling factor for the learning rate. A smaller learning rate may be useful to avoid overfitting.
-  final FineTuneDPOHyperparametersLearningRateMultiplier? learningRateMultiplier;
+  final FineTuneDPOHyperparametersLearningRateMultiplier?
+      learningRateMultiplier;
+
   /// The number of epochs to train the model for. An epoch refers to one full cycle through the training dataset.
   final FineTuneDPOHyperparametersNEpochs? nEpochs;
 
-  const FineTuneDPOHyperparameters({this.beta, this.batchSize, this.learningRateMultiplier, this.nEpochs});
+  const FineTuneDPOHyperparameters(
+      {this.beta, this.batchSize, this.learningRateMultiplier, this.nEpochs});
 
   FineTuneDPOHyperparameters Function({
     FineTuneDPOHyperparametersBeta? beta,
@@ -31,33 +36,55 @@ class FineTuneDPOHyperparameters implements SdkJsonModel {
     Object? batchSize = sdkOmittedValue,
     Object? learningRateMultiplier = sdkOmittedValue,
     Object? nEpochs = sdkOmittedValue,
-  }) => FineTuneDPOHyperparameters(
-    beta: identical(beta, sdkOmittedValue) ? this.beta : beta as FineTuneDPOHyperparametersBeta?,
-    batchSize: identical(
-      batchSize,
-      sdkOmittedValue,
-    ) ? this.batchSize : batchSize as FineTuneDPOHyperparametersBatchSize?,
-    learningRateMultiplier: identical(
-      learningRateMultiplier,
-      sdkOmittedValue,
-    ) ? this.learningRateMultiplier : learningRateMultiplier as FineTuneDPOHyperparametersLearningRateMultiplier?,
-    nEpochs: identical(nEpochs, sdkOmittedValue) ? this.nEpochs : nEpochs as FineTuneDPOHyperparametersNEpochs?,
-  );
+  }) =>
+      FineTuneDPOHyperparameters(
+        beta: identical(beta, sdkOmittedValue)
+            ? this.beta
+            : beta as FineTuneDPOHyperparametersBeta?,
+        batchSize: identical(
+          batchSize,
+          sdkOmittedValue,
+        )
+            ? this.batchSize
+            : batchSize as FineTuneDPOHyperparametersBatchSize?,
+        learningRateMultiplier: identical(
+          learningRateMultiplier,
+          sdkOmittedValue,
+        )
+            ? this.learningRateMultiplier
+            : learningRateMultiplier
+                as FineTuneDPOHyperparametersLearningRateMultiplier?,
+        nEpochs: identical(nEpochs, sdkOmittedValue)
+            ? this.nEpochs
+            : nEpochs as FineTuneDPOHyperparametersNEpochs?,
+      );
 
-  factory FineTuneDPOHyperparameters.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(FineTuneDPOHyperparameters(
-    beta: json['beta'] != null ? FineTuneDPOHyperparametersBeta.fromJson(json['beta']) : null,
-    batchSize: json['batch_size'] != null ? FineTuneDPOHyperparametersBatchSize.fromJson(json['batch_size']) : null,
-    learningRateMultiplier: json['learning_rate_multiplier'] != null
-      ? FineTuneDPOHyperparametersLearningRateMultiplier.fromJson(json['learning_rate_multiplier'])
-      : null,
-    nEpochs: json['n_epochs'] != null ? FineTuneDPOHyperparametersNEpochs.fromJson(json['n_epochs']) : null,
-  ), json);
+  factory FineTuneDPOHyperparameters.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          FineTuneDPOHyperparameters(
+            beta: json['beta'] != null
+                ? FineTuneDPOHyperparametersBeta.fromJson(json['beta'])
+                : null,
+            batchSize: json['batch_size'] != null
+                ? FineTuneDPOHyperparametersBatchSize.fromJson(
+                    json['batch_size'])
+                : null,
+            learningRateMultiplier: json['learning_rate_multiplier'] != null
+                ? FineTuneDPOHyperparametersLearningRateMultiplier.fromJson(
+                    json['learning_rate_multiplier'])
+                : null,
+            nEpochs: json['n_epochs'] != null
+                ? FineTuneDPOHyperparametersNEpochs.fromJson(json['n_epochs'])
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (beta case final value?) 'beta': value.toJson(),
-    if (batchSize case final value?) 'batch_size': value.toJson(),
-    if (learningRateMultiplier case final value?) 'learning_rate_multiplier': value.toJson(),
-    if (nEpochs case final value?) 'n_epochs': value.toJson(),
-  };
+        if (beta case final value?) 'beta': value.toJson(),
+        if (batchSize case final value?) 'batch_size': value.toJson(),
+        if (learningRateMultiplier case final value?)
+          'learning_rate_multiplier': value.toJson(),
+        if (nEpochs case final value?) 'n_epochs': value.toJson(),
+      };
 }

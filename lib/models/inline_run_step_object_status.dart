@@ -6,12 +6,12 @@ part of 'inline.dart';
 // Inline operation models
 /// The status of the run step, which can be either `in_progress`, `cancelled`, `failed`, `completed`, or `expired`.
 final class RunStepObjectStatus {
-
   final String value;
 
   const RunStepObjectStatus._(this.value);
 
-  factory RunStepObjectStatus.fromJson(String value) => RunStepObjectStatus._(value);
+  factory RunStepObjectStatus.fromJson(String value) =>
+      RunStepObjectStatus._(value);
 
   static const inProgress = RunStepObjectStatus._('in_progress');
   static const cancelled = RunStepObjectStatus._('cancelled');
@@ -21,34 +21,40 @@ final class RunStepObjectStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is RunStepObjectStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is RunStepObjectStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of run step, which can be either `message_creation` or `tool_calls`.
 final class RunStepObjectType {
-
   final String value;
 
   const RunStepObjectType._(this.value);
 
-  factory RunStepObjectType.fromJson(String value) => RunStepObjectType._(value);
+  factory RunStepObjectType.fromJson(String value) =>
+      RunStepObjectType._(value);
 
   static const messageCreation = RunStepObjectType._('message_creation');
   static const toolCalls = RunStepObjectType._('tool_calls');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is RunStepObjectType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is RunStepObjectType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 enum RunStepStreamEventThreadRunStepCreatedEvent {
@@ -56,14 +62,18 @@ enum RunStepStreamEventThreadRunStepCreatedEvent {
 
   static RunStepStreamEventThreadRunStepCreatedEvent fromJson(String value) {
     switch (value) {
-      case 'thread.run.step.created': return RunStepStreamEventThreadRunStepCreatedEvent.threadRunStepCreated;
-      default: throw ArgumentError('Unknown RunStepStreamEventThreadRunStepCreatedEvent: $value');
+      case 'thread.run.step.created':
+        return RunStepStreamEventThreadRunStepCreatedEvent.threadRunStepCreated;
+      default:
+        throw ArgumentError(
+            'Unknown RunStepStreamEventThreadRunStepCreatedEvent: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RunStepStreamEventThreadRunStepCreatedEvent.threadRunStepCreated: return 'thread.run.step.created';
+      case RunStepStreamEventThreadRunStepCreatedEvent.threadRunStepCreated:
+        return 'thread.run.step.created';
     }
   }
 
@@ -76,14 +86,20 @@ enum RunStepStreamEventThreadRunStepInProgressEvent {
 
   static RunStepStreamEventThreadRunStepInProgressEvent fromJson(String value) {
     switch (value) {
-      case 'thread.run.step.in_progress': return RunStepStreamEventThreadRunStepInProgressEvent.threadRunStepInProgress;
-      default: throw ArgumentError('Unknown RunStepStreamEventThreadRunStepInProgressEvent: $value');
+      case 'thread.run.step.in_progress':
+        return RunStepStreamEventThreadRunStepInProgressEvent
+            .threadRunStepInProgress;
+      default:
+        throw ArgumentError(
+            'Unknown RunStepStreamEventThreadRunStepInProgressEvent: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RunStepStreamEventThreadRunStepInProgressEvent.threadRunStepInProgress: return 'thread.run.step.in_progress';
+      case RunStepStreamEventThreadRunStepInProgressEvent
+            .threadRunStepInProgress:
+        return 'thread.run.step.in_progress';
     }
   }
 
@@ -96,14 +112,18 @@ enum RunStepStreamEventThreadRunStepDeltaEvent {
 
   static RunStepStreamEventThreadRunStepDeltaEvent fromJson(String value) {
     switch (value) {
-      case 'thread.run.step.delta': return RunStepStreamEventThreadRunStepDeltaEvent.threadRunStepDelta;
-      default: throw ArgumentError('Unknown RunStepStreamEventThreadRunStepDeltaEvent: $value');
+      case 'thread.run.step.delta':
+        return RunStepStreamEventThreadRunStepDeltaEvent.threadRunStepDelta;
+      default:
+        throw ArgumentError(
+            'Unknown RunStepStreamEventThreadRunStepDeltaEvent: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RunStepStreamEventThreadRunStepDeltaEvent.threadRunStepDelta: return 'thread.run.step.delta';
+      case RunStepStreamEventThreadRunStepDeltaEvent.threadRunStepDelta:
+        return 'thread.run.step.delta';
     }
   }
 
@@ -116,14 +136,19 @@ enum RunStepStreamEventThreadRunStepCompletedEvent {
 
   static RunStepStreamEventThreadRunStepCompletedEvent fromJson(String value) {
     switch (value) {
-      case 'thread.run.step.completed': return RunStepStreamEventThreadRunStepCompletedEvent.threadRunStepCompleted;
-      default: throw ArgumentError('Unknown RunStepStreamEventThreadRunStepCompletedEvent: $value');
+      case 'thread.run.step.completed':
+        return RunStepStreamEventThreadRunStepCompletedEvent
+            .threadRunStepCompleted;
+      default:
+        throw ArgumentError(
+            'Unknown RunStepStreamEventThreadRunStepCompletedEvent: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RunStepStreamEventThreadRunStepCompletedEvent.threadRunStepCompleted: return 'thread.run.step.completed';
+      case RunStepStreamEventThreadRunStepCompletedEvent.threadRunStepCompleted:
+        return 'thread.run.step.completed';
     }
   }
 
@@ -136,14 +161,18 @@ enum RunStepStreamEventThreadRunStepFailedEvent {
 
   static RunStepStreamEventThreadRunStepFailedEvent fromJson(String value) {
     switch (value) {
-      case 'thread.run.step.failed': return RunStepStreamEventThreadRunStepFailedEvent.threadRunStepFailed;
-      default: throw ArgumentError('Unknown RunStepStreamEventThreadRunStepFailedEvent: $value');
+      case 'thread.run.step.failed':
+        return RunStepStreamEventThreadRunStepFailedEvent.threadRunStepFailed;
+      default:
+        throw ArgumentError(
+            'Unknown RunStepStreamEventThreadRunStepFailedEvent: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RunStepStreamEventThreadRunStepFailedEvent.threadRunStepFailed: return 'thread.run.step.failed';
+      case RunStepStreamEventThreadRunStepFailedEvent.threadRunStepFailed:
+        return 'thread.run.step.failed';
     }
   }
 
@@ -156,14 +185,19 @@ enum RunStepStreamEventThreadRunStepCancelledEvent {
 
   static RunStepStreamEventThreadRunStepCancelledEvent fromJson(String value) {
     switch (value) {
-      case 'thread.run.step.cancelled': return RunStepStreamEventThreadRunStepCancelledEvent.threadRunStepCancelled;
-      default: throw ArgumentError('Unknown RunStepStreamEventThreadRunStepCancelledEvent: $value');
+      case 'thread.run.step.cancelled':
+        return RunStepStreamEventThreadRunStepCancelledEvent
+            .threadRunStepCancelled;
+      default:
+        throw ArgumentError(
+            'Unknown RunStepStreamEventThreadRunStepCancelledEvent: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RunStepStreamEventThreadRunStepCancelledEvent.threadRunStepCancelled: return 'thread.run.step.cancelled';
+      case RunStepStreamEventThreadRunStepCancelledEvent.threadRunStepCancelled:
+        return 'thread.run.step.cancelled';
     }
   }
 
@@ -176,14 +210,18 @@ enum RunStepStreamEventThreadRunStepExpiredEvent {
 
   static RunStepStreamEventThreadRunStepExpiredEvent fromJson(String value) {
     switch (value) {
-      case 'thread.run.step.expired': return RunStepStreamEventThreadRunStepExpiredEvent.threadRunStepExpired;
-      default: throw ArgumentError('Unknown RunStepStreamEventThreadRunStepExpiredEvent: $value');
+      case 'thread.run.step.expired':
+        return RunStepStreamEventThreadRunStepExpiredEvent.threadRunStepExpired;
+      default:
+        throw ArgumentError(
+            'Unknown RunStepStreamEventThreadRunStepExpiredEvent: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RunStepStreamEventThreadRunStepExpiredEvent.threadRunStepExpired: return 'thread.run.step.expired';
+      case RunStepStreamEventThreadRunStepExpiredEvent.threadRunStepExpired:
+        return 'thread.run.step.expired';
     }
   }
 
@@ -196,14 +234,18 @@ enum RunStreamEventThreadRunCreatedEvent {
 
   static RunStreamEventThreadRunCreatedEvent fromJson(String value) {
     switch (value) {
-      case 'thread.run.created': return RunStreamEventThreadRunCreatedEvent.threadRunCreated;
-      default: throw ArgumentError('Unknown RunStreamEventThreadRunCreatedEvent: $value');
+      case 'thread.run.created':
+        return RunStreamEventThreadRunCreatedEvent.threadRunCreated;
+      default:
+        throw ArgumentError(
+            'Unknown RunStreamEventThreadRunCreatedEvent: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RunStreamEventThreadRunCreatedEvent.threadRunCreated: return 'thread.run.created';
+      case RunStreamEventThreadRunCreatedEvent.threadRunCreated:
+        return 'thread.run.created';
     }
   }
 
@@ -216,14 +258,18 @@ enum RunStreamEventThreadRunQueuedEvent {
 
   static RunStreamEventThreadRunQueuedEvent fromJson(String value) {
     switch (value) {
-      case 'thread.run.queued': return RunStreamEventThreadRunQueuedEvent.threadRunQueued;
-      default: throw ArgumentError('Unknown RunStreamEventThreadRunQueuedEvent: $value');
+      case 'thread.run.queued':
+        return RunStreamEventThreadRunQueuedEvent.threadRunQueued;
+      default:
+        throw ArgumentError(
+            'Unknown RunStreamEventThreadRunQueuedEvent: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RunStreamEventThreadRunQueuedEvent.threadRunQueued: return 'thread.run.queued';
+      case RunStreamEventThreadRunQueuedEvent.threadRunQueued:
+        return 'thread.run.queued';
     }
   }
 
@@ -236,14 +282,18 @@ enum RunStreamEventThreadRunInProgressEvent {
 
   static RunStreamEventThreadRunInProgressEvent fromJson(String value) {
     switch (value) {
-      case 'thread.run.in_progress': return RunStreamEventThreadRunInProgressEvent.threadRunInProgress;
-      default: throw ArgumentError('Unknown RunStreamEventThreadRunInProgressEvent: $value');
+      case 'thread.run.in_progress':
+        return RunStreamEventThreadRunInProgressEvent.threadRunInProgress;
+      default:
+        throw ArgumentError(
+            'Unknown RunStreamEventThreadRunInProgressEvent: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RunStreamEventThreadRunInProgressEvent.threadRunInProgress: return 'thread.run.in_progress';
+      case RunStreamEventThreadRunInProgressEvent.threadRunInProgress:
+        return 'thread.run.in_progress';
     }
   }
 
@@ -256,14 +306,19 @@ enum RunStreamEventThreadRunRequiresActionEvent {
 
   static RunStreamEventThreadRunRequiresActionEvent fromJson(String value) {
     switch (value) {
-      case 'thread.run.requires_action': return RunStreamEventThreadRunRequiresActionEvent.threadRunRequiresAction;
-      default: throw ArgumentError('Unknown RunStreamEventThreadRunRequiresActionEvent: $value');
+      case 'thread.run.requires_action':
+        return RunStreamEventThreadRunRequiresActionEvent
+            .threadRunRequiresAction;
+      default:
+        throw ArgumentError(
+            'Unknown RunStreamEventThreadRunRequiresActionEvent: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RunStreamEventThreadRunRequiresActionEvent.threadRunRequiresAction: return 'thread.run.requires_action';
+      case RunStreamEventThreadRunRequiresActionEvent.threadRunRequiresAction:
+        return 'thread.run.requires_action';
     }
   }
 
@@ -276,14 +331,18 @@ enum RunStreamEventThreadRunCompletedEvent {
 
   static RunStreamEventThreadRunCompletedEvent fromJson(String value) {
     switch (value) {
-      case 'thread.run.completed': return RunStreamEventThreadRunCompletedEvent.threadRunCompleted;
-      default: throw ArgumentError('Unknown RunStreamEventThreadRunCompletedEvent: $value');
+      case 'thread.run.completed':
+        return RunStreamEventThreadRunCompletedEvent.threadRunCompleted;
+      default:
+        throw ArgumentError(
+            'Unknown RunStreamEventThreadRunCompletedEvent: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RunStreamEventThreadRunCompletedEvent.threadRunCompleted: return 'thread.run.completed';
+      case RunStreamEventThreadRunCompletedEvent.threadRunCompleted:
+        return 'thread.run.completed';
     }
   }
 

@@ -3,7 +3,8 @@
 
 import 'package:octridev_openai/octridev_openai.dart';
 import 'package:octridev_openai/methods/embeddings.dart' as embeddings_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -13,7 +14,8 @@ void main() {
       final example = MethodExample('createEmbedding');
       final actual = await embeddings_methods.createEmbedding(
         config,
-        input: CreateEmbeddingRequestInput.fromJson('The quick brown fox jumped over the lazy dog'),
+        input: CreateEmbeddingRequestInput.fromJson(
+            'The quick brown fox jumped over the lazy dog'),
         model: 'text-embedding-3-small',
         encodingFormat: CreateEmbeddingRequestEncodingFormat.fromJson('float'),
         dimensions: 1,
@@ -28,9 +30,11 @@ void main() {
         400,
         () => embeddings_methods.createEmbedding(
           config,
-          input: CreateEmbeddingRequestInput.fromJson('The quick brown fox jumped over the lazy dog'),
+          input: CreateEmbeddingRequestInput.fromJson(
+              'The quick brown fox jumped over the lazy dog'),
           model: 'text-embedding-3-small',
-          encodingFormat: CreateEmbeddingRequestEncodingFormat.fromJson('float'),
+          encodingFormat:
+              CreateEmbeddingRequestEncodingFormat.fromJson('float'),
           dimensions: 1,
           user: 'user-1234',
         ),

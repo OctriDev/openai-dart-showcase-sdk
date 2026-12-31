@@ -8,32 +8,44 @@ part of 'skills.dart';
 class CreateSkillVersionBody implements SdkJsonModel {
   /// Skill files to upload (directory upload) or a single zip file.
   final List<List<int>> files;
+
   /// Whether to set this version as the default.
   final bool? default_;
 
   const CreateSkillVersionBody({required this.files, this.default_});
 
-  CreateSkillVersionBody Function({List<List<int>> files, bool? default_}) get copyWith => _copyWith;
+  CreateSkillVersionBody Function({List<List<int>> files, bool? default_})
+      get copyWith => _copyWith;
 
   CreateSkillVersionBody _copyWith({
     Object? files = sdkOmittedValue,
     Object? default_ = sdkOmittedValue,
-  }) => CreateSkillVersionBody(
-    files: identical(files, sdkOmittedValue) ? this.files : files as List<List<int>>,
-    default_: identical(default_, sdkOmittedValue) ? this.default_ : default_ as bool?,
-  );
+  }) =>
+      CreateSkillVersionBody(
+        files: identical(files, sdkOmittedValue)
+            ? this.files
+            : files as List<List<int>>,
+        default_: identical(default_, sdkOmittedValue)
+            ? this.default_
+            : default_ as bool?,
+      );
 
-  factory CreateSkillVersionBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateSkillVersionBody(
-    files: sdkRequired<List<List<int>>>(
-      (json['files'] as List?)?.map((e) => base64Decode(e as String)).toList(),
-      'files',
-    ),
-    default_: json['default'] as bool?,
-  ), json);
+  factory CreateSkillVersionBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateSkillVersionBody(
+            files: sdkRequired<List<List<int>>>(
+              (json['files'] as List?)
+                  ?.map((e) => base64Decode(e as String))
+                  .toList(),
+              'files',
+            ),
+            default_: json['default'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'files': files.map(base64Encode).toList(),
-    if (default_ case final value?) 'default': value,
-  };
+        'files': files.map(base64Encode).toList(),
+        if (default_ case final value?) 'default': value,
+      };
 }

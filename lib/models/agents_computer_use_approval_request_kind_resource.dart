@@ -9,58 +9,72 @@ sealed class ComputerUseApprovalRequestKindResource extends SdkUnion {
   factory ComputerUseApprovalRequestKindResource.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       try {
-        final value = ComputerUseApprovalRequestKindResourceBrowserAuthentication.fromJson(json);
+        final value =
+            ComputerUseApprovalRequestKindResourceBrowserAuthentication
+                .fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ComputerUseApprovalRequestKindResourceBrowserAuthenticationModel(value);
+          return ComputerUseApprovalRequestKindResourceBrowserAuthenticationModel(
+              value);
         }
       } catch (_) {}
       try {
-        final value = ComputerUseApprovalRequestKindResourceBrowserOriginAccess.fromJson(json);
+        final value =
+            ComputerUseApprovalRequestKindResourceBrowserOriginAccess.fromJson(
+                json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ComputerUseApprovalRequestKindResourceBrowserOriginAccessModel(value);
+          return ComputerUseApprovalRequestKindResourceBrowserOriginAccessModel(
+              value);
         }
       } catch (_) {}
     }
     try {
       return ComputerUseApprovalRequestKindResourceBrowserAuthenticationModel(
-        ComputerUseApprovalRequestKindResourceBrowserAuthentication.fromJson(json as Map<String, dynamic>)
-      );
+          ComputerUseApprovalRequestKindResourceBrowserAuthentication.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ComputerUseApprovalRequestKindResourceBrowserOriginAccessModel(
-        ComputerUseApprovalRequestKindResourceBrowserOriginAccess.fromJson(json as Map<String, dynamic>)
-      );
+          ComputerUseApprovalRequestKindResourceBrowserOriginAccess.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "browser_authentication",
-        "browser_origin_access",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "browser_authentication",
+          "browser_origin_access",
+        }.contains(json["type"])) {
       return UnknownComputerUseApprovalRequestKindResource(json);
     }
-    throw FormatException("No variant matched for ComputerUseApprovalRequestKindResource");
+    throw FormatException(
+        "No variant matched for ComputerUseApprovalRequestKindResource");
   }
 }
 
 final class ComputerUseApprovalRequestKindResourceBrowserAuthenticationModel
-  extends ComputerUseApprovalRequestKindResource {
+    extends ComputerUseApprovalRequestKindResource {
   final ComputerUseApprovalRequestKindResourceBrowserAuthentication value;
-  const ComputerUseApprovalRequestKindResourceBrowserAuthenticationModel(this.value);
-  @override Object? toJson() => value.toJson();
+  const ComputerUseApprovalRequestKindResourceBrowserAuthenticationModel(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ComputerUseApprovalRequestKindResourceBrowserOriginAccessModel
-  extends ComputerUseApprovalRequestKindResource {
+    extends ComputerUseApprovalRequestKindResource {
   final ComputerUseApprovalRequestKindResourceBrowserOriginAccess value;
-  const ComputerUseApprovalRequestKindResourceBrowserOriginAccessModel(this.value);
-  @override Object? toJson() => value.toJson();
+  const ComputerUseApprovalRequestKindResourceBrowserOriginAccessModel(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [ComputerUseApprovalRequestKindResource] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownComputerUseApprovalRequestKindResource extends ComputerUseApprovalRequestKindResource {
+final class UnknownComputerUseApprovalRequestKindResource
+    extends ComputerUseApprovalRequestKindResource {
   final Map<String, dynamic> raw;
   const UnknownComputerUseApprovalRequestKindResource(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

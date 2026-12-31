@@ -5,12 +5,15 @@ part of 'vaults_rotate.dart';
 
 // vaults_rotate domain models
 /// Updates credentials sent using HTTP Basic authentication.
-class RotateMcpOauthTokenEndpointAuthParamClientSecretBasic implements SdkJsonModel {
+class RotateMcpOauthTokenEndpointAuthParamClientSecretBasic
+    implements SdkJsonModel {
   /// The type of the object. Always `client_secret_basic`.
   final RotateMcpOauthTokenEndpointAuthParamClientSecretBasicType type;
+
   /// The replacement OAuth client secret. Omit or pass `null` to keep the stored secret. This secret is never returned
   /// in resources.
   final String? clientSecret;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -28,30 +31,40 @@ class RotateMcpOauthTokenEndpointAuthParamClientSecretBasic implements SdkJsonMo
   RotateMcpOauthTokenEndpointAuthParamClientSecretBasic _copyWith({
     Object? type = sdkOmittedValue,
     Object? clientSecret = sdkOmittedValue,
-  }) => RotateMcpOauthTokenEndpointAuthParamClientSecretBasic(
-    type: identical(
-      type,
-      sdkOmittedValue,
-    ) ? this.type : type as RotateMcpOauthTokenEndpointAuthParamClientSecretBasicType,
-    clientSecret: identical(clientSecret, sdkOmittedValue) ? this.clientSecret : clientSecret as String?,
-    clear: clear,
-  );
+  }) =>
+      RotateMcpOauthTokenEndpointAuthParamClientSecretBasic(
+        type: identical(
+          type,
+          sdkOmittedValue,
+        )
+            ? this.type
+            : type as RotateMcpOauthTokenEndpointAuthParamClientSecretBasicType,
+        clientSecret: identical(clientSecret, sdkOmittedValue)
+            ? this.clientSecret
+            : clientSecret as String?,
+        clear: clear,
+      );
 
-  factory RotateMcpOauthTokenEndpointAuthParamClientSecretBasic.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RotateMcpOauthTokenEndpointAuthParamClientSecretBasic(
-    type: sdkRequired<RotateMcpOauthTokenEndpointAuthParamClientSecretBasicType>(
-      json['type'] != null
-        ? RotateMcpOauthTokenEndpointAuthParamClientSecretBasicType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    clientSecret: json['client_secret'] as String?,
-  ), json);
+  factory RotateMcpOauthTokenEndpointAuthParamClientSecretBasic.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RotateMcpOauthTokenEndpointAuthParamClientSecretBasic(
+            type: sdkRequired<
+                RotateMcpOauthTokenEndpointAuthParamClientSecretBasicType>(
+              json['type'] != null
+                  ? RotateMcpOauthTokenEndpointAuthParamClientSecretBasicType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            clientSecret: json['client_secret'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'client_secret'}),
-    'type': type.toJson(),
-    if (clientSecret case final value?) 'client_secret': value,
-  };
+        ...sdkClearedFields(clear, const {'client_secret'}),
+        'type': type.toJson(),
+        if (clientSecret case final value?) 'client_secret': value,
+      };
 }

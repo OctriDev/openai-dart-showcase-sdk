@@ -8,12 +8,15 @@ part of 'agents_hosted.dart';
 class HostedPluginResourceInline implements SdkJsonModel {
   /// The type of the object. Always `inline`.
   final HostedPluginResourceInlineType type;
+
   /// The installed plugin name.
   final String name;
+
   /// The installed plugin description.
   final String description;
 
-  const HostedPluginResourceInline({required this.type, required this.name, required this.description});
+  const HostedPluginResourceInline(
+      {required this.type, required this.name, required this.description});
 
   HostedPluginResourceInline Function({
     HostedPluginResourceInlineType type,
@@ -25,25 +28,37 @@ class HostedPluginResourceInline implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? description = sdkOmittedValue,
-  }) => HostedPluginResourceInline(
-    type: identical(type, sdkOmittedValue) ? this.type : type as HostedPluginResourceInlineType,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String,
-  );
+  }) =>
+      HostedPluginResourceInline(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as HostedPluginResourceInlineType,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String,
+      );
 
-  factory HostedPluginResourceInline.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(HostedPluginResourceInline(
-    type: sdkRequired<HostedPluginResourceInlineType>(
-      json['type'] != null ? HostedPluginResourceInlineType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    description: sdkRequired<String>(json['description'] as String?, 'description'),
-  ), json);
+  factory HostedPluginResourceInline.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          HostedPluginResourceInline(
+            type: sdkRequired<HostedPluginResourceInlineType>(
+              json['type'] != null
+                  ? HostedPluginResourceInlineType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            description: sdkRequired<String>(
+                json['description'] as String?, 'description'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'name': name,
-    'description': description,
-  };
+        'type': type.toJson(),
+        'name': name,
+        'description': description,
+      };
 }

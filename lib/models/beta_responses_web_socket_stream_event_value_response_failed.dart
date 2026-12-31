@@ -4,233 +4,302 @@
 part of 'beta_responses.dart';
 
 // beta_responses domain models
-final class BetaResponsesWebSocketStreamEventValueResponseFailed extends BetaResponsesWebSocketStreamEventValue {
+final class BetaResponsesWebSocketStreamEventValueResponseFailed
+    extends BetaResponsesWebSocketStreamEventValue {
   final BetaResponseFailedEvent value;
   const BetaResponsesWebSocketStreamEventValueResponseFailed(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponsesWebSocketStreamEventValueResponseIncomplete extends BetaResponsesWebSocketStreamEventValue {
+final class BetaResponsesWebSocketStreamEventValueResponseIncomplete
+    extends BetaResponsesWebSocketStreamEventValue {
   final BetaResponseIncompleteEvent value;
   const BetaResponsesWebSocketStreamEventValueResponseIncomplete(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaResponsesWebSocketStreamEventValueResponseOutputItemAdded
-  extends BetaResponsesWebSocketStreamEventValue {
+    extends BetaResponsesWebSocketStreamEventValue {
   final BetaResponseOutputItemAddedEvent value;
-  const BetaResponsesWebSocketStreamEventValueResponseOutputItemAdded(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaResponsesWebSocketStreamEventValueResponseOutputItemAdded(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaResponsesWebSocketStreamEventValueResponseOutputItemDone
-  extends BetaResponsesWebSocketStreamEventValue {
+    extends BetaResponsesWebSocketStreamEventValue {
   final BetaResponseOutputItemDoneEvent value;
-  const BetaResponsesWebSocketStreamEventValueResponseOutputItemDone(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaResponsesWebSocketStreamEventValueResponseOutputItemDone(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaResponsesWebSocketStreamEventValueResponseReasoningSummaryPartAdded
-  extends BetaResponsesWebSocketStreamEventValue {
+    extends BetaResponsesWebSocketStreamEventValue {
   final BetaResponseReasoningSummaryPartAddedEvent value;
-  const BetaResponsesWebSocketStreamEventValueResponseReasoningSummaryPartAdded(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaResponsesWebSocketStreamEventValueResponseReasoningSummaryPartAdded(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaResponsesWebSocketStreamEventValueResponseReasoningSummaryPartDone
-  extends BetaResponsesWebSocketStreamEventValue {
+    extends BetaResponsesWebSocketStreamEventValue {
   final BetaResponseReasoningSummaryPartDoneEvent value;
-  const BetaResponsesWebSocketStreamEventValueResponseReasoningSummaryPartDone(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaResponsesWebSocketStreamEventValueResponseReasoningSummaryPartDone(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaResponsesWebSocketStreamEventValueResponseReasoningSummaryTextDelta
-  extends BetaResponsesWebSocketStreamEventValue {
+    extends BetaResponsesWebSocketStreamEventValue {
   final BetaResponseReasoningSummaryTextDeltaEvent value;
-  const BetaResponsesWebSocketStreamEventValueResponseReasoningSummaryTextDelta(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaResponsesWebSocketStreamEventValueResponseReasoningSummaryTextDelta(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaResponsesWebSocketStreamEventValueResponseReasoningSummaryTextDone
-  extends BetaResponsesWebSocketStreamEventValue {
+    extends BetaResponsesWebSocketStreamEventValue {
   final BetaResponseReasoningSummaryTextDoneEvent value;
-  const BetaResponsesWebSocketStreamEventValueResponseReasoningSummaryTextDone(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaResponsesWebSocketStreamEventValueResponseReasoningSummaryTextDone(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaResponsesWebSocketStreamEventValueResponseReasoningTextDelta
-  extends BetaResponsesWebSocketStreamEventValue {
+    extends BetaResponsesWebSocketStreamEventValue {
   final BetaResponseReasoningTextDeltaEvent value;
-  const BetaResponsesWebSocketStreamEventValueResponseReasoningTextDelta(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaResponsesWebSocketStreamEventValueResponseReasoningTextDelta(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaResponsesWebSocketStreamEventValueResponseReasoningTextDone
-  extends BetaResponsesWebSocketStreamEventValue {
+    extends BetaResponsesWebSocketStreamEventValue {
   final BetaResponseReasoningTextDoneEvent value;
-  const BetaResponsesWebSocketStreamEventValueResponseReasoningTextDone(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaResponsesWebSocketStreamEventValueResponseReasoningTextDone(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponsesWebSocketStreamEventValueResponseRefusalDelta extends BetaResponsesWebSocketStreamEventValue {
+final class BetaResponsesWebSocketStreamEventValueResponseRefusalDelta
+    extends BetaResponsesWebSocketStreamEventValue {
   final BetaResponseRefusalDeltaEvent value;
   const BetaResponsesWebSocketStreamEventValueResponseRefusalDelta(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponsesWebSocketStreamEventValueResponseRefusalDone extends BetaResponsesWebSocketStreamEventValue {
+final class BetaResponsesWebSocketStreamEventValueResponseRefusalDone
+    extends BetaResponsesWebSocketStreamEventValue {
   final BetaResponseRefusalDoneEvent value;
   const BetaResponsesWebSocketStreamEventValueResponseRefusalDone(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponsesWebSocketStreamEventValueResponseTextDelta extends BetaResponsesWebSocketStreamEventValue {
+final class BetaResponsesWebSocketStreamEventValueResponseTextDelta
+    extends BetaResponsesWebSocketStreamEventValue {
   final BetaResponseTextDeltaEvent value;
   const BetaResponsesWebSocketStreamEventValueResponseTextDelta(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponsesWebSocketStreamEventValueResponseTextDone extends BetaResponsesWebSocketStreamEventValue {
+final class BetaResponsesWebSocketStreamEventValueResponseTextDone
+    extends BetaResponsesWebSocketStreamEventValue {
   final BetaResponseTextDoneEvent value;
   const BetaResponsesWebSocketStreamEventValueResponseTextDone(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaResponsesWebSocketStreamEventValueResponseSearchCallCompleted
-  extends BetaResponsesWebSocketStreamEventValue {
+    extends BetaResponsesWebSocketStreamEventValue {
   final BetaResponseWebSearchCallCompletedEvent value;
-  const BetaResponsesWebSocketStreamEventValueResponseSearchCallCompleted(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaResponsesWebSocketStreamEventValueResponseSearchCallCompleted(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaResponsesWebSocketStreamEventValueResponseSearchCallInProgress
-  extends BetaResponsesWebSocketStreamEventValue {
+    extends BetaResponsesWebSocketStreamEventValue {
   final BetaResponseWebSearchCallInProgressEvent value;
-  const BetaResponsesWebSocketStreamEventValueResponseSearchCallInProgress(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaResponsesWebSocketStreamEventValueResponseSearchCallInProgress(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaResponsesWebSocketStreamEventValueResponseSearchCallSearching
-  extends BetaResponsesWebSocketStreamEventValue {
+    extends BetaResponsesWebSocketStreamEventValue {
   final BetaResponseWebSearchCallSearchingEvent value;
-  const BetaResponsesWebSocketStreamEventValueResponseSearchCallSearching(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaResponsesWebSocketStreamEventValueResponseSearchCallSearching(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaResponsesWebSocketStreamEventValueResponseImageGenCallCompleted
-  extends BetaResponsesWebSocketStreamEventValue {
+    extends BetaResponsesWebSocketStreamEventValue {
   final BetaResponseImageGenCallCompletedEvent value;
-  const BetaResponsesWebSocketStreamEventValueResponseImageGenCallCompleted(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaResponsesWebSocketStreamEventValueResponseImageGenCallCompleted(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaResponsesWebSocketStreamEventValueResponseImageGenCallGenerating
-  extends BetaResponsesWebSocketStreamEventValue {
+    extends BetaResponsesWebSocketStreamEventValue {
   final BetaResponseImageGenCallGeneratingEvent value;
-  const BetaResponsesWebSocketStreamEventValueResponseImageGenCallGenerating(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaResponsesWebSocketStreamEventValueResponseImageGenCallGenerating(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaResponsesWebSocketStreamEventValueResponseImageGenCallInProgress
-  extends BetaResponsesWebSocketStreamEventValue {
+    extends BetaResponsesWebSocketStreamEventValue {
   final BetaResponseImageGenCallInProgressEvent value;
-  const BetaResponsesWebSocketStreamEventValueResponseImageGenCallInProgress(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaResponsesWebSocketStreamEventValueResponseImageGenCallInProgress(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaResponsesWebSocketStreamEventValueResponseImageGenCallPartialImage
-  extends BetaResponsesWebSocketStreamEventValue {
+    extends BetaResponsesWebSocketStreamEventValue {
   final BetaResponseImageGenCallPartialImageEvent value;
-  const BetaResponsesWebSocketStreamEventValueResponseImageGenCallPartialImage(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaResponsesWebSocketStreamEventValueResponseImageGenCallPartialImage(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaResponsesWebSocketStreamEventValueResponseMCPCallArgumentsDelta
-  extends BetaResponsesWebSocketStreamEventValue {
+    extends BetaResponsesWebSocketStreamEventValue {
   final BetaResponseMCPCallArgumentsDeltaEvent value;
-  const BetaResponsesWebSocketStreamEventValueResponseMCPCallArgumentsDelta(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaResponsesWebSocketStreamEventValueResponseMCPCallArgumentsDelta(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaResponsesWebSocketStreamEventValueResponseMCPCallArgumentsDone
-  extends BetaResponsesWebSocketStreamEventValue {
+    extends BetaResponsesWebSocketStreamEventValue {
   final BetaResponseMCPCallArgumentsDoneEvent value;
-  const BetaResponsesWebSocketStreamEventValueResponseMCPCallArgumentsDone(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaResponsesWebSocketStreamEventValueResponseMCPCallArgumentsDone(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaResponsesWebSocketStreamEventValueResponseMCPCallCompleted
-  extends BetaResponsesWebSocketStreamEventValue {
+    extends BetaResponsesWebSocketStreamEventValue {
   final BetaResponseMCPCallCompletedEvent value;
-  const BetaResponsesWebSocketStreamEventValueResponseMCPCallCompleted(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaResponsesWebSocketStreamEventValueResponseMCPCallCompleted(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponsesWebSocketStreamEventValueResponseMCPCallFailed extends BetaResponsesWebSocketStreamEventValue {
+final class BetaResponsesWebSocketStreamEventValueResponseMCPCallFailed
+    extends BetaResponsesWebSocketStreamEventValue {
   final BetaResponseMCPCallFailedEvent value;
   const BetaResponsesWebSocketStreamEventValueResponseMCPCallFailed(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaResponsesWebSocketStreamEventValueResponseMCPCallInProgress
-  extends BetaResponsesWebSocketStreamEventValue {
+    extends BetaResponsesWebSocketStreamEventValue {
   final BetaResponseMCPCallInProgressEvent value;
-  const BetaResponsesWebSocketStreamEventValueResponseMCPCallInProgress(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaResponsesWebSocketStreamEventValueResponseMCPCallInProgress(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaResponsesWebSocketStreamEventValueResponseMCPListToolsCompleted
-  extends BetaResponsesWebSocketStreamEventValue {
+    extends BetaResponsesWebSocketStreamEventValue {
   final BetaResponseMCPListToolsCompletedEvent value;
-  const BetaResponsesWebSocketStreamEventValueResponseMCPListToolsCompleted(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaResponsesWebSocketStreamEventValueResponseMCPListToolsCompleted(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaResponsesWebSocketStreamEventValueResponseMCPListToolsFailed
-  extends BetaResponsesWebSocketStreamEventValue {
+    extends BetaResponsesWebSocketStreamEventValue {
   final BetaResponseMCPListToolsFailedEvent value;
-  const BetaResponsesWebSocketStreamEventValueResponseMCPListToolsFailed(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaResponsesWebSocketStreamEventValueResponseMCPListToolsFailed(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaResponsesWebSocketStreamEventValueResponseMCPListToolsInProgress
-  extends BetaResponsesWebSocketStreamEventValue {
+    extends BetaResponsesWebSocketStreamEventValue {
   final BetaResponseMCPListToolsInProgressEvent value;
-  const BetaResponsesWebSocketStreamEventValueResponseMCPListToolsInProgress(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaResponsesWebSocketStreamEventValueResponseMCPListToolsInProgress(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaResponsesWebSocketStreamEventValueResponseOutputTextAnnotationAdded
-  extends BetaResponsesWebSocketStreamEventValue {
+    extends BetaResponsesWebSocketStreamEventValue {
   final BetaResponseOutputTextAnnotationAddedEvent value;
-  const BetaResponsesWebSocketStreamEventValueResponseOutputTextAnnotationAdded(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaResponsesWebSocketStreamEventValueResponseOutputTextAnnotationAdded(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaResponsesWebSocketStreamEventValueResponseQueued extends BetaResponsesWebSocketStreamEventValue {
+final class BetaResponsesWebSocketStreamEventValueResponseQueued
+    extends BetaResponsesWebSocketStreamEventValue {
   final BetaResponseQueuedEvent value;
   const BetaResponsesWebSocketStreamEventValueResponseQueued(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaResponsesWebSocketStreamEventValueResponseCustomToolCallInputDelta
-  extends BetaResponsesWebSocketStreamEventValue {
+    extends BetaResponsesWebSocketStreamEventValue {
   final BetaResponseCustomToolCallInputDeltaEvent value;
-  const BetaResponsesWebSocketStreamEventValueResponseCustomToolCallInputDelta(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaResponsesWebSocketStreamEventValueResponseCustomToolCallInputDelta(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaResponsesWebSocketStreamEventValueResponseCustomToolCallInputDone
-  extends BetaResponsesWebSocketStreamEventValue {
+    extends BetaResponsesWebSocketStreamEventValue {
   final BetaResponseCustomToolCallInputDoneEvent value;
-  const BetaResponsesWebSocketStreamEventValueResponseCustomToolCallInputDone(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaResponsesWebSocketStreamEventValueResponseCustomToolCallInputDone(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaResponsesWebSocketStreamEventValue] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaResponsesWebSocketStreamEventValue extends BetaResponsesWebSocketStreamEventValue {
+final class UnknownBetaResponsesWebSocketStreamEventValue
+    extends BetaResponsesWebSocketStreamEventValue {
   final Map<String, dynamic> raw;
   const UnknownBetaResponsesWebSocketStreamEventValue(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

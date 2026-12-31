@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_openai/octridev_openai.dart';
-import 'package:octridev_openai/methods/spend_alerts.dart' as spend_alerts_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_openai/methods/spend_alerts.dart'
+    as spend_alerts_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -17,13 +19,15 @@ void main() {
         currency: CreateSpendAlertBodyCurrency.fromJson('USD'),
         interval: CreateSpendAlertBodyInterval.fromJson('month'),
         notificationChannel: SpendAlertNotificationChannel.fromJson(
-          (example.argument('notificationChannel') as Map).cast<String, dynamic>()
-        ),
+            (example.argument('notificationChannel') as Map)
+                .cast<String, dynamic>()),
       );
       example.expectAnswer(actual);
     });
 
-    test('createOrganizationSpendAlert answers 400 with its declared error body', () async {
+    test(
+        'createOrganizationSpendAlert answers 400 with its declared error body',
+        () async {
       final example = MethodExample('createOrganizationSpendAlert', '400');
       await example.expectError(
         400,
@@ -33,8 +37,8 @@ void main() {
           currency: CreateSpendAlertBodyCurrency.fromJson('USD'),
           interval: CreateSpendAlertBodyInterval.fromJson('month'),
           notificationChannel: SpendAlertNotificationChannel.fromJson(
-            (example.argument('notificationChannel') as Map).cast<String, dynamic>()
-          ),
+              (example.argument('notificationChannel') as Map)
+                  .cast<String, dynamic>()),
         ),
       );
     });
@@ -48,13 +52,14 @@ void main() {
         currency: CreateSpendAlertBodyCurrency.fromJson('USD'),
         interval: CreateSpendAlertBodyInterval.fromJson('month'),
         notificationChannel: SpendAlertNotificationChannel.fromJson(
-          (example.argument('notificationChannel') as Map).cast<String, dynamic>()
-        ),
+            (example.argument('notificationChannel') as Map)
+                .cast<String, dynamic>()),
       );
       example.expectAnswer(actual);
     });
 
-    test('createProjectSpendAlert answers 400 with its declared error body', () async {
+    test('createProjectSpendAlert answers 400 with its declared error body',
+        () async {
       final example = MethodExample('createProjectSpendAlert', '400');
       await example.expectError(
         400,
@@ -65,23 +70,27 @@ void main() {
           currency: CreateSpendAlertBodyCurrency.fromJson('USD'),
           interval: CreateSpendAlertBodyInterval.fromJson('month'),
           notificationChannel: SpendAlertNotificationChannel.fromJson(
-            (example.argument('notificationChannel') as Map).cast<String, dynamic>()
-          ),
+              (example.argument('notificationChannel') as Map)
+                  .cast<String, dynamic>()),
         ),
       );
     });
 
     test('deleteOrganizationSpendAlert', () async {
       final example = MethodExample('deleteOrganizationSpendAlert');
-      final actual = await spend_alerts_methods.deleteOrganizationSpendAlert(config, alertId: 'alert-1');
+      final actual = await spend_alerts_methods
+          .deleteOrganizationSpendAlert(config, alertId: 'alert-1');
       example.expectAnswer(actual);
     });
 
-    test('deleteOrganizationSpendAlert answers 403 with its declared error body', () async {
+    test(
+        'deleteOrganizationSpendAlert answers 403 with its declared error body',
+        () async {
       final example = MethodExample('deleteOrganizationSpendAlert', '403');
       await example.expectError(
         403,
-        () => spend_alerts_methods.deleteOrganizationSpendAlert(config, alertId: 'alert-1'),
+        () => spend_alerts_methods.deleteOrganizationSpendAlert(config,
+            alertId: 'alert-1'),
       );
     });
 
@@ -95,11 +104,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('deleteProjectSpendAlert answers 400 with its declared error body', () async {
+    test('deleteProjectSpendAlert answers 400 with its declared error body',
+        () async {
       final example = MethodExample('deleteProjectSpendAlert', '400');
       await example.expectError(
         400,
-        () => spend_alerts_methods.deleteProjectSpendAlert(config, projectId: 'project-1', alertId: 'alert-1'),
+        () => spend_alerts_methods.deleteProjectSpendAlert(config,
+            projectId: 'project-1', alertId: 'alert-1'),
       );
     });
 
@@ -115,7 +126,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listOrganizationSpendAlerts answers 400 with its declared error body', () async {
+    test('listOrganizationSpendAlerts answers 400 with its declared error body',
+        () async {
       final example = MethodExample('listOrganizationSpendAlerts', '400');
       await example.expectError(
         400,
@@ -142,7 +154,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listProjectSpendAlerts answers 400 with its declared error body', () async {
+    test('listProjectSpendAlerts answers 400 with its declared error body',
+        () async {
       final example = MethodExample('listProjectSpendAlerts', '400');
       await example.expectError(
         400,
@@ -159,15 +172,19 @@ void main() {
 
     test('retrieveOrganizationSpendAlert', () async {
       final example = MethodExample('retrieveOrganizationSpendAlert');
-      final actual = await spend_alerts_methods.retrieveOrganizationSpendAlert(config, alertId: 'alert-1');
+      final actual = await spend_alerts_methods
+          .retrieveOrganizationSpendAlert(config, alertId: 'alert-1');
       example.expectAnswer(actual);
     });
 
-    test('retrieveOrganizationSpendAlert answers 403 with its declared error body', () async {
+    test(
+        'retrieveOrganizationSpendAlert answers 403 with its declared error body',
+        () async {
       final example = MethodExample('retrieveOrganizationSpendAlert', '403');
       await example.expectError(
         403,
-        () => spend_alerts_methods.retrieveOrganizationSpendAlert(config, alertId: 'alert-1'),
+        () => spend_alerts_methods.retrieveOrganizationSpendAlert(config,
+            alertId: 'alert-1'),
       );
     });
 
@@ -181,11 +198,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('retrieveProjectSpendAlert answers 400 with its declared error body', () async {
+    test('retrieveProjectSpendAlert answers 400 with its declared error body',
+        () async {
       final example = MethodExample('retrieveProjectSpendAlert', '400');
       await example.expectError(
         400,
-        () => spend_alerts_methods.retrieveProjectSpendAlert(config, projectId: 'project-1', alertId: 'alert-1'),
+        () => spend_alerts_methods.retrieveProjectSpendAlert(config,
+            projectId: 'project-1', alertId: 'alert-1'),
       );
     });
 
@@ -198,13 +217,15 @@ void main() {
         currency: CreateSpendAlertBodyCurrency.fromJson('USD'),
         interval: CreateSpendAlertBodyInterval.fromJson('month'),
         notificationChannel: SpendAlertNotificationChannel.fromJson(
-          (example.argument('notificationChannel') as Map).cast<String, dynamic>()
-        ),
+            (example.argument('notificationChannel') as Map)
+                .cast<String, dynamic>()),
       );
       example.expectAnswer(actual);
     });
 
-    test('updateOrganizationSpendAlert answers 400 with its declared error body', () async {
+    test(
+        'updateOrganizationSpendAlert answers 400 with its declared error body',
+        () async {
       final example = MethodExample('updateOrganizationSpendAlert', '400');
       await example.expectError(
         400,
@@ -215,8 +236,8 @@ void main() {
           currency: CreateSpendAlertBodyCurrency.fromJson('USD'),
           interval: CreateSpendAlertBodyInterval.fromJson('month'),
           notificationChannel: SpendAlertNotificationChannel.fromJson(
-            (example.argument('notificationChannel') as Map).cast<String, dynamic>()
-          ),
+              (example.argument('notificationChannel') as Map)
+                  .cast<String, dynamic>()),
         ),
       );
     });
@@ -231,13 +252,14 @@ void main() {
         currency: CreateSpendAlertBodyCurrency.fromJson('USD'),
         interval: CreateSpendAlertBodyInterval.fromJson('month'),
         notificationChannel: SpendAlertNotificationChannel.fromJson(
-          (example.argument('notificationChannel') as Map).cast<String, dynamic>()
-        ),
+            (example.argument('notificationChannel') as Map)
+                .cast<String, dynamic>()),
       );
       example.expectAnswer(actual);
     });
 
-    test('updateProjectSpendAlert answers 400 with its declared error body', () async {
+    test('updateProjectSpendAlert answers 400 with its declared error body',
+        () async {
       final example = MethodExample('updateProjectSpendAlert', '400');
       await example.expectError(
         400,
@@ -249,8 +271,8 @@ void main() {
           currency: CreateSpendAlertBodyCurrency.fromJson('USD'),
           interval: CreateSpendAlertBodyInterval.fromJson('month'),
           notificationChannel: SpendAlertNotificationChannel.fromJson(
-            (example.argument('notificationChannel') as Map).cast<String, dynamic>()
-          ),
+              (example.argument('notificationChannel') as Map)
+                  .cast<String, dynamic>()),
         ),
       );
     });

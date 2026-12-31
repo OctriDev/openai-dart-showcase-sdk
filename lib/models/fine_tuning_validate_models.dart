@@ -11,23 +11,32 @@ class ValidateGraderRequest implements SdkJsonModel {
 
   const ValidateGraderRequest({required this.grader});
 
-  ValidateGraderRequest Function({ValidateGraderRequestGrader grader}) get copyWith => _copyWith;
+  ValidateGraderRequest Function({ValidateGraderRequestGrader grader})
+      get copyWith => _copyWith;
 
-  ValidateGraderRequest _copyWith({Object? grader = sdkOmittedValue}) => ValidateGraderRequest(
-    grader: identical(grader, sdkOmittedValue) ? this.grader : grader as ValidateGraderRequestGrader,
-  );
+  ValidateGraderRequest _copyWith({Object? grader = sdkOmittedValue}) =>
+      ValidateGraderRequest(
+        grader: identical(grader, sdkOmittedValue)
+            ? this.grader
+            : grader as ValidateGraderRequestGrader,
+      );
 
-  factory ValidateGraderRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ValidateGraderRequest(
-    grader: sdkRequired<ValidateGraderRequestGrader>(
-      json['grader'] != null ? ValidateGraderRequestGrader.fromJson(json['grader']) : null,
-      'grader',
-    ),
-  ), json);
+  factory ValidateGraderRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ValidateGraderRequest(
+            grader: sdkRequired<ValidateGraderRequestGrader>(
+              json['grader'] != null
+                  ? ValidateGraderRequestGrader.fromJson(json['grader'])
+                  : null,
+              'grader',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'grader': grader.toJson(),
-  };
+        'grader': grader.toJson(),
+      };
 }
 
 sealed class ValidateGraderRequestGrader extends SdkUnion {
@@ -36,87 +45,119 @@ sealed class ValidateGraderRequestGrader extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = GraderStringCheck.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ValidateGraderRequestGraderStringCheck(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ValidateGraderRequestGraderStringCheck(value);
+        }
       } catch (_) {}
       try {
         final value = GraderTextSimilarity.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ValidateGraderRequestGraderTextSimilarity(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ValidateGraderRequestGraderTextSimilarity(value);
+        }
       } catch (_) {}
       try {
         final value = GraderPython.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ValidateGraderRequestGraderPython(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ValidateGraderRequestGraderPython(value);
+        }
       } catch (_) {}
       try {
         final value = GraderScoreModel.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ValidateGraderRequestGraderScoreModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ValidateGraderRequestGraderScoreModel(value);
+        }
       } catch (_) {}
       try {
         final value = GraderMulti.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ValidateGraderRequestGraderMulti(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ValidateGraderRequestGraderMulti(value);
+        }
       } catch (_) {}
     }
     try {
-      return ValidateGraderRequestGraderStringCheck(GraderStringCheck.fromJson(json as Map<String, dynamic>));
+      return ValidateGraderRequestGraderStringCheck(
+          GraderStringCheck.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return ValidateGraderRequestGraderTextSimilarity(GraderTextSimilarity.fromJson(json as Map<String, dynamic>));
+      return ValidateGraderRequestGraderTextSimilarity(
+          GraderTextSimilarity.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    try { return ValidateGraderRequestGraderPython(GraderPython.fromJson(json as Map<String, dynamic>)); } catch (_) {}
     try {
-      return ValidateGraderRequestGraderScoreModel(GraderScoreModel.fromJson(json as Map<String, dynamic>));
+      return ValidateGraderRequestGraderPython(
+          GraderPython.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    try { return ValidateGraderRequestGraderMulti(GraderMulti.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "string_check",
-        "text_similarity",
-        "python",
-        "score_model",
-        "multi",
-      }.contains(json["type"])
-    ) {
+    try {
+      return ValidateGraderRequestGraderScoreModel(
+          GraderScoreModel.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return ValidateGraderRequestGraderMulti(
+          GraderMulti.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "string_check",
+          "text_similarity",
+          "python",
+          "score_model",
+          "multi",
+        }.contains(json["type"])) {
       return UnknownValidateGraderRequestGrader(json);
     }
     throw FormatException("No variant matched for ValidateGraderRequestGrader");
   }
 }
 
-final class ValidateGraderRequestGraderStringCheck extends ValidateGraderRequestGrader {
+final class ValidateGraderRequestGraderStringCheck
+    extends ValidateGraderRequestGrader {
   final GraderStringCheck value;
   const ValidateGraderRequestGraderStringCheck(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ValidateGraderRequestGraderTextSimilarity extends ValidateGraderRequestGrader {
+final class ValidateGraderRequestGraderTextSimilarity
+    extends ValidateGraderRequestGrader {
   final GraderTextSimilarity value;
   const ValidateGraderRequestGraderTextSimilarity(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ValidateGraderRequestGraderPython extends ValidateGraderRequestGrader {
+final class ValidateGraderRequestGraderPython
+    extends ValidateGraderRequestGrader {
   final GraderPython value;
   const ValidateGraderRequestGraderPython(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ValidateGraderRequestGraderScoreModel extends ValidateGraderRequestGrader {
+final class ValidateGraderRequestGraderScoreModel
+    extends ValidateGraderRequestGrader {
   final GraderScoreModel value;
   const ValidateGraderRequestGraderScoreModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ValidateGraderRequestGraderMulti extends ValidateGraderRequestGrader {
+final class ValidateGraderRequestGraderMulti
+    extends ValidateGraderRequestGrader {
   final GraderMulti value;
   const ValidateGraderRequestGraderMulti(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [ValidateGraderRequestGrader] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownValidateGraderRequestGrader extends ValidateGraderRequestGrader {
+final class UnknownValidateGraderRequestGrader
+    extends ValidateGraderRequestGrader {
   final Map<String, dynamic> raw;
   const UnknownValidateGraderRequestGrader(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 /// Typed representation of the `ValidateGraderResponse` API schema.
@@ -126,20 +167,29 @@ class ValidateGraderResponse implements SdkJsonModel {
 
   const ValidateGraderResponse({this.grader});
 
-  ValidateGraderResponse Function({ValidateGraderResponseGrader? grader}) get copyWith => _copyWith;
+  ValidateGraderResponse Function({ValidateGraderResponseGrader? grader})
+      get copyWith => _copyWith;
 
-  ValidateGraderResponse _copyWith({Object? grader = sdkOmittedValue}) => ValidateGraderResponse(
-    grader: identical(grader, sdkOmittedValue) ? this.grader : grader as ValidateGraderResponseGrader?,
-  );
+  ValidateGraderResponse _copyWith({Object? grader = sdkOmittedValue}) =>
+      ValidateGraderResponse(
+        grader: identical(grader, sdkOmittedValue)
+            ? this.grader
+            : grader as ValidateGraderResponseGrader?,
+      );
 
-  factory ValidateGraderResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ValidateGraderResponse(
-    grader: json['grader'] != null ? ValidateGraderResponseGrader.fromJson(json['grader']) : null,
-  ), json);
+  factory ValidateGraderResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ValidateGraderResponse(
+            grader: json['grader'] != null
+                ? ValidateGraderResponseGrader.fromJson(json['grader'])
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (grader case final value?) 'grader': value.toJson(),
-  };
+        if (grader case final value?) 'grader': value.toJson(),
+      };
 }
 
 sealed class ValidateGraderResponseGrader extends SdkUnion {
@@ -148,85 +198,118 @@ sealed class ValidateGraderResponseGrader extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = GraderStringCheck.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ValidateGraderResponseGraderStringCheck(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ValidateGraderResponseGraderStringCheck(value);
+        }
       } catch (_) {}
       try {
         final value = GraderTextSimilarity.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ValidateGraderResponseGraderTextSimilarity(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ValidateGraderResponseGraderTextSimilarity(value);
+        }
       } catch (_) {}
       try {
         final value = GraderPython.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ValidateGraderResponseGraderPython(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ValidateGraderResponseGraderPython(value);
+        }
       } catch (_) {}
       try {
         final value = GraderScoreModel.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ValidateGraderResponseGraderScoreModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ValidateGraderResponseGraderScoreModel(value);
+        }
       } catch (_) {}
       try {
         final value = GraderMulti.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ValidateGraderResponseGraderMulti(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ValidateGraderResponseGraderMulti(value);
+        }
       } catch (_) {}
     }
     try {
-      return ValidateGraderResponseGraderStringCheck(GraderStringCheck.fromJson(json as Map<String, dynamic>));
+      return ValidateGraderResponseGraderStringCheck(
+          GraderStringCheck.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return ValidateGraderResponseGraderTextSimilarity(GraderTextSimilarity.fromJson(json as Map<String, dynamic>));
+      return ValidateGraderResponseGraderTextSimilarity(
+          GraderTextSimilarity.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    try { return ValidateGraderResponseGraderPython(GraderPython.fromJson(json as Map<String, dynamic>)); } catch (_) {}
     try {
-      return ValidateGraderResponseGraderScoreModel(GraderScoreModel.fromJson(json as Map<String, dynamic>));
+      return ValidateGraderResponseGraderPython(
+          GraderPython.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    try { return ValidateGraderResponseGraderMulti(GraderMulti.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "string_check",
-        "text_similarity",
-        "python",
-        "score_model",
-        "multi",
-      }.contains(json["type"])
-    ) {
+    try {
+      return ValidateGraderResponseGraderScoreModel(
+          GraderScoreModel.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return ValidateGraderResponseGraderMulti(
+          GraderMulti.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "string_check",
+          "text_similarity",
+          "python",
+          "score_model",
+          "multi",
+        }.contains(json["type"])) {
       return UnknownValidateGraderResponseGrader(json);
     }
-    throw FormatException("No variant matched for ValidateGraderResponseGrader");
+    throw FormatException(
+        "No variant matched for ValidateGraderResponseGrader");
   }
 }
 
-final class ValidateGraderResponseGraderStringCheck extends ValidateGraderResponseGrader {
+final class ValidateGraderResponseGraderStringCheck
+    extends ValidateGraderResponseGrader {
   final GraderStringCheck value;
   const ValidateGraderResponseGraderStringCheck(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ValidateGraderResponseGraderTextSimilarity extends ValidateGraderResponseGrader {
+final class ValidateGraderResponseGraderTextSimilarity
+    extends ValidateGraderResponseGrader {
   final GraderTextSimilarity value;
   const ValidateGraderResponseGraderTextSimilarity(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ValidateGraderResponseGraderPython extends ValidateGraderResponseGrader {
+final class ValidateGraderResponseGraderPython
+    extends ValidateGraderResponseGrader {
   final GraderPython value;
   const ValidateGraderResponseGraderPython(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ValidateGraderResponseGraderScoreModel extends ValidateGraderResponseGrader {
+final class ValidateGraderResponseGraderScoreModel
+    extends ValidateGraderResponseGrader {
   final GraderScoreModel value;
   const ValidateGraderResponseGraderScoreModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ValidateGraderResponseGraderMulti extends ValidateGraderResponseGrader {
+final class ValidateGraderResponseGraderMulti
+    extends ValidateGraderResponseGrader {
   final GraderMulti value;
   const ValidateGraderResponseGraderMulti(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [ValidateGraderResponseGrader] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownValidateGraderResponseGrader extends ValidateGraderResponseGrader {
+final class UnknownValidateGraderResponseGrader
+    extends ValidateGraderResponseGrader {
   final Map<String, dynamic> raw;
   const UnknownValidateGraderResponseGrader(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

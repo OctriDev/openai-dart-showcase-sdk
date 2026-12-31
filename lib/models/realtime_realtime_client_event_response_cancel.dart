@@ -12,13 +12,16 @@ part of 'realtime_realtime_client.dart';
 class RealtimeClientEventResponseCancel implements SdkJsonModel {
   /// Optional client-generated ID used to identify this event.
   final String? eventId;
+
   /// The event type, must be `response.cancel`.
   final RealtimeClientEventResponseCancelType type;
+
   /// A specific response ID to cancel - if not provided, will cancel an
   /// in-progress response in the default conversation.
   final String? responseId;
 
-  const RealtimeClientEventResponseCancel({this.eventId, required this.type, this.responseId});
+  const RealtimeClientEventResponseCancel(
+      {this.eventId, required this.type, this.responseId});
 
   RealtimeClientEventResponseCancel Function({
     String? eventId,
@@ -30,26 +33,39 @@ class RealtimeClientEventResponseCancel implements SdkJsonModel {
     Object? eventId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? responseId = sdkOmittedValue,
-  }) => RealtimeClientEventResponseCancel(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RealtimeClientEventResponseCancelType,
-    responseId: identical(responseId, sdkOmittedValue) ? this.responseId : responseId as String?,
-  );
+  }) =>
+      RealtimeClientEventResponseCancel(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RealtimeClientEventResponseCancelType,
+        responseId: identical(responseId, sdkOmittedValue)
+            ? this.responseId
+            : responseId as String?,
+      );
 
-  factory RealtimeClientEventResponseCancel.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeClientEventResponseCancel(
-    eventId: json['event_id'] as String?,
-    type: sdkRequired<RealtimeClientEventResponseCancelType>(
-      json['type'] != null ? RealtimeClientEventResponseCancelType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    responseId: json['response_id'] as String?,
-  ), json);
+  factory RealtimeClientEventResponseCancel.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeClientEventResponseCancel(
+            eventId: json['event_id'] as String?,
+            type: sdkRequired<RealtimeClientEventResponseCancelType>(
+              json['type'] != null
+                  ? RealtimeClientEventResponseCancelType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            responseId: json['response_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (eventId case final value?) 'event_id': value,
-    'type': type.toJson(),
-    if (responseId case final value?) 'response_id': value,
-  };
+        if (eventId case final value?) 'event_id': value,
+        'type': type.toJson(),
+        if (responseId case final value?) 'response_id': value,
+      };
 }

@@ -8,12 +8,15 @@ part of 'moderations.dart';
 class CreateModerationResponse implements SdkJsonModel {
   /// The unique identifier for the moderation request.
   final String id;
+
   /// The model used to generate the moderation results.
   final String model;
+
   /// A list of moderation objects.
   final List<CreateModerationResponseResultsItem> results;
 
-  const CreateModerationResponse({required this.id, required this.model, required this.results});
+  const CreateModerationResponse(
+      {required this.id, required this.model, required this.results});
 
   CreateModerationResponse Function({
     String id,
@@ -25,27 +28,34 @@ class CreateModerationResponse implements SdkJsonModel {
     Object? id = sdkOmittedValue,
     Object? model = sdkOmittedValue,
     Object? results = sdkOmittedValue,
-  }) => CreateModerationResponse(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    model: identical(model, sdkOmittedValue) ? this.model : model as String,
-    results: identical(results, sdkOmittedValue) ? this.results : results as List<CreateModerationResponseResultsItem>,
-  );
+  }) =>
+      CreateModerationResponse(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        model: identical(model, sdkOmittedValue) ? this.model : model as String,
+        results: identical(results, sdkOmittedValue)
+            ? this.results
+            : results as List<CreateModerationResponseResultsItem>,
+      );
 
-  factory CreateModerationResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateModerationResponse(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    model: sdkRequired<String>(json['model'] as String?, 'model'),
-    results: sdkRequired<List<CreateModerationResponseResultsItem>>(
-      (json['results'] as List?)?.map(
-        (e) => CreateModerationResponseResultsItem.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'results',
-    ),
-  ), json);
+  factory CreateModerationResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateModerationResponse(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            model: sdkRequired<String>(json['model'] as String?, 'model'),
+            results: sdkRequired<List<CreateModerationResponseResultsItem>>(
+              (json['results'] as List?)
+                  ?.map((e) => CreateModerationResponseResultsItem.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'results',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'model': model,
-    'results': results.map((item) => item.toJson()).toList(),
-  };
+        'id': id,
+        'model': model,
+        'results': results.map((item) => item.toJson()).toList(),
+      };
 }

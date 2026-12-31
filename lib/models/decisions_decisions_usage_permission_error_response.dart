@@ -11,26 +11,34 @@ class DecisionsUsagePermissionErrorResponse implements SdkJsonModel {
 
   const DecisionsUsagePermissionErrorResponse({required this.error});
 
-  DecisionsUsagePermissionErrorResponse Function({
-    DecisionsUsagePermissionErrorResponseError error
-  }) get copyWith => _copyWith;
+  DecisionsUsagePermissionErrorResponse Function(
+          {DecisionsUsagePermissionErrorResponseError error})
+      get copyWith => _copyWith;
 
   DecisionsUsagePermissionErrorResponse _copyWith(
-    {Object? error = sdkOmittedValue}
-  ) => DecisionsUsagePermissionErrorResponse(
-    error: identical(error, sdkOmittedValue) ? this.error : error as DecisionsUsagePermissionErrorResponseError,
-  );
+          {Object? error = sdkOmittedValue}) =>
+      DecisionsUsagePermissionErrorResponse(
+        error: identical(error, sdkOmittedValue)
+            ? this.error
+            : error as DecisionsUsagePermissionErrorResponseError,
+      );
 
-  factory DecisionsUsagePermissionErrorResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DecisionsUsagePermissionErrorResponse(
-    error: sdkRequired<DecisionsUsagePermissionErrorResponseError>(
-      json['error'] != null ? DecisionsUsagePermissionErrorResponseError.fromJson(json['error']) : null,
-      'error',
-    ),
-  ), json);
+  factory DecisionsUsagePermissionErrorResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DecisionsUsagePermissionErrorResponse(
+            error: sdkRequired<DecisionsUsagePermissionErrorResponseError>(
+              json['error'] != null
+                  ? DecisionsUsagePermissionErrorResponseError.fromJson(
+                      json['error'])
+                  : null,
+              'error',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'error': error.toJson(),
-  };
+        'error': error.toJson(),
+      };
 }

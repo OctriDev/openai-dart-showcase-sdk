@@ -7,39 +7,51 @@ part of 'shared.dart';
 sealed class AssignedRoleDetailsCreatedAt extends SdkUnion {
   const AssignedRoleDetailsCreatedAt();
   factory AssignedRoleDetailsCreatedAt.fromJson(Object? json) {
-    if (json is num) { return AssignedRoleDetailsCreatedAtInt(json.toInt()); }
-    throw FormatException("No variant matched for AssignedRoleDetailsCreatedAt");
+    if (json is num) {
+      return AssignedRoleDetailsCreatedAtInt(json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for AssignedRoleDetailsCreatedAt");
   }
 }
 
-final class AssignedRoleDetailsCreatedAtInt extends AssignedRoleDetailsCreatedAt {
+final class AssignedRoleDetailsCreatedAtInt
+    extends AssignedRoleDetailsCreatedAt {
   final int value;
   const AssignedRoleDetailsCreatedAtInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class AssignedRoleDetailsUpdatedAt extends SdkUnion {
   const AssignedRoleDetailsUpdatedAt();
   factory AssignedRoleDetailsUpdatedAt.fromJson(Object? json) {
-    if (json is num) { return AssignedRoleDetailsUpdatedAtInt(json.toInt()); }
-    throw FormatException("No variant matched for AssignedRoleDetailsUpdatedAt");
+    if (json is num) {
+      return AssignedRoleDetailsUpdatedAtInt(json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for AssignedRoleDetailsUpdatedAt");
   }
 }
 
-final class AssignedRoleDetailsUpdatedAtInt extends AssignedRoleDetailsUpdatedAt {
+final class AssignedRoleDetailsUpdatedAtInt
+    extends AssignedRoleDetailsUpdatedAt {
   final int value;
   const AssignedRoleDetailsUpdatedAtInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Required object value serialized in the `assignment_sources[]` wire field.
 class AssignedRoleDetailsAssignmentSourcesItem implements SdkJsonModel {
   /// Required `string` value serialized in the `principal_id` wire field.
   final String principalId;
+
   /// Required `string` value serialized in the `principal_type` wire field.
   final String principalType;
 
-  const AssignedRoleDetailsAssignmentSourcesItem({required this.principalId, required this.principalType});
+  const AssignedRoleDetailsAssignmentSourcesItem(
+      {required this.principalId, required this.principalType});
 
   AssignedRoleDetailsAssignmentSourcesItem Function({
     String principalId,
@@ -49,48 +61,69 @@ class AssignedRoleDetailsAssignmentSourcesItem implements SdkJsonModel {
   AssignedRoleDetailsAssignmentSourcesItem _copyWith({
     Object? principalId = sdkOmittedValue,
     Object? principalType = sdkOmittedValue,
-  }) => AssignedRoleDetailsAssignmentSourcesItem(
-    principalId: identical(principalId, sdkOmittedValue) ? this.principalId : principalId as String,
-    principalType: identical(principalType, sdkOmittedValue) ? this.principalType : principalType as String,
-  );
+  }) =>
+      AssignedRoleDetailsAssignmentSourcesItem(
+        principalId: identical(principalId, sdkOmittedValue)
+            ? this.principalId
+            : principalId as String,
+        principalType: identical(principalType, sdkOmittedValue)
+            ? this.principalType
+            : principalType as String,
+      );
 
-  factory AssignedRoleDetailsAssignmentSourcesItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AssignedRoleDetailsAssignmentSourcesItem(
-    principalId: sdkRequired<String>(json['principal_id'] as String?, 'principal_id'),
-    principalType: sdkRequired<String>(json['principal_type'] as String?, 'principal_type'),
-  ), json);
+  factory AssignedRoleDetailsAssignmentSourcesItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AssignedRoleDetailsAssignmentSourcesItem(
+            principalId: sdkRequired<String>(
+                json['principal_id'] as String?, 'principal_id'),
+            principalType: sdkRequired<String>(
+                json['principal_type'] as String?, 'principal_type'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'principal_id': principalId,
-    'principal_type': principalType,
-  };
+        'principal_id': principalId,
+        'principal_type': principalType,
+      };
 }
 
 /// Detailed information about a role assignment entry returned when listing assignments.
 class AssignedRoleDetails implements SdkJsonModel {
   /// Identifier for the role.
   final String id;
+
   /// Name of the role.
   final String name;
+
   /// Permissions associated with the role.
   final List<String> permissions;
+
   /// Resource type the role applies to.
   final String resourceType;
+
   /// Whether the role is predefined by OpenAI.
   final bool predefinedRole;
+
   /// Description of the role.
   final String? description;
+
   /// When the role was created.
   final int? createdAt;
+
   /// When the role was last updated.
   final int? updatedAt;
+
   /// Identifier of the actor who created the role.
   final String? createdBy;
+
   /// User details for the actor that created the role, when available.
   final Map<String, Object?>? createdByUserObj;
+
   /// Arbitrary metadata stored on the role.
   final Map<String, Object?>? metadata;
+
   /// Principals from which the role assignment is inherited, when available.
   final List<AssignedRoleDetailsAssignmentSourcesItem>? assignmentSources;
 
@@ -137,64 +170,95 @@ class AssignedRoleDetails implements SdkJsonModel {
     Object? createdByUserObj = sdkOmittedValue,
     Object? metadata = sdkOmittedValue,
     Object? assignmentSources = sdkOmittedValue,
-  }) => AssignedRoleDetails(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    permissions: identical(permissions, sdkOmittedValue) ? this.permissions : permissions as List<String>,
-    resourceType: identical(resourceType, sdkOmittedValue) ? this.resourceType : resourceType as String,
-    predefinedRole: identical(predefinedRole, sdkOmittedValue) ? this.predefinedRole : predefinedRole as bool,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as int?,
-    createdBy: identical(createdBy, sdkOmittedValue) ? this.createdBy : createdBy as String?,
-    createdByUserObj: identical(
-      createdByUserObj,
-      sdkOmittedValue,
-    ) ? this.createdByUserObj : createdByUserObj as Map<String, Object?>?,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as Map<String, Object?>?,
-    assignmentSources: identical(
-      assignmentSources,
-      sdkOmittedValue,
-    ) ? this.assignmentSources : assignmentSources as List<AssignedRoleDetailsAssignmentSourcesItem>?,
-  );
+  }) =>
+      AssignedRoleDetails(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        permissions: identical(permissions, sdkOmittedValue)
+            ? this.permissions
+            : permissions as List<String>,
+        resourceType: identical(resourceType, sdkOmittedValue)
+            ? this.resourceType
+            : resourceType as String,
+        predefinedRole: identical(predefinedRole, sdkOmittedValue)
+            ? this.predefinedRole
+            : predefinedRole as bool,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as int?,
+        createdBy: identical(createdBy, sdkOmittedValue)
+            ? this.createdBy
+            : createdBy as String?,
+        createdByUserObj: identical(
+          createdByUserObj,
+          sdkOmittedValue,
+        )
+            ? this.createdByUserObj
+            : createdByUserObj as Map<String, Object?>?,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as Map<String, Object?>?,
+        assignmentSources: identical(
+          assignmentSources,
+          sdkOmittedValue,
+        )
+            ? this.assignmentSources
+            : assignmentSources
+                as List<AssignedRoleDetailsAssignmentSourcesItem>?,
+      );
 
-  factory AssignedRoleDetails.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AssignedRoleDetails(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    permissions: sdkRequired<List<String>>(
-      (json['permissions'] as List?)?.map((e) => e as String).toList(),
-      'permissions',
-    ),
-    resourceType: sdkRequired<String>(json['resource_type'] as String?, 'resource_type'),
-    predefinedRole: sdkRequired<bool>(json['predefined_role'] as bool?, 'predefined_role'),
-    description: json['description'] as String?,
-    createdAt: (json['created_at'] as num?)?.toInt(),
-    updatedAt: (json['updated_at'] as num?)?.toInt(),
-    createdBy: json['created_by'] as String?,
-    createdByUserObj: json['created_by_user_obj'] == null
-      ? null
-      : Map<String, dynamic>.from(json['created_by_user_obj'] as Map).map((key, value) => MapEntry(key, value)),
-    metadata: json['metadata'] == null
-      ? null
-      : Map<String, dynamic>.from(json['metadata'] as Map).map((key, value) => MapEntry(key, value)),
-    assignmentSources: (json['assignment_sources'] as List?)?.map(
-      (e) => AssignedRoleDetailsAssignmentSourcesItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory AssignedRoleDetails.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AssignedRoleDetails(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            permissions: sdkRequired<List<String>>(
+              (json['permissions'] as List?)?.map((e) => e as String).toList(),
+              'permissions',
+            ),
+            resourceType: sdkRequired<String>(
+                json['resource_type'] as String?, 'resource_type'),
+            predefinedRole: sdkRequired<bool>(
+                json['predefined_role'] as bool?, 'predefined_role'),
+            description: json['description'] as String?,
+            createdAt: (json['created_at'] as num?)?.toInt(),
+            updatedAt: (json['updated_at'] as num?)?.toInt(),
+            createdBy: json['created_by'] as String?,
+            createdByUserObj: json['created_by_user_obj'] == null
+                ? null
+                : Map<String, dynamic>.from(json['created_by_user_obj'] as Map)
+                    .map((key, value) => MapEntry(key, value)),
+            metadata: json['metadata'] == null
+                ? null
+                : Map<String, dynamic>.from(json['metadata'] as Map)
+                    .map((key, value) => MapEntry(key, value)),
+            assignmentSources: (json['assignment_sources'] as List?)
+                ?.map((e) => AssignedRoleDetailsAssignmentSourcesItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'name': name,
-    'permissions': permissions,
-    'resource_type': resourceType,
-    'predefined_role': predefinedRole,
-    'description': description,
-    'created_at': createdAt,
-    'updated_at': updatedAt,
-    'created_by': createdBy,
-    'created_by_user_obj': createdByUserObj,
-    'metadata': metadata,
-    'assignment_sources': assignmentSources?.map((item) => item.toJson()).toList(),
-  };
+        'id': id,
+        'name': name,
+        'permissions': permissions,
+        'resource_type': resourceType,
+        'predefined_role': predefinedRole,
+        'description': description,
+        'created_at': createdAt,
+        'updated_at': updatedAt,
+        'created_by': createdBy,
+        'created_by_user_obj': createdByUserObj,
+        'metadata': metadata,
+        'assignment_sources':
+            assignmentSources?.map((item) => item.toJson()).toList(),
+      };
 }

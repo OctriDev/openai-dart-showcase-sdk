@@ -8,10 +8,12 @@ part of 'responses_beta_response_reasoning.dart';
 class BetaResponseReasoningSummaryPartDoneEventPart implements SdkJsonModel {
   /// The type of the summary part. Always `summary_text`.
   final BetaResponseReasoningSummaryPartDoneEventPartType type;
+
   /// The text of the summary part.
   final String text;
 
-  const BetaResponseReasoningSummaryPartDoneEventPart({required this.type, required this.text});
+  const BetaResponseReasoningSummaryPartDoneEventPart(
+      {required this.type, required this.text});
 
   BetaResponseReasoningSummaryPartDoneEventPart Function({
     BetaResponseReasoningSummaryPartDoneEventPartType type,
@@ -21,44 +23,61 @@ class BetaResponseReasoningSummaryPartDoneEventPart implements SdkJsonModel {
   BetaResponseReasoningSummaryPartDoneEventPart _copyWith({
     Object? type = sdkOmittedValue,
     Object? text = sdkOmittedValue,
-  }) => BetaResponseReasoningSummaryPartDoneEventPart(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaResponseReasoningSummaryPartDoneEventPartType,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String,
-  );
+  }) =>
+      BetaResponseReasoningSummaryPartDoneEventPart(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaResponseReasoningSummaryPartDoneEventPartType,
+        text: identical(text, sdkOmittedValue) ? this.text : text as String,
+      );
 
-  factory BetaResponseReasoningSummaryPartDoneEventPart.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaResponseReasoningSummaryPartDoneEventPart(
-    type: sdkRequired<BetaResponseReasoningSummaryPartDoneEventPartType>(
-      json['type'] != null ? BetaResponseReasoningSummaryPartDoneEventPartType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    text: sdkRequired<String>(json['text'] as String?, 'text'),
-  ), json);
+  factory BetaResponseReasoningSummaryPartDoneEventPart.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponseReasoningSummaryPartDoneEventPart(
+            type:
+                sdkRequired<BetaResponseReasoningSummaryPartDoneEventPartType>(
+              json['type'] != null
+                  ? BetaResponseReasoningSummaryPartDoneEventPartType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            text: sdkRequired<String>(json['text'] as String?, 'text'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'text': text,
-  };
+        'type': type.toJson(),
+        'text': text,
+      };
 }
 
 /// Emitted when a reasoning summary part is completed.
 class BetaResponseReasoningSummaryPartDoneEvent implements SdkJsonModel {
   /// The agent that owns this multi-agent streaming event.
   final BetaAgentTag? agent;
+
   /// The type of the event. Always `response.reasoning_summary_part.done`.
   final BetaResponseReasoningSummaryPartDoneEventType type;
+
   /// The ID of the item this summary part is associated with.
   final String itemId;
+
   /// The index of the output item this summary part is associated with.
   final int outputIndex;
+
   /// The index of the summary part within the reasoning summary.
   final int summaryIndex;
+
   /// The completion status of the summary part. Omitted when the part completed
   /// normally and set to `incomplete` when generation was interrupted.
   final BetaResponseReasoningSummaryPartDoneEventStatus? status;
+
   /// The sequence number of this event.
   final int sequenceNumber;
+
   /// The completed summary part.
   final BetaResponseReasoningSummaryPartDoneEventPart part;
 
@@ -93,46 +112,79 @@ class BetaResponseReasoningSummaryPartDoneEvent implements SdkJsonModel {
     Object? status = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
     Object? part = sdkOmittedValue,
-  }) => BetaResponseReasoningSummaryPartDoneEvent(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as BetaAgentTag?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaResponseReasoningSummaryPartDoneEventType,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    summaryIndex: identical(summaryIndex, sdkOmittedValue) ? this.summaryIndex : summaryIndex as int,
-    status: identical(
-      status,
-      sdkOmittedValue,
-    ) ? this.status : status as BetaResponseReasoningSummaryPartDoneEventStatus?,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-    part: identical(part, sdkOmittedValue) ? this.part : part as BetaResponseReasoningSummaryPartDoneEventPart,
-  );
+  }) =>
+      BetaResponseReasoningSummaryPartDoneEvent(
+        agent: identical(agent, sdkOmittedValue)
+            ? this.agent
+            : agent as BetaAgentTag?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaResponseReasoningSummaryPartDoneEventType,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        summaryIndex: identical(summaryIndex, sdkOmittedValue)
+            ? this.summaryIndex
+            : summaryIndex as int,
+        status: identical(
+          status,
+          sdkOmittedValue,
+        )
+            ? this.status
+            : status as BetaResponseReasoningSummaryPartDoneEventStatus?,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+        part: identical(part, sdkOmittedValue)
+            ? this.part
+            : part as BetaResponseReasoningSummaryPartDoneEventPart,
+      );
 
-  factory BetaResponseReasoningSummaryPartDoneEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaResponseReasoningSummaryPartDoneEvent(
-    agent: json['agent'] != null ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>) : null,
-    type: sdkRequired<BetaResponseReasoningSummaryPartDoneEventType>(
-      json['type'] != null ? BetaResponseReasoningSummaryPartDoneEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    summaryIndex: sdkRequired<int>((json['summary_index'] as num?)?.toInt(), 'summary_index'),
-    status: json['status'] != null
-      ? BetaResponseReasoningSummaryPartDoneEventStatus.fromJson(json['status'] as String)
-      : null,
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-    part: sdkRequired<BetaResponseReasoningSummaryPartDoneEventPart>(json['part'] != null ? BetaResponseReasoningSummaryPartDoneEventPart.fromJson(json['part'] as Map<String, dynamic>) : null, 'part'),
-  ), json);
+  factory BetaResponseReasoningSummaryPartDoneEvent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaResponseReasoningSummaryPartDoneEvent(
+            agent: json['agent'] != null
+                ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>)
+                : null,
+            type: sdkRequired<BetaResponseReasoningSummaryPartDoneEventType>(
+              json['type'] != null
+                  ? BetaResponseReasoningSummaryPartDoneEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            summaryIndex: sdkRequired<int>(
+                (json['summary_index'] as num?)?.toInt(), 'summary_index'),
+            status: json['status'] != null
+                ? BetaResponseReasoningSummaryPartDoneEventStatus.fromJson(
+                    json['status'] as String)
+                : null,
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+            part: sdkRequired<BetaResponseReasoningSummaryPartDoneEventPart>(
+                json['part'] != null
+                    ? BetaResponseReasoningSummaryPartDoneEventPart.fromJson(
+                        json['part'] as Map<String, dynamic>)
+                    : null,
+                'part'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (agent case final value?) 'agent': value.toJson(),
-    'type': type.toJson(),
-    'item_id': itemId,
-    'output_index': outputIndex,
-    'summary_index': summaryIndex,
-    if (status case final value?) 'status': value.toJson(),
-    'sequence_number': sequenceNumber,
-    'part': part.toJson(),
-  };
+        if (agent case final value?) 'agent': value.toJson(),
+        'type': type.toJson(),
+        'item_id': itemId,
+        'output_index': outputIndex,
+        'summary_index': summaryIndex,
+        if (status case final value?) 'status': value.toJson(),
+        'sequence_number': sequenceNumber,
+        'part': part.toJson(),
+      };
 }

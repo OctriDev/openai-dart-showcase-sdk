@@ -55,17 +55,19 @@ Future<UsageResponse> usageCosts(ClientConfig config,
             'page': page
           },
           operationId: 'usageCosts',
-          fromJsonRaw: (value) => UsageResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              UsageResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Retrieves cost data for the organization over a specified time range. Set `start_time` and optionally use project,
 /// API key, line item, or grouping filters to narrow the results; use the returned cursor to fetch additional pages.
@@ -93,55 +95,49 @@ Future<UsageResponse> usageCosts(ClientConfig config,
 /// [page] A cursor for use in pagination. Corresponding to the `next_page`
 ///   field from the previous response.
 Stream<UsageTimeBucket> usageCostsPaginated(
-  ClientConfig config,
-  {
-    required int startTime,
-    int? endTime,
-    UsageCostsBucketWidth? bucketWidth,
-    List<String>? projectIds,
-    List<String>? apiKeyIds,
-    List<String>? lineItems,
-    List<UsageCostsGroupBy>? groupBy,
-    int? limit,
-    String? page,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in usageCostsPages(
-      config,
-      startTime: startTime,
-      endTime: endTime,
-      bucketWidth: bucketWidth,
-      projectIds: projectIds,
-      apiKeyIds: apiKeyIds,
-      lineItems: lineItems,
-      groupBy: groupBy,
-      limit: limit,
-      page: page,
-      requestOptions: requestOptions,
-    )
-  ) {
+  ClientConfig config, {
+  required int startTime,
+  int? endTime,
+  UsageCostsBucketWidth? bucketWidth,
+  List<String>? projectIds,
+  List<String>? apiKeyIds,
+  List<String>? lineItems,
+  List<UsageCostsGroupBy>? groupBy,
+  int? limit,
+  String? page,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in usageCostsPages(
+    config,
+    startTime: startTime,
+    endTime: endTime,
+    bucketWidth: bucketWidth,
+    projectIds: projectIds,
+    apiKeyIds: apiKeyIds,
+    lineItems: lineItems,
+    groupBy: groupBy,
+    limit: limit,
+    page: page,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [usageCostsPaginated], each with the answer it came in.
 Stream<SdkPage<UsageResponse, UsageTimeBucket>> usageCostsPages(
-  ClientConfig config,
-  {
-    required int startTime,
-    int? endTime,
-    UsageCostsBucketWidth? bucketWidth,
-    List<String>? projectIds,
-    List<String>? apiKeyIds,
-    List<String>? lineItems,
-    List<UsageCostsGroupBy>? groupBy,
-    int? limit,
-    String? page,
-    RequestOptions? requestOptions,
-  }
-) async* {
+  ClientConfig config, {
+  required int startTime,
+  int? endTime,
+  UsageCostsBucketWidth? bucketWidth,
+  List<String>? projectIds,
+  List<String>? apiKeyIds,
+  List<String>? lineItems,
+  List<UsageCostsGroupBy>? groupBy,
+  int? limit,
+  String? page,
+  RequestOptions? requestOptions,
+}) async* {
   var sdkCursor = page;
   while (true) {
     final sdkPage = await usageCosts(
@@ -166,7 +162,6 @@ Stream<SdkPage<UsageResponse, UsageTimeBucket>> usageCostsPages(
     sdkCursor = sdkNext;
   }
 }
-
 
 /// Get audio speeches usage details for the organization.
 ///
@@ -214,17 +209,19 @@ Future<UsageResponse> usageAudioSpeeches(ClientConfig config,
             'page': page
           },
           operationId: 'usageAudioSpeeches',
-          fromJsonRaw: (value) => UsageResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              UsageResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Get audio speeches usage details for the organization.
 ///
@@ -245,58 +242,52 @@ Future<UsageResponse> usageAudioSpeeches(ClientConfig config,
 /// [page] A cursor for use in pagination. Corresponding to the `next_page`
 ///   field from the previous response.
 Stream<UsageTimeBucket> usageAudioSpeechesPaginated(
-  ClientConfig config,
-  {
-    required int startTime,
-    int? endTime,
-    UsageAudioSpeechesBucketWidth? bucketWidth,
-    List<String>? projectIds,
-    List<String>? userIds,
-    List<String>? apiKeyIds,
-    List<String>? models,
-    List<UsageAudioSpeechesGroupBy>? groupBy,
-    int? limit,
-    String? page,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in usageAudioSpeechesPages(
-      config,
-      startTime: startTime,
-      endTime: endTime,
-      bucketWidth: bucketWidth,
-      projectIds: projectIds,
-      userIds: userIds,
-      apiKeyIds: apiKeyIds,
-      models: models,
-      groupBy: groupBy,
-      limit: limit,
-      page: page,
-      requestOptions: requestOptions,
-    )
-  ) {
+  ClientConfig config, {
+  required int startTime,
+  int? endTime,
+  UsageAudioSpeechesBucketWidth? bucketWidth,
+  List<String>? projectIds,
+  List<String>? userIds,
+  List<String>? apiKeyIds,
+  List<String>? models,
+  List<UsageAudioSpeechesGroupBy>? groupBy,
+  int? limit,
+  String? page,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in usageAudioSpeechesPages(
+    config,
+    startTime: startTime,
+    endTime: endTime,
+    bucketWidth: bucketWidth,
+    projectIds: projectIds,
+    userIds: userIds,
+    apiKeyIds: apiKeyIds,
+    models: models,
+    groupBy: groupBy,
+    limit: limit,
+    page: page,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [usageAudioSpeechesPaginated], each with the answer it came in.
 Stream<SdkPage<UsageResponse, UsageTimeBucket>> usageAudioSpeechesPages(
-  ClientConfig config,
-  {
-    required int startTime,
-    int? endTime,
-    UsageAudioSpeechesBucketWidth? bucketWidth,
-    List<String>? projectIds,
-    List<String>? userIds,
-    List<String>? apiKeyIds,
-    List<String>? models,
-    List<UsageAudioSpeechesGroupBy>? groupBy,
-    int? limit,
-    String? page,
-    RequestOptions? requestOptions,
-  }
-) async* {
+  ClientConfig config, {
+  required int startTime,
+  int? endTime,
+  UsageAudioSpeechesBucketWidth? bucketWidth,
+  List<String>? projectIds,
+  List<String>? userIds,
+  List<String>? apiKeyIds,
+  List<String>? models,
+  List<UsageAudioSpeechesGroupBy>? groupBy,
+  int? limit,
+  String? page,
+  RequestOptions? requestOptions,
+}) async* {
   var sdkCursor = page;
   while (true) {
     final sdkPage = await usageAudioSpeeches(
@@ -322,7 +313,6 @@ Stream<SdkPage<UsageResponse, UsageTimeBucket>> usageAudioSpeechesPages(
     sdkCursor = sdkNext;
   }
 }
-
 
 /// Get audio transcriptions usage details for the organization.
 ///
@@ -370,17 +360,19 @@ Future<UsageResponse> usageAudioTranscriptions(ClientConfig config,
             'page': page
           },
           operationId: 'usageAudioTranscriptions',
-          fromJsonRaw: (value) => UsageResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              UsageResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Get audio transcriptions usage details for the organization.
 ///
@@ -401,58 +393,52 @@ Future<UsageResponse> usageAudioTranscriptions(ClientConfig config,
 /// [page] A cursor for use in pagination. Corresponding to the `next_page`
 ///   field from the previous response.
 Stream<UsageTimeBucket> usageAudioTranscriptionsPaginated(
-  ClientConfig config,
-  {
-    required int startTime,
-    int? endTime,
-    UsageAudioTranscriptionsBucketWidth? bucketWidth,
-    List<String>? projectIds,
-    List<String>? userIds,
-    List<String>? apiKeyIds,
-    List<String>? models,
-    List<UsageAudioTranscriptionsGroupBy>? groupBy,
-    int? limit,
-    String? page,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in usageAudioTranscriptionsPages(
-      config,
-      startTime: startTime,
-      endTime: endTime,
-      bucketWidth: bucketWidth,
-      projectIds: projectIds,
-      userIds: userIds,
-      apiKeyIds: apiKeyIds,
-      models: models,
-      groupBy: groupBy,
-      limit: limit,
-      page: page,
-      requestOptions: requestOptions,
-    )
-  ) {
+  ClientConfig config, {
+  required int startTime,
+  int? endTime,
+  UsageAudioTranscriptionsBucketWidth? bucketWidth,
+  List<String>? projectIds,
+  List<String>? userIds,
+  List<String>? apiKeyIds,
+  List<String>? models,
+  List<UsageAudioTranscriptionsGroupBy>? groupBy,
+  int? limit,
+  String? page,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in usageAudioTranscriptionsPages(
+    config,
+    startTime: startTime,
+    endTime: endTime,
+    bucketWidth: bucketWidth,
+    projectIds: projectIds,
+    userIds: userIds,
+    apiKeyIds: apiKeyIds,
+    models: models,
+    groupBy: groupBy,
+    limit: limit,
+    page: page,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [usageAudioTranscriptionsPaginated], each with the answer it came in.
 Stream<SdkPage<UsageResponse, UsageTimeBucket>> usageAudioTranscriptionsPages(
-  ClientConfig config,
-  {
-    required int startTime,
-    int? endTime,
-    UsageAudioTranscriptionsBucketWidth? bucketWidth,
-    List<String>? projectIds,
-    List<String>? userIds,
-    List<String>? apiKeyIds,
-    List<String>? models,
-    List<UsageAudioTranscriptionsGroupBy>? groupBy,
-    int? limit,
-    String? page,
-    RequestOptions? requestOptions,
-  }
-) async* {
+  ClientConfig config, {
+  required int startTime,
+  int? endTime,
+  UsageAudioTranscriptionsBucketWidth? bucketWidth,
+  List<String>? projectIds,
+  List<String>? userIds,
+  List<String>? apiKeyIds,
+  List<String>? models,
+  List<UsageAudioTranscriptionsGroupBy>? groupBy,
+  int? limit,
+  String? page,
+  RequestOptions? requestOptions,
+}) async* {
   var sdkCursor = page;
   while (true) {
     final sdkPage = await usageAudioTranscriptions(
@@ -478,7 +464,6 @@ Stream<SdkPage<UsageResponse, UsageTimeBucket>> usageAudioTranscriptionsPages(
     sdkCursor = sdkNext;
   }
 }
-
 
 /// Get code interpreter sessions usage details for the organization.
 ///
@@ -516,17 +501,19 @@ Future<UsageResponse> usageCodeInterpreterSessions(ClientConfig config,
             'page': page
           },
           operationId: 'usageCodeInterpreterSessions',
-          fromJsonRaw: (value) => UsageResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              UsageResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Get code interpreter sessions usage details for the organization.
 ///
@@ -543,49 +530,44 @@ Future<UsageResponse> usageCodeInterpreterSessions(ClientConfig config,
 /// [page] A cursor for use in pagination. Corresponding to the `next_page`
 ///   field from the previous response.
 Stream<UsageTimeBucket> usageCodeInterpreterSessionsPaginated(
-  ClientConfig config,
-  {
-    required int startTime,
-    int? endTime,
-    UsageCodeInterpreterSessionsBucketWidth? bucketWidth,
-    List<String>? projectIds,
-    List<UsageCodeInterpreterSessionsGroupBy>? groupBy,
-    int? limit,
-    String? page,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in usageCodeInterpreterSessionsPages(
-      config,
-      startTime: startTime,
-      endTime: endTime,
-      bucketWidth: bucketWidth,
-      projectIds: projectIds,
-      groupBy: groupBy,
-      limit: limit,
-      page: page,
-      requestOptions: requestOptions,
-    )
-  ) {
+  ClientConfig config, {
+  required int startTime,
+  int? endTime,
+  UsageCodeInterpreterSessionsBucketWidth? bucketWidth,
+  List<String>? projectIds,
+  List<UsageCodeInterpreterSessionsGroupBy>? groupBy,
+  int? limit,
+  String? page,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in usageCodeInterpreterSessionsPages(
+    config,
+    startTime: startTime,
+    endTime: endTime,
+    bucketWidth: bucketWidth,
+    projectIds: projectIds,
+    groupBy: groupBy,
+    limit: limit,
+    page: page,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [usageCodeInterpreterSessionsPaginated], each with the answer it came in.
-Stream<SdkPage<UsageResponse, UsageTimeBucket>> usageCodeInterpreterSessionsPages(
-  ClientConfig config,
-  {
-    required int startTime,
-    int? endTime,
-    UsageCodeInterpreterSessionsBucketWidth? bucketWidth,
-    List<String>? projectIds,
-    List<UsageCodeInterpreterSessionsGroupBy>? groupBy,
-    int? limit,
-    String? page,
-    RequestOptions? requestOptions,
-  }
-) async* {
+Stream<SdkPage<UsageResponse, UsageTimeBucket>>
+    usageCodeInterpreterSessionsPages(
+  ClientConfig config, {
+  required int startTime,
+  int? endTime,
+  UsageCodeInterpreterSessionsBucketWidth? bucketWidth,
+  List<String>? projectIds,
+  List<UsageCodeInterpreterSessionsGroupBy>? groupBy,
+  int? limit,
+  String? page,
+  RequestOptions? requestOptions,
+}) async* {
   var sdkCursor = page;
   while (true) {
     final sdkPage = await usageCodeInterpreterSessions(
@@ -608,7 +590,6 @@ Stream<SdkPage<UsageResponse, UsageTimeBucket>> usageCodeInterpreterSessionsPage
     sdkCursor = sdkNext;
   }
 }
-
 
 /// Get completions usage details for the organization.
 ///
@@ -663,17 +644,19 @@ Future<UsageResponse> usageCompletions(ClientConfig config,
             'page': page
           },
           operationId: 'usageCompletions',
-          fromJsonRaw: (value) => UsageResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              UsageResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Get completions usage details for the organization.
 ///
@@ -699,61 +682,55 @@ Future<UsageResponse> usageCompletions(ClientConfig config,
 /// [page] A cursor for use in pagination. Corresponding to the `next_page`
 ///   field from the previous response.
 Stream<UsageTimeBucket> usageCompletionsPaginated(
-  ClientConfig config,
-  {
-    required int startTime,
-    int? endTime,
-    UsageCompletionsBucketWidth? bucketWidth,
-    List<String>? projectIds,
-    List<String>? userIds,
-    List<String>? apiKeyIds,
-    List<String>? models,
-    bool? batch,
-    List<UsageCompletionsGroupBy>? groupBy,
-    int? limit,
-    String? page,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in usageCompletionsPages(
-      config,
-      startTime: startTime,
-      endTime: endTime,
-      bucketWidth: bucketWidth,
-      projectIds: projectIds,
-      userIds: userIds,
-      apiKeyIds: apiKeyIds,
-      models: models,
-      batch: batch,
-      groupBy: groupBy,
-      limit: limit,
-      page: page,
-      requestOptions: requestOptions,
-    )
-  ) {
+  ClientConfig config, {
+  required int startTime,
+  int? endTime,
+  UsageCompletionsBucketWidth? bucketWidth,
+  List<String>? projectIds,
+  List<String>? userIds,
+  List<String>? apiKeyIds,
+  List<String>? models,
+  bool? batch,
+  List<UsageCompletionsGroupBy>? groupBy,
+  int? limit,
+  String? page,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in usageCompletionsPages(
+    config,
+    startTime: startTime,
+    endTime: endTime,
+    bucketWidth: bucketWidth,
+    projectIds: projectIds,
+    userIds: userIds,
+    apiKeyIds: apiKeyIds,
+    models: models,
+    batch: batch,
+    groupBy: groupBy,
+    limit: limit,
+    page: page,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [usageCompletionsPaginated], each with the answer it came in.
 Stream<SdkPage<UsageResponse, UsageTimeBucket>> usageCompletionsPages(
-  ClientConfig config,
-  {
-    required int startTime,
-    int? endTime,
-    UsageCompletionsBucketWidth? bucketWidth,
-    List<String>? projectIds,
-    List<String>? userIds,
-    List<String>? apiKeyIds,
-    List<String>? models,
-    bool? batch,
-    List<UsageCompletionsGroupBy>? groupBy,
-    int? limit,
-    String? page,
-    RequestOptions? requestOptions,
-  }
-) async* {
+  ClientConfig config, {
+  required int startTime,
+  int? endTime,
+  UsageCompletionsBucketWidth? bucketWidth,
+  List<String>? projectIds,
+  List<String>? userIds,
+  List<String>? apiKeyIds,
+  List<String>? models,
+  bool? batch,
+  List<UsageCompletionsGroupBy>? groupBy,
+  int? limit,
+  String? page,
+  RequestOptions? requestOptions,
+}) async* {
   var sdkCursor = page;
   while (true) {
     final sdkPage = await usageCompletions(
@@ -780,7 +757,6 @@ Stream<SdkPage<UsageResponse, UsageTimeBucket>> usageCompletionsPages(
     sdkCursor = sdkNext;
   }
 }
-
 
 /// Get embeddings usage details for the organization.
 ///
@@ -828,17 +804,19 @@ Future<UsageResponse> usageEmbeddings(ClientConfig config,
             'page': page
           },
           operationId: 'usageEmbeddings',
-          fromJsonRaw: (value) => UsageResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              UsageResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Get embeddings usage details for the organization.
 ///
@@ -859,58 +837,52 @@ Future<UsageResponse> usageEmbeddings(ClientConfig config,
 /// [page] A cursor for use in pagination. Corresponding to the `next_page`
 ///   field from the previous response.
 Stream<UsageTimeBucket> usageEmbeddingsPaginated(
-  ClientConfig config,
-  {
-    required int startTime,
-    int? endTime,
-    UsageEmbeddingsBucketWidth? bucketWidth,
-    List<String>? projectIds,
-    List<String>? userIds,
-    List<String>? apiKeyIds,
-    List<String>? models,
-    List<UsageEmbeddingsGroupBy>? groupBy,
-    int? limit,
-    String? page,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in usageEmbeddingsPages(
-      config,
-      startTime: startTime,
-      endTime: endTime,
-      bucketWidth: bucketWidth,
-      projectIds: projectIds,
-      userIds: userIds,
-      apiKeyIds: apiKeyIds,
-      models: models,
-      groupBy: groupBy,
-      limit: limit,
-      page: page,
-      requestOptions: requestOptions,
-    )
-  ) {
+  ClientConfig config, {
+  required int startTime,
+  int? endTime,
+  UsageEmbeddingsBucketWidth? bucketWidth,
+  List<String>? projectIds,
+  List<String>? userIds,
+  List<String>? apiKeyIds,
+  List<String>? models,
+  List<UsageEmbeddingsGroupBy>? groupBy,
+  int? limit,
+  String? page,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in usageEmbeddingsPages(
+    config,
+    startTime: startTime,
+    endTime: endTime,
+    bucketWidth: bucketWidth,
+    projectIds: projectIds,
+    userIds: userIds,
+    apiKeyIds: apiKeyIds,
+    models: models,
+    groupBy: groupBy,
+    limit: limit,
+    page: page,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [usageEmbeddingsPaginated], each with the answer it came in.
 Stream<SdkPage<UsageResponse, UsageTimeBucket>> usageEmbeddingsPages(
-  ClientConfig config,
-  {
-    required int startTime,
-    int? endTime,
-    UsageEmbeddingsBucketWidth? bucketWidth,
-    List<String>? projectIds,
-    List<String>? userIds,
-    List<String>? apiKeyIds,
-    List<String>? models,
-    List<UsageEmbeddingsGroupBy>? groupBy,
-    int? limit,
-    String? page,
-    RequestOptions? requestOptions,
-  }
-) async* {
+  ClientConfig config, {
+  required int startTime,
+  int? endTime,
+  UsageEmbeddingsBucketWidth? bucketWidth,
+  List<String>? projectIds,
+  List<String>? userIds,
+  List<String>? apiKeyIds,
+  List<String>? models,
+  List<UsageEmbeddingsGroupBy>? groupBy,
+  int? limit,
+  String? page,
+  RequestOptions? requestOptions,
+}) async* {
   var sdkCursor = page;
   while (true) {
     final sdkPage = await usageEmbeddings(
@@ -936,7 +908,6 @@ Stream<SdkPage<UsageResponse, UsageTimeBucket>> usageEmbeddingsPages(
     sdkCursor = sdkNext;
   }
 }
-
 
 /// Get file search calls usage details for the organization.
 ///
@@ -984,17 +955,19 @@ Future<UsageResponse> usageFileSearchCalls(ClientConfig config,
             'page': page
           },
           operationId: 'usageFileSearchCalls',
-          fromJsonRaw: (value) => UsageResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              UsageResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Get file search calls usage details for the organization.
 ///
@@ -1015,58 +988,52 @@ Future<UsageResponse> usageFileSearchCalls(ClientConfig config,
 /// [page] A cursor for use in pagination. Corresponding to the `next_page`
 ///   field from the previous response.
 Stream<UsageTimeBucket> usageFileSearchCallsPaginated(
-  ClientConfig config,
-  {
-    required int startTime,
-    int? endTime,
-    UsageFileSearchCallsBucketWidth? bucketWidth,
-    List<String>? projectIds,
-    List<String>? userIds,
-    List<String>? apiKeyIds,
-    List<String>? vectorStoreIds,
-    List<UsageFileSearchCallsGroupBy>? groupBy,
-    int? limit,
-    String? page,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in usageFileSearchCallsPages(
-      config,
-      startTime: startTime,
-      endTime: endTime,
-      bucketWidth: bucketWidth,
-      projectIds: projectIds,
-      userIds: userIds,
-      apiKeyIds: apiKeyIds,
-      vectorStoreIds: vectorStoreIds,
-      groupBy: groupBy,
-      limit: limit,
-      page: page,
-      requestOptions: requestOptions,
-    )
-  ) {
+  ClientConfig config, {
+  required int startTime,
+  int? endTime,
+  UsageFileSearchCallsBucketWidth? bucketWidth,
+  List<String>? projectIds,
+  List<String>? userIds,
+  List<String>? apiKeyIds,
+  List<String>? vectorStoreIds,
+  List<UsageFileSearchCallsGroupBy>? groupBy,
+  int? limit,
+  String? page,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in usageFileSearchCallsPages(
+    config,
+    startTime: startTime,
+    endTime: endTime,
+    bucketWidth: bucketWidth,
+    projectIds: projectIds,
+    userIds: userIds,
+    apiKeyIds: apiKeyIds,
+    vectorStoreIds: vectorStoreIds,
+    groupBy: groupBy,
+    limit: limit,
+    page: page,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [usageFileSearchCallsPaginated], each with the answer it came in.
 Stream<SdkPage<UsageResponse, UsageTimeBucket>> usageFileSearchCallsPages(
-  ClientConfig config,
-  {
-    required int startTime,
-    int? endTime,
-    UsageFileSearchCallsBucketWidth? bucketWidth,
-    List<String>? projectIds,
-    List<String>? userIds,
-    List<String>? apiKeyIds,
-    List<String>? vectorStoreIds,
-    List<UsageFileSearchCallsGroupBy>? groupBy,
-    int? limit,
-    String? page,
-    RequestOptions? requestOptions,
-  }
-) async* {
+  ClientConfig config, {
+  required int startTime,
+  int? endTime,
+  UsageFileSearchCallsBucketWidth? bucketWidth,
+  List<String>? projectIds,
+  List<String>? userIds,
+  List<String>? apiKeyIds,
+  List<String>? vectorStoreIds,
+  List<UsageFileSearchCallsGroupBy>? groupBy,
+  int? limit,
+  String? page,
+  RequestOptions? requestOptions,
+}) async* {
   var sdkCursor = page;
   while (true) {
     final sdkPage = await usageFileSearchCalls(
@@ -1092,7 +1059,6 @@ Stream<SdkPage<UsageResponse, UsageTimeBucket>> usageFileSearchCallsPages(
     sdkCursor = sdkNext;
   }
 }
-
 
 /// Lists image usage for the organization in time buckets. Use `start_time` to set the inclusive start of the range,
 /// and filter by sources, image sizes, projects, users, API keys, or models as needed. Use the `next_page` value to
@@ -1153,17 +1119,19 @@ Future<UsageResponse> usageImages(ClientConfig config,
             'page': page
           },
           operationId: 'usageImages',
-          fromJsonRaw: (value) => UsageResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              UsageResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Lists image usage for the organization in time buckets. Use `start_time` to set the inclusive start of the range,
 /// and filter by sources, image sizes, projects, users, API keys, or models as needed. Use the `next_page` value to
@@ -1194,64 +1162,58 @@ Future<UsageResponse> usageImages(ClientConfig config,
 /// [page] A cursor for use in pagination. Corresponding to the `next_page`
 ///   field from the previous response.
 Stream<UsageTimeBucket> usageImagesPaginated(
-  ClientConfig config,
-  {
-    required int startTime,
-    int? endTime,
-    UsageImagesBucketWidth? bucketWidth,
-    List<UsageImagesSource>? sources,
-    List<UsageImagesSiz>? sizes,
-    List<String>? projectIds,
-    List<String>? userIds,
-    List<String>? apiKeyIds,
-    List<String>? models,
-    List<UsageImagesGroupBy>? groupBy,
-    int? limit,
-    String? page,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in usageImagesPages(
-      config,
-      startTime: startTime,
-      endTime: endTime,
-      bucketWidth: bucketWidth,
-      sources: sources,
-      sizes: sizes,
-      projectIds: projectIds,
-      userIds: userIds,
-      apiKeyIds: apiKeyIds,
-      models: models,
-      groupBy: groupBy,
-      limit: limit,
-      page: page,
-      requestOptions: requestOptions,
-    )
-  ) {
+  ClientConfig config, {
+  required int startTime,
+  int? endTime,
+  UsageImagesBucketWidth? bucketWidth,
+  List<UsageImagesSource>? sources,
+  List<UsageImagesSiz>? sizes,
+  List<String>? projectIds,
+  List<String>? userIds,
+  List<String>? apiKeyIds,
+  List<String>? models,
+  List<UsageImagesGroupBy>? groupBy,
+  int? limit,
+  String? page,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in usageImagesPages(
+    config,
+    startTime: startTime,
+    endTime: endTime,
+    bucketWidth: bucketWidth,
+    sources: sources,
+    sizes: sizes,
+    projectIds: projectIds,
+    userIds: userIds,
+    apiKeyIds: apiKeyIds,
+    models: models,
+    groupBy: groupBy,
+    limit: limit,
+    page: page,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [usageImagesPaginated], each with the answer it came in.
 Stream<SdkPage<UsageResponse, UsageTimeBucket>> usageImagesPages(
-  ClientConfig config,
-  {
-    required int startTime,
-    int? endTime,
-    UsageImagesBucketWidth? bucketWidth,
-    List<UsageImagesSource>? sources,
-    List<UsageImagesSiz>? sizes,
-    List<String>? projectIds,
-    List<String>? userIds,
-    List<String>? apiKeyIds,
-    List<String>? models,
-    List<UsageImagesGroupBy>? groupBy,
-    int? limit,
-    String? page,
-    RequestOptions? requestOptions,
-  }
-) async* {
+  ClientConfig config, {
+  required int startTime,
+  int? endTime,
+  UsageImagesBucketWidth? bucketWidth,
+  List<UsageImagesSource>? sources,
+  List<UsageImagesSiz>? sizes,
+  List<String>? projectIds,
+  List<String>? userIds,
+  List<String>? apiKeyIds,
+  List<String>? models,
+  List<UsageImagesGroupBy>? groupBy,
+  int? limit,
+  String? page,
+  RequestOptions? requestOptions,
+}) async* {
   var sdkCursor = page;
   while (true) {
     final sdkPage = await usageImages(
@@ -1279,7 +1241,6 @@ Stream<SdkPage<UsageResponse, UsageTimeBucket>> usageImagesPages(
     sdkCursor = sdkNext;
   }
 }
-
 
 /// Get moderations usage details for the organization.
 ///
@@ -1327,17 +1288,19 @@ Future<UsageResponse> usageModerations(ClientConfig config,
             'page': page
           },
           operationId: 'usageModerations',
-          fromJsonRaw: (value) => UsageResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              UsageResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Get moderations usage details for the organization.
 ///
@@ -1358,58 +1321,52 @@ Future<UsageResponse> usageModerations(ClientConfig config,
 /// [page] A cursor for use in pagination. Corresponding to the `next_page`
 ///   field from the previous response.
 Stream<UsageTimeBucket> usageModerationsPaginated(
-  ClientConfig config,
-  {
-    required int startTime,
-    int? endTime,
-    UsageModerationsBucketWidth? bucketWidth,
-    List<String>? projectIds,
-    List<String>? userIds,
-    List<String>? apiKeyIds,
-    List<String>? models,
-    List<UsageModerationsGroupBy>? groupBy,
-    int? limit,
-    String? page,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in usageModerationsPages(
-      config,
-      startTime: startTime,
-      endTime: endTime,
-      bucketWidth: bucketWidth,
-      projectIds: projectIds,
-      userIds: userIds,
-      apiKeyIds: apiKeyIds,
-      models: models,
-      groupBy: groupBy,
-      limit: limit,
-      page: page,
-      requestOptions: requestOptions,
-    )
-  ) {
+  ClientConfig config, {
+  required int startTime,
+  int? endTime,
+  UsageModerationsBucketWidth? bucketWidth,
+  List<String>? projectIds,
+  List<String>? userIds,
+  List<String>? apiKeyIds,
+  List<String>? models,
+  List<UsageModerationsGroupBy>? groupBy,
+  int? limit,
+  String? page,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in usageModerationsPages(
+    config,
+    startTime: startTime,
+    endTime: endTime,
+    bucketWidth: bucketWidth,
+    projectIds: projectIds,
+    userIds: userIds,
+    apiKeyIds: apiKeyIds,
+    models: models,
+    groupBy: groupBy,
+    limit: limit,
+    page: page,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [usageModerationsPaginated], each with the answer it came in.
 Stream<SdkPage<UsageResponse, UsageTimeBucket>> usageModerationsPages(
-  ClientConfig config,
-  {
-    required int startTime,
-    int? endTime,
-    UsageModerationsBucketWidth? bucketWidth,
-    List<String>? projectIds,
-    List<String>? userIds,
-    List<String>? apiKeyIds,
-    List<String>? models,
-    List<UsageModerationsGroupBy>? groupBy,
-    int? limit,
-    String? page,
-    RequestOptions? requestOptions,
-  }
-) async* {
+  ClientConfig config, {
+  required int startTime,
+  int? endTime,
+  UsageModerationsBucketWidth? bucketWidth,
+  List<String>? projectIds,
+  List<String>? userIds,
+  List<String>? apiKeyIds,
+  List<String>? models,
+  List<UsageModerationsGroupBy>? groupBy,
+  int? limit,
+  String? page,
+  RequestOptions? requestOptions,
+}) async* {
   var sdkCursor = page;
   while (true) {
     final sdkPage = await usageModerations(
@@ -1435,7 +1392,6 @@ Stream<SdkPage<UsageResponse, UsageTimeBucket>> usageModerationsPages(
     sdkCursor = sdkNext;
   }
 }
-
 
 /// Get vector stores usage details for the organization.
 ///
@@ -1473,17 +1429,19 @@ Future<UsageResponse> usageVectorStores(ClientConfig config,
             'page': page
           },
           operationId: 'usageVectorStores',
-          fromJsonRaw: (value) => UsageResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              UsageResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Get vector stores usage details for the organization.
 ///
@@ -1500,49 +1458,43 @@ Future<UsageResponse> usageVectorStores(ClientConfig config,
 /// [page] A cursor for use in pagination. Corresponding to the `next_page`
 ///   field from the previous response.
 Stream<UsageTimeBucket> usageVectorStoresPaginated(
-  ClientConfig config,
-  {
-    required int startTime,
-    int? endTime,
-    UsageVectorStoresBucketWidth? bucketWidth,
-    List<String>? projectIds,
-    List<UsageVectorStoresGroupBy>? groupBy,
-    int? limit,
-    String? page,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in usageVectorStoresPages(
-      config,
-      startTime: startTime,
-      endTime: endTime,
-      bucketWidth: bucketWidth,
-      projectIds: projectIds,
-      groupBy: groupBy,
-      limit: limit,
-      page: page,
-      requestOptions: requestOptions,
-    )
-  ) {
+  ClientConfig config, {
+  required int startTime,
+  int? endTime,
+  UsageVectorStoresBucketWidth? bucketWidth,
+  List<String>? projectIds,
+  List<UsageVectorStoresGroupBy>? groupBy,
+  int? limit,
+  String? page,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in usageVectorStoresPages(
+    config,
+    startTime: startTime,
+    endTime: endTime,
+    bucketWidth: bucketWidth,
+    projectIds: projectIds,
+    groupBy: groupBy,
+    limit: limit,
+    page: page,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [usageVectorStoresPaginated], each with the answer it came in.
 Stream<SdkPage<UsageResponse, UsageTimeBucket>> usageVectorStoresPages(
-  ClientConfig config,
-  {
-    required int startTime,
-    int? endTime,
-    UsageVectorStoresBucketWidth? bucketWidth,
-    List<String>? projectIds,
-    List<UsageVectorStoresGroupBy>? groupBy,
-    int? limit,
-    String? page,
-    RequestOptions? requestOptions,
-  }
-) async* {
+  ClientConfig config, {
+  required int startTime,
+  int? endTime,
+  UsageVectorStoresBucketWidth? bucketWidth,
+  List<String>? projectIds,
+  List<UsageVectorStoresGroupBy>? groupBy,
+  int? limit,
+  String? page,
+  RequestOptions? requestOptions,
+}) async* {
   var sdkCursor = page;
   while (true) {
     final sdkPage = await usageVectorStores(
@@ -1565,7 +1517,6 @@ Stream<SdkPage<UsageResponse, UsageTimeBucket>> usageVectorStoresPages(
     sdkCursor = sdkNext;
   }
 }
-
 
 /// Get web search calls usage details for the organization.
 ///
@@ -1618,17 +1569,19 @@ Future<UsageResponse> usageWebSearchCalls(ClientConfig config,
             'page': page
           },
           operationId: 'usageWebSearchCalls',
-          fromJsonRaw: (value) => UsageResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              UsageResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Get web search calls usage details for the organization.
 ///
@@ -1652,61 +1605,55 @@ Future<UsageResponse> usageWebSearchCalls(ClientConfig config,
 /// [page] A cursor for use in pagination. Corresponding to the `next_page`
 ///   field from the previous response.
 Stream<UsageTimeBucket> usageWebSearchCallsPaginated(
-  ClientConfig config,
-  {
-    required int startTime,
-    int? endTime,
-    UsageWebSearchCallsBucketWidth? bucketWidth,
-    List<String>? projectIds,
-    List<String>? userIds,
-    List<String>? apiKeyIds,
-    List<String>? models,
-    List<UsageWebSearchCallsContextLevel>? contextLevels,
-    List<UsageWebSearchCallsGroupBy>? groupBy,
-    int? limit,
-    String? page,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in usageWebSearchCallsPages(
-      config,
-      startTime: startTime,
-      endTime: endTime,
-      bucketWidth: bucketWidth,
-      projectIds: projectIds,
-      userIds: userIds,
-      apiKeyIds: apiKeyIds,
-      models: models,
-      contextLevels: contextLevels,
-      groupBy: groupBy,
-      limit: limit,
-      page: page,
-      requestOptions: requestOptions,
-    )
-  ) {
+  ClientConfig config, {
+  required int startTime,
+  int? endTime,
+  UsageWebSearchCallsBucketWidth? bucketWidth,
+  List<String>? projectIds,
+  List<String>? userIds,
+  List<String>? apiKeyIds,
+  List<String>? models,
+  List<UsageWebSearchCallsContextLevel>? contextLevels,
+  List<UsageWebSearchCallsGroupBy>? groupBy,
+  int? limit,
+  String? page,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in usageWebSearchCallsPages(
+    config,
+    startTime: startTime,
+    endTime: endTime,
+    bucketWidth: bucketWidth,
+    projectIds: projectIds,
+    userIds: userIds,
+    apiKeyIds: apiKeyIds,
+    models: models,
+    contextLevels: contextLevels,
+    groupBy: groupBy,
+    limit: limit,
+    page: page,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [usageWebSearchCallsPaginated], each with the answer it came in.
 Stream<SdkPage<UsageResponse, UsageTimeBucket>> usageWebSearchCallsPages(
-  ClientConfig config,
-  {
-    required int startTime,
-    int? endTime,
-    UsageWebSearchCallsBucketWidth? bucketWidth,
-    List<String>? projectIds,
-    List<String>? userIds,
-    List<String>? apiKeyIds,
-    List<String>? models,
-    List<UsageWebSearchCallsContextLevel>? contextLevels,
-    List<UsageWebSearchCallsGroupBy>? groupBy,
-    int? limit,
-    String? page,
-    RequestOptions? requestOptions,
-  }
-) async* {
+  ClientConfig config, {
+  required int startTime,
+  int? endTime,
+  UsageWebSearchCallsBucketWidth? bucketWidth,
+  List<String>? projectIds,
+  List<String>? userIds,
+  List<String>? apiKeyIds,
+  List<String>? models,
+  List<UsageWebSearchCallsContextLevel>? contextLevels,
+  List<UsageWebSearchCallsGroupBy>? groupBy,
+  int? limit,
+  String? page,
+  RequestOptions? requestOptions,
+}) async* {
   var sdkCursor = page;
   while (true) {
     final sdkPage = await usageWebSearchCalls(
@@ -1733,7 +1680,6 @@ Stream<SdkPage<UsageResponse, UsageTimeBucket>> usageWebSearchCallsPages(
     sdkCursor = sdkNext;
   }
 }
-
 
 /// Get Decisions API usage details for the organization.
 ///
@@ -1788,17 +1734,19 @@ Future<PublicDecisionsUsageResponseResource> decisionsUsage(ClientConfig config,
             'batch': batch
           },
           operationId: 'decisionsUsage',
-          fromJsonRaw: (value) => PublicDecisionsUsageResponseResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => PublicDecisionsUsageResponseResource.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => DecisionsUsageErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => DecisionsUsagePermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) => DecisionsUsageErrorResponse.fromJson(
+                value as Map<String, dynamic>),
+            '403': (value) => DecisionsUsagePermissionErrorResponse.fromJson(
+                value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Get Decisions API usage details for the organization.
 ///
@@ -1824,61 +1772,56 @@ Future<PublicDecisionsUsageResponseResource> decisionsUsage(ClientConfig config,
 /// [batch] If `true`, return batch jobs only. If `false`, return non-batch jobs
 ///   only. By default, return both.
 Stream<DecisionsUsageBucket> decisionsUsagePaginated(
-  ClientConfig config,
-  {
-    required int startTime,
-    int? endTime,
-    String? bucketWidth,
-    int? limit,
-    String? page,
-    List<String>? projectIds,
-    List<DecisionsUsageGroupBy>? groupBy,
-    List<String>? userIds,
-    List<String>? apiKeyIds,
-    List<String>? models,
-    bool? batch,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in decisionsUsagePages(
-      config,
-      startTime: startTime,
-      endTime: endTime,
-      bucketWidth: bucketWidth,
-      limit: limit,
-      page: page,
-      projectIds: projectIds,
-      groupBy: groupBy,
-      userIds: userIds,
-      apiKeyIds: apiKeyIds,
-      models: models,
-      batch: batch,
-      requestOptions: requestOptions,
-    )
-  ) {
+  ClientConfig config, {
+  required int startTime,
+  int? endTime,
+  String? bucketWidth,
+  int? limit,
+  String? page,
+  List<String>? projectIds,
+  List<DecisionsUsageGroupBy>? groupBy,
+  List<String>? userIds,
+  List<String>? apiKeyIds,
+  List<String>? models,
+  bool? batch,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in decisionsUsagePages(
+    config,
+    startTime: startTime,
+    endTime: endTime,
+    bucketWidth: bucketWidth,
+    limit: limit,
+    page: page,
+    projectIds: projectIds,
+    groupBy: groupBy,
+    userIds: userIds,
+    apiKeyIds: apiKeyIds,
+    models: models,
+    batch: batch,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [decisionsUsagePaginated], each with the answer it came in.
-Stream<SdkPage<PublicDecisionsUsageResponseResource, DecisionsUsageBucket>> decisionsUsagePages(
-  ClientConfig config,
-  {
-    required int startTime,
-    int? endTime,
-    String? bucketWidth,
-    int? limit,
-    String? page,
-    List<String>? projectIds,
-    List<DecisionsUsageGroupBy>? groupBy,
-    List<String>? userIds,
-    List<String>? apiKeyIds,
-    List<String>? models,
-    bool? batch,
-    RequestOptions? requestOptions,
-  }
-) async* {
+Stream<SdkPage<PublicDecisionsUsageResponseResource, DecisionsUsageBucket>>
+    decisionsUsagePages(
+  ClientConfig config, {
+  required int startTime,
+  int? endTime,
+  String? bucketWidth,
+  int? limit,
+  String? page,
+  List<String>? projectIds,
+  List<DecisionsUsageGroupBy>? groupBy,
+  List<String>? userIds,
+  List<String>? apiKeyIds,
+  List<String>? models,
+  bool? batch,
+  RequestOptions? requestOptions,
+}) async* {
   var sdkCursor = page;
   while (true) {
     final sdkPage = await decisionsUsage(

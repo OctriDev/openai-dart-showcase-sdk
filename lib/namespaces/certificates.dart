@@ -6,6 +6,7 @@ part of '../open_ai.dart';
 class CertificatesNamespace {
   final ClientConfig _config;
   CertificatesNamespace(ClientConfig config) : _config = config;
+
   /// Lists certificates uploaded for the organization. Use `after` to continue from a certificate ID, and set `order`
   /// to sort by creation time. The response includes pagination metadata and whether more certificates are available.
   ///
@@ -62,10 +63,9 @@ class CertificatesNamespace {
   ///
   /// Activate certificates at the organization level. You can atomically and idempotently activate up to 10
   /// certificates at a time.
-  Future<OrganizationCertificateActivationResponse>
-      activateForOrganization(
-          {required List<String> certificateIds,
-          RequestOptions? requestOptions}) async {
+  Future<OrganizationCertificateActivationResponse> activateForOrganization(
+      {required List<String> certificateIds,
+      RequestOptions? requestOptions}) async {
     return certificates_methods.activateCertificatesForOrganization(
       _config,
       certificateIds: certificateIds,
@@ -78,10 +78,9 @@ class CertificatesNamespace {
   ///
   /// Deactivate certificates at the organization level. You can atomically and idempotently deactivate up to 10
   /// certificates at a time.
-  Future<OrganizationCertificateDeactivationResponse>
-      deactivateForOrganization(
-          {required List<String> certificateIds,
-          RequestOptions? requestOptions}) async {
+  Future<OrganizationCertificateDeactivationResponse> deactivateForOrganization(
+      {required List<String> certificateIds,
+      RequestOptions? requestOptions}) async {
     return certificates_methods.deactivateCertificatesForOrganization(
       _config,
       certificateIds: certificateIds,
@@ -173,11 +172,10 @@ class CertificatesNamespace {
   ///
   /// Activate certificates at the project level. You can atomically and idempotently activate up to 10 certificates at
   /// a time.
-  Future<OrganizationProjectCertificateActivationResponse>
-      activateForProject(
-          {required String projectId,
-          required List<String> certificateIds,
-          RequestOptions? requestOptions}) async {
+  Future<OrganizationProjectCertificateActivationResponse> activateForProject(
+      {required String projectId,
+      required List<String> certificateIds,
+      RequestOptions? requestOptions}) async {
     return certificates_methods.activateCertificatesForProject(
       _config,
       projectId: projectId,
@@ -203,5 +201,4 @@ class CertificatesNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

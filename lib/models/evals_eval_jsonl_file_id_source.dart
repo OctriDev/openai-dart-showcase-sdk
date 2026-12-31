@@ -8,32 +8,42 @@ part of 'evals_eval.dart';
 class EvalJsonlFileIdSource implements SdkJsonModel {
   /// The type of jsonl source. Always `file_id`.
   final EvalJsonlFileIdSourceType type;
+
   /// The identifier of the file.
   final String id;
 
   const EvalJsonlFileIdSource({required this.type, required this.id});
 
-  EvalJsonlFileIdSource Function({EvalJsonlFileIdSourceType type, String id}) get copyWith => _copyWith;
+  EvalJsonlFileIdSource Function({EvalJsonlFileIdSourceType type, String id})
+      get copyWith => _copyWith;
 
   EvalJsonlFileIdSource _copyWith({
     Object? type = sdkOmittedValue,
     Object? id = sdkOmittedValue,
-  }) => EvalJsonlFileIdSource(
-    type: identical(type, sdkOmittedValue) ? this.type : type as EvalJsonlFileIdSourceType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-  );
+  }) =>
+      EvalJsonlFileIdSource(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as EvalJsonlFileIdSourceType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+      );
 
-  factory EvalJsonlFileIdSource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(EvalJsonlFileIdSource(
-    type: sdkRequired<EvalJsonlFileIdSourceType>(
-      json['type'] != null ? EvalJsonlFileIdSourceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-  ), json);
+  factory EvalJsonlFileIdSource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          EvalJsonlFileIdSource(
+            type: sdkRequired<EvalJsonlFileIdSourceType>(
+              json['type'] != null
+                  ? EvalJsonlFileIdSourceType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-  };
+        'type': type.toJson(),
+        'id': id,
+      };
 }

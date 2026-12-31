@@ -8,66 +8,84 @@ part of 'decisions_score.dart';
 class ScoreLevelParam implements SdkJsonModel {
   /// Required `string` value serialized in the `label` wire field.
   final String label;
+
   /// Optional `string` value serialized in the `description` wire field.
   final String? description;
 
   const ScoreLevelParam({required this.label, this.description});
 
-  ScoreLevelParam Function({String label, String? description}) get copyWith => _copyWith;
+  ScoreLevelParam Function({String label, String? description}) get copyWith =>
+      _copyWith;
 
   ScoreLevelParam _copyWith({
     Object? label = sdkOmittedValue,
     Object? description = sdkOmittedValue,
-  }) => ScoreLevelParam(
-    label: identical(label, sdkOmittedValue) ? this.label : label as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-  );
+  }) =>
+      ScoreLevelParam(
+        label: identical(label, sdkOmittedValue) ? this.label : label as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+      );
 
-  factory ScoreLevelParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ScoreLevelParam(
-    label: sdkRequired<String>(json['label'] as String?, 'label'),
-    description: json['description'] as String?,
-  ), json);
+  factory ScoreLevelParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ScoreLevelParam(
+        label: sdkRequired<String>(json['label'] as String?, 'label'),
+        description: json['description'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'label': label,
-    if (description case final value?) 'description': value,
-  };
+        'label': label,
+        if (description case final value?) 'description': value,
+      };
 }
 
 /// Typed representation of the `ScoreProbabilityResource` API schema.
 class ScoreProbabilityResource implements SdkJsonModel {
   /// Required `int64`-formatted value serialized in the `value` wire field.
   final int value;
+
   /// Required `string` value serialized in the `label` wire field.
   final String label;
+
   /// Required `number` value serialized in the `probability` wire field.
   final double probability;
 
-  const ScoreProbabilityResource({required this.value, required this.label, required this.probability});
+  const ScoreProbabilityResource(
+      {required this.value, required this.label, required this.probability});
 
-  ScoreProbabilityResource Function({int value, String label, double probability}) get copyWith => _copyWith;
+  ScoreProbabilityResource Function(
+      {int value, String label, double probability}) get copyWith => _copyWith;
 
   ScoreProbabilityResource _copyWith({
     Object? value = sdkOmittedValue,
     Object? label = sdkOmittedValue,
     Object? probability = sdkOmittedValue,
-  }) => ScoreProbabilityResource(
-    value: identical(value, sdkOmittedValue) ? this.value : value as int,
-    label: identical(label, sdkOmittedValue) ? this.label : label as String,
-    probability: identical(probability, sdkOmittedValue) ? this.probability : probability as double,
-  );
+  }) =>
+      ScoreProbabilityResource(
+        value: identical(value, sdkOmittedValue) ? this.value : value as int,
+        label: identical(label, sdkOmittedValue) ? this.label : label as String,
+        probability: identical(probability, sdkOmittedValue)
+            ? this.probability
+            : probability as double,
+      );
 
-  factory ScoreProbabilityResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ScoreProbabilityResource(
-    value: sdkRequired<int>((json['value'] as num?)?.toInt(), 'value'),
-    label: sdkRequired<String>(json['label'] as String?, 'label'),
-    probability: sdkRequired<double>((json['probability'] as num?)?.toDouble(), 'probability'),
-  ), json);
+  factory ScoreProbabilityResource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ScoreProbabilityResource(
+            value: sdkRequired<int>((json['value'] as num?)?.toInt(), 'value'),
+            label: sdkRequired<String>(json['label'] as String?, 'label'),
+            probability: sdkRequired<double>(
+                (json['probability'] as num?)?.toDouble(), 'probability'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'value': value,
-    'label': label,
-    'probability': probability,
-  };
+        'value': value,
+        'label': label,
+        'probability': probability,
+      };
 }

@@ -8,80 +8,102 @@ part of 'responses_model.dart';
 /// capabilities, performance characteristics, and price points. Refer to the [model
 /// guide](https://developers.openai.com/api/docs/models) to browse and compare available models.
 final class ModelIdsCompaction {
-
   final String value;
 
   const ModelIdsCompaction._(this.value);
 
-  factory ModelIdsCompaction.fromJson(String value) => ModelIdsCompaction._(value);
+  factory ModelIdsCompaction.fromJson(String value) =>
+      ModelIdsCompaction._(value);
 
   static const o1Pro = ModelIdsCompaction._('o1-pro');
   static const o1Pro20250319 = ModelIdsCompaction._('o1-pro-2025-03-19');
   static const o3Pro = ModelIdsCompaction._('o3-pro');
   static const o3Pro20250610 = ModelIdsCompaction._('o3-pro-2025-06-10');
   static const o3DeepResearch = ModelIdsCompaction._('o3-deep-research');
-  static const o3DeepResearch20250626 = ModelIdsCompaction._('o3-deep-research-2025-06-26');
-  static const o4MiniDeepResearch = ModelIdsCompaction._('o4-mini-deep-research');
-  static const o4MiniDeepResearch20250626 = ModelIdsCompaction._('o4-mini-deep-research-2025-06-26');
-  static const computerUsePreview = ModelIdsCompaction._('computer-use-preview');
-  static const computerUsePreview20250311 = ModelIdsCompaction._('computer-use-preview-2025-03-11');
+  static const o3DeepResearch20250626 =
+      ModelIdsCompaction._('o3-deep-research-2025-06-26');
+  static const o4MiniDeepResearch =
+      ModelIdsCompaction._('o4-mini-deep-research');
+  static const o4MiniDeepResearch20250626 =
+      ModelIdsCompaction._('o4-mini-deep-research-2025-06-26');
+  static const computerUsePreview =
+      ModelIdsCompaction._('computer-use-preview');
+  static const computerUsePreview20250311 =
+      ModelIdsCompaction._('computer-use-preview-2025-03-11');
   static const gpt55Pro = ModelIdsCompaction._('gpt-5.5-pro');
-  static const gpt55Pro20260423 = ModelIdsCompaction._('gpt-5.5-pro-2026-04-23');
+  static const gpt55Pro20260423 =
+      ModelIdsCompaction._('gpt-5.5-pro-2026-04-23');
   static const gpt5Codex = ModelIdsCompaction._('gpt-5-codex');
   static const gpt5Pro = ModelIdsCompaction._('gpt-5-pro');
   static const gpt5Pro20251006 = ModelIdsCompaction._('gpt-5-pro-2025-10-06');
   static const gpt51CodexMax = ModelIdsCompaction._('gpt-5.1-codex-max');
-  static const gptDaybreakBlueLatest = ModelIdsCompaction._('gpt-daybreak-blue-latest');
-  static const gptDaybreakRedLatest = ModelIdsCompaction._('gpt-daybreak-red-latest');
+  static const gptDaybreakBlueLatest =
+      ModelIdsCompaction._('gpt-daybreak-blue-latest');
+  static const gptDaybreakRedLatest =
+      ModelIdsCompaction._('gpt-daybreak-red-latest');
   static const gpt56Cyber = ModelIdsCompaction._('gpt-5.6-cyber');
-  static const gptRosalindResearch = ModelIdsCompaction._('gpt-rosalind-research');
+  static const gptRosalindResearch =
+      ModelIdsCompaction._('gpt-rosalind-research');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ModelIdsCompaction && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ModelIdsCompaction && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Typed representation of the `ModelIdsResponses` API schema.
 final class ModelIdsResponses {
-
   final String value;
 
   const ModelIdsResponses._(this.value);
 
-  factory ModelIdsResponses.fromJson(String value) => ModelIdsResponses._(value);
+  factory ModelIdsResponses.fromJson(String value) =>
+      ModelIdsResponses._(value);
 
   static const o1Pro = ModelIdsResponses._('o1-pro');
   static const o1Pro20250319 = ModelIdsResponses._('o1-pro-2025-03-19');
   static const o3Pro = ModelIdsResponses._('o3-pro');
   static const o3Pro20250610 = ModelIdsResponses._('o3-pro-2025-06-10');
   static const o3DeepResearch = ModelIdsResponses._('o3-deep-research');
-  static const o3DeepResearch20250626 = ModelIdsResponses._('o3-deep-research-2025-06-26');
-  static const o4MiniDeepResearch = ModelIdsResponses._('o4-mini-deep-research');
-  static const o4MiniDeepResearch20250626 = ModelIdsResponses._('o4-mini-deep-research-2025-06-26');
+  static const o3DeepResearch20250626 =
+      ModelIdsResponses._('o3-deep-research-2025-06-26');
+  static const o4MiniDeepResearch =
+      ModelIdsResponses._('o4-mini-deep-research');
+  static const o4MiniDeepResearch20250626 =
+      ModelIdsResponses._('o4-mini-deep-research-2025-06-26');
   static const computerUsePreview = ModelIdsResponses._('computer-use-preview');
-  static const computerUsePreview20250311 = ModelIdsResponses._('computer-use-preview-2025-03-11');
+  static const computerUsePreview20250311 =
+      ModelIdsResponses._('computer-use-preview-2025-03-11');
   static const gpt55Pro = ModelIdsResponses._('gpt-5.5-pro');
   static const gpt55Pro20260423 = ModelIdsResponses._('gpt-5.5-pro-2026-04-23');
   static const gpt5Codex = ModelIdsResponses._('gpt-5-codex');
   static const gpt5Pro = ModelIdsResponses._('gpt-5-pro');
   static const gpt5Pro20251006 = ModelIdsResponses._('gpt-5-pro-2025-10-06');
   static const gpt51CodexMax = ModelIdsResponses._('gpt-5.1-codex-max');
-  static const gptDaybreakBlueLatest = ModelIdsResponses._('gpt-daybreak-blue-latest');
-  static const gptDaybreakRedLatest = ModelIdsResponses._('gpt-daybreak-red-latest');
+  static const gptDaybreakBlueLatest =
+      ModelIdsResponses._('gpt-daybreak-blue-latest');
+  static const gptDaybreakRedLatest =
+      ModelIdsResponses._('gpt-daybreak-red-latest');
   static const gpt56Cyber = ModelIdsResponses._('gpt-5.6-cyber');
-  static const gptRosalindResearch = ModelIdsResponses._('gpt-rosalind-research');
+  static const gptRosalindResearch =
+      ModelIdsResponses._('gpt-rosalind-research');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ModelIdsResponses && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ModelIdsResponses && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

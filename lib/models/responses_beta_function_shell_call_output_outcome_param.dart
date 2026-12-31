@@ -9,47 +9,63 @@ sealed class BetaFunctionShellCallOutputOutcomeParam extends SdkUnion {
   factory BetaFunctionShellCallOutputOutcomeParam.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       try {
-        final value = BetaFunctionShellCallOutputTimeoutOutcomeParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaFunctionShellCallOutputOutcomeParamTimeout(value); }
+        final value =
+            BetaFunctionShellCallOutputTimeoutOutcomeParam.fromJson(json);
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaFunctionShellCallOutputOutcomeParamTimeout(value);
+        }
       } catch (_) {}
       try {
-        final value = BetaFunctionShellCallOutputExitOutcomeParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaFunctionShellCallOutputOutcomeParamExit(value); }
+        final value =
+            BetaFunctionShellCallOutputExitOutcomeParam.fromJson(json);
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaFunctionShellCallOutputOutcomeParamExit(value);
+        }
       } catch (_) {}
     }
     try {
       return BetaFunctionShellCallOutputOutcomeParamTimeout(
-        BetaFunctionShellCallOutputTimeoutOutcomeParam.fromJson(json as Map<String, dynamic>)
-      );
+          BetaFunctionShellCallOutputTimeoutOutcomeParam.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaFunctionShellCallOutputOutcomeParamExit(
-        BetaFunctionShellCallOutputExitOutcomeParam.fromJson(json as Map<String, dynamic>)
-      );
+          BetaFunctionShellCallOutputExitOutcomeParam.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"timeout", "exit"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"timeout", "exit"}.contains(json["type"])) {
       return UnknownBetaFunctionShellCallOutputOutcomeParam(json);
     }
-    throw FormatException("No variant matched for BetaFunctionShellCallOutputOutcomeParam");
+    throw FormatException(
+        "No variant matched for BetaFunctionShellCallOutputOutcomeParam");
   }
 }
 
-final class BetaFunctionShellCallOutputOutcomeParamTimeout extends BetaFunctionShellCallOutputOutcomeParam {
+final class BetaFunctionShellCallOutputOutcomeParamTimeout
+    extends BetaFunctionShellCallOutputOutcomeParam {
   final BetaFunctionShellCallOutputTimeoutOutcomeParam value;
   const BetaFunctionShellCallOutputOutcomeParamTimeout(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaFunctionShellCallOutputOutcomeParamExit extends BetaFunctionShellCallOutputOutcomeParam {
+final class BetaFunctionShellCallOutputOutcomeParamExit
+    extends BetaFunctionShellCallOutputOutcomeParam {
   final BetaFunctionShellCallOutputExitOutcomeParam value;
   const BetaFunctionShellCallOutputOutcomeParamExit(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaFunctionShellCallOutputOutcomeParam] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaFunctionShellCallOutputOutcomeParam extends BetaFunctionShellCallOutputOutcomeParam {
+final class UnknownBetaFunctionShellCallOutputOutcomeParam
+    extends BetaFunctionShellCallOutputOutcomeParam {
   final Map<String, dynamic> raw;
   const UnknownBetaFunctionShellCallOutputOutcomeParam(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

@@ -9,6 +9,7 @@ part of 'vaults_rotate.dart';
 class RotateVaultCredentialParams implements SdkJsonModel {
   /// Replacement values for the credential's existing authentication method.
   final RotateVaultCredentialAuthParam? auth;
+
   /// Replaces all metadata. Omit to preserve it, or pass {} to clear it. Up to 16 string key-value pairs, with keys up
   /// to 64 and values up to 512 characters.
   final Map<String, String>? metadata;
@@ -23,21 +24,32 @@ class RotateVaultCredentialParams implements SdkJsonModel {
   RotateVaultCredentialParams _copyWith({
     Object? auth = sdkOmittedValue,
     Object? metadata = sdkOmittedValue,
-  }) => RotateVaultCredentialParams(
-    auth: identical(auth, sdkOmittedValue) ? this.auth : auth as RotateVaultCredentialAuthParam?,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as Map<String, String>?,
-  );
+  }) =>
+      RotateVaultCredentialParams(
+        auth: identical(auth, sdkOmittedValue)
+            ? this.auth
+            : auth as RotateVaultCredentialAuthParam?,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as Map<String, String>?,
+      );
 
-  factory RotateVaultCredentialParams.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RotateVaultCredentialParams(
-    auth: json['auth'] != null ? RotateVaultCredentialAuthParam.fromJson(json['auth']) : null,
-    metadata: json['metadata'] == null ? null : Map<String, dynamic>.from(json['metadata'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-  ), json);
+  factory RotateVaultCredentialParams.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RotateVaultCredentialParams(
+            auth: json['auth'] != null
+                ? RotateVaultCredentialAuthParam.fromJson(json['auth'])
+                : null,
+            metadata: json['metadata'] == null
+                ? null
+                : Map<String, dynamic>.from(json['metadata'] as Map)
+                    .map((key, value) => MapEntry(key, value as String)),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (auth case final value?) 'auth': value.toJson(),
-    if (metadata case final value?) 'metadata': value,
-  };
+        if (auth case final value?) 'auth': value.toJson(),
+        if (metadata case final value?) 'metadata': value,
+      };
 }

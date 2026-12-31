@@ -5,39 +5,46 @@ part of 'assistants_create.dart';
 
 // assistants_create domain models
 final class CreateRunInclude {
-
   final String value;
 
   const CreateRunInclude._(this.value);
 
   factory CreateRunInclude.fromJson(String value) => CreateRunInclude._(value);
 
-  static const stepDetailsToolCallsFileSearchResultsContent = CreateRunInclude._(
-    'step_details.tool_calls[*].file_search.results[*].content'
-  );
+  static const stepDetailsToolCallsFileSearchResultsContent =
+      CreateRunInclude._(
+          'step_details.tool_calls[*].file_search.results[*].content');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CreateRunInclude && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CreateRunInclude && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 sealed class TruncationObjectLastMessages extends SdkUnion {
   const TruncationObjectLastMessages();
   factory TruncationObjectLastMessages.fromJson(Object? json) {
-    if (json is num) { return TruncationObjectLastMessagesInt(json.toInt()); }
-    throw FormatException("No variant matched for TruncationObjectLastMessages");
+    if (json is num) {
+      return TruncationObjectLastMessagesInt(json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for TruncationObjectLastMessages");
   }
 }
 
-final class TruncationObjectLastMessagesInt extends TruncationObjectLastMessages {
+final class TruncationObjectLastMessagesInt
+    extends TruncationObjectLastMessages {
   final int value;
   const TruncationObjectLastMessagesInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Optional API value serialized in the `truncation_strategy` wire field.
@@ -46,96 +53,126 @@ class CreateRunRequestTruncationStrategy implements SdkJsonModel {
   /// be truncated to the n most recent messages in the thread. When set to `auto`, messages in the middle of the thread
   /// will be dropped to fit the context length of the model, `max_prompt_tokens`.
   final TruncationObjectType type;
+
   /// Optional API value serialized in the `last_messages` wire field.
   final int? lastMessages;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const CreateRunRequestTruncationStrategy({required this.type, this.lastMessages, this.clear = const {}});
+  const CreateRunRequestTruncationStrategy(
+      {required this.type, this.lastMessages, this.clear = const {}});
 
-  CreateRunRequestTruncationStrategy Function({TruncationObjectType type, int? lastMessages}) get copyWith => _copyWith;
+  CreateRunRequestTruncationStrategy Function(
+      {TruncationObjectType type, int? lastMessages}) get copyWith => _copyWith;
 
   CreateRunRequestTruncationStrategy _copyWith({
     Object? type = sdkOmittedValue,
     Object? lastMessages = sdkOmittedValue,
-  }) => CreateRunRequestTruncationStrategy(
-    type: identical(type, sdkOmittedValue) ? this.type : type as TruncationObjectType,
-    lastMessages: identical(lastMessages, sdkOmittedValue) ? this.lastMessages : lastMessages as int?,
-    clear: clear,
-  );
+  }) =>
+      CreateRunRequestTruncationStrategy(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as TruncationObjectType,
+        lastMessages: identical(lastMessages, sdkOmittedValue)
+            ? this.lastMessages
+            : lastMessages as int?,
+        clear: clear,
+      );
 
-  factory CreateRunRequestTruncationStrategy.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateRunRequestTruncationStrategy(
-    type: sdkRequired<TruncationObjectType>(
-      json['type'] != null ? TruncationObjectType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    lastMessages: (json['last_messages'] as num?)?.toInt(),
-  ), json);
+  factory CreateRunRequestTruncationStrategy.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateRunRequestTruncationStrategy(
+            type: sdkRequired<TruncationObjectType>(
+              json['type'] != null
+                  ? TruncationObjectType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            lastMessages: (json['last_messages'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'last_messages'}),
-    'type': type.toJson(),
-    if (lastMessages case final value?) 'last_messages': value,
-  };
+        ...sdkClearedFields(clear, const {'last_messages'}),
+        'type': type.toJson(),
+        if (lastMessages case final value?) 'last_messages': value,
+      };
 }
 
 /// Typed representation of the `CreateRunRequest` API schema.
 class CreateRunRequest implements SdkJsonModel {
   /// The ID of the [assistant](https://developers.openai.com/api/docs/assistants/migration) to use to execute this run.
   final String assistantId;
+
   /// The ID of the [Model](https://developers.openai.com/api/reference/resources/models) to be used to execute this
   /// run. If a value is provided here, it will override the model associated with the assistant. If not, the model
   /// associated with the assistant will be used.
   final CreateRunRequestModel? model;
+
   /// Optional API value serialized in the `reasoning_effort` wire field.
   final ReasoningEffort? reasoningEffort;
+
   /// Overrides the [instructions](https://developers.openai.com/api/docs/assistants/migration) of the assistant. This
   /// is useful for modifying the behavior on a per-run basis.
   final String? instructions;
+
   /// Appends additional instructions at the end of the instructions for the run. This is useful for modifying the
   /// behavior on a per-run basis without overriding other instructions.
   final String? additionalInstructions;
+
   /// Adds additional messages to the thread before creating the run.
   final List<CreateMessageRequest>? additionalMessages;
+
   /// Override the tools the assistant can use for this run. This is useful for modifying the behavior on a per-run
   /// basis.
   final List<CreateRunRequestToolsItem>? tools;
+
   /// Set of 16 key-value pairs that can be attached to an object. This can be
   /// useful for storing additional information about the object in a structured
   /// format, and querying for objects via API or the dashboard.
   /// Keys are strings with a maximum length of 64 characters. Values are strings
   /// with a maximum length of 512 characters.
   final Map<String, dynamic>? metadata;
+
   /// What sampling temperature to use, between 0 and 2. Higher values like 0.8 will make the output more random, while
   /// lower values like 0.2 will make it more focused and deterministic.
   final double? temperature;
+
   /// An alternative to sampling with temperature, called nucleus sampling, where the model considers the results of the
   /// tokens with top_p probability mass. So 0.1 means only the tokens comprising the top 10% probability mass are
   /// considered.
   /// We generally recommend altering this or temperature but not both.
   final double? topP;
+
   /// If `true`, returns a stream of events that happen during the Run as server-sent events, terminating when the Run
   /// enters a terminal state with a `data: [DONE]` message.
   final bool? stream;
+
   /// The maximum number of prompt tokens that may be used over the course of the run. The run will make a best effort
   /// to use only the number of prompt tokens specified, across multiple turns of the run. If the run exceeds the number
   /// of prompt tokens specified, the run will end with status `incomplete`. See `incomplete_details` for more info.
   final int? maxPromptTokens;
+
   /// The maximum number of completion tokens that may be used over the course of the run. The run will make a best
   /// effort to use only the number of completion tokens specified, across multiple turns of the run. If the run exceeds
   /// the number of completion tokens specified, the run will end with status `incomplete`. See `incomplete_details` for
   /// more info.
   final int? maxCompletionTokens;
+
   /// Optional API value serialized in the `truncation_strategy` wire field.
   final TruncationObject? truncationStrategy;
+
   /// Optional API value serialized in the `tool_choice` wire field.
   final AssistantsApiToolChoiceOption? toolChoice;
+
   /// Whether to enable [parallel function
   /// calling](https://developers.openai.com/api/docs/guides/function-calling#parallel-function-calling) during tool
   /// use.
   final bool? parallelToolCalls;
+
   /// Specifies the format that the model must output. Compatible with
   /// [GPT-4o](https://developers.openai.com/api/docs/models/gpt-4o), [GPT-4
   /// Turbo](https://developers.openai.com/api/docs/models/gpt-4-turbo), and all GPT-3.5 Turbo models since
@@ -151,6 +188,7 @@ class CreateRunRequest implements SdkJsonModel {
   /// be partially cut off if `finish_reason="length"`, which indicates the generation exceeded `max_tokens` or the
   /// conversation exceeded the max context length.
   final AssistantsApiResponseFormatOption? responseFormat;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -213,112 +251,168 @@ class CreateRunRequest implements SdkJsonModel {
     Object? toolChoice = sdkOmittedValue,
     Object? parallelToolCalls = sdkOmittedValue,
     Object? responseFormat = sdkOmittedValue,
-  }) => CreateRunRequest(
-    assistantId: identical(assistantId, sdkOmittedValue) ? this.assistantId : assistantId as String,
-    model: identical(model, sdkOmittedValue) ? this.model : model as CreateRunRequestModel?,
-    reasoningEffort: identical(
-      reasoningEffort,
-      sdkOmittedValue,
-    ) ? this.reasoningEffort : reasoningEffort as ReasoningEffort?,
-    instructions: identical(instructions, sdkOmittedValue) ? this.instructions : instructions as String?,
-    additionalInstructions: identical(
-      additionalInstructions,
-      sdkOmittedValue,
-    ) ? this.additionalInstructions : additionalInstructions as String?,
-    additionalMessages: identical(
-      additionalMessages,
-      sdkOmittedValue,
-    ) ? this.additionalMessages : additionalMessages as List<CreateMessageRequest>?,
-    tools: identical(tools, sdkOmittedValue) ? this.tools : tools as List<CreateRunRequestToolsItem>?,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as Map<String, dynamic>?,
-    temperature: identical(temperature, sdkOmittedValue) ? this.temperature : temperature as double?,
-    topP: identical(topP, sdkOmittedValue) ? this.topP : topP as double?,
-    stream: identical(stream, sdkOmittedValue) ? this.stream : stream as bool?,
-    maxPromptTokens: identical(maxPromptTokens, sdkOmittedValue) ? this.maxPromptTokens : maxPromptTokens as int?,
-    maxCompletionTokens: identical(
-      maxCompletionTokens,
-      sdkOmittedValue,
-    ) ? this.maxCompletionTokens : maxCompletionTokens as int?,
-    truncationStrategy: identical(
-      truncationStrategy,
-      sdkOmittedValue,
-    ) ? this.truncationStrategy : truncationStrategy as TruncationObject?,
-    toolChoice: identical(toolChoice, sdkOmittedValue) ? this.toolChoice : toolChoice as AssistantsApiToolChoiceOption?,
-    parallelToolCalls: identical(
-      parallelToolCalls,
-      sdkOmittedValue,
-    ) ? this.parallelToolCalls : parallelToolCalls as bool?,
-    responseFormat: identical(
-      responseFormat,
-      sdkOmittedValue,
-    ) ? this.responseFormat : responseFormat as AssistantsApiResponseFormatOption?,
-    clear: clear,
-  );
+  }) =>
+      CreateRunRequest(
+        assistantId: identical(assistantId, sdkOmittedValue)
+            ? this.assistantId
+            : assistantId as String,
+        model: identical(model, sdkOmittedValue)
+            ? this.model
+            : model as CreateRunRequestModel?,
+        reasoningEffort: identical(
+          reasoningEffort,
+          sdkOmittedValue,
+        )
+            ? this.reasoningEffort
+            : reasoningEffort as ReasoningEffort?,
+        instructions: identical(instructions, sdkOmittedValue)
+            ? this.instructions
+            : instructions as String?,
+        additionalInstructions: identical(
+          additionalInstructions,
+          sdkOmittedValue,
+        )
+            ? this.additionalInstructions
+            : additionalInstructions as String?,
+        additionalMessages: identical(
+          additionalMessages,
+          sdkOmittedValue,
+        )
+            ? this.additionalMessages
+            : additionalMessages as List<CreateMessageRequest>?,
+        tools: identical(tools, sdkOmittedValue)
+            ? this.tools
+            : tools as List<CreateRunRequestToolsItem>?,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as Map<String, dynamic>?,
+        temperature: identical(temperature, sdkOmittedValue)
+            ? this.temperature
+            : temperature as double?,
+        topP: identical(topP, sdkOmittedValue) ? this.topP : topP as double?,
+        stream:
+            identical(stream, sdkOmittedValue) ? this.stream : stream as bool?,
+        maxPromptTokens: identical(maxPromptTokens, sdkOmittedValue)
+            ? this.maxPromptTokens
+            : maxPromptTokens as int?,
+        maxCompletionTokens: identical(
+          maxCompletionTokens,
+          sdkOmittedValue,
+        )
+            ? this.maxCompletionTokens
+            : maxCompletionTokens as int?,
+        truncationStrategy: identical(
+          truncationStrategy,
+          sdkOmittedValue,
+        )
+            ? this.truncationStrategy
+            : truncationStrategy as TruncationObject?,
+        toolChoice: identical(toolChoice, sdkOmittedValue)
+            ? this.toolChoice
+            : toolChoice as AssistantsApiToolChoiceOption?,
+        parallelToolCalls: identical(
+          parallelToolCalls,
+          sdkOmittedValue,
+        )
+            ? this.parallelToolCalls
+            : parallelToolCalls as bool?,
+        responseFormat: identical(
+          responseFormat,
+          sdkOmittedValue,
+        )
+            ? this.responseFormat
+            : responseFormat as AssistantsApiResponseFormatOption?,
+        clear: clear,
+      );
 
-  factory CreateRunRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateRunRequest(
-    assistantId: sdkRequired<String>(json['assistant_id'] as String?, 'assistant_id'),
-    model: json['model'] != null ? CreateRunRequestModel.fromJson(json['model'] as String) : null,
-    reasoningEffort: json['reasoning_effort'] != null ? ReasoningEffort.fromJson(json['reasoning_effort']) : null,
-    instructions: json['instructions'] as String?,
-    additionalInstructions: json['additional_instructions'] as String?,
-    additionalMessages: (json['additional_messages'] as List?)?.map(
-      (e) => CreateMessageRequest.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    tools: (json['tools'] as List?)?.map((e) => CreateRunRequestToolsItem.fromJson(e)).toList(),
-    metadata: json['metadata'] == null ? null : json['metadata'] as Map<String, dynamic>,
-    temperature: (json['temperature'] as num?)?.toDouble(),
-    topP: (json['top_p'] as num?)?.toDouble(),
-    stream: json['stream'] as bool?,
-    maxPromptTokens: (json['max_prompt_tokens'] as num?)?.toInt(),
-    maxCompletionTokens: (json['max_completion_tokens'] as num?)?.toInt(),
-    truncationStrategy: json['truncation_strategy'] != null ? TruncationObject.fromJson(
-      json['truncation_strategy'] as Map<String, dynamic>
-    ) : null,
-    toolChoice: json['tool_choice'] != null ? AssistantsApiToolChoiceOption.fromJson(json['tool_choice']) : null,
-    parallelToolCalls: json['parallel_tool_calls'] as bool?,
-    responseFormat: json['response_format'] != null
-      ? AssistantsApiResponseFormatOption.fromJson(json['response_format'])
-      : null,
-  ), json);
+  factory CreateRunRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateRunRequest(
+            assistantId: sdkRequired<String>(
+                json['assistant_id'] as String?, 'assistant_id'),
+            model: json['model'] != null
+                ? CreateRunRequestModel.fromJson(json['model'] as String)
+                : null,
+            reasoningEffort: json['reasoning_effort'] != null
+                ? ReasoningEffort.fromJson(json['reasoning_effort'])
+                : null,
+            instructions: json['instructions'] as String?,
+            additionalInstructions: json['additional_instructions'] as String?,
+            additionalMessages: (json['additional_messages'] as List?)
+                ?.map((e) =>
+                    CreateMessageRequest.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            tools: (json['tools'] as List?)
+                ?.map((e) => CreateRunRequestToolsItem.fromJson(e))
+                .toList(),
+            metadata: json['metadata'] == null
+                ? null
+                : json['metadata'] as Map<String, dynamic>,
+            temperature: (json['temperature'] as num?)?.toDouble(),
+            topP: (json['top_p'] as num?)?.toDouble(),
+            stream: json['stream'] as bool?,
+            maxPromptTokens: (json['max_prompt_tokens'] as num?)?.toInt(),
+            maxCompletionTokens:
+                (json['max_completion_tokens'] as num?)?.toInt(),
+            truncationStrategy: json['truncation_strategy'] != null
+                ? TruncationObject.fromJson(
+                    json['truncation_strategy'] as Map<String, dynamic>)
+                : null,
+            toolChoice: json['tool_choice'] != null
+                ? AssistantsApiToolChoiceOption.fromJson(json['tool_choice'])
+                : null,
+            parallelToolCalls: json['parallel_tool_calls'] as bool?,
+            responseFormat: json['response_format'] != null
+                ? AssistantsApiResponseFormatOption.fromJson(
+                    json['response_format'])
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(
-      clear,
-      const {
-        'model',
-        'reasoning_effort',
-        'instructions',
-        'additional_instructions',
-        'additional_messages',
-        'tools',
-        'metadata',
-        'temperature',
-        'top_p',
-        'stream',
-        'max_prompt_tokens',
-        'max_completion_tokens',
-        'response_format',
-      },
-    ),
-    'assistant_id': assistantId,
-    if (model case final value?) 'model': value.toJson(),
-    if (reasoningEffort case final value?) 'reasoning_effort': value.toJson(),
-    if (instructions case final value?) 'instructions': value,
-    if (additionalInstructions case final value?) 'additional_instructions': value,
-    if (additionalMessages case final value?) 'additional_messages': value.map((item) => item.toJson()).toList(),
-    if (tools case final value?) 'tools': value.map((item) => item.toJson()).toList(),
-    if (metadata case final value?) 'metadata': value,
-    if (temperature case final value?) 'temperature': value,
-    if (topP case final value?) 'top_p': value,
-    if (stream case final value?) 'stream': value,
-    if (maxPromptTokens case final value?) 'max_prompt_tokens': value,
-    if (maxCompletionTokens case final value?) 'max_completion_tokens': value,
-    if (truncationStrategy case final value?) 'truncation_strategy': value.toJson(),
-    if (toolChoice case final value?) 'tool_choice': value.toJson(),
-    if (parallelToolCalls case final value?) 'parallel_tool_calls': value,
-    if (responseFormat case final value?) 'response_format': value.toJson(),
-  };
+        ...sdkClearedFields(
+          clear,
+          const {
+            'model',
+            'reasoning_effort',
+            'instructions',
+            'additional_instructions',
+            'additional_messages',
+            'tools',
+            'metadata',
+            'temperature',
+            'top_p',
+            'stream',
+            'max_prompt_tokens',
+            'max_completion_tokens',
+            'response_format',
+          },
+        ),
+        'assistant_id': assistantId,
+        if (model case final value?) 'model': value.toJson(),
+        if (reasoningEffort case final value?)
+          'reasoning_effort': value.toJson(),
+        if (instructions case final value?) 'instructions': value,
+        if (additionalInstructions case final value?)
+          'additional_instructions': value,
+        if (additionalMessages case final value?)
+          'additional_messages': value.map((item) => item.toJson()).toList(),
+        if (tools case final value?)
+          'tools': value.map((item) => item.toJson()).toList(),
+        if (metadata case final value?) 'metadata': value,
+        if (temperature case final value?) 'temperature': value,
+        if (topP case final value?) 'top_p': value,
+        if (stream case final value?) 'stream': value,
+        if (maxPromptTokens case final value?) 'max_prompt_tokens': value,
+        if (maxCompletionTokens case final value?)
+          'max_completion_tokens': value,
+        if (truncationStrategy case final value?)
+          'truncation_strategy': value.toJson(),
+        if (toolChoice case final value?) 'tool_choice': value.toJson(),
+        if (parallelToolCalls case final value?) 'parallel_tool_calls': value,
+        if (responseFormat case final value?) 'response_format': value.toJson(),
+      };
 }
 
 sealed class CreateRunRequestToolsItem extends SdkUnion {
@@ -327,63 +421,78 @@ sealed class CreateRunRequestToolsItem extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = AssistantToolsCode.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return CreateRunRequestToolsItemAssistantCode(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return CreateRunRequestToolsItemAssistantCode(value);
+        }
       } catch (_) {}
       try {
         final value = AssistantToolsFileSearch.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return CreateRunRequestToolsItemAssistantFileSearch(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return CreateRunRequestToolsItemAssistantFileSearch(value);
+        }
       } catch (_) {}
       try {
         final value = AssistantToolsFunction.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return CreateRunRequestToolsItemAssistantFunction(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return CreateRunRequestToolsItemAssistantFunction(value);
+        }
       } catch (_) {}
     }
     try {
-      return CreateRunRequestToolsItemAssistantCode(AssistantToolsCode.fromJson(json as Map<String, dynamic>));
+      return CreateRunRequestToolsItemAssistantCode(
+          AssistantToolsCode.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return CreateRunRequestToolsItemAssistantFileSearch(
-        AssistantToolsFileSearch.fromJson(json as Map<String, dynamic>)
-      );
+          AssistantToolsFileSearch.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return CreateRunRequestToolsItemAssistantFunction(AssistantToolsFunction.fromJson(json as Map<String, dynamic>));
+      return CreateRunRequestToolsItemAssistantFunction(
+          AssistantToolsFunction.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "code_interpreter",
-        "file_search",
-        "function",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "code_interpreter",
+          "file_search",
+          "function",
+        }.contains(json["type"])) {
       return UnknownCreateRunRequestToolsItem(json);
     }
     throw FormatException("No variant matched for CreateRunRequestToolsItem");
   }
 }
 
-final class CreateRunRequestToolsItemAssistantCode extends CreateRunRequestToolsItem {
+final class CreateRunRequestToolsItemAssistantCode
+    extends CreateRunRequestToolsItem {
   final AssistantToolsCode value;
   const CreateRunRequestToolsItemAssistantCode(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateRunRequestToolsItemAssistantFileSearch extends CreateRunRequestToolsItem {
+final class CreateRunRequestToolsItemAssistantFileSearch
+    extends CreateRunRequestToolsItem {
   final AssistantToolsFileSearch value;
   const CreateRunRequestToolsItemAssistantFileSearch(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateRunRequestToolsItemAssistantFunction extends CreateRunRequestToolsItem {
+final class CreateRunRequestToolsItemAssistantFunction
+    extends CreateRunRequestToolsItem {
   final AssistantToolsFunction value;
   const CreateRunRequestToolsItemAssistantFunction(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [CreateRunRequestToolsItem] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownCreateRunRequestToolsItem extends CreateRunRequestToolsItem {
   final Map<String, dynamic> raw;
   const UnknownCreateRunRequestToolsItem(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

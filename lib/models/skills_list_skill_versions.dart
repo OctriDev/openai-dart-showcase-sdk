@@ -8,12 +8,16 @@ part of 'skills.dart';
 class SkillVersionListResource implements SdkJsonModel {
   /// The type of object returned, must be `list`.
   final SkillVersionListResourceObject object;
+
   /// A list of items
   final List<SkillVersionResource> data;
+
   /// Required `string` value serialized in the `first_id` wire field.
   final String? firstId;
+
   /// Required `string` value serialized in the `last_id` wire field.
   final String? lastId;
+
   /// Whether there are more items available.
   final bool hasMore;
 
@@ -39,34 +43,54 @@ class SkillVersionListResource implements SdkJsonModel {
     Object? firstId = sdkOmittedValue,
     Object? lastId = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
-  }) => SkillVersionListResource(
-    object: identical(object, sdkOmittedValue) ? this.object : object as SkillVersionListResourceObject,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<SkillVersionResource>,
-    firstId: identical(firstId, sdkOmittedValue) ? this.firstId : firstId as String?,
-    lastId: identical(lastId, sdkOmittedValue) ? this.lastId : lastId as String?,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool,
-  );
+  }) =>
+      SkillVersionListResource(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as SkillVersionListResourceObject,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<SkillVersionResource>,
+        firstId: identical(firstId, sdkOmittedValue)
+            ? this.firstId
+            : firstId as String?,
+        lastId: identical(lastId, sdkOmittedValue)
+            ? this.lastId
+            : lastId as String?,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool,
+      );
 
-  factory SkillVersionListResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SkillVersionListResource(
-    object: sdkRequired<SkillVersionListResourceObject>(
-      json['object'] != null ? SkillVersionListResourceObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    data: sdkRequired<List<SkillVersionResource>>(
-      (json['data'] as List?)?.map((e) => SkillVersionResource.fromJson(e as Map<String, dynamic>)).toList(),
-      'data',
-    ),
-    firstId: json['first_id'] as String?,
-    lastId: json['last_id'] as String?,
-    hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
-  ), json);
+  factory SkillVersionListResource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SkillVersionListResource(
+            object: sdkRequired<SkillVersionListResourceObject>(
+              json['object'] != null
+                  ? SkillVersionListResourceObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            data: sdkRequired<List<SkillVersionResource>>(
+              (json['data'] as List?)
+                  ?.map((e) =>
+                      SkillVersionResource.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'data',
+            ),
+            firstId: json['first_id'] as String?,
+            lastId: json['last_id'] as String?,
+            hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'data': data.map((item) => item.toJson()).toList(),
-    'first_id': firstId,
-    'last_id': lastId,
-    'has_more': hasMore,
-  };
+        'object': object.toJson(),
+        'data': data.map((item) => item.toJson()).toList(),
+        'first_id': firstId,
+        'last_id': lastId,
+        'has_more': hasMore,
+      };
 }

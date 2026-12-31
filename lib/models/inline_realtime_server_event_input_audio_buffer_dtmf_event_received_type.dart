@@ -8,16 +8,23 @@ part of 'inline.dart';
 enum RealtimeServerEventInputAudioBufferDtmfEventReceivedType {
   inputAudioBufferDtmfEventReceived;
 
-  static RealtimeServerEventInputAudioBufferDtmfEventReceivedType fromJson(String value) {
+  static RealtimeServerEventInputAudioBufferDtmfEventReceivedType fromJson(
+      String value) {
     switch (value) {
-      case 'input_audio_buffer.dtmf_event_received': return RealtimeServerEventInputAudioBufferDtmfEventReceivedType.inputAudioBufferDtmfEventReceived;
-      default: throw ArgumentError('Unknown RealtimeServerEventInputAudioBufferDtmfEventReceivedType: $value');
+      case 'input_audio_buffer.dtmf_event_received':
+        return RealtimeServerEventInputAudioBufferDtmfEventReceivedType
+            .inputAudioBufferDtmfEventReceived;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeServerEventInputAudioBufferDtmfEventReceivedType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeServerEventInputAudioBufferDtmfEventReceivedType.inputAudioBufferDtmfEventReceived: return 'input_audio_buffer.dtmf_event_received';
+      case RealtimeServerEventInputAudioBufferDtmfEventReceivedType
+            .inputAudioBufferDtmfEventReceived:
+        return 'input_audio_buffer.dtmf_event_received';
     }
   }
 
@@ -29,16 +36,23 @@ enum RealtimeServerEventInputAudioBufferDtmfEventReceivedType {
 enum RealtimeServerEventInputAudioBufferSpeechStartedType {
   inputAudioBufferSpeechStarted;
 
-  static RealtimeServerEventInputAudioBufferSpeechStartedType fromJson(String value) {
+  static RealtimeServerEventInputAudioBufferSpeechStartedType fromJson(
+      String value) {
     switch (value) {
-      case 'input_audio_buffer.speech_started': return RealtimeServerEventInputAudioBufferSpeechStartedType.inputAudioBufferSpeechStarted;
-      default: throw ArgumentError('Unknown RealtimeServerEventInputAudioBufferSpeechStartedType: $value');
+      case 'input_audio_buffer.speech_started':
+        return RealtimeServerEventInputAudioBufferSpeechStartedType
+            .inputAudioBufferSpeechStarted;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeServerEventInputAudioBufferSpeechStartedType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeServerEventInputAudioBufferSpeechStartedType.inputAudioBufferSpeechStarted: return 'input_audio_buffer.speech_started';
+      case RealtimeServerEventInputAudioBufferSpeechStartedType
+            .inputAudioBufferSpeechStarted:
+        return 'input_audio_buffer.speech_started';
     }
   }
 
@@ -50,16 +64,23 @@ enum RealtimeServerEventInputAudioBufferSpeechStartedType {
 enum RealtimeServerEventInputAudioBufferSpeechStoppedType {
   inputAudioBufferSpeechStopped;
 
-  static RealtimeServerEventInputAudioBufferSpeechStoppedType fromJson(String value) {
+  static RealtimeServerEventInputAudioBufferSpeechStoppedType fromJson(
+      String value) {
     switch (value) {
-      case 'input_audio_buffer.speech_stopped': return RealtimeServerEventInputAudioBufferSpeechStoppedType.inputAudioBufferSpeechStopped;
-      default: throw ArgumentError('Unknown RealtimeServerEventInputAudioBufferSpeechStoppedType: $value');
+      case 'input_audio_buffer.speech_stopped':
+        return RealtimeServerEventInputAudioBufferSpeechStoppedType
+            .inputAudioBufferSpeechStopped;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeServerEventInputAudioBufferSpeechStoppedType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeServerEventInputAudioBufferSpeechStoppedType.inputAudioBufferSpeechStopped: return 'input_audio_buffer.speech_stopped';
+      case RealtimeServerEventInputAudioBufferSpeechStoppedType
+            .inputAudioBufferSpeechStopped:
+        return 'input_audio_buffer.speech_stopped';
     }
   }
 
@@ -71,16 +92,23 @@ enum RealtimeServerEventInputAudioBufferSpeechStoppedType {
 enum RealtimeServerEventInputAudioBufferTimeoutTriggeredType {
   inputAudioBufferTimeoutTriggered;
 
-  static RealtimeServerEventInputAudioBufferTimeoutTriggeredType fromJson(String value) {
+  static RealtimeServerEventInputAudioBufferTimeoutTriggeredType fromJson(
+      String value) {
     switch (value) {
-      case 'input_audio_buffer.timeout_triggered': return RealtimeServerEventInputAudioBufferTimeoutTriggeredType.inputAudioBufferTimeoutTriggered;
-      default: throw ArgumentError('Unknown RealtimeServerEventInputAudioBufferTimeoutTriggeredType: $value');
+      case 'input_audio_buffer.timeout_triggered':
+        return RealtimeServerEventInputAudioBufferTimeoutTriggeredType
+            .inputAudioBufferTimeoutTriggered;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeServerEventInputAudioBufferTimeoutTriggeredType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeServerEventInputAudioBufferTimeoutTriggeredType.inputAudioBufferTimeoutTriggered: return 'input_audio_buffer.timeout_triggered';
+      case RealtimeServerEventInputAudioBufferTimeoutTriggeredType
+            .inputAudioBufferTimeoutTriggered:
+        return 'input_audio_buffer.timeout_triggered';
     }
   }
 
@@ -94,14 +122,19 @@ enum RealtimeServerEventMCPListToolsCompletedType {
 
   static RealtimeServerEventMCPListToolsCompletedType fromJson(String value) {
     switch (value) {
-      case 'mcp_list_tools.completed': return RealtimeServerEventMCPListToolsCompletedType.mcpListToolsCompleted;
-      default: throw ArgumentError('Unknown RealtimeServerEventMCPListToolsCompletedType: $value');
+      case 'mcp_list_tools.completed':
+        return RealtimeServerEventMCPListToolsCompletedType
+            .mcpListToolsCompleted;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeServerEventMCPListToolsCompletedType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeServerEventMCPListToolsCompletedType.mcpListToolsCompleted: return 'mcp_list_tools.completed';
+      case RealtimeServerEventMCPListToolsCompletedType.mcpListToolsCompleted:
+        return 'mcp_list_tools.completed';
     }
   }
 
@@ -115,14 +148,18 @@ enum RealtimeServerEventMCPListToolsFailedType {
 
   static RealtimeServerEventMCPListToolsFailedType fromJson(String value) {
     switch (value) {
-      case 'mcp_list_tools.failed': return RealtimeServerEventMCPListToolsFailedType.mcpListToolsFailed;
-      default: throw ArgumentError('Unknown RealtimeServerEventMCPListToolsFailedType: $value');
+      case 'mcp_list_tools.failed':
+        return RealtimeServerEventMCPListToolsFailedType.mcpListToolsFailed;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeServerEventMCPListToolsFailedType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeServerEventMCPListToolsFailedType.mcpListToolsFailed: return 'mcp_list_tools.failed';
+      case RealtimeServerEventMCPListToolsFailedType.mcpListToolsFailed:
+        return 'mcp_list_tools.failed';
     }
   }
 
@@ -136,14 +173,19 @@ enum RealtimeServerEventMCPListToolsInProgressType {
 
   static RealtimeServerEventMCPListToolsInProgressType fromJson(String value) {
     switch (value) {
-      case 'mcp_list_tools.in_progress': return RealtimeServerEventMCPListToolsInProgressType.mcpListToolsInProgress;
-      default: throw ArgumentError('Unknown RealtimeServerEventMCPListToolsInProgressType: $value');
+      case 'mcp_list_tools.in_progress':
+        return RealtimeServerEventMCPListToolsInProgressType
+            .mcpListToolsInProgress;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeServerEventMCPListToolsInProgressType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeServerEventMCPListToolsInProgressType.mcpListToolsInProgress: return 'mcp_list_tools.in_progress';
+      case RealtimeServerEventMCPListToolsInProgressType.mcpListToolsInProgress:
+        return 'mcp_list_tools.in_progress';
     }
   }
 
@@ -155,16 +197,23 @@ enum RealtimeServerEventMCPListToolsInProgressType {
 enum RealtimeServerEventOutputAudioBufferClearedType {
   outputAudioBufferCleared;
 
-  static RealtimeServerEventOutputAudioBufferClearedType fromJson(String value) {
+  static RealtimeServerEventOutputAudioBufferClearedType fromJson(
+      String value) {
     switch (value) {
-      case 'output_audio_buffer.cleared': return RealtimeServerEventOutputAudioBufferClearedType.outputAudioBufferCleared;
-      default: throw ArgumentError('Unknown RealtimeServerEventOutputAudioBufferClearedType: $value');
+      case 'output_audio_buffer.cleared':
+        return RealtimeServerEventOutputAudioBufferClearedType
+            .outputAudioBufferCleared;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeServerEventOutputAudioBufferClearedType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeServerEventOutputAudioBufferClearedType.outputAudioBufferCleared: return 'output_audio_buffer.cleared';
+      case RealtimeServerEventOutputAudioBufferClearedType
+            .outputAudioBufferCleared:
+        return 'output_audio_buffer.cleared';
     }
   }
 
@@ -176,16 +225,23 @@ enum RealtimeServerEventOutputAudioBufferClearedType {
 enum RealtimeServerEventOutputAudioBufferStartedType {
   outputAudioBufferStarted;
 
-  static RealtimeServerEventOutputAudioBufferStartedType fromJson(String value) {
+  static RealtimeServerEventOutputAudioBufferStartedType fromJson(
+      String value) {
     switch (value) {
-      case 'output_audio_buffer.started': return RealtimeServerEventOutputAudioBufferStartedType.outputAudioBufferStarted;
-      default: throw ArgumentError('Unknown RealtimeServerEventOutputAudioBufferStartedType: $value');
+      case 'output_audio_buffer.started':
+        return RealtimeServerEventOutputAudioBufferStartedType
+            .outputAudioBufferStarted;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeServerEventOutputAudioBufferStartedType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeServerEventOutputAudioBufferStartedType.outputAudioBufferStarted: return 'output_audio_buffer.started';
+      case RealtimeServerEventOutputAudioBufferStartedType
+            .outputAudioBufferStarted:
+        return 'output_audio_buffer.started';
     }
   }
 
@@ -197,16 +253,23 @@ enum RealtimeServerEventOutputAudioBufferStartedType {
 enum RealtimeServerEventOutputAudioBufferStoppedType {
   outputAudioBufferStopped;
 
-  static RealtimeServerEventOutputAudioBufferStoppedType fromJson(String value) {
+  static RealtimeServerEventOutputAudioBufferStoppedType fromJson(
+      String value) {
     switch (value) {
-      case 'output_audio_buffer.stopped': return RealtimeServerEventOutputAudioBufferStoppedType.outputAudioBufferStopped;
-      default: throw ArgumentError('Unknown RealtimeServerEventOutputAudioBufferStoppedType: $value');
+      case 'output_audio_buffer.stopped':
+        return RealtimeServerEventOutputAudioBufferStoppedType
+            .outputAudioBufferStopped;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeServerEventOutputAudioBufferStoppedType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeServerEventOutputAudioBufferStoppedType.outputAudioBufferStopped: return 'output_audio_buffer.stopped';
+      case RealtimeServerEventOutputAudioBufferStoppedType
+            .outputAudioBufferStopped:
+        return 'output_audio_buffer.stopped';
     }
   }
 
@@ -216,27 +279,31 @@ enum RealtimeServerEventOutputAudioBufferStoppedType {
 
 /// The name of the rate limit (`requests`, `tokens`).
 final class RealtimeServerEventRateLimitsUpdatedRateLimitsItemName {
-
   final String value;
 
   const RealtimeServerEventRateLimitsUpdatedRateLimitsItemName._(this.value);
 
-  factory RealtimeServerEventRateLimitsUpdatedRateLimitsItemName.fromJson(String value) =>
-    RealtimeServerEventRateLimitsUpdatedRateLimitsItemName._(value);
+  factory RealtimeServerEventRateLimitsUpdatedRateLimitsItemName.fromJson(
+          String value) =>
+      RealtimeServerEventRateLimitsUpdatedRateLimitsItemName._(value);
 
-  static const requests = RealtimeServerEventRateLimitsUpdatedRateLimitsItemName._('requests');
-  static const tokens = RealtimeServerEventRateLimitsUpdatedRateLimitsItemName._('tokens');
+  static const requests =
+      RealtimeServerEventRateLimitsUpdatedRateLimitsItemName._('requests');
+  static const tokens =
+      RealtimeServerEventRateLimitsUpdatedRateLimitsItemName._('tokens');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is RealtimeServerEventRateLimitsUpdatedRateLimitsItemName && other.value == value;
+      other is RealtimeServerEventRateLimitsUpdatedRateLimitsItemName &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The event type, must be `rate_limits.updated`.
@@ -245,14 +312,18 @@ enum RealtimeServerEventRateLimitsUpdatedType {
 
   static RealtimeServerEventRateLimitsUpdatedType fromJson(String value) {
     switch (value) {
-      case 'rate_limits.updated': return RealtimeServerEventRateLimitsUpdatedType.rateLimitsUpdated;
-      default: throw ArgumentError('Unknown RealtimeServerEventRateLimitsUpdatedType: $value');
+      case 'rate_limits.updated':
+        return RealtimeServerEventRateLimitsUpdatedType.rateLimitsUpdated;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeServerEventRateLimitsUpdatedType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeServerEventRateLimitsUpdatedType.rateLimitsUpdated: return 'rate_limits.updated';
+      case RealtimeServerEventRateLimitsUpdatedType.rateLimitsUpdated:
+        return 'rate_limits.updated';
     }
   }
 
@@ -266,14 +337,19 @@ enum RealtimeServerEventResponseAudioDeltaType {
 
   static RealtimeServerEventResponseAudioDeltaType fromJson(String value) {
     switch (value) {
-      case 'response.output_audio.delta': return RealtimeServerEventResponseAudioDeltaType.responseOutputAudioDelta;
-      default: throw ArgumentError('Unknown RealtimeServerEventResponseAudioDeltaType: $value');
+      case 'response.output_audio.delta':
+        return RealtimeServerEventResponseAudioDeltaType
+            .responseOutputAudioDelta;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeServerEventResponseAudioDeltaType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeServerEventResponseAudioDeltaType.responseOutputAudioDelta: return 'response.output_audio.delta';
+      case RealtimeServerEventResponseAudioDeltaType.responseOutputAudioDelta:
+        return 'response.output_audio.delta';
     }
   }
 

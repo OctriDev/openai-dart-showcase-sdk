@@ -7,7 +7,10 @@ part of 'shared_reasoning.dart';
 sealed class ReasoningEffort extends SdkUnion {
   const ReasoningEffort();
   factory ReasoningEffort.fromJson(Object? json) {
-    try { return ReasoningEffortPresetModel(ReasoningEffortPreset.fromJson(json as String)); } catch (_) {}
+    try {
+      return ReasoningEffortPresetModel(
+          ReasoningEffortPreset.fromJson(json as String));
+    } catch (_) {}
     throw FormatException("No variant matched for ReasoningEffort");
   }
 }
@@ -15,7 +18,8 @@ sealed class ReasoningEffort extends SdkUnion {
 final class ReasoningEffortPresetModel extends ReasoningEffort {
   final ReasoningEffortPreset value;
   const ReasoningEffortPresetModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A description of the chain of thought used by a reasoning model while generating
@@ -25,17 +29,23 @@ final class ReasoningEffortPresetModel extends ReasoningEffort {
 class ReasoningItem implements SdkJsonModel {
   /// The type of the object. Always `reasoning`.
   final ReasoningItemType type;
+
   /// The unique identifier of the reasoning content.
   final String id;
+
   /// Optional `string` value serialized in the `encrypted_content` wire field.
   final String? encryptedContent;
+
   /// Reasoning summary content.
   final List<SummaryTextContent> summary;
+
   /// Reasoning text content.
   final List<ReasoningTextContent>? content;
+
   /// The status of the item. One of `in_progress`, `completed`, or
   /// `incomplete`. Populated when items are returned via API.
   final ReasoningItemStatus? status;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -65,76 +75,110 @@ class ReasoningItem implements SdkJsonModel {
     Object? summary = sdkOmittedValue,
     Object? content = sdkOmittedValue,
     Object? status = sdkOmittedValue,
-  }) => ReasoningItem(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ReasoningItemType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    encryptedContent: identical(
-      encryptedContent,
-      sdkOmittedValue,
-    ) ? this.encryptedContent : encryptedContent as String?,
-    summary: identical(summary, sdkOmittedValue) ? this.summary : summary as List<SummaryTextContent>,
-    content: identical(content, sdkOmittedValue) ? this.content : content as List<ReasoningTextContent>?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as ReasoningItemStatus?,
-    clear: clear,
-  );
+  }) =>
+      ReasoningItem(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ReasoningItemType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        encryptedContent: identical(
+          encryptedContent,
+          sdkOmittedValue,
+        )
+            ? this.encryptedContent
+            : encryptedContent as String?,
+        summary: identical(summary, sdkOmittedValue)
+            ? this.summary
+            : summary as List<SummaryTextContent>,
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as List<ReasoningTextContent>?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as ReasoningItemStatus?,
+        clear: clear,
+      );
 
-  factory ReasoningItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ReasoningItem(
-    type: sdkRequired<ReasoningItemType>(
-      json['type'] != null ? ReasoningItemType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    encryptedContent: json['encrypted_content'] as String?,
-    summary: sdkRequired<List<SummaryTextContent>>(
-      (json['summary'] as List?)?.map((e) => SummaryTextContent.fromJson(e as Map<String, dynamic>)).toList(),
-      'summary',
-    ),
-    content: (json['content'] as List?)?.map((e) => ReasoningTextContent.fromJson(e as Map<String, dynamic>)).toList(),
-    status: json['status'] != null ? ReasoningItemStatus.fromJson(json['status'] as String) : null,
-  ), json);
+  factory ReasoningItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ReasoningItem(
+        type: sdkRequired<ReasoningItemType>(
+          json['type'] != null
+              ? ReasoningItemType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        encryptedContent: json['encrypted_content'] as String?,
+        summary: sdkRequired<List<SummaryTextContent>>(
+          (json['summary'] as List?)
+              ?.map(
+                  (e) => SummaryTextContent.fromJson(e as Map<String, dynamic>))
+              .toList(),
+          'summary',
+        ),
+        content: (json['content'] as List?)
+            ?.map(
+                (e) => ReasoningTextContent.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        status: json['status'] != null
+            ? ReasoningItemStatus.fromJson(json['status'] as String)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'encrypted_content'}),
-    'type': type.toJson(),
-    'id': id,
-    if (encryptedContent case final value?) 'encrypted_content': value,
-    'summary': summary.map((item) => item.toJson()).toList(),
-    if (content case final value?) 'content': value.map((item) => item.toJson()).toList(),
-    if (status case final value?) 'status': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'encrypted_content'}),
+        'type': type.toJson(),
+        'id': id,
+        if (encryptedContent case final value?) 'encrypted_content': value,
+        'summary': summary.map((item) => item.toJson()).toList(),
+        if (content case final value?)
+          'content': value.map((item) => item.toJson()).toList(),
+        if (status case final value?) 'status': value.toJson(),
+      };
 }
 
 /// Reasoning text from the model.
 class ReasoningTextContent implements SdkJsonModel {
   /// The type of the reasoning text. Always `reasoning_text`.
   final ReasoningTextContentType type;
+
   /// The reasoning text from the model.
   final String text;
 
   const ReasoningTextContent({required this.type, required this.text});
 
-  ReasoningTextContent Function({ReasoningTextContentType type, String text}) get copyWith => _copyWith;
+  ReasoningTextContent Function({ReasoningTextContentType type, String text})
+      get copyWith => _copyWith;
 
   ReasoningTextContent _copyWith({
     Object? type = sdkOmittedValue,
     Object? text = sdkOmittedValue,
-  }) => ReasoningTextContent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ReasoningTextContentType,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String,
-  );
+  }) =>
+      ReasoningTextContent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ReasoningTextContentType,
+        text: identical(text, sdkOmittedValue) ? this.text : text as String,
+      );
 
-  factory ReasoningTextContent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ReasoningTextContent(
-    type: sdkRequired<ReasoningTextContentType>(
-      json['type'] != null ? ReasoningTextContentType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    text: sdkRequired<String>(json['text'] as String?, 'text'),
-  ), json);
+  factory ReasoningTextContent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReasoningTextContent(
+            type: sdkRequired<ReasoningTextContentType>(
+              json['type'] != null
+                  ? ReasoningTextContentType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            text: sdkRequired<String>(json['text'] as String?, 'text'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'text': text,
-  };
+        'type': type.toJson(),
+        'text': text,
+      };
 }

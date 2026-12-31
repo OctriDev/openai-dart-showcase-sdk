@@ -3,7 +3,8 @@
 
 import 'package:octridev_openai/octridev_openai.dart';
 import 'package:octridev_openai/methods/projects.dart' as projects_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -11,13 +12,17 @@ void main() {
   groupMethodTests('projects', (config) {
     test('archiveProject', () async {
       final example = MethodExample('archiveProject');
-      final actual = await projects_methods.archiveProject(config, projectId: 'project-1');
+      final actual =
+          await projects_methods.archiveProject(config, projectId: 'project-1');
       example.expectAnswer(actual);
     });
 
     test('archiveProject answers 400 with its declared error body', () async {
       final example = MethodExample('archiveProject', '400');
-      await example.expectError(400, () => projects_methods.archiveProject(config, projectId: 'project-1'));
+      await example.expectError(
+          400,
+          () =>
+              projects_methods.archiveProject(config, projectId: 'project-1'));
     });
 
     test('createProject', () async {
@@ -58,7 +63,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('createProjectServiceAccount answers 400 with its declared error body', () async {
+    test('createProjectServiceAccount answers 400 with its declared error body',
+        () async {
       final example = MethodExample('createProjectServiceAccount', '400');
       await example.expectError(
         400,
@@ -85,8 +91,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('createProjectsServiceAccountApiKey answers 400 with its declared error body', () async {
-      final example = MethodExample('createProjectsServiceAccountApiKey', '400');
+    test(
+        'createProjectsServiceAccountApiKey answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('createProjectsServiceAccountApiKey', '400');
       await example.expectError(
         400,
         () => projects_methods.createProjectsServiceAccountApiKey(
@@ -112,7 +121,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('createProjectUser answers 400 with its declared error body', () async {
+    test('createProjectUser answers 400 with its declared error body',
+        () async {
       final example = MethodExample('createProjectUser', '400');
       await example.expectError(
         400,
@@ -128,29 +138,36 @@ void main() {
 
     test('deleteProjectApiKey', () async {
       final example = MethodExample('deleteProjectApiKey');
-      final actual = await projects_methods.deleteProjectApiKey(config, projectId: 'project-1', apiKeyId: 'api_key-1');
+      final actual = await projects_methods.deleteProjectApiKey(config,
+          projectId: 'project-1', apiKeyId: 'api_key-1');
       example.expectAnswer(actual);
     });
 
-    test('deleteProjectApiKey answers 400 with its declared error body', () async {
+    test('deleteProjectApiKey answers 400 with its declared error body',
+        () async {
       final example = MethodExample('deleteProjectApiKey', '400');
       await example.expectError(
         400,
-        () => projects_methods.deleteProjectApiKey(config, projectId: 'project-1', apiKeyId: 'api_key-1'),
+        () => projects_methods.deleteProjectApiKey(config,
+            projectId: 'project-1', apiKeyId: 'api_key-1'),
       );
     });
 
     test('deleteProjectModelPermissions', () async {
       final example = MethodExample('deleteProjectModelPermissions');
-      final actual = await projects_methods.deleteProjectModelPermissions(config, projectId: 'project-1');
+      final actual = await projects_methods
+          .deleteProjectModelPermissions(config, projectId: 'project-1');
       example.expectAnswer(actual);
     });
 
-    test('deleteProjectModelPermissions answers 400 with its declared error body', () async {
+    test(
+        'deleteProjectModelPermissions answers 400 with its declared error body',
+        () async {
       final example = MethodExample('deleteProjectModelPermissions', '400');
       await example.expectError(
         400,
-        () => projects_methods.deleteProjectModelPermissions(config, projectId: 'project-1'),
+        () => projects_methods.deleteProjectModelPermissions(config,
+            projectId: 'project-1'),
       );
     });
 
@@ -164,7 +181,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('deleteProjectServiceAccount answers 400 with its declared error body', () async {
+    test('deleteProjectServiceAccount answers 400 with its declared error body',
+        () async {
       final example = MethodExample('deleteProjectServiceAccount', '400');
       await example.expectError(
         400,
@@ -178,15 +196,18 @@ void main() {
 
     test('deleteProjectUser', () async {
       final example = MethodExample('deleteProjectUser');
-      final actual = await projects_methods.deleteProjectUser(config, projectId: 'project-1', userId: 'user-1');
+      final actual = await projects_methods.deleteProjectUser(config,
+          projectId: 'project-1', userId: 'user-1');
       example.expectAnswer(actual);
     });
 
-    test('deleteProjectUser answers 400 with its declared error body', () async {
+    test('deleteProjectUser answers 400 with its declared error body',
+        () async {
       final example = MethodExample('deleteProjectUser', '400');
       await example.expectError(
         400,
-        () => projects_methods.deleteProjectUser(config, projectId: 'project-1', userId: 'user-1'),
+        () => projects_methods.deleteProjectUser(config,
+            projectId: 'project-1', userId: 'user-1'),
       );
     });
 
@@ -197,12 +218,14 @@ void main() {
         projectId: 'project-1',
         limit: 20,
         after: 'after',
-        ownerProjectAccess: ListProjectApiKeysOwnerProjectAccess.fromJson('active'),
+        ownerProjectAccess:
+            ListProjectApiKeysOwnerProjectAccess.fromJson('active'),
       );
       example.expectAnswer(actual);
     });
 
-    test('listProjectApiKeys answers 400 with its declared error body', () async {
+    test('listProjectApiKeys answers 400 with its declared error body',
+        () async {
       final example = MethodExample('listProjectApiKeys', '400');
       await example.expectError(
         400,
@@ -211,7 +234,8 @@ void main() {
           projectId: 'project-1',
           limit: 20,
           after: 'after',
-          ownerProjectAccess: ListProjectApiKeysOwnerProjectAccess.fromJson('active'),
+          ownerProjectAccess:
+              ListProjectApiKeysOwnerProjectAccess.fromJson('active'),
         ),
       );
     });
@@ -228,7 +252,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listProjectRateLimits answers 400 with its declared error body', () async {
+    test('listProjectRateLimits answers 400 with its declared error body',
+        () async {
       final example = MethodExample('listProjectRateLimits', '400');
       await example.expectError(
         400,
@@ -244,7 +269,8 @@ void main() {
 
     test('listProjects', () async {
       final example = MethodExample('listProjects');
-      final actual = await projects_methods.listProjects(config, limit: 20, after: 'after', includeArchived: false);
+      final actual = await projects_methods.listProjects(config,
+          limit: 20, after: 'after', includeArchived: false);
       example.expectAnswer(actual);
     });
 
@@ -252,7 +278,8 @@ void main() {
       final example = MethodExample('listProjects', '400');
       await example.expectError(
         400,
-        () => projects_methods.listProjects(config, limit: 20, after: 'after', includeArchived: false),
+        () => projects_methods.listProjects(config,
+            limit: 20, after: 'after', includeArchived: false),
       );
     });
 
@@ -267,17 +294,20 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listProjectServiceAccounts answers 400 with its declared error body', () async {
+    test('listProjectServiceAccounts answers 400 with its declared error body',
+        () async {
       final example = MethodExample('listProjectServiceAccounts', '400');
       await example.expectError(
         400,
-        () => projects_methods.listProjectServiceAccounts(config, projectId: 'project-1', limit: 20, after: 'after'),
+        () => projects_methods.listProjectServiceAccounts(config,
+            projectId: 'project-1', limit: 20, after: 'after'),
       );
     });
 
     test('listProjectUsers', () async {
       final example = MethodExample('listProjectUsers');
-      final actual = await projects_methods.listProjectUsers(config, projectId: 'project-1', limit: 20, after: 'after');
+      final actual = await projects_methods.listProjectUsers(config,
+          projectId: 'project-1', limit: 20, after: 'after');
       example.expectAnswer(actual);
     });
 
@@ -285,7 +315,8 @@ void main() {
       final example = MethodExample('listProjectUsers', '400');
       await example.expectError(
         400,
-        () => projects_methods.listProjectUsers(config, projectId: 'project-1', limit: 20, after: 'after'),
+        () => projects_methods.listProjectUsers(config,
+            projectId: 'project-1', limit: 20, after: 'after'),
       );
     });
 
@@ -326,23 +357,29 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('modifyProjectUser answers 400 with its declared error body', () async {
+    test('modifyProjectUser answers 400 with its declared error body',
+        () async {
       final example = MethodExample('modifyProjectUser', '400');
       await example.expectError(
         400,
-        () => projects_methods.modifyProjectUser(config, projectId: 'project-1', userId: 'user-1', role: 'role'),
+        () => projects_methods.modifyProjectUser(config,
+            projectId: 'project-1', userId: 'user-1', role: 'role'),
       );
     });
 
     test('retrieveProject', () async {
       final example = MethodExample('retrieveProject');
-      final actual = await projects_methods.retrieveProject(config, projectId: 'project-1');
+      final actual = await projects_methods.retrieveProject(config,
+          projectId: 'project-1');
       example.expectAnswer(actual);
     });
 
     test('retrieveProject answers 403 with its declared error body', () async {
       final example = MethodExample('retrieveProject', '403');
-      await example.expectError(403, () => projects_methods.retrieveProject(config, projectId: 'project-1'));
+      await example.expectError(
+          403,
+          () =>
+              projects_methods.retrieveProject(config, projectId: 'project-1'));
     });
 
     test('retrieveProjectApiKey', () async {
@@ -355,25 +392,31 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('retrieveProjectApiKey answers 400 with its declared error body', () async {
+    test('retrieveProjectApiKey answers 400 with its declared error body',
+        () async {
       final example = MethodExample('retrieveProjectApiKey', '400');
       await example.expectError(
         400,
-        () => projects_methods.retrieveProjectApiKey(config, projectId: 'project-1', apiKeyId: 'api_key-1'),
+        () => projects_methods.retrieveProjectApiKey(config,
+            projectId: 'project-1', apiKeyId: 'api_key-1'),
       );
     });
 
     test('retrieveProjectModelPermissions', () async {
       final example = MethodExample('retrieveProjectModelPermissions');
-      final actual = await projects_methods.retrieveProjectModelPermissions(config, projectId: 'project-1');
+      final actual = await projects_methods
+          .retrieveProjectModelPermissions(config, projectId: 'project-1');
       example.expectAnswer(actual);
     });
 
-    test('retrieveProjectModelPermissions answers 400 with its declared error body', () async {
+    test(
+        'retrieveProjectModelPermissions answers 400 with its declared error body',
+        () async {
       final example = MethodExample('retrieveProjectModelPermissions', '400');
       await example.expectError(
         400,
-        () => projects_methods.retrieveProjectModelPermissions(config, projectId: 'project-1'),
+        () => projects_methods.retrieveProjectModelPermissions(config,
+            projectId: 'project-1'),
       );
     });
 
@@ -387,7 +430,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('retrieveProjectServiceAccount answers 400 with its declared error body', () async {
+    test(
+        'retrieveProjectServiceAccount answers 400 with its declared error body',
+        () async {
       final example = MethodExample('retrieveProjectServiceAccount', '400');
       await example.expectError(
         400,
@@ -401,15 +446,18 @@ void main() {
 
     test('retrieveProjectUser', () async {
       final example = MethodExample('retrieveProjectUser');
-      final actual = await projects_methods.retrieveProjectUser(config, projectId: 'project-1', userId: 'user-1');
+      final actual = await projects_methods.retrieveProjectUser(config,
+          projectId: 'project-1', userId: 'user-1');
       example.expectAnswer(actual);
     });
 
-    test('retrieveProjectUser answers 400 with its declared error body', () async {
+    test('retrieveProjectUser answers 400 with its declared error body',
+        () async {
       final example = MethodExample('retrieveProjectUser', '400');
       await example.expectError(
         400,
-        () => projects_methods.retrieveProjectUser(config, projectId: 'project-1', userId: 'user-1'),
+        () => projects_methods.retrieveProjectUser(config,
+            projectId: 'project-1', userId: 'user-1'),
       );
     });
 
@@ -425,7 +473,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('updateProjectApiKey answers 400 with its declared error body', () async {
+    test('updateProjectApiKey answers 400 with its declared error body',
+        () async {
       final example = MethodExample('updateProjectApiKey', '400');
       await example.expectError(
         400,
@@ -450,7 +499,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('updateProjectModelPermissions answers 400 with its declared error body', () async {
+    test(
+        'updateProjectModelPermissions answers 400 with its declared error body',
+        () async {
       final example = MethodExample('updateProjectModelPermissions', '400');
       await example.expectError(
         400,
@@ -479,7 +530,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('updateProjectRateLimits answers 400 with its declared error body', () async {
+    test('updateProjectRateLimits answers 400 with its declared error body',
+        () async {
       final example = MethodExample('updateProjectRateLimits', '400');
       await example.expectError(
         400,
@@ -509,7 +561,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('updateProjectServiceAccount answers 400 with its declared error body', () async {
+    test('updateProjectServiceAccount answers 400 with its declared error body',
+        () async {
       final example = MethodExample('updateProjectServiceAccount', '400');
       await example.expectError(
         400,

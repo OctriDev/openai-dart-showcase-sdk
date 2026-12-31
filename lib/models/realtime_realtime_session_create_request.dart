@@ -10,33 +10,43 @@ class RealtimeSessionCreateRequestClientSecret implements SdkJsonModel {
   /// to the Realtime API. Use this in client-side environments rather than
   /// a standard API token, which should only be used server-side.
   final String value;
+
   /// Timestamp for when the token expires. Currently, all tokens expire
   /// after one minute.
   final int expiresAt;
 
-  const RealtimeSessionCreateRequestClientSecret({required this.value, required this.expiresAt});
+  const RealtimeSessionCreateRequestClientSecret(
+      {required this.value, required this.expiresAt});
 
-  RealtimeSessionCreateRequestClientSecret Function({String value, int expiresAt}) get copyWith => _copyWith;
+  RealtimeSessionCreateRequestClientSecret Function(
+      {String value, int expiresAt}) get copyWith => _copyWith;
 
   RealtimeSessionCreateRequestClientSecret _copyWith({
     Object? value = sdkOmittedValue,
     Object? expiresAt = sdkOmittedValue,
-  }) => RealtimeSessionCreateRequestClientSecret(
-    value: identical(value, sdkOmittedValue) ? this.value : value as String,
-    expiresAt: identical(expiresAt, sdkOmittedValue) ? this.expiresAt : expiresAt as int,
-  );
+  }) =>
+      RealtimeSessionCreateRequestClientSecret(
+        value: identical(value, sdkOmittedValue) ? this.value : value as String,
+        expiresAt: identical(expiresAt, sdkOmittedValue)
+            ? this.expiresAt
+            : expiresAt as int,
+      );
 
-  factory RealtimeSessionCreateRequestClientSecret.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeSessionCreateRequestClientSecret(
-    value: sdkRequired<String>(json['value'] as String?, 'value'),
-    expiresAt: sdkRequired<int>((json['expires_at'] as num?)?.toInt(), 'expires_at'),
-  ), json);
+  factory RealtimeSessionCreateRequestClientSecret.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeSessionCreateRequestClientSecret(
+            value: sdkRequired<String>(json['value'] as String?, 'value'),
+            expiresAt: sdkRequired<int>(
+                (json['expires_at'] as num?)?.toInt(), 'expires_at'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'value': value,
-    'expires_at': expiresAt,
-  };
+        'value': value,
+        'expires_at': expiresAt,
+      };
 }
 
 /// Configuration for input audio transcription, defaults to off and can be
@@ -44,29 +54,35 @@ class RealtimeSessionCreateRequestClientSecret implements SdkJsonModel {
 /// to the model, since the model consumes audio directly. Transcription runs
 /// asynchronously and should be treated as rough guidance
 /// rather than the representation understood by the model.
-class RealtimeSessionCreateRequestInputAudioTranscription implements SdkJsonModel {
+class RealtimeSessionCreateRequestInputAudioTranscription
+    implements SdkJsonModel {
   /// The model to use for transcription.
   final String? model;
 
   const RealtimeSessionCreateRequestInputAudioTranscription({this.model});
 
-  RealtimeSessionCreateRequestInputAudioTranscription Function({String? model}) get copyWith => _copyWith;
+  RealtimeSessionCreateRequestInputAudioTranscription Function({String? model})
+      get copyWith => _copyWith;
 
   RealtimeSessionCreateRequestInputAudioTranscription _copyWith(
-    {Object? model = sdkOmittedValue}
-  ) => RealtimeSessionCreateRequestInputAudioTranscription(
-    model: identical(model, sdkOmittedValue) ? this.model : model as String?,
-  );
+          {Object? model = sdkOmittedValue}) =>
+      RealtimeSessionCreateRequestInputAudioTranscription(
+        model:
+            identical(model, sdkOmittedValue) ? this.model : model as String?,
+      );
 
-  factory RealtimeSessionCreateRequestInputAudioTranscription.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeSessionCreateRequestInputAudioTranscription(
-    model: json['model'] as String?,
-  ), json);
+  factory RealtimeSessionCreateRequestInputAudioTranscription.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeSessionCreateRequestInputAudioTranscription(
+            model: json['model'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (model case final value?) 'model': value,
-  };
+        if (model case final value?) 'model': value,
+      };
 }
 
 /// Configuration for turn detection. Can be set to `null` to turn off. Server
@@ -75,13 +91,16 @@ class RealtimeSessionCreateRequestInputAudioTranscription implements SdkJsonMode
 class RealtimeSessionCreateRequestTurnDetection implements SdkJsonModel {
   /// Type of turn detection, only `server_vad` is currently supported.
   final String? type;
+
   /// Activation threshold for VAD (0.0 to 1.0), this defaults to 0.5. A
   /// higher threshold will require louder audio to activate the model, and
   /// thus might perform better in noisy environments.
   final double? threshold;
+
   /// Amount of audio to include before the VAD detected speech (in
   /// milliseconds). Defaults to 300ms.
   final int? prefixPaddingMs;
+
   /// Duration of silence to detect speech stop (in milliseconds). Defaults
   /// to 500ms. With shorter values the model will respond more quickly,
   /// but may jump in on short pauses from the user.
@@ -106,47 +125,61 @@ class RealtimeSessionCreateRequestTurnDetection implements SdkJsonModel {
     Object? threshold = sdkOmittedValue,
     Object? prefixPaddingMs = sdkOmittedValue,
     Object? silenceDurationMs = sdkOmittedValue,
-  }) => RealtimeSessionCreateRequestTurnDetection(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    threshold: identical(threshold, sdkOmittedValue) ? this.threshold : threshold as double?,
-    prefixPaddingMs: identical(prefixPaddingMs, sdkOmittedValue) ? this.prefixPaddingMs : prefixPaddingMs as int?,
-    silenceDurationMs: identical(
-      silenceDurationMs,
-      sdkOmittedValue,
-    ) ? this.silenceDurationMs : silenceDurationMs as int?,
-  );
+  }) =>
+      RealtimeSessionCreateRequestTurnDetection(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        threshold: identical(threshold, sdkOmittedValue)
+            ? this.threshold
+            : threshold as double?,
+        prefixPaddingMs: identical(prefixPaddingMs, sdkOmittedValue)
+            ? this.prefixPaddingMs
+            : prefixPaddingMs as int?,
+        silenceDurationMs: identical(
+          silenceDurationMs,
+          sdkOmittedValue,
+        )
+            ? this.silenceDurationMs
+            : silenceDurationMs as int?,
+      );
 
-  factory RealtimeSessionCreateRequestTurnDetection.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeSessionCreateRequestTurnDetection(
-    type: json['type'] as String?,
-    threshold: (json['threshold'] as num?)?.toDouble(),
-    prefixPaddingMs: (json['prefix_padding_ms'] as num?)?.toInt(),
-    silenceDurationMs: (json['silence_duration_ms'] as num?)?.toInt(),
-  ), json);
+  factory RealtimeSessionCreateRequestTurnDetection.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeSessionCreateRequestTurnDetection(
+            type: json['type'] as String?,
+            threshold: (json['threshold'] as num?)?.toDouble(),
+            prefixPaddingMs: (json['prefix_padding_ms'] as num?)?.toInt(),
+            silenceDurationMs: (json['silence_duration_ms'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value,
-    if (threshold case final value?) 'threshold': value,
-    if (prefixPaddingMs case final value?) 'prefix_padding_ms': value,
-    if (silenceDurationMs case final value?) 'silence_duration_ms': value,
-  };
+        if (type case final value?) 'type': value,
+        if (threshold case final value?) 'threshold': value,
+        if (prefixPaddingMs case final value?) 'prefix_padding_ms': value,
+        if (silenceDurationMs case final value?) 'silence_duration_ms': value,
+      };
 }
 
 /// Required object value serialized in the `tools[]` wire field.
 class RealtimeSessionCreateRequestToolsItem implements SdkJsonModel {
   /// The type of the tool, i.e. `function`.
   final RealtimeSessionCreateRequestToolsItemType? type;
+
   /// The name of the function.
   final String? name;
+
   /// The description of the function, including guidance on when and how
   /// to call it, and guidance about what to tell the user when calling
   /// (if anything).
   final String? description;
+
   /// Parameters of the function in JSON Schema.
   final Map<String, dynamic>? parameters;
 
-  const RealtimeSessionCreateRequestToolsItem({this.type, this.name, this.description, this.parameters});
+  const RealtimeSessionCreateRequestToolsItem(
+      {this.type, this.name, this.description, this.parameters});
 
   RealtimeSessionCreateRequestToolsItem Function({
     RealtimeSessionCreateRequestToolsItemType? type,
@@ -160,28 +193,43 @@ class RealtimeSessionCreateRequestToolsItem implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? description = sdkOmittedValue,
     Object? parameters = sdkOmittedValue,
-  }) => RealtimeSessionCreateRequestToolsItem(
-    type: identical(type, sdkOmittedValue) ? this.type : type as RealtimeSessionCreateRequestToolsItemType?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    parameters: identical(parameters, sdkOmittedValue) ? this.parameters : parameters as Map<String, dynamic>?,
-  );
+  }) =>
+      RealtimeSessionCreateRequestToolsItem(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RealtimeSessionCreateRequestToolsItemType?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        parameters: identical(parameters, sdkOmittedValue)
+            ? this.parameters
+            : parameters as Map<String, dynamic>?,
+      );
 
-  factory RealtimeSessionCreateRequestToolsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeSessionCreateRequestToolsItem(
-    type: json['type'] != null ? RealtimeSessionCreateRequestToolsItemType.fromJson(json['type'] as String) : null,
-    name: json['name'] as String?,
-    description: json['description'] as String?,
-    parameters: json['parameters'] == null ? null : json['parameters'] as Map<String, dynamic>,
-  ), json);
+  factory RealtimeSessionCreateRequestToolsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeSessionCreateRequestToolsItem(
+            type: json['type'] != null
+                ? RealtimeSessionCreateRequestToolsItemType.fromJson(
+                    json['type'] as String)
+                : null,
+            name: json['name'] as String?,
+            description: json['description'] as String?,
+            parameters: json['parameters'] == null
+                ? null
+                : json['parameters'] as Map<String, dynamic>,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (name case final value?) 'name': value,
-    if (description case final value?) 'description': value,
-    if (parameters case final value?) 'parameters': value,
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (name case final value?) 'name': value,
+        if (description case final value?) 'description': value,
+        if (parameters case final value?) 'parameters': value,
+      };
 }
 
 /// A new Realtime session configuration, with an ephemeral key. Default TTL
@@ -189,9 +237,11 @@ class RealtimeSessionCreateRequestToolsItem implements SdkJsonModel {
 class RealtimeSessionCreateRequest implements SdkJsonModel {
   /// Ephemeral key returned by the API.
   final RealtimeSessionCreateRequestClientSecret clientSecret;
+
   /// The set of modalities the model can respond with. To disable audio,
   /// set this to ["text"].
   final List<RealtimeSessionCreateRequestModalitiesItem>? modalities;
+
   /// The default system instructions (i.e. system message) prepended to model calls. This field allows the client to
   /// guide the model on desired responses. The model can be instructed on response content and format, (e.g. "be
   /// extremely succinct", "act friendly", "here are examples of good responses") and on audio behavior (e.g. "talk
@@ -200,6 +250,7 @@ class RealtimeSessionCreateRequest implements SdkJsonModel {
   /// Note that the server sets default instructions which will be used if this field is not set and are visible in the
   /// `session.created` event at the start of the session.
   final String? instructions;
+
   /// The voice the model uses to respond. Supported built-in voices are
   /// `alloy`, `ash`, `ballad`, `coral`, `echo`, `sage`, `shimmer`, `verse`,
   /// `marin`, and `cedar`. You may also provide a custom voice object with an
@@ -207,41 +258,54 @@ class RealtimeSessionCreateRequest implements SdkJsonModel {
   /// the session once the model has responded with audio at least once.
   /// Custom voices must be created from audio samples.
   final VoiceIdsOrCustomVoice? voice;
+
   /// The format of input audio. Options are `pcm16`, `g711_ulaw`, or `g711_alaw`.
   final String? inputAudioFormat;
+
   /// The format of output audio. Options are `pcm16`, `g711_ulaw`, or `g711_alaw`.
   final String? outputAudioFormat;
+
   /// Configuration for input audio transcription, defaults to off and can be
   /// set to `null` to turn off once on. Input audio transcription is not native
   /// to the model, since the model consumes audio directly. Transcription runs
   /// asynchronously and should be treated as rough guidance
   /// rather than the representation understood by the model.
-  final RealtimeSessionCreateRequestInputAudioTranscription? inputAudioTranscription;
+  final RealtimeSessionCreateRequestInputAudioTranscription?
+      inputAudioTranscription;
+
   /// The speed of the model's spoken response. 1.0 is the default speed. 0.25 is
   /// the minimum speed. 1.5 is the maximum speed. This value can only be changed
   /// in between model turns, not while a response is in progress.
   final double? speed;
+
   /// Configuration options for tracing. Set to null to disable tracing. Once
   /// tracing is enabled for a session, the configuration cannot be modified.
   /// `auto` will create a trace for the session with default values for the
   /// workflow name, group id, and metadata.
   final RealtimeSessionCreateRequestTracing? tracing;
+
   /// Configuration for turn detection. Can be set to `null` to turn off. Server
   /// VAD means that the model will detect the start and end of speech based on
   /// audio volume and respond at the end of user speech.
   final RealtimeSessionCreateRequestTurnDetection? turnDetection;
+
   /// Tools (functions) available to the model.
   final List<RealtimeSessionCreateRequestToolsItem>? tools;
+
   /// How the model chooses tools. Options are `auto`, `none`, `required`, or
   /// specify a function.
   final String? toolChoice;
+
   /// Sampling temperature for the model, limited to [0.6, 1.2]. Defaults to 0.8.
   final double? temperature;
+
   /// Maximum number of output tokens for a single assistant response,
   /// inclusive of tool calls. Provide an integer between 1 and 4096 to
   /// limit output tokens, or `inf` for the maximum available tokens for a
   /// given model. Defaults to `inf`.
-  final RealtimeSessionCreateRequestMaxResponseOutputTokens? maxResponseOutputTokens;
+  final RealtimeSessionCreateRequestMaxResponseOutputTokens?
+      maxResponseOutputTokens;
+
   /// When the number of tokens in a conversation exceeds the model's input token limit, the conversation be truncated,
   /// meaning messages (starting from the oldest) will not be included in the model's context. A 32k context model with
   /// 4,096 max output tokens can only include 28,224 tokens in the context before truncation occurs.
@@ -254,9 +318,11 @@ class RealtimeSessionCreateRequest implements SdkJsonModel {
   /// Truncation can be disabled entirely, which means the server will never truncate but would instead return an error
   /// if the conversation exceeds the model's input token limit.
   final RealtimeTruncation? truncation;
+
   /// Reference to a prompt template and its variables.
   /// [Learn more](https://developers.openai.com/api/docs/guides/text?api-mode=responses#version-prompts-in-code).
   final Prompt? prompt;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -287,14 +353,16 @@ class RealtimeSessionCreateRequest implements SdkJsonModel {
     VoiceIdsOrCustomVoice? voice,
     String? inputAudioFormat,
     String? outputAudioFormat,
-    RealtimeSessionCreateRequestInputAudioTranscription? inputAudioTranscription,
+    RealtimeSessionCreateRequestInputAudioTranscription?
+        inputAudioTranscription,
     double? speed,
     RealtimeSessionCreateRequestTracing? tracing,
     RealtimeSessionCreateRequestTurnDetection? turnDetection,
     List<RealtimeSessionCreateRequestToolsItem>? tools,
     String? toolChoice,
     double? temperature,
-    RealtimeSessionCreateRequestMaxResponseOutputTokens? maxResponseOutputTokens,
+    RealtimeSessionCreateRequestMaxResponseOutputTokens?
+        maxResponseOutputTokens,
     RealtimeTruncation? truncation,
     Prompt? prompt,
   }) get copyWith => _copyWith;
@@ -316,101 +384,155 @@ class RealtimeSessionCreateRequest implements SdkJsonModel {
     Object? maxResponseOutputTokens = sdkOmittedValue,
     Object? truncation = sdkOmittedValue,
     Object? prompt = sdkOmittedValue,
-  }) => RealtimeSessionCreateRequest(
-    clientSecret: identical(
-      clientSecret,
-      sdkOmittedValue,
-    ) ? this.clientSecret : clientSecret as RealtimeSessionCreateRequestClientSecret,
-    modalities: identical(
-      modalities,
-      sdkOmittedValue,
-    ) ? this.modalities : modalities as List<RealtimeSessionCreateRequestModalitiesItem>?,
-    instructions: identical(instructions, sdkOmittedValue) ? this.instructions : instructions as String?,
-    voice: identical(voice, sdkOmittedValue) ? this.voice : voice as VoiceIdsOrCustomVoice?,
-    inputAudioFormat: identical(
-      inputAudioFormat,
-      sdkOmittedValue,
-    ) ? this.inputAudioFormat : inputAudioFormat as String?,
-    outputAudioFormat: identical(
-      outputAudioFormat,
-      sdkOmittedValue,
-    ) ? this.outputAudioFormat : outputAudioFormat as String?,
-    inputAudioTranscription: identical(
-      inputAudioTranscription,
-      sdkOmittedValue,
-    ) ? this.inputAudioTranscription : inputAudioTranscription as RealtimeSessionCreateRequestInputAudioTranscription?,
-    speed: identical(speed, sdkOmittedValue) ? this.speed : speed as double?,
-    tracing: identical(tracing, sdkOmittedValue) ? this.tracing : tracing as RealtimeSessionCreateRequestTracing?,
-    turnDetection: identical(
-      turnDetection,
-      sdkOmittedValue,
-    ) ? this.turnDetection : turnDetection as RealtimeSessionCreateRequestTurnDetection?,
-    tools: identical(tools, sdkOmittedValue) ? this.tools : tools as List<RealtimeSessionCreateRequestToolsItem>?,
-    toolChoice: identical(toolChoice, sdkOmittedValue) ? this.toolChoice : toolChoice as String?,
-    temperature: identical(temperature, sdkOmittedValue) ? this.temperature : temperature as double?,
-    maxResponseOutputTokens: identical(
-      maxResponseOutputTokens,
-      sdkOmittedValue,
-    ) ? this.maxResponseOutputTokens : maxResponseOutputTokens as RealtimeSessionCreateRequestMaxResponseOutputTokens?,
-    truncation: identical(truncation, sdkOmittedValue) ? this.truncation : truncation as RealtimeTruncation?,
-    prompt: identical(prompt, sdkOmittedValue) ? this.prompt : prompt as Prompt?,
-    clear: clear,
-  );
+  }) =>
+      RealtimeSessionCreateRequest(
+        clientSecret: identical(
+          clientSecret,
+          sdkOmittedValue,
+        )
+            ? this.clientSecret
+            : clientSecret as RealtimeSessionCreateRequestClientSecret,
+        modalities: identical(
+          modalities,
+          sdkOmittedValue,
+        )
+            ? this.modalities
+            : modalities as List<RealtimeSessionCreateRequestModalitiesItem>?,
+        instructions: identical(instructions, sdkOmittedValue)
+            ? this.instructions
+            : instructions as String?,
+        voice: identical(voice, sdkOmittedValue)
+            ? this.voice
+            : voice as VoiceIdsOrCustomVoice?,
+        inputAudioFormat: identical(
+          inputAudioFormat,
+          sdkOmittedValue,
+        )
+            ? this.inputAudioFormat
+            : inputAudioFormat as String?,
+        outputAudioFormat: identical(
+          outputAudioFormat,
+          sdkOmittedValue,
+        )
+            ? this.outputAudioFormat
+            : outputAudioFormat as String?,
+        inputAudioTranscription: identical(
+          inputAudioTranscription,
+          sdkOmittedValue,
+        )
+            ? this.inputAudioTranscription
+            : inputAudioTranscription
+                as RealtimeSessionCreateRequestInputAudioTranscription?,
+        speed:
+            identical(speed, sdkOmittedValue) ? this.speed : speed as double?,
+        tracing: identical(tracing, sdkOmittedValue)
+            ? this.tracing
+            : tracing as RealtimeSessionCreateRequestTracing?,
+        turnDetection: identical(
+          turnDetection,
+          sdkOmittedValue,
+        )
+            ? this.turnDetection
+            : turnDetection as RealtimeSessionCreateRequestTurnDetection?,
+        tools: identical(tools, sdkOmittedValue)
+            ? this.tools
+            : tools as List<RealtimeSessionCreateRequestToolsItem>?,
+        toolChoice: identical(toolChoice, sdkOmittedValue)
+            ? this.toolChoice
+            : toolChoice as String?,
+        temperature: identical(temperature, sdkOmittedValue)
+            ? this.temperature
+            : temperature as double?,
+        maxResponseOutputTokens: identical(
+          maxResponseOutputTokens,
+          sdkOmittedValue,
+        )
+            ? this.maxResponseOutputTokens
+            : maxResponseOutputTokens
+                as RealtimeSessionCreateRequestMaxResponseOutputTokens?,
+        truncation: identical(truncation, sdkOmittedValue)
+            ? this.truncation
+            : truncation as RealtimeTruncation?,
+        prompt: identical(prompt, sdkOmittedValue)
+            ? this.prompt
+            : prompt as Prompt?,
+        clear: clear,
+      );
 
   factory RealtimeSessionCreateRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeSessionCreateRequest(
-    clientSecret: sdkRequired<RealtimeSessionCreateRequestClientSecret>(
-      json['client_secret'] != null ? RealtimeSessionCreateRequestClientSecret.fromJson(
-        json['client_secret'] as Map<String, dynamic>
-      ) : null,
-      'client_secret',
-    ),
-    modalities: (json['modalities'] as List?)?.map(
-      (e) => RealtimeSessionCreateRequestModalitiesItem.fromJson(e as String)
-    ).toList(),
-    instructions: json['instructions'] as String?,
-    voice: json['voice'] != null ? VoiceIdsOrCustomVoice.fromJson(json['voice']) : null,
-    inputAudioFormat: json['input_audio_format'] as String?,
-    outputAudioFormat: json['output_audio_format'] as String?,
-    inputAudioTranscription: json['input_audio_transcription'] != null
-      ? RealtimeSessionCreateRequestInputAudioTranscription.fromJson(
-      json['input_audio_transcription'] as Map<String, dynamic>
-    ) : null,
-    speed: (json['speed'] as num?)?.toDouble(),
-    tracing: json['tracing'] != null ? RealtimeSessionCreateRequestTracing.fromJson(json['tracing']) : null,
-    turnDetection: json['turn_detection'] != null ? RealtimeSessionCreateRequestTurnDetection.fromJson(
-      json['turn_detection'] as Map<String, dynamic>
-    ) : null,
-    tools: (json['tools'] as List?)?.map(
-      (e) => RealtimeSessionCreateRequestToolsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    toolChoice: json['tool_choice'] as String?,
-    temperature: (json['temperature'] as num?)?.toDouble(),
-    maxResponseOutputTokens: json['max_response_output_tokens'] != null
-      ? RealtimeSessionCreateRequestMaxResponseOutputTokens.fromJson(json['max_response_output_tokens'])
-      : null,
-    truncation: json['truncation'] != null ? RealtimeTruncation.fromJson(json['truncation']) : null,
-    prompt: json['prompt'] != null ? Prompt.fromJson(json['prompt'] as Map<String, dynamic>) : null,
-  ), json);
+      sdkKeepRawJson(
+          RealtimeSessionCreateRequest(
+            clientSecret: sdkRequired<RealtimeSessionCreateRequestClientSecret>(
+              json['client_secret'] != null
+                  ? RealtimeSessionCreateRequestClientSecret.fromJson(
+                      json['client_secret'] as Map<String, dynamic>)
+                  : null,
+              'client_secret',
+            ),
+            modalities: (json['modalities'] as List?)
+                ?.map((e) =>
+                    RealtimeSessionCreateRequestModalitiesItem.fromJson(
+                        e as String))
+                .toList(),
+            instructions: json['instructions'] as String?,
+            voice: json['voice'] != null
+                ? VoiceIdsOrCustomVoice.fromJson(json['voice'])
+                : null,
+            inputAudioFormat: json['input_audio_format'] as String?,
+            outputAudioFormat: json['output_audio_format'] as String?,
+            inputAudioTranscription: json['input_audio_transcription'] != null
+                ? RealtimeSessionCreateRequestInputAudioTranscription.fromJson(
+                    json['input_audio_transcription'] as Map<String, dynamic>)
+                : null,
+            speed: (json['speed'] as num?)?.toDouble(),
+            tracing: json['tracing'] != null
+                ? RealtimeSessionCreateRequestTracing.fromJson(json['tracing'])
+                : null,
+            turnDetection: json['turn_detection'] != null
+                ? RealtimeSessionCreateRequestTurnDetection.fromJson(
+                    json['turn_detection'] as Map<String, dynamic>)
+                : null,
+            tools: (json['tools'] as List?)
+                ?.map((e) => RealtimeSessionCreateRequestToolsItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            toolChoice: json['tool_choice'] as String?,
+            temperature: (json['temperature'] as num?)?.toDouble(),
+            maxResponseOutputTokens: json['max_response_output_tokens'] != null
+                ? RealtimeSessionCreateRequestMaxResponseOutputTokens.fromJson(
+                    json['max_response_output_tokens'])
+                : null,
+            truncation: json['truncation'] != null
+                ? RealtimeTruncation.fromJson(json['truncation'])
+                : null,
+            prompt: json['prompt'] != null
+                ? Prompt.fromJson(json['prompt'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'prompt'}),
-    'client_secret': clientSecret.toJson(),
-    if (modalities case final value?) 'modalities': value.map((item) => item.toJson()).toList(),
-    if (instructions case final value?) 'instructions': value,
-    if (voice case final value?) 'voice': value.toJson(),
-    if (inputAudioFormat case final value?) 'input_audio_format': value,
-    if (outputAudioFormat case final value?) 'output_audio_format': value,
-    if (inputAudioTranscription case final value?) 'input_audio_transcription': value.toJson(),
-    if (speed case final value?) 'speed': value,
-    if (tracing case final value?) 'tracing': value.toJson(),
-    if (turnDetection case final value?) 'turn_detection': value.toJson(),
-    if (tools case final value?) 'tools': value.map((item) => item.toJson()).toList(),
-    if (toolChoice case final value?) 'tool_choice': value,
-    if (temperature case final value?) 'temperature': value,
-    if (maxResponseOutputTokens case final value?) 'max_response_output_tokens': value.toJson(),
-    if (truncation case final value?) 'truncation': value.toJson(),
-    if (prompt case final value?) 'prompt': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'prompt'}),
+        'client_secret': clientSecret.toJson(),
+        if (modalities case final value?)
+          'modalities': value.map((item) => item.toJson()).toList(),
+        if (instructions case final value?) 'instructions': value,
+        if (voice case final value?) 'voice': value.toJson(),
+        if (inputAudioFormat case final value?) 'input_audio_format': value,
+        if (outputAudioFormat case final value?) 'output_audio_format': value,
+        if (inputAudioTranscription case final value?)
+          'input_audio_transcription': value.toJson(),
+        if (speed case final value?) 'speed': value,
+        if (tracing case final value?) 'tracing': value.toJson(),
+        if (turnDetection case final value?) 'turn_detection': value.toJson(),
+        if (tools case final value?)
+          'tools': value.map((item) => item.toJson()).toList(),
+        if (toolChoice case final value?) 'tool_choice': value,
+        if (temperature case final value?) 'temperature': value,
+        if (maxResponseOutputTokens case final value?)
+          'max_response_output_tokens': value.toJson(),
+        if (truncation case final value?) 'truncation': value.toJson(),
+        if (prompt case final value?) 'prompt': value.toJson(),
+      };
 }

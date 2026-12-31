@@ -8,18 +8,25 @@ part of 'decisions_decision.dart';
 class DecisionInputFunctionCall implements SdkJsonModel {
   /// Optional `string` value serialized in the `id` wire field.
   final String? id;
+
   /// Required `string` value serialized in the `call_id` wire field.
   final String callId;
+
   /// Optional `string` value serialized in the `namespace` wire field.
   final String? namespace;
+
   /// Required `string` value serialized in the `name` wire field.
   final String name;
+
   /// Required `string` value serialized in the `arguments` wire field.
   final String arguments;
+
   /// Optional API value serialized in the `status` wire field.
   final FunctionCallStatusParam? status;
+
   /// Required enumerated value serialized in the `type` wire field.
   final DecisionInputFunctionCallType type;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -52,39 +59,58 @@ class DecisionInputFunctionCall implements SdkJsonModel {
     Object? arguments = sdkOmittedValue,
     Object? status = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => DecisionInputFunctionCall(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    callId: identical(callId, sdkOmittedValue) ? this.callId : callId as String,
-    namespace: identical(namespace, sdkOmittedValue) ? this.namespace : namespace as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    arguments: identical(arguments, sdkOmittedValue) ? this.arguments : arguments as String,
-    status: identical(status, sdkOmittedValue) ? this.status : status as FunctionCallStatusParam?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as DecisionInputFunctionCallType,
-    clear: clear,
-  );
+  }) =>
+      DecisionInputFunctionCall(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        callId:
+            identical(callId, sdkOmittedValue) ? this.callId : callId as String,
+        namespace: identical(namespace, sdkOmittedValue)
+            ? this.namespace
+            : namespace as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        arguments: identical(arguments, sdkOmittedValue)
+            ? this.arguments
+            : arguments as String,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as FunctionCallStatusParam?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as DecisionInputFunctionCallType,
+        clear: clear,
+      );
 
-  factory DecisionInputFunctionCall.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DecisionInputFunctionCall(
-    id: json['id'] as String?,
-    callId: sdkRequired<String>(json['call_id'] as String?, 'call_id'),
-    namespace: json['namespace'] as String?,
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    arguments: sdkRequired<String>(json['arguments'] as String?, 'arguments'),
-    status: json['status'] != null ? FunctionCallStatusParam.fromJson(json['status'] as String) : null,
-    type: sdkRequired<DecisionInputFunctionCallType>(
-      json['type'] != null ? DecisionInputFunctionCallType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory DecisionInputFunctionCall.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DecisionInputFunctionCall(
+            id: json['id'] as String?,
+            callId: sdkRequired<String>(json['call_id'] as String?, 'call_id'),
+            namespace: json['namespace'] as String?,
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            arguments:
+                sdkRequired<String>(json['arguments'] as String?, 'arguments'),
+            status: json['status'] != null
+                ? FunctionCallStatusParam.fromJson(json['status'] as String)
+                : null,
+            type: sdkRequired<DecisionInputFunctionCallType>(
+              json['type'] != null
+                  ? DecisionInputFunctionCallType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'id', 'namespace', 'status'}),
-    if (id case final value?) 'id': value,
-    'call_id': callId,
-    if (namespace case final value?) 'namespace': value,
-    'name': name,
-    'arguments': arguments,
-    if (status case final value?) 'status': value.toJson(),
-    'type': type.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'id', 'namespace', 'status'}),
+        if (id case final value?) 'id': value,
+        'call_id': callId,
+        if (namespace case final value?) 'namespace': value,
+        'name': name,
+        'arguments': arguments,
+        if (status case final value?) 'status': value.toJson(),
+        'type': type.toJson(),
+      };
 }

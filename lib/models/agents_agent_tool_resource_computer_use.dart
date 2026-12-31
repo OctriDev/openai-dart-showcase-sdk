@@ -8,10 +8,12 @@ part of 'agents_agent.dart';
 class AgentToolResourceComputerUse implements SdkJsonModel {
   /// The type of the object. Always `computer_use`.
   final AgentToolResourceComputerUseType type;
+
   /// Whether computer tool outputs include screenshots.
   final bool includeScreenshots;
 
-  const AgentToolResourceComputerUse({required this.type, required this.includeScreenshots});
+  const AgentToolResourceComputerUse(
+      {required this.type, required this.includeScreenshots});
 
   AgentToolResourceComputerUse Function({
     AgentToolResourceComputerUseType type,
@@ -21,26 +23,37 @@ class AgentToolResourceComputerUse implements SdkJsonModel {
   AgentToolResourceComputerUse _copyWith({
     Object? type = sdkOmittedValue,
     Object? includeScreenshots = sdkOmittedValue,
-  }) => AgentToolResourceComputerUse(
-    type: identical(type, sdkOmittedValue) ? this.type : type as AgentToolResourceComputerUseType,
-    includeScreenshots: identical(
-      includeScreenshots,
-      sdkOmittedValue,
-    ) ? this.includeScreenshots : includeScreenshots as bool,
-  );
+  }) =>
+      AgentToolResourceComputerUse(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as AgentToolResourceComputerUseType,
+        includeScreenshots: identical(
+          includeScreenshots,
+          sdkOmittedValue,
+        )
+            ? this.includeScreenshots
+            : includeScreenshots as bool,
+      );
 
   factory AgentToolResourceComputerUse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentToolResourceComputerUse(
-    type: sdkRequired<AgentToolResourceComputerUseType>(
-      json['type'] != null ? AgentToolResourceComputerUseType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    includeScreenshots: sdkRequired<bool>(json['include_screenshots'] as bool?, 'include_screenshots'),
-  ), json);
+      sdkKeepRawJson(
+          AgentToolResourceComputerUse(
+            type: sdkRequired<AgentToolResourceComputerUseType>(
+              json['type'] != null
+                  ? AgentToolResourceComputerUseType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            includeScreenshots: sdkRequired<bool>(
+                json['include_screenshots'] as bool?, 'include_screenshots'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'include_screenshots': includeScreenshots,
-  };
+        'type': type.toJson(),
+        'include_screenshots': includeScreenshots,
+      };
 }

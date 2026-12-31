@@ -7,24 +7,31 @@ part of 'shared_function.dart';
 sealed class FunctionCallOutputItemParamOutput extends SdkUnion {
   const FunctionCallOutputItemParamOutput();
   factory FunctionCallOutputItemParamOutput.fromJson(Object? json) {
-    if (json is String) { return FunctionCallOutputItemParamOutputString(json); }
-    if (json is List) {
-      return FunctionCallOutputItemParamOutputList(
-        json.map((item) => FunctionCallOutputItemParamOutputItem.fromJson(item)).toList()
-      );
+    if (json is String) {
+      return FunctionCallOutputItemParamOutputString(json);
     }
-    throw FormatException("No variant matched for FunctionCallOutputItemParamOutput");
+    if (json is List) {
+      return FunctionCallOutputItemParamOutputList(json
+          .map((item) => FunctionCallOutputItemParamOutputItem.fromJson(item))
+          .toList());
+    }
+    throw FormatException(
+        "No variant matched for FunctionCallOutputItemParamOutput");
   }
 }
 
-final class FunctionCallOutputItemParamOutputString extends FunctionCallOutputItemParamOutput {
+final class FunctionCallOutputItemParamOutputString
+    extends FunctionCallOutputItemParamOutput {
   final String value;
   const FunctionCallOutputItemParamOutputString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class FunctionCallOutputItemParamOutputList extends FunctionCallOutputItemParamOutput {
+final class FunctionCallOutputItemParamOutputList
+    extends FunctionCallOutputItemParamOutput {
   final List<FunctionCallOutputItemParamOutputItem> value;
   const FunctionCallOutputItemParamOutputList(this.value);
-  @override Object? toJson() => value.map((item) => item.toJson()).toList();
+  @override
+  Object? toJson() => value.map((item) => item.toJson()).toList();
 }

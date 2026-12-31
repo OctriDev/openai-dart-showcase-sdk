@@ -8,12 +8,16 @@ part of 'responses_beta_error.dart';
 class BetaError implements SdkJsonModel {
   /// Required `string` value serialized in the `code` wire field.
   final String? code;
+
   /// Required `string` value serialized in the `message` wire field.
   final String message;
+
   /// Required `string` value serialized in the `param` wire field.
   final String? param;
+
   /// Required `string` value serialized in the `type` wire field.
   final String type;
+
   /// Optional object value serialized in the `misalignment` wire field.
   final BetaMisalignmentErrorDetailsResource? misalignment;
 
@@ -39,35 +43,44 @@ class BetaError implements SdkJsonModel {
     Object? param = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? misalignment = sdkOmittedValue,
-  }) => BetaError(
-    code: identical(code, sdkOmittedValue) ? this.code : code as String?,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    param: identical(param, sdkOmittedValue) ? this.param : param as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as String,
-    misalignment: identical(
-      misalignment,
-      sdkOmittedValue,
-    ) ? this.misalignment : misalignment as BetaMisalignmentErrorDetailsResource?,
-  );
+  }) =>
+      BetaError(
+        code: identical(code, sdkOmittedValue) ? this.code : code as String?,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        param:
+            identical(param, sdkOmittedValue) ? this.param : param as String?,
+        type: identical(type, sdkOmittedValue) ? this.type : type as String,
+        misalignment: identical(
+          misalignment,
+          sdkOmittedValue,
+        )
+            ? this.misalignment
+            : misalignment as BetaMisalignmentErrorDetailsResource?,
+      );
 
-  factory BetaError.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaError(
-    code: json['code'] as String?,
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    param: json['param'] as String?,
-    type: sdkRequired<String>(json['type'] as String?, 'type'),
-    misalignment: json['misalignment'] != null ? BetaMisalignmentErrorDetailsResource.fromJson(
-      json['misalignment'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory BetaError.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      BetaError(
+        code: json['code'] as String?,
+        message: sdkRequired<String>(json['message'] as String?, 'message'),
+        param: json['param'] as String?,
+        type: sdkRequired<String>(json['type'] as String?, 'type'),
+        misalignment: json['misalignment'] != null
+            ? BetaMisalignmentErrorDetailsResource.fromJson(
+                json['misalignment'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'code': code,
-    'message': message,
-    'param': param,
-    'type': type,
-    if (misalignment case final value?) 'misalignment': value.toJson(),
-  };
+        'code': code,
+        'message': message,
+        'param': param,
+        'type': type,
+        if (misalignment case final value?) 'misalignment': value.toJson(),
+      };
 }
 
 /// Typed representation of the `BetaErrorResponse` API schema.
@@ -79,19 +92,26 @@ class BetaErrorResponse implements SdkJsonModel {
 
   BetaErrorResponse Function({BetaError error}) get copyWith => _copyWith;
 
-  BetaErrorResponse _copyWith({Object? error = sdkOmittedValue}) => BetaErrorResponse(
-    error: identical(error, sdkOmittedValue) ? this.error : error as BetaError,
-  );
+  BetaErrorResponse _copyWith({Object? error = sdkOmittedValue}) =>
+      BetaErrorResponse(
+        error:
+            identical(error, sdkOmittedValue) ? this.error : error as BetaError,
+      );
 
-  factory BetaErrorResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaErrorResponse(
-    error: sdkRequired<BetaError>(
-      json['error'] != null ? BetaError.fromJson(json['error'] as Map<String, dynamic>) : null,
-      'error',
-    ),
-  ), json);
+  factory BetaErrorResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaErrorResponse(
+            error: sdkRequired<BetaError>(
+              json['error'] != null
+                  ? BetaError.fromJson(json['error'] as Map<String, dynamic>)
+                  : null,
+              'error',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'error': error.toJson(),
-  };
+        'error': error.toJson(),
+      };
 }

@@ -11,92 +11,121 @@ class BetaModerationConfigParam implements SdkJsonModel {
 
   const BetaModerationConfigParam({required this.mode});
 
-  BetaModerationConfigParam Function({BetaModerationMode mode}) get copyWith => _copyWith;
+  BetaModerationConfigParam Function({BetaModerationMode mode}) get copyWith =>
+      _copyWith;
 
-  BetaModerationConfigParam _copyWith({Object? mode = sdkOmittedValue}) => BetaModerationConfigParam(
-    mode: identical(mode, sdkOmittedValue) ? this.mode : mode as BetaModerationMode,
-  );
+  BetaModerationConfigParam _copyWith({Object? mode = sdkOmittedValue}) =>
+      BetaModerationConfigParam(
+        mode: identical(mode, sdkOmittedValue)
+            ? this.mode
+            : mode as BetaModerationMode,
+      );
 
-  factory BetaModerationConfigParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaModerationConfigParam(
-    mode: sdkRequired<BetaModerationMode>(
-      json['mode'] != null ? BetaModerationMode.fromJson(json['mode'] as String) : null,
-      'mode',
-    ),
-  ), json);
+  factory BetaModerationConfigParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaModerationConfigParam(
+            mode: sdkRequired<BetaModerationMode>(
+              json['mode'] != null
+                  ? BetaModerationMode.fromJson(json['mode'] as String)
+                  : null,
+              'mode',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'mode': mode.toJson(),
-  };
+        'mode': mode.toJson(),
+      };
 }
 
 /// Typed representation of the `BetaModerationMode` API schema.
 final class BetaModerationMode {
-
   final String value;
 
   const BetaModerationMode._(this.value);
 
-  factory BetaModerationMode.fromJson(String value) => BetaModerationMode._(value);
+  factory BetaModerationMode.fromJson(String value) =>
+      BetaModerationMode._(value);
 
   static const score = BetaModerationMode._('score');
   static const block = BetaModerationMode._('block');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaModerationMode && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaModerationMode && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Configuration for running moderation on the input and output of this response.
 class BetaModerationParam implements SdkJsonModel {
   /// The moderation model to use for moderated completions, e.g. 'omni-moderation-latest'.
   final String model;
+
   /// Optional API value serialized in the `policy` wire field.
   final BetaModerationPolicyParam? policy;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const BetaModerationParam({required this.model, this.policy, this.clear = const {}});
+  const BetaModerationParam(
+      {required this.model, this.policy, this.clear = const {}});
 
-  BetaModerationParam Function({String model, BetaModerationPolicyParam? policy}) get copyWith => _copyWith;
+  BetaModerationParam Function(
+      {String model,
+      BetaModerationPolicyParam? policy}) get copyWith => _copyWith;
 
   BetaModerationParam _copyWith({
     Object? model = sdkOmittedValue,
     Object? policy = sdkOmittedValue,
-  }) => BetaModerationParam(
-    model: identical(model, sdkOmittedValue) ? this.model : model as String,
-    policy: identical(policy, sdkOmittedValue) ? this.policy : policy as BetaModerationPolicyParam?,
-    clear: clear,
-  );
+  }) =>
+      BetaModerationParam(
+        model: identical(model, sdkOmittedValue) ? this.model : model as String,
+        policy: identical(policy, sdkOmittedValue)
+            ? this.policy
+            : policy as BetaModerationPolicyParam?,
+        clear: clear,
+      );
 
-  factory BetaModerationParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaModerationParam(
-    model: sdkRequired<String>(json['model'] as String?, 'model'),
-    policy: json['policy'] != null ? BetaModerationPolicyParam.fromJson(json['policy'] as Map<String, dynamic>) : null,
-  ), json);
+  factory BetaModerationParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaModerationParam(
+            model: sdkRequired<String>(json['model'] as String?, 'model'),
+            policy: json['policy'] != null
+                ? BetaModerationPolicyParam.fromJson(
+                    json['policy'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'policy'}),
-    'model': model,
-    if (policy case final value?) 'policy': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'policy'}),
+        'model': model,
+        if (policy case final value?) 'policy': value.toJson(),
+      };
 }
 
 /// The policy to apply to moderated response input and output.
 class BetaModerationPolicyParam implements SdkJsonModel {
   /// Optional API value serialized in the `input` wire field.
   final BetaModerationConfigParam? input;
+
   /// Optional API value serialized in the `output` wire field.
   final BetaModerationConfigParam? output;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const BetaModerationPolicyParam({this.input, this.output, this.clear = const {}});
+  const BetaModerationPolicyParam(
+      {this.input, this.output, this.clear = const {}});
 
   BetaModerationPolicyParam Function({
     BetaModerationConfigParam? input,
@@ -106,21 +135,35 @@ class BetaModerationPolicyParam implements SdkJsonModel {
   BetaModerationPolicyParam _copyWith({
     Object? input = sdkOmittedValue,
     Object? output = sdkOmittedValue,
-  }) => BetaModerationPolicyParam(
-    input: identical(input, sdkOmittedValue) ? this.input : input as BetaModerationConfigParam?,
-    output: identical(output, sdkOmittedValue) ? this.output : output as BetaModerationConfigParam?,
-    clear: clear,
-  );
+  }) =>
+      BetaModerationPolicyParam(
+        input: identical(input, sdkOmittedValue)
+            ? this.input
+            : input as BetaModerationConfigParam?,
+        output: identical(output, sdkOmittedValue)
+            ? this.output
+            : output as BetaModerationConfigParam?,
+        clear: clear,
+      );
 
-  factory BetaModerationPolicyParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaModerationPolicyParam(
-    input: json['input'] != null ? BetaModerationConfigParam.fromJson(json['input'] as Map<String, dynamic>) : null,
-    output: json['output'] != null ? BetaModerationConfigParam.fromJson(json['output'] as Map<String, dynamic>) : null,
-  ), json);
+  factory BetaModerationPolicyParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaModerationPolicyParam(
+            input: json['input'] != null
+                ? BetaModerationConfigParam.fromJson(
+                    json['input'] as Map<String, dynamic>)
+                : null,
+            output: json['output'] != null
+                ? BetaModerationConfigParam.fromJson(
+                    json['output'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'input', 'output'}),
-    if (input case final value?) 'input': value.toJson(),
-    if (output case final value?) 'output': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'input', 'output'}),
+        if (input case final value?) 'input': value.toJson(),
+        if (output case final value?) 'output': value.toJson(),
+      };
 }

@@ -8,16 +8,22 @@ part of 'realtime_realtime_server_event.dart';
 class RealtimeServerEventResponseMCPCallArgumentsDelta implements SdkJsonModel {
   /// The unique ID of the server event.
   final String eventId;
+
   /// The event type, must be `response.mcp_call_arguments.delta`.
   final RealtimeServerEventResponseMCPCallArgumentsDeltaType type;
+
   /// The ID of the response.
   final String responseId;
+
   /// The ID of the MCP tool call item.
   final String itemId;
+
   /// The index of the output item in the response.
   final int outputIndex;
+
   /// The JSON-encoded arguments delta.
   final String delta;
+
   /// Optional `string` value serialized in the `obfuscation` wire field.
   final String? obfuscation;
 
@@ -49,40 +55,60 @@ class RealtimeServerEventResponseMCPCallArgumentsDelta implements SdkJsonModel {
     Object? outputIndex = sdkOmittedValue,
     Object? delta = sdkOmittedValue,
     Object? obfuscation = sdkOmittedValue,
-  }) => RealtimeServerEventResponseMCPCallArgumentsDelta(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RealtimeServerEventResponseMCPCallArgumentsDeltaType,
-    responseId: identical(responseId, sdkOmittedValue) ? this.responseId : responseId as String,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    delta: identical(delta, sdkOmittedValue) ? this.delta : delta as String,
-    obfuscation: identical(obfuscation, sdkOmittedValue) ? this.obfuscation : obfuscation as String?,
-  );
+  }) =>
+      RealtimeServerEventResponseMCPCallArgumentsDelta(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RealtimeServerEventResponseMCPCallArgumentsDeltaType,
+        responseId: identical(responseId, sdkOmittedValue)
+            ? this.responseId
+            : responseId as String,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        delta: identical(delta, sdkOmittedValue) ? this.delta : delta as String,
+        obfuscation: identical(obfuscation, sdkOmittedValue)
+            ? this.obfuscation
+            : obfuscation as String?,
+      );
 
-  factory RealtimeServerEventResponseMCPCallArgumentsDelta.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeServerEventResponseMCPCallArgumentsDelta(
-    eventId: sdkRequired<String>(json['event_id'] as String?, 'event_id'),
-    type: sdkRequired<RealtimeServerEventResponseMCPCallArgumentsDeltaType>(
-      json['type'] != null
-        ? RealtimeServerEventResponseMCPCallArgumentsDeltaType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    responseId: sdkRequired<String>(json['response_id'] as String?, 'response_id'),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    delta: sdkRequired<String>(json['delta'] as String?, 'delta'),
-    obfuscation: json['obfuscation'] as String?,
-  ), json);
+  factory RealtimeServerEventResponseMCPCallArgumentsDelta.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeServerEventResponseMCPCallArgumentsDelta(
+            eventId:
+                sdkRequired<String>(json['event_id'] as String?, 'event_id'),
+            type: sdkRequired<
+                RealtimeServerEventResponseMCPCallArgumentsDeltaType>(
+              json['type'] != null
+                  ? RealtimeServerEventResponseMCPCallArgumentsDeltaType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            responseId: sdkRequired<String>(
+                json['response_id'] as String?, 'response_id'),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            delta: sdkRequired<String>(json['delta'] as String?, 'delta'),
+            obfuscation: json['obfuscation'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event_id': eventId,
-    'type': type.toJson(),
-    'response_id': responseId,
-    'item_id': itemId,
-    'output_index': outputIndex,
-    'delta': delta,
-    if (obfuscation case final value?) 'obfuscation': value,
-  };
+        'event_id': eventId,
+        'type': type.toJson(),
+        'response_id': responseId,
+        'item_id': itemId,
+        'output_index': outputIndex,
+        'delta': delta,
+        if (obfuscation case final value?) 'obfuscation': value,
+      };
 }

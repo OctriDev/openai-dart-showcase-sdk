@@ -8,12 +8,16 @@ part of 'videos.dart';
 class VideoListResource implements SdkJsonModel {
   /// The type of object returned, must be `list`.
   final VideoListResourceObject object;
+
   /// A list of items
   final List<VideoResource> data;
+
   /// Required `string` value serialized in the `first_id` wire field.
   final String? firstId;
+
   /// Required `string` value serialized in the `last_id` wire field.
   final String? lastId;
+
   /// Whether there are more items available.
   final bool hasMore;
 
@@ -39,34 +43,53 @@ class VideoListResource implements SdkJsonModel {
     Object? firstId = sdkOmittedValue,
     Object? lastId = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
-  }) => VideoListResource(
-    object: identical(object, sdkOmittedValue) ? this.object : object as VideoListResourceObject,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<VideoResource>,
-    firstId: identical(firstId, sdkOmittedValue) ? this.firstId : firstId as String?,
-    lastId: identical(lastId, sdkOmittedValue) ? this.lastId : lastId as String?,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool,
-  );
+  }) =>
+      VideoListResource(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as VideoListResourceObject,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<VideoResource>,
+        firstId: identical(firstId, sdkOmittedValue)
+            ? this.firstId
+            : firstId as String?,
+        lastId: identical(lastId, sdkOmittedValue)
+            ? this.lastId
+            : lastId as String?,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool,
+      );
 
-  factory VideoListResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(VideoListResource(
-    object: sdkRequired<VideoListResourceObject>(
-      json['object'] != null ? VideoListResourceObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    data: sdkRequired<List<VideoResource>>(
-      (json['data'] as List?)?.map((e) => VideoResource.fromJson(e as Map<String, dynamic>)).toList(),
-      'data',
-    ),
-    firstId: json['first_id'] as String?,
-    lastId: json['last_id'] as String?,
-    hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
-  ), json);
+  factory VideoListResource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          VideoListResource(
+            object: sdkRequired<VideoListResourceObject>(
+              json['object'] != null
+                  ? VideoListResourceObject.fromJson(json['object'] as String)
+                  : null,
+              'object',
+            ),
+            data: sdkRequired<List<VideoResource>>(
+              (json['data'] as List?)
+                  ?.map(
+                      (e) => VideoResource.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'data',
+            ),
+            firstId: json['first_id'] as String?,
+            lastId: json['last_id'] as String?,
+            hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'data': data.map((item) => item.toJson()).toList(),
-    'first_id': firstId,
-    'last_id': lastId,
-    'has_more': hasMore,
-  };
+        'object': object.toJson(),
+        'data': data.map((item) => item.toJson()).toList(),
+        'first_id': firstId,
+        'last_id': lastId,
+        'has_more': hasMore,
+      };
 }

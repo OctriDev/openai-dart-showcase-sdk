@@ -19,21 +19,22 @@ import '../types.dart';
 ///   the previous response to fetch the next page.
 /// [before] Cursor for pagination. Provide the ID of the first spend alert from
 ///   the previous response to fetch the previous page.
-Future<ProjectSpendAlertListResource>
-    listProjectSpendAlerts(ClientConfig config,
-        {required String projectId,
-        int? limit,
-        ListProjectSpendAlertsOrder? order,
-        String? after,
-        String? before,
-        RequestOptions? requestOptions}) async {
+Future<ProjectSpendAlertListResource> listProjectSpendAlerts(
+    ClientConfig config,
+    {required String projectId,
+    int? limit,
+    ListProjectSpendAlertsOrder? order,
+    String? after,
+    String? before,
+    RequestOptions? requestOptions}) async {
   if (limit != null) {
     validateRange('limit', limit, min: 0, max: 100);
   }
 
-  return (await sdkRequest<ProjectSpendAlertListResource>('GET',
+  return (await sdkRequest<ProjectSpendAlertListResource>(
+          'GET',
           '/organization/projects'
-'/${SdkUtils.pathSegment('project_id', projectId)}/spend_alerts',
+              '/${SdkUtils.pathSegment('project_id', projectId)}/spend_alerts',
           config: config,
           query: {
             'limit': limit,
@@ -42,17 +43,19 @@ Future<ProjectSpendAlertListResource>
             'before': before
           },
           operationId: 'listProjectSpendAlerts',
-          fromJsonRaw: (value) => ProjectSpendAlertListResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ProjectSpendAlertListResource.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Lists spend alerts configured for a project, with cursor-based pagination. Use `limit` to set the page size, `order`
 /// to choose the sort direction, and `after` or `before` to move through the results.
@@ -67,43 +70,38 @@ Future<ProjectSpendAlertListResource>
 /// [before] Cursor for pagination. Provide the ID of the first spend alert from
 ///   the previous response to fetch the previous page.
 Stream<ProjectSpendAlert> listProjectSpendAlertsPaginated(
-  ClientConfig config,
-  {
-    required String projectId,
-    int? limit,
-    ListProjectSpendAlertsOrder? order,
-    String? after,
-    String? before,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in listProjectSpendAlertsPages(
-      config,
-      projectId: projectId,
-      limit: limit,
-      order: order,
-      after: after,
-      before: before,
-      requestOptions: requestOptions,
-    )
-  ) {
+  ClientConfig config, {
+  required String projectId,
+  int? limit,
+  ListProjectSpendAlertsOrder? order,
+  String? after,
+  String? before,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in listProjectSpendAlertsPages(
+    config,
+    projectId: projectId,
+    limit: limit,
+    order: order,
+    after: after,
+    before: before,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listProjectSpendAlertsPaginated], each with the answer it came in.
-Stream<SdkPage<ProjectSpendAlertListResource, ProjectSpendAlert>> listProjectSpendAlertsPages(
-  ClientConfig config,
-  {
-    required String projectId,
-    int? limit,
-    ListProjectSpendAlertsOrder? order,
-    String? after,
-    String? before,
-    RequestOptions? requestOptions,
-  }
-) async* {
+Stream<SdkPage<ProjectSpendAlertListResource, ProjectSpendAlert>>
+    listProjectSpendAlertsPages(
+  ClientConfig config, {
+  required String projectId,
+  int? limit,
+  ListProjectSpendAlertsOrder? order,
+  String? after,
+  String? before,
+  RequestOptions? requestOptions,
+}) async* {
   var sdkCursor = after;
   while (true) {
     final sdkPage = await listProjectSpendAlerts(
@@ -125,7 +123,6 @@ Stream<SdkPage<ProjectSpendAlertListResource, ProjectSpendAlert>> listProjectSpe
   }
 }
 
-
 /// Creates a spend alert for a project to notify recipients when spending reaches a threshold. Provide the threshold in
 /// cents, the currency and evaluation interval, and email notification settings.
 ///
@@ -145,9 +142,10 @@ Future<ProjectSpendAlert> createProjectSpendAlert(ClientConfig config,
     RequestOptions? requestOptions}) async {
   validateRange('threshold_amount', thresholdAmount, min: 0);
 
-  return (await sdkRequest<ProjectSpendAlert>('POST',
+  return (await sdkRequest<ProjectSpendAlert>(
+          'POST',
           '/organization/projects'
-'/${SdkUtils.pathSegment('project_id', projectId)}/spend_alerts',
+              '/${SdkUtils.pathSegment('project_id', projectId)}/spend_alerts',
           config: config,
           body: {
             'threshold_amount': thresholdAmount,
@@ -156,16 +154,19 @@ Future<ProjectSpendAlert> createProjectSpendAlert(ClientConfig config,
             'notification_channel': notificationChannel
           },
           operationId: 'createProjectSpendAlert',
-          fromJsonRaw: (value) => ProjectSpendAlert.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ProjectSpendAlert.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Retrieves a spend alert configured for a project. Use the project and alert identifiers to inspect its threshold,
 /// currency, evaluation interval, and notification channel.
@@ -178,22 +179,24 @@ Future<ProjectSpendAlert> retrieveProjectSpendAlert(ClientConfig config,
     {required String projectId,
     required String alertId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ProjectSpendAlert>('GET',
+  return (await sdkRequest<ProjectSpendAlert>(
+          'GET',
           '/organization/projects'
-'/${SdkUtils.pathSegment('project_id', projectId)}/spend_alerts'
-'/${SdkUtils.pathSegment('alert_id', alertId)}',
+              '/${SdkUtils.pathSegment('project_id', projectId)}/spend_alerts'
+              '/${SdkUtils.pathSegment('alert_id', alertId)}',
           config: config,
           operationId: 'retrieveProjectSpendAlert',
-          fromJsonRaw: (value) => ProjectSpendAlert.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ProjectSpendAlert.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '403': (value) =>
+            PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Updates a spend alert configured for a project. Provide the alert's threshold, currency, evaluation interval, and
 /// notification channel in the request body.
@@ -216,10 +219,11 @@ Future<ProjectSpendAlert> updateProjectSpendAlert(ClientConfig config,
     RequestOptions? requestOptions}) async {
   validateRange('threshold_amount', thresholdAmount, min: 0);
 
-  return (await sdkRequest<ProjectSpendAlert>('POST',
+  return (await sdkRequest<ProjectSpendAlert>(
+          'POST',
           '/organization/projects'
-'/${SdkUtils.pathSegment('project_id', projectId)}/spend_alerts'
-'/${SdkUtils.pathSegment('alert_id', alertId)}',
+              '/${SdkUtils.pathSegment('project_id', projectId)}/spend_alerts'
+              '/${SdkUtils.pathSegment('alert_id', alertId)}',
           config: config,
           body: {
             'threshold_amount': thresholdAmount,
@@ -228,16 +232,19 @@ Future<ProjectSpendAlert> updateProjectSpendAlert(ClientConfig config,
             'notification_channel': notificationChannel
           },
           operationId: 'updateProjectSpendAlert',
-          fromJsonRaw: (value) => ProjectSpendAlert.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ProjectSpendAlert.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Deletes a spend alert from a project. Use the project and alert identifiers to select the alert to remove, then
 /// check the deletion confirmation in the response.
@@ -246,27 +253,29 @@ Future<ProjectSpendAlert> updateProjectSpendAlert(ClientConfig config,
 ///
 /// [projectId] The ID of the project to update.
 /// [alertId] The ID of the spend alert to delete.
-Future<ProjectSpendAlertDeletedResource>
-    deleteProjectSpendAlert(ClientConfig config,
-        {required String projectId,
-        required String alertId,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ProjectSpendAlertDeletedResource>('DELETE',
+Future<ProjectSpendAlertDeletedResource> deleteProjectSpendAlert(
+    ClientConfig config,
+    {required String projectId,
+    required String alertId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ProjectSpendAlertDeletedResource>(
+          'DELETE',
           '/organization/projects'
-'/${SdkUtils.pathSegment('project_id', projectId)}/spend_alerts'
-'/${SdkUtils.pathSegment('alert_id', alertId)}',
+              '/${SdkUtils.pathSegment('project_id', projectId)}/spend_alerts'
+              '/${SdkUtils.pathSegment('alert_id', alertId)}',
           config: config,
           operationId: 'deleteProjectSpendAlert',
-          fromJsonRaw: (value) => ProjectSpendAlertDeletedResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ProjectSpendAlertDeletedResource.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '403': (value) =>
+            PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Lists spend alerts configured for the organization. Use `limit` and `order` to control the result page, and use
 /// `after` or `before` to navigate from a spend alert in a previous response. The response includes cursor IDs and a
@@ -280,13 +289,13 @@ Future<ProjectSpendAlertDeletedResource>
 ///   the previous response to fetch the next page.
 /// [before] Cursor for pagination. Provide the ID of the first spend alert from
 ///   the previous response to fetch the previous page.
-Future<OrganizationSpendAlertListResource>
-    listOrganizationSpendAlerts(ClientConfig config,
-        {int? limit,
-        ListOrganizationSpendAlertsOrder? order,
-        String? after,
-        String? before,
-        RequestOptions? requestOptions}) async {
+Future<OrganizationSpendAlertListResource> listOrganizationSpendAlerts(
+    ClientConfig config,
+    {int? limit,
+    ListOrganizationSpendAlertsOrder? order,
+    String? after,
+    String? before,
+    RequestOptions? requestOptions}) async {
   if (limit != null) {
     validateRange('limit', limit, min: 0, max: 100);
   }
@@ -301,17 +310,19 @@ Future<OrganizationSpendAlertListResource>
             'before': before
           },
           operationId: 'listOrganizationSpendAlerts',
-          fromJsonRaw: (value) => OrganizationSpendAlertListResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => OrganizationSpendAlertListResource.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Lists spend alerts configured for the organization. Use `limit` and `order` to control the result page, and use
 /// `after` or `before` to navigate from a spend alert in a previous response. The response includes cursor IDs and a
@@ -326,28 +337,32 @@ Future<OrganizationSpendAlertListResource>
 /// [before] Cursor for pagination. Provide the ID of the first spend alert from
 ///   the previous response to fetch the previous page.
 Stream<OrganizationSpendAlert> listOrganizationSpendAlertsPaginated(
-  ClientConfig config,
-  {int? limit, ListOrganizationSpendAlertsOrder? order, String? after, String? before, RequestOptions? requestOptions}
-) async* {
-  await for (
-    final sdkPage in listOrganizationSpendAlertsPages(
-      config,
-      limit: limit,
-      order: order,
-      after: after,
-      before: before,
-      requestOptions: requestOptions,
-    )
-  ) {
+    ClientConfig config,
+    {int? limit,
+    ListOrganizationSpendAlertsOrder? order,
+    String? after,
+    String? before,
+    RequestOptions? requestOptions}) async* {
+  await for (final sdkPage in listOrganizationSpendAlertsPages(
+    config,
+    limit: limit,
+    order: order,
+    after: after,
+    before: before,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listOrganizationSpendAlertsPaginated], each with the answer it came in.
-Stream<SdkPage<OrganizationSpendAlertListResource, OrganizationSpendAlert>> listOrganizationSpendAlertsPages(
-  ClientConfig config,
-  {int? limit, ListOrganizationSpendAlertsOrder? order, String? after, String? before, RequestOptions? requestOptions}
-) async* {
+Stream<SdkPage<OrganizationSpendAlertListResource, OrganizationSpendAlert>>
+    listOrganizationSpendAlertsPages(ClientConfig config,
+        {int? limit,
+        ListOrganizationSpendAlertsOrder? order,
+        String? after,
+        String? before,
+        RequestOptions? requestOptions}) async* {
   var sdkCursor = after;
   while (true) {
     final sdkPage = await listOrganizationSpendAlerts(
@@ -367,7 +382,6 @@ Stream<SdkPage<OrganizationSpendAlertListResource, OrganizationSpendAlert>> list
     sdkCursor = sdkNext;
   }
 }
-
 
 /// Creates a spend alert at the organization level. Set `threshold_amount` in cents and configure the monthly
 /// evaluation interval and email notification recipients. The response includes the created alert and its identifier.
@@ -396,15 +410,17 @@ Future<OrganizationSpendAlert> createOrganizationSpendAlert(ClientConfig config,
             'notification_channel': notificationChannel
           },
           operationId: 'createOrganizationSpendAlert',
-          fromJsonRaw: (value) => OrganizationSpendAlert.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              OrganizationSpendAlert.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Retrieves a spend alert configured at the organization level. Use `alert_id` to identify the alert whose threshold
 /// and notification settings you want to view.
@@ -412,22 +428,26 @@ Future<OrganizationSpendAlert> createOrganizationSpendAlert(ClientConfig config,
 /// Retrieves an organization spend alert.
 ///
 /// [alertId] The ID of the spend alert to retrieve.
-Future<OrganizationSpendAlert> retrieveOrganizationSpendAlert(ClientConfig config,
-    {required String alertId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<OrganizationSpendAlert>('GET',
+Future<OrganizationSpendAlert> retrieveOrganizationSpendAlert(
+    ClientConfig config,
+    {required String alertId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<OrganizationSpendAlert>(
+          'GET',
           '/organization/spend_alerts'
-'/${SdkUtils.pathSegment('alert_id', alertId)}',
+              '/${SdkUtils.pathSegment('alert_id', alertId)}',
           config: config,
           operationId: 'retrieveOrganizationSpendAlert',
-          fromJsonRaw: (value) => OrganizationSpendAlert.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              OrganizationSpendAlert.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) =>
+            PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Updates a spend alert configured at the organization level. Provide the threshold, currency, evaluation interval,
 /// and email notification settings for the alert. The response contains the updated alert configuration.
@@ -448,9 +468,10 @@ Future<OrganizationSpendAlert> updateOrganizationSpendAlert(ClientConfig config,
     RequestOptions? requestOptions}) async {
   validateRange('threshold_amount', thresholdAmount, min: 0);
 
-  return (await sdkRequest<OrganizationSpendAlert>('POST',
+  return (await sdkRequest<OrganizationSpendAlert>(
+          'POST',
           '/organization/spend_alerts'
-'/${SdkUtils.pathSegment('alert_id', alertId)}',
+              '/${SdkUtils.pathSegment('alert_id', alertId)}',
           config: config,
           body: {
             'threshold_amount': thresholdAmount,
@@ -459,16 +480,19 @@ Future<OrganizationSpendAlert> updateOrganizationSpendAlert(ClientConfig config,
             'notification_channel': notificationChannel
           },
           operationId: 'updateOrganizationSpendAlert',
-          fromJsonRaw: (value) => OrganizationSpendAlert.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              OrganizationSpendAlert.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Deletes a spend alert configured at the organization level. Use `alert_id` to identify the alert to remove; the
 /// response confirms whether it was deleted.
@@ -476,18 +500,24 @@ Future<OrganizationSpendAlert> updateOrganizationSpendAlert(ClientConfig config,
 /// Deletes an organization spend alert.
 ///
 /// [alertId] The ID of the spend alert to delete.
-Future<OrganizationSpendAlertDeletedResource> deleteOrganizationSpendAlert(ClientConfig config,
-    {required String alertId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<OrganizationSpendAlertDeletedResource>('DELETE',
+Future<OrganizationSpendAlertDeletedResource> deleteOrganizationSpendAlert(
+    ClientConfig config,
+    {required String alertId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<OrganizationSpendAlertDeletedResource>(
+          'DELETE',
           '/organization/spend_alerts'
-'/${SdkUtils.pathSegment('alert_id', alertId)}',
+              '/${SdkUtils.pathSegment('alert_id', alertId)}',
           config: config,
           operationId: 'deleteOrganizationSpendAlert',
-          fromJsonRaw: (value) => OrganizationSpendAlertDeletedResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              OrganizationSpendAlertDeletedResource.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) =>
+            PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

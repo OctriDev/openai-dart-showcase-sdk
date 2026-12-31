@@ -9,13 +9,17 @@ part of 'live_live_commentary.dart';
 class LiveCommentaryAppended implements SdkJsonModel {
   /// The unique ID of the Live server event.
   final String eventId;
+
   /// The event_id of the client command associated with this server event, when supplied.
   final String? clientEventId;
+
   /// The start of this event on the Live session timeline, in milliseconds from the beginning of the session.
   final int startMs;
+
   /// The end of this event on the Live session timeline, in milliseconds from the beginning of the session. For
   /// appended context, this can equal start_ms.
   final int endMs;
+
   /// The event type, always `session.commentary.appended`.
   final LiveCommentaryAppendedType type;
 
@@ -41,61 +45,87 @@ class LiveCommentaryAppended implements SdkJsonModel {
     Object? startMs = sdkOmittedValue,
     Object? endMs = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => LiveCommentaryAppended(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String,
-    clientEventId: identical(clientEventId, sdkOmittedValue) ? this.clientEventId : clientEventId as String?,
-    startMs: identical(startMs, sdkOmittedValue) ? this.startMs : startMs as int,
-    endMs: identical(endMs, sdkOmittedValue) ? this.endMs : endMs as int,
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveCommentaryAppendedType,
-  );
+  }) =>
+      LiveCommentaryAppended(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String,
+        clientEventId: identical(clientEventId, sdkOmittedValue)
+            ? this.clientEventId
+            : clientEventId as String?,
+        startMs:
+            identical(startMs, sdkOmittedValue) ? this.startMs : startMs as int,
+        endMs: identical(endMs, sdkOmittedValue) ? this.endMs : endMs as int,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveCommentaryAppendedType,
+      );
 
-  factory LiveCommentaryAppended.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveCommentaryAppended(
-    eventId: sdkRequired<String>(json['event_id'] as String?, 'event_id'),
-    clientEventId: json['client_event_id'] as String?,
-    startMs: sdkRequired<int>((json['start_ms'] as num?)?.toInt(), 'start_ms'),
-    endMs: sdkRequired<int>((json['end_ms'] as num?)?.toInt(), 'end_ms'),
-    type: sdkRequired<LiveCommentaryAppendedType>(
-      json['type'] != null ? LiveCommentaryAppendedType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory LiveCommentaryAppended.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveCommentaryAppended(
+            eventId:
+                sdkRequired<String>(json['event_id'] as String?, 'event_id'),
+            clientEventId: json['client_event_id'] as String?,
+            startMs: sdkRequired<int>(
+                (json['start_ms'] as num?)?.toInt(), 'start_ms'),
+            endMs:
+                sdkRequired<int>((json['end_ms'] as num?)?.toInt(), 'end_ms'),
+            type: sdkRequired<LiveCommentaryAppendedType>(
+              json['type'] != null
+                  ? LiveCommentaryAppendedType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event_id': eventId,
-    if (clientEventId case final value?) 'client_event_id': value,
-    'start_ms': startMs,
-    'end_ms': endMs,
-    'type': type.toJson(),
-  };
+        'event_id': eventId,
+        if (clientEventId case final value?) 'client_event_id': value,
+        'start_ms': startMs,
+        'end_ms': endMs,
+        'type': type.toJson(),
+      };
 }
 
 sealed class LiveCommentaryAppendParamEventId extends SdkUnion {
   const LiveCommentaryAppendParamEventId();
   factory LiveCommentaryAppendParamEventId.fromJson(Object? json) {
-    if (json is String) { return LiveCommentaryAppendParamEventIdString(json); }
-    throw FormatException("No variant matched for LiveCommentaryAppendParamEventId");
+    if (json is String) {
+      return LiveCommentaryAppendParamEventIdString(json);
+    }
+    throw FormatException(
+        "No variant matched for LiveCommentaryAppendParamEventId");
   }
 }
 
-final class LiveCommentaryAppendParamEventIdString extends LiveCommentaryAppendParamEventId {
+final class LiveCommentaryAppendParamEventIdString
+    extends LiveCommentaryAppendParamEventId {
   final String value;
   const LiveCommentaryAppendParamEventIdString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class LiveCommentaryAppendParamDelegationId extends SdkUnion {
   const LiveCommentaryAppendParamDelegationId();
   factory LiveCommentaryAppendParamDelegationId.fromJson(Object? json) {
-    if (json is String) { return LiveCommentaryAppendParamDelegationIdString(json); }
-    throw FormatException("No variant matched for LiveCommentaryAppendParamDelegationId");
+    if (json is String) {
+      return LiveCommentaryAppendParamDelegationIdString(json);
+    }
+    throw FormatException(
+        "No variant matched for LiveCommentaryAppendParamDelegationId");
   }
 }
 
-final class LiveCommentaryAppendParamDelegationIdString extends LiveCommentaryAppendParamDelegationId {
+final class LiveCommentaryAppendParamDelegationIdString
+    extends LiveCommentaryAppendParamDelegationId {
   final String value;
   const LiveCommentaryAppendParamDelegationIdString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Provide context the Live model can communicate to the user, optionally for an existing client delegation. Rejected
@@ -103,10 +133,13 @@ final class LiveCommentaryAppendParamDelegationIdString extends LiveCommentaryAp
 class LiveCommentaryAppendParam implements SdkJsonModel {
   /// Optional API value serialized in the `event_id` wire field.
   final String? eventId;
+
   /// The Live client event type. Always `session.commentary.append`.
   final LiveCommentaryAppendParamType type;
+
   /// Required API value serialized in the `delegation_id` wire field.
   final String? delegationId;
+
   /// Speakable context for the Live model, limited to 500 tokens. Use this for a result the model should communicate;
   /// use session.thinking.append for silent context.
   final String content;
@@ -130,28 +163,43 @@ class LiveCommentaryAppendParam implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? delegationId = sdkOmittedValue,
     Object? content = sdkOmittedValue,
-  }) => LiveCommentaryAppendParam(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveCommentaryAppendParamType,
-    delegationId: identical(delegationId, sdkOmittedValue) ? this.delegationId : delegationId as String?,
-    content: identical(content, sdkOmittedValue) ? this.content : content as String,
-  );
+  }) =>
+      LiveCommentaryAppendParam(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveCommentaryAppendParamType,
+        delegationId: identical(delegationId, sdkOmittedValue)
+            ? this.delegationId
+            : delegationId as String?,
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as String,
+      );
 
-  factory LiveCommentaryAppendParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveCommentaryAppendParam(
-    eventId: json['event_id'] as String?,
-    type: sdkRequired<LiveCommentaryAppendParamType>(
-      json['type'] != null ? LiveCommentaryAppendParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    delegationId: json['delegation_id'] as String?,
-    content: sdkRequired<String>(json['content'] as String?, 'content'),
-  ), json);
+  factory LiveCommentaryAppendParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveCommentaryAppendParam(
+            eventId: json['event_id'] as String?,
+            type: sdkRequired<LiveCommentaryAppendParamType>(
+              json['type'] != null
+                  ? LiveCommentaryAppendParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            delegationId: json['delegation_id'] as String?,
+            content: sdkRequired<String>(json['content'] as String?, 'content'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (eventId case final value?) 'event_id': value,
-    'type': type.toJson(),
-    'delegation_id': delegationId,
-    'content': content,
-  };
+        if (eventId case final value?) 'event_id': value,
+        'type': type.toJson(),
+        'delegation_id': delegationId,
+        'content': content,
+      };
 }

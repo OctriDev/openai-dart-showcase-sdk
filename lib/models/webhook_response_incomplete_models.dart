@@ -13,31 +13,38 @@ class WebhookResponseIncompleteData implements SdkJsonModel {
 
   WebhookResponseIncompleteData Function({String id}) get copyWith => _copyWith;
 
-  WebhookResponseIncompleteData _copyWith({Object? id = sdkOmittedValue}) => WebhookResponseIncompleteData(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-  );
+  WebhookResponseIncompleteData _copyWith({Object? id = sdkOmittedValue}) =>
+      WebhookResponseIncompleteData(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+      );
 
   factory WebhookResponseIncompleteData.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookResponseIncompleteData(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-  ), json);
+      sdkKeepRawJson(
+          WebhookResponseIncompleteData(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-  };
+        'id': id,
+      };
 }
 
 /// Sent when a background response has been interrupted.
 class WebhookResponseIncomplete implements SdkJsonModel {
   /// The Unix timestamp (in seconds) of when the model response was interrupted.
   final int createdAt;
+
   /// The unique ID of the event.
   final String id;
+
   /// Event data payload.
   final WebhookResponseIncompleteData data;
+
   /// The object of the event. Always `event`.
   final WebhookResponseIncompleteObject? object;
+
   /// The type of the event. Always `response.incomplete`.
   final WebhookResponseIncompleteType type;
 
@@ -63,34 +70,56 @@ class WebhookResponseIncomplete implements SdkJsonModel {
     Object? data = sdkOmittedValue,
     Object? object = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => WebhookResponseIncomplete(
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    data: identical(data, sdkOmittedValue) ? this.data : data as WebhookResponseIncompleteData,
-    object: identical(object, sdkOmittedValue) ? this.object : object as WebhookResponseIncompleteObject?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as WebhookResponseIncompleteType,
-  );
+  }) =>
+      WebhookResponseIncomplete(
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as WebhookResponseIncompleteData,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as WebhookResponseIncompleteObject?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as WebhookResponseIncompleteType,
+      );
 
-  factory WebhookResponseIncomplete.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhookResponseIncomplete(
-    createdAt: sdkRequired<int>((json['created_at'] as num?)?.toInt(), 'created_at'),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    data: sdkRequired<WebhookResponseIncompleteData>(
-      json['data'] != null ? WebhookResponseIncompleteData.fromJson(json['data'] as Map<String, dynamic>) : null,
-      'data',
-    ),
-    object: json['object'] != null ? WebhookResponseIncompleteObject.fromJson(json['object'] as String) : null,
-    type: sdkRequired<WebhookResponseIncompleteType>(
-      json['type'] != null ? WebhookResponseIncompleteType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory WebhookResponseIncomplete.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookResponseIncomplete(
+            createdAt: sdkRequired<int>(
+                (json['created_at'] as num?)?.toInt(), 'created_at'),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            data: sdkRequired<WebhookResponseIncompleteData>(
+              json['data'] != null
+                  ? WebhookResponseIncompleteData.fromJson(
+                      json['data'] as Map<String, dynamic>)
+                  : null,
+              'data',
+            ),
+            object: json['object'] != null
+                ? WebhookResponseIncompleteObject.fromJson(
+                    json['object'] as String)
+                : null,
+            type: sdkRequired<WebhookResponseIncompleteType>(
+              json['type'] != null
+                  ? WebhookResponseIncompleteType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'created_at': createdAt,
-    'id': id,
-    'data': data.toJson(),
-    if (object case final value?) 'object': value.toJson(),
-    'type': type.toJson(),
-  };
+        'created_at': createdAt,
+        'id': id,
+        'data': data.toJson(),
+        if (object case final value?) 'object': value.toJson(),
+        'type': type.toJson(),
+      };
 }

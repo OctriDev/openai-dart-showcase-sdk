@@ -8,10 +8,12 @@ part of 'fine_tuning_fine.dart';
 class FineTuneReinforcementMethod implements SdkJsonModel {
   /// The grader used for the fine-tuning job.
   final FineTuneReinforcementMethodGrader grader;
+
   /// The hyperparameters used for the reinforcement fine-tuning job.
   final FineTuneReinforcementHyperparameters? hyperparameters;
 
-  const FineTuneReinforcementMethod({required this.grader, this.hyperparameters});
+  const FineTuneReinforcementMethod(
+      {required this.grader, this.hyperparameters});
 
   FineTuneReinforcementMethod Function({
     FineTuneReinforcementMethodGrader grader,
@@ -21,27 +23,39 @@ class FineTuneReinforcementMethod implements SdkJsonModel {
   FineTuneReinforcementMethod _copyWith({
     Object? grader = sdkOmittedValue,
     Object? hyperparameters = sdkOmittedValue,
-  }) => FineTuneReinforcementMethod(
-    grader: identical(grader, sdkOmittedValue) ? this.grader : grader as FineTuneReinforcementMethodGrader,
-    hyperparameters: identical(
-      hyperparameters,
-      sdkOmittedValue,
-    ) ? this.hyperparameters : hyperparameters as FineTuneReinforcementHyperparameters?,
-  );
+  }) =>
+      FineTuneReinforcementMethod(
+        grader: identical(grader, sdkOmittedValue)
+            ? this.grader
+            : grader as FineTuneReinforcementMethodGrader,
+        hyperparameters: identical(
+          hyperparameters,
+          sdkOmittedValue,
+        )
+            ? this.hyperparameters
+            : hyperparameters as FineTuneReinforcementHyperparameters?,
+      );
 
-  factory FineTuneReinforcementMethod.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(FineTuneReinforcementMethod(
-    grader: sdkRequired<FineTuneReinforcementMethodGrader>(
-      json['grader'] != null ? FineTuneReinforcementMethodGrader.fromJson(json['grader']) : null,
-      'grader',
-    ),
-    hyperparameters: json['hyperparameters'] != null ? FineTuneReinforcementHyperparameters.fromJson(
-      json['hyperparameters'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory FineTuneReinforcementMethod.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          FineTuneReinforcementMethod(
+            grader: sdkRequired<FineTuneReinforcementMethodGrader>(
+              json['grader'] != null
+                  ? FineTuneReinforcementMethodGrader.fromJson(json['grader'])
+                  : null,
+              'grader',
+            ),
+            hyperparameters: json['hyperparameters'] != null
+                ? FineTuneReinforcementHyperparameters.fromJson(
+                    json['hyperparameters'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'grader': grader.toJson(),
-    if (hyperparameters case final value?) 'hyperparameters': value.toJson(),
-  };
+        'grader': grader.toJson(),
+        if (hyperparameters case final value?)
+          'hyperparameters': value.toJson(),
+      };
 }

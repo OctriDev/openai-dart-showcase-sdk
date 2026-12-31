@@ -23,13 +23,16 @@ class RealtimeClientEventSessionUpdate implements SdkJsonModel {
   /// will be passed back if there is an error with the event, but the corresponding `session.updated` event will not
   /// include it.
   final String? eventId;
+
   /// The event type, must be `session.update`.
   final RealtimeClientEventSessionUpdateType type;
+
   /// Update the Realtime session. Choose either a realtime
   /// session or a transcription session.
   final RealtimeClientEventSessionUpdateSession session;
 
-  const RealtimeClientEventSessionUpdate({this.eventId, required this.type, required this.session});
+  const RealtimeClientEventSessionUpdate(
+      {this.eventId, required this.type, required this.session});
 
   RealtimeClientEventSessionUpdate Function({
     String? eventId,
@@ -41,29 +44,45 @@ class RealtimeClientEventSessionUpdate implements SdkJsonModel {
     Object? eventId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? session = sdkOmittedValue,
-  }) => RealtimeClientEventSessionUpdate(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RealtimeClientEventSessionUpdateType,
-    session: identical(session, sdkOmittedValue) ? this.session : session as RealtimeClientEventSessionUpdateSession,
-  );
+  }) =>
+      RealtimeClientEventSessionUpdate(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RealtimeClientEventSessionUpdateType,
+        session: identical(session, sdkOmittedValue)
+            ? this.session
+            : session as RealtimeClientEventSessionUpdateSession,
+      );
 
-  factory RealtimeClientEventSessionUpdate.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeClientEventSessionUpdate(
-    eventId: json['event_id'] as String?,
-    type: sdkRequired<RealtimeClientEventSessionUpdateType>(
-      json['type'] != null ? RealtimeClientEventSessionUpdateType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    session: sdkRequired<RealtimeClientEventSessionUpdateSession>(
-      json['session'] != null ? RealtimeClientEventSessionUpdateSession.fromJson(json['session']) : null,
-      'session',
-    ),
-  ), json);
+  factory RealtimeClientEventSessionUpdate.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeClientEventSessionUpdate(
+            eventId: json['event_id'] as String?,
+            type: sdkRequired<RealtimeClientEventSessionUpdateType>(
+              json['type'] != null
+                  ? RealtimeClientEventSessionUpdateType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            session: sdkRequired<RealtimeClientEventSessionUpdateSession>(
+              json['session'] != null
+                  ? RealtimeClientEventSessionUpdateSession.fromJson(
+                      json['session'])
+                  : null,
+              'session',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (eventId case final value?) 'event_id': value,
-    'type': type.toJson(),
-    'session': session.toJson(),
-  };
+        if (eventId case final value?) 'event_id': value,
+        'type': type.toJson(),
+        'session': session.toJson(),
+      };
 }

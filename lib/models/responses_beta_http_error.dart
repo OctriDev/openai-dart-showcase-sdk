@@ -8,38 +8,51 @@ part of 'responses_beta.dart';
 class BetaHTTPError implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaHTTPErrorType type;
+
   /// Required `integer` value serialized in the `code` wire field.
   final int code;
+
   /// Required `string` value serialized in the `message` wire field.
   final String message;
 
-  const BetaHTTPError({required this.type, required this.code, required this.message});
+  const BetaHTTPError(
+      {required this.type, required this.code, required this.message});
 
-  BetaHTTPError Function({BetaHTTPErrorType type, int code, String message}) get copyWith => _copyWith;
+  BetaHTTPError Function({BetaHTTPErrorType type, int code, String message})
+      get copyWith => _copyWith;
 
   BetaHTTPError _copyWith({
     Object? type = sdkOmittedValue,
     Object? code = sdkOmittedValue,
     Object? message = sdkOmittedValue,
-  }) => BetaHTTPError(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaHTTPErrorType,
-    code: identical(code, sdkOmittedValue) ? this.code : code as int,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-  );
+  }) =>
+      BetaHTTPError(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaHTTPErrorType,
+        code: identical(code, sdkOmittedValue) ? this.code : code as int,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+      );
 
-  factory BetaHTTPError.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaHTTPError(
-    type: sdkRequired<BetaHTTPErrorType>(
-      json['type'] != null ? BetaHTTPErrorType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    code: sdkRequired<int>((json['code'] as num?)?.toInt(), 'code'),
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-  ), json);
+  factory BetaHTTPError.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      BetaHTTPError(
+        type: sdkRequired<BetaHTTPErrorType>(
+          json['type'] != null
+              ? BetaHTTPErrorType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+        code: sdkRequired<int>((json['code'] as num?)?.toInt(), 'code'),
+        message: sdkRequired<String>(json['message'] as String?, 'message'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'code': code,
-    'message': message,
-  };
+        'type': type.toJson(),
+        'code': code,
+        'message': message,
+      };
 }

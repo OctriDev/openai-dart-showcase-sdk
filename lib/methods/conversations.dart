@@ -28,24 +28,29 @@ Future<ConversationItemList> createConversationItems(ClientConfig config,
     RequestOptions? requestOptions}) async {
   validateItems('items', items, max: 20);
 
-  return (await sdkRequest<ConversationItemList>('POST',
+  return (await sdkRequest<ConversationItemList>(
+          'POST',
           '/conversations'
-'/${SdkUtils.pathSegment('conversation_id', conversationId)}/items',
+              '/${SdkUtils.pathSegment('conversation_id', conversationId)}/items',
           config: config,
           query: {'include': include},
           body: {'items': items},
           operationId: 'createConversationItems',
-          fromJsonRaw: (value) => ConversationItemList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ConversationItemList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Lists the items in a conversation. Use `after` to continue from an item ID, `limit` to control the number of
 /// results, and `order` to choose the direction of the results.
@@ -80,9 +85,10 @@ Future<ConversationItemList> listConversationItems(ClientConfig config,
     String? after,
     List<IncludeEnum>? include,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ConversationItemList>('GET',
+  return (await sdkRequest<ConversationItemList>(
+          'GET',
           '/conversations'
-'/${SdkUtils.pathSegment('conversation_id', conversationId)}/items',
+              '/${SdkUtils.pathSegment('conversation_id', conversationId)}/items',
           config: config,
           query: {
             'limit': limit,
@@ -91,17 +97,19 @@ Future<ConversationItemList> listConversationItems(ClientConfig config,
             'include': include
           },
           operationId: 'listConversationItems',
-          fromJsonRaw: (value) => ConversationItemList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ConversationItemList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Lists the items in a conversation. Use `after` to continue from an item ID, `limit` to control the number of
 /// results, and `order` to choose the direction of the results.
@@ -130,43 +138,38 @@ Future<ConversationItemList> listConversationItems(ClientConfig config,
 ///   to `false`, or when an organization is enrolled in the zero data retention
 ///   program).
 Stream<ConversationItem> listConversationItemsPaginated(
-  ClientConfig config,
-  {
-    required String conversationId,
-    int? limit,
-    ListConversationItemsOrder? order,
-    String? after,
-    List<IncludeEnum>? include,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in listConversationItemsPages(
-      config,
-      conversationId: conversationId,
-      limit: limit,
-      order: order,
-      after: after,
-      include: include,
-      requestOptions: requestOptions,
-    )
-  ) {
+  ClientConfig config, {
+  required String conversationId,
+  int? limit,
+  ListConversationItemsOrder? order,
+  String? after,
+  List<IncludeEnum>? include,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in listConversationItemsPages(
+    config,
+    conversationId: conversationId,
+    limit: limit,
+    order: order,
+    after: after,
+    include: include,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listConversationItemsPaginated], each with the answer it came in.
-Stream<SdkPage<ConversationItemList, ConversationItem>> listConversationItemsPages(
-  ClientConfig config,
-  {
-    required String conversationId,
-    int? limit,
-    ListConversationItemsOrder? order,
-    String? after,
-    List<IncludeEnum>? include,
-    RequestOptions? requestOptions,
-  }
-) async* {
+Stream<SdkPage<ConversationItemList, ConversationItem>>
+    listConversationItemsPages(
+  ClientConfig config, {
+  required String conversationId,
+  int? limit,
+  ListConversationItemsOrder? order,
+  String? after,
+  List<IncludeEnum>? include,
+  RequestOptions? requestOptions,
+}) async* {
   var sdkCursor = after;
   while (true) {
     final sdkPage = await listConversationItems(
@@ -188,7 +191,6 @@ Stream<SdkPage<ConversationItemList, ConversationItem>> listConversationItemsPag
   }
 }
 
-
 /// Retrieves a single item from a conversation. Use `conversation_id` and `item_id` to identify the conversation and
 /// the item you want to inspect.
 ///
@@ -207,22 +209,24 @@ Future<ConversationItem> getConversationItem(ClientConfig config,
     required String itemId,
     List<IncludeEnum>? include,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ConversationItem>('GET',
+  return (await sdkRequest<ConversationItem>(
+          'GET',
           '/conversations'
-'/${SdkUtils.pathSegment('conversation_id', conversationId)}/items'
-'/${SdkUtils.pathSegment('item_id', itemId)}',
+              '/${SdkUtils.pathSegment('conversation_id', conversationId)}/items'
+              '/${SdkUtils.pathSegment('item_id', itemId)}',
           config: config,
           query: {'include': include},
           operationId: 'getConversationItem',
           fromJsonRaw: (value) => ConversationItem.fromJson(value),
           options: requestOptions,
           errors: {
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Deletes an item from a conversation. Use `conversation_id` and `item_id` to identify the item to remove.
 ///
@@ -234,23 +238,24 @@ Future<ConversationResource> deleteConversationItem(ClientConfig config,
     {required String conversationId,
     required String itemId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ConversationResource>('DELETE',
+  return (await sdkRequest<ConversationResource>(
+          'DELETE',
           '/conversations'
-'/${SdkUtils.pathSegment('conversation_id', conversationId)}/items'
-'/${SdkUtils.pathSegment('item_id', itemId)}',
+              '/${SdkUtils.pathSegment('conversation_id', conversationId)}/items'
+              '/${SdkUtils.pathSegment('item_id', itemId)}',
           config: config,
           operationId: 'deleteConversationItem',
-          fromJsonRaw: (value) => ConversationResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ConversationResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Creates a conversation that can include metadata and initial context items. Use `items` to seed the conversation
 /// with up to 20 items; metadata can store additional key-value information.
@@ -275,16 +280,19 @@ Future<ConversationResource> createConversation(ClientConfig config,
             'items': SdkUtils.optional(items)
           },
           operationId: 'createConversation',
-          fromJsonRaw: (value) => ConversationResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ConversationResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Retrieves a conversation by its identifier. Use `conversation_id` to get the conversation's metadata and creation
 /// time.
@@ -294,40 +302,42 @@ Future<ConversationResource> createConversation(ClientConfig config,
 /// [conversationId] The ID of the conversation to retrieve.
 Future<ConversationResource> getConversation(ClientConfig config,
     {required String conversationId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ConversationResource>('GET',
+  return (await sdkRequest<ConversationResource>(
+          'GET',
           '/conversations'
-'/${SdkUtils.pathSegment('conversation_id', conversationId)}',
+              '/${SdkUtils.pathSegment('conversation_id', conversationId)}',
           config: config,
           operationId: 'getConversation',
-          fromJsonRaw: (value) => ConversationResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ConversationResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Delete a conversation. Items in the conversation will not be deleted.
 ///
 /// [conversationId] The ID of the conversation to delete.
 Future<DeletedConversationResource> deleteConversation(ClientConfig config,
     {required String conversationId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<DeletedConversationResource>('DELETE',
+  return (await sdkRequest<DeletedConversationResource>(
+          'DELETE',
           '/conversations'
-'/${SdkUtils.pathSegment('conversation_id', conversationId)}',
+              '/${SdkUtils.pathSegment('conversation_id', conversationId)}',
           config: config,
           operationId: 'deleteConversation',
-          fromJsonRaw: (value) => DeletedConversationResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => DeletedConversationResource.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Updates the metadata associated with a conversation. Supply the complete `metadata` value to replace the
 /// conversation's existing metadata, or use `null` to clear it.
@@ -344,19 +354,25 @@ Future<ConversationResource> updateConversation(ClientConfig config,
     {required String conversationId,
     required Map<String, dynamic>? metadata,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ConversationResource>('POST',
+  return (await sdkRequest<ConversationResource>(
+          'POST',
           '/conversations'
-'/${SdkUtils.pathSegment('conversation_id', conversationId)}',
+              '/${SdkUtils.pathSegment('conversation_id', conversationId)}',
           config: config,
           body: {'metadata': metadata},
           operationId: 'updateConversation',
-          fromJsonRaw: (value) => ConversationResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ConversationResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }

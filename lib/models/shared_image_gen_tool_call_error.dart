@@ -8,12 +8,16 @@ part of 'shared_image.dart';
 class ImageGenToolCallError implements SdkJsonModel {
   /// Required `string` value serialized in the `code` wire field.
   final String? code;
+
   /// The error type.
   final String type;
+
   /// A description of the error.
   final String message;
+
   /// Required `string` value serialized in the `param` wire field.
   final String? param;
+
   /// Public details for a `moderation_blocked` error, when available.
   final ImageGenToolCallModerationDetails? moderationDetails;
 
@@ -39,33 +43,44 @@ class ImageGenToolCallError implements SdkJsonModel {
     Object? message = sdkOmittedValue,
     Object? param = sdkOmittedValue,
     Object? moderationDetails = sdkOmittedValue,
-  }) => ImageGenToolCallError(
-    code: identical(code, sdkOmittedValue) ? this.code : code as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as String,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    param: identical(param, sdkOmittedValue) ? this.param : param as String?,
-    moderationDetails: identical(
-      moderationDetails,
-      sdkOmittedValue,
-    ) ? this.moderationDetails : moderationDetails as ImageGenToolCallModerationDetails?,
-  );
+  }) =>
+      ImageGenToolCallError(
+        code: identical(code, sdkOmittedValue) ? this.code : code as String?,
+        type: identical(type, sdkOmittedValue) ? this.type : type as String,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        param:
+            identical(param, sdkOmittedValue) ? this.param : param as String?,
+        moderationDetails: identical(
+          moderationDetails,
+          sdkOmittedValue,
+        )
+            ? this.moderationDetails
+            : moderationDetails as ImageGenToolCallModerationDetails?,
+      );
 
-  factory ImageGenToolCallError.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ImageGenToolCallError(
-    code: json['code'] as String?,
-    type: sdkRequired<String>(json['type'] as String?, 'type'),
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    param: json['param'] as String?,
-    moderationDetails: json['moderation_details'] != null ? ImageGenToolCallModerationDetails.fromJson(
-      json['moderation_details'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ImageGenToolCallError.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ImageGenToolCallError(
+            code: json['code'] as String?,
+            type: sdkRequired<String>(json['type'] as String?, 'type'),
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+            param: json['param'] as String?,
+            moderationDetails: json['moderation_details'] != null
+                ? ImageGenToolCallModerationDetails.fromJson(
+                    json['moderation_details'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'code': code,
-    'type': type,
-    'message': message,
-    'param': param,
-    if (moderationDetails case final value?) 'moderation_details': value.toJson(),
-  };
+        'code': code,
+        'type': type,
+        'message': message,
+        'param': param,
+        if (moderationDetails case final value?)
+          'moderation_details': value.toJson(),
+      };
 }

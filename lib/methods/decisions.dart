@@ -63,7 +63,8 @@ Future<DecisionResponse> createDecision(ClientConfig config,
             'prompt_cache_options': SdkUtils.optional(promptCacheOptions)
           },
           operationId: 'createDecision',
-          fromJsonRaw: (value) => DecisionResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DecisionResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }

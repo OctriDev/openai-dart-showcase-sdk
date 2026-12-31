@@ -8,8 +8,10 @@ part of 'chat_chat_completion_request.dart';
 class ChatCompletionRequestMessageContentPartText implements SdkJsonModel {
   /// The type of the content part.
   final ChatCompletionRequestMessageContentPartTextType type;
+
   /// The text content.
   final String text;
+
   /// Marks the exact end of a reusable prompt prefix. The breakpoint inherits its TTL from the request's
   /// `prompt_cache_options.ttl`; the boundary is not rounded to a token block.
   final PromptCacheBreakpointParam? promptCacheBreakpoint;
@@ -30,31 +32,44 @@ class ChatCompletionRequestMessageContentPartText implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? text = sdkOmittedValue,
     Object? promptCacheBreakpoint = sdkOmittedValue,
-  }) => ChatCompletionRequestMessageContentPartText(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ChatCompletionRequestMessageContentPartTextType,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String,
-    promptCacheBreakpoint: identical(
-      promptCacheBreakpoint,
-      sdkOmittedValue,
-    ) ? this.promptCacheBreakpoint : promptCacheBreakpoint as PromptCacheBreakpointParam?,
-  );
+  }) =>
+      ChatCompletionRequestMessageContentPartText(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ChatCompletionRequestMessageContentPartTextType,
+        text: identical(text, sdkOmittedValue) ? this.text : text as String,
+        promptCacheBreakpoint: identical(
+          promptCacheBreakpoint,
+          sdkOmittedValue,
+        )
+            ? this.promptCacheBreakpoint
+            : promptCacheBreakpoint as PromptCacheBreakpointParam?,
+      );
 
-  factory ChatCompletionRequestMessageContentPartText.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ChatCompletionRequestMessageContentPartText(
-    type: sdkRequired<ChatCompletionRequestMessageContentPartTextType>(
-      json['type'] != null ? ChatCompletionRequestMessageContentPartTextType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    text: sdkRequired<String>(json['text'] as String?, 'text'),
-    promptCacheBreakpoint: json['prompt_cache_breakpoint'] != null ? PromptCacheBreakpointParam.fromJson(
-      json['prompt_cache_breakpoint'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ChatCompletionRequestMessageContentPartText.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ChatCompletionRequestMessageContentPartText(
+            type: sdkRequired<ChatCompletionRequestMessageContentPartTextType>(
+              json['type'] != null
+                  ? ChatCompletionRequestMessageContentPartTextType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            text: sdkRequired<String>(json['text'] as String?, 'text'),
+            promptCacheBreakpoint: json['prompt_cache_breakpoint'] != null
+                ? PromptCacheBreakpointParam.fromJson(
+                    json['prompt_cache_breakpoint'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'text': text,
-    if (promptCacheBreakpoint case final value?) 'prompt_cache_breakpoint': value.toJson(),
-  };
+        'type': type.toJson(),
+        'text': text,
+        if (promptCacheBreakpoint case final value?)
+          'prompt_cache_breakpoint': value.toJson(),
+      };
 }

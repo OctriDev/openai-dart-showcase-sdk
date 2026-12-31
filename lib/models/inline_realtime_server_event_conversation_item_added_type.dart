@@ -10,14 +10,19 @@ enum RealtimeServerEventConversationItemAddedType {
 
   static RealtimeServerEventConversationItemAddedType fromJson(String value) {
     switch (value) {
-      case 'conversation.item.added': return RealtimeServerEventConversationItemAddedType.conversationItemAdded;
-      default: throw ArgumentError('Unknown RealtimeServerEventConversationItemAddedType: $value');
+      case 'conversation.item.added':
+        return RealtimeServerEventConversationItemAddedType
+            .conversationItemAdded;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeServerEventConversationItemAddedType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeServerEventConversationItemAddedType.conversationItemAdded: return 'conversation.item.added';
+      case RealtimeServerEventConversationItemAddedType.conversationItemAdded:
+        return 'conversation.item.added';
     }
   }
 
@@ -31,14 +36,20 @@ enum RealtimeServerEventConversationItemCreatedType {
 
   static RealtimeServerEventConversationItemCreatedType fromJson(String value) {
     switch (value) {
-      case 'conversation.item.created': return RealtimeServerEventConversationItemCreatedType.conversationItemCreated;
-      default: throw ArgumentError('Unknown RealtimeServerEventConversationItemCreatedType: $value');
+      case 'conversation.item.created':
+        return RealtimeServerEventConversationItemCreatedType
+            .conversationItemCreated;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeServerEventConversationItemCreatedType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeServerEventConversationItemCreatedType.conversationItemCreated: return 'conversation.item.created';
+      case RealtimeServerEventConversationItemCreatedType
+            .conversationItemCreated:
+        return 'conversation.item.created';
     }
   }
 
@@ -52,14 +63,20 @@ enum RealtimeServerEventConversationItemDeletedType {
 
   static RealtimeServerEventConversationItemDeletedType fromJson(String value) {
     switch (value) {
-      case 'conversation.item.deleted': return RealtimeServerEventConversationItemDeletedType.conversationItemDeleted;
-      default: throw ArgumentError('Unknown RealtimeServerEventConversationItemDeletedType: $value');
+      case 'conversation.item.deleted':
+        return RealtimeServerEventConversationItemDeletedType
+            .conversationItemDeleted;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeServerEventConversationItemDeletedType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeServerEventConversationItemDeletedType.conversationItemDeleted: return 'conversation.item.deleted';
+      case RealtimeServerEventConversationItemDeletedType
+            .conversationItemDeleted:
+        return 'conversation.item.deleted';
     }
   }
 
@@ -73,14 +90,18 @@ enum RealtimeServerEventConversationItemDoneType {
 
   static RealtimeServerEventConversationItemDoneType fromJson(String value) {
     switch (value) {
-      case 'conversation.item.done': return RealtimeServerEventConversationItemDoneType.conversationItemDone;
-      default: throw ArgumentError('Unknown RealtimeServerEventConversationItemDoneType: $value');
+      case 'conversation.item.done':
+        return RealtimeServerEventConversationItemDoneType.conversationItemDone;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeServerEventConversationItemDoneType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeServerEventConversationItemDoneType.conversationItemDone: return 'conversation.item.done';
+      case RealtimeServerEventConversationItemDoneType.conversationItemDone:
+        return 'conversation.item.done';
     }
   }
 
@@ -93,18 +114,23 @@ enum RealtimeServerEventConversationItemDoneType {
 enum RealtimeServerEventConversationItemInputAudioTranscriptionCompletedType {
   conversationItemInputAudioTranscriptionCompleted;
 
-  static RealtimeServerEventConversationItemInputAudioTranscriptionCompletedType fromJson(String value) {
+  static RealtimeServerEventConversationItemInputAudioTranscriptionCompletedType
+      fromJson(String value) {
     switch (value) {
-      case 'conversation.item.input_audio_transcription.completed': return RealtimeServerEventConversationItemInputAudioTranscriptionCompletedType.conversationItemInputAudioTranscriptionCompleted;
-      default: throw ArgumentError(
-        'Unknown RealtimeServerEventConversationItemInputAudioTranscriptionCompletedType: $value'
-      );
+      case 'conversation.item.input_audio_transcription.completed':
+        return RealtimeServerEventConversationItemInputAudioTranscriptionCompletedType
+            .conversationItemInputAudioTranscriptionCompleted;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeServerEventConversationItemInputAudioTranscriptionCompletedType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeServerEventConversationItemInputAudioTranscriptionCompletedType.conversationItemInputAudioTranscriptionCompleted: return 'conversation.item.input_audio_transcription.completed';
+      case RealtimeServerEventConversationItemInputAudioTranscriptionCompletedType
+            .conversationItemInputAudioTranscriptionCompleted:
+        return 'conversation.item.input_audio_transcription.completed';
     }
   }
 
@@ -116,18 +142,23 @@ enum RealtimeServerEventConversationItemInputAudioTranscriptionCompletedType {
 enum RealtimeServerEventConversationItemInputAudioTranscriptionDeltaType {
   conversationItemInputAudioTranscriptionDelta;
 
-  static RealtimeServerEventConversationItemInputAudioTranscriptionDeltaType fromJson(String value) {
+  static RealtimeServerEventConversationItemInputAudioTranscriptionDeltaType
+      fromJson(String value) {
     switch (value) {
-      case 'conversation.item.input_audio_transcription.delta': return RealtimeServerEventConversationItemInputAudioTranscriptionDeltaType.conversationItemInputAudioTranscriptionDelta;
-      default: throw ArgumentError(
-        'Unknown RealtimeServerEventConversationItemInputAudioTranscriptionDeltaType: $value'
-      );
+      case 'conversation.item.input_audio_transcription.delta':
+        return RealtimeServerEventConversationItemInputAudioTranscriptionDeltaType
+            .conversationItemInputAudioTranscriptionDelta;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeServerEventConversationItemInputAudioTranscriptionDeltaType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeServerEventConversationItemInputAudioTranscriptionDeltaType.conversationItemInputAudioTranscriptionDelta: return 'conversation.item.input_audio_transcription.delta';
+      case RealtimeServerEventConversationItemInputAudioTranscriptionDeltaType
+            .conversationItemInputAudioTranscriptionDelta:
+        return 'conversation.item.input_audio_transcription.delta';
     }
   }
 
@@ -140,18 +171,23 @@ enum RealtimeServerEventConversationItemInputAudioTranscriptionDeltaType {
 enum RealtimeServerEventConversationItemInputAudioTranscriptionFailedType {
   conversationItemInputAudioTranscriptionFailed;
 
-  static RealtimeServerEventConversationItemInputAudioTranscriptionFailedType fromJson(String value) {
+  static RealtimeServerEventConversationItemInputAudioTranscriptionFailedType
+      fromJson(String value) {
     switch (value) {
-      case 'conversation.item.input_audio_transcription.failed': return RealtimeServerEventConversationItemInputAudioTranscriptionFailedType.conversationItemInputAudioTranscriptionFailed;
-      default: throw ArgumentError(
-        'Unknown RealtimeServerEventConversationItemInputAudioTranscriptionFailedType: $value'
-      );
+      case 'conversation.item.input_audio_transcription.failed':
+        return RealtimeServerEventConversationItemInputAudioTranscriptionFailedType
+            .conversationItemInputAudioTranscriptionFailed;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeServerEventConversationItemInputAudioTranscriptionFailedType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeServerEventConversationItemInputAudioTranscriptionFailedType.conversationItemInputAudioTranscriptionFailed: return 'conversation.item.input_audio_transcription.failed';
+      case RealtimeServerEventConversationItemInputAudioTranscriptionFailedType
+            .conversationItemInputAudioTranscriptionFailed:
+        return 'conversation.item.input_audio_transcription.failed';
     }
   }
 
@@ -163,18 +199,23 @@ enum RealtimeServerEventConversationItemInputAudioTranscriptionFailedType {
 enum RealtimeServerEventConversationItemInputAudioTranscriptionSegmentType {
   conversationItemInputAudioTranscriptionSegment;
 
-  static RealtimeServerEventConversationItemInputAudioTranscriptionSegmentType fromJson(String value) {
+  static RealtimeServerEventConversationItemInputAudioTranscriptionSegmentType
+      fromJson(String value) {
     switch (value) {
-      case 'conversation.item.input_audio_transcription.segment': return RealtimeServerEventConversationItemInputAudioTranscriptionSegmentType.conversationItemInputAudioTranscriptionSegment;
-      default: throw ArgumentError(
-        'Unknown RealtimeServerEventConversationItemInputAudioTranscriptionSegmentType: $value'
-      );
+      case 'conversation.item.input_audio_transcription.segment':
+        return RealtimeServerEventConversationItemInputAudioTranscriptionSegmentType
+            .conversationItemInputAudioTranscriptionSegment;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeServerEventConversationItemInputAudioTranscriptionSegmentType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeServerEventConversationItemInputAudioTranscriptionSegmentType.conversationItemInputAudioTranscriptionSegment: return 'conversation.item.input_audio_transcription.segment';
+      case RealtimeServerEventConversationItemInputAudioTranscriptionSegmentType
+            .conversationItemInputAudioTranscriptionSegment:
+        return 'conversation.item.input_audio_transcription.segment';
     }
   }
 
@@ -186,16 +227,23 @@ enum RealtimeServerEventConversationItemInputAudioTranscriptionSegmentType {
 enum RealtimeServerEventConversationItemRetrievedType {
   conversationItemRetrieved;
 
-  static RealtimeServerEventConversationItemRetrievedType fromJson(String value) {
+  static RealtimeServerEventConversationItemRetrievedType fromJson(
+      String value) {
     switch (value) {
-      case 'conversation.item.retrieved': return RealtimeServerEventConversationItemRetrievedType.conversationItemRetrieved;
-      default: throw ArgumentError('Unknown RealtimeServerEventConversationItemRetrievedType: $value');
+      case 'conversation.item.retrieved':
+        return RealtimeServerEventConversationItemRetrievedType
+            .conversationItemRetrieved;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeServerEventConversationItemRetrievedType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeServerEventConversationItemRetrievedType.conversationItemRetrieved: return 'conversation.item.retrieved';
+      case RealtimeServerEventConversationItemRetrievedType
+            .conversationItemRetrieved:
+        return 'conversation.item.retrieved';
     }
   }
 
@@ -207,16 +255,23 @@ enum RealtimeServerEventConversationItemRetrievedType {
 enum RealtimeServerEventConversationItemTruncatedType {
   conversationItemTruncated;
 
-  static RealtimeServerEventConversationItemTruncatedType fromJson(String value) {
+  static RealtimeServerEventConversationItemTruncatedType fromJson(
+      String value) {
     switch (value) {
-      case 'conversation.item.truncated': return RealtimeServerEventConversationItemTruncatedType.conversationItemTruncated;
-      default: throw ArgumentError('Unknown RealtimeServerEventConversationItemTruncatedType: $value');
+      case 'conversation.item.truncated':
+        return RealtimeServerEventConversationItemTruncatedType
+            .conversationItemTruncated;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeServerEventConversationItemTruncatedType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeServerEventConversationItemTruncatedType.conversationItemTruncated: return 'conversation.item.truncated';
+      case RealtimeServerEventConversationItemTruncatedType
+            .conversationItemTruncated:
+        return 'conversation.item.truncated';
     }
   }
 
@@ -230,14 +285,17 @@ enum RealtimeServerEventErrorType {
 
   static RealtimeServerEventErrorType fromJson(String value) {
     switch (value) {
-      case 'error': return RealtimeServerEventErrorType.error;
-      default: throw ArgumentError('Unknown RealtimeServerEventErrorType: $value');
+      case 'error':
+        return RealtimeServerEventErrorType.error;
+      default:
+        throw ArgumentError('Unknown RealtimeServerEventErrorType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeServerEventErrorType.error: return 'error';
+      case RealtimeServerEventErrorType.error:
+        return 'error';
     }
   }
 
@@ -251,14 +309,20 @@ enum RealtimeServerEventInputAudioBufferClearedType {
 
   static RealtimeServerEventInputAudioBufferClearedType fromJson(String value) {
     switch (value) {
-      case 'input_audio_buffer.cleared': return RealtimeServerEventInputAudioBufferClearedType.inputAudioBufferCleared;
-      default: throw ArgumentError('Unknown RealtimeServerEventInputAudioBufferClearedType: $value');
+      case 'input_audio_buffer.cleared':
+        return RealtimeServerEventInputAudioBufferClearedType
+            .inputAudioBufferCleared;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeServerEventInputAudioBufferClearedType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeServerEventInputAudioBufferClearedType.inputAudioBufferCleared: return 'input_audio_buffer.cleared';
+      case RealtimeServerEventInputAudioBufferClearedType
+            .inputAudioBufferCleared:
+        return 'input_audio_buffer.cleared';
     }
   }
 
@@ -270,16 +334,23 @@ enum RealtimeServerEventInputAudioBufferClearedType {
 enum RealtimeServerEventInputAudioBufferCommittedType {
   inputAudioBufferCommitted;
 
-  static RealtimeServerEventInputAudioBufferCommittedType fromJson(String value) {
+  static RealtimeServerEventInputAudioBufferCommittedType fromJson(
+      String value) {
     switch (value) {
-      case 'input_audio_buffer.committed': return RealtimeServerEventInputAudioBufferCommittedType.inputAudioBufferCommitted;
-      default: throw ArgumentError('Unknown RealtimeServerEventInputAudioBufferCommittedType: $value');
+      case 'input_audio_buffer.committed':
+        return RealtimeServerEventInputAudioBufferCommittedType
+            .inputAudioBufferCommitted;
+      default:
+        throw ArgumentError(
+            'Unknown RealtimeServerEventInputAudioBufferCommittedType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RealtimeServerEventInputAudioBufferCommittedType.inputAudioBufferCommitted: return 'input_audio_buffer.committed';
+      case RealtimeServerEventInputAudioBufferCommittedType
+            .inputAudioBufferCommitted:
+        return 'input_audio_buffer.committed';
     }
   }
 

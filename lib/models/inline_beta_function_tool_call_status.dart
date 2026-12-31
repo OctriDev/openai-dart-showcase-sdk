@@ -7,12 +7,12 @@ part of 'inline.dart';
 /// The status of the item. One of `in_progress`, `completed`, or
 /// `incomplete`. Populated when items are returned via API.
 final class BetaFunctionToolCallStatus {
-
   final String value;
 
   const BetaFunctionToolCallStatus._(this.value);
 
-  factory BetaFunctionToolCallStatus.fromJson(String value) => BetaFunctionToolCallStatus._(value);
+  factory BetaFunctionToolCallStatus.fromJson(String value) =>
+      BetaFunctionToolCallStatus._(value);
 
   static const inProgress = BetaFunctionToolCallStatus._('in_progress');
   static const completed = BetaFunctionToolCallStatus._('completed');
@@ -20,12 +20,15 @@ final class BetaFunctionToolCallStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaFunctionToolCallStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaFunctionToolCallStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the function tool call. Always `function_call`.
@@ -34,14 +37,17 @@ enum BetaFunctionToolCallType {
 
   static BetaFunctionToolCallType fromJson(String value) {
     switch (value) {
-      case 'function_call': return BetaFunctionToolCallType.functionCall;
-      default: throw ArgumentError('Unknown BetaFunctionToolCallType: $value');
+      case 'function_call':
+        return BetaFunctionToolCallType.functionCall;
+      default:
+        throw ArgumentError('Unknown BetaFunctionToolCallType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaFunctionToolCallType.functionCall: return 'function_call';
+      case BetaFunctionToolCallType.functionCall:
+        return 'function_call';
     }
   }
 
@@ -52,12 +58,12 @@ enum BetaFunctionToolCallType {
 /// The status of the item. One of `in_progress`, `completed`, or
 /// `incomplete`. Populated when items are returned via API.
 final class BetaFunctionToolCallOutputStatus {
-
   final String value;
 
   const BetaFunctionToolCallOutputStatus._(this.value);
 
-  factory BetaFunctionToolCallOutputStatus.fromJson(String value) => BetaFunctionToolCallOutputStatus._(value);
+  factory BetaFunctionToolCallOutputStatus.fromJson(String value) =>
+      BetaFunctionToolCallOutputStatus._(value);
 
   static const inProgress = BetaFunctionToolCallOutputStatus._('in_progress');
   static const completed = BetaFunctionToolCallOutputStatus._('completed');
@@ -65,12 +71,15 @@ final class BetaFunctionToolCallOutputStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaFunctionToolCallOutputStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaFunctionToolCallOutputStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the function tool call output. Always `function_call_output`.
@@ -79,14 +88,17 @@ enum BetaFunctionToolCallOutputType {
 
   static BetaFunctionToolCallOutputType fromJson(String value) {
     switch (value) {
-      case 'function_call_output': return BetaFunctionToolCallOutputType.functionCallOutput;
-      default: throw ArgumentError('Unknown BetaFunctionToolCallOutputType: $value');
+      case 'function_call_output':
+        return BetaFunctionToolCallOutputType.functionCallOutput;
+      default:
+        throw ArgumentError('Unknown BetaFunctionToolCallOutputType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaFunctionToolCallOutputType.functionCallOutput: return 'function_call_output';
+      case BetaFunctionToolCallOutputType.functionCallOutput:
+        return 'function_call_output';
     }
   }
 
@@ -100,14 +112,17 @@ enum BetaFunctionToolParamType {
 
   static BetaFunctionToolParamType fromJson(String value) {
     switch (value) {
-      case 'function': return BetaFunctionToolParamType.function;
-      default: throw ArgumentError('Unknown BetaFunctionToolParamType: $value');
+      case 'function':
+        return BetaFunctionToolParamType.function;
+      default:
+        throw ArgumentError('Unknown BetaFunctionToolParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaFunctionToolParamType.function: return 'function';
+      case BetaFunctionToolParamType.function:
+        return 'function';
     }
   }
 
@@ -121,14 +136,17 @@ enum BetaHTTPErrorType {
 
   static BetaHTTPErrorType fromJson(String value) {
     switch (value) {
-      case 'http_error': return BetaHTTPErrorType.httpError;
-      default: throw ArgumentError('Unknown BetaHTTPErrorType: $value');
+      case 'http_error':
+        return BetaHTTPErrorType.httpError;
+      default:
+        throw ArgumentError('Unknown BetaHTTPErrorType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaHTTPErrorType.httpError: return 'http_error';
+      case BetaHTTPErrorType.httpError:
+        return 'http_error';
     }
   }
 
@@ -144,12 +162,12 @@ enum BetaHTTPErrorType {
 /// preview. When using `transparent`, set the output format to `png` or `webp`.
 /// Default: `auto`.
 final class BetaImageGenToolBackground {
-
   final String value;
 
   const BetaImageGenToolBackground._(this.value);
 
-  factory BetaImageGenToolBackground.fromJson(String value) => BetaImageGenToolBackground._(value);
+  factory BetaImageGenToolBackground.fromJson(String value) =>
+      BetaImageGenToolBackground._(value);
 
   static const transparent = BetaImageGenToolBackground._('transparent');
   static const opaque = BetaImageGenToolBackground._('opaque');
@@ -157,45 +175,51 @@ final class BetaImageGenToolBackground {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaImageGenToolBackground && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaImageGenToolBackground && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Moderation level for the generated image. Default: `auto`.
 final class BetaImageGenToolModeration {
-
   final String value;
 
   const BetaImageGenToolModeration._(this.value);
 
-  factory BetaImageGenToolModeration.fromJson(String value) => BetaImageGenToolModeration._(value);
+  factory BetaImageGenToolModeration.fromJson(String value) =>
+      BetaImageGenToolModeration._(value);
 
   static const auto = BetaImageGenToolModeration._('auto');
   static const low = BetaImageGenToolModeration._('low');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaImageGenToolModeration && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaImageGenToolModeration && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The output format of the generated image. One of `png`, `webp`, or
 /// `jpeg`. Default: `png`.
 final class BetaImageGenToolOutputFormat {
-
   final String value;
 
   const BetaImageGenToolOutputFormat._(this.value);
 
-  factory BetaImageGenToolOutputFormat.fromJson(String value) => BetaImageGenToolOutputFormat._(value);
+  factory BetaImageGenToolOutputFormat.fromJson(String value) =>
+      BetaImageGenToolOutputFormat._(value);
 
   static const png = BetaImageGenToolOutputFormat._('png');
   static const webp = BetaImageGenToolOutputFormat._('webp');
@@ -203,12 +227,15 @@ final class BetaImageGenToolOutputFormat {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaImageGenToolOutputFormat && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaImageGenToolOutputFormat && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The quality of the generated image. The GPT image models support `low`,
@@ -216,12 +243,12 @@ final class BetaImageGenToolOutputFormat {
 /// including their `2026-09-08` snapshots, also support `xhigh` and `max`.
 /// Default: `auto`.
 final class BetaImageGenToolQuality {
-
   final String value;
 
   const BetaImageGenToolQuality._(this.value);
 
-  factory BetaImageGenToolQuality.fromJson(String value) => BetaImageGenToolQuality._(value);
+  factory BetaImageGenToolQuality.fromJson(String value) =>
+      BetaImageGenToolQuality._(value);
 
   static const low = BetaImageGenToolQuality._('low');
   static const medium = BetaImageGenToolQuality._('medium');
@@ -232,12 +259,15 @@ final class BetaImageGenToolQuality {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaImageGenToolQuality && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaImageGenToolQuality && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the image generation tool. Always `image_generation`.
@@ -246,14 +276,17 @@ enum BetaImageGenToolType {
 
   static BetaImageGenToolType fromJson(String value) {
     switch (value) {
-      case 'image_generation': return BetaImageGenToolType.imageGeneration;
-      default: throw ArgumentError('Unknown BetaImageGenToolType: $value');
+      case 'image_generation':
+        return BetaImageGenToolType.imageGeneration;
+      default:
+        throw ArgumentError('Unknown BetaImageGenToolType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaImageGenToolType.imageGeneration: return 'image_generation';
+      case BetaImageGenToolType.imageGeneration:
+        return 'image_generation';
     }
   }
 
@@ -264,12 +297,12 @@ enum BetaImageGenToolType {
 /// The quality of the image generated by the image generation tool call. One of `low`, `medium`, `high`, `xhigh`,
 /// `max`, or `auto`.
 final class BetaImageGenToolCallQualityPreset {
-
   final String value;
 
   const BetaImageGenToolCallQualityPreset._(this.value);
 
-  factory BetaImageGenToolCallQualityPreset.fromJson(String value) => BetaImageGenToolCallQualityPreset._(value);
+  factory BetaImageGenToolCallQualityPreset.fromJson(String value) =>
+      BetaImageGenToolCallQualityPreset._(value);
 
   static const low = BetaImageGenToolCallQualityPreset._('low');
   static const medium = BetaImageGenToolCallQualityPreset._('medium');
@@ -280,10 +313,13 @@ final class BetaImageGenToolCallQualityPreset {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaImageGenToolCallQualityPreset && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaImageGenToolCallQualityPreset && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

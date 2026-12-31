@@ -10,51 +10,70 @@ sealed class RealtimeResponseCreateParamsToolChoice extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = ToolChoiceFunction.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RealtimeResponseCreateParamsToolChoiceFunction(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RealtimeResponseCreateParamsToolChoiceFunction(value);
+        }
       } catch (_) {}
       try {
         final value = ToolChoiceMCP.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return RealtimeResponseCreateParamsToolChoiceMCP(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return RealtimeResponseCreateParamsToolChoiceMCP(value);
+        }
       } catch (_) {}
     }
     try {
-      return RealtimeResponseCreateParamsToolChoiceOptions(ToolChoiceOptions.fromJson(json as String));
+      return RealtimeResponseCreateParamsToolChoiceOptions(
+          ToolChoiceOptions.fromJson(json as String));
     } catch (_) {}
     try {
-      return RealtimeResponseCreateParamsToolChoiceFunction(ToolChoiceFunction.fromJson(json as Map<String, dynamic>));
+      return RealtimeResponseCreateParamsToolChoiceFunction(
+          ToolChoiceFunction.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return RealtimeResponseCreateParamsToolChoiceMCP(ToolChoiceMCP.fromJson(json as Map<String, dynamic>));
+      return RealtimeResponseCreateParamsToolChoiceMCP(
+          ToolChoiceMCP.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"function", "mcp"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"function", "mcp"}.contains(json["type"])) {
       return UnknownRealtimeResponseCreateParamsToolChoice(json);
     }
-    throw FormatException("No variant matched for RealtimeResponseCreateParamsToolChoice");
+    throw FormatException(
+        "No variant matched for RealtimeResponseCreateParamsToolChoice");
   }
 }
 
-final class RealtimeResponseCreateParamsToolChoiceOptions extends RealtimeResponseCreateParamsToolChoice {
+final class RealtimeResponseCreateParamsToolChoiceOptions
+    extends RealtimeResponseCreateParamsToolChoice {
   final ToolChoiceOptions value;
   const RealtimeResponseCreateParamsToolChoiceOptions(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RealtimeResponseCreateParamsToolChoiceFunction extends RealtimeResponseCreateParamsToolChoice {
+final class RealtimeResponseCreateParamsToolChoiceFunction
+    extends RealtimeResponseCreateParamsToolChoice {
   final ToolChoiceFunction value;
   const RealtimeResponseCreateParamsToolChoiceFunction(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RealtimeResponseCreateParamsToolChoiceMCP extends RealtimeResponseCreateParamsToolChoice {
+final class RealtimeResponseCreateParamsToolChoiceMCP
+    extends RealtimeResponseCreateParamsToolChoice {
   final ToolChoiceMCP value;
   const RealtimeResponseCreateParamsToolChoiceMCP(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [RealtimeResponseCreateParamsToolChoice] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownRealtimeResponseCreateParamsToolChoice extends RealtimeResponseCreateParamsToolChoice {
+final class UnknownRealtimeResponseCreateParamsToolChoice
+    extends RealtimeResponseCreateParamsToolChoice {
   final Map<String, dynamic> raw;
   const UnknownRealtimeResponseCreateParamsToolChoice(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

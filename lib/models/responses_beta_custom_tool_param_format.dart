@@ -10,20 +10,28 @@ sealed class BetaCustomToolParamFormat extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = BetaCustomTextFormatParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaCustomToolParamFormatText(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaCustomToolParamFormatText(value);
+        }
       } catch (_) {}
       try {
         final value = BetaCustomGrammarFormatParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaCustomToolParamFormatGrammar(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaCustomToolParamFormatGrammar(value);
+        }
       } catch (_) {}
     }
     try {
-      return BetaCustomToolParamFormatText(BetaCustomTextFormatParam.fromJson(json as Map<String, dynamic>));
+      return BetaCustomToolParamFormatText(
+          BetaCustomTextFormatParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return BetaCustomToolParamFormatGrammar(BetaCustomGrammarFormatParam.fromJson(json as Map<String, dynamic>));
+      return BetaCustomToolParamFormatGrammar(
+          BetaCustomGrammarFormatParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"text", "grammar"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"text", "grammar"}.contains(json["type"])) {
       return UnknownBetaCustomToolParamFormat(json);
     }
     throw FormatException("No variant matched for BetaCustomToolParamFormat");
@@ -33,19 +41,23 @@ sealed class BetaCustomToolParamFormat extends SdkUnion {
 final class BetaCustomToolParamFormatText extends BetaCustomToolParamFormat {
   final BetaCustomTextFormatParam value;
   const BetaCustomToolParamFormatText(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaCustomToolParamFormatGrammar extends BetaCustomToolParamFormat {
   final BetaCustomGrammarFormatParam value;
   const BetaCustomToolParamFormatGrammar(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaCustomToolParamFormat] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownBetaCustomToolParamFormat extends BetaCustomToolParamFormat {
   final Map<String, dynamic> raw;
   const UnknownBetaCustomToolParamFormat(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

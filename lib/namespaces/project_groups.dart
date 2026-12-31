@@ -6,6 +6,7 @@ part of '../open_ai.dart';
 class ProjectGroupsNamespace {
   final ClientConfig _config;
   ProjectGroupsNamespace(ClientConfig config) : _config = config;
+
   /// Lists the groups that have access to a project. Use `after` to continue from the last group in a previous
   /// response, and set `limit` and `order` to control the page size and sort order.
   ///
@@ -98,5 +99,4 @@ class ProjectGroupsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

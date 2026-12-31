@@ -6,13 +6,13 @@ part of '../open_ai.dart';
 class ModelsNamespace {
   final ClientConfig _config;
   ModelsNamespace(ClientConfig config) : _config = config;
+
   /// Lists currently available models and basic information about each one, including its owner and availability. Use
   /// the list to inspect model identifiers and ownership before selecting a model for another request.
   ///
   /// Lists the currently available models, and provides basic information about each one such as the owner and
   /// availability.
-  Future<ListModelsResponse> list(
-      {RequestOptions? requestOptions}) async {
+  Future<ListModelsResponse> list({RequestOptions? requestOptions}) async {
     return models_methods.listModels(_config, requestOptions: requestOptions);
   }
 
@@ -22,7 +22,8 @@ class ModelsNamespace {
   /// Retrieves a model instance, providing basic information about the model such as the owner and permissioning.
   Future<Model> retrieve(
       {required String model, RequestOptions? requestOptions}) async {
-    return models_methods.retrieveModel(_config, model: model, requestOptions: requestOptions);
+    return models_methods.retrieveModel(_config,
+        model: model, requestOptions: requestOptions);
   }
 
   /// Deletes a fine-tuned model. The authenticated user must have the Owner role in the organization and a credential
@@ -31,7 +32,7 @@ class ModelsNamespace {
   /// Delete a fine-tuned model. You must have the Owner role in your organization to delete a model.
   Future<DeleteModelResponse> delete(
       {required String model, RequestOptions? requestOptions}) async {
-    return models_methods.deleteModel(_config, model: model, requestOptions: requestOptions);
+    return models_methods.deleteModel(_config,
+        model: model, requestOptions: requestOptions);
   }
-
 }

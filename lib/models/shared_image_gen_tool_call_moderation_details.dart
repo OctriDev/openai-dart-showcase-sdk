@@ -8,10 +8,12 @@ part of 'shared_image.dart';
 class ImageGenToolCallModerationDetails implements SdkJsonModel {
   /// The stage where moderation blocked the image generation call.
   final ImageGenToolCallModerationDetailsModerationStage moderationStage;
+
   /// Public moderation categories. New category values may be added over time.
   final List<String> categories;
 
-  const ImageGenToolCallModerationDetails({required this.moderationStage, required this.categories});
+  const ImageGenToolCallModerationDetails(
+      {required this.moderationStage, required this.categories});
 
   ImageGenToolCallModerationDetails Function({
     ImageGenToolCallModerationDetailsModerationStage moderationStage,
@@ -21,31 +23,42 @@ class ImageGenToolCallModerationDetails implements SdkJsonModel {
   ImageGenToolCallModerationDetails _copyWith({
     Object? moderationStage = sdkOmittedValue,
     Object? categories = sdkOmittedValue,
-  }) => ImageGenToolCallModerationDetails(
-    moderationStage: identical(
-      moderationStage,
-      sdkOmittedValue,
-    ) ? this.moderationStage : moderationStage as ImageGenToolCallModerationDetailsModerationStage,
-    categories: identical(categories, sdkOmittedValue) ? this.categories : categories as List<String>,
-  );
+  }) =>
+      ImageGenToolCallModerationDetails(
+        moderationStage: identical(
+          moderationStage,
+          sdkOmittedValue,
+        )
+            ? this.moderationStage
+            : moderationStage
+                as ImageGenToolCallModerationDetailsModerationStage,
+        categories: identical(categories, sdkOmittedValue)
+            ? this.categories
+            : categories as List<String>,
+      );
 
-  factory ImageGenToolCallModerationDetails.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ImageGenToolCallModerationDetails(
-    moderationStage: sdkRequired<ImageGenToolCallModerationDetailsModerationStage>(
-      json['moderation_stage'] != null
-        ? ImageGenToolCallModerationDetailsModerationStage.fromJson(json['moderation_stage'] as String)
-        : null,
-      'moderation_stage',
-    ),
-    categories: sdkRequired<List<String>>(
-      (json['categories'] as List?)?.map((e) => e as String).toList(),
-      'categories',
-    ),
-  ), json);
+  factory ImageGenToolCallModerationDetails.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ImageGenToolCallModerationDetails(
+            moderationStage:
+                sdkRequired<ImageGenToolCallModerationDetailsModerationStage>(
+              json['moderation_stage'] != null
+                  ? ImageGenToolCallModerationDetailsModerationStage.fromJson(
+                      json['moderation_stage'] as String)
+                  : null,
+              'moderation_stage',
+            ),
+            categories: sdkRequired<List<String>>(
+              (json['categories'] as List?)?.map((e) => e as String).toList(),
+              'categories',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'moderation_stage': moderationStage.toJson(),
-    'categories': categories,
-  };
+        'moderation_stage': moderationStage.toJson(),
+        'categories': categories,
+      };
 }

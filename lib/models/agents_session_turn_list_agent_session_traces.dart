@@ -8,12 +8,16 @@ part of 'agents_session_turn.dart';
 class SessionTurnTraceResource implements SdkJsonModel {
   /// The root turn ID. Use this ID as the pagination anchor.
   final String id;
+
   /// The object type, which is always `agent.session.trace`.
   final SessionTurnTraceResourceObject object;
+
   /// The session that owns this trace.
   final String sessionId;
+
   /// The Unix timestamp in seconds when the root turn was created.
   final int createdAt;
+
   /// An OTLP JSON ExportTraceServiceRequest containing resourceSpans. Only currently published data is returned; later
   /// trace updates are not awaited.
   final Map<String, dynamic> otlp;
@@ -40,31 +44,52 @@ class SessionTurnTraceResource implements SdkJsonModel {
     Object? sessionId = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? otlp = sdkOmittedValue,
-  }) => SessionTurnTraceResource(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    object: identical(object, sdkOmittedValue) ? this.object : object as SessionTurnTraceResourceObject,
-    sessionId: identical(sessionId, sdkOmittedValue) ? this.sessionId : sessionId as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int,
-    otlp: identical(otlp, sdkOmittedValue) ? this.otlp : otlp as Map<String, dynamic>,
-  );
+  }) =>
+      SessionTurnTraceResource(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as SessionTurnTraceResourceObject,
+        sessionId: identical(sessionId, sdkOmittedValue)
+            ? this.sessionId
+            : sessionId as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int,
+        otlp: identical(otlp, sdkOmittedValue)
+            ? this.otlp
+            : otlp as Map<String, dynamic>,
+      );
 
-  factory SessionTurnTraceResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SessionTurnTraceResource(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    object: sdkRequired<SessionTurnTraceResourceObject>(
-      json['object'] != null ? SessionTurnTraceResourceObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    sessionId: sdkRequired<String>(json['session_id'] as String?, 'session_id'),
-    createdAt: sdkRequired<int>((json['created_at'] as num?)?.toInt(), 'created_at'),
-    otlp: sdkRequired<Map<String, dynamic>>(json['otlp'] == null ? null : json['otlp'] as Map<String, dynamic>, 'otlp'),
-  ), json);
+  factory SessionTurnTraceResource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SessionTurnTraceResource(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            object: sdkRequired<SessionTurnTraceResourceObject>(
+              json['object'] != null
+                  ? SessionTurnTraceResourceObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            sessionId: sdkRequired<String>(
+                json['session_id'] as String?, 'session_id'),
+            createdAt: sdkRequired<int>(
+                (json['created_at'] as num?)?.toInt(), 'created_at'),
+            otlp: sdkRequired<Map<String, dynamic>>(
+                json['otlp'] == null
+                    ? null
+                    : json['otlp'] as Map<String, dynamic>,
+                'otlp'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'object': object.toJson(),
-    'session_id': sessionId,
-    'created_at': createdAt,
-    'otlp': otlp,
-  };
+        'id': id,
+        'object': object.toJson(),
+        'session_id': sessionId,
+        'created_at': createdAt,
+        'otlp': otlp,
+      };
 }

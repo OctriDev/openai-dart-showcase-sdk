@@ -10,13 +10,16 @@ part of 'chat_chat_completion_request.dart';
 class ChatCompletionRequestSystemMessage implements SdkJsonModel {
   /// The contents of the system message.
   final ChatCompletionRequestSystemMessageContent content;
+
   /// The role of the messages author, in this case `system`.
   final ChatCompletionRequestSystemMessageRole role;
+
   /// An optional name for the participant. Provides the model information to differentiate between participants of the
   /// same role.
   final String? name;
 
-  const ChatCompletionRequestSystemMessage({required this.content, required this.role, this.name});
+  const ChatCompletionRequestSystemMessage(
+      {required this.content, required this.role, this.name});
 
   ChatCompletionRequestSystemMessage Function({
     ChatCompletionRequestSystemMessageContent content,
@@ -28,29 +31,43 @@ class ChatCompletionRequestSystemMessage implements SdkJsonModel {
     Object? content = sdkOmittedValue,
     Object? role = sdkOmittedValue,
     Object? name = sdkOmittedValue,
-  }) => ChatCompletionRequestSystemMessage(
-    content: identical(content, sdkOmittedValue) ? this.content : content as ChatCompletionRequestSystemMessageContent,
-    role: identical(role, sdkOmittedValue) ? this.role : role as ChatCompletionRequestSystemMessageRole,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-  );
+  }) =>
+      ChatCompletionRequestSystemMessage(
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as ChatCompletionRequestSystemMessageContent,
+        role: identical(role, sdkOmittedValue)
+            ? this.role
+            : role as ChatCompletionRequestSystemMessageRole,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+      );
 
-  factory ChatCompletionRequestSystemMessage.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ChatCompletionRequestSystemMessage(
-    content: sdkRequired<ChatCompletionRequestSystemMessageContent>(
-      json['content'] != null ? ChatCompletionRequestSystemMessageContent.fromJson(json['content']) : null,
-      'content',
-    ),
-    role: sdkRequired<ChatCompletionRequestSystemMessageRole>(
-      json['role'] != null ? ChatCompletionRequestSystemMessageRole.fromJson(json['role'] as String) : null,
-      'role',
-    ),
-    name: json['name'] as String?,
-  ), json);
+  factory ChatCompletionRequestSystemMessage.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ChatCompletionRequestSystemMessage(
+            content: sdkRequired<ChatCompletionRequestSystemMessageContent>(
+              json['content'] != null
+                  ? ChatCompletionRequestSystemMessageContent.fromJson(
+                      json['content'])
+                  : null,
+              'content',
+            ),
+            role: sdkRequired<ChatCompletionRequestSystemMessageRole>(
+              json['role'] != null
+                  ? ChatCompletionRequestSystemMessageRole.fromJson(
+                      json['role'] as String)
+                  : null,
+              'role',
+            ),
+            name: json['name'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'content': content.toJson(),
-    'role': role.toJson(),
-    if (name case final value?) 'name': value,
-  };
+        'content': content.toJson(),
+        'role': role.toJson(),
+        if (name case final value?) 'name': value,
+      };
 }

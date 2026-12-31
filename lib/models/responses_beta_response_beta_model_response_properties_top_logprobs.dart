@@ -7,83 +7,107 @@ part of 'responses_beta_response.dart';
 sealed class BetaModelResponsePropertiesTopLogprobs extends SdkUnion {
   const BetaModelResponsePropertiesTopLogprobs();
   factory BetaModelResponsePropertiesTopLogprobs.fromJson(Object? json) {
-    if (json is num) { return BetaModelResponsePropertiesTopLogprobsInt(json.toInt()); }
-    throw FormatException("No variant matched for BetaModelResponsePropertiesTopLogprobs");
+    if (json is num) {
+      return BetaModelResponsePropertiesTopLogprobsInt(json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for BetaModelResponsePropertiesTopLogprobs");
   }
 }
 
-final class BetaModelResponsePropertiesTopLogprobsInt extends BetaModelResponsePropertiesTopLogprobs {
+final class BetaModelResponsePropertiesTopLogprobsInt
+    extends BetaModelResponsePropertiesTopLogprobs {
   final int value;
   const BetaModelResponsePropertiesTopLogprobsInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class BetaModelResponsePropertiesTemperature extends SdkUnion {
   const BetaModelResponsePropertiesTemperature();
   factory BetaModelResponsePropertiesTemperature.fromJson(Object? json) {
-    if (json is num) { return BetaModelResponsePropertiesTemperatureDouble(json.toDouble()); }
-    throw FormatException("No variant matched for BetaModelResponsePropertiesTemperature");
+    if (json is num) {
+      return BetaModelResponsePropertiesTemperatureDouble(json.toDouble());
+    }
+    throw FormatException(
+        "No variant matched for BetaModelResponsePropertiesTemperature");
   }
 }
 
-final class BetaModelResponsePropertiesTemperatureDouble extends BetaModelResponsePropertiesTemperature {
+final class BetaModelResponsePropertiesTemperatureDouble
+    extends BetaModelResponsePropertiesTemperature {
   final double value;
   const BetaModelResponsePropertiesTemperatureDouble(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class BetaModelResponsePropertiesTopP extends SdkUnion {
   const BetaModelResponsePropertiesTopP();
   factory BetaModelResponsePropertiesTopP.fromJson(Object? json) {
-    if (json is num) { return BetaModelResponsePropertiesTopPDouble(json.toDouble()); }
-    throw FormatException("No variant matched for BetaModelResponsePropertiesTopP");
+    if (json is num) {
+      return BetaModelResponsePropertiesTopPDouble(json.toDouble());
+    }
+    throw FormatException(
+        "No variant matched for BetaModelResponsePropertiesTopP");
   }
 }
 
-final class BetaModelResponsePropertiesTopPDouble extends BetaModelResponsePropertiesTopP {
+final class BetaModelResponsePropertiesTopPDouble
+    extends BetaModelResponsePropertiesTopP {
   final double value;
   const BetaModelResponsePropertiesTopPDouble(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class BetaModelResponsePropertiesSafetyIdentifier extends SdkUnion {
   const BetaModelResponsePropertiesSafetyIdentifier();
   factory BetaModelResponsePropertiesSafetyIdentifier.fromJson(Object? json) {
-    if (json is String) { return BetaModelResponsePropertiesSafetyIdentifierString(json); }
-    throw FormatException("No variant matched for BetaModelResponsePropertiesSafetyIdentifier");
+    if (json is String) {
+      return BetaModelResponsePropertiesSafetyIdentifierString(json);
+    }
+    throw FormatException(
+        "No variant matched for BetaModelResponsePropertiesSafetyIdentifier");
   }
 }
 
-final class BetaModelResponsePropertiesSafetyIdentifierString extends BetaModelResponsePropertiesSafetyIdentifier {
+final class BetaModelResponsePropertiesSafetyIdentifierString
+    extends BetaModelResponsePropertiesSafetyIdentifier {
   final String value;
   const BetaModelResponsePropertiesSafetyIdentifierString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class BetaModelResponsePropertiesPromptCacheRetention extends SdkUnion {
   const BetaModelResponsePropertiesPromptCacheRetention();
-  factory BetaModelResponsePropertiesPromptCacheRetention.fromJson(Object? json) {
+  factory BetaModelResponsePropertiesPromptCacheRetention.fromJson(
+      Object? json) {
     try {
       return BetaModelResponsePropertiesPromptCacheRetentionPresetModel(
-        BetaModelResponsePropertiesPromptCacheRetentionPreset.fromJson(json as String)
-      );
+          BetaModelResponsePropertiesPromptCacheRetentionPreset.fromJson(
+              json as String));
     } catch (_) {}
-    throw FormatException("No variant matched for BetaModelResponsePropertiesPromptCacheRetention");
+    throw FormatException(
+        "No variant matched for BetaModelResponsePropertiesPromptCacheRetention");
   }
 }
 
 final class BetaModelResponsePropertiesPromptCacheRetentionPresetModel
-  extends BetaModelResponsePropertiesPromptCacheRetention {
+    extends BetaModelResponsePropertiesPromptCacheRetention {
   final BetaModelResponsePropertiesPromptCacheRetentionPreset value;
   const BetaModelResponsePropertiesPromptCacheRetentionPresetModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 sealed class BetaResponseTruncation extends SdkUnion {
   const BetaResponseTruncation();
   factory BetaResponseTruncation.fromJson(Object? json) {
     try {
-      return BetaResponseTruncationPresetModel(BetaResponseTruncationPreset.fromJson(json as String));
+      return BetaResponseTruncationPresetModel(
+          BetaResponseTruncationPreset.fromJson(json as String));
     } catch (_) {}
     throw FormatException("No variant matched for BetaResponseTruncation");
   }
@@ -92,13 +116,16 @@ sealed class BetaResponseTruncation extends SdkUnion {
 final class BetaResponseTruncationPresetModel extends BetaResponseTruncation {
   final BetaResponseTruncationPreset value;
   const BetaResponseTruncationPresetModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 sealed class BetaResponseCompletedAt extends SdkUnion {
   const BetaResponseCompletedAt();
   factory BetaResponseCompletedAt.fromJson(Object? json) {
-    if (json is num) { return BetaResponseCompletedAtDouble(json.toDouble()); }
+    if (json is num) {
+      return BetaResponseCompletedAtDouble(json.toDouble());
+    }
     throw FormatException("No variant matched for BetaResponseCompletedAt");
   }
 }
@@ -106,7 +133,8 @@ sealed class BetaResponseCompletedAt extends SdkUnion {
 final class BetaResponseCompletedAtDouble extends BetaResponseCompletedAt {
   final double value;
   const BetaResponseCompletedAtDouble(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Details about why the response is incomplete.
@@ -119,27 +147,38 @@ class BetaResponseIncompleteDetails implements SdkJsonModel {
 
   const BetaResponseIncompleteDetails({this.reason});
 
-  BetaResponseIncompleteDetails Function({BetaResponseIncompleteDetailsReason? reason}) get copyWith => _copyWith;
+  BetaResponseIncompleteDetails Function(
+      {BetaResponseIncompleteDetailsReason? reason}) get copyWith => _copyWith;
 
-  BetaResponseIncompleteDetails _copyWith({Object? reason = sdkOmittedValue}) => BetaResponseIncompleteDetails(
-    reason: identical(reason, sdkOmittedValue) ? this.reason : reason as BetaResponseIncompleteDetailsReason?,
-  );
+  BetaResponseIncompleteDetails _copyWith({Object? reason = sdkOmittedValue}) =>
+      BetaResponseIncompleteDetails(
+        reason: identical(reason, sdkOmittedValue)
+            ? this.reason
+            : reason as BetaResponseIncompleteDetailsReason?,
+      );
 
   factory BetaResponseIncompleteDetails.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaResponseIncompleteDetails(
-    reason: json['reason'] != null ? BetaResponseIncompleteDetailsReason.fromJson(json['reason'] as String) : null,
-  ), json);
+      sdkKeepRawJson(
+          BetaResponseIncompleteDetails(
+            reason: json['reason'] != null
+                ? BetaResponseIncompleteDetailsReason.fromJson(
+                    json['reason'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (reason case final value?) 'reason': value.toJson(),
-  };
+        if (reason case final value?) 'reason': value.toJson(),
+      };
 }
 
 sealed class BetaResponseOutputText extends SdkUnion {
   const BetaResponseOutputText();
   factory BetaResponseOutputText.fromJson(Object? json) {
-    if (json is String) { return BetaResponseOutputTextString(json); }
+    if (json is String) {
+      return BetaResponseOutputTextString(json);
+    }
     throw FormatException("No variant matched for BetaResponseOutputText");
   }
 }
@@ -147,5 +186,6 @@ sealed class BetaResponseOutputText extends SdkUnion {
 final class BetaResponseOutputTextString extends BetaResponseOutputText {
   final String value;
   const BetaResponseOutputTextString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

@@ -8,12 +8,16 @@ part of 'agents_agent.dart';
 class AgentToolResourceFunction implements SdkJsonModel {
   /// The type of the object. Always `function`.
   final AgentToolResourceFunctionType type;
+
   /// The name of the function.
   final String name;
+
   /// A description of what the function does.
   final String description;
+
   /// A JSON Schema object describing the function's arguments.
   final Map<String, dynamic> parameters;
+
   /// Whether the function is deferred and discovered through tool search.
   final bool deferLoading;
 
@@ -39,34 +43,53 @@ class AgentToolResourceFunction implements SdkJsonModel {
     Object? description = sdkOmittedValue,
     Object? parameters = sdkOmittedValue,
     Object? deferLoading = sdkOmittedValue,
-  }) => AgentToolResourceFunction(
-    type: identical(type, sdkOmittedValue) ? this.type : type as AgentToolResourceFunctionType,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String,
-    parameters: identical(parameters, sdkOmittedValue) ? this.parameters : parameters as Map<String, dynamic>,
-    deferLoading: identical(deferLoading, sdkOmittedValue) ? this.deferLoading : deferLoading as bool,
-  );
+  }) =>
+      AgentToolResourceFunction(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as AgentToolResourceFunctionType,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String,
+        parameters: identical(parameters, sdkOmittedValue)
+            ? this.parameters
+            : parameters as Map<String, dynamic>,
+        deferLoading: identical(deferLoading, sdkOmittedValue)
+            ? this.deferLoading
+            : deferLoading as bool,
+      );
 
-  factory AgentToolResourceFunction.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AgentToolResourceFunction(
-    type: sdkRequired<AgentToolResourceFunctionType>(
-      json['type'] != null ? AgentToolResourceFunctionType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    description: sdkRequired<String>(json['description'] as String?, 'description'),
-    parameters: sdkRequired<Map<String, dynamic>>(
-      json['parameters'] == null ? null : json['parameters'] as Map<String, dynamic>,
-      'parameters',
-    ),
-    deferLoading: sdkRequired<bool>(json['defer_loading'] as bool?, 'defer_loading'),
-  ), json);
+  factory AgentToolResourceFunction.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentToolResourceFunction(
+            type: sdkRequired<AgentToolResourceFunctionType>(
+              json['type'] != null
+                  ? AgentToolResourceFunctionType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            description: sdkRequired<String>(
+                json['description'] as String?, 'description'),
+            parameters: sdkRequired<Map<String, dynamic>>(
+              json['parameters'] == null
+                  ? null
+                  : json['parameters'] as Map<String, dynamic>,
+              'parameters',
+            ),
+            deferLoading: sdkRequired<bool>(
+                json['defer_loading'] as bool?, 'defer_loading'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'name': name,
-    'description': description,
-    'parameters': parameters,
-    'defer_loading': deferLoading,
-  };
+        'type': type.toJson(),
+        'name': name,
+        'description': description,
+        'parameters': parameters,
+        'defer_loading': deferLoading,
+      };
 }

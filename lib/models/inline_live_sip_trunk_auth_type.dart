@@ -6,44 +6,50 @@ part of 'inline.dart';
 // Inline operation models
 /// Use `digest` for SIP Digest authentication. Handles 401 and 407 challenges.
 final class LiveSIPTrunkAuthType {
-
   final String value;
 
   const LiveSIPTrunkAuthType._(this.value);
 
-  factory LiveSIPTrunkAuthType.fromJson(String value) => LiveSIPTrunkAuthType._(value);
+  factory LiveSIPTrunkAuthType.fromJson(String value) =>
+      LiveSIPTrunkAuthType._(value);
 
   static const digest = LiveSIPTrunkAuthType._('digest');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is LiveSIPTrunkAuthType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is LiveSIPTrunkAuthType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Use `digest` for SIP Digest authentication. Handles 401 and 407 challenges.
 final class LiveSIPTrunkAuthRequestType {
-
   final String value;
 
   const LiveSIPTrunkAuthRequestType._(this.value);
 
-  factory LiveSIPTrunkAuthRequestType.fromJson(String value) => LiveSIPTrunkAuthRequestType._(value);
+  factory LiveSIPTrunkAuthRequestType.fromJson(String value) =>
+      LiveSIPTrunkAuthRequestType._(value);
 
   static const digest = LiveSIPTrunkAuthRequestType._('digest');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is LiveSIPTrunkAuthRequestType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is LiveSIPTrunkAuthRequestType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// References a skill created with the /v1/skills endpoint.
@@ -52,14 +58,17 @@ enum LiveSkillReferenceParamType {
 
   static LiveSkillReferenceParamType fromJson(String value) {
     switch (value) {
-      case 'skill_reference': return LiveSkillReferenceParamType.skillReference;
-      default: throw ArgumentError('Unknown LiveSkillReferenceParamType: $value');
+      case 'skill_reference':
+        return LiveSkillReferenceParamType.skillReference;
+      default:
+        throw ArgumentError('Unknown LiveSkillReferenceParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveSkillReferenceParamType.skillReference: return 'skill_reference';
+      case LiveSkillReferenceParamType.skillReference:
+        return 'skill_reference';
     }
   }
 
@@ -73,14 +82,17 @@ enum LiveSpecificApplyPatchParamType {
 
   static LiveSpecificApplyPatchParamType fromJson(String value) {
     switch (value) {
-      case 'apply_patch': return LiveSpecificApplyPatchParamType.applyPatch;
-      default: throw ArgumentError('Unknown LiveSpecificApplyPatchParamType: $value');
+      case 'apply_patch':
+        return LiveSpecificApplyPatchParamType.applyPatch;
+      default:
+        throw ArgumentError('Unknown LiveSpecificApplyPatchParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveSpecificApplyPatchParamType.applyPatch: return 'apply_patch';
+      case LiveSpecificApplyPatchParamType.applyPatch:
+        return 'apply_patch';
     }
   }
 
@@ -94,14 +106,18 @@ enum LiveSpecificCodeInterpreterParamType {
 
   static LiveSpecificCodeInterpreterParamType fromJson(String value) {
     switch (value) {
-      case 'code_interpreter': return LiveSpecificCodeInterpreterParamType.codeInterpreter;
-      default: throw ArgumentError('Unknown LiveSpecificCodeInterpreterParamType: $value');
+      case 'code_interpreter':
+        return LiveSpecificCodeInterpreterParamType.codeInterpreter;
+      default:
+        throw ArgumentError(
+            'Unknown LiveSpecificCodeInterpreterParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveSpecificCodeInterpreterParamType.codeInterpreter: return 'code_interpreter';
+      case LiveSpecificCodeInterpreterParamType.codeInterpreter:
+        return 'code_interpreter';
     }
   }
 
@@ -115,14 +131,17 @@ enum LiveSpecificComputerParamType {
 
   static LiveSpecificComputerParamType fromJson(String value) {
     switch (value) {
-      case 'computer': return LiveSpecificComputerParamType.computer;
-      default: throw ArgumentError('Unknown LiveSpecificComputerParamType: $value');
+      case 'computer':
+        return LiveSpecificComputerParamType.computer;
+      default:
+        throw ArgumentError('Unknown LiveSpecificComputerParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveSpecificComputerParamType.computer: return 'computer';
+      case LiveSpecificComputerParamType.computer:
+        return 'computer';
     }
   }
 
@@ -136,14 +155,17 @@ enum LiveSpecificCustomToolParamType {
 
   static LiveSpecificCustomToolParamType fromJson(String value) {
     switch (value) {
-      case 'custom': return LiveSpecificCustomToolParamType.custom;
-      default: throw ArgumentError('Unknown LiveSpecificCustomToolParamType: $value');
+      case 'custom':
+        return LiveSpecificCustomToolParamType.custom;
+      default:
+        throw ArgumentError('Unknown LiveSpecificCustomToolParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveSpecificCustomToolParamType.custom: return 'custom';
+      case LiveSpecificCustomToolParamType.custom:
+        return 'custom';
     }
   }
 
@@ -157,14 +179,17 @@ enum LiveSpecificFileSearchParamType {
 
   static LiveSpecificFileSearchParamType fromJson(String value) {
     switch (value) {
-      case 'file_search': return LiveSpecificFileSearchParamType.fileSearch;
-      default: throw ArgumentError('Unknown LiveSpecificFileSearchParamType: $value');
+      case 'file_search':
+        return LiveSpecificFileSearchParamType.fileSearch;
+      default:
+        throw ArgumentError('Unknown LiveSpecificFileSearchParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveSpecificFileSearchParamType.fileSearch: return 'file_search';
+      case LiveSpecificFileSearchParamType.fileSearch:
+        return 'file_search';
     }
   }
 
@@ -178,14 +203,18 @@ enum LiveSpecificFunctionShellParamType {
 
   static LiveSpecificFunctionShellParamType fromJson(String value) {
     switch (value) {
-      case 'shell': return LiveSpecificFunctionShellParamType.shell;
-      default: throw ArgumentError('Unknown LiveSpecificFunctionShellParamType: $value');
+      case 'shell':
+        return LiveSpecificFunctionShellParamType.shell;
+      default:
+        throw ArgumentError(
+            'Unknown LiveSpecificFunctionShellParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveSpecificFunctionShellParamType.shell: return 'shell';
+      case LiveSpecificFunctionShellParamType.shell:
+        return 'shell';
     }
   }
 
@@ -199,14 +228,17 @@ enum LiveSpecificImageGenParamType {
 
   static LiveSpecificImageGenParamType fromJson(String value) {
     switch (value) {
-      case 'image_generation': return LiveSpecificImageGenParamType.imageGeneration;
-      default: throw ArgumentError('Unknown LiveSpecificImageGenParamType: $value');
+      case 'image_generation':
+        return LiveSpecificImageGenParamType.imageGeneration;
+      default:
+        throw ArgumentError('Unknown LiveSpecificImageGenParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveSpecificImageGenParamType.imageGeneration: return 'image_generation';
+      case LiveSpecificImageGenParamType.imageGeneration:
+        return 'image_generation';
     }
   }
 
@@ -220,14 +252,19 @@ enum LiveSpecificProgrammaticToolCallingParamType {
 
   static LiveSpecificProgrammaticToolCallingParamType fromJson(String value) {
     switch (value) {
-      case 'programmatic_tool_calling': return LiveSpecificProgrammaticToolCallingParamType.programmaticToolCalling;
-      default: throw ArgumentError('Unknown LiveSpecificProgrammaticToolCallingParamType: $value');
+      case 'programmatic_tool_calling':
+        return LiveSpecificProgrammaticToolCallingParamType
+            .programmaticToolCalling;
+      default:
+        throw ArgumentError(
+            'Unknown LiveSpecificProgrammaticToolCallingParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveSpecificProgrammaticToolCallingParamType.programmaticToolCalling: return 'programmatic_tool_calling';
+      case LiveSpecificProgrammaticToolCallingParamType.programmaticToolCalling:
+        return 'programmatic_tool_calling';
     }
   }
 
@@ -241,14 +278,17 @@ enum LiveSpecificWebSearchParamType {
 
   static LiveSpecificWebSearchParamType fromJson(String value) {
     switch (value) {
-      case 'web_search': return LiveSpecificWebSearchParamType.webSearch;
-      default: throw ArgumentError('Unknown LiveSpecificWebSearchParamType: $value');
+      case 'web_search':
+        return LiveSpecificWebSearchParamType.webSearch;
+      default:
+        throw ArgumentError('Unknown LiveSpecificWebSearchParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveSpecificWebSearchParamType.webSearch: return 'web_search';
+      case LiveSpecificWebSearchParamType.webSearch:
+        return 'web_search';
     }
   }
 
@@ -262,14 +302,18 @@ enum LiveSpecificWebSearchPreviewParamType {
 
   static LiveSpecificWebSearchPreviewParamType fromJson(String value) {
     switch (value) {
-      case 'web_search_preview': return LiveSpecificWebSearchPreviewParamType.webSearchPreview;
-      default: throw ArgumentError('Unknown LiveSpecificWebSearchPreviewParamType: $value');
+      case 'web_search_preview':
+        return LiveSpecificWebSearchPreviewParamType.webSearchPreview;
+      default:
+        throw ArgumentError(
+            'Unknown LiveSpecificWebSearchPreviewParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveSpecificWebSearchPreviewParamType.webSearchPreview: return 'web_search_preview';
+      case LiveSpecificWebSearchPreviewParamType.webSearchPreview:
+        return 'web_search_preview';
     }
   }
 

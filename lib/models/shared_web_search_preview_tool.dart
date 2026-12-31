@@ -9,13 +9,17 @@ part of 'shared_web.dart';
 class WebSearchPreviewTool implements SdkJsonModel {
   /// The type of the web search tool. One of `web_search_preview` or `web_search_preview_2025_03_11`.
   final WebSearchPreviewToolType type;
+
   /// Optional API value serialized in the `user_location` wire field.
   final ApproximateLocation? userLocation;
+
   /// High level guidance for the amount of context window space to use for the search. One of `low`, `medium`, or
   /// `high`. `medium` is the default.
   final SearchContextSize? searchContextSize;
+
   /// Optional array value serialized in the `search_content_types` wire field.
   final List<SearchContentType>? searchContentTypes;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -39,42 +43,60 @@ class WebSearchPreviewTool implements SdkJsonModel {
     Object? userLocation = sdkOmittedValue,
     Object? searchContextSize = sdkOmittedValue,
     Object? searchContentTypes = sdkOmittedValue,
-  }) => WebSearchPreviewTool(
-    type: identical(type, sdkOmittedValue) ? this.type : type as WebSearchPreviewToolType,
-    userLocation: identical(userLocation, sdkOmittedValue) ? this.userLocation : userLocation as ApproximateLocation?,
-    searchContextSize: identical(
-      searchContextSize,
-      sdkOmittedValue,
-    ) ? this.searchContextSize : searchContextSize as SearchContextSize?,
-    searchContentTypes: identical(
-      searchContentTypes,
-      sdkOmittedValue,
-    ) ? this.searchContentTypes : searchContentTypes as List<SearchContentType>?,
-    clear: clear,
-  );
+  }) =>
+      WebSearchPreviewTool(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as WebSearchPreviewToolType,
+        userLocation: identical(userLocation, sdkOmittedValue)
+            ? this.userLocation
+            : userLocation as ApproximateLocation?,
+        searchContextSize: identical(
+          searchContextSize,
+          sdkOmittedValue,
+        )
+            ? this.searchContextSize
+            : searchContextSize as SearchContextSize?,
+        searchContentTypes: identical(
+          searchContentTypes,
+          sdkOmittedValue,
+        )
+            ? this.searchContentTypes
+            : searchContentTypes as List<SearchContentType>?,
+        clear: clear,
+      );
 
-  factory WebSearchPreviewTool.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebSearchPreviewTool(
-    type: sdkRequired<WebSearchPreviewToolType>(
-      json['type'] != null ? WebSearchPreviewToolType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    userLocation: json['user_location'] != null ? ApproximateLocation.fromJson(
-      json['user_location'] as Map<String, dynamic>
-    ) : null,
-    searchContextSize: json['search_context_size'] != null
-      ? SearchContextSize.fromJson(json['search_context_size'] as String)
-      : null,
-    searchContentTypes: (json['search_content_types'] as List?)?.map(
-      (e) => SearchContentType.fromJson(e as String)
-    ).toList(),
-  ), json);
+  factory WebSearchPreviewTool.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebSearchPreviewTool(
+            type: sdkRequired<WebSearchPreviewToolType>(
+              json['type'] != null
+                  ? WebSearchPreviewToolType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            userLocation: json['user_location'] != null
+                ? ApproximateLocation.fromJson(
+                    json['user_location'] as Map<String, dynamic>)
+                : null,
+            searchContextSize: json['search_context_size'] != null
+                ? SearchContextSize.fromJson(
+                    json['search_context_size'] as String)
+                : null,
+            searchContentTypes: (json['search_content_types'] as List?)
+                ?.map((e) => SearchContentType.fromJson(e as String))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'user_location'}),
-    'type': type.toJson(),
-    if (userLocation case final value?) 'user_location': value.toJson(),
-    if (searchContextSize case final value?) 'search_context_size': value.toJson(),
-    if (searchContentTypes case final value?) 'search_content_types': value.map((item) => item.toJson()).toList(),
-  };
+        ...sdkClearedFields(clear, const {'user_location'}),
+        'type': type.toJson(),
+        if (userLocation case final value?) 'user_location': value.toJson(),
+        if (searchContextSize case final value?)
+          'search_context_size': value.toJson(),
+        if (searchContentTypes case final value?)
+          'search_content_types': value.map((item) => item.toJson()).toList(),
+      };
 }

@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_openai/octridev_openai.dart';
-import 'package:octridev_openai/methods/certificates.dart' as certificates_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_openai/methods/certificates.dart'
+    as certificates_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -11,18 +13,23 @@ void main() {
   groupMethodTests('certificates', (config) {
     test('activateCertificatesForOrganization', () async {
       final example = MethodExample('activateCertificatesForOrganization');
-      final actual = await certificates_methods.activateCertificatesForOrganization(
+      final actual =
+          await certificates_methods.activateCertificatesForOrganization(
         config,
         certificateIds: ['cert_abc'],
       );
       example.expectAnswer(actual);
     });
 
-    test('activateCertificatesForOrganization answers 400 with its declared error body', () async {
-      final example = MethodExample('activateCertificatesForOrganization', '400');
+    test(
+        'activateCertificatesForOrganization answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('activateCertificatesForOrganization', '400');
       await example.expectError(
         400,
-        () => certificates_methods.activateCertificatesForOrganization(config, certificateIds: ['cert_abc']),
+        () => certificates_methods.activateCertificatesForOrganization(config,
+            certificateIds: ['cert_abc']),
       );
     });
 
@@ -36,7 +43,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('activateCertificatesForProject answers 400 with its declared error body', () async {
+    test(
+        'activateCertificatesForProject answers 400 with its declared error body',
+        () async {
       final example = MethodExample('activateCertificatesForProject', '400');
       await example.expectError(
         400,
@@ -50,24 +59,30 @@ void main() {
 
     test('deactivateCertificatesForOrganization', () async {
       final example = MethodExample('deactivateCertificatesForOrganization');
-      final actual = await certificates_methods.deactivateCertificatesForOrganization(
+      final actual =
+          await certificates_methods.deactivateCertificatesForOrganization(
         config,
         certificateIds: ['cert_abc'],
       );
       example.expectAnswer(actual);
     });
 
-    test('deactivateCertificatesForOrganization answers 400 with its declared error body', () async {
-      final example = MethodExample('deactivateCertificatesForOrganization', '400');
+    test(
+        'deactivateCertificatesForOrganization answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('deactivateCertificatesForOrganization', '400');
       await example.expectError(
         400,
-        () => certificates_methods.deactivateCertificatesForOrganization(config, certificateIds: ['cert_abc']),
+        () => certificates_methods.deactivateCertificatesForOrganization(config,
+            certificateIds: ['cert_abc']),
       );
     });
 
     test('deactivateCertificatesForProject', () async {
       final example = MethodExample('deactivateCertificatesForProject');
-      final actual = await certificates_methods.deactivateCertificatesForProject(
+      final actual =
+          await certificates_methods.deactivateCertificatesForProject(
         config,
         projectId: 'project-1',
         certificateIds: ['cert_abc'],
@@ -75,7 +90,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('deactivateCertificatesForProject answers 400 with its declared error body', () async {
+    test(
+        'deactivateCertificatesForProject answers 400 with its declared error body',
+        () async {
       final example = MethodExample('deactivateCertificatesForProject', '400');
       await example.expectError(
         400,
@@ -89,15 +106,18 @@ void main() {
 
     test('deleteCertificate', () async {
       final example = MethodExample('deleteCertificate');
-      final actual = await certificates_methods.deleteCertificate(config, certificateId: 'certificate-1');
+      final actual = await certificates_methods.deleteCertificate(config,
+          certificateId: 'certificate-1');
       example.expectAnswer(actual);
     });
 
-    test('deleteCertificate answers 400 with its declared error body', () async {
+    test('deleteCertificate answers 400 with its declared error body',
+        () async {
       final example = MethodExample('deleteCertificate', '400');
       await example.expectError(
         400,
-        () => certificates_methods.deleteCertificate(config, certificateId: 'certificate-1'),
+        () => certificates_methods.deleteCertificate(config,
+            certificateId: 'certificate-1'),
       );
     });
 
@@ -134,7 +154,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listCertificatesForOrganization answers 400 with its declared error body', () async {
+    test(
+        'listCertificatesForOrganization answers 400 with its declared error body',
+        () async {
       final example = MethodExample('listCertificatesForOrganization', '400');
       await example.expectError(
         400,
@@ -159,7 +181,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listCertificatesForProject answers 400 with its declared error body', () async {
+    test('listCertificatesForProject answers 400 with its declared error body',
+        () async {
       final example = MethodExample('listCertificatesForProject', '400');
       await example.expectError(
         400,
@@ -183,11 +206,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('modifyCertificate answers 400 with its declared error body', () async {
+    test('modifyCertificate answers 400 with its declared error body',
+        () async {
       final example = MethodExample('modifyCertificate', '400');
       await example.expectError(
         400,
-        () => certificates_methods.modifyCertificate(config, certificateId: 'certificate-1', name: 'Example Name'),
+        () => certificates_methods.modifyCertificate(config,
+            certificateId: 'certificate-1', name: 'Example Name'),
       );
     });
 
@@ -201,11 +226,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('uploadCertificate answers 400 with its declared error body', () async {
+    test('uploadCertificate answers 400 with its declared error body',
+        () async {
       final example = MethodExample('uploadCertificate', '400');
       await example.expectError(
         400,
-        () => certificates_methods.uploadCertificate(config, certificate: 'certificate', name: 'Example Name'),
+        () => certificates_methods.uploadCertificate(config,
+            certificate: 'certificate', name: 'Example Name'),
       );
     });
   });

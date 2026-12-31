@@ -10,48 +10,60 @@ sealed class ContainerAutoParamNetworkPolicy extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = ContainerNetworkPolicyDisabledParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ContainerAutoParamNetworkPolicyDisabled(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ContainerAutoParamNetworkPolicyDisabled(value);
+        }
       } catch (_) {}
       try {
         final value = ContainerNetworkPolicyAllowlistParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ContainerAutoParamNetworkPolicyAllowlist(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ContainerAutoParamNetworkPolicyAllowlist(value);
+        }
       } catch (_) {}
     }
     try {
       return ContainerAutoParamNetworkPolicyDisabled(
-        ContainerNetworkPolicyDisabledParam.fromJson(json as Map<String, dynamic>)
-      );
+          ContainerNetworkPolicyDisabledParam.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ContainerAutoParamNetworkPolicyAllowlist(
-        ContainerNetworkPolicyAllowlistParam.fromJson(json as Map<String, dynamic>)
-      );
+          ContainerNetworkPolicyAllowlistParam.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {"disabled", "allowlist"}.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"disabled", "allowlist"}.contains(json["type"])) {
       return UnknownContainerAutoParamNetworkPolicy(json);
     }
-    throw FormatException("No variant matched for ContainerAutoParamNetworkPolicy");
+    throw FormatException(
+        "No variant matched for ContainerAutoParamNetworkPolicy");
   }
 }
 
-final class ContainerAutoParamNetworkPolicyDisabled extends ContainerAutoParamNetworkPolicy {
+final class ContainerAutoParamNetworkPolicyDisabled
+    extends ContainerAutoParamNetworkPolicy {
   final ContainerNetworkPolicyDisabledParam value;
   const ContainerAutoParamNetworkPolicyDisabled(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ContainerAutoParamNetworkPolicyAllowlist extends ContainerAutoParamNetworkPolicy {
+final class ContainerAutoParamNetworkPolicyAllowlist
+    extends ContainerAutoParamNetworkPolicy {
   final ContainerNetworkPolicyAllowlistParam value;
   const ContainerAutoParamNetworkPolicyAllowlist(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [ContainerAutoParamNetworkPolicy] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownContainerAutoParamNetworkPolicy extends ContainerAutoParamNetworkPolicy {
+final class UnknownContainerAutoParamNetworkPolicy
+    extends ContainerAutoParamNetworkPolicy {
   final Map<String, dynamic> raw;
   const UnknownContainerAutoParamNetworkPolicy(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

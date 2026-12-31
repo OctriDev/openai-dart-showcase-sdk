@@ -11,21 +11,31 @@ class LiveComputerToolInputParam implements SdkJsonModel {
 
   const LiveComputerToolInputParam({required this.type});
 
-  LiveComputerToolInputParam Function({LiveComputerToolInputParamType type}) get copyWith => _copyWith;
+  LiveComputerToolInputParam Function({LiveComputerToolInputParamType type})
+      get copyWith => _copyWith;
 
-  LiveComputerToolInputParam _copyWith({Object? type = sdkOmittedValue}) => LiveComputerToolInputParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveComputerToolInputParamType,
-  );
+  LiveComputerToolInputParam _copyWith({Object? type = sdkOmittedValue}) =>
+      LiveComputerToolInputParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveComputerToolInputParamType,
+      );
 
-  factory LiveComputerToolInputParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveComputerToolInputParam(
-    type: sdkRequired<LiveComputerToolInputParamType>(
-      json['type'] != null ? LiveComputerToolInputParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory LiveComputerToolInputParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveComputerToolInputParam(
+            type: sdkRequired<LiveComputerToolInputParamType>(
+              json['type'] != null
+                  ? LiveComputerToolInputParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

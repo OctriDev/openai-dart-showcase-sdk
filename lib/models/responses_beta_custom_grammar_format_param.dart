@@ -8,12 +8,15 @@ part of 'responses_beta_custom.dart';
 class BetaCustomGrammarFormatParam implements SdkJsonModel {
   /// Grammar format. Always `grammar`.
   final BetaCustomGrammarFormatParamType type;
+
   /// The syntax of the grammar definition. One of `lark` or `regex`.
   final BetaGrammarSyntax1 syntax;
+
   /// The grammar definition.
   final String definition;
 
-  const BetaCustomGrammarFormatParam({required this.type, required this.syntax, required this.definition});
+  const BetaCustomGrammarFormatParam(
+      {required this.type, required this.syntax, required this.definition});
 
   BetaCustomGrammarFormatParam Function({
     BetaCustomGrammarFormatParamType type,
@@ -25,29 +28,44 @@ class BetaCustomGrammarFormatParam implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? syntax = sdkOmittedValue,
     Object? definition = sdkOmittedValue,
-  }) => BetaCustomGrammarFormatParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaCustomGrammarFormatParamType,
-    syntax: identical(syntax, sdkOmittedValue) ? this.syntax : syntax as BetaGrammarSyntax1,
-    definition: identical(definition, sdkOmittedValue) ? this.definition : definition as String,
-  );
+  }) =>
+      BetaCustomGrammarFormatParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaCustomGrammarFormatParamType,
+        syntax: identical(syntax, sdkOmittedValue)
+            ? this.syntax
+            : syntax as BetaGrammarSyntax1,
+        definition: identical(definition, sdkOmittedValue)
+            ? this.definition
+            : definition as String,
+      );
 
   factory BetaCustomGrammarFormatParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaCustomGrammarFormatParam(
-    type: sdkRequired<BetaCustomGrammarFormatParamType>(
-      json['type'] != null ? BetaCustomGrammarFormatParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    syntax: sdkRequired<BetaGrammarSyntax1>(
-      json['syntax'] != null ? BetaGrammarSyntax1.fromJson(json['syntax'] as String) : null,
-      'syntax',
-    ),
-    definition: sdkRequired<String>(json['definition'] as String?, 'definition'),
-  ), json);
+      sdkKeepRawJson(
+          BetaCustomGrammarFormatParam(
+            type: sdkRequired<BetaCustomGrammarFormatParamType>(
+              json['type'] != null
+                  ? BetaCustomGrammarFormatParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            syntax: sdkRequired<BetaGrammarSyntax1>(
+              json['syntax'] != null
+                  ? BetaGrammarSyntax1.fromJson(json['syntax'] as String)
+                  : null,
+              'syntax',
+            ),
+            definition: sdkRequired<String>(
+                json['definition'] as String?, 'definition'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'syntax': syntax.toJson(),
-    'definition': definition,
-  };
+        'type': type.toJson(),
+        'syntax': syntax.toJson(),
+        'definition': definition,
+      };
 }

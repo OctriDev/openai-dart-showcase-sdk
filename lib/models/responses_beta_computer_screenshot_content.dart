@@ -7,28 +7,37 @@ part of 'responses_beta_computer.dart';
 sealed class BetaComputerScreenshotContentImageUrl extends SdkUnion {
   const BetaComputerScreenshotContentImageUrl();
   factory BetaComputerScreenshotContentImageUrl.fromJson(Object? json) {
-    if (json is String) { return BetaComputerScreenshotContentImageUrlString(json); }
-    throw FormatException("No variant matched for BetaComputerScreenshotContentImageUrl");
+    if (json is String) {
+      return BetaComputerScreenshotContentImageUrlString(json);
+    }
+    throw FormatException(
+        "No variant matched for BetaComputerScreenshotContentImageUrl");
   }
 }
 
-final class BetaComputerScreenshotContentImageUrlString extends BetaComputerScreenshotContentImageUrl {
+final class BetaComputerScreenshotContentImageUrlString
+    extends BetaComputerScreenshotContentImageUrl {
   final String value;
   const BetaComputerScreenshotContentImageUrlString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// A screenshot of a computer.
 class BetaComputerScreenshotContent implements SdkJsonModel {
   /// Specifies the event type. For a computer screenshot, this property is always set to `computer_screenshot`.
   final BetaComputerScreenshotContentType type;
+
   /// Required API value serialized in the `image_url` wire field.
   final String? imageUrl;
+
   /// Required `string` value serialized in the `file_id` wire field.
   final String? fileId;
+
   /// The detail level of the screenshot image to be sent to the model. One of `high`, `low`, `auto`, or `original`.
   /// Defaults to `auto`.
   final BetaImageDetail detail;
+
   /// Marks the exact end of a reusable prompt prefix. The breakpoint inherits its TTL from the request's
   /// `prompt_cache_options.ttl`; the boundary is not rounded to a token block.
   final BetaPromptCacheBreakpointConfig? promptCacheBreakpoint;
@@ -55,40 +64,60 @@ class BetaComputerScreenshotContent implements SdkJsonModel {
     Object? fileId = sdkOmittedValue,
     Object? detail = sdkOmittedValue,
     Object? promptCacheBreakpoint = sdkOmittedValue,
-  }) => BetaComputerScreenshotContent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaComputerScreenshotContentType,
-    imageUrl: identical(imageUrl, sdkOmittedValue) ? this.imageUrl : imageUrl as String?,
-    fileId: identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String?,
-    detail: identical(detail, sdkOmittedValue) ? this.detail : detail as BetaImageDetail,
-    promptCacheBreakpoint: identical(
-      promptCacheBreakpoint,
-      sdkOmittedValue,
-    ) ? this.promptCacheBreakpoint : promptCacheBreakpoint as BetaPromptCacheBreakpointConfig?,
-  );
+  }) =>
+      BetaComputerScreenshotContent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaComputerScreenshotContentType,
+        imageUrl: identical(imageUrl, sdkOmittedValue)
+            ? this.imageUrl
+            : imageUrl as String?,
+        fileId: identical(fileId, sdkOmittedValue)
+            ? this.fileId
+            : fileId as String?,
+        detail: identical(detail, sdkOmittedValue)
+            ? this.detail
+            : detail as BetaImageDetail,
+        promptCacheBreakpoint: identical(
+          promptCacheBreakpoint,
+          sdkOmittedValue,
+        )
+            ? this.promptCacheBreakpoint
+            : promptCacheBreakpoint as BetaPromptCacheBreakpointConfig?,
+      );
 
   factory BetaComputerScreenshotContent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaComputerScreenshotContent(
-    type: sdkRequired<BetaComputerScreenshotContentType>(
-      json['type'] != null ? BetaComputerScreenshotContentType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    imageUrl: json['image_url'] as String?,
-    fileId: json['file_id'] as String?,
-    detail: sdkRequired<BetaImageDetail>(
-      json['detail'] != null ? BetaImageDetail.fromJson(json['detail'] as String) : null,
-      'detail',
-    ),
-    promptCacheBreakpoint: json['prompt_cache_breakpoint'] != null ? BetaPromptCacheBreakpointConfig.fromJson(
-      json['prompt_cache_breakpoint'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+      sdkKeepRawJson(
+          BetaComputerScreenshotContent(
+            type: sdkRequired<BetaComputerScreenshotContentType>(
+              json['type'] != null
+                  ? BetaComputerScreenshotContentType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            imageUrl: json['image_url'] as String?,
+            fileId: json['file_id'] as String?,
+            detail: sdkRequired<BetaImageDetail>(
+              json['detail'] != null
+                  ? BetaImageDetail.fromJson(json['detail'] as String)
+                  : null,
+              'detail',
+            ),
+            promptCacheBreakpoint: json['prompt_cache_breakpoint'] != null
+                ? BetaPromptCacheBreakpointConfig.fromJson(
+                    json['prompt_cache_breakpoint'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'image_url': imageUrl,
-    'file_id': fileId,
-    'detail': detail.toJson(),
-    if (promptCacheBreakpoint case final value?) 'prompt_cache_breakpoint': value.toJson(),
-  };
+        'type': type.toJson(),
+        'image_url': imageUrl,
+        'file_id': fileId,
+        'detail': detail.toJson(),
+        if (promptCacheBreakpoint case final value?)
+          'prompt_cache_breakpoint': value.toJson(),
+      };
 }

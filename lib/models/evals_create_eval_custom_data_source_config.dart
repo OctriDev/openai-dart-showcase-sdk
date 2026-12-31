@@ -11,13 +11,16 @@ part of 'evals_create.dart';
 class CreateEvalCustomDataSourceConfig implements SdkJsonModel {
   /// The type of data source. Always `custom`.
   final CreateEvalCustomDataSourceConfigType type;
+
   /// The json schema for each row in the data source.
   final Map<String, Object?> itemSchema;
+
   /// Whether the eval should expect you to populate the sample namespace (ie, by generating responses off of your data
   /// source)
   final bool? includeSampleSchema;
 
-  const CreateEvalCustomDataSourceConfig({required this.type, required this.itemSchema, this.includeSampleSchema});
+  const CreateEvalCustomDataSourceConfig(
+      {required this.type, required this.itemSchema, this.includeSampleSchema});
 
   CreateEvalCustomDataSourceConfig Function({
     CreateEvalCustomDataSourceConfigType type,
@@ -29,34 +32,49 @@ class CreateEvalCustomDataSourceConfig implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? itemSchema = sdkOmittedValue,
     Object? includeSampleSchema = sdkOmittedValue,
-  }) => CreateEvalCustomDataSourceConfig(
-    type: identical(type, sdkOmittedValue) ? this.type : type as CreateEvalCustomDataSourceConfigType,
-    itemSchema: identical(itemSchema, sdkOmittedValue) ? this.itemSchema : itemSchema as Map<String, Object?>,
-    includeSampleSchema: identical(
-      includeSampleSchema,
-      sdkOmittedValue,
-    ) ? this.includeSampleSchema : includeSampleSchema as bool?,
-  );
+  }) =>
+      CreateEvalCustomDataSourceConfig(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as CreateEvalCustomDataSourceConfigType,
+        itemSchema: identical(itemSchema, sdkOmittedValue)
+            ? this.itemSchema
+            : itemSchema as Map<String, Object?>,
+        includeSampleSchema: identical(
+          includeSampleSchema,
+          sdkOmittedValue,
+        )
+            ? this.includeSampleSchema
+            : includeSampleSchema as bool?,
+      );
 
-  factory CreateEvalCustomDataSourceConfig.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateEvalCustomDataSourceConfig(
-    type: sdkRequired<CreateEvalCustomDataSourceConfigType>(
-      json['type'] != null ? CreateEvalCustomDataSourceConfigType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    itemSchema: sdkRequired<Map<String, Object?>>(
-      json['item_schema'] == null
-        ? null
-        : Map<String, dynamic>.from(json['item_schema'] as Map).map((key, value) => MapEntry(key, value)),
-      'item_schema',
-    ),
-    includeSampleSchema: json['include_sample_schema'] as bool?,
-  ), json);
+  factory CreateEvalCustomDataSourceConfig.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateEvalCustomDataSourceConfig(
+            type: sdkRequired<CreateEvalCustomDataSourceConfigType>(
+              json['type'] != null
+                  ? CreateEvalCustomDataSourceConfigType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            itemSchema: sdkRequired<Map<String, Object?>>(
+              json['item_schema'] == null
+                  ? null
+                  : Map<String, dynamic>.from(json['item_schema'] as Map)
+                      .map((key, value) => MapEntry(key, value)),
+              'item_schema',
+            ),
+            includeSampleSchema: json['include_sample_schema'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'item_schema': itemSchema,
-    if (includeSampleSchema case final value?) 'include_sample_schema': value,
-  };
+        'type': type.toJson(),
+        'item_schema': itemSchema,
+        if (includeSampleSchema case final value?)
+          'include_sample_schema': value,
+      };
 }

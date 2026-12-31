@@ -5,17 +5,23 @@ part of 'realtime_realtime_beta_server.dart';
 
 // realtime_realtime_beta_server domain models
 /// Returned when MCP tool call arguments are finalized during response generation.
-class RealtimeBetaServerEventResponseMCPCallArgumentsDone implements SdkJsonModel {
+class RealtimeBetaServerEventResponseMCPCallArgumentsDone
+    implements SdkJsonModel {
   /// The unique ID of the server event.
   final String eventId;
+
   /// The event type, must be `response.mcp_call_arguments.done`.
   final RealtimeBetaServerEventResponseMCPCallArgumentsDoneType type;
+
   /// The ID of the response.
   final String responseId;
+
   /// The ID of the MCP tool call item.
   final String itemId;
+
   /// The index of the output item in the response.
   final int outputIndex;
+
   /// The final JSON-encoded arguments string.
   final String arguments;
 
@@ -44,40 +50,61 @@ class RealtimeBetaServerEventResponseMCPCallArgumentsDone implements SdkJsonMode
     Object? itemId = sdkOmittedValue,
     Object? outputIndex = sdkOmittedValue,
     Object? arguments = sdkOmittedValue,
-  }) => RealtimeBetaServerEventResponseMCPCallArgumentsDone(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String,
-    type: identical(
-      type,
-      sdkOmittedValue,
-    ) ? this.type : type as RealtimeBetaServerEventResponseMCPCallArgumentsDoneType,
-    responseId: identical(responseId, sdkOmittedValue) ? this.responseId : responseId as String,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    arguments: identical(arguments, sdkOmittedValue) ? this.arguments : arguments as String,
-  );
+  }) =>
+      RealtimeBetaServerEventResponseMCPCallArgumentsDone(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String,
+        type: identical(
+          type,
+          sdkOmittedValue,
+        )
+            ? this.type
+            : type as RealtimeBetaServerEventResponseMCPCallArgumentsDoneType,
+        responseId: identical(responseId, sdkOmittedValue)
+            ? this.responseId
+            : responseId as String,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        arguments: identical(arguments, sdkOmittedValue)
+            ? this.arguments
+            : arguments as String,
+      );
 
-  factory RealtimeBetaServerEventResponseMCPCallArgumentsDone.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeBetaServerEventResponseMCPCallArgumentsDone(
-    eventId: sdkRequired<String>(json['event_id'] as String?, 'event_id'),
-    type: sdkRequired<RealtimeBetaServerEventResponseMCPCallArgumentsDoneType>(
-      json['type'] != null
-        ? RealtimeBetaServerEventResponseMCPCallArgumentsDoneType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    responseId: sdkRequired<String>(json['response_id'] as String?, 'response_id'),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    arguments: sdkRequired<String>(json['arguments'] as String?, 'arguments'),
-  ), json);
+  factory RealtimeBetaServerEventResponseMCPCallArgumentsDone.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeBetaServerEventResponseMCPCallArgumentsDone(
+            eventId:
+                sdkRequired<String>(json['event_id'] as String?, 'event_id'),
+            type: sdkRequired<
+                RealtimeBetaServerEventResponseMCPCallArgumentsDoneType>(
+              json['type'] != null
+                  ? RealtimeBetaServerEventResponseMCPCallArgumentsDoneType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            responseId: sdkRequired<String>(
+                json['response_id'] as String?, 'response_id'),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            arguments:
+                sdkRequired<String>(json['arguments'] as String?, 'arguments'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event_id': eventId,
-    'type': type.toJson(),
-    'response_id': responseId,
-    'item_id': itemId,
-    'output_index': outputIndex,
-    'arguments': arguments,
-  };
+        'event_id': eventId,
+        'type': type.toJson(),
+        'response_id': responseId,
+        'item_id': itemId,
+        'output_index': outputIndex,
+        'arguments': arguments,
+      };
 }

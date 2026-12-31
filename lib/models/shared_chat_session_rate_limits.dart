@@ -11,24 +11,32 @@ class ChatSessionRateLimits implements SdkJsonModel {
 
   const ChatSessionRateLimits({required this.maxRequestsPer1Minute});
 
-  ChatSessionRateLimits Function({int maxRequestsPer1Minute}) get copyWith => _copyWith;
+  ChatSessionRateLimits Function({int maxRequestsPer1Minute}) get copyWith =>
+      _copyWith;
 
-  ChatSessionRateLimits _copyWith({Object? maxRequestsPer1Minute = sdkOmittedValue}) => ChatSessionRateLimits(
-    maxRequestsPer1Minute: identical(
-      maxRequestsPer1Minute,
-      sdkOmittedValue,
-    ) ? this.maxRequestsPer1Minute : maxRequestsPer1Minute as int,
-  );
+  ChatSessionRateLimits _copyWith(
+          {Object? maxRequestsPer1Minute = sdkOmittedValue}) =>
+      ChatSessionRateLimits(
+        maxRequestsPer1Minute: identical(
+          maxRequestsPer1Minute,
+          sdkOmittedValue,
+        )
+            ? this.maxRequestsPer1Minute
+            : maxRequestsPer1Minute as int,
+      );
 
-  factory ChatSessionRateLimits.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ChatSessionRateLimits(
-    maxRequestsPer1Minute: sdkRequired<int>(
-      (json['max_requests_per_1_minute'] as num?)?.toInt(),
-      'max_requests_per_1_minute',
-    ),
-  ), json);
+  factory ChatSessionRateLimits.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ChatSessionRateLimits(
+            maxRequestsPer1Minute: sdkRequired<int>(
+              (json['max_requests_per_1_minute'] as num?)?.toInt(),
+              'max_requests_per_1_minute',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'max_requests_per_1_minute': maxRequestsPer1Minute,
-  };
+        'max_requests_per_1_minute': maxRequestsPer1Minute,
+      };
 }

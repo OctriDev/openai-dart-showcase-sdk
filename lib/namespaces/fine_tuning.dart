@@ -6,6 +6,7 @@ part of '../open_ai.dart';
 class FineTuningNamespace {
   final ClientConfig _config;
   FineTuningNamespace(ClientConfig config) : _config = config;
+
   /// Runs a grader against a model sample and, optionally, a data source item. Supply a grader definition and
   /// `model_sample` to receive the overall reward, grader metadata, and any sub-rewards.
   ///
@@ -31,7 +32,8 @@ class FineTuningNamespace {
   Future<ValidateGraderResponse> validateGrader(
       {required ValidateGraderRequestGrader grader,
       RequestOptions? requestOptions}) async {
-    return fine_tuning_methods.validateGrader(_config, grader: grader, requestOptions: requestOptions);
+    return fine_tuning_methods.validateGrader(_config,
+        grader: grader, requestOptions: requestOptions);
   }
 
   /// Lists permissions for a fine-tuned model checkpoint. Use `project_id` to filter permissions by project and `after`
@@ -40,14 +42,13 @@ class FineTuningNamespace {
   /// **NOTE:** This endpoint requires an [admin API
   /// key](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/admin_api_keys).
   /// Organization owners can use this endpoint to view all permissions for a fine-tuned model checkpoint.
-  Future<ListFineTuningCheckpointPermissionResponse>
-      listCheckpointPermissions(
-          {required String fineTunedModelCheckpoint,
-          String? projectId,
-          String? after,
-          int? limit,
-          ListFineTuningCheckpointPermissionsOrder? order,
-          RequestOptions? requestOptions}) async {
+  Future<ListFineTuningCheckpointPermissionResponse> listCheckpointPermissions(
+      {required String fineTunedModelCheckpoint,
+      String? projectId,
+      String? after,
+      int? limit,
+      ListFineTuningCheckpointPermissionsOrder? order,
+      RequestOptions? requestOptions}) async {
     return fine_tuning_methods.listFineTuningCheckpointPermissions(
       _config,
       fineTunedModelCheckpoint: fineTunedModelCheckpoint,
@@ -90,11 +91,10 @@ class FineTuningNamespace {
   /// **NOTE:** Calling this endpoint requires an [admin API
   /// key](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/admin_api_keys).
   /// This enables organization owners to share fine-tuned models with other projects in their organization.
-  Future<ListFineTuningCheckpointPermissionResponse>
-      createCheckpointPermission(
-          {required String fineTunedModelCheckpoint,
-          required List<String> projectIds,
-          RequestOptions? requestOptions}) async {
+  Future<ListFineTuningCheckpointPermissionResponse> createCheckpointPermission(
+      {required String fineTunedModelCheckpoint,
+      required List<String> projectIds,
+      RequestOptions? requestOptions}) async {
     return fine_tuning_methods.createFineTuningCheckpointPermission(
       _config,
       fineTunedModelCheckpoint: fineTunedModelCheckpoint,
@@ -281,5 +281,4 @@ class FineTuningNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

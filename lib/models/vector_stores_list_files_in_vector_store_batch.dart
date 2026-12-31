@@ -5,12 +5,12 @@ part of 'vector_stores.dart';
 
 // vector_stores domain models
 final class ListFilesInVectorStoreBatchFilter {
-
   final String value;
 
   const ListFilesInVectorStoreBatchFilter._(this.value);
 
-  factory ListFilesInVectorStoreBatchFilter.fromJson(String value) => ListFilesInVectorStoreBatchFilter._(value);
+  factory ListFilesInVectorStoreBatchFilter.fromJson(String value) =>
+      ListFilesInVectorStoreBatchFilter._(value);
 
   static const inProgress = ListFilesInVectorStoreBatchFilter._('in_progress');
   static const completed = ListFilesInVectorStoreBatchFilter._('completed');
@@ -19,31 +19,37 @@ final class ListFilesInVectorStoreBatchFilter {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ListFilesInVectorStoreBatchFilter && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ListFilesInVectorStoreBatchFilter && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class ListFilesInVectorStoreBatchOrder {
-
   final String value;
 
   const ListFilesInVectorStoreBatchOrder._(this.value);
 
-  factory ListFilesInVectorStoreBatchOrder.fromJson(String value) => ListFilesInVectorStoreBatchOrder._(value);
+  factory ListFilesInVectorStoreBatchOrder.fromJson(String value) =>
+      ListFilesInVectorStoreBatchOrder._(value);
 
   static const asc = ListFilesInVectorStoreBatchOrder._('asc');
   static const desc = ListFilesInVectorStoreBatchOrder._('desc');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ListFilesInVectorStoreBatchOrder && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ListFilesInVectorStoreBatchOrder && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

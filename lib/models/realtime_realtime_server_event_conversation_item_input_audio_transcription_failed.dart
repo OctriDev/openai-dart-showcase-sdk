@@ -5,13 +5,17 @@ part of 'realtime_realtime_server_event.dart';
 
 // realtime_realtime_server_event domain models
 /// Details of the transcription error.
-class RealtimeServerEventConversationItemInputAudioTranscriptionFailedError implements SdkJsonModel {
+class RealtimeServerEventConversationItemInputAudioTranscriptionFailedError
+    implements SdkJsonModel {
   /// The type of error.
   final String? type;
+
   /// Error code, if any.
   final String? code;
+
   /// A human-readable error message.
   final String? message;
+
   /// Parameter related to the error, if any.
   final String? param;
 
@@ -22,57 +26,76 @@ class RealtimeServerEventConversationItemInputAudioTranscriptionFailedError impl
     this.param,
   });
 
-  RealtimeServerEventConversationItemInputAudioTranscriptionFailedError Function({
+  RealtimeServerEventConversationItemInputAudioTranscriptionFailedError
+      Function({
     String? type,
     String? code,
     String? message,
     String? param,
   }) get copyWith => _copyWith;
 
-  RealtimeServerEventConversationItemInputAudioTranscriptionFailedError _copyWith({
+  RealtimeServerEventConversationItemInputAudioTranscriptionFailedError
+      _copyWith({
     Object? type = sdkOmittedValue,
     Object? code = sdkOmittedValue,
     Object? message = sdkOmittedValue,
     Object? param = sdkOmittedValue,
-  }) => RealtimeServerEventConversationItemInputAudioTranscriptionFailedError(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    code: identical(code, sdkOmittedValue) ? this.code : code as String?,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String?,
-    param: identical(param, sdkOmittedValue) ? this.param : param as String?,
-  );
+  }) =>
+          RealtimeServerEventConversationItemInputAudioTranscriptionFailedError(
+            type:
+                identical(type, sdkOmittedValue) ? this.type : type as String?,
+            code:
+                identical(code, sdkOmittedValue) ? this.code : code as String?,
+            message: identical(message, sdkOmittedValue)
+                ? this.message
+                : message as String?,
+            param: identical(param, sdkOmittedValue)
+                ? this.param
+                : param as String?,
+          );
 
-  factory RealtimeServerEventConversationItemInputAudioTranscriptionFailedError.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeServerEventConversationItemInputAudioTranscriptionFailedError(
-    type: json['type'] as String?,
-    code: json['code'] as String?,
-    message: json['message'] as String?,
-    param: json['param'] as String?,
-  ), json);
+  factory RealtimeServerEventConversationItemInputAudioTranscriptionFailedError.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeServerEventConversationItemInputAudioTranscriptionFailedError(
+            type: json['type'] as String?,
+            code: json['code'] as String?,
+            message: json['message'] as String?,
+            param: json['param'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value,
-    if (code case final value?) 'code': value,
-    if (message case final value?) 'message': value,
-    if (param case final value?) 'param': value,
-  };
+        if (type case final value?) 'type': value,
+        if (code case final value?) 'code': value,
+        if (message case final value?) 'message': value,
+        if (param case final value?) 'param': value,
+      };
 }
 
 /// Returned when input audio transcription is configured, and a transcription
 /// request for a user message failed. These events are separate from other
 /// `error` events so that the client can identify the related Item.
-class RealtimeServerEventConversationItemInputAudioTranscriptionFailed implements SdkJsonModel {
+class RealtimeServerEventConversationItemInputAudioTranscriptionFailed
+    implements SdkJsonModel {
   /// The unique ID of the server event.
   final String eventId;
+
   /// The event type, must be
   /// `conversation.item.input_audio_transcription.failed`.
-  final RealtimeServerEventConversationItemInputAudioTranscriptionFailedType type;
+  final RealtimeServerEventConversationItemInputAudioTranscriptionFailedType
+      type;
+
   /// The ID of the user message item.
   final String itemId;
+
   /// The index of the content part containing the audio.
   final int contentIndex;
+
   /// Details of the transcription error.
-  final RealtimeServerEventConversationItemInputAudioTranscriptionFailedError error;
+  final RealtimeServerEventConversationItemInputAudioTranscriptionFailedError
+      error;
 
   const RealtimeServerEventConversationItemInputAudioTranscriptionFailed({
     required this.eventId,
@@ -96,45 +119,66 @@ class RealtimeServerEventConversationItemInputAudioTranscriptionFailed implement
     Object? itemId = sdkOmittedValue,
     Object? contentIndex = sdkOmittedValue,
     Object? error = sdkOmittedValue,
-  }) => RealtimeServerEventConversationItemInputAudioTranscriptionFailed(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String,
-    type: identical(
-      type,
-      sdkOmittedValue,
-    ) ? this.type : type as RealtimeServerEventConversationItemInputAudioTranscriptionFailedType,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    contentIndex: identical(contentIndex, sdkOmittedValue) ? this.contentIndex : contentIndex as int,
-    error: identical(
-      error,
-      sdkOmittedValue,
-    ) ? this.error : error as RealtimeServerEventConversationItemInputAudioTranscriptionFailedError,
-  );
+  }) =>
+      RealtimeServerEventConversationItemInputAudioTranscriptionFailed(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String,
+        type: identical(
+          type,
+          sdkOmittedValue,
+        )
+            ? this.type
+            : type
+                as RealtimeServerEventConversationItemInputAudioTranscriptionFailedType,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        contentIndex: identical(contentIndex, sdkOmittedValue)
+            ? this.contentIndex
+            : contentIndex as int,
+        error: identical(
+          error,
+          sdkOmittedValue,
+        )
+            ? this.error
+            : error
+                as RealtimeServerEventConversationItemInputAudioTranscriptionFailedError,
+      );
 
-  factory RealtimeServerEventConversationItemInputAudioTranscriptionFailed.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeServerEventConversationItemInputAudioTranscriptionFailed(
-    eventId: sdkRequired<String>(json['event_id'] as String?, 'event_id'),
-    type: sdkRequired<RealtimeServerEventConversationItemInputAudioTranscriptionFailedType>(
-      json['type'] != null
-        ? RealtimeServerEventConversationItemInputAudioTranscriptionFailedType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    contentIndex: sdkRequired<int>((json['content_index'] as num?)?.toInt(), 'content_index'),
-    error: sdkRequired<RealtimeServerEventConversationItemInputAudioTranscriptionFailedError>(
-      json['error'] != null
-        ? RealtimeServerEventConversationItemInputAudioTranscriptionFailedError.fromJson(json['error'] as Map<String, dynamic>)
-        : null,
-      'error',
-    ),
-  ), json);
+  factory RealtimeServerEventConversationItemInputAudioTranscriptionFailed.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeServerEventConversationItemInputAudioTranscriptionFailed(
+            eventId:
+                sdkRequired<String>(json['event_id'] as String?, 'event_id'),
+            type: sdkRequired<
+                RealtimeServerEventConversationItemInputAudioTranscriptionFailedType>(
+              json['type'] != null
+                  ? RealtimeServerEventConversationItemInputAudioTranscriptionFailedType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            contentIndex: sdkRequired<int>(
+                (json['content_index'] as num?)?.toInt(), 'content_index'),
+            error: sdkRequired<
+                RealtimeServerEventConversationItemInputAudioTranscriptionFailedError>(
+              json['error'] != null
+                  ? RealtimeServerEventConversationItemInputAudioTranscriptionFailedError
+                      .fromJson(json['error'] as Map<String, dynamic>)
+                  : null,
+              'error',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event_id': eventId,
-    'type': type.toJson(),
-    'item_id': itemId,
-    'content_index': contentIndex,
-    'error': error.toJson(),
-  };
+        'event_id': eventId,
+        'type': type.toJson(),
+        'item_id': itemId,
+        'content_index': contentIndex,
+        'error': error.toJson(),
+      };
 }

@@ -7,12 +7,12 @@ part of 'inline.dart';
 /// The status of the response generation. One of `completed`, `failed`,
 /// `in_progress`, `cancelled`, `queued`, or `incomplete`.
 final class BetaResponseStatus {
-
   final String value;
 
   const BetaResponseStatus._(this.value);
 
-  factory BetaResponseStatus.fromJson(String value) => BetaResponseStatus._(value);
+  factory BetaResponseStatus.fromJson(String value) =>
+      BetaResponseStatus._(value);
 
   static const completed = BetaResponseStatus._('completed');
   static const failed = BetaResponseStatus._('failed');
@@ -23,12 +23,15 @@ final class BetaResponseStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaResponseStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaResponseStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The truncation strategy to use for the model response.
@@ -38,24 +41,27 @@ final class BetaResponseStatus {
 /// - `disabled` (default): If the input size will exceed the context window
 ///   size for a model, the request will fail with a 400 error.
 final class BetaResponseTruncationPreset {
-
   final String value;
 
   const BetaResponseTruncationPreset._(this.value);
 
-  factory BetaResponseTruncationPreset.fromJson(String value) => BetaResponseTruncationPreset._(value);
+  factory BetaResponseTruncationPreset.fromJson(String value) =>
+      BetaResponseTruncationPreset._(value);
 
   static const auto = BetaResponseTruncationPreset._('auto');
   static const disabled = BetaResponseTruncationPreset._('disabled');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BetaResponseTruncationPreset && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BetaResponseTruncationPreset && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the event. Always `response.audio.delta`.
@@ -64,14 +70,17 @@ enum BetaResponseAudioDeltaEventType {
 
   static BetaResponseAudioDeltaEventType fromJson(String value) {
     switch (value) {
-      case 'response.audio.delta': return BetaResponseAudioDeltaEventType.responseAudioDelta;
-      default: throw ArgumentError('Unknown BetaResponseAudioDeltaEventType: $value');
+      case 'response.audio.delta':
+        return BetaResponseAudioDeltaEventType.responseAudioDelta;
+      default:
+        throw ArgumentError('Unknown BetaResponseAudioDeltaEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaResponseAudioDeltaEventType.responseAudioDelta: return 'response.audio.delta';
+      case BetaResponseAudioDeltaEventType.responseAudioDelta:
+        return 'response.audio.delta';
     }
   }
 
@@ -85,14 +94,17 @@ enum BetaResponseAudioDoneEventType {
 
   static BetaResponseAudioDoneEventType fromJson(String value) {
     switch (value) {
-      case 'response.audio.done': return BetaResponseAudioDoneEventType.responseAudioDone;
-      default: throw ArgumentError('Unknown BetaResponseAudioDoneEventType: $value');
+      case 'response.audio.done':
+        return BetaResponseAudioDoneEventType.responseAudioDone;
+      default:
+        throw ArgumentError('Unknown BetaResponseAudioDoneEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaResponseAudioDoneEventType.responseAudioDone: return 'response.audio.done';
+      case BetaResponseAudioDoneEventType.responseAudioDone:
+        return 'response.audio.done';
     }
   }
 
@@ -106,14 +118,20 @@ enum BetaResponseAudioTranscriptDeltaEventType {
 
   static BetaResponseAudioTranscriptDeltaEventType fromJson(String value) {
     switch (value) {
-      case 'response.audio.transcript.delta': return BetaResponseAudioTranscriptDeltaEventType.responseAudioTranscriptDelta;
-      default: throw ArgumentError('Unknown BetaResponseAudioTranscriptDeltaEventType: $value');
+      case 'response.audio.transcript.delta':
+        return BetaResponseAudioTranscriptDeltaEventType
+            .responseAudioTranscriptDelta;
+      default:
+        throw ArgumentError(
+            'Unknown BetaResponseAudioTranscriptDeltaEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaResponseAudioTranscriptDeltaEventType.responseAudioTranscriptDelta: return 'response.audio.transcript.delta';
+      case BetaResponseAudioTranscriptDeltaEventType
+            .responseAudioTranscriptDelta:
+        return 'response.audio.transcript.delta';
     }
   }
 
@@ -127,14 +145,19 @@ enum BetaResponseAudioTranscriptDoneEventType {
 
   static BetaResponseAudioTranscriptDoneEventType fromJson(String value) {
     switch (value) {
-      case 'response.audio.transcript.done': return BetaResponseAudioTranscriptDoneEventType.responseAudioTranscriptDone;
-      default: throw ArgumentError('Unknown BetaResponseAudioTranscriptDoneEventType: $value');
+      case 'response.audio.transcript.done':
+        return BetaResponseAudioTranscriptDoneEventType
+            .responseAudioTranscriptDone;
+      default:
+        throw ArgumentError(
+            'Unknown BetaResponseAudioTranscriptDoneEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaResponseAudioTranscriptDoneEventType.responseAudioTranscriptDone: return 'response.audio.transcript.done';
+      case BetaResponseAudioTranscriptDoneEventType.responseAudioTranscriptDone:
+        return 'response.audio.transcript.done';
     }
   }
 
@@ -146,16 +169,23 @@ enum BetaResponseAudioTranscriptDoneEventType {
 enum BetaResponseCodeInterpreterCallCodeDeltaEventType {
   responseCodeInterpreterCallCodeDelta;
 
-  static BetaResponseCodeInterpreterCallCodeDeltaEventType fromJson(String value) {
+  static BetaResponseCodeInterpreterCallCodeDeltaEventType fromJson(
+      String value) {
     switch (value) {
-      case 'response.code_interpreter_call_code.delta': return BetaResponseCodeInterpreterCallCodeDeltaEventType.responseCodeInterpreterCallCodeDelta;
-      default: throw ArgumentError('Unknown BetaResponseCodeInterpreterCallCodeDeltaEventType: $value');
+      case 'response.code_interpreter_call_code.delta':
+        return BetaResponseCodeInterpreterCallCodeDeltaEventType
+            .responseCodeInterpreterCallCodeDelta;
+      default:
+        throw ArgumentError(
+            'Unknown BetaResponseCodeInterpreterCallCodeDeltaEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaResponseCodeInterpreterCallCodeDeltaEventType.responseCodeInterpreterCallCodeDelta: return 'response.code_interpreter_call_code.delta';
+      case BetaResponseCodeInterpreterCallCodeDeltaEventType
+            .responseCodeInterpreterCallCodeDelta:
+        return 'response.code_interpreter_call_code.delta';
     }
   }
 
@@ -167,16 +197,23 @@ enum BetaResponseCodeInterpreterCallCodeDeltaEventType {
 enum BetaResponseCodeInterpreterCallCodeDoneEventType {
   responseCodeInterpreterCallCodeDone;
 
-  static BetaResponseCodeInterpreterCallCodeDoneEventType fromJson(String value) {
+  static BetaResponseCodeInterpreterCallCodeDoneEventType fromJson(
+      String value) {
     switch (value) {
-      case 'response.code_interpreter_call_code.done': return BetaResponseCodeInterpreterCallCodeDoneEventType.responseCodeInterpreterCallCodeDone;
-      default: throw ArgumentError('Unknown BetaResponseCodeInterpreterCallCodeDoneEventType: $value');
+      case 'response.code_interpreter_call_code.done':
+        return BetaResponseCodeInterpreterCallCodeDoneEventType
+            .responseCodeInterpreterCallCodeDone;
+      default:
+        throw ArgumentError(
+            'Unknown BetaResponseCodeInterpreterCallCodeDoneEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaResponseCodeInterpreterCallCodeDoneEventType.responseCodeInterpreterCallCodeDone: return 'response.code_interpreter_call_code.done';
+      case BetaResponseCodeInterpreterCallCodeDoneEventType
+            .responseCodeInterpreterCallCodeDone:
+        return 'response.code_interpreter_call_code.done';
     }
   }
 
@@ -188,16 +225,23 @@ enum BetaResponseCodeInterpreterCallCodeDoneEventType {
 enum BetaResponseCodeInterpreterCallCompletedEventType {
   responseCodeInterpreterCallCompleted;
 
-  static BetaResponseCodeInterpreterCallCompletedEventType fromJson(String value) {
+  static BetaResponseCodeInterpreterCallCompletedEventType fromJson(
+      String value) {
     switch (value) {
-      case 'response.code_interpreter_call.completed': return BetaResponseCodeInterpreterCallCompletedEventType.responseCodeInterpreterCallCompleted;
-      default: throw ArgumentError('Unknown BetaResponseCodeInterpreterCallCompletedEventType: $value');
+      case 'response.code_interpreter_call.completed':
+        return BetaResponseCodeInterpreterCallCompletedEventType
+            .responseCodeInterpreterCallCompleted;
+      default:
+        throw ArgumentError(
+            'Unknown BetaResponseCodeInterpreterCallCompletedEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaResponseCodeInterpreterCallCompletedEventType.responseCodeInterpreterCallCompleted: return 'response.code_interpreter_call.completed';
+      case BetaResponseCodeInterpreterCallCompletedEventType
+            .responseCodeInterpreterCallCompleted:
+        return 'response.code_interpreter_call.completed';
     }
   }
 
@@ -209,16 +253,23 @@ enum BetaResponseCodeInterpreterCallCompletedEventType {
 enum BetaResponseCodeInterpreterCallInProgressEventType {
   responseCodeInterpreterCallInProgress;
 
-  static BetaResponseCodeInterpreterCallInProgressEventType fromJson(String value) {
+  static BetaResponseCodeInterpreterCallInProgressEventType fromJson(
+      String value) {
     switch (value) {
-      case 'response.code_interpreter_call.in_progress': return BetaResponseCodeInterpreterCallInProgressEventType.responseCodeInterpreterCallInProgress;
-      default: throw ArgumentError('Unknown BetaResponseCodeInterpreterCallInProgressEventType: $value');
+      case 'response.code_interpreter_call.in_progress':
+        return BetaResponseCodeInterpreterCallInProgressEventType
+            .responseCodeInterpreterCallInProgress;
+      default:
+        throw ArgumentError(
+            'Unknown BetaResponseCodeInterpreterCallInProgressEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaResponseCodeInterpreterCallInProgressEventType.responseCodeInterpreterCallInProgress: return 'response.code_interpreter_call.in_progress';
+      case BetaResponseCodeInterpreterCallInProgressEventType
+            .responseCodeInterpreterCallInProgress:
+        return 'response.code_interpreter_call.in_progress';
     }
   }
 
@@ -230,16 +281,23 @@ enum BetaResponseCodeInterpreterCallInProgressEventType {
 enum BetaResponseCodeInterpreterCallInterpretingEventType {
   responseCodeInterpreterCallInterpreting;
 
-  static BetaResponseCodeInterpreterCallInterpretingEventType fromJson(String value) {
+  static BetaResponseCodeInterpreterCallInterpretingEventType fromJson(
+      String value) {
     switch (value) {
-      case 'response.code_interpreter_call.interpreting': return BetaResponseCodeInterpreterCallInterpretingEventType.responseCodeInterpreterCallInterpreting;
-      default: throw ArgumentError('Unknown BetaResponseCodeInterpreterCallInterpretingEventType: $value');
+      case 'response.code_interpreter_call.interpreting':
+        return BetaResponseCodeInterpreterCallInterpretingEventType
+            .responseCodeInterpreterCallInterpreting;
+      default:
+        throw ArgumentError(
+            'Unknown BetaResponseCodeInterpreterCallInterpretingEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaResponseCodeInterpreterCallInterpretingEventType.responseCodeInterpreterCallInterpreting: return 'response.code_interpreter_call.interpreting';
+      case BetaResponseCodeInterpreterCallInterpretingEventType
+            .responseCodeInterpreterCallInterpreting:
+        return 'response.code_interpreter_call.interpreting';
     }
   }
 
@@ -251,16 +309,23 @@ enum BetaResponseCodeInterpreterCallInterpretingEventType {
 enum BetaResponseCompactionCompactingStreamingEventType {
   responseCompactionCompacting;
 
-  static BetaResponseCompactionCompactingStreamingEventType fromJson(String value) {
+  static BetaResponseCompactionCompactingStreamingEventType fromJson(
+      String value) {
     switch (value) {
-      case 'response.compaction.compacting': return BetaResponseCompactionCompactingStreamingEventType.responseCompactionCompacting;
-      default: throw ArgumentError('Unknown BetaResponseCompactionCompactingStreamingEventType: $value');
+      case 'response.compaction.compacting':
+        return BetaResponseCompactionCompactingStreamingEventType
+            .responseCompactionCompacting;
+      default:
+        throw ArgumentError(
+            'Unknown BetaResponseCompactionCompactingStreamingEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaResponseCompactionCompactingStreamingEventType.responseCompactionCompacting: return 'response.compaction.compacting';
+      case BetaResponseCompactionCompactingStreamingEventType
+            .responseCompactionCompacting:
+        return 'response.compaction.compacting';
     }
   }
 
@@ -274,14 +339,17 @@ enum BetaResponseCompletedEventType {
 
   static BetaResponseCompletedEventType fromJson(String value) {
     switch (value) {
-      case 'response.completed': return BetaResponseCompletedEventType.responseCompleted;
-      default: throw ArgumentError('Unknown BetaResponseCompletedEventType: $value');
+      case 'response.completed':
+        return BetaResponseCompletedEventType.responseCompleted;
+      default:
+        throw ArgumentError('Unknown BetaResponseCompletedEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case BetaResponseCompletedEventType.responseCompleted: return 'response.completed';
+      case BetaResponseCompletedEventType.responseCompleted:
+        return 'response.completed';
     }
   }
 

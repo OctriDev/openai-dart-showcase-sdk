@@ -16,15 +16,19 @@ part of 'realtime_realtime_translation.dart';
 /// Keep appending silence while the session is active. If a client stops sending
 /// audio and later resumes, model time treats the resumed audio as contiguous with
 /// the previous audio rather than as a real-world pause.
-class RealtimeTranslationClientEventInputAudioBufferAppend implements SdkJsonModel {
+class RealtimeTranslationClientEventInputAudioBufferAppend
+    implements SdkJsonModel {
   /// Optional client-generated ID used to identify this event.
   final String? eventId;
+
   /// The event type, must be `session.input_audio_buffer.append`.
   final RealtimeTranslationClientEventInputAudioBufferAppendType type;
+
   /// Base64-encoded 24 kHz PCM16 mono audio bytes.
   final String audio;
 
-  const RealtimeTranslationClientEventInputAudioBufferAppend({this.eventId, required this.type, required this.audio});
+  const RealtimeTranslationClientEventInputAudioBufferAppend(
+      {this.eventId, required this.type, required this.audio});
 
   RealtimeTranslationClientEventInputAudioBufferAppend Function({
     String? eventId,
@@ -36,31 +40,41 @@ class RealtimeTranslationClientEventInputAudioBufferAppend implements SdkJsonMod
     Object? eventId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? audio = sdkOmittedValue,
-  }) => RealtimeTranslationClientEventInputAudioBufferAppend(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String?,
-    type: identical(
-      type,
-      sdkOmittedValue,
-    ) ? this.type : type as RealtimeTranslationClientEventInputAudioBufferAppendType,
-    audio: identical(audio, sdkOmittedValue) ? this.audio : audio as String,
-  );
+  }) =>
+      RealtimeTranslationClientEventInputAudioBufferAppend(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String?,
+        type: identical(
+          type,
+          sdkOmittedValue,
+        )
+            ? this.type
+            : type as RealtimeTranslationClientEventInputAudioBufferAppendType,
+        audio: identical(audio, sdkOmittedValue) ? this.audio : audio as String,
+      );
 
-  factory RealtimeTranslationClientEventInputAudioBufferAppend.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeTranslationClientEventInputAudioBufferAppend(
-    eventId: json['event_id'] as String?,
-    type: sdkRequired<RealtimeTranslationClientEventInputAudioBufferAppendType>(
-      json['type'] != null
-        ? RealtimeTranslationClientEventInputAudioBufferAppendType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    audio: sdkRequired<String>(json['audio'] as String?, 'audio'),
-  ), json);
+  factory RealtimeTranslationClientEventInputAudioBufferAppend.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeTranslationClientEventInputAudioBufferAppend(
+            eventId: json['event_id'] as String?,
+            type: sdkRequired<
+                RealtimeTranslationClientEventInputAudioBufferAppendType>(
+              json['type'] != null
+                  ? RealtimeTranslationClientEventInputAudioBufferAppendType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            audio: sdkRequired<String>(json['audio'] as String?, 'audio'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (eventId case final value?) 'event_id': value,
-    'type': type.toJson(),
-    'audio': audio,
-  };
+        if (eventId case final value?) 'event_id': value,
+        'type': type.toJson(),
+        'audio': audio,
+      };
 }

@@ -10,47 +10,61 @@ sealed class ContainerAutoParamSkillsItem extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = SkillReferenceParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ContainerAutoParamSkillsItemSkillReference(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ContainerAutoParamSkillsItemSkillReference(value);
+        }
       } catch (_) {}
       try {
         final value = InlineSkillParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ContainerAutoParamSkillsItemInlineSkill(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ContainerAutoParamSkillsItemInlineSkill(value);
+        }
       } catch (_) {}
     }
     try {
-      return ContainerAutoParamSkillsItemSkillReference(SkillReferenceParam.fromJson(json as Map<String, dynamic>));
+      return ContainerAutoParamSkillsItemSkillReference(
+          SkillReferenceParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return ContainerAutoParamSkillsItemInlineSkill(InlineSkillParam.fromJson(json as Map<String, dynamic>));
+      return ContainerAutoParamSkillsItemInlineSkill(
+          InlineSkillParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "skill_reference",
-        "inline",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "skill_reference",
+          "inline",
+        }.contains(json["type"])) {
       return UnknownContainerAutoParamSkillsItem(json);
     }
-    throw FormatException("No variant matched for ContainerAutoParamSkillsItem");
+    throw FormatException(
+        "No variant matched for ContainerAutoParamSkillsItem");
   }
 }
 
-final class ContainerAutoParamSkillsItemSkillReference extends ContainerAutoParamSkillsItem {
+final class ContainerAutoParamSkillsItemSkillReference
+    extends ContainerAutoParamSkillsItem {
   final SkillReferenceParam value;
   const ContainerAutoParamSkillsItemSkillReference(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ContainerAutoParamSkillsItemInlineSkill extends ContainerAutoParamSkillsItem {
+final class ContainerAutoParamSkillsItemInlineSkill
+    extends ContainerAutoParamSkillsItem {
   final InlineSkillParam value;
   const ContainerAutoParamSkillsItemInlineSkill(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [ContainerAutoParamSkillsItem] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownContainerAutoParamSkillsItem extends ContainerAutoParamSkillsItem {
+final class UnknownContainerAutoParamSkillsItem
+    extends ContainerAutoParamSkillsItem {
   final Map<String, dynamic> raw;
   const UnknownContainerAutoParamSkillsItem(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

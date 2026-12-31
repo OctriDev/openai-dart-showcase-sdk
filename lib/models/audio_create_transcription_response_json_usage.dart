@@ -11,51 +11,59 @@ sealed class CreateTranscriptionResponseJsonUsage extends SdkUnion {
       try {
         final value = TranscriptTextUsageTokens.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return CreateTranscriptionResponseJsonUsageTranscriptTextTokens(value);
+          return CreateTranscriptionResponseJsonUsageTranscriptTextTokens(
+              value);
         }
       } catch (_) {}
       try {
         final value = TranscriptTextUsageDuration.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return CreateTranscriptionResponseJsonUsageTranscriptTextDuration(value);
+          return CreateTranscriptionResponseJsonUsageTranscriptTextDuration(
+              value);
         }
       } catch (_) {}
     }
     try {
       return CreateTranscriptionResponseJsonUsageTranscriptTextTokens(
-        TranscriptTextUsageTokens.fromJson(json as Map<String, dynamic>)
-      );
+          TranscriptTextUsageTokens.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return CreateTranscriptionResponseJsonUsageTranscriptTextDuration(
-        TranscriptTextUsageDuration.fromJson(json as Map<String, dynamic>)
-      );
+          TranscriptTextUsageDuration.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {"tokens", "duration"}.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"tokens", "duration"}.contains(json["type"])) {
       return UnknownCreateTranscriptionResponseJsonUsage(json);
     }
-    throw FormatException("No variant matched for CreateTranscriptionResponseJsonUsage");
+    throw FormatException(
+        "No variant matched for CreateTranscriptionResponseJsonUsage");
   }
 }
 
-final class CreateTranscriptionResponseJsonUsageTranscriptTextTokens extends CreateTranscriptionResponseJsonUsage {
+final class CreateTranscriptionResponseJsonUsageTranscriptTextTokens
+    extends CreateTranscriptionResponseJsonUsage {
   final TranscriptTextUsageTokens value;
   const CreateTranscriptionResponseJsonUsageTranscriptTextTokens(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateTranscriptionResponseJsonUsageTranscriptTextDuration extends CreateTranscriptionResponseJsonUsage {
+final class CreateTranscriptionResponseJsonUsageTranscriptTextDuration
+    extends CreateTranscriptionResponseJsonUsage {
   final TranscriptTextUsageDuration value;
   const CreateTranscriptionResponseJsonUsageTranscriptTextDuration(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [CreateTranscriptionResponseJsonUsage] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownCreateTranscriptionResponseJsonUsage extends CreateTranscriptionResponseJsonUsage {
+final class UnknownCreateTranscriptionResponseJsonUsage
+    extends CreateTranscriptionResponseJsonUsage {
   final Map<String, dynamic> raw;
   const UnknownCreateTranscriptionResponseJsonUsage(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

@@ -10,14 +10,17 @@ enum UrlCitationBodyType {
 
   static UrlCitationBodyType fromJson(String value) {
     switch (value) {
-      case 'url_citation': return UrlCitationBodyType.urlCitation;
-      default: throw ArgumentError('Unknown UrlCitationBodyType: $value');
+      case 'url_citation':
+        return UrlCitationBodyType.urlCitation;
+      default:
+        throw ArgumentError('Unknown UrlCitationBodyType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case UrlCitationBodyType.urlCitation: return 'url_citation';
+      case UrlCitationBodyType.urlCitation:
+        return 'url_citation';
     }
   }
 
@@ -27,23 +30,26 @@ enum UrlCitationBodyType {
 
 /// The citation type. Always `url_citation`.
 final class UrlCitationParamType {
-
   final String value;
 
   const UrlCitationParamType._(this.value);
 
-  factory UrlCitationParamType.fromJson(String value) => UrlCitationParamType._(value);
+  factory UrlCitationParamType.fromJson(String value) =>
+      UrlCitationParamType._(value);
 
   static const urlCitation = UrlCitationParamType._('url_citation');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UrlCitationParamType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UrlCitationParamType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `object` wire field.
@@ -52,14 +58,18 @@ enum UsageAudioSpeechesResultObject {
 
   static UsageAudioSpeechesResultObject fromJson(String value) {
     switch (value) {
-      case 'organization.usage.audio_speeches.result': return UsageAudioSpeechesResultObject.organizationUsageAudioSpeechesResult;
-      default: throw ArgumentError('Unknown UsageAudioSpeechesResultObject: $value');
+      case 'organization.usage.audio_speeches.result':
+        return UsageAudioSpeechesResultObject
+            .organizationUsageAudioSpeechesResult;
+      default:
+        throw ArgumentError('Unknown UsageAudioSpeechesResultObject: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case UsageAudioSpeechesResultObject.organizationUsageAudioSpeechesResult: return 'organization.usage.audio_speeches.result';
+      case UsageAudioSpeechesResultObject.organizationUsageAudioSpeechesResult:
+        return 'organization.usage.audio_speeches.result';
     }
   }
 
@@ -73,14 +83,20 @@ enum UsageAudioTranscriptionsResultObject {
 
   static UsageAudioTranscriptionsResultObject fromJson(String value) {
     switch (value) {
-      case 'organization.usage.audio_transcriptions.result': return UsageAudioTranscriptionsResultObject.organizationUsageAudioTranscriptionsResult;
-      default: throw ArgumentError('Unknown UsageAudioTranscriptionsResultObject: $value');
+      case 'organization.usage.audio_transcriptions.result':
+        return UsageAudioTranscriptionsResultObject
+            .organizationUsageAudioTranscriptionsResult;
+      default:
+        throw ArgumentError(
+            'Unknown UsageAudioTranscriptionsResultObject: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case UsageAudioTranscriptionsResultObject.organizationUsageAudioTranscriptionsResult: return 'organization.usage.audio_transcriptions.result';
+      case UsageAudioTranscriptionsResultObject
+            .organizationUsageAudioTranscriptionsResult:
+        return 'organization.usage.audio_transcriptions.result';
     }
   }
 
@@ -94,14 +110,20 @@ enum UsageCodeInterpreterSessionsResultObject {
 
   static UsageCodeInterpreterSessionsResultObject fromJson(String value) {
     switch (value) {
-      case 'organization.usage.code_interpreter_sessions.result': return UsageCodeInterpreterSessionsResultObject.organizationUsageCodeInterpreterSessionsResult;
-      default: throw ArgumentError('Unknown UsageCodeInterpreterSessionsResultObject: $value');
+      case 'organization.usage.code_interpreter_sessions.result':
+        return UsageCodeInterpreterSessionsResultObject
+            .organizationUsageCodeInterpreterSessionsResult;
+      default:
+        throw ArgumentError(
+            'Unknown UsageCodeInterpreterSessionsResultObject: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case UsageCodeInterpreterSessionsResultObject.organizationUsageCodeInterpreterSessionsResult: return 'organization.usage.code_interpreter_sessions.result';
+      case UsageCodeInterpreterSessionsResultObject
+            .organizationUsageCodeInterpreterSessionsResult:
+        return 'organization.usage.code_interpreter_sessions.result';
     }
   }
 
@@ -111,25 +133,28 @@ enum UsageCodeInterpreterSessionsResultObject {
 
 /// Optional enumerated value serialized in the `api_source` wire field.
 final class UsageCompletionsResultApiSourcePreset {
-
   final String value;
 
   const UsageCompletionsResultApiSourcePreset._(this.value);
 
   factory UsageCompletionsResultApiSourcePreset.fromJson(String value) =>
-    UsageCompletionsResultApiSourcePreset._(value);
+      UsageCompletionsResultApiSourcePreset._(value);
 
-  static const agentsApi = UsageCompletionsResultApiSourcePreset._('agents_api');
+  static const agentsApi =
+      UsageCompletionsResultApiSourcePreset._('agents_api');
   static const unlabeled = UsageCompletionsResultApiSourcePreset._('unlabeled');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UsageCompletionsResultApiSourcePreset && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UsageCompletionsResultApiSourcePreset && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `object` wire field.
@@ -138,14 +163,17 @@ enum UsageCompletionsResultObject {
 
   static UsageCompletionsResultObject fromJson(String value) {
     switch (value) {
-      case 'organization.usage.completions.result': return UsageCompletionsResultObject.organizationUsageCompletionsResult;
-      default: throw ArgumentError('Unknown UsageCompletionsResultObject: $value');
+      case 'organization.usage.completions.result':
+        return UsageCompletionsResultObject.organizationUsageCompletionsResult;
+      default:
+        throw ArgumentError('Unknown UsageCompletionsResultObject: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case UsageCompletionsResultObject.organizationUsageCompletionsResult: return 'organization.usage.completions.result';
+      case UsageCompletionsResultObject.organizationUsageCompletionsResult:
+        return 'organization.usage.completions.result';
     }
   }
 
@@ -159,14 +187,17 @@ enum UsageEmbeddingsResultObject {
 
   static UsageEmbeddingsResultObject fromJson(String value) {
     switch (value) {
-      case 'organization.usage.embeddings.result': return UsageEmbeddingsResultObject.organizationUsageEmbeddingsResult;
-      default: throw ArgumentError('Unknown UsageEmbeddingsResultObject: $value');
+      case 'organization.usage.embeddings.result':
+        return UsageEmbeddingsResultObject.organizationUsageEmbeddingsResult;
+      default:
+        throw ArgumentError('Unknown UsageEmbeddingsResultObject: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case UsageEmbeddingsResultObject.organizationUsageEmbeddingsResult: return 'organization.usage.embeddings.result';
+      case UsageEmbeddingsResultObject.organizationUsageEmbeddingsResult:
+        return 'organization.usage.embeddings.result';
     }
   }
 
@@ -180,14 +211,18 @@ enum UsageFileSearchCallsResultObject {
 
   static UsageFileSearchCallsResultObject fromJson(String value) {
     switch (value) {
-      case 'organization.usage.file_searches.result': return UsageFileSearchCallsResultObject.organizationUsageFileSearchesResult;
-      default: throw ArgumentError('Unknown UsageFileSearchCallsResultObject: $value');
+      case 'organization.usage.file_searches.result':
+        return UsageFileSearchCallsResultObject
+            .organizationUsageFileSearchesResult;
+      default:
+        throw ArgumentError('Unknown UsageFileSearchCallsResultObject: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case UsageFileSearchCallsResultObject.organizationUsageFileSearchesResult: return 'organization.usage.file_searches.result';
+      case UsageFileSearchCallsResultObject.organizationUsageFileSearchesResult:
+        return 'organization.usage.file_searches.result';
     }
   }
 
@@ -201,14 +236,17 @@ enum UsageImagesResultObject {
 
   static UsageImagesResultObject fromJson(String value) {
     switch (value) {
-      case 'organization.usage.images.result': return UsageImagesResultObject.organizationUsageImagesResult;
-      default: throw ArgumentError('Unknown UsageImagesResultObject: $value');
+      case 'organization.usage.images.result':
+        return UsageImagesResultObject.organizationUsageImagesResult;
+      default:
+        throw ArgumentError('Unknown UsageImagesResultObject: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case UsageImagesResultObject.organizationUsageImagesResult: return 'organization.usage.images.result';
+      case UsageImagesResultObject.organizationUsageImagesResult:
+        return 'organization.usage.images.result';
     }
   }
 
@@ -222,14 +260,17 @@ enum UsageModerationsResultObject {
 
   static UsageModerationsResultObject fromJson(String value) {
     switch (value) {
-      case 'organization.usage.moderations.result': return UsageModerationsResultObject.organizationUsageModerationsResult;
-      default: throw ArgumentError('Unknown UsageModerationsResultObject: $value');
+      case 'organization.usage.moderations.result':
+        return UsageModerationsResultObject.organizationUsageModerationsResult;
+      default:
+        throw ArgumentError('Unknown UsageModerationsResultObject: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case UsageModerationsResultObject.organizationUsageModerationsResult: return 'organization.usage.moderations.result';
+      case UsageModerationsResultObject.organizationUsageModerationsResult:
+        return 'organization.usage.moderations.result';
     }
   }
 
@@ -239,42 +280,48 @@ enum UsageModerationsResultObject {
 
 /// Required enumerated value serialized in the `object` wire field.
 final class UsageResponseObject {
-
   final String value;
 
   const UsageResponseObject._(this.value);
 
-  factory UsageResponseObject.fromJson(String value) => UsageResponseObject._(value);
+  factory UsageResponseObject.fromJson(String value) =>
+      UsageResponseObject._(value);
 
   static const page = UsageResponseObject._('page');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UsageResponseObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UsageResponseObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `object` wire field.
 final class UsageTimeBucketObject {
-
   final String value;
 
   const UsageTimeBucketObject._(this.value);
 
-  factory UsageTimeBucketObject.fromJson(String value) => UsageTimeBucketObject._(value);
+  factory UsageTimeBucketObject.fromJson(String value) =>
+      UsageTimeBucketObject._(value);
 
   static const bucket = UsageTimeBucketObject._('bucket');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UsageTimeBucketObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UsageTimeBucketObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

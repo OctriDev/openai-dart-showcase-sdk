@@ -11,22 +11,31 @@ class LiveFileSearchToolInputParam implements SdkJsonModel {
 
   const LiveFileSearchToolInputParam({required this.type});
 
-  LiveFileSearchToolInputParam Function({LiveFileSearchToolInputParamType type}) get copyWith => _copyWith;
+  LiveFileSearchToolInputParam Function({LiveFileSearchToolInputParamType type})
+      get copyWith => _copyWith;
 
-  LiveFileSearchToolInputParam _copyWith({Object? type = sdkOmittedValue}) => LiveFileSearchToolInputParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveFileSearchToolInputParamType,
-  );
+  LiveFileSearchToolInputParam _copyWith({Object? type = sdkOmittedValue}) =>
+      LiveFileSearchToolInputParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveFileSearchToolInputParamType,
+      );
 
   factory LiveFileSearchToolInputParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(LiveFileSearchToolInputParam(
-    type: sdkRequired<LiveFileSearchToolInputParamType>(
-      json['type'] != null ? LiveFileSearchToolInputParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          LiveFileSearchToolInputParam(
+            type: sdkRequired<LiveFileSearchToolInputParamType>(
+              json['type'] != null
+                  ? LiveFileSearchToolInputParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

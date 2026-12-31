@@ -8,12 +8,15 @@ part of 'chat_chat_completion.dart';
 class ChatCompletionDeleted implements SdkJsonModel {
   /// The type of object being deleted.
   final ChatCompletionDeletedObject object;
+
   /// The ID of the chat completion that was deleted.
   final String id;
+
   /// Whether the chat completion was deleted.
   final bool deleted;
 
-  const ChatCompletionDeleted({required this.object, required this.id, required this.deleted});
+  const ChatCompletionDeleted(
+      {required this.object, required this.id, required this.deleted});
 
   ChatCompletionDeleted Function({
     ChatCompletionDeletedObject object,
@@ -25,25 +28,36 @@ class ChatCompletionDeleted implements SdkJsonModel {
     Object? object = sdkOmittedValue,
     Object? id = sdkOmittedValue,
     Object? deleted = sdkOmittedValue,
-  }) => ChatCompletionDeleted(
-    object: identical(object, sdkOmittedValue) ? this.object : object as ChatCompletionDeletedObject,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    deleted: identical(deleted, sdkOmittedValue) ? this.deleted : deleted as bool,
-  );
+  }) =>
+      ChatCompletionDeleted(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as ChatCompletionDeletedObject,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        deleted: identical(deleted, sdkOmittedValue)
+            ? this.deleted
+            : deleted as bool,
+      );
 
-  factory ChatCompletionDeleted.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ChatCompletionDeleted(
-    object: sdkRequired<ChatCompletionDeletedObject>(
-      json['object'] != null ? ChatCompletionDeletedObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    deleted: sdkRequired<bool>(json['deleted'] as bool?, 'deleted'),
-  ), json);
+  factory ChatCompletionDeleted.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ChatCompletionDeleted(
+            object: sdkRequired<ChatCompletionDeletedObject>(
+              json['object'] != null
+                  ? ChatCompletionDeletedObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            deleted: sdkRequired<bool>(json['deleted'] as bool?, 'deleted'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'id': id,
-    'deleted': deleted,
-  };
+        'object': object.toJson(),
+        'id': id,
+        'deleted': deleted,
+      };
 }

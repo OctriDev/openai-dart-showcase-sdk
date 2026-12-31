@@ -14,18 +14,27 @@ class UpdateConversationBody implements SdkJsonModel {
 
   const UpdateConversationBody({required this.metadata});
 
-  UpdateConversationBody Function({Map<String, dynamic>? metadata}) get copyWith => _copyWith;
+  UpdateConversationBody Function({Map<String, dynamic>? metadata})
+      get copyWith => _copyWith;
 
-  UpdateConversationBody _copyWith({Object? metadata = sdkOmittedValue}) => UpdateConversationBody(
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as Map<String, dynamic>?,
-  );
+  UpdateConversationBody _copyWith({Object? metadata = sdkOmittedValue}) =>
+      UpdateConversationBody(
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as Map<String, dynamic>?,
+      );
 
-  factory UpdateConversationBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(UpdateConversationBody(
-    metadata: json['metadata'] == null ? null : json['metadata'] as Map<String, dynamic>,
-  ), json);
+  factory UpdateConversationBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UpdateConversationBody(
+            metadata: json['metadata'] == null
+                ? null
+                : json['metadata'] as Map<String, dynamic>,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'metadata': metadata,
-  };
+        'metadata': metadata,
+      };
 }

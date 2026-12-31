@@ -8,12 +8,16 @@ part of 'responses_beta_tool.dart';
 class BetaToolSearchToolParam implements SdkJsonModel {
   /// The type of the tool. Always `tool_search`.
   final BetaToolSearchToolParamType type;
+
   /// Whether tool search is executed by the server or by the client.
   final BetaToolSearchExecutionType? execution;
+
   /// Optional `string` value serialized in the `description` wire field.
   final String? description;
+
   /// Optional API value serialized in the `parameters` wire field.
   final Map<String, dynamic>? parameters;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -37,30 +41,49 @@ class BetaToolSearchToolParam implements SdkJsonModel {
     Object? execution = sdkOmittedValue,
     Object? description = sdkOmittedValue,
     Object? parameters = sdkOmittedValue,
-  }) => BetaToolSearchToolParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaToolSearchToolParamType,
-    execution: identical(execution, sdkOmittedValue) ? this.execution : execution as BetaToolSearchExecutionType?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    parameters: identical(parameters, sdkOmittedValue) ? this.parameters : parameters as Map<String, dynamic>?,
-    clear: clear,
-  );
+  }) =>
+      BetaToolSearchToolParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaToolSearchToolParamType,
+        execution: identical(execution, sdkOmittedValue)
+            ? this.execution
+            : execution as BetaToolSearchExecutionType?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        parameters: identical(parameters, sdkOmittedValue)
+            ? this.parameters
+            : parameters as Map<String, dynamic>?,
+        clear: clear,
+      );
 
-  factory BetaToolSearchToolParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaToolSearchToolParam(
-    type: sdkRequired<BetaToolSearchToolParamType>(
-      json['type'] != null ? BetaToolSearchToolParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    execution: json['execution'] != null ? BetaToolSearchExecutionType.fromJson(json['execution'] as String) : null,
-    description: json['description'] as String?,
-    parameters: json['parameters'] == null ? null : json['parameters'] as Map<String, dynamic>,
-  ), json);
+  factory BetaToolSearchToolParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaToolSearchToolParam(
+            type: sdkRequired<BetaToolSearchToolParamType>(
+              json['type'] != null
+                  ? BetaToolSearchToolParamType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            execution: json['execution'] != null
+                ? BetaToolSearchExecutionType.fromJson(
+                    json['execution'] as String)
+                : null,
+            description: json['description'] as String?,
+            parameters: json['parameters'] == null
+                ? null
+                : json['parameters'] as Map<String, dynamic>,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'description', 'parameters'}),
-    'type': type.toJson(),
-    if (execution case final value?) 'execution': value.toJson(),
-    if (description case final value?) 'description': value,
-    if (parameters case final value?) 'parameters': value,
-  };
+        ...sdkClearedFields(clear, const {'description', 'parameters'}),
+        'type': type.toJson(),
+        if (execution case final value?) 'execution': value.toJson(),
+        if (description case final value?) 'description': value,
+        if (parameters case final value?) 'parameters': value,
+      };
 }

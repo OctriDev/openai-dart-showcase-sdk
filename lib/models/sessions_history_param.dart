@@ -8,26 +8,37 @@ part of 'sessions.dart';
 class HistoryParam implements SdkJsonModel {
   /// Enables chat users to access previous ChatKit threads. Defaults to true.
   final bool? enabled;
+
   /// Number of recent ChatKit threads users have access to. Defaults to unlimited when unset.
   final int? recentThreads;
 
   const HistoryParam({this.enabled, this.recentThreads});
 
-  HistoryParam Function({bool? enabled, int? recentThreads}) get copyWith => _copyWith;
+  HistoryParam Function({bool? enabled, int? recentThreads}) get copyWith =>
+      _copyWith;
 
-  HistoryParam _copyWith({Object? enabled = sdkOmittedValue, Object? recentThreads = sdkOmittedValue}) => HistoryParam(
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool?,
-    recentThreads: identical(recentThreads, sdkOmittedValue) ? this.recentThreads : recentThreads as int?,
-  );
+  HistoryParam _copyWith(
+          {Object? enabled = sdkOmittedValue,
+          Object? recentThreads = sdkOmittedValue}) =>
+      HistoryParam(
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool?,
+        recentThreads: identical(recentThreads, sdkOmittedValue)
+            ? this.recentThreads
+            : recentThreads as int?,
+      );
 
-  factory HistoryParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(HistoryParam(
-    enabled: json['enabled'] as bool?,
-    recentThreads: (json['recent_threads'] as num?)?.toInt(),
-  ), json);
+  factory HistoryParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      HistoryParam(
+        enabled: json['enabled'] as bool?,
+        recentThreads: (json['recent_threads'] as num?)?.toInt(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (enabled case final value?) 'enabled': value,
-    if (recentThreads case final value?) 'recent_threads': value,
-  };
+        if (enabled case final value?) 'enabled': value,
+        if (recentThreads case final value?) 'recent_threads': value,
+      };
 }

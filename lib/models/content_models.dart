@@ -7,8 +7,12 @@ part of 'content.dart';
 sealed class Content extends SdkUnion {
   const Content();
   factory Content.fromJson(Object? json) {
-    try { return ContentInput(InputContent.fromJson(json)); } catch (_) {}
-    try { return ContentOutput(OutputContent.fromJson(json)); } catch (_) {}
+    try {
+      return ContentInput(InputContent.fromJson(json));
+    } catch (_) {}
+    try {
+      return ContentOutput(OutputContent.fromJson(json));
+    } catch (_) {}
     throw FormatException("No variant matched for Content");
   }
 }
@@ -16,11 +20,13 @@ sealed class Content extends SdkUnion {
 final class ContentInput extends Content {
   final InputContent value;
   const ContentInput(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ContentOutput extends Content {
   final OutputContent value;
   const ContentOutput(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

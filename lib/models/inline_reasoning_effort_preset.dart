@@ -12,12 +12,12 @@ part of 'inline.dart';
 /// [reasoning guide](https://developers.openai.com/api/docs/guides/reasoning)
 /// for model-specific support.
 final class ReasoningEffortPreset {
-
   final String value;
 
   const ReasoningEffortPreset._(this.value);
 
-  factory ReasoningEffortPreset.fromJson(String value) => ReasoningEffortPreset._(value);
+  factory ReasoningEffortPreset.fromJson(String value) =>
+      ReasoningEffortPreset._(value);
 
   static const none = ReasoningEffortPreset._('none');
   static const minimal = ReasoningEffortPreset._('minimal');
@@ -29,23 +29,26 @@ final class ReasoningEffortPreset {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ReasoningEffortPreset && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ReasoningEffortPreset && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The status of the item. One of `in_progress`, `completed`, or
 /// `incomplete`. Populated when items are returned via API.
 final class ReasoningItemStatus {
-
   final String value;
 
   const ReasoningItemStatus._(this.value);
 
-  factory ReasoningItemStatus.fromJson(String value) => ReasoningItemStatus._(value);
+  factory ReasoningItemStatus.fromJson(String value) =>
+      ReasoningItemStatus._(value);
 
   static const inProgress = ReasoningItemStatus._('in_progress');
   static const completed = ReasoningItemStatus._('completed');
@@ -53,12 +56,15 @@ final class ReasoningItemStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ReasoningItemStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ReasoningItemStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the object. Always `reasoning`.
@@ -67,14 +73,17 @@ enum ReasoningItemType {
 
   static ReasoningItemType fromJson(String value) {
     switch (value) {
-      case 'reasoning': return ReasoningItemType.reasoning;
-      default: throw ArgumentError('Unknown ReasoningItemType: $value');
+      case 'reasoning':
+        return ReasoningItemType.reasoning;
+      default:
+        throw ArgumentError('Unknown ReasoningItemType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ReasoningItemType.reasoning: return 'reasoning';
+      case ReasoningItemType.reasoning:
+        return 'reasoning';
     }
   }
 
@@ -88,14 +97,17 @@ enum ReasoningItemResourceType {
 
   static ReasoningItemResourceType fromJson(String value) {
     switch (value) {
-      case 'reasoning': return ReasoningItemResourceType.reasoning;
-      default: throw ArgumentError('Unknown ReasoningItemResourceType: $value');
+      case 'reasoning':
+        return ReasoningItemResourceType.reasoning;
+      default:
+        throw ArgumentError('Unknown ReasoningItemResourceType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ReasoningItemResourceType.reasoning: return 'reasoning';
+      case ReasoningItemResourceType.reasoning:
+        return 'reasoning';
     }
   }
 
@@ -109,14 +121,17 @@ enum ReasoningTextContentType {
 
   static ReasoningTextContentType fromJson(String value) {
     switch (value) {
-      case 'reasoning_text': return ReasoningTextContentType.reasoningText;
-      default: throw ArgumentError('Unknown ReasoningTextContentType: $value');
+      case 'reasoning_text':
+        return ReasoningTextContentType.reasoningText;
+      default:
+        throw ArgumentError('Unknown ReasoningTextContentType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ReasoningTextContentType.reasoningText: return 'reasoning_text';
+      case ReasoningTextContentType.reasoningText:
+        return 'reasoning_text';
     }
   }
 
@@ -130,14 +145,17 @@ enum RefusalContentType {
 
   static RefusalContentType fromJson(String value) {
     switch (value) {
-      case 'refusal': return RefusalContentType.refusal;
-      default: throw ArgumentError('Unknown RefusalContentType: $value');
+      case 'refusal':
+        return RefusalContentType.refusal;
+      default:
+        throw ArgumentError('Unknown RefusalContentType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RefusalContentType.refusal: return 'refusal';
+      case RefusalContentType.refusal:
+        return 'refusal';
     }
   }
 
@@ -150,31 +168,35 @@ enum RefusalContentType {
 /// WebSocket `response.steer` event. The server can then create
 /// a successor response automatically with the queued input.
 final class ResponseIncompleteDetailsReason {
-
   final String value;
 
   const ResponseIncompleteDetailsReason._(this.value);
 
-  factory ResponseIncompleteDetailsReason.fromJson(String value) => ResponseIncompleteDetailsReason._(value);
+  factory ResponseIncompleteDetailsReason.fromJson(String value) =>
+      ResponseIncompleteDetailsReason._(value);
 
-  static const maxOutputTokens = ResponseIncompleteDetailsReason._('max_output_tokens');
+  static const maxOutputTokens =
+      ResponseIncompleteDetailsReason._('max_output_tokens');
   static const maxMessages = ResponseIncompleteDetailsReason._('max_messages');
-  static const contentFilter = ResponseIncompleteDetailsReason._('content_filter');
+  static const contentFilter =
+      ResponseIncompleteDetailsReason._('content_filter');
   static const steered = ResponseIncompleteDetailsReason._('steered');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ResponseIncompleteDetailsReason && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ResponseIncompleteDetailsReason && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The object type of this resource - always set to `response`.
 final class ResponseObject {
-
   final String value;
 
   const ResponseObject._(this.value);
@@ -185,18 +207,20 @@ final class ResponseObject {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ResponseObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ResponseObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The status of the response generation. One of `completed`, `failed`,
 /// `in_progress`, `cancelled`, `queued`, or `incomplete`.
 final class ResponseStatus {
-
   final String value;
 
   const ResponseStatus._(this.value);
@@ -212,12 +236,15 @@ final class ResponseStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ResponseStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ResponseStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The truncation strategy to use for the model response.
@@ -227,24 +254,27 @@ final class ResponseStatus {
 /// - `disabled` (default): If the input size will exceed the context window
 ///   size for a model, the request will fail with a 400 error.
 final class ResponseTruncationPreset {
-
   final String value;
 
   const ResponseTruncationPreset._(this.value);
 
-  factory ResponseTruncationPreset.fromJson(String value) => ResponseTruncationPreset._(value);
+  factory ResponseTruncationPreset.fromJson(String value) =>
+      ResponseTruncationPreset._(value);
 
   static const auto = ResponseTruncationPreset._('auto');
   static const disabled = ResponseTruncationPreset._('disabled');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ResponseTruncationPreset && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ResponseTruncationPreset && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the event. Always `response.audio.delta`.
@@ -253,14 +283,17 @@ enum ResponseAudioDeltaEventType {
 
   static ResponseAudioDeltaEventType fromJson(String value) {
     switch (value) {
-      case 'response.audio.delta': return ResponseAudioDeltaEventType.responseAudioDelta;
-      default: throw ArgumentError('Unknown ResponseAudioDeltaEventType: $value');
+      case 'response.audio.delta':
+        return ResponseAudioDeltaEventType.responseAudioDelta;
+      default:
+        throw ArgumentError('Unknown ResponseAudioDeltaEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseAudioDeltaEventType.responseAudioDelta: return 'response.audio.delta';
+      case ResponseAudioDeltaEventType.responseAudioDelta:
+        return 'response.audio.delta';
     }
   }
 
@@ -274,14 +307,17 @@ enum ResponseAudioDoneEventType {
 
   static ResponseAudioDoneEventType fromJson(String value) {
     switch (value) {
-      case 'response.audio.done': return ResponseAudioDoneEventType.responseAudioDone;
-      default: throw ArgumentError('Unknown ResponseAudioDoneEventType: $value');
+      case 'response.audio.done':
+        return ResponseAudioDoneEventType.responseAudioDone;
+      default:
+        throw ArgumentError('Unknown ResponseAudioDoneEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ResponseAudioDoneEventType.responseAudioDone: return 'response.audio.done';
+      case ResponseAudioDoneEventType.responseAudioDone:
+        return 'response.audio.done';
     }
   }
 

@@ -8,29 +8,43 @@ part of 'shared.dart';
 class HybridSearchOptions implements SdkJsonModel {
   /// The weight of the embedding in the reciprocal ranking fusion.
   final double embeddingWeight;
+
   /// The weight of the text in the reciprocal ranking fusion.
   final double textWeight;
 
-  const HybridSearchOptions({required this.embeddingWeight, required this.textWeight});
+  const HybridSearchOptions(
+      {required this.embeddingWeight, required this.textWeight});
 
-  HybridSearchOptions Function({double embeddingWeight, double textWeight}) get copyWith => _copyWith;
+  HybridSearchOptions Function({double embeddingWeight, double textWeight})
+      get copyWith => _copyWith;
 
   HybridSearchOptions _copyWith({
     Object? embeddingWeight = sdkOmittedValue,
     Object? textWeight = sdkOmittedValue,
-  }) => HybridSearchOptions(
-    embeddingWeight: identical(embeddingWeight, sdkOmittedValue) ? this.embeddingWeight : embeddingWeight as double,
-    textWeight: identical(textWeight, sdkOmittedValue) ? this.textWeight : textWeight as double,
-  );
+  }) =>
+      HybridSearchOptions(
+        embeddingWeight: identical(embeddingWeight, sdkOmittedValue)
+            ? this.embeddingWeight
+            : embeddingWeight as double,
+        textWeight: identical(textWeight, sdkOmittedValue)
+            ? this.textWeight
+            : textWeight as double,
+      );
 
-  factory HybridSearchOptions.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(HybridSearchOptions(
-    embeddingWeight: sdkRequired<double>((json['embedding_weight'] as num?)?.toDouble(), 'embedding_weight'),
-    textWeight: sdkRequired<double>((json['text_weight'] as num?)?.toDouble(), 'text_weight'),
-  ), json);
+  factory HybridSearchOptions.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          HybridSearchOptions(
+            embeddingWeight: sdkRequired<double>(
+                (json['embedding_weight'] as num?)?.toDouble(),
+                'embedding_weight'),
+            textWeight: sdkRequired<double>(
+                (json['text_weight'] as num?)?.toDouble(), 'text_weight'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'embedding_weight': embeddingWeight,
-    'text_weight': textWeight,
-  };
+        'embedding_weight': embeddingWeight,
+        'text_weight': textWeight,
+      };
 }

@@ -8,12 +8,16 @@ part of 'responses_beta_additional.dart';
 class BetaAdditionalTools implements SdkJsonModel {
   /// The agent that produced this item.
   final BetaAgentTag? agent;
+
   /// The type of the item. Always `additional_tools`.
   final BetaAdditionalToolsType type;
+
   /// The unique ID of the additional tools item.
   final String id;
+
   /// The role that provided the additional tools.
   final BetaMessageRole role;
+
   /// The additional tool definitions made available at this item.
   final List<BetaTool> tools;
 
@@ -39,50 +43,77 @@ class BetaAdditionalTools implements SdkJsonModel {
     Object? id = sdkOmittedValue,
     Object? role = sdkOmittedValue,
     Object? tools = sdkOmittedValue,
-  }) => BetaAdditionalTools(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as BetaAgentTag?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaAdditionalToolsType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    role: identical(role, sdkOmittedValue) ? this.role : role as BetaMessageRole,
-    tools: identical(tools, sdkOmittedValue) ? this.tools : tools as List<BetaTool>,
-  );
+  }) =>
+      BetaAdditionalTools(
+        agent: identical(agent, sdkOmittedValue)
+            ? this.agent
+            : agent as BetaAgentTag?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaAdditionalToolsType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        role: identical(role, sdkOmittedValue)
+            ? this.role
+            : role as BetaMessageRole,
+        tools: identical(tools, sdkOmittedValue)
+            ? this.tools
+            : tools as List<BetaTool>,
+      );
 
-  factory BetaAdditionalTools.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaAdditionalTools(
-    agent: json['agent'] != null ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>) : null,
-    type: sdkRequired<BetaAdditionalToolsType>(
-      json['type'] != null ? BetaAdditionalToolsType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    role: sdkRequired<BetaMessageRole>(
-      json['role'] != null ? BetaMessageRole.fromJson(json['role'] as String) : null,
-      'role',
-    ),
-    tools: sdkRequired<List<BetaTool>>((json['tools'] as List?)?.map((e) => BetaTool.fromJson(e)).toList(), 'tools'),
-  ), json);
+  factory BetaAdditionalTools.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaAdditionalTools(
+            agent: json['agent'] != null
+                ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>)
+                : null,
+            type: sdkRequired<BetaAdditionalToolsType>(
+              json['type'] != null
+                  ? BetaAdditionalToolsType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            role: sdkRequired<BetaMessageRole>(
+              json['role'] != null
+                  ? BetaMessageRole.fromJson(json['role'] as String)
+                  : null,
+              'role',
+            ),
+            tools: sdkRequired<List<BetaTool>>(
+                (json['tools'] as List?)
+                    ?.map((e) => BetaTool.fromJson(e))
+                    .toList(),
+                'tools'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (agent case final value?) 'agent': value.toJson(),
-    'type': type.toJson(),
-    'id': id,
-    'role': role.toJson(),
-    'tools': tools.map((item) => item.toJson()).toList(),
-  };
+        if (agent case final value?) 'agent': value.toJson(),
+        'type': type.toJson(),
+        'id': id,
+        'role': role.toJson(),
+        'tools': tools.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// Typed representation of the `BetaAdditionalToolsItemParam` API schema.
 class BetaAdditionalToolsItemParam implements SdkJsonModel {
   /// Optional API value serialized in the `agent` wire field.
   final BetaAgentTagParam? agent;
+
   /// Optional `string` value serialized in the `id` wire field.
   final String? id;
+
   /// The item type. Always `additional_tools`.
   final BetaAdditionalToolsItemParamType type;
+
   /// The role that provided the additional tools. Only `developer` is supported.
   final BetaAdditionalToolsItemParamRole role;
+
   /// A list of additional tools made available at this item.
   final List<BetaTool> tools;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -109,37 +140,61 @@ class BetaAdditionalToolsItemParam implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? role = sdkOmittedValue,
     Object? tools = sdkOmittedValue,
-  }) => BetaAdditionalToolsItemParam(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as BetaAgentTagParam?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaAdditionalToolsItemParamType,
-    role: identical(role, sdkOmittedValue) ? this.role : role as BetaAdditionalToolsItemParamRole,
-    tools: identical(tools, sdkOmittedValue) ? this.tools : tools as List<BetaTool>,
-    clear: clear,
-  );
+  }) =>
+      BetaAdditionalToolsItemParam(
+        agent: identical(agent, sdkOmittedValue)
+            ? this.agent
+            : agent as BetaAgentTagParam?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaAdditionalToolsItemParamType,
+        role: identical(role, sdkOmittedValue)
+            ? this.role
+            : role as BetaAdditionalToolsItemParamRole,
+        tools: identical(tools, sdkOmittedValue)
+            ? this.tools
+            : tools as List<BetaTool>,
+        clear: clear,
+      );
 
   factory BetaAdditionalToolsItemParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaAdditionalToolsItemParam(
-    agent: json['agent'] != null ? BetaAgentTagParam.fromJson(json['agent'] as Map<String, dynamic>) : null,
-    id: json['id'] as String?,
-    type: sdkRequired<BetaAdditionalToolsItemParamType>(
-      json['type'] != null ? BetaAdditionalToolsItemParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    role: sdkRequired<BetaAdditionalToolsItemParamRole>(
-      json['role'] != null ? BetaAdditionalToolsItemParamRole.fromJson(json['role'] as String) : null,
-      'role',
-    ),
-    tools: sdkRequired<List<BetaTool>>((json['tools'] as List?)?.map((e) => BetaTool.fromJson(e)).toList(), 'tools'),
-  ), json);
+      sdkKeepRawJson(
+          BetaAdditionalToolsItemParam(
+            agent: json['agent'] != null
+                ? BetaAgentTagParam.fromJson(
+                    json['agent'] as Map<String, dynamic>)
+                : null,
+            id: json['id'] as String?,
+            type: sdkRequired<BetaAdditionalToolsItemParamType>(
+              json['type'] != null
+                  ? BetaAdditionalToolsItemParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            role: sdkRequired<BetaAdditionalToolsItemParamRole>(
+              json['role'] != null
+                  ? BetaAdditionalToolsItemParamRole.fromJson(
+                      json['role'] as String)
+                  : null,
+              'role',
+            ),
+            tools: sdkRequired<List<BetaTool>>(
+                (json['tools'] as List?)
+                    ?.map((e) => BetaTool.fromJson(e))
+                    .toList(),
+                'tools'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'agent', 'id'}),
-    if (agent case final value?) 'agent': value.toJson(),
-    if (id case final value?) 'id': value,
-    'type': type.toJson(),
-    'role': role.toJson(),
-    'tools': tools.map((item) => item.toJson()).toList(),
-  };
+        ...sdkClearedFields(clear, const {'agent', 'id'}),
+        if (agent case final value?) 'agent': value.toJson(),
+        if (id case final value?) 'id': value,
+        'type': type.toJson(),
+        'role': role.toJson(),
+        'tools': tools.map((item) => item.toJson()).toList(),
+      };
 }

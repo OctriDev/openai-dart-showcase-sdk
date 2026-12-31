@@ -6,274 +6,319 @@ part of 'inline.dart';
 // Inline operation models
 /// The event type. Always `agent.environment.ready`.
 final class WebhookAgentEnvironmentReadyType {
-
   final String value;
 
   const WebhookAgentEnvironmentReadyType._(this.value);
 
-  factory WebhookAgentEnvironmentReadyType.fromJson(String value) => WebhookAgentEnvironmentReadyType._(value);
+  factory WebhookAgentEnvironmentReadyType.fromJson(String value) =>
+      WebhookAgentEnvironmentReadyType._(value);
 
-  static const agentEnvironmentReady = WebhookAgentEnvironmentReadyType._('agent.environment.ready');
+  static const agentEnvironmentReady =
+      WebhookAgentEnvironmentReadyType._('agent.environment.ready');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookAgentEnvironmentReadyType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookAgentEnvironmentReadyType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The event type. Always `agent.environment.suspended`.
 final class WebhookAgentEnvironmentSuspendedType {
-
   final String value;
 
   const WebhookAgentEnvironmentSuspendedType._(this.value);
 
-  factory WebhookAgentEnvironmentSuspendedType.fromJson(String value) => WebhookAgentEnvironmentSuspendedType._(value);
+  factory WebhookAgentEnvironmentSuspendedType.fromJson(String value) =>
+      WebhookAgentEnvironmentSuspendedType._(value);
 
-  static const agentEnvironmentSuspended = WebhookAgentEnvironmentSuspendedType._('agent.environment.suspended');
+  static const agentEnvironmentSuspended =
+      WebhookAgentEnvironmentSuspendedType._('agent.environment.suspended');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookAgentEnvironmentSuspendedType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookAgentEnvironmentSuspendedType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The event type. Always `agent.session.action_required`.
 final class WebhookAgentSessionActionRequiredType {
-
   final String value;
 
   const WebhookAgentSessionActionRequiredType._(this.value);
 
   factory WebhookAgentSessionActionRequiredType.fromJson(String value) =>
-    WebhookAgentSessionActionRequiredType._(value);
+      WebhookAgentSessionActionRequiredType._(value);
 
-  static const agentSessionActionRequired = WebhookAgentSessionActionRequiredType._('agent.session.action_required');
+  static const agentSessionActionRequired =
+      WebhookAgentSessionActionRequiredType._('agent.session.action_required');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookAgentSessionActionRequiredType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookAgentSessionActionRequiredType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The event type. Always `agent.session.created`.
 final class WebhookAgentSessionCreatedType {
-
   final String value;
 
   const WebhookAgentSessionCreatedType._(this.value);
 
-  factory WebhookAgentSessionCreatedType.fromJson(String value) => WebhookAgentSessionCreatedType._(value);
+  factory WebhookAgentSessionCreatedType.fromJson(String value) =>
+      WebhookAgentSessionCreatedType._(value);
 
-  static const agentSessionCreated = WebhookAgentSessionCreatedType._('agent.session.created');
+  static const agentSessionCreated =
+      WebhookAgentSessionCreatedType._('agent.session.created');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookAgentSessionCreatedType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookAgentSessionCreatedType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The object type. Always `event`.
 final class WebhookAgentSessionEnvelopeObject {
-
   final String value;
 
   const WebhookAgentSessionEnvelopeObject._(this.value);
 
-  factory WebhookAgentSessionEnvelopeObject.fromJson(String value) => WebhookAgentSessionEnvelopeObject._(value);
+  factory WebhookAgentSessionEnvelopeObject.fromJson(String value) =>
+      WebhookAgentSessionEnvelopeObject._(value);
 
   static const event = WebhookAgentSessionEnvelopeObject._('event');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookAgentSessionEnvelopeObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookAgentSessionEnvelopeObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The event type. Always `agent.session.failed`.
 final class WebhookAgentSessionFailedType {
-
   final String value;
 
   const WebhookAgentSessionFailedType._(this.value);
 
-  factory WebhookAgentSessionFailedType.fromJson(String value) => WebhookAgentSessionFailedType._(value);
+  factory WebhookAgentSessionFailedType.fromJson(String value) =>
+      WebhookAgentSessionFailedType._(value);
 
-  static const agentSessionFailed = WebhookAgentSessionFailedType._('agent.session.failed');
+  static const agentSessionFailed =
+      WebhookAgentSessionFailedType._('agent.session.failed');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookAgentSessionFailedType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookAgentSessionFailedType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The event type. Always `agent.session.idle`.
 final class WebhookAgentSessionIdleType {
-
   final String value;
 
   const WebhookAgentSessionIdleType._(this.value);
 
-  factory WebhookAgentSessionIdleType.fromJson(String value) => WebhookAgentSessionIdleType._(value);
+  factory WebhookAgentSessionIdleType.fromJson(String value) =>
+      WebhookAgentSessionIdleType._(value);
 
-  static const agentSessionIdle = WebhookAgentSessionIdleType._('agent.session.idle');
+  static const agentSessionIdle =
+      WebhookAgentSessionIdleType._('agent.session.idle');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookAgentSessionIdleType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookAgentSessionIdleType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The event type. Always `agent.session.in_progress`.
 final class WebhookAgentSessionInProgressType {
-
   final String value;
 
   const WebhookAgentSessionInProgressType._(this.value);
 
-  factory WebhookAgentSessionInProgressType.fromJson(String value) => WebhookAgentSessionInProgressType._(value);
+  factory WebhookAgentSessionInProgressType.fromJson(String value) =>
+      WebhookAgentSessionInProgressType._(value);
 
-  static const agentSessionInProgress = WebhookAgentSessionInProgressType._('agent.session.in_progress');
+  static const agentSessionInProgress =
+      WebhookAgentSessionInProgressType._('agent.session.in_progress');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookAgentSessionInProgressType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookAgentSessionInProgressType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The object of the event. Always `event`.
 final class WebhookBatchCancelledObject {
-
   final String value;
 
   const WebhookBatchCancelledObject._(this.value);
 
-  factory WebhookBatchCancelledObject.fromJson(String value) => WebhookBatchCancelledObject._(value);
+  factory WebhookBatchCancelledObject.fromJson(String value) =>
+      WebhookBatchCancelledObject._(value);
 
   static const event = WebhookBatchCancelledObject._('event');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookBatchCancelledObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookBatchCancelledObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the event. Always `batch.cancelled`.
 final class WebhookBatchCancelledType {
-
   final String value;
 
   const WebhookBatchCancelledType._(this.value);
 
-  factory WebhookBatchCancelledType.fromJson(String value) => WebhookBatchCancelledType._(value);
+  factory WebhookBatchCancelledType.fromJson(String value) =>
+      WebhookBatchCancelledType._(value);
 
   static const batchCancelled = WebhookBatchCancelledType._('batch.cancelled');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookBatchCancelledType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookBatchCancelledType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The object of the event. Always `event`.
 final class WebhookBatchCompletedObject {
-
   final String value;
 
   const WebhookBatchCompletedObject._(this.value);
 
-  factory WebhookBatchCompletedObject.fromJson(String value) => WebhookBatchCompletedObject._(value);
+  factory WebhookBatchCompletedObject.fromJson(String value) =>
+      WebhookBatchCompletedObject._(value);
 
   static const event = WebhookBatchCompletedObject._('event');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookBatchCompletedObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookBatchCompletedObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the event. Always `batch.completed`.
 final class WebhookBatchCompletedType {
-
   final String value;
 
   const WebhookBatchCompletedType._(this.value);
 
-  factory WebhookBatchCompletedType.fromJson(String value) => WebhookBatchCompletedType._(value);
+  factory WebhookBatchCompletedType.fromJson(String value) =>
+      WebhookBatchCompletedType._(value);
 
   static const batchCompleted = WebhookBatchCompletedType._('batch.completed');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookBatchCompletedType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookBatchCompletedType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The object of the event. Always `event`.
 final class WebhookBatchExpiredObject {
-
   final String value;
 
   const WebhookBatchExpiredObject._(this.value);
 
-  factory WebhookBatchExpiredObject.fromJson(String value) => WebhookBatchExpiredObject._(value);
+  factory WebhookBatchExpiredObject.fromJson(String value) =>
+      WebhookBatchExpiredObject._(value);
 
   static const event = WebhookBatchExpiredObject._('event');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookBatchExpiredObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookBatchExpiredObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

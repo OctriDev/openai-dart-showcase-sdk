@@ -8,12 +8,15 @@ part of 'vaults_create.dart';
 class CreateVaultCredentialParams implements SdkJsonModel {
   /// The name is trimmed before storage. It must contain 1 to 256 UTF-8 bytes after trimming.
   final String name;
+
   /// The authentication method and write-only secret values to store.
   final CreateVaultCredentialAuthParam auth;
+
   /// Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters. Defaults to an empty map.
   final Map<String, String>? metadata;
 
-  const CreateVaultCredentialParams({required this.name, required this.auth, this.metadata});
+  const CreateVaultCredentialParams(
+      {required this.name, required this.auth, this.metadata});
 
   CreateVaultCredentialParams Function({
     String name,
@@ -25,27 +28,38 @@ class CreateVaultCredentialParams implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? auth = sdkOmittedValue,
     Object? metadata = sdkOmittedValue,
-  }) => CreateVaultCredentialParams(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    auth: identical(auth, sdkOmittedValue) ? this.auth : auth as CreateVaultCredentialAuthParam,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as Map<String, String>?,
-  );
+  }) =>
+      CreateVaultCredentialParams(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        auth: identical(auth, sdkOmittedValue)
+            ? this.auth
+            : auth as CreateVaultCredentialAuthParam,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as Map<String, String>?,
+      );
 
-  factory CreateVaultCredentialParams.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateVaultCredentialParams(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    auth: sdkRequired<CreateVaultCredentialAuthParam>(
-      json['auth'] != null ? CreateVaultCredentialAuthParam.fromJson(json['auth']) : null,
-      'auth',
-    ),
-    metadata: json['metadata'] == null ? null : Map<String, dynamic>.from(json['metadata'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-  ), json);
+  factory CreateVaultCredentialParams.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateVaultCredentialParams(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            auth: sdkRequired<CreateVaultCredentialAuthParam>(
+              json['auth'] != null
+                  ? CreateVaultCredentialAuthParam.fromJson(json['auth'])
+                  : null,
+              'auth',
+            ),
+            metadata: json['metadata'] == null
+                ? null
+                : Map<String, dynamic>.from(json['metadata'] as Map)
+                    .map((key, value) => MapEntry(key, value as String)),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'auth': auth.toJson(),
-    if (metadata case final value?) 'metadata': value,
-  };
+        'name': name,
+        'auth': auth.toJson(),
+        if (metadata case final value?) 'metadata': value,
+      };
 }

@@ -29,18 +29,23 @@ Future<LiveSessionCreateResponse> createLive(ClientConfig config,
           config: config,
           body: {'session': session, 'transport': transport},
           operationId: 'createLive',
-          fromJsonRaw: (value) => LiveSessionCreateResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              LiveSessionCreateResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '504': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '413': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '504': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Accept an incoming SIP call. Supply session with type live, the model, and startup configuration. Before accepting
 /// calls, follow the [Live prompting guide](https://developers.openai.com/api/docs/guides/live-prompting) to write
@@ -55,24 +60,29 @@ Future<void> acceptLiveSession(ClientConfig config,
     {required String sessionId,
     required LiveCallAcceptSession session,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('POST',
+  return (await sdkRequest<void>(
+          'POST',
           '/live/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/accept',
+              '/accept',
           config: config,
           body: {'session': session},
           decoder: SdkResponseDecoder.empty,
           operationId: 'acceptLiveSession',
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Fork a stored Live session onto a new WebRTC connection.
 ///
@@ -92,17 +102,21 @@ Future<LiveCreateResponse> forkLiveSession(ClientConfig config,
           config: config,
           body: {'transport': transport, 'session': SdkUtils.optional(session)},
           operationId: 'forkLiveSession',
-          fromJsonRaw: (value) => LiveCreateResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              LiveCreateResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '413': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '413': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Ends a SIP call associated with a Live session by submitting a hangup request. Use the opaque `session_id` returned
 /// when the session was created or supplied in an incoming-call webhook, preserving its prefix and value unchanged. A
@@ -115,17 +129,19 @@ Future<LiveCreateResponse> forkLiveSession(ClientConfig config,
 ///   prefix.
 Future<void> hangupLiveSession(ClientConfig config,
     {required String sessionId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('POST',
+  return (await sdkRequest<void>(
+          'POST',
           '/live/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/hangup',
+              '/hangup',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'hangupLiveSession',
           options: requestOptions,
-          errors: {'404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
-
 
 /// Transfer a SIP call to another destination. Supply a nonblank target_uri for the SIP Refer-To header.
 ///
@@ -141,21 +157,23 @@ Future<void> referLiveSession(ClientConfig config,
   validateLength('target_uri', targetUri, min: 1);
   sdkValidatePattern('target_uri', targetUri, '\\S');
 
-  return (await sdkRequest<void>('POST',
+  return (await sdkRequest<void>(
+          'POST',
           '/live/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/refer',
+              '/refer',
           config: config,
           body: {'target_uri': targetUri},
           decoder: SdkResponseDecoder.empty,
           operationId: 'referLiveSession',
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Reject an incoming SIP call. Send a required SIP rejection status_code between 300 and 699.
 ///
@@ -170,22 +188,25 @@ Future<void> rejectLiveSession(ClientConfig config,
     RequestOptions? requestOptions}) async {
   validateRange('status_code', statusCode, min: 300, max: 699);
 
-  return (await sdkRequest<void>('POST',
+  return (await sdkRequest<void>(
+          'POST',
           '/live/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/reject',
+              '/reject',
           config: config,
           body: {'status_code': statusCode},
           decoder: SdkResponseDecoder.empty,
           operationId: 'rejectLiveSession',
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Downloads the stored audio recording for a Live session. Use the `session_id` returned when the session started with
 /// storage enabled. The recording is a stereo WAV file, with input audio in the left channel and output audio in the
@@ -199,19 +220,20 @@ Future<List<int>> downloadLiveRecording(ClientConfig config,
     {required String sessionId, RequestOptions? requestOptions}) async {
   sdkValidatePattern('session_id', sessionId, '^live_[A-Za-z0-9_-]{1,128}\$');
 
-  return (await sdkRequest<List<int>>('GET',
+  return (await sdkRequest<List<int>>(
+          'GET',
           '/live/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/content',
+              '/content',
           config: config,
           decoder: SdkResponseDecoder.bytes,
           operationId: 'downloadLiveRecording',
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '503': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

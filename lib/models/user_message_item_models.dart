@@ -8,16 +8,25 @@ part of 'user_message_item.dart';
 class UserMessageItemParam implements SdkJsonModel {
   /// Optional `string` value serialized in the `id` wire field.
   final String? id;
+
   /// The item type. Always `message`.
   final UserMessageItemParamType type;
+
   /// The message role. Always `user`.
   final UserMessageItemParamRole role;
+
   /// The message content, as an array of content parts.
   final UserMessageItemParamContent content;
+
   /// Optional `string` value serialized in the `status` wire field.
   final String? status;
 
-  const UserMessageItemParam({this.id, required this.type, required this.role, required this.content, this.status});
+  const UserMessageItemParam(
+      {this.id,
+      required this.type,
+      required this.role,
+      required this.content,
+      this.status});
 
   UserMessageItemParam Function({
     String? id,
@@ -33,64 +42,88 @@ class UserMessageItemParam implements SdkJsonModel {
     Object? role = sdkOmittedValue,
     Object? content = sdkOmittedValue,
     Object? status = sdkOmittedValue,
-  }) => UserMessageItemParam(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as UserMessageItemParamType,
-    role: identical(role, sdkOmittedValue) ? this.role : role as UserMessageItemParamRole,
-    content: identical(content, sdkOmittedValue) ? this.content : content as UserMessageItemParamContent,
-    status: identical(status, sdkOmittedValue) ? this.status : status as String?,
-  );
+  }) =>
+      UserMessageItemParam(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as UserMessageItemParamType,
+        role: identical(role, sdkOmittedValue)
+            ? this.role
+            : role as UserMessageItemParamRole,
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as UserMessageItemParamContent,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as String?,
+      );
 
-  factory UserMessageItemParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(UserMessageItemParam(
-    id: json['id'] as String?,
-    type: sdkRequired<UserMessageItemParamType>(
-      json['type'] != null ? UserMessageItemParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    role: sdkRequired<UserMessageItemParamRole>(
-      json['role'] != null ? UserMessageItemParamRole.fromJson(json['role'] as String) : null,
-      'role',
-    ),
-    content: sdkRequired<UserMessageItemParamContent>(
-      json['content'] != null ? UserMessageItemParamContent.fromJson(json['content']) : null,
-      'content',
-    ),
-    status: json['status'] as String?,
-  ), json);
+  factory UserMessageItemParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UserMessageItemParam(
+            id: json['id'] as String?,
+            type: sdkRequired<UserMessageItemParamType>(
+              json['type'] != null
+                  ? UserMessageItemParamType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            role: sdkRequired<UserMessageItemParamRole>(
+              json['role'] != null
+                  ? UserMessageItemParamRole.fromJson(json['role'] as String)
+                  : null,
+              'role',
+            ),
+            content: sdkRequired<UserMessageItemParamContent>(
+              json['content'] != null
+                  ? UserMessageItemParamContent.fromJson(json['content'])
+                  : null,
+              'content',
+            ),
+            status: json['status'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    'type': type.toJson(),
-    'role': role.toJson(),
-    'content': content.toJson(),
-    if (status case final value?) 'status': value,
-  };
+        if (id case final value?) 'id': value,
+        'type': type.toJson(),
+        'role': role.toJson(),
+        'content': content.toJson(),
+        if (status case final value?) 'status': value,
+      };
 }
 
 sealed class UserMessageItemParamContent extends SdkUnion {
   const UserMessageItemParamContent();
   factory UserMessageItemParamContent.fromJson(Object? json) {
-    if (json is String) { return UserMessageItemParamContentString(json); }
+    if (json is String) {
+      return UserMessageItemParamContentString(json);
+    }
     if (json is List) {
-      return UserMessageItemParamContentList(
-        json.map((item) => UserMessageItemParamContentItem.fromJson(item)).toList()
-      );
+      return UserMessageItemParamContentList(json
+          .map((item) => UserMessageItemParamContentItem.fromJson(item))
+          .toList());
     }
     throw FormatException("No variant matched for UserMessageItemParamContent");
   }
 }
 
-final class UserMessageItemParamContentList extends UserMessageItemParamContent {
+final class UserMessageItemParamContentList
+    extends UserMessageItemParamContent {
   final List<UserMessageItemParamContentItem> value;
   const UserMessageItemParamContentList(this.value);
-  @override Object? toJson() => value.map((item) => item.toJson()).toList();
+  @override
+  Object? toJson() => value.map((item) => item.toJson()).toList();
 }
 
-final class UserMessageItemParamContentString extends UserMessageItemParamContent {
+final class UserMessageItemParamContentString
+    extends UserMessageItemParamContent {
   final String value;
   const UserMessageItemParamContentString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class UserMessageItemParamContentItem extends SdkUnion {
@@ -99,63 +132,81 @@ sealed class UserMessageItemParamContentItem extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = InputTextContentParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return UserMessageItemParamContentItemInputText(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return UserMessageItemParamContentItemInputText(value);
+        }
       } catch (_) {}
       try {
         final value = InputImageContentParamAutoParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return UserMessageItemParamContentItemInputImageAuto(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return UserMessageItemParamContentItemInputImageAuto(value);
+        }
       } catch (_) {}
       try {
         final value = InputFileContentParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return UserMessageItemParamContentItemInputFile(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return UserMessageItemParamContentItemInputFile(value);
+        }
       } catch (_) {}
     }
     try {
-      return UserMessageItemParamContentItemInputText(InputTextContentParam.fromJson(json as Map<String, dynamic>));
+      return UserMessageItemParamContentItemInputText(
+          InputTextContentParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return UserMessageItemParamContentItemInputImageAuto(
-        InputImageContentParamAutoParam.fromJson(json as Map<String, dynamic>)
-      );
+          InputImageContentParamAutoParam.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return UserMessageItemParamContentItemInputFile(InputFileContentParam.fromJson(json as Map<String, dynamic>));
+      return UserMessageItemParamContentItemInputFile(
+          InputFileContentParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "input_text",
-        "input_image",
-        "input_file",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "input_text",
+          "input_image",
+          "input_file",
+        }.contains(json["type"])) {
       return UnknownUserMessageItemParamContentItem(json);
     }
-    throw FormatException("No variant matched for UserMessageItemParamContentItem");
+    throw FormatException(
+        "No variant matched for UserMessageItemParamContentItem");
   }
 }
 
-final class UserMessageItemParamContentItemInputText extends UserMessageItemParamContentItem {
+final class UserMessageItemParamContentItemInputText
+    extends UserMessageItemParamContentItem {
   final InputTextContentParam value;
   const UserMessageItemParamContentItemInputText(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class UserMessageItemParamContentItemInputImageAuto extends UserMessageItemParamContentItem {
+final class UserMessageItemParamContentItemInputImageAuto
+    extends UserMessageItemParamContentItem {
   final InputImageContentParamAutoParam value;
   const UserMessageItemParamContentItemInputImageAuto(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class UserMessageItemParamContentItemInputFile extends UserMessageItemParamContentItem {
+final class UserMessageItemParamContentItemInputFile
+    extends UserMessageItemParamContentItem {
   final InputFileContentParam value;
   const UserMessageItemParamContentItemInputFile(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [UserMessageItemParamContentItem] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownUserMessageItemParamContentItem extends UserMessageItemParamContentItem {
+final class UnknownUserMessageItemParamContentItem
+    extends UserMessageItemParamContentItem {
   final Map<String, dynamic> raw;
   const UnknownUserMessageItemParamContentItem(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

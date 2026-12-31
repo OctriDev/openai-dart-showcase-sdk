@@ -8,16 +8,25 @@ part of 'responses_response_error.dart';
 class ResponseError implements SdkJsonModel {
   /// The original error type, or null if it was not recorded.
   final String? type;
+
   /// The request parameter associated with the error, or null if none was recorded.
   final String? param;
+
   /// The error code for the response.
   final ResponseErrorCode code;
+
   /// A human-readable description of the error.
   final String message;
+
   /// Optional object value serialized in the `misalignment` wire field.
   final MisalignmentErrorDetailsResource? misalignment;
 
-  const ResponseError({this.type, this.param, required this.code, required this.message, this.misalignment});
+  const ResponseError(
+      {this.type,
+      this.param,
+      required this.code,
+      required this.message,
+      this.misalignment});
 
   ResponseError Function({
     String? type,
@@ -33,55 +42,70 @@ class ResponseError implements SdkJsonModel {
     Object? code = sdkOmittedValue,
     Object? message = sdkOmittedValue,
     Object? misalignment = sdkOmittedValue,
-  }) => ResponseError(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    param: identical(param, sdkOmittedValue) ? this.param : param as String?,
-    code: identical(code, sdkOmittedValue) ? this.code : code as ResponseErrorCode,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    misalignment: identical(
-      misalignment,
-      sdkOmittedValue,
-    ) ? this.misalignment : misalignment as MisalignmentErrorDetailsResource?,
-  );
+  }) =>
+      ResponseError(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        param:
+            identical(param, sdkOmittedValue) ? this.param : param as String?,
+        code: identical(code, sdkOmittedValue)
+            ? this.code
+            : code as ResponseErrorCode,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        misalignment: identical(
+          misalignment,
+          sdkOmittedValue,
+        )
+            ? this.misalignment
+            : misalignment as MisalignmentErrorDetailsResource?,
+      );
 
-  factory ResponseError.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ResponseError(
-    type: json['type'] as String?,
-    param: json['param'] as String?,
-    code: sdkRequired<ResponseErrorCode>(
-      json['code'] != null ? ResponseErrorCode.fromJson(json['code'] as String) : null,
-      'code',
-    ),
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    misalignment: json['misalignment'] != null ? MisalignmentErrorDetailsResource.fromJson(
-      json['misalignment'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ResponseError.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ResponseError(
+        type: json['type'] as String?,
+        param: json['param'] as String?,
+        code: sdkRequired<ResponseErrorCode>(
+          json['code'] != null
+              ? ResponseErrorCode.fromJson(json['code'] as String)
+              : null,
+          'code',
+        ),
+        message: sdkRequired<String>(json['message'] as String?, 'message'),
+        misalignment: json['misalignment'] != null
+            ? MisalignmentErrorDetailsResource.fromJson(
+                json['misalignment'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value,
-    if (param case final value?) 'param': value,
-    'code': code.toJson(),
-    'message': message,
-    if (misalignment case final value?) 'misalignment': value.toJson(),
-  };
+        if (type case final value?) 'type': value,
+        if (param case final value?) 'param': value,
+        'code': code.toJson(),
+        'message': message,
+        if (misalignment case final value?) 'misalignment': value.toJson(),
+      };
 }
 
 /// The error code for the response.
 final class ResponseErrorCode {
-
   final String value;
 
   const ResponseErrorCode._(this.value);
 
-  factory ResponseErrorCode.fromJson(String value) => ResponseErrorCode._(value);
+  factory ResponseErrorCode.fromJson(String value) =>
+      ResponseErrorCode._(value);
 
   static const serverError = ResponseErrorCode._('server_error');
   static const rateLimitExceeded = ResponseErrorCode._('rate_limit_exceeded');
   static const invalidPrompt = ResponseErrorCode._('invalid_prompt');
-  static const dataResidencyMismatch = ResponseErrorCode._('data_residency_mismatch');
+  static const dataResidencyMismatch =
+      ResponseErrorCode._('data_residency_mismatch');
   static const bioPolicy = ResponseErrorCode._('bio_policy');
-  static const misalignmentPolicyViolation = ResponseErrorCode._('misalignment_policy_violation');
+  static const misalignmentPolicyViolation =
+      ResponseErrorCode._('misalignment_policy_violation');
   static const vectorStoreTimeout = ResponseErrorCode._('vector_store_timeout');
   static const invalidImage = ResponseErrorCode._('invalid_image');
   static const invalidImageFormat = ResponseErrorCode._('invalid_image_format');
@@ -90,34 +114,44 @@ final class ResponseErrorCode {
   static const imageTooLarge = ResponseErrorCode._('image_too_large');
   static const imageTooSmall = ResponseErrorCode._('image_too_small');
   static const imageParseError = ResponseErrorCode._('image_parse_error');
-  static const imageContentPolicyViolation = ResponseErrorCode._('image_content_policy_violation');
+  static const imageContentPolicyViolation =
+      ResponseErrorCode._('image_content_policy_violation');
   static const invalidImageMode = ResponseErrorCode._('invalid_image_mode');
   static const imageFileTooLarge = ResponseErrorCode._('image_file_too_large');
-  static const unsupportedImageMediaType = ResponseErrorCode._('unsupported_image_media_type');
+  static const unsupportedImageMediaType =
+      ResponseErrorCode._('unsupported_image_media_type');
   static const emptyImageFile = ResponseErrorCode._('empty_image_file');
-  static const failedToDownloadImage = ResponseErrorCode._('failed_to_download_image');
+  static const failedToDownloadImage =
+      ResponseErrorCode._('failed_to_download_image');
   static const imageFileNotFound = ResponseErrorCode._('image_file_not_found');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ResponseErrorCode && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ResponseErrorCode && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Emitted when an error occurs.
 class ResponseErrorEvent implements SdkJsonModel {
   /// The type of the event. Always `error`.
   final ResponseErrorEventType type;
+
   /// Required `string` value serialized in the `code` wire field.
   final String? code;
+
   /// The error message.
   final String message;
+
   /// Required `string` value serialized in the `param` wire field.
   final String? param;
+
   /// The sequence number of this event.
   final int sequenceNumber;
 
@@ -143,31 +177,45 @@ class ResponseErrorEvent implements SdkJsonModel {
     Object? message = sdkOmittedValue,
     Object? param = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
-  }) => ResponseErrorEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseErrorEventType,
-    code: identical(code, sdkOmittedValue) ? this.code : code as String?,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    param: identical(param, sdkOmittedValue) ? this.param : param as String?,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-  );
+  }) =>
+      ResponseErrorEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseErrorEventType,
+        code: identical(code, sdkOmittedValue) ? this.code : code as String?,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        param:
+            identical(param, sdkOmittedValue) ? this.param : param as String?,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+      );
 
-  factory ResponseErrorEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ResponseErrorEvent(
-    type: sdkRequired<ResponseErrorEventType>(
-      json['type'] != null ? ResponseErrorEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    code: json['code'] as String?,
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    param: json['param'] as String?,
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-  ), json);
+  factory ResponseErrorEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseErrorEvent(
+            type: sdkRequired<ResponseErrorEventType>(
+              json['type'] != null
+                  ? ResponseErrorEventType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            code: json['code'] as String?,
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+            param: json['param'] as String?,
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'code': code,
-    'message': message,
-    'param': param,
-    'sequence_number': sequenceNumber,
-  };
+        'type': type.toJson(),
+        'code': code,
+        'message': message,
+        'param': param,
+        'sequence_number': sequenceNumber,
+      };
 }

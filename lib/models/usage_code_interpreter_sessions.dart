@@ -5,13 +5,12 @@ part of 'usage.dart';
 
 // usage domain models
 final class UsageCodeInterpreterSessionsBucketWidth {
-
   final String value;
 
   const UsageCodeInterpreterSessionsBucketWidth._(this.value);
 
   factory UsageCodeInterpreterSessionsBucketWidth.fromJson(String value) =>
-    UsageCodeInterpreterSessionsBucketWidth._(value);
+      UsageCodeInterpreterSessionsBucketWidth._(value);
 
   static const v1m = UsageCodeInterpreterSessionsBucketWidth._('1m');
   static const v1h = UsageCodeInterpreterSessionsBucketWidth._('1h');
@@ -19,30 +18,36 @@ final class UsageCodeInterpreterSessionsBucketWidth {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UsageCodeInterpreterSessionsBucketWidth && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UsageCodeInterpreterSessionsBucketWidth && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class UsageCodeInterpreterSessionsGroupBy {
-
   final String value;
 
   const UsageCodeInterpreterSessionsGroupBy._(this.value);
 
-  factory UsageCodeInterpreterSessionsGroupBy.fromJson(String value) => UsageCodeInterpreterSessionsGroupBy._(value);
+  factory UsageCodeInterpreterSessionsGroupBy.fromJson(String value) =>
+      UsageCodeInterpreterSessionsGroupBy._(value);
 
   static const projectId = UsageCodeInterpreterSessionsGroupBy._('project_id');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UsageCodeInterpreterSessionsGroupBy && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UsageCodeInterpreterSessionsGroupBy && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

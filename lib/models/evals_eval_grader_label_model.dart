@@ -8,14 +8,19 @@ part of 'evals_eval.dart';
 class EvalGraderLabelModel implements SdkJsonModel {
   /// The object type, which is always `label_model`.
   final GraderLabelModelType type;
+
   /// The name of the grader.
   final String name;
+
   /// The model to use for the evaluation. Must support structured outputs.
   final String model;
+
   /// Required array value serialized in the `input` wire field.
   final List<EvalItem> input;
+
   /// The labels to assign to each item in the evaluation.
   final List<String> labels;
+
   /// The labels that indicate a passing result. Must be a subset of labels.
   final List<String> passingLabels;
 
@@ -44,40 +49,60 @@ class EvalGraderLabelModel implements SdkJsonModel {
     Object? input = sdkOmittedValue,
     Object? labels = sdkOmittedValue,
     Object? passingLabels = sdkOmittedValue,
-  }) => EvalGraderLabelModel(
-    type: identical(type, sdkOmittedValue) ? this.type : type as GraderLabelModelType,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    model: identical(model, sdkOmittedValue) ? this.model : model as String,
-    input: identical(input, sdkOmittedValue) ? this.input : input as List<EvalItem>,
-    labels: identical(labels, sdkOmittedValue) ? this.labels : labels as List<String>,
-    passingLabels: identical(passingLabels, sdkOmittedValue) ? this.passingLabels : passingLabels as List<String>,
-  );
+  }) =>
+      EvalGraderLabelModel(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as GraderLabelModelType,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        model: identical(model, sdkOmittedValue) ? this.model : model as String,
+        input: identical(input, sdkOmittedValue)
+            ? this.input
+            : input as List<EvalItem>,
+        labels: identical(labels, sdkOmittedValue)
+            ? this.labels
+            : labels as List<String>,
+        passingLabels: identical(passingLabels, sdkOmittedValue)
+            ? this.passingLabels
+            : passingLabels as List<String>,
+      );
 
-  factory EvalGraderLabelModel.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(EvalGraderLabelModel(
-    type: sdkRequired<GraderLabelModelType>(
-      json['type'] != null ? GraderLabelModelType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    model: sdkRequired<String>(json['model'] as String?, 'model'),
-    input: sdkRequired<List<EvalItem>>(
-      (json['input'] as List?)?.map((e) => EvalItem.fromJson(e as Map<String, dynamic>)).toList(),
-      'input',
-    ),
-    labels: sdkRequired<List<String>>((json['labels'] as List?)?.map((e) => e as String).toList(), 'labels'),
-    passingLabels: sdkRequired<List<String>>(
-      (json['passing_labels'] as List?)?.map((e) => e as String).toList(),
-      'passing_labels',
-    ),
-  ), json);
+  factory EvalGraderLabelModel.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          EvalGraderLabelModel(
+            type: sdkRequired<GraderLabelModelType>(
+              json['type'] != null
+                  ? GraderLabelModelType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            model: sdkRequired<String>(json['model'] as String?, 'model'),
+            input: sdkRequired<List<EvalItem>>(
+              (json['input'] as List?)
+                  ?.map((e) => EvalItem.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'input',
+            ),
+            labels: sdkRequired<List<String>>(
+                (json['labels'] as List?)?.map((e) => e as String).toList(),
+                'labels'),
+            passingLabels: sdkRequired<List<String>>(
+              (json['passing_labels'] as List?)
+                  ?.map((e) => e as String)
+                  .toList(),
+              'passing_labels',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'name': name,
-    'model': model,
-    'input': input.map((item) => item.toJson()).toList(),
-    'labels': labels,
-    'passing_labels': passingLabels,
-  };
+        'type': type.toJson(),
+        'name': name,
+        'model': model,
+        'input': input.map((item) => item.toJson()).toList(),
+        'labels': labels,
+        'passing_labels': passingLabels,
+      };
 }

@@ -8,11 +8,13 @@ part of 'assistants_run.dart';
 class RunStepDeltaStepDetailsToolCallsObject implements SdkJsonModel {
   /// Always `tool_calls`.
   final RunStepDeltaStepDetailsToolCallsObjectType type;
+
   /// An array of tool calls the run step was involved in. These can be associated with one of three types of tools:
   /// `code_interpreter`, `file_search`, or `function`.
   final List<RunStepDeltaStepDetailsToolCallsObjectToolCallsItem>? toolCalls;
 
-  const RunStepDeltaStepDetailsToolCallsObject({required this.type, this.toolCalls});
+  const RunStepDeltaStepDetailsToolCallsObject(
+      {required this.type, this.toolCalls});
 
   RunStepDeltaStepDetailsToolCallsObject Function({
     RunStepDeltaStepDetailsToolCallsObjectType type,
@@ -22,28 +24,42 @@ class RunStepDeltaStepDetailsToolCallsObject implements SdkJsonModel {
   RunStepDeltaStepDetailsToolCallsObject _copyWith({
     Object? type = sdkOmittedValue,
     Object? toolCalls = sdkOmittedValue,
-  }) => RunStepDeltaStepDetailsToolCallsObject(
-    type: identical(type, sdkOmittedValue) ? this.type : type as RunStepDeltaStepDetailsToolCallsObjectType,
-    toolCalls: identical(
-      toolCalls,
-      sdkOmittedValue,
-    ) ? this.toolCalls : toolCalls as List<RunStepDeltaStepDetailsToolCallsObjectToolCallsItem>?,
-  );
+  }) =>
+      RunStepDeltaStepDetailsToolCallsObject(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RunStepDeltaStepDetailsToolCallsObjectType,
+        toolCalls: identical(
+          toolCalls,
+          sdkOmittedValue,
+        )
+            ? this.toolCalls
+            : toolCalls
+                as List<RunStepDeltaStepDetailsToolCallsObjectToolCallsItem>?,
+      );
 
-  factory RunStepDeltaStepDetailsToolCallsObject.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RunStepDeltaStepDetailsToolCallsObject(
-    type: sdkRequired<RunStepDeltaStepDetailsToolCallsObjectType>(
-      json['type'] != null ? RunStepDeltaStepDetailsToolCallsObjectType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    toolCalls: (json['tool_calls'] as List?)?.map(
-      (e) => RunStepDeltaStepDetailsToolCallsObjectToolCallsItem.fromJson(e)
-    ).toList(),
-  ), json);
+  factory RunStepDeltaStepDetailsToolCallsObject.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RunStepDeltaStepDetailsToolCallsObject(
+            type: sdkRequired<RunStepDeltaStepDetailsToolCallsObjectType>(
+              json['type'] != null
+                  ? RunStepDeltaStepDetailsToolCallsObjectType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            toolCalls: (json['tool_calls'] as List?)
+                ?.map((e) => RunStepDeltaStepDetailsToolCallsObjectToolCallsItem
+                    .fromJson(e))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (toolCalls case final value?) 'tool_calls': value.map((item) => item.toJson()).toList(),
-  };
+        'type': type.toJson(),
+        if (toolCalls case final value?)
+          'tool_calls': value.map((item) => item.toJson()).toList(),
+      };
 }

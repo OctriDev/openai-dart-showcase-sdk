@@ -11,21 +11,29 @@ class ScreenshotParam implements SdkJsonModel {
 
   const ScreenshotParam({required this.type});
 
-  ScreenshotParam Function({ScreenshotParamType type}) get copyWith => _copyWith;
+  ScreenshotParam Function({ScreenshotParamType type}) get copyWith =>
+      _copyWith;
 
-  ScreenshotParam _copyWith({Object? type = sdkOmittedValue}) => ScreenshotParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ScreenshotParamType,
-  );
+  ScreenshotParam _copyWith({Object? type = sdkOmittedValue}) =>
+      ScreenshotParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ScreenshotParamType,
+      );
 
-  factory ScreenshotParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ScreenshotParam(
-    type: sdkRequired<ScreenshotParamType>(
-      json['type'] != null ? ScreenshotParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory ScreenshotParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ScreenshotParam(
+        type: sdkRequired<ScreenshotParamType>(
+          json['type'] != null
+              ? ScreenshotParamType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

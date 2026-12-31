@@ -8,14 +8,21 @@ part of 'responses_beta_file.dart';
 class BetaFileCitationParam implements SdkJsonModel {
   /// The citation type. Always `file_citation`.
   final BetaFileCitationParamType type;
+
   /// The index of the file in the list of files.
   final int index;
+
   /// The ID of the file.
   final String fileId;
+
   /// The filename of the file cited.
   final String filename;
 
-  const BetaFileCitationParam({required this.type, required this.index, required this.fileId, required this.filename});
+  const BetaFileCitationParam(
+      {required this.type,
+      required this.index,
+      required this.fileId,
+      required this.filename});
 
   BetaFileCitationParam Function({
     BetaFileCitationParamType type,
@@ -29,28 +36,40 @@ class BetaFileCitationParam implements SdkJsonModel {
     Object? index = sdkOmittedValue,
     Object? fileId = sdkOmittedValue,
     Object? filename = sdkOmittedValue,
-  }) => BetaFileCitationParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaFileCitationParamType,
-    index: identical(index, sdkOmittedValue) ? this.index : index as int,
-    fileId: identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String,
-    filename: identical(filename, sdkOmittedValue) ? this.filename : filename as String,
-  );
+  }) =>
+      BetaFileCitationParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaFileCitationParamType,
+        index: identical(index, sdkOmittedValue) ? this.index : index as int,
+        fileId:
+            identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String,
+        filename: identical(filename, sdkOmittedValue)
+            ? this.filename
+            : filename as String,
+      );
 
-  factory BetaFileCitationParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaFileCitationParam(
-    type: sdkRequired<BetaFileCitationParamType>(
-      json['type'] != null ? BetaFileCitationParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    index: sdkRequired<int>((json['index'] as num?)?.toInt(), 'index'),
-    fileId: sdkRequired<String>(json['file_id'] as String?, 'file_id'),
-    filename: sdkRequired<String>(json['filename'] as String?, 'filename'),
-  ), json);
+  factory BetaFileCitationParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaFileCitationParam(
+            type: sdkRequired<BetaFileCitationParamType>(
+              json['type'] != null
+                  ? BetaFileCitationParamType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            index: sdkRequired<int>((json['index'] as num?)?.toInt(), 'index'),
+            fileId: sdkRequired<String>(json['file_id'] as String?, 'file_id'),
+            filename:
+                sdkRequired<String>(json['filename'] as String?, 'filename'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'index': index,
-    'file_id': fileId,
-    'filename': filename,
-  };
+        'type': type.toJson(),
+        'index': index,
+        'file_id': fileId,
+        'filename': filename,
+      };
 }

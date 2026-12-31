@@ -6,316 +6,363 @@ part of 'inline.dart';
 // Inline operation models
 /// The event type, must be `input_audio_buffer.speech_started`.
 final class RealtimeBetaServerEventInputAudioBufferSpeechStartedType {
-
   final String value;
 
   const RealtimeBetaServerEventInputAudioBufferSpeechStartedType._(this.value);
 
-  factory RealtimeBetaServerEventInputAudioBufferSpeechStartedType.fromJson(String value) =>
-    RealtimeBetaServerEventInputAudioBufferSpeechStartedType._(value);
+  factory RealtimeBetaServerEventInputAudioBufferSpeechStartedType.fromJson(
+          String value) =>
+      RealtimeBetaServerEventInputAudioBufferSpeechStartedType._(value);
 
   static const inputAudioBufferSpeechStarted =
-    RealtimeBetaServerEventInputAudioBufferSpeechStartedType._('input_audio_buffer.speech_started');
+      RealtimeBetaServerEventInputAudioBufferSpeechStartedType._(
+          'input_audio_buffer.speech_started');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is RealtimeBetaServerEventInputAudioBufferSpeechStartedType && other.value == value;
+      other is RealtimeBetaServerEventInputAudioBufferSpeechStartedType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The event type, must be `input_audio_buffer.speech_stopped`.
 final class RealtimeBetaServerEventInputAudioBufferSpeechStoppedType {
-
   final String value;
 
   const RealtimeBetaServerEventInputAudioBufferSpeechStoppedType._(this.value);
 
-  factory RealtimeBetaServerEventInputAudioBufferSpeechStoppedType.fromJson(String value) =>
-    RealtimeBetaServerEventInputAudioBufferSpeechStoppedType._(value);
+  factory RealtimeBetaServerEventInputAudioBufferSpeechStoppedType.fromJson(
+          String value) =>
+      RealtimeBetaServerEventInputAudioBufferSpeechStoppedType._(value);
 
   static const inputAudioBufferSpeechStopped =
-    RealtimeBetaServerEventInputAudioBufferSpeechStoppedType._('input_audio_buffer.speech_stopped');
+      RealtimeBetaServerEventInputAudioBufferSpeechStoppedType._(
+          'input_audio_buffer.speech_stopped');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is RealtimeBetaServerEventInputAudioBufferSpeechStoppedType && other.value == value;
+      other is RealtimeBetaServerEventInputAudioBufferSpeechStoppedType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The event type, must be `mcp_list_tools.completed`.
 final class RealtimeBetaServerEventMCPListToolsCompletedType {
-
   final String value;
 
   const RealtimeBetaServerEventMCPListToolsCompletedType._(this.value);
 
-  factory RealtimeBetaServerEventMCPListToolsCompletedType.fromJson(String value) =>
-    RealtimeBetaServerEventMCPListToolsCompletedType._(value);
+  factory RealtimeBetaServerEventMCPListToolsCompletedType.fromJson(
+          String value) =>
+      RealtimeBetaServerEventMCPListToolsCompletedType._(value);
 
-  static const mcpListToolsCompleted = RealtimeBetaServerEventMCPListToolsCompletedType._('mcp_list_tools.completed');
+  static const mcpListToolsCompleted =
+      RealtimeBetaServerEventMCPListToolsCompletedType._(
+          'mcp_list_tools.completed');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is RealtimeBetaServerEventMCPListToolsCompletedType && other.value == value;
+  bool operator ==(Object other) =>
+      other is RealtimeBetaServerEventMCPListToolsCompletedType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The event type, must be `mcp_list_tools.failed`.
 final class RealtimeBetaServerEventMCPListToolsFailedType {
-
   final String value;
 
   const RealtimeBetaServerEventMCPListToolsFailedType._(this.value);
 
-  factory RealtimeBetaServerEventMCPListToolsFailedType.fromJson(String value) =>
-    RealtimeBetaServerEventMCPListToolsFailedType._(value);
+  factory RealtimeBetaServerEventMCPListToolsFailedType.fromJson(
+          String value) =>
+      RealtimeBetaServerEventMCPListToolsFailedType._(value);
 
-  static const mcpListToolsFailed = RealtimeBetaServerEventMCPListToolsFailedType._('mcp_list_tools.failed');
+  static const mcpListToolsFailed =
+      RealtimeBetaServerEventMCPListToolsFailedType._('mcp_list_tools.failed');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is RealtimeBetaServerEventMCPListToolsFailedType && other.value == value;
+  bool operator ==(Object other) =>
+      other is RealtimeBetaServerEventMCPListToolsFailedType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The event type, must be `mcp_list_tools.in_progress`.
 final class RealtimeBetaServerEventMCPListToolsInProgressType {
-
   final String value;
 
   const RealtimeBetaServerEventMCPListToolsInProgressType._(this.value);
 
-  factory RealtimeBetaServerEventMCPListToolsInProgressType.fromJson(String value) =>
-    RealtimeBetaServerEventMCPListToolsInProgressType._(value);
+  factory RealtimeBetaServerEventMCPListToolsInProgressType.fromJson(
+          String value) =>
+      RealtimeBetaServerEventMCPListToolsInProgressType._(value);
 
   static const mcpListToolsInProgress =
-    RealtimeBetaServerEventMCPListToolsInProgressType._('mcp_list_tools.in_progress');
+      RealtimeBetaServerEventMCPListToolsInProgressType._(
+          'mcp_list_tools.in_progress');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is RealtimeBetaServerEventMCPListToolsInProgressType && other.value == value;
+  bool operator ==(Object other) =>
+      other is RealtimeBetaServerEventMCPListToolsInProgressType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The name of the rate limit (`requests`, `tokens`).
 final class RealtimeBetaServerEventRateLimitsUpdatedRateLimitsItemName {
-
   final String value;
 
-  const RealtimeBetaServerEventRateLimitsUpdatedRateLimitsItemName._(this.value);
+  const RealtimeBetaServerEventRateLimitsUpdatedRateLimitsItemName._(
+      this.value);
 
-  factory RealtimeBetaServerEventRateLimitsUpdatedRateLimitsItemName.fromJson(String value) =>
-    RealtimeBetaServerEventRateLimitsUpdatedRateLimitsItemName._(value);
+  factory RealtimeBetaServerEventRateLimitsUpdatedRateLimitsItemName.fromJson(
+          String value) =>
+      RealtimeBetaServerEventRateLimitsUpdatedRateLimitsItemName._(value);
 
-  static const requests = RealtimeBetaServerEventRateLimitsUpdatedRateLimitsItemName._('requests');
-  static const tokens = RealtimeBetaServerEventRateLimitsUpdatedRateLimitsItemName._('tokens');
+  static const requests =
+      RealtimeBetaServerEventRateLimitsUpdatedRateLimitsItemName._('requests');
+  static const tokens =
+      RealtimeBetaServerEventRateLimitsUpdatedRateLimitsItemName._('tokens');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is RealtimeBetaServerEventRateLimitsUpdatedRateLimitsItemName && other.value == value;
+      other is RealtimeBetaServerEventRateLimitsUpdatedRateLimitsItemName &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The event type, must be `rate_limits.updated`.
 final class RealtimeBetaServerEventRateLimitsUpdatedType {
-
   final String value;
 
   const RealtimeBetaServerEventRateLimitsUpdatedType._(this.value);
 
   factory RealtimeBetaServerEventRateLimitsUpdatedType.fromJson(String value) =>
-    RealtimeBetaServerEventRateLimitsUpdatedType._(value);
+      RealtimeBetaServerEventRateLimitsUpdatedType._(value);
 
-  static const rateLimitsUpdated = RealtimeBetaServerEventRateLimitsUpdatedType._('rate_limits.updated');
+  static const rateLimitsUpdated =
+      RealtimeBetaServerEventRateLimitsUpdatedType._('rate_limits.updated');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is RealtimeBetaServerEventRateLimitsUpdatedType && other.value == value;
+  bool operator ==(Object other) =>
+      other is RealtimeBetaServerEventRateLimitsUpdatedType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The event type, must be `response.output_audio.delta`.
 final class RealtimeBetaServerEventResponseAudioDeltaType {
-
   final String value;
 
   const RealtimeBetaServerEventResponseAudioDeltaType._(this.value);
 
-  factory RealtimeBetaServerEventResponseAudioDeltaType.fromJson(String value) =>
-    RealtimeBetaServerEventResponseAudioDeltaType._(value);
+  factory RealtimeBetaServerEventResponseAudioDeltaType.fromJson(
+          String value) =>
+      RealtimeBetaServerEventResponseAudioDeltaType._(value);
 
   static const responseOutputAudioDelta =
-    RealtimeBetaServerEventResponseAudioDeltaType._('response.output_audio.delta');
+      RealtimeBetaServerEventResponseAudioDeltaType._(
+          'response.output_audio.delta');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is RealtimeBetaServerEventResponseAudioDeltaType && other.value == value;
+  bool operator ==(Object other) =>
+      other is RealtimeBetaServerEventResponseAudioDeltaType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The event type, must be `response.output_audio.done`.
 final class RealtimeBetaServerEventResponseAudioDoneType {
-
   final String value;
 
   const RealtimeBetaServerEventResponseAudioDoneType._(this.value);
 
   factory RealtimeBetaServerEventResponseAudioDoneType.fromJson(String value) =>
-    RealtimeBetaServerEventResponseAudioDoneType._(value);
+      RealtimeBetaServerEventResponseAudioDoneType._(value);
 
-  static const responseOutputAudioDone = RealtimeBetaServerEventResponseAudioDoneType._('response.output_audio.done');
+  static const responseOutputAudioDone =
+      RealtimeBetaServerEventResponseAudioDoneType._(
+          'response.output_audio.done');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is RealtimeBetaServerEventResponseAudioDoneType && other.value == value;
+  bool operator ==(Object other) =>
+      other is RealtimeBetaServerEventResponseAudioDoneType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The event type, must be `response.output_audio_transcript.delta`.
 final class RealtimeBetaServerEventResponseAudioTranscriptDeltaType {
-
   final String value;
 
   const RealtimeBetaServerEventResponseAudioTranscriptDeltaType._(this.value);
 
-  factory RealtimeBetaServerEventResponseAudioTranscriptDeltaType.fromJson(String value) =>
-    RealtimeBetaServerEventResponseAudioTranscriptDeltaType._(value);
+  factory RealtimeBetaServerEventResponseAudioTranscriptDeltaType.fromJson(
+          String value) =>
+      RealtimeBetaServerEventResponseAudioTranscriptDeltaType._(value);
 
-  static const responseOutputAudioTranscriptDelta = RealtimeBetaServerEventResponseAudioTranscriptDeltaType._(
-    'response.output_audio_transcript.delta'
-  );
+  static const responseOutputAudioTranscriptDelta =
+      RealtimeBetaServerEventResponseAudioTranscriptDeltaType._(
+          'response.output_audio_transcript.delta');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is RealtimeBetaServerEventResponseAudioTranscriptDeltaType && other.value == value;
+      other is RealtimeBetaServerEventResponseAudioTranscriptDeltaType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The event type, must be `response.output_audio_transcript.done`.
 final class RealtimeBetaServerEventResponseAudioTranscriptDoneType {
-
   final String value;
 
   const RealtimeBetaServerEventResponseAudioTranscriptDoneType._(this.value);
 
-  factory RealtimeBetaServerEventResponseAudioTranscriptDoneType.fromJson(String value) =>
-    RealtimeBetaServerEventResponseAudioTranscriptDoneType._(value);
+  factory RealtimeBetaServerEventResponseAudioTranscriptDoneType.fromJson(
+          String value) =>
+      RealtimeBetaServerEventResponseAudioTranscriptDoneType._(value);
 
   static const responseOutputAudioTranscriptDone =
-    RealtimeBetaServerEventResponseAudioTranscriptDoneType._('response.output_audio_transcript.done');
+      RealtimeBetaServerEventResponseAudioTranscriptDoneType._(
+          'response.output_audio_transcript.done');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is RealtimeBetaServerEventResponseAudioTranscriptDoneType && other.value == value;
+      other is RealtimeBetaServerEventResponseAudioTranscriptDoneType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The content type ("text", "audio").
 final class RealtimeBetaServerEventResponseContentPartAddedPartType {
-
   final String value;
 
   const RealtimeBetaServerEventResponseContentPartAddedPartType._(this.value);
 
-  factory RealtimeBetaServerEventResponseContentPartAddedPartType.fromJson(String value) =>
-    RealtimeBetaServerEventResponseContentPartAddedPartType._(value);
+  factory RealtimeBetaServerEventResponseContentPartAddedPartType.fromJson(
+          String value) =>
+      RealtimeBetaServerEventResponseContentPartAddedPartType._(value);
 
-  static const audio = RealtimeBetaServerEventResponseContentPartAddedPartType._('audio');
-  static const text = RealtimeBetaServerEventResponseContentPartAddedPartType._('text');
+  static const audio =
+      RealtimeBetaServerEventResponseContentPartAddedPartType._('audio');
+  static const text =
+      RealtimeBetaServerEventResponseContentPartAddedPartType._('text');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is RealtimeBetaServerEventResponseContentPartAddedPartType && other.value == value;
+      other is RealtimeBetaServerEventResponseContentPartAddedPartType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The event type, must be `response.content_part.added`.
 final class RealtimeBetaServerEventResponseContentPartAddedType {
-
   final String value;
 
   const RealtimeBetaServerEventResponseContentPartAddedType._(this.value);
 
-  factory RealtimeBetaServerEventResponseContentPartAddedType.fromJson(String value) =>
-    RealtimeBetaServerEventResponseContentPartAddedType._(value);
+  factory RealtimeBetaServerEventResponseContentPartAddedType.fromJson(
+          String value) =>
+      RealtimeBetaServerEventResponseContentPartAddedType._(value);
 
   static const responseContentPartAdded =
-    RealtimeBetaServerEventResponseContentPartAddedType._('response.content_part.added');
+      RealtimeBetaServerEventResponseContentPartAddedType._(
+          'response.content_part.added');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is RealtimeBetaServerEventResponseContentPartAddedType && other.value == value;
+      other is RealtimeBetaServerEventResponseContentPartAddedType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

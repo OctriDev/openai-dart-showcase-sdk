@@ -5,18 +5,22 @@ part of 'realtime_realtime_session.dart';
 
 // realtime_realtime_session domain models
 /// Granular configuration for tracing.
-class RealtimeSessionCreateRequestGATracingTracingConfiguration implements SdkJsonModel {
+class RealtimeSessionCreateRequestGATracingTracingConfiguration
+    implements SdkJsonModel {
   /// The name of the workflow to attach to this trace. This is used to
   /// name the trace in the Traces Dashboard.
   final String? workflowName;
+
   /// The group id to attach to this trace to enable filtering and
   /// grouping in the Traces Dashboard.
   final String? groupId;
+
   /// The arbitrary metadata to attach to this trace to enable
   /// filtering in the Traces Dashboard.
   final Map<String, dynamic>? metadata;
 
-  const RealtimeSessionCreateRequestGATracingTracingConfiguration({this.workflowName, this.groupId, this.metadata});
+  const RealtimeSessionCreateRequestGATracingTracingConfiguration(
+      {this.workflowName, this.groupId, this.metadata});
 
   RealtimeSessionCreateRequestGATracingTracingConfiguration Function({
     String? workflowName,
@@ -28,25 +32,37 @@ class RealtimeSessionCreateRequestGATracingTracingConfiguration implements SdkJs
     Object? workflowName = sdkOmittedValue,
     Object? groupId = sdkOmittedValue,
     Object? metadata = sdkOmittedValue,
-  }) => RealtimeSessionCreateRequestGATracingTracingConfiguration(
-    workflowName: identical(workflowName, sdkOmittedValue) ? this.workflowName : workflowName as String?,
-    groupId: identical(groupId, sdkOmittedValue) ? this.groupId : groupId as String?,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as Map<String, dynamic>?,
-  );
+  }) =>
+      RealtimeSessionCreateRequestGATracingTracingConfiguration(
+        workflowName: identical(workflowName, sdkOmittedValue)
+            ? this.workflowName
+            : workflowName as String?,
+        groupId: identical(groupId, sdkOmittedValue)
+            ? this.groupId
+            : groupId as String?,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as Map<String, dynamic>?,
+      );
 
-  factory RealtimeSessionCreateRequestGATracingTracingConfiguration.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeSessionCreateRequestGATracingTracingConfiguration(
-    workflowName: json['workflow_name'] as String?,
-    groupId: json['group_id'] as String?,
-    metadata: json['metadata'] == null ? null : json['metadata'] as Map<String, dynamic>,
-  ), json);
+  factory RealtimeSessionCreateRequestGATracingTracingConfiguration.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeSessionCreateRequestGATracingTracingConfiguration(
+            workflowName: json['workflow_name'] as String?,
+            groupId: json['group_id'] as String?,
+            metadata: json['metadata'] == null
+                ? null
+                : json['metadata'] as Map<String, dynamic>,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (workflowName case final value?) 'workflow_name': value,
-    if (groupId case final value?) 'group_id': value,
-    if (metadata case final value?) 'metadata': value,
-  };
+        if (workflowName case final value?) 'workflow_name': value,
+        if (groupId case final value?) 'group_id': value,
+        if (metadata case final value?) 'metadata': value,
+      };
 }
 
 sealed class RealtimeSessionCreateRequestGATracing extends SdkUnion {
@@ -54,26 +70,30 @@ sealed class RealtimeSessionCreateRequestGATracing extends SdkUnion {
   factory RealtimeSessionCreateRequestGATracing.fromJson(Object? json) {
     try {
       return RealtimeSessionCreateRequestGATracingAutoModel(
-        RealtimeSessionCreateRequestGATracingAuto.fromJson(json as String)
-      );
+          RealtimeSessionCreateRequestGATracingAuto.fromJson(json as String));
     } catch (_) {}
     try {
       return RealtimeSessionCreateRequestGATracingConfiguration(
-        RealtimeSessionCreateRequestGATracingTracingConfiguration.fromJson(json as Map<String, dynamic>)
-      );
+          RealtimeSessionCreateRequestGATracingTracingConfiguration.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    throw FormatException("No variant matched for RealtimeSessionCreateRequestGATracing");
+    throw FormatException(
+        "No variant matched for RealtimeSessionCreateRequestGATracing");
   }
 }
 
-final class RealtimeSessionCreateRequestGATracingAutoModel extends RealtimeSessionCreateRequestGATracing {
+final class RealtimeSessionCreateRequestGATracingAutoModel
+    extends RealtimeSessionCreateRequestGATracing {
   final RealtimeSessionCreateRequestGATracingAuto value;
   const RealtimeSessionCreateRequestGATracingAutoModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RealtimeSessionCreateRequestGATracingConfiguration extends RealtimeSessionCreateRequestGATracing {
+final class RealtimeSessionCreateRequestGATracingConfiguration
+    extends RealtimeSessionCreateRequestGATracing {
   final RealtimeSessionCreateRequestGATracingTracingConfiguration value;
   const RealtimeSessionCreateRequestGATracingConfiguration(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

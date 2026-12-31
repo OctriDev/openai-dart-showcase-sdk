@@ -8,13 +8,17 @@ part of 'vaults_rotate.dart';
 class RotateVaultCredentialAuthParamMcpOauth implements SdkJsonModel {
   /// The type of the object. Always `mcp_oauth`.
   final RotateVaultCredentialAuthParamMcpOauthType type;
+
   /// A write-only replacement OAuth access token.
   final String? accessToken;
+
   /// The replacement expiry as an RFC 3339 timestamp, or `null` to clear it. Omitting this field preserves the expiry
   /// unless a new access token is supplied, in which case the expiry is cleared.
   final String? expiresAt;
+
   /// Optional write-only refresh-token and client-secret updates.
   final RotateMcpOauthRefreshParam? refresh;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -38,33 +42,50 @@ class RotateVaultCredentialAuthParamMcpOauth implements SdkJsonModel {
     Object? accessToken = sdkOmittedValue,
     Object? expiresAt = sdkOmittedValue,
     Object? refresh = sdkOmittedValue,
-  }) => RotateVaultCredentialAuthParamMcpOauth(
-    type: identical(type, sdkOmittedValue) ? this.type : type as RotateVaultCredentialAuthParamMcpOauthType,
-    accessToken: identical(accessToken, sdkOmittedValue) ? this.accessToken : accessToken as String?,
-    expiresAt: identical(expiresAt, sdkOmittedValue) ? this.expiresAt : expiresAt as String?,
-    refresh: identical(refresh, sdkOmittedValue) ? this.refresh : refresh as RotateMcpOauthRefreshParam?,
-    clear: clear,
-  );
+  }) =>
+      RotateVaultCredentialAuthParamMcpOauth(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RotateVaultCredentialAuthParamMcpOauthType,
+        accessToken: identical(accessToken, sdkOmittedValue)
+            ? this.accessToken
+            : accessToken as String?,
+        expiresAt: identical(expiresAt, sdkOmittedValue)
+            ? this.expiresAt
+            : expiresAt as String?,
+        refresh: identical(refresh, sdkOmittedValue)
+            ? this.refresh
+            : refresh as RotateMcpOauthRefreshParam?,
+        clear: clear,
+      );
 
-  factory RotateVaultCredentialAuthParamMcpOauth.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RotateVaultCredentialAuthParamMcpOauth(
-    type: sdkRequired<RotateVaultCredentialAuthParamMcpOauthType>(
-      json['type'] != null ? RotateVaultCredentialAuthParamMcpOauthType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    accessToken: json['access_token'] as String?,
-    expiresAt: json['expires_at'] as String?,
-    refresh: json['refresh'] != null
-      ? RotateMcpOauthRefreshParam.fromJson(json['refresh'] as Map<String, dynamic>)
-      : null,
-  ), json);
+  factory RotateVaultCredentialAuthParamMcpOauth.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RotateVaultCredentialAuthParamMcpOauth(
+            type: sdkRequired<RotateVaultCredentialAuthParamMcpOauthType>(
+              json['type'] != null
+                  ? RotateVaultCredentialAuthParamMcpOauthType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            accessToken: json['access_token'] as String?,
+            expiresAt: json['expires_at'] as String?,
+            refresh: json['refresh'] != null
+                ? RotateMcpOauthRefreshParam.fromJson(
+                    json['refresh'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'access_token', 'expires_at', 'refresh'}),
-    'type': type.toJson(),
-    if (accessToken case final value?) 'access_token': value,
-    if (expiresAt case final value?) 'expires_at': value,
-    if (refresh case final value?) 'refresh': value.toJson(),
-  };
+        ...sdkClearedFields(
+            clear, const {'access_token', 'expires_at', 'refresh'}),
+        'type': type.toJson(),
+        if (accessToken case final value?) 'access_token': value,
+        if (expiresAt case final value?) 'expires_at': value,
+        if (refresh case final value?) 'refresh': value.toJson(),
+      };
 }

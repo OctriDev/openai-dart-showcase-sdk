@@ -8,23 +8,31 @@ part of 'shared.dart';
 class OpenAIFile implements SdkJsonModel {
   /// The file identifier, which can be referenced in the API endpoints.
   final String id;
+
   /// The size of the file, in bytes. In a completed file upload response, this can
   /// be null when the file size is not yet available.
   final int? bytes;
+
   /// The Unix timestamp (in seconds) for when the file was created.
   final int createdAt;
+
   /// The Unix timestamp (in seconds) for when the file will expire. In a
   /// completed file upload response, this can be null when no expiry is set.
   final int? expiresAt;
+
   /// The name of the file.
   final String filename;
+
   /// The object type, which is always `file`.
   final OpenAIFileObject object;
+
   /// The intended purpose of the file. Supported values are `assistants`, `assistants_output`, `batch`, `batch_output`,
   /// `fine-tune`, `fine-tune-results`, `vision`, and `user_data`.
   final OpenAIFilePurpose purpose;
+
   /// Deprecated. The current status of the file, which can be either `uploaded`, `processed`, or `error`.
   final OpenAIFileStatus status;
+
   /// Deprecated. For details on why a fine-tuning training file failed validation, see the `error` field on
   /// `fine_tuning.job`. Completed file upload responses can return null when these details are unset.
   final String? statusDetails;
@@ -63,49 +71,73 @@ class OpenAIFile implements SdkJsonModel {
     Object? purpose = sdkOmittedValue,
     Object? status = sdkOmittedValue,
     Object? statusDetails = sdkOmittedValue,
-  }) => OpenAIFile(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    bytes: identical(bytes, sdkOmittedValue) ? this.bytes : bytes as int?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int,
-    expiresAt: identical(expiresAt, sdkOmittedValue) ? this.expiresAt : expiresAt as int?,
-    filename: identical(filename, sdkOmittedValue) ? this.filename : filename as String,
-    object: identical(object, sdkOmittedValue) ? this.object : object as OpenAIFileObject,
-    purpose: identical(purpose, sdkOmittedValue) ? this.purpose : purpose as OpenAIFilePurpose,
-    status: identical(status, sdkOmittedValue) ? this.status : status as OpenAIFileStatus,
-    statusDetails: identical(statusDetails, sdkOmittedValue) ? this.statusDetails : statusDetails as String?,
-  );
+  }) =>
+      OpenAIFile(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        bytes: identical(bytes, sdkOmittedValue) ? this.bytes : bytes as int?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int,
+        expiresAt: identical(expiresAt, sdkOmittedValue)
+            ? this.expiresAt
+            : expiresAt as int?,
+        filename: identical(filename, sdkOmittedValue)
+            ? this.filename
+            : filename as String,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as OpenAIFileObject,
+        purpose: identical(purpose, sdkOmittedValue)
+            ? this.purpose
+            : purpose as OpenAIFilePurpose,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as OpenAIFileStatus,
+        statusDetails: identical(statusDetails, sdkOmittedValue)
+            ? this.statusDetails
+            : statusDetails as String?,
+      );
 
-  factory OpenAIFile.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(OpenAIFile(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    bytes: (json['bytes'] as num?)?.toInt(),
-    createdAt: sdkRequired<int>((json['created_at'] as num?)?.toInt(), 'created_at'),
-    expiresAt: (json['expires_at'] as num?)?.toInt(),
-    filename: sdkRequired<String>(json['filename'] as String?, 'filename'),
-    object: sdkRequired<OpenAIFileObject>(
-      json['object'] != null ? OpenAIFileObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    purpose: sdkRequired<OpenAIFilePurpose>(
-      json['purpose'] != null ? OpenAIFilePurpose.fromJson(json['purpose'] as String) : null,
-      'purpose',
-    ),
-    status: sdkRequired<OpenAIFileStatus>(
-      json['status'] != null ? OpenAIFileStatus.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    statusDetails: json['status_details'] as String?,
-  ), json);
+  factory OpenAIFile.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      OpenAIFile(
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        bytes: (json['bytes'] as num?)?.toInt(),
+        createdAt: sdkRequired<int>(
+            (json['created_at'] as num?)?.toInt(), 'created_at'),
+        expiresAt: (json['expires_at'] as num?)?.toInt(),
+        filename: sdkRequired<String>(json['filename'] as String?, 'filename'),
+        object: sdkRequired<OpenAIFileObject>(
+          json['object'] != null
+              ? OpenAIFileObject.fromJson(json['object'] as String)
+              : null,
+          'object',
+        ),
+        purpose: sdkRequired<OpenAIFilePurpose>(
+          json['purpose'] != null
+              ? OpenAIFilePurpose.fromJson(json['purpose'] as String)
+              : null,
+          'purpose',
+        ),
+        status: sdkRequired<OpenAIFileStatus>(
+          json['status'] != null
+              ? OpenAIFileStatus.fromJson(json['status'] as String)
+              : null,
+          'status',
+        ),
+        statusDetails: json['status_details'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'bytes': bytes,
-    'created_at': createdAt,
-    if (expiresAt case final value?) 'expires_at': value,
-    'filename': filename,
-    'object': object.toJson(),
-    'purpose': purpose.toJson(),
-    'status': status.toJson(),
-    if (statusDetails case final value?) 'status_details': value,
-  };
+        'id': id,
+        'bytes': bytes,
+        'created_at': createdAt,
+        if (expiresAt case final value?) 'expires_at': value,
+        'filename': filename,
+        'object': object.toJson(),
+        'purpose': purpose.toJson(),
+        'status': status.toJson(),
+        if (statusDetails case final value?) 'status_details': value,
+      };
 }

@@ -8,14 +8,21 @@ part of 'usage.dart';
 class UsageResponse implements SdkJsonModel {
   /// Required enumerated value serialized in the `object` wire field.
   final UsageResponseObject object;
+
   /// Required array value serialized in the `data` wire field.
   final List<UsageTimeBucket> data;
+
   /// Required `boolean` value serialized in the `has_more` wire field.
   final bool hasMore;
+
   /// Required `string` value serialized in the `next_page` wire field.
   final String? nextPage;
 
-  const UsageResponse({required this.object, required this.data, required this.hasMore, required this.nextPage});
+  const UsageResponse(
+      {required this.object,
+      required this.data,
+      required this.hasMore,
+      required this.nextPage});
 
   UsageResponse Function({
     UsageResponseObject object,
@@ -29,31 +36,46 @@ class UsageResponse implements SdkJsonModel {
     Object? data = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
     Object? nextPage = sdkOmittedValue,
-  }) => UsageResponse(
-    object: identical(object, sdkOmittedValue) ? this.object : object as UsageResponseObject,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<UsageTimeBucket>,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool,
-    nextPage: identical(nextPage, sdkOmittedValue) ? this.nextPage : nextPage as String?,
-  );
+  }) =>
+      UsageResponse(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as UsageResponseObject,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<UsageTimeBucket>,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool,
+        nextPage: identical(nextPage, sdkOmittedValue)
+            ? this.nextPage
+            : nextPage as String?,
+      );
 
-  factory UsageResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(UsageResponse(
-    object: sdkRequired<UsageResponseObject>(
-      json['object'] != null ? UsageResponseObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    data: sdkRequired<List<UsageTimeBucket>>(
-      (json['data'] as List?)?.map((e) => UsageTimeBucket.fromJson(e as Map<String, dynamic>)).toList(),
-      'data',
-    ),
-    hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
-    nextPage: json['next_page'] as String?,
-  ), json);
+  factory UsageResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      UsageResponse(
+        object: sdkRequired<UsageResponseObject>(
+          json['object'] != null
+              ? UsageResponseObject.fromJson(json['object'] as String)
+              : null,
+          'object',
+        ),
+        data: sdkRequired<List<UsageTimeBucket>>(
+          (json['data'] as List?)
+              ?.map((e) => UsageTimeBucket.fromJson(e as Map<String, dynamic>))
+              .toList(),
+          'data',
+        ),
+        hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
+        nextPage: json['next_page'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'data': data.map((item) => item.toJson()).toList(),
-    'has_more': hasMore,
-    'next_page': nextPage,
-  };
+        'object': object.toJson(),
+        'data': data.map((item) => item.toJson()).toList(),
+        'has_more': hasMore,
+        'next_page': nextPage,
+      };
 }

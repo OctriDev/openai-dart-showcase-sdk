@@ -8,11 +8,13 @@ part of 'responses_tool.dart';
 class ToolChoiceAllowed implements SdkJsonModel {
   /// Allowed tool configuration type. Always `allowed_tools`.
   final ToolChoiceAllowedType type;
+
   /// Constrains the tools available to the model to a pre-defined set.
   /// `auto` allows the model to pick from among the allowed tools and generate a
   /// message.
   /// `required` requires the model to call one or more of the allowed tools.
   final ToolChoiceAllowedMode mode;
+
   /// A list of tool definitions that the model should be allowed to call.
   /// For the Responses API, the list of tool definitions might look like:
   /// ```json
@@ -24,7 +26,8 @@ class ToolChoiceAllowed implements SdkJsonModel {
   /// ```
   final List<Map<String, Object?>> tools;
 
-  const ToolChoiceAllowed({required this.type, required this.mode, required this.tools});
+  const ToolChoiceAllowed(
+      {required this.type, required this.mode, required this.tools});
 
   ToolChoiceAllowed Function({
     ToolChoiceAllowedType type,
@@ -36,66 +39,92 @@ class ToolChoiceAllowed implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? mode = sdkOmittedValue,
     Object? tools = sdkOmittedValue,
-  }) => ToolChoiceAllowed(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ToolChoiceAllowedType,
-    mode: identical(mode, sdkOmittedValue) ? this.mode : mode as ToolChoiceAllowedMode,
-    tools: identical(tools, sdkOmittedValue) ? this.tools : tools as List<Map<String, Object?>>,
-  );
+  }) =>
+      ToolChoiceAllowed(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ToolChoiceAllowedType,
+        mode: identical(mode, sdkOmittedValue)
+            ? this.mode
+            : mode as ToolChoiceAllowedMode,
+        tools: identical(tools, sdkOmittedValue)
+            ? this.tools
+            : tools as List<Map<String, Object?>>,
+      );
 
-  factory ToolChoiceAllowed.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ToolChoiceAllowed(
-    type: sdkRequired<ToolChoiceAllowedType>(
-      json['type'] != null ? ToolChoiceAllowedType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    mode: sdkRequired<ToolChoiceAllowedMode>(
-      json['mode'] != null ? ToolChoiceAllowedMode.fromJson(json['mode'] as String) : null,
-      'mode',
-    ),
-    tools: sdkRequired<List<Map<String, Object?>>>(
-      (json['tools'] as List?)?.map(
-        (e) => Map<String, dynamic>.from(e as Map).map((key, value) => MapEntry(key, value))
-      ).toList(),
-      'tools',
-    ),
-  ), json);
+  factory ToolChoiceAllowed.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ToolChoiceAllowed(
+            type: sdkRequired<ToolChoiceAllowedType>(
+              json['type'] != null
+                  ? ToolChoiceAllowedType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            mode: sdkRequired<ToolChoiceAllowedMode>(
+              json['mode'] != null
+                  ? ToolChoiceAllowedMode.fromJson(json['mode'] as String)
+                  : null,
+              'mode',
+            ),
+            tools: sdkRequired<List<Map<String, Object?>>>(
+              (json['tools'] as List?)
+                  ?.map((e) => Map<String, dynamic>.from(e as Map)
+                      .map((key, value) => MapEntry(key, value)))
+                  .toList(),
+              'tools',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'mode': mode.toJson(),
-    'tools': tools,
-  };
+        'type': type.toJson(),
+        'mode': mode.toJson(),
+        'tools': tools,
+      };
 }
 
 /// Use this option to force the model to call a specific custom tool.
 class ToolChoiceCustom implements SdkJsonModel {
   /// For custom tool calling, the type is always `custom`.
   final ToolChoiceCustomType type;
+
   /// The name of the custom tool to call.
   final String name;
 
   const ToolChoiceCustom({required this.type, required this.name});
 
-  ToolChoiceCustom Function({ToolChoiceCustomType type, String name}) get copyWith => _copyWith;
+  ToolChoiceCustom Function({ToolChoiceCustomType type, String name})
+      get copyWith => _copyWith;
 
-  ToolChoiceCustom _copyWith({Object? type = sdkOmittedValue, Object? name = sdkOmittedValue}) => ToolChoiceCustom(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ToolChoiceCustomType,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-  );
+  ToolChoiceCustom _copyWith(
+          {Object? type = sdkOmittedValue, Object? name = sdkOmittedValue}) =>
+      ToolChoiceCustom(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ToolChoiceCustomType,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+      );
 
-  factory ToolChoiceCustom.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ToolChoiceCustom(
-    type: sdkRequired<ToolChoiceCustomType>(
-      json['type'] != null ? ToolChoiceCustomType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-  ), json);
+  factory ToolChoiceCustom.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ToolChoiceCustom(
+            type: sdkRequired<ToolChoiceCustomType>(
+              json['type'] != null
+                  ? ToolChoiceCustomType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'name': name,
-  };
+        'type': type.toJson(),
+        'name': name,
+      };
 }
 
 sealed class ToolChoiceParam extends SdkUnion {
@@ -104,73 +133,108 @@ sealed class ToolChoiceParam extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = ToolChoiceAllowed.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ToolChoiceParamAllowed(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ToolChoiceParamAllowed(value);
+        }
       } catch (_) {}
       try {
         final value = ToolChoiceTypes.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ToolChoiceParamTypes(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ToolChoiceParamTypes(value);
+        }
       } catch (_) {}
       try {
         final value = ToolChoiceFunction.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ToolChoiceParamFunction(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ToolChoiceParamFunction(value);
+        }
       } catch (_) {}
       try {
         final value = ToolChoiceMCP.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ToolChoiceParamMCP(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ToolChoiceParamMCP(value);
+        }
       } catch (_) {}
       try {
         final value = ToolChoiceCustom.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ToolChoiceParamCustom(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ToolChoiceParamCustom(value);
+        }
       } catch (_) {}
       try {
         final value = SpecificProgrammaticToolCallingParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ToolChoiceParamSpecificProgrammaticCalling(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ToolChoiceParamSpecificProgrammaticCalling(value);
+        }
       } catch (_) {}
       try {
         final value = SpecificApplyPatchParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ToolChoiceParamSpecificApplyPatch(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ToolChoiceParamSpecificApplyPatch(value);
+        }
       } catch (_) {}
       try {
         final value = SpecificFunctionShellParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ToolChoiceParamSpecificFunctionShell(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ToolChoiceParamSpecificFunctionShell(value);
+        }
       } catch (_) {}
     }
-    try { return ToolChoiceParamOptions(ToolChoiceOptions.fromJson(json as String)); } catch (_) {}
-    try { return ToolChoiceParamAllowed(ToolChoiceAllowed.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return ToolChoiceParamTypes(ToolChoiceTypes.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return ToolChoiceParamFunction(ToolChoiceFunction.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return ToolChoiceParamMCP(ToolChoiceMCP.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return ToolChoiceParamCustom(ToolChoiceCustom.fromJson(json as Map<String, dynamic>)); } catch (_) {}
+    try {
+      return ToolChoiceParamOptions(ToolChoiceOptions.fromJson(json as String));
+    } catch (_) {}
+    try {
+      return ToolChoiceParamAllowed(
+          ToolChoiceAllowed.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return ToolChoiceParamTypes(
+          ToolChoiceTypes.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return ToolChoiceParamFunction(
+          ToolChoiceFunction.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return ToolChoiceParamMCP(
+          ToolChoiceMCP.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return ToolChoiceParamCustom(
+          ToolChoiceCustom.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
     try {
       return ToolChoiceParamSpecificProgrammaticCalling(
-        SpecificProgrammaticToolCallingParam.fromJson(json as Map<String, dynamic>)
-      );
+          SpecificProgrammaticToolCallingParam.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return ToolChoiceParamSpecificApplyPatch(SpecificApplyPatchParam.fromJson(json as Map<String, dynamic>));
+      return ToolChoiceParamSpecificApplyPatch(
+          SpecificApplyPatchParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return ToolChoiceParamSpecificFunctionShell(SpecificFunctionShellParam.fromJson(json as Map<String, dynamic>));
+      return ToolChoiceParamSpecificFunctionShell(
+          SpecificFunctionShellParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "allowed_tools",
-        "file_search",
-        "web_search_preview",
-        "computer",
-        "computer_use_preview",
-        "computer_use",
-        "web_search_preview_2025_03_11",
-        "image_generation",
-        "code_interpreter",
-        "function",
-        "mcp",
-        "custom",
-        "programmatic_tool_calling",
-        "apply_patch",
-        "shell",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "allowed_tools",
+          "file_search",
+          "web_search_preview",
+          "computer",
+          "computer_use_preview",
+          "computer_use",
+          "web_search_preview_2025_03_11",
+          "image_generation",
+          "code_interpreter",
+          "function",
+          "mcp",
+          "custom",
+          "programmatic_tool_calling",
+          "apply_patch",
+          "shell",
+        }.contains(json["type"])) {
       return UnknownToolChoiceParam(json);
     }
     throw FormatException("No variant matched for ToolChoiceParam");
@@ -180,63 +244,74 @@ sealed class ToolChoiceParam extends SdkUnion {
 final class ToolChoiceParamOptions extends ToolChoiceParam {
   final ToolChoiceOptions value;
   const ToolChoiceParamOptions(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ToolChoiceParamAllowed extends ToolChoiceParam {
   final ToolChoiceAllowed value;
   const ToolChoiceParamAllowed(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ToolChoiceParamTypes extends ToolChoiceParam {
   final ToolChoiceTypes value;
   const ToolChoiceParamTypes(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ToolChoiceParamFunction extends ToolChoiceParam {
   final ToolChoiceFunction value;
   const ToolChoiceParamFunction(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ToolChoiceParamMCP extends ToolChoiceParam {
   final ToolChoiceMCP value;
   const ToolChoiceParamMCP(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ToolChoiceParamCustom extends ToolChoiceParam {
   final ToolChoiceCustom value;
   const ToolChoiceParamCustom(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ToolChoiceParamSpecificProgrammaticCalling extends ToolChoiceParam {
   final SpecificProgrammaticToolCallingParam value;
   const ToolChoiceParamSpecificProgrammaticCalling(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ToolChoiceParamSpecificApplyPatch extends ToolChoiceParam {
   final SpecificApplyPatchParam value;
   const ToolChoiceParamSpecificApplyPatch(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ToolChoiceParamSpecificFunctionShell extends ToolChoiceParam {
   final SpecificFunctionShellParam value;
   const ToolChoiceParamSpecificFunctionShell(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [ToolChoiceParam] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownToolChoiceParam extends ToolChoiceParam {
   final Map<String, dynamic> raw;
   const UnknownToolChoiceParam(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 /// Indicates that the model should use a built-in tool to generate a response.
@@ -256,21 +331,29 @@ class ToolChoiceTypes implements SdkJsonModel {
 
   const ToolChoiceTypes({required this.type});
 
-  ToolChoiceTypes Function({ToolChoiceTypesType type}) get copyWith => _copyWith;
+  ToolChoiceTypes Function({ToolChoiceTypesType type}) get copyWith =>
+      _copyWith;
 
-  ToolChoiceTypes _copyWith({Object? type = sdkOmittedValue}) => ToolChoiceTypes(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ToolChoiceTypesType,
-  );
+  ToolChoiceTypes _copyWith({Object? type = sdkOmittedValue}) =>
+      ToolChoiceTypes(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ToolChoiceTypesType,
+      );
 
-  factory ToolChoiceTypes.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ToolChoiceTypes(
-    type: sdkRequired<ToolChoiceTypesType>(
-      json['type'] != null ? ToolChoiceTypesType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory ToolChoiceTypes.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ToolChoiceTypes(
+        type: sdkRequired<ToolChoiceTypesType>(
+          json['type'] != null
+              ? ToolChoiceTypesType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

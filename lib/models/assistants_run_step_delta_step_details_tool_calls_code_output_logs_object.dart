@@ -5,15 +5,19 @@ part of 'assistants_run.dart';
 
 // assistants_run domain models
 /// Text output from the Code Interpreter tool call as part of a run step.
-class RunStepDeltaStepDetailsToolCallsCodeOutputLogsObject implements SdkJsonModel {
+class RunStepDeltaStepDetailsToolCallsCodeOutputLogsObject
+    implements SdkJsonModel {
   /// The index of the output in the outputs array.
   final int index;
+
   /// Always `logs`.
   final RunStepDeltaStepDetailsToolCallsCodeOutputLogsObjectType type;
+
   /// The text output from the Code Interpreter tool call.
   final String? logs;
 
-  const RunStepDeltaStepDetailsToolCallsCodeOutputLogsObject({required this.index, required this.type, this.logs});
+  const RunStepDeltaStepDetailsToolCallsCodeOutputLogsObject(
+      {required this.index, required this.type, this.logs});
 
   RunStepDeltaStepDetailsToolCallsCodeOutputLogsObject Function({
     int index,
@@ -25,31 +29,39 @@ class RunStepDeltaStepDetailsToolCallsCodeOutputLogsObject implements SdkJsonMod
     Object? index = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? logs = sdkOmittedValue,
-  }) => RunStepDeltaStepDetailsToolCallsCodeOutputLogsObject(
-    index: identical(index, sdkOmittedValue) ? this.index : index as int,
-    type: identical(
-      type,
-      sdkOmittedValue,
-    ) ? this.type : type as RunStepDeltaStepDetailsToolCallsCodeOutputLogsObjectType,
-    logs: identical(logs, sdkOmittedValue) ? this.logs : logs as String?,
-  );
+  }) =>
+      RunStepDeltaStepDetailsToolCallsCodeOutputLogsObject(
+        index: identical(index, sdkOmittedValue) ? this.index : index as int,
+        type: identical(
+          type,
+          sdkOmittedValue,
+        )
+            ? this.type
+            : type as RunStepDeltaStepDetailsToolCallsCodeOutputLogsObjectType,
+        logs: identical(logs, sdkOmittedValue) ? this.logs : logs as String?,
+      );
 
-  factory RunStepDeltaStepDetailsToolCallsCodeOutputLogsObject.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RunStepDeltaStepDetailsToolCallsCodeOutputLogsObject(
-    index: sdkRequired<int>((json['index'] as num?)?.toInt(), 'index'),
-    type: sdkRequired<RunStepDeltaStepDetailsToolCallsCodeOutputLogsObjectType>(
-      json['type'] != null
-        ? RunStepDeltaStepDetailsToolCallsCodeOutputLogsObjectType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    logs: json['logs'] as String?,
-  ), json);
+  factory RunStepDeltaStepDetailsToolCallsCodeOutputLogsObject.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RunStepDeltaStepDetailsToolCallsCodeOutputLogsObject(
+            index: sdkRequired<int>((json['index'] as num?)?.toInt(), 'index'),
+            type: sdkRequired<
+                RunStepDeltaStepDetailsToolCallsCodeOutputLogsObjectType>(
+              json['type'] != null
+                  ? RunStepDeltaStepDetailsToolCallsCodeOutputLogsObjectType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            logs: json['logs'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'index': index,
-    'type': type.toJson(),
-    if (logs case final value?) 'logs': value,
-  };
+        'index': index,
+        'type': type.toJson(),
+        if (logs case final value?) 'logs': value,
+      };
 }

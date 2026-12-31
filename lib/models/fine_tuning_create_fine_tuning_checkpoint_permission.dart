@@ -11,24 +11,30 @@ class CreateFineTuningCheckpointPermissionRequest implements SdkJsonModel {
 
   const CreateFineTuningCheckpointPermissionRequest({required this.projectIds});
 
-  CreateFineTuningCheckpointPermissionRequest Function({List<String> projectIds}) get copyWith => _copyWith;
+  CreateFineTuningCheckpointPermissionRequest Function(
+      {List<String> projectIds}) get copyWith => _copyWith;
 
   CreateFineTuningCheckpointPermissionRequest _copyWith(
-    {Object? projectIds = sdkOmittedValue}
-  ) => CreateFineTuningCheckpointPermissionRequest(
-    projectIds: identical(projectIds, sdkOmittedValue) ? this.projectIds : projectIds as List<String>,
-  );
+          {Object? projectIds = sdkOmittedValue}) =>
+      CreateFineTuningCheckpointPermissionRequest(
+        projectIds: identical(projectIds, sdkOmittedValue)
+            ? this.projectIds
+            : projectIds as List<String>,
+      );
 
-  factory CreateFineTuningCheckpointPermissionRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateFineTuningCheckpointPermissionRequest(
-    projectIds: sdkRequired<List<String>>(
-      (json['project_ids'] as List?)?.map((e) => e as String).toList(),
-      'project_ids',
-    ),
-  ), json);
+  factory CreateFineTuningCheckpointPermissionRequest.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateFineTuningCheckpointPermissionRequest(
+            projectIds: sdkRequired<List<String>>(
+              (json['project_ids'] as List?)?.map((e) => e as String).toList(),
+              'project_ids',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'project_ids': projectIds,
-  };
+        'project_ids': projectIds,
+      };
 }

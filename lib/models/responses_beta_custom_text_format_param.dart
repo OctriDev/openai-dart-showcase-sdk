@@ -11,21 +11,31 @@ class BetaCustomTextFormatParam implements SdkJsonModel {
 
   const BetaCustomTextFormatParam({required this.type});
 
-  BetaCustomTextFormatParam Function({BetaCustomTextFormatParamType type}) get copyWith => _copyWith;
+  BetaCustomTextFormatParam Function({BetaCustomTextFormatParamType type})
+      get copyWith => _copyWith;
 
-  BetaCustomTextFormatParam _copyWith({Object? type = sdkOmittedValue}) => BetaCustomTextFormatParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaCustomTextFormatParamType,
-  );
+  BetaCustomTextFormatParam _copyWith({Object? type = sdkOmittedValue}) =>
+      BetaCustomTextFormatParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaCustomTextFormatParamType,
+      );
 
-  factory BetaCustomTextFormatParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaCustomTextFormatParam(
-    type: sdkRequired<BetaCustomTextFormatParamType>(
-      json['type'] != null ? BetaCustomTextFormatParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaCustomTextFormatParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaCustomTextFormatParam(
+            type: sdkRequired<BetaCustomTextFormatParamType>(
+              json['type'] != null
+                  ? BetaCustomTextFormatParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

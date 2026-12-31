@@ -6,23 +6,26 @@ part of 'inline.dart';
 // Inline operation models
 /// The object type, always `delegation`.
 final class LiveDelegationItemType {
-
   final String value;
 
   const LiveDelegationItemType._(this.value);
 
-  factory LiveDelegationItemType.fromJson(String value) => LiveDelegationItemType._(value);
+  factory LiveDelegationItemType.fromJson(String value) =>
+      LiveDelegationItemType._(value);
 
   static const delegation = LiveDelegationItemType._('delegation');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is LiveDelegationItemType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is LiveDelegationItemType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The event type, always `error`.
@@ -31,14 +34,17 @@ enum LiveErrorEventType {
 
   static LiveErrorEventType fromJson(String value) {
     switch (value) {
-      case 'error': return LiveErrorEventType.error;
-      default: throw ArgumentError('Unknown LiveErrorEventType: $value');
+      case 'error':
+        return LiveErrorEventType.error;
+      default:
+        throw ArgumentError('Unknown LiveErrorEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveErrorEventType.error: return 'error';
+      case LiveErrorEventType.error:
+        return 'error';
     }
   }
 
@@ -52,14 +58,17 @@ enum LiveFileSearchToolInputParamType {
 
   static LiveFileSearchToolInputParamType fromJson(String value) {
     switch (value) {
-      case 'file_search': return LiveFileSearchToolInputParamType.fileSearch;
-      default: throw ArgumentError('Unknown LiveFileSearchToolInputParamType: $value');
+      case 'file_search':
+        return LiveFileSearchToolInputParamType.fileSearch;
+      default:
+        throw ArgumentError('Unknown LiveFileSearchToolInputParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveFileSearchToolInputParamType.fileSearch: return 'file_search';
+      case LiveFileSearchToolInputParamType.fileSearch:
+        return 'file_search';
     }
   }
 
@@ -73,14 +82,17 @@ enum LiveForkSessionStartEventType {
 
   static LiveForkSessionStartEventType fromJson(String value) {
     switch (value) {
-      case 'session.start': return LiveForkSessionStartEventType.sessionStart;
-      default: throw ArgumentError('Unknown LiveForkSessionStartEventType: $value');
+      case 'session.start':
+        return LiveForkSessionStartEventType.sessionStart;
+      default:
+        throw ArgumentError('Unknown LiveForkSessionStartEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveForkSessionStartEventType.sessionStart: return 'session.start';
+      case LiveForkSessionStartEventType.sessionStart:
+        return 'session.start';
     }
   }
 
@@ -94,14 +106,17 @@ enum LiveFunctionToolChoiceParamType {
 
   static LiveFunctionToolChoiceParamType fromJson(String value) {
     switch (value) {
-      case 'function': return LiveFunctionToolChoiceParamType.function;
-      default: throw ArgumentError('Unknown LiveFunctionToolChoiceParamType: $value');
+      case 'function':
+        return LiveFunctionToolChoiceParamType.function;
+      default:
+        throw ArgumentError('Unknown LiveFunctionToolChoiceParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveFunctionToolChoiceParamType.function: return 'function';
+      case LiveFunctionToolChoiceParamType.function:
+        return 'function';
     }
   }
 
@@ -115,14 +130,17 @@ enum LiveFunctionToolInputParamType {
 
   static LiveFunctionToolInputParamType fromJson(String value) {
     switch (value) {
-      case 'function': return LiveFunctionToolInputParamType.function;
-      default: throw ArgumentError('Unknown LiveFunctionToolInputParamType: $value');
+      case 'function':
+        return LiveFunctionToolInputParamType.function;
+      default:
+        throw ArgumentError('Unknown LiveFunctionToolInputParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveFunctionToolInputParamType.function: return 'function';
+      case LiveFunctionToolInputParamType.function:
+        return 'function';
     }
   }
 
@@ -136,14 +154,18 @@ enum LiveHostedShellContainerAutoParamType {
 
   static LiveHostedShellContainerAutoParamType fromJson(String value) {
     switch (value) {
-      case 'container_auto': return LiveHostedShellContainerAutoParamType.containerAuto;
-      default: throw ArgumentError('Unknown LiveHostedShellContainerAutoParamType: $value');
+      case 'container_auto':
+        return LiveHostedShellContainerAutoParamType.containerAuto;
+      default:
+        throw ArgumentError(
+            'Unknown LiveHostedShellContainerAutoParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveHostedShellContainerAutoParamType.containerAuto: return 'container_auto';
+      case LiveHostedShellContainerAutoParamType.containerAuto:
+        return 'container_auto';
     }
   }
 
@@ -157,14 +179,18 @@ enum LiveHostedShellNetworkPolicyAllowlistParamType {
 
   static LiveHostedShellNetworkPolicyAllowlistParamType fromJson(String value) {
     switch (value) {
-      case 'allowlist': return LiveHostedShellNetworkPolicyAllowlistParamType.allowlist;
-      default: throw ArgumentError('Unknown LiveHostedShellNetworkPolicyAllowlistParamType: $value');
+      case 'allowlist':
+        return LiveHostedShellNetworkPolicyAllowlistParamType.allowlist;
+      default:
+        throw ArgumentError(
+            'Unknown LiveHostedShellNetworkPolicyAllowlistParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveHostedShellNetworkPolicyAllowlistParamType.allowlist: return 'allowlist';
+      case LiveHostedShellNetworkPolicyAllowlistParamType.allowlist:
+        return 'allowlist';
     }
   }
 
@@ -178,14 +204,18 @@ enum LiveHostedShellToolInputParamType {
 
   static LiveHostedShellToolInputParamType fromJson(String value) {
     switch (value) {
-      case 'shell': return LiveHostedShellToolInputParamType.shell;
-      default: throw ArgumentError('Unknown LiveHostedShellToolInputParamType: $value');
+      case 'shell':
+        return LiveHostedShellToolInputParamType.shell;
+      default:
+        throw ArgumentError(
+            'Unknown LiveHostedShellToolInputParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveHostedShellToolInputParamType.shell: return 'shell';
+      case LiveHostedShellToolInputParamType.shell:
+        return 'shell';
     }
   }
 
@@ -199,14 +229,18 @@ enum LiveImageGenerationToolInputParamType {
 
   static LiveImageGenerationToolInputParamType fromJson(String value) {
     switch (value) {
-      case 'image_generation': return LiveImageGenerationToolInputParamType.imageGeneration;
-      default: throw ArgumentError('Unknown LiveImageGenerationToolInputParamType: $value');
+      case 'image_generation':
+        return LiveImageGenerationToolInputParamType.imageGeneration;
+      default:
+        throw ArgumentError(
+            'Unknown LiveImageGenerationToolInputParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveImageGenerationToolInputParamType.imageGeneration: return 'image_generation';
+      case LiveImageGenerationToolInputParamType.imageGeneration:
+        return 'image_generation';
     }
   }
 
@@ -220,14 +254,17 @@ enum LiveInfoEventType {
 
   static LiveInfoEventType fromJson(String value) {
     switch (value) {
-      case 'info': return LiveInfoEventType.info;
-      default: throw ArgumentError('Unknown LiveInfoEventType: $value');
+      case 'info':
+        return LiveInfoEventType.info;
+      default:
+        throw ArgumentError('Unknown LiveInfoEventType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveInfoEventType.info: return 'info';
+      case LiveInfoEventType.info:
+        return 'info';
     }
   }
 
@@ -241,14 +278,18 @@ enum LiveInitialAssistantMessageItemParamRole {
 
   static LiveInitialAssistantMessageItemParamRole fromJson(String value) {
     switch (value) {
-      case 'assistant': return LiveInitialAssistantMessageItemParamRole.assistant;
-      default: throw ArgumentError('Unknown LiveInitialAssistantMessageItemParamRole: $value');
+      case 'assistant':
+        return LiveInitialAssistantMessageItemParamRole.assistant;
+      default:
+        throw ArgumentError(
+            'Unknown LiveInitialAssistantMessageItemParamRole: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case LiveInitialAssistantMessageItemParamRole.assistant: return 'assistant';
+      case LiveInitialAssistantMessageItemParamRole.assistant:
+        return 'assistant';
     }
   }
 
@@ -258,22 +299,24 @@ enum LiveInitialAssistantMessageItemParamRole {
 
 /// The history item type. Always `message`.
 final class LiveInitialAssistantMessageItemParamType {
-
   final String value;
 
   const LiveInitialAssistantMessageItemParamType._(this.value);
 
   factory LiveInitialAssistantMessageItemParamType.fromJson(String value) =>
-    LiveInitialAssistantMessageItemParamType._(value);
+      LiveInitialAssistantMessageItemParamType._(value);
 
   static const message = LiveInitialAssistantMessageItemParamType._('message');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is LiveInitialAssistantMessageItemParamType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is LiveInitialAssistantMessageItemParamType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

@@ -4,49 +4,54 @@
 part of 'evals_create.dart';
 
 // evals_create domain models
-sealed class CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesTemplateItem extends SdkUnion {
+sealed class CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesTemplateItem
+    extends SdkUnion {
   const CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesTemplateItem();
-  factory CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesTemplateItem.fromJson(Object? json) {
+  factory CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesTemplateItem.fromJson(
+      Object? json) {
     if (json is Map<String, dynamic>) {
       try {
         final value = EasyInputMessage.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesTemplateItemEasyMessage(value);
+          return CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesTemplateItemEasyMessage(
+              value);
         }
       } catch (_) {}
       try {
         final value = EvalItem.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesTemplateItemEvalItem(value);
+          return CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesTemplateItemEvalItem(
+              value);
         }
       } catch (_) {}
     }
     try {
       return CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesTemplateItemEasyMessage(
-        EasyInputMessage.fromJson(json as Map<String, dynamic>)
-      );
+          EasyInputMessage.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesTemplateItemEvalItem(
-        EvalItem.fromJson(json as Map<String, dynamic>)
-      );
+          EvalItem.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     throw FormatException(
-      "No variant matched for CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesTemplateItem"
-    );
+        "No variant matched for CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesTemplateItem");
   }
 }
 
 final class CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesTemplateItemEasyMessage
-  extends CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesTemplateItem {
+    extends CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesTemplateItem {
   final EasyInputMessage value;
-  const CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesTemplateItemEasyMessage(this.value);
-  @override Object? toJson() => value.toJson();
+  const CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesTemplateItemEasyMessage(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesTemplateItemEvalItem
-  extends CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesTemplateItem {
+    extends CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesTemplateItem {
   final EvalItem value;
-  const CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesTemplateItemEvalItem(this.value);
-  @override Object? toJson() => value.toJson();
+  const CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesTemplateItemEvalItem(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }

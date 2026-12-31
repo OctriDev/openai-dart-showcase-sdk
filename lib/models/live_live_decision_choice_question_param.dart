@@ -8,10 +8,13 @@ part of 'live_live_decision.dart';
 class LiveDecisionChoiceQuestionParam implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final LiveDecisionChoiceQuestionParamType type;
+
   /// Optional `string` value serialized in the `name` wire field.
   final String? name;
+
   /// Required `string` value serialized in the `instructions` wire field.
   final String instructions;
+
   /// Required array value serialized in the `choices` wire field.
   final List<LiveDecisionChoiceParam> choices;
 
@@ -34,32 +37,48 @@ class LiveDecisionChoiceQuestionParam implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? instructions = sdkOmittedValue,
     Object? choices = sdkOmittedValue,
-  }) => LiveDecisionChoiceQuestionParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveDecisionChoiceQuestionParamType,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    instructions: identical(instructions, sdkOmittedValue) ? this.instructions : instructions as String,
-    choices: identical(choices, sdkOmittedValue) ? this.choices : choices as List<LiveDecisionChoiceParam>,
-  );
+  }) =>
+      LiveDecisionChoiceQuestionParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveDecisionChoiceQuestionParamType,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        instructions: identical(instructions, sdkOmittedValue)
+            ? this.instructions
+            : instructions as String,
+        choices: identical(choices, sdkOmittedValue)
+            ? this.choices
+            : choices as List<LiveDecisionChoiceParam>,
+      );
 
   factory LiveDecisionChoiceQuestionParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(LiveDecisionChoiceQuestionParam(
-    type: sdkRequired<LiveDecisionChoiceQuestionParamType>(
-      json['type'] != null ? LiveDecisionChoiceQuestionParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    name: json['name'] as String?,
-    instructions: sdkRequired<String>(json['instructions'] as String?, 'instructions'),
-    choices: sdkRequired<List<LiveDecisionChoiceParam>>(
-      (json['choices'] as List?)?.map((e) => LiveDecisionChoiceParam.fromJson(e as Map<String, dynamic>)).toList(),
-      'choices',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          LiveDecisionChoiceQuestionParam(
+            type: sdkRequired<LiveDecisionChoiceQuestionParamType>(
+              json['type'] != null
+                  ? LiveDecisionChoiceQuestionParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            name: json['name'] as String?,
+            instructions: sdkRequired<String>(
+                json['instructions'] as String?, 'instructions'),
+            choices: sdkRequired<List<LiveDecisionChoiceParam>>(
+              (json['choices'] as List?)
+                  ?.map((e) => LiveDecisionChoiceParam.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'choices',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (name case final value?) 'name': value,
-    'instructions': instructions,
-    'choices': choices.map((item) => item.toJson()).toList(),
-  };
+        'type': type.toJson(),
+        if (name case final value?) 'name': value,
+        'instructions': instructions,
+        'choices': choices.map((item) => item.toJson()).toList(),
+      };
 }

@@ -10,7 +10,9 @@ sealed class CreateChatCompletionRequestResponseFormat extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = ResponseFormatText.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return CreateChatCompletionRequestResponseFormatText(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return CreateChatCompletionRequestResponseFormatText(value);
+        }
       } catch (_) {}
       try {
         final value = ResponseFormatJsonSchema.fromJson(json);
@@ -26,53 +28,62 @@ sealed class CreateChatCompletionRequestResponseFormat extends SdkUnion {
       } catch (_) {}
     }
     try {
-      return CreateChatCompletionRequestResponseFormatText(ResponseFormatText.fromJson(json as Map<String, dynamic>));
+      return CreateChatCompletionRequestResponseFormatText(
+          ResponseFormatText.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return CreateChatCompletionRequestResponseFormatJsonSchema(
-        ResponseFormatJsonSchema.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseFormatJsonSchema.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return CreateChatCompletionRequestResponseFormatJsonObject(
-        ResponseFormatJsonObject.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseFormatJsonObject.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "text",
-        "json_schema",
-        "json_object",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "text",
+          "json_schema",
+          "json_object",
+        }.contains(json["type"])) {
       return UnknownCreateChatCompletionRequestResponseFormat(json);
     }
-    throw FormatException("No variant matched for CreateChatCompletionRequestResponseFormat");
+    throw FormatException(
+        "No variant matched for CreateChatCompletionRequestResponseFormat");
   }
 }
 
-final class CreateChatCompletionRequestResponseFormatText extends CreateChatCompletionRequestResponseFormat {
+final class CreateChatCompletionRequestResponseFormatText
+    extends CreateChatCompletionRequestResponseFormat {
   final ResponseFormatText value;
   const CreateChatCompletionRequestResponseFormatText(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateChatCompletionRequestResponseFormatJsonSchema extends CreateChatCompletionRequestResponseFormat {
+final class CreateChatCompletionRequestResponseFormatJsonSchema
+    extends CreateChatCompletionRequestResponseFormat {
   final ResponseFormatJsonSchema value;
   const CreateChatCompletionRequestResponseFormatJsonSchema(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateChatCompletionRequestResponseFormatJsonObject extends CreateChatCompletionRequestResponseFormat {
+final class CreateChatCompletionRequestResponseFormatJsonObject
+    extends CreateChatCompletionRequestResponseFormat {
   final ResponseFormatJsonObject value;
   const CreateChatCompletionRequestResponseFormatJsonObject(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [CreateChatCompletionRequestResponseFormat] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownCreateChatCompletionRequestResponseFormat extends CreateChatCompletionRequestResponseFormat {
+final class UnknownCreateChatCompletionRequestResponseFormat
+    extends CreateChatCompletionRequestResponseFormat {
   final Map<String, dynamic> raw;
   const UnknownCreateChatCompletionRequestResponseFormat(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

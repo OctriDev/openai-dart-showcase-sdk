@@ -8,16 +8,22 @@ part of 'vaults_create.dart';
 class CreateMcpOauthRefreshParam implements SdkJsonModel {
   /// The HTTPS OAuth token endpoint used to exchange the refresh token for a new access token.
   final String tokenEndpoint;
+
   /// The OAuth client ID used when requesting a new access token.
   final String clientId;
+
   /// The resource URI to send to the OAuth token endpoint during refresh, if required.
   final String? resource;
+
   /// Space-separated OAuth scopes to request during refresh, if required.
   final String? scope;
+
   /// The refresh token to store. This secret is never returned in credential resources.
   final String refreshToken;
+
   /// How the OAuth client authenticates to the token endpoint.
   final CreateMcpOauthTokenEndpointAuthParam tokenEndpointAuth;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -47,41 +53,61 @@ class CreateMcpOauthRefreshParam implements SdkJsonModel {
     Object? scope = sdkOmittedValue,
     Object? refreshToken = sdkOmittedValue,
     Object? tokenEndpointAuth = sdkOmittedValue,
-  }) => CreateMcpOauthRefreshParam(
-    tokenEndpoint: identical(tokenEndpoint, sdkOmittedValue) ? this.tokenEndpoint : tokenEndpoint as String,
-    clientId: identical(clientId, sdkOmittedValue) ? this.clientId : clientId as String,
-    resource: identical(resource, sdkOmittedValue) ? this.resource : resource as String?,
-    scope: identical(scope, sdkOmittedValue) ? this.scope : scope as String?,
-    refreshToken: identical(refreshToken, sdkOmittedValue) ? this.refreshToken : refreshToken as String,
-    tokenEndpointAuth: identical(
-      tokenEndpointAuth,
-      sdkOmittedValue,
-    ) ? this.tokenEndpointAuth : tokenEndpointAuth as CreateMcpOauthTokenEndpointAuthParam,
-    clear: clear,
-  );
+  }) =>
+      CreateMcpOauthRefreshParam(
+        tokenEndpoint: identical(tokenEndpoint, sdkOmittedValue)
+            ? this.tokenEndpoint
+            : tokenEndpoint as String,
+        clientId: identical(clientId, sdkOmittedValue)
+            ? this.clientId
+            : clientId as String,
+        resource: identical(resource, sdkOmittedValue)
+            ? this.resource
+            : resource as String?,
+        scope:
+            identical(scope, sdkOmittedValue) ? this.scope : scope as String?,
+        refreshToken: identical(refreshToken, sdkOmittedValue)
+            ? this.refreshToken
+            : refreshToken as String,
+        tokenEndpointAuth: identical(
+          tokenEndpointAuth,
+          sdkOmittedValue,
+        )
+            ? this.tokenEndpointAuth
+            : tokenEndpointAuth as CreateMcpOauthTokenEndpointAuthParam,
+        clear: clear,
+      );
 
-  factory CreateMcpOauthRefreshParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateMcpOauthRefreshParam(
-    tokenEndpoint: sdkRequired<String>(json['token_endpoint'] as String?, 'token_endpoint'),
-    clientId: sdkRequired<String>(json['client_id'] as String?, 'client_id'),
-    resource: json['resource'] as String?,
-    scope: json['scope'] as String?,
-    refreshToken: sdkRequired<String>(json['refresh_token'] as String?, 'refresh_token'),
-    tokenEndpointAuth: sdkRequired<CreateMcpOauthTokenEndpointAuthParam>(
-      json['token_endpoint_auth'] != null
-        ? CreateMcpOauthTokenEndpointAuthParam.fromJson(json['token_endpoint_auth'])
-        : null,
-      'token_endpoint_auth',
-    ),
-  ), json);
+  factory CreateMcpOauthRefreshParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateMcpOauthRefreshParam(
+            tokenEndpoint: sdkRequired<String>(
+                json['token_endpoint'] as String?, 'token_endpoint'),
+            clientId:
+                sdkRequired<String>(json['client_id'] as String?, 'client_id'),
+            resource: json['resource'] as String?,
+            scope: json['scope'] as String?,
+            refreshToken: sdkRequired<String>(
+                json['refresh_token'] as String?, 'refresh_token'),
+            tokenEndpointAuth:
+                sdkRequired<CreateMcpOauthTokenEndpointAuthParam>(
+              json['token_endpoint_auth'] != null
+                  ? CreateMcpOauthTokenEndpointAuthParam.fromJson(
+                      json['token_endpoint_auth'])
+                  : null,
+              'token_endpoint_auth',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'resource', 'scope'}),
-    'token_endpoint': tokenEndpoint,
-    'client_id': clientId,
-    if (resource case final value?) 'resource': value,
-    if (scope case final value?) 'scope': value,
-    'refresh_token': refreshToken,
-    'token_endpoint_auth': tokenEndpointAuth.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'resource', 'scope'}),
+        'token_endpoint': tokenEndpoint,
+        'client_id': clientId,
+        if (resource case final value?) 'resource': value,
+        if (scope case final value?) 'scope': value,
+        'refresh_token': refreshToken,
+        'token_endpoint_auth': tokenEndpointAuth.toJson(),
+      };
 }

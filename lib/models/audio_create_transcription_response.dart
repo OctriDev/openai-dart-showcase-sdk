@@ -10,50 +10,62 @@ sealed class CreateTranscriptionResponse extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = CreateTranscriptionResponseJson.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return CreateTranscriptionResponseJsonModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return CreateTranscriptionResponseJsonModel(value);
+        }
       } catch (_) {}
       try {
         final value = CreateTranscriptionResponseDiarizedJson.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return CreateTranscriptionResponseDiarizedJsonModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return CreateTranscriptionResponseDiarizedJsonModel(value);
+        }
       } catch (_) {}
       try {
         final value = CreateTranscriptionResponseVerboseJson.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return CreateTranscriptionResponseVerboseJsonModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return CreateTranscriptionResponseVerboseJsonModel(value);
+        }
       } catch (_) {}
     }
     try {
       return CreateTranscriptionResponseJsonModel(
-        CreateTranscriptionResponseJson.fromJson(json as Map<String, dynamic>)
-      );
+          CreateTranscriptionResponseJson.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return CreateTranscriptionResponseDiarizedJsonModel(
-        CreateTranscriptionResponseDiarizedJson.fromJson(json as Map<String, dynamic>)
-      );
+          CreateTranscriptionResponseDiarizedJson.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return CreateTranscriptionResponseVerboseJsonModel(
-        CreateTranscriptionResponseVerboseJson.fromJson(json as Map<String, dynamic>)
-      );
+          CreateTranscriptionResponseVerboseJson.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     throw FormatException("No variant matched for CreateTranscriptionResponse");
   }
 }
 
-final class CreateTranscriptionResponseJsonModel extends CreateTranscriptionResponse {
+final class CreateTranscriptionResponseJsonModel
+    extends CreateTranscriptionResponse {
   final CreateTranscriptionResponseJson value;
   const CreateTranscriptionResponseJsonModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateTranscriptionResponseDiarizedJsonModel extends CreateTranscriptionResponse {
+final class CreateTranscriptionResponseDiarizedJsonModel
+    extends CreateTranscriptionResponse {
   final CreateTranscriptionResponseDiarizedJson value;
   const CreateTranscriptionResponseDiarizedJsonModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateTranscriptionResponseVerboseJsonModel extends CreateTranscriptionResponse {
+final class CreateTranscriptionResponseVerboseJsonModel
+    extends CreateTranscriptionResponse {
   final CreateTranscriptionResponseVerboseJson value;
   const CreateTranscriptionResponseVerboseJsonModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

@@ -15,21 +15,29 @@ class UpdateVectorStoreFileAttributesRequest implements SdkJsonModel {
 
   const UpdateVectorStoreFileAttributesRequest({required this.attributes});
 
-  UpdateVectorStoreFileAttributesRequest Function({Map<String, dynamic>? attributes}) get copyWith => _copyWith;
+  UpdateVectorStoreFileAttributesRequest Function(
+      {Map<String, dynamic>? attributes}) get copyWith => _copyWith;
 
   UpdateVectorStoreFileAttributesRequest _copyWith(
-    {Object? attributes = sdkOmittedValue}
-  ) => UpdateVectorStoreFileAttributesRequest(
-    attributes: identical(attributes, sdkOmittedValue) ? this.attributes : attributes as Map<String, dynamic>?,
-  );
+          {Object? attributes = sdkOmittedValue}) =>
+      UpdateVectorStoreFileAttributesRequest(
+        attributes: identical(attributes, sdkOmittedValue)
+            ? this.attributes
+            : attributes as Map<String, dynamic>?,
+      );
 
-  factory UpdateVectorStoreFileAttributesRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(UpdateVectorStoreFileAttributesRequest(
-    attributes: json['attributes'] == null ? null : json['attributes'] as Map<String, dynamic>,
-  ), json);
+  factory UpdateVectorStoreFileAttributesRequest.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UpdateVectorStoreFileAttributesRequest(
+            attributes: json['attributes'] == null
+                ? null
+                : json['attributes'] as Map<String, dynamic>,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'attributes': attributes,
-  };
+        'attributes': attributes,
+      };
 }

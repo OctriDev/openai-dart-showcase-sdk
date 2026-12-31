@@ -8,20 +8,28 @@ part of 'agents.dart';
 class CommandExecutionItemResource implements SdkJsonModel {
   /// The item type. Always `command_execution`.
   final CommandExecutionItemResourceType type;
+
   /// The ID of the command execution item.
   final String id;
+
   /// The ID of the turn that contains this item.
   final String turnId;
+
   /// The command that was executed.
   final String command;
+
   /// The working directory used to execute the command.
   final String? cwd;
+
   /// The status of the command execution.
   final FunctionCallStatusResource status;
+
   /// The command output, if available.
   final String? output;
+
   /// The process exit code, if the command completed.
   final int? exitCode;
+
   /// The command duration in milliseconds.
   final int? durationMs;
 
@@ -59,47 +67,69 @@ class CommandExecutionItemResource implements SdkJsonModel {
     Object? output = sdkOmittedValue,
     Object? exitCode = sdkOmittedValue,
     Object? durationMs = sdkOmittedValue,
-  }) => CommandExecutionItemResource(
-    type: identical(type, sdkOmittedValue) ? this.type : type as CommandExecutionItemResourceType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    turnId: identical(turnId, sdkOmittedValue) ? this.turnId : turnId as String,
-    command: identical(command, sdkOmittedValue) ? this.command : command as String,
-    cwd: identical(cwd, sdkOmittedValue) ? this.cwd : cwd as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as FunctionCallStatusResource,
-    output: identical(output, sdkOmittedValue) ? this.output : output as String?,
-    exitCode: identical(exitCode, sdkOmittedValue) ? this.exitCode : exitCode as int?,
-    durationMs: identical(durationMs, sdkOmittedValue) ? this.durationMs : durationMs as int?,
-  );
+  }) =>
+      CommandExecutionItemResource(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as CommandExecutionItemResourceType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        turnId:
+            identical(turnId, sdkOmittedValue) ? this.turnId : turnId as String,
+        command: identical(command, sdkOmittedValue)
+            ? this.command
+            : command as String,
+        cwd: identical(cwd, sdkOmittedValue) ? this.cwd : cwd as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as FunctionCallStatusResource,
+        output: identical(output, sdkOmittedValue)
+            ? this.output
+            : output as String?,
+        exitCode: identical(exitCode, sdkOmittedValue)
+            ? this.exitCode
+            : exitCode as int?,
+        durationMs: identical(durationMs, sdkOmittedValue)
+            ? this.durationMs
+            : durationMs as int?,
+      );
 
   factory CommandExecutionItemResource.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CommandExecutionItemResource(
-    type: sdkRequired<CommandExecutionItemResourceType>(
-      json['type'] != null ? CommandExecutionItemResourceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    turnId: sdkRequired<String>(json['turn_id'] as String?, 'turn_id'),
-    command: sdkRequired<String>(json['command'] as String?, 'command'),
-    cwd: json['cwd'] as String?,
-    status: sdkRequired<FunctionCallStatusResource>(
-      json['status'] != null ? FunctionCallStatusResource.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    output: json['output'] as String?,
-    exitCode: (json['exit_code'] as num?)?.toInt(),
-    durationMs: (json['duration_ms'] as num?)?.toInt(),
-  ), json);
+      sdkKeepRawJson(
+          CommandExecutionItemResource(
+            type: sdkRequired<CommandExecutionItemResourceType>(
+              json['type'] != null
+                  ? CommandExecutionItemResourceType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            turnId: sdkRequired<String>(json['turn_id'] as String?, 'turn_id'),
+            command: sdkRequired<String>(json['command'] as String?, 'command'),
+            cwd: json['cwd'] as String?,
+            status: sdkRequired<FunctionCallStatusResource>(
+              json['status'] != null
+                  ? FunctionCallStatusResource.fromJson(
+                      json['status'] as String)
+                  : null,
+              'status',
+            ),
+            output: json['output'] as String?,
+            exitCode: (json['exit_code'] as num?)?.toInt(),
+            durationMs: (json['duration_ms'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'turn_id': turnId,
-    'command': command,
-    'cwd': cwd,
-    'status': status.toJson(),
-    'output': output,
-    'exit_code': exitCode,
-    'duration_ms': durationMs,
-  };
+        'type': type.toJson(),
+        'id': id,
+        'turn_id': turnId,
+        'command': command,
+        'cwd': cwd,
+        'status': status.toJson(),
+        'output': output,
+        'exit_code': exitCode,
+        'duration_ms': durationMs,
+      };
 }

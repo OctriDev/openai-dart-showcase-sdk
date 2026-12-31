@@ -11,23 +11,32 @@ class DirectToolCallCaller implements SdkJsonModel {
 
   const DirectToolCallCaller({required this.type});
 
-  DirectToolCallCaller Function({DirectToolCallCallerType type}) get copyWith => _copyWith;
+  DirectToolCallCaller Function({DirectToolCallCallerType type}) get copyWith =>
+      _copyWith;
 
-  DirectToolCallCaller _copyWith({Object? type = sdkOmittedValue}) => DirectToolCallCaller(
-    type: identical(type, sdkOmittedValue) ? this.type : type as DirectToolCallCallerType,
-  );
+  DirectToolCallCaller _copyWith({Object? type = sdkOmittedValue}) =>
+      DirectToolCallCaller(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as DirectToolCallCallerType,
+      );
 
-  factory DirectToolCallCaller.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DirectToolCallCaller(
-    type: sdkRequired<DirectToolCallCallerType>(
-      json['type'] != null ? DirectToolCallCallerType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory DirectToolCallCaller.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DirectToolCallCaller(
+            type: sdkRequired<DirectToolCallCallerType>(
+              json['type'] != null
+                  ? DirectToolCallCallerType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }
 
 /// Typed representation of the `DirectToolCallCallerParam` API schema.
@@ -37,21 +46,31 @@ class DirectToolCallCallerParam implements SdkJsonModel {
 
   const DirectToolCallCallerParam({required this.type});
 
-  DirectToolCallCallerParam Function({DirectToolCallCallerParamType type}) get copyWith => _copyWith;
+  DirectToolCallCallerParam Function({DirectToolCallCallerParamType type})
+      get copyWith => _copyWith;
 
-  DirectToolCallCallerParam _copyWith({Object? type = sdkOmittedValue}) => DirectToolCallCallerParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as DirectToolCallCallerParamType,
-  );
+  DirectToolCallCallerParam _copyWith({Object? type = sdkOmittedValue}) =>
+      DirectToolCallCallerParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as DirectToolCallCallerParamType,
+      );
 
-  factory DirectToolCallCallerParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DirectToolCallCallerParam(
-    type: sdkRequired<DirectToolCallCallerParamType>(
-      json['type'] != null ? DirectToolCallCallerParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory DirectToolCallCallerParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DirectToolCallCallerParam(
+            type: sdkRequired<DirectToolCallCallerParamType>(
+              json['type'] != null
+                  ? DirectToolCallCallerParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

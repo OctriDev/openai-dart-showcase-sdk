@@ -6,12 +6,12 @@ part of 'agents_output.dart';
 // agents_output domain models
 /// The status of an agent output item.
 final class OutputItemStatusResource {
-
   final String value;
 
   const OutputItemStatusResource._(this.value);
 
-  factory OutputItemStatusResource.fromJson(String value) => OutputItemStatusResource._(value);
+  factory OutputItemStatusResource.fromJson(String value) =>
+      OutputItemStatusResource._(value);
 
   static const inProgress = OutputItemStatusResource._('in_progress');
   static const completed = OutputItemStatusResource._('completed');
@@ -19,43 +19,57 @@ final class OutputItemStatusResource {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is OutputItemStatusResource && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is OutputItemStatusResource && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// A text content part produced by the agent.
 class OutputTextResource implements SdkJsonModel {
   /// The content type. Always `output_text`.
   final OutputTextResourceType type;
+
   /// The text produced by the agent.
   final String text;
 
   const OutputTextResource({required this.type, required this.text});
 
-  OutputTextResource Function({OutputTextResourceType type, String text}) get copyWith => _copyWith;
+  OutputTextResource Function({OutputTextResourceType type, String text})
+      get copyWith => _copyWith;
 
-  OutputTextResource _copyWith({Object? type = sdkOmittedValue, Object? text = sdkOmittedValue}) => OutputTextResource(
-    type: identical(type, sdkOmittedValue) ? this.type : type as OutputTextResourceType,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String,
-  );
+  OutputTextResource _copyWith(
+          {Object? type = sdkOmittedValue, Object? text = sdkOmittedValue}) =>
+      OutputTextResource(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as OutputTextResourceType,
+        text: identical(text, sdkOmittedValue) ? this.text : text as String,
+      );
 
-  factory OutputTextResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(OutputTextResource(
-    type: sdkRequired<OutputTextResourceType>(
-      json['type'] != null ? OutputTextResourceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    text: sdkRequired<String>(json['text'] as String?, 'text'),
-  ), json);
+  factory OutputTextResource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OutputTextResource(
+            type: sdkRequired<OutputTextResourceType>(
+              json['type'] != null
+                  ? OutputTextResourceType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            text: sdkRequired<String>(json['text'] as String?, 'text'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'text': text,
-  };
+        'type': type.toJson(),
+        'text': text,
+      };
 }
 
 /// A breakdown of output token usage for a session or turn.
@@ -65,19 +79,28 @@ class OutputTokensDetailsResource2 implements SdkJsonModel {
 
   const OutputTokensDetailsResource2({required this.reasoningTokens});
 
-  OutputTokensDetailsResource2 Function({int reasoningTokens}) get copyWith => _copyWith;
+  OutputTokensDetailsResource2 Function({int reasoningTokens}) get copyWith =>
+      _copyWith;
 
-  OutputTokensDetailsResource2 _copyWith({Object? reasoningTokens = sdkOmittedValue}) => OutputTokensDetailsResource2(
-    reasoningTokens: identical(reasoningTokens, sdkOmittedValue) ? this.reasoningTokens : reasoningTokens as int,
-  );
+  OutputTokensDetailsResource2 _copyWith(
+          {Object? reasoningTokens = sdkOmittedValue}) =>
+      OutputTokensDetailsResource2(
+        reasoningTokens: identical(reasoningTokens, sdkOmittedValue)
+            ? this.reasoningTokens
+            : reasoningTokens as int,
+      );
 
   factory OutputTokensDetailsResource2.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(OutputTokensDetailsResource2(
-    reasoningTokens: sdkRequired<int>((json['reasoning_tokens'] as num?)?.toInt(), 'reasoning_tokens'),
-  ), json);
+      sdkKeepRawJson(
+          OutputTokensDetailsResource2(
+            reasoningTokens: sdkRequired<int>(
+                (json['reasoning_tokens'] as num?)?.toInt(),
+                'reasoning_tokens'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'reasoning_tokens': reasoningTokens,
-  };
+        'reasoning_tokens': reasoningTokens,
+      };
 }

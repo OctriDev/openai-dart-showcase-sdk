@@ -15,46 +15,64 @@ class MisalignmentSteer implements SdkJsonModel {
 
   MisalignmentSteer Function({String message}) get copyWith => _copyWith;
 
-  MisalignmentSteer _copyWith({Object? message = sdkOmittedValue}) => MisalignmentSteer(
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-  );
+  MisalignmentSteer _copyWith({Object? message = sdkOmittedValue}) =>
+      MisalignmentSteer(
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+      );
 
-  factory MisalignmentSteer.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(MisalignmentSteer(
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-  ), json);
+  factory MisalignmentSteer.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MisalignmentSteer(
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'message': message,
-  };
+        'message': message,
+      };
 }
 
 sealed class MisalignmentErrorDetailsResourceReviewTarget extends SdkUnion {
   const MisalignmentErrorDetailsResourceReviewTarget();
   factory MisalignmentErrorDetailsResourceReviewTarget.fromJson(Object? json) {
-    if (json is String) { return MisalignmentErrorDetailsResourceReviewTargetString(json); }
-    throw FormatException("No variant matched for MisalignmentErrorDetailsResourceReviewTarget");
+    if (json is String) {
+      return MisalignmentErrorDetailsResourceReviewTargetString(json);
+    }
+    throw FormatException(
+        "No variant matched for MisalignmentErrorDetailsResourceReviewTarget");
   }
 }
 
-final class MisalignmentErrorDetailsResourceReviewTargetString extends MisalignmentErrorDetailsResourceReviewTarget {
+final class MisalignmentErrorDetailsResourceReviewTargetString
+    extends MisalignmentErrorDetailsResourceReviewTarget {
   final String value;
   const MisalignmentErrorDetailsResourceReviewTargetString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Typed representation of the `MisalignmentErrorDetailsResource` API schema.
 class MisalignmentErrorDetailsResource implements SdkJsonModel {
   /// Optional API value serialized in the `review_target` wire field.
   final String? reviewTarget;
+
   /// An optional classification; clients must accept additional values.
   final String? errorType;
+
   /// The public explanation for this block.
   final String? detailedExplanation;
+
   /// An optional public continuation instruction.
   final MisalignmentSteer? steer;
 
-  const MisalignmentErrorDetailsResource({this.reviewTarget, this.errorType, this.detailedExplanation, this.steer});
+  const MisalignmentErrorDetailsResource(
+      {this.reviewTarget,
+      this.errorType,
+      this.detailedExplanation,
+      this.steer});
 
   MisalignmentErrorDetailsResource Function({
     String? reviewTarget,
@@ -68,29 +86,45 @@ class MisalignmentErrorDetailsResource implements SdkJsonModel {
     Object? errorType = sdkOmittedValue,
     Object? detailedExplanation = sdkOmittedValue,
     Object? steer = sdkOmittedValue,
-  }) => MisalignmentErrorDetailsResource(
-    reviewTarget: identical(reviewTarget, sdkOmittedValue) ? this.reviewTarget : reviewTarget as String?,
-    errorType: identical(errorType, sdkOmittedValue) ? this.errorType : errorType as String?,
-    detailedExplanation: identical(
-      detailedExplanation,
-      sdkOmittedValue,
-    ) ? this.detailedExplanation : detailedExplanation as String?,
-    steer: identical(steer, sdkOmittedValue) ? this.steer : steer as MisalignmentSteer?,
-  );
+  }) =>
+      MisalignmentErrorDetailsResource(
+        reviewTarget: identical(reviewTarget, sdkOmittedValue)
+            ? this.reviewTarget
+            : reviewTarget as String?,
+        errorType: identical(errorType, sdkOmittedValue)
+            ? this.errorType
+            : errorType as String?,
+        detailedExplanation: identical(
+          detailedExplanation,
+          sdkOmittedValue,
+        )
+            ? this.detailedExplanation
+            : detailedExplanation as String?,
+        steer: identical(steer, sdkOmittedValue)
+            ? this.steer
+            : steer as MisalignmentSteer?,
+      );
 
-  factory MisalignmentErrorDetailsResource.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(MisalignmentErrorDetailsResource(
-    reviewTarget: json['review_target'] as String?,
-    errorType: json['error_type'] as String?,
-    detailedExplanation: json['detailed_explanation'] as String?,
-    steer: json['steer'] != null ? MisalignmentSteer.fromJson(json['steer'] as Map<String, dynamic>) : null,
-  ), json);
+  factory MisalignmentErrorDetailsResource.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MisalignmentErrorDetailsResource(
+            reviewTarget: json['review_target'] as String?,
+            errorType: json['error_type'] as String?,
+            detailedExplanation: json['detailed_explanation'] as String?,
+            steer: json['steer'] != null
+                ? MisalignmentSteer.fromJson(
+                    json['steer'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (reviewTarget case final value?) 'review_target': value,
-    if (errorType case final value?) 'error_type': value,
-    if (detailedExplanation case final value?) 'detailed_explanation': value,
-    if (steer case final value?) 'steer': value.toJson(),
-  };
+        if (reviewTarget case final value?) 'review_target': value,
+        if (errorType case final value?) 'error_type': value,
+        if (detailedExplanation case final value?)
+          'detailed_explanation': value,
+        if (steer case final value?) 'steer': value.toJson(),
+      };
 }

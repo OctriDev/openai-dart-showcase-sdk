@@ -8,14 +8,21 @@ part of 'shared_inline.dart';
 class InlineSkillParam implements SdkJsonModel {
   /// Defines an inline skill for this request.
   final InlineSkillParamType type;
+
   /// The name of the skill.
   final String name;
+
   /// The description of the skill.
   final String description;
+
   /// Inline skill payload
   final InlineSkillSourceParam source;
 
-  const InlineSkillParam({required this.type, required this.name, required this.description, required this.source});
+  const InlineSkillParam(
+      {required this.type,
+      required this.name,
+      required this.description,
+      required this.source});
 
   InlineSkillParam Function({
     InlineSkillParamType type,
@@ -29,45 +36,64 @@ class InlineSkillParam implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? description = sdkOmittedValue,
     Object? source = sdkOmittedValue,
-  }) => InlineSkillParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as InlineSkillParamType,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String,
-    source: identical(source, sdkOmittedValue) ? this.source : source as InlineSkillSourceParam,
-  );
+  }) =>
+      InlineSkillParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as InlineSkillParamType,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String,
+        source: identical(source, sdkOmittedValue)
+            ? this.source
+            : source as InlineSkillSourceParam,
+      );
 
-  factory InlineSkillParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(InlineSkillParam(
-    type: sdkRequired<InlineSkillParamType>(
-      json['type'] != null ? InlineSkillParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    description: sdkRequired<String>(json['description'] as String?, 'description'),
-    source: sdkRequired<InlineSkillSourceParam>(
-      json['source'] != null ? InlineSkillSourceParam.fromJson(json['source'] as Map<String, dynamic>) : null,
-      'source',
-    ),
-  ), json);
+  factory InlineSkillParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          InlineSkillParam(
+            type: sdkRequired<InlineSkillParamType>(
+              json['type'] != null
+                  ? InlineSkillParamType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            description: sdkRequired<String>(
+                json['description'] as String?, 'description'),
+            source: sdkRequired<InlineSkillSourceParam>(
+              json['source'] != null
+                  ? InlineSkillSourceParam.fromJson(
+                      json['source'] as Map<String, dynamic>)
+                  : null,
+              'source',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'name': name,
-    'description': description,
-    'source': source.toJson(),
-  };
+        'type': type.toJson(),
+        'name': name,
+        'description': description,
+        'source': source.toJson(),
+      };
 }
 
 /// Inline skill payload
 class InlineSkillSourceParam implements SdkJsonModel {
   /// The type of the inline skill source. Must be `base64`.
   final InlineSkillSourceParamType type;
+
   /// The media type of the inline skill payload. Must be `application/zip`.
   final InlineSkillSourceParamMediaType mediaType;
+
   /// Base64-encoded skill zip bundle.
   final String data;
 
-  const InlineSkillSourceParam({required this.type, required this.mediaType, required this.data});
+  const InlineSkillSourceParam(
+      {required this.type, required this.mediaType, required this.data});
 
   InlineSkillSourceParam Function({
     InlineSkillSourceParamType type,
@@ -79,28 +105,41 @@ class InlineSkillSourceParam implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? mediaType = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => InlineSkillSourceParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as InlineSkillSourceParamType,
-    mediaType: identical(mediaType, sdkOmittedValue) ? this.mediaType : mediaType as InlineSkillSourceParamMediaType,
-    data: identical(data, sdkOmittedValue) ? this.data : data as String,
-  );
+  }) =>
+      InlineSkillSourceParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as InlineSkillSourceParamType,
+        mediaType: identical(mediaType, sdkOmittedValue)
+            ? this.mediaType
+            : mediaType as InlineSkillSourceParamMediaType,
+        data: identical(data, sdkOmittedValue) ? this.data : data as String,
+      );
 
-  factory InlineSkillSourceParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(InlineSkillSourceParam(
-    type: sdkRequired<InlineSkillSourceParamType>(
-      json['type'] != null ? InlineSkillSourceParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    mediaType: sdkRequired<InlineSkillSourceParamMediaType>(
-      json['media_type'] != null ? InlineSkillSourceParamMediaType.fromJson(json['media_type'] as String) : null,
-      'media_type',
-    ),
-    data: sdkRequired<String>(json['data'] as String?, 'data'),
-  ), json);
+  factory InlineSkillSourceParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          InlineSkillSourceParam(
+            type: sdkRequired<InlineSkillSourceParamType>(
+              json['type'] != null
+                  ? InlineSkillSourceParamType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            mediaType: sdkRequired<InlineSkillSourceParamMediaType>(
+              json['media_type'] != null
+                  ? InlineSkillSourceParamMediaType.fromJson(
+                      json['media_type'] as String)
+                  : null,
+              'media_type',
+            ),
+            data: sdkRequired<String>(json['data'] as String?, 'data'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'media_type': mediaType.toJson(),
-    'data': data,
-  };
+        'type': type.toJson(),
+        'media_type': mediaType.toJson(),
+        'data': data,
+      };
 }

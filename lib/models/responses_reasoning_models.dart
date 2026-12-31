@@ -7,7 +7,10 @@ part of 'responses_reasoning.dart';
 sealed class ReasoningSummary extends SdkUnion {
   const ReasoningSummary();
   factory ReasoningSummary.fromJson(Object? json) {
-    try { return ReasoningSummaryPresetModel(ReasoningSummaryPreset.fromJson(json as String)); } catch (_) {}
+    try {
+      return ReasoningSummaryPresetModel(
+          ReasoningSummaryPreset.fromJson(json as String));
+    } catch (_) {}
     throw FormatException("No variant matched for ReasoningSummary");
   }
 }
@@ -15,13 +18,17 @@ sealed class ReasoningSummary extends SdkUnion {
 final class ReasoningSummaryPresetModel extends ReasoningSummary {
   final ReasoningSummaryPreset value;
   const ReasoningSummaryPresetModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 sealed class ReasoningContext extends SdkUnion {
   const ReasoningContext();
   factory ReasoningContext.fromJson(Object? json) {
-    try { return ReasoningContextPresetModel(ReasoningContextPreset.fromJson(json as String)); } catch (_) {}
+    try {
+      return ReasoningContextPresetModel(
+          ReasoningContextPreset.fromJson(json as String));
+    } catch (_) {}
     throw FormatException("No variant matched for ReasoningContext");
   }
 }
@@ -29,23 +36,27 @@ sealed class ReasoningContext extends SdkUnion {
 final class ReasoningContextPresetModel extends ReasoningContext {
   final ReasoningContextPreset value;
   const ReasoningContextPresetModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 sealed class ReasoningGenerateSummary extends SdkUnion {
   const ReasoningGenerateSummary();
   factory ReasoningGenerateSummary.fromJson(Object? json) {
     try {
-      return ReasoningGenerateSummaryPresetModel(ReasoningGenerateSummaryPreset.fromJson(json as String));
+      return ReasoningGenerateSummaryPresetModel(
+          ReasoningGenerateSummaryPreset.fromJson(json as String));
     } catch (_) {}
     throw FormatException("No variant matched for ReasoningGenerateSummary");
   }
 }
 
-final class ReasoningGenerateSummaryPresetModel extends ReasoningGenerateSummary {
+final class ReasoningGenerateSummaryPresetModel
+    extends ReasoningGenerateSummary {
   final ReasoningGenerateSummaryPreset value;
   const ReasoningGenerateSummaryPresetModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// Configuration options for
@@ -54,18 +65,29 @@ class Reasoning implements SdkJsonModel {
   /// Controls the reasoning execution mode for the request.
   /// When returned on a response, this is the effective execution mode.
   final String? mode;
+
   /// Optional API value serialized in the `effort` wire field.
   final ReasoningEffort? effort;
+
   /// Optional API value serialized in the `summary` wire field.
   final ReasoningSummaryPreset? summary;
+
   /// Optional API value serialized in the `context` wire field.
   final ReasoningContextPreset? context;
+
   /// Optional API value serialized in the `generate_summary` wire field.
   final ReasoningGenerateSummaryPreset? generateSummary;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const Reasoning({this.mode, this.effort, this.summary, this.context, this.generateSummary, this.clear = const {}});
+  const Reasoning(
+      {this.mode,
+      this.effort,
+      this.summary,
+      this.context,
+      this.generateSummary,
+      this.clear = const {}});
 
   Reasoning Function({
     String? mode,
@@ -81,37 +103,57 @@ class Reasoning implements SdkJsonModel {
     Object? summary = sdkOmittedValue,
     Object? context = sdkOmittedValue,
     Object? generateSummary = sdkOmittedValue,
-  }) => Reasoning(
-    mode: identical(mode, sdkOmittedValue) ? this.mode : mode as String?,
-    effort: identical(effort, sdkOmittedValue) ? this.effort : effort as ReasoningEffort?,
-    summary: identical(summary, sdkOmittedValue) ? this.summary : summary as ReasoningSummaryPreset?,
-    context: identical(context, sdkOmittedValue) ? this.context : context as ReasoningContextPreset?,
-    generateSummary: identical(
-      generateSummary,
-      sdkOmittedValue,
-    ) ? this.generateSummary : generateSummary as ReasoningGenerateSummaryPreset?,
-    clear: clear,
-  );
+  }) =>
+      Reasoning(
+        mode: identical(mode, sdkOmittedValue) ? this.mode : mode as String?,
+        effort: identical(effort, sdkOmittedValue)
+            ? this.effort
+            : effort as ReasoningEffort?,
+        summary: identical(summary, sdkOmittedValue)
+            ? this.summary
+            : summary as ReasoningSummaryPreset?,
+        context: identical(context, sdkOmittedValue)
+            ? this.context
+            : context as ReasoningContextPreset?,
+        generateSummary: identical(
+          generateSummary,
+          sdkOmittedValue,
+        )
+            ? this.generateSummary
+            : generateSummary as ReasoningGenerateSummaryPreset?,
+        clear: clear,
+      );
 
-  factory Reasoning.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Reasoning(
-    mode: json['mode'] as String?,
-    effort: json['effort'] != null ? ReasoningEffort.fromJson(json['effort']) : null,
-    summary: json['summary'] != null ? ReasoningSummaryPreset.fromJson(json['summary'] as String) : null,
-    context: json['context'] != null ? ReasoningContextPreset.fromJson(json['context'] as String) : null,
-    generateSummary: json['generate_summary'] != null
-      ? ReasoningGenerateSummaryPreset.fromJson(json['generate_summary'] as String)
-      : null,
-  ), json);
+  factory Reasoning.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Reasoning(
+        mode: json['mode'] as String?,
+        effort: json['effort'] != null
+            ? ReasoningEffort.fromJson(json['effort'])
+            : null,
+        summary: json['summary'] != null
+            ? ReasoningSummaryPreset.fromJson(json['summary'] as String)
+            : null,
+        context: json['context'] != null
+            ? ReasoningContextPreset.fromJson(json['context'] as String)
+            : null,
+        generateSummary: json['generate_summary'] != null
+            ? ReasoningGenerateSummaryPreset.fromJson(
+                json['generate_summary'] as String)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'effort', 'summary', 'context', 'generate_summary'}),
-    if (mode case final value?) 'mode': value,
-    if (effort case final value?) 'effort': value.toJson(),
-    if (summary case final value?) 'summary': value.toJson(),
-    if (context case final value?) 'context': value.toJson(),
-    if (generateSummary case final value?) 'generate_summary': value.toJson(),
-  };
+        ...sdkClearedFields(
+            clear, const {'effort', 'summary', 'context', 'generate_summary'}),
+        if (mode case final value?) 'mode': value,
+        if (effort case final value?) 'effort': value.toJson(),
+        if (summary case final value?) 'summary': value.toJson(),
+        if (context case final value?) 'context': value.toJson(),
+        if (generateSummary case final value?)
+          'generate_summary': value.toJson(),
+      };
 }
 
 // ReasoningModeEnum = String

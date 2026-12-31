@@ -8,12 +8,15 @@ part of 'agents_environment.dart';
 class EnvironmentPackagesResource implements SdkJsonModel {
   /// Python packages installed in the environment.
   final List<String> python;
+
   /// System packages installed in the environment.
   final List<String> system;
+
   /// npm packages installed globally in the environment.
   final List<String> npm;
 
-  const EnvironmentPackagesResource({required this.python, required this.system, required this.npm});
+  const EnvironmentPackagesResource(
+      {required this.python, required this.system, required this.npm});
 
   EnvironmentPackagesResource Function({
     List<String> python,
@@ -25,22 +28,36 @@ class EnvironmentPackagesResource implements SdkJsonModel {
     Object? python = sdkOmittedValue,
     Object? system = sdkOmittedValue,
     Object? npm = sdkOmittedValue,
-  }) => EnvironmentPackagesResource(
-    python: identical(python, sdkOmittedValue) ? this.python : python as List<String>,
-    system: identical(system, sdkOmittedValue) ? this.system : system as List<String>,
-    npm: identical(npm, sdkOmittedValue) ? this.npm : npm as List<String>,
-  );
+  }) =>
+      EnvironmentPackagesResource(
+        python: identical(python, sdkOmittedValue)
+            ? this.python
+            : python as List<String>,
+        system: identical(system, sdkOmittedValue)
+            ? this.system
+            : system as List<String>,
+        npm: identical(npm, sdkOmittedValue) ? this.npm : npm as List<String>,
+      );
 
-  factory EnvironmentPackagesResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(EnvironmentPackagesResource(
-    python: sdkRequired<List<String>>((json['python'] as List?)?.map((e) => e as String).toList(), 'python'),
-    system: sdkRequired<List<String>>((json['system'] as List?)?.map((e) => e as String).toList(), 'system'),
-    npm: sdkRequired<List<String>>((json['npm'] as List?)?.map((e) => e as String).toList(), 'npm'),
-  ), json);
+  factory EnvironmentPackagesResource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          EnvironmentPackagesResource(
+            python: sdkRequired<List<String>>(
+                (json['python'] as List?)?.map((e) => e as String).toList(),
+                'python'),
+            system: sdkRequired<List<String>>(
+                (json['system'] as List?)?.map((e) => e as String).toList(),
+                'system'),
+            npm: sdkRequired<List<String>>(
+                (json['npm'] as List?)?.map((e) => e as String).toList(),
+                'npm'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'python': python,
-    'system': system,
-    'npm': npm,
-  };
+        'python': python,
+        'system': system,
+        'npm': npm,
+      };
 }

@@ -3,7 +3,8 @@
 
 import 'package:octridev_openai/octridev_openai.dart';
 import 'package:octridev_openai/methods/decisions.dart' as decisions_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -16,11 +17,16 @@ void main() {
         model: 'model',
         input: DecisionInput.fromJson('input'),
         questions: [
-          QuestionParam.fromJson({'type': 'predicate', 'name': 'Example Name', 'instructions': 'instructions'})
+          QuestionParam.fromJson({
+            'type': 'predicate',
+            'name': 'Example Name',
+            'instructions': 'instructions'
+          })
         ],
         safetyIdentifier: 'safety_identifier',
         promptCacheKey: 'prompt_cache_key',
-        promptCacheOptions: DecisionRequestPromptCacheOptions.fromJson({'ttl': '30m', 'mode': 'implicit'}),
+        promptCacheOptions: DecisionRequestPromptCacheOptions.fromJson(
+            {'ttl': '30m', 'mode': 'implicit'}),
       );
       example.expectAnswer(actual);
     });

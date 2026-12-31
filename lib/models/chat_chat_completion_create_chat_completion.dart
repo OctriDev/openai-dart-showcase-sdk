@@ -11,37 +11,46 @@ class ChatCompletionFunctionCallOption implements SdkJsonModel {
 
   const ChatCompletionFunctionCallOption({required this.name});
 
-  ChatCompletionFunctionCallOption Function({String name}) get copyWith => _copyWith;
+  ChatCompletionFunctionCallOption Function({String name}) get copyWith =>
+      _copyWith;
 
-  ChatCompletionFunctionCallOption _copyWith({Object? name = sdkOmittedValue}) => ChatCompletionFunctionCallOption(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-  );
+  ChatCompletionFunctionCallOption _copyWith(
+          {Object? name = sdkOmittedValue}) =>
+      ChatCompletionFunctionCallOption(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+      );
 
-  factory ChatCompletionFunctionCallOption.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ChatCompletionFunctionCallOption(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-  ), json);
+  factory ChatCompletionFunctionCallOption.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ChatCompletionFunctionCallOption(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-  };
+        'name': name,
+      };
 }
 
 /// Typed representation of the `ChatCompletionFunctions` API schema.
 class ChatCompletionFunctions implements SdkJsonModel {
   /// A description of what the function does, used by the model to choose when and how to call the function.
   final String? description;
+
   /// The name of the function to be called. Must be a-z, A-Z, 0-9, or contain underscores and dashes, with a maximum
   /// length of 64.
   final String name;
+
   /// The parameters the functions accepts, described as a JSON Schema object. See the
   /// [guide](https://developers.openai.com/api/docs/guides/function-calling) for examples, and the [JSON Schema
   /// reference](https://json-schema.org/understanding-json-schema/) for documentation about the format.
   /// Omitting `parameters` defines a function with an empty parameter list.
   final Map<String, dynamic>? parameters;
 
-  const ChatCompletionFunctions({this.description, required this.name, this.parameters});
+  const ChatCompletionFunctions(
+      {this.description, required this.name, this.parameters});
 
   ChatCompletionFunctions Function({
     String? description,
@@ -53,24 +62,34 @@ class ChatCompletionFunctions implements SdkJsonModel {
     Object? description = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? parameters = sdkOmittedValue,
-  }) => ChatCompletionFunctions(
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    parameters: identical(parameters, sdkOmittedValue) ? this.parameters : parameters as Map<String, dynamic>?,
-  );
+  }) =>
+      ChatCompletionFunctions(
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        parameters: identical(parameters, sdkOmittedValue)
+            ? this.parameters
+            : parameters as Map<String, dynamic>?,
+      );
 
-  factory ChatCompletionFunctions.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ChatCompletionFunctions(
-    description: json['description'] as String?,
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    parameters: json['parameters'] == null ? null : json['parameters'] as Map<String, dynamic>,
-  ), json);
+  factory ChatCompletionFunctions.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ChatCompletionFunctions(
+            description: json['description'] as String?,
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            parameters: json['parameters'] == null
+                ? null
+                : json['parameters'] as Map<String, dynamic>,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (description case final value?) 'description': value,
-    'name': name,
-    if (parameters case final value?) 'parameters': value,
-  };
+        if (description case final value?) 'description': value,
+        'name': name,
+        if (parameters case final value?) 'parameters': value,
+      };
 }
 
 /// A partial audio response. Audio chunks may carry an ID, base64 data, or
@@ -78,16 +97,20 @@ class ChatCompletionFunctions implements SdkJsonModel {
 class ChatCompletionStreamResponseDeltaAudio implements SdkJsonModel {
   /// Unique identifier for this audio response.
   final String? id;
+
   /// The Unix timestamp (in seconds) for when this audio response will no
   /// longer be accessible on the server for use in multi-turn conversations.
   final int? expiresAt;
+
   /// Base64 encoded audio bytes generated by the model, in the format
   /// specified in the request.
   final String? data;
+
   /// Transcript text from this audio chunk.
   final String? transcript;
 
-  const ChatCompletionStreamResponseDeltaAudio({this.id, this.expiresAt, this.data, this.transcript});
+  const ChatCompletionStreamResponseDeltaAudio(
+      {this.id, this.expiresAt, this.data, this.transcript});
 
   ChatCompletionStreamResponseDeltaAudio Function({
     String? id,
@@ -101,28 +124,36 @@ class ChatCompletionStreamResponseDeltaAudio implements SdkJsonModel {
     Object? expiresAt = sdkOmittedValue,
     Object? data = sdkOmittedValue,
     Object? transcript = sdkOmittedValue,
-  }) => ChatCompletionStreamResponseDeltaAudio(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    expiresAt: identical(expiresAt, sdkOmittedValue) ? this.expiresAt : expiresAt as int?,
-    data: identical(data, sdkOmittedValue) ? this.data : data as String?,
-    transcript: identical(transcript, sdkOmittedValue) ? this.transcript : transcript as String?,
-  );
+  }) =>
+      ChatCompletionStreamResponseDeltaAudio(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        expiresAt: identical(expiresAt, sdkOmittedValue)
+            ? this.expiresAt
+            : expiresAt as int?,
+        data: identical(data, sdkOmittedValue) ? this.data : data as String?,
+        transcript: identical(transcript, sdkOmittedValue)
+            ? this.transcript
+            : transcript as String?,
+      );
 
-  factory ChatCompletionStreamResponseDeltaAudio.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ChatCompletionStreamResponseDeltaAudio(
-    id: json['id'] as String?,
-    expiresAt: (json['expires_at'] as num?)?.toInt(),
-    data: json['data'] as String?,
-    transcript: json['transcript'] as String?,
-  ), json);
+  factory ChatCompletionStreamResponseDeltaAudio.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ChatCompletionStreamResponseDeltaAudio(
+            id: json['id'] as String?,
+            expiresAt: (json['expires_at'] as num?)?.toInt(),
+            data: json['data'] as String?,
+            transcript: json['transcript'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (expiresAt case final value?) 'expires_at': value,
-    if (data case final value?) 'data': value,
-    if (transcript case final value?) 'transcript': value,
-  };
+        if (id case final value?) 'id': value,
+        if (expiresAt case final value?) 'expires_at': value,
+        if (data case final value?) 'data': value,
+        if (transcript case final value?) 'transcript': value,
+      };
 }
 
 /// Deprecated and replaced by `tool_calls`. The name and arguments of a function that should be called, as generated by
@@ -132,32 +163,41 @@ class ChatCompletionStreamResponseDeltaFunctionCall implements SdkJsonModel {
   /// always generate valid JSON, and may hallucinate parameters not defined by your function schema. Validate the
   /// arguments in your code before calling your function.
   final String? arguments;
+
   /// The name of the function to call.
   final String? name;
 
-  const ChatCompletionStreamResponseDeltaFunctionCall({this.arguments, this.name});
+  const ChatCompletionStreamResponseDeltaFunctionCall(
+      {this.arguments, this.name});
 
-  ChatCompletionStreamResponseDeltaFunctionCall Function({String? arguments, String? name}) get copyWith => _copyWith;
+  ChatCompletionStreamResponseDeltaFunctionCall Function(
+      {String? arguments, String? name}) get copyWith => _copyWith;
 
   ChatCompletionStreamResponseDeltaFunctionCall _copyWith({
     Object? arguments = sdkOmittedValue,
     Object? name = sdkOmittedValue,
-  }) => ChatCompletionStreamResponseDeltaFunctionCall(
-    arguments: identical(arguments, sdkOmittedValue) ? this.arguments : arguments as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-  );
+  }) =>
+      ChatCompletionStreamResponseDeltaFunctionCall(
+        arguments: identical(arguments, sdkOmittedValue)
+            ? this.arguments
+            : arguments as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+      );
 
-  factory ChatCompletionStreamResponseDeltaFunctionCall.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ChatCompletionStreamResponseDeltaFunctionCall(
-    arguments: json['arguments'] as String?,
-    name: json['name'] as String?,
-  ), json);
+  factory ChatCompletionStreamResponseDeltaFunctionCall.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ChatCompletionStreamResponseDeltaFunctionCall(
+            arguments: json['arguments'] as String?,
+            name: json['name'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (arguments case final value?) 'arguments': value,
-    if (name case final value?) 'name': value,
-  };
+        if (arguments case final value?) 'arguments': value,
+        if (name case final value?) 'name': value,
+      };
 }
 
 /// A chat completion delta generated by streamed model responses.
@@ -167,15 +207,20 @@ class ChatCompletionStreamResponseDelta implements SdkJsonModel {
   /// A partial audio response. Audio chunks may carry an ID, base64 data, or
   /// transcript text; the final audio update contains only its expiry timestamp.
   final ChatCompletionStreamResponseDeltaAudio? audio;
+
   /// Optional `string` value serialized in the `content` wire field.
   final String? content;
+
   /// Deprecated and replaced by `tool_calls`. The name and arguments of a function that should be called, as generated
   /// by the model.
   final ChatCompletionStreamResponseDeltaFunctionCall? functionCall;
+
   /// Optional array value serialized in the `tool_calls` wire field.
   final List<ChatCompletionMessageToolCallChunk>? toolCalls;
+
   /// The role of the author of this message.
   final ChatCompletionStreamResponseDeltaRole? role;
+
   /// Optional `string` value serialized in the `refusal` wire field.
   final String? refusal;
 
@@ -204,46 +249,69 @@ class ChatCompletionStreamResponseDelta implements SdkJsonModel {
     Object? toolCalls = sdkOmittedValue,
     Object? role = sdkOmittedValue,
     Object? refusal = sdkOmittedValue,
-  }) => ChatCompletionStreamResponseDelta(
-    audio: identical(audio, sdkOmittedValue) ? this.audio : audio as ChatCompletionStreamResponseDeltaAudio?,
-    content: identical(content, sdkOmittedValue) ? this.content : content as String?,
-    functionCall: identical(
-      functionCall,
-      sdkOmittedValue,
-    ) ? this.functionCall : functionCall as ChatCompletionStreamResponseDeltaFunctionCall?,
-    toolCalls: identical(
-      toolCalls,
-      sdkOmittedValue,
-    ) ? this.toolCalls : toolCalls as List<ChatCompletionMessageToolCallChunk>?,
-    role: identical(role, sdkOmittedValue) ? this.role : role as ChatCompletionStreamResponseDeltaRole?,
-    refusal: identical(refusal, sdkOmittedValue) ? this.refusal : refusal as String?,
-  );
+  }) =>
+      ChatCompletionStreamResponseDelta(
+        audio: identical(audio, sdkOmittedValue)
+            ? this.audio
+            : audio as ChatCompletionStreamResponseDeltaAudio?,
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as String?,
+        functionCall: identical(
+          functionCall,
+          sdkOmittedValue,
+        )
+            ? this.functionCall
+            : functionCall as ChatCompletionStreamResponseDeltaFunctionCall?,
+        toolCalls: identical(
+          toolCalls,
+          sdkOmittedValue,
+        )
+            ? this.toolCalls
+            : toolCalls as List<ChatCompletionMessageToolCallChunk>?,
+        role: identical(role, sdkOmittedValue)
+            ? this.role
+            : role as ChatCompletionStreamResponseDeltaRole?,
+        refusal: identical(refusal, sdkOmittedValue)
+            ? this.refusal
+            : refusal as String?,
+      );
 
-  factory ChatCompletionStreamResponseDelta.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ChatCompletionStreamResponseDelta(
-    audio: json['audio'] != null
-      ? ChatCompletionStreamResponseDeltaAudio.fromJson(json['audio'] as Map<String, dynamic>)
-      : null,
-    content: json['content'] as String?,
-    functionCall: json['function_call'] != null ? ChatCompletionStreamResponseDeltaFunctionCall.fromJson(
-      json['function_call'] as Map<String, dynamic>
-    ) : null,
-    toolCalls: (json['tool_calls'] as List?)?.map(
-      (e) => ChatCompletionMessageToolCallChunk.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    role: json['role'] != null ? ChatCompletionStreamResponseDeltaRole.fromJson(json['role'] as String) : null,
-    refusal: json['refusal'] as String?,
-  ), json);
+  factory ChatCompletionStreamResponseDelta.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ChatCompletionStreamResponseDelta(
+            audio: json['audio'] != null
+                ? ChatCompletionStreamResponseDeltaAudio.fromJson(
+                    json['audio'] as Map<String, dynamic>)
+                : null,
+            content: json['content'] as String?,
+            functionCall: json['function_call'] != null
+                ? ChatCompletionStreamResponseDeltaFunctionCall.fromJson(
+                    json['function_call'] as Map<String, dynamic>)
+                : null,
+            toolCalls: (json['tool_calls'] as List?)
+                ?.map((e) => ChatCompletionMessageToolCallChunk.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            role: json['role'] != null
+                ? ChatCompletionStreamResponseDeltaRole.fromJson(
+                    json['role'] as String)
+                : null,
+            refusal: json['refusal'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (audio case final value?) 'audio': value.toJson(),
-    if (content case final value?) 'content': value,
-    if (functionCall case final value?) 'function_call': value.toJson(),
-    if (toolCalls case final value?) 'tool_calls': value.map((item) => item.toJson()).toList(),
-    if (role case final value?) 'role': value.toJson(),
-    if (refusal case final value?) 'refusal': value,
-  };
+        if (audio case final value?) 'audio': value.toJson(),
+        if (content case final value?) 'content': value,
+        if (functionCall case final value?) 'function_call': value.toJson(),
+        if (toolCalls case final value?)
+          'tool_calls': value.map((item) => item.toJson()).toList(),
+        if (role case final value?) 'role': value.toJson(),
+        if (refusal case final value?) 'refusal': value,
+      };
 }
 
 sealed class ChatCompletionToolChoiceOption extends SdkUnion {
@@ -252,74 +320,95 @@ sealed class ChatCompletionToolChoiceOption extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = ChatCompletionAllowedToolsChoice.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ChatCompletionToolChoiceOptionAllowedTools(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ChatCompletionToolChoiceOptionAllowedTools(value);
+        }
       } catch (_) {}
       try {
         final value = ChatCompletionNamedToolChoice.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ChatCompletionToolChoiceOptionNamed(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ChatCompletionToolChoiceOptionNamed(value);
+        }
       } catch (_) {}
       try {
         final value = ChatCompletionNamedToolChoiceCustom.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ChatCompletionToolChoiceOptionNamedCustom(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ChatCompletionToolChoiceOptionNamedCustom(value);
+        }
       } catch (_) {}
     }
     try {
-      return ChatCompletionToolChoiceOptionMode(ChatCompletionToolChoiceOptionToolChoiceMode.fromJson(json as String));
+      return ChatCompletionToolChoiceOptionMode(
+          ChatCompletionToolChoiceOptionToolChoiceMode.fromJson(
+              json as String));
     } catch (_) {}
     try {
       return ChatCompletionToolChoiceOptionAllowedTools(
-        ChatCompletionAllowedToolsChoice.fromJson(json as Map<String, dynamic>)
-      );
+          ChatCompletionAllowedToolsChoice.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return ChatCompletionToolChoiceOptionNamed(ChatCompletionNamedToolChoice.fromJson(json as Map<String, dynamic>));
+      return ChatCompletionToolChoiceOptionNamed(
+          ChatCompletionNamedToolChoice.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ChatCompletionToolChoiceOptionNamedCustom(
-        ChatCompletionNamedToolChoiceCustom.fromJson(json as Map<String, dynamic>)
-      );
+          ChatCompletionNamedToolChoiceCustom.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "allowed_tools",
-        "function",
-        "custom",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "allowed_tools",
+          "function",
+          "custom",
+        }.contains(json["type"])) {
       return UnknownChatCompletionToolChoiceOption(json);
     }
-    throw FormatException("No variant matched for ChatCompletionToolChoiceOption");
+    throw FormatException(
+        "No variant matched for ChatCompletionToolChoiceOption");
   }
 }
 
-final class ChatCompletionToolChoiceOptionMode extends ChatCompletionToolChoiceOption {
+final class ChatCompletionToolChoiceOptionMode
+    extends ChatCompletionToolChoiceOption {
   final ChatCompletionToolChoiceOptionToolChoiceMode value;
   const ChatCompletionToolChoiceOptionMode(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ChatCompletionToolChoiceOptionAllowedTools extends ChatCompletionToolChoiceOption {
+final class ChatCompletionToolChoiceOptionAllowedTools
+    extends ChatCompletionToolChoiceOption {
   final ChatCompletionAllowedToolsChoice value;
   const ChatCompletionToolChoiceOptionAllowedTools(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ChatCompletionToolChoiceOptionNamed extends ChatCompletionToolChoiceOption {
+final class ChatCompletionToolChoiceOptionNamed
+    extends ChatCompletionToolChoiceOption {
   final ChatCompletionNamedToolChoice value;
   const ChatCompletionToolChoiceOptionNamed(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ChatCompletionToolChoiceOptionNamedCustom extends ChatCompletionToolChoiceOption {
+final class ChatCompletionToolChoiceOptionNamedCustom
+    extends ChatCompletionToolChoiceOption {
   final ChatCompletionNamedToolChoiceCustom value;
   const ChatCompletionToolChoiceOptionNamedCustom(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [ChatCompletionToolChoiceOption] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownChatCompletionToolChoiceOption extends ChatCompletionToolChoiceOption {
+final class UnknownChatCompletionToolChoiceOption
+    extends ChatCompletionToolChoiceOption {
   final Map<String, dynamic> raw;
   const UnknownChatCompletionToolChoiceOption(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

@@ -8,11 +8,14 @@ part of 'realtime_realtime_server_event.dart';
 /// represents a telephone keypad press (0–9, *, #, A–D). The `event` property
 /// is the keypad that the user press. The `received_at` is the UTC Unix Timestamp
 /// that the server received the event.
-class RealtimeServerEventInputAudioBufferDtmfEventReceived implements SdkJsonModel {
+class RealtimeServerEventInputAudioBufferDtmfEventReceived
+    implements SdkJsonModel {
   /// The event type, must be `input_audio_buffer.dtmf_event_received`.
   final RealtimeServerEventInputAudioBufferDtmfEventReceivedType type;
+
   /// The telephone keypad that was pressed by the user.
   final String event;
+
   /// UTC Unix Timestamp when DTMF Event was received by server.
   final int receivedAt;
 
@@ -32,31 +35,42 @@ class RealtimeServerEventInputAudioBufferDtmfEventReceived implements SdkJsonMod
     Object? type = sdkOmittedValue,
     Object? event = sdkOmittedValue,
     Object? receivedAt = sdkOmittedValue,
-  }) => RealtimeServerEventInputAudioBufferDtmfEventReceived(
-    type: identical(
-      type,
-      sdkOmittedValue,
-    ) ? this.type : type as RealtimeServerEventInputAudioBufferDtmfEventReceivedType,
-    event: identical(event, sdkOmittedValue) ? this.event : event as String,
-    receivedAt: identical(receivedAt, sdkOmittedValue) ? this.receivedAt : receivedAt as int,
-  );
+  }) =>
+      RealtimeServerEventInputAudioBufferDtmfEventReceived(
+        type: identical(
+          type,
+          sdkOmittedValue,
+        )
+            ? this.type
+            : type as RealtimeServerEventInputAudioBufferDtmfEventReceivedType,
+        event: identical(event, sdkOmittedValue) ? this.event : event as String,
+        receivedAt: identical(receivedAt, sdkOmittedValue)
+            ? this.receivedAt
+            : receivedAt as int,
+      );
 
-  factory RealtimeServerEventInputAudioBufferDtmfEventReceived.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeServerEventInputAudioBufferDtmfEventReceived(
-    type: sdkRequired<RealtimeServerEventInputAudioBufferDtmfEventReceivedType>(
-      json['type'] != null
-        ? RealtimeServerEventInputAudioBufferDtmfEventReceivedType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    event: sdkRequired<String>(json['event'] as String?, 'event'),
-    receivedAt: sdkRequired<int>((json['received_at'] as num?)?.toInt(), 'received_at'),
-  ), json);
+  factory RealtimeServerEventInputAudioBufferDtmfEventReceived.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeServerEventInputAudioBufferDtmfEventReceived(
+            type: sdkRequired<
+                RealtimeServerEventInputAudioBufferDtmfEventReceivedType>(
+              json['type'] != null
+                  ? RealtimeServerEventInputAudioBufferDtmfEventReceivedType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            event: sdkRequired<String>(json['event'] as String?, 'event'),
+            receivedAt: sdkRequired<int>(
+                (json['received_at'] as num?)?.toInt(), 'received_at'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'event': event,
-    'received_at': receivedAt,
-  };
+        'type': type.toJson(),
+        'event': event,
+        'received_at': receivedAt,
+      };
 }

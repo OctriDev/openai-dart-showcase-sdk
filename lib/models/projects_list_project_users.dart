@@ -8,12 +8,16 @@ part of 'projects.dart';
 class ProjectUserListResponse implements SdkJsonModel {
   /// Required `string` value serialized in the `object` wire field.
   final String object;
+
   /// Required array value serialized in the `data` wire field.
   final List<ProjectUser> data;
+
   /// Optional `string` value serialized in the `first_id` wire field.
   final String? firstId;
+
   /// Optional `string` value serialized in the `last_id` wire field.
   final String? lastId;
+
   /// Required `boolean` value serialized in the `has_more` wire field.
   final bool hasMore;
 
@@ -39,31 +43,46 @@ class ProjectUserListResponse implements SdkJsonModel {
     Object? firstId = sdkOmittedValue,
     Object? lastId = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
-  }) => ProjectUserListResponse(
-    object: identical(object, sdkOmittedValue) ? this.object : object as String,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<ProjectUser>,
-    firstId: identical(firstId, sdkOmittedValue) ? this.firstId : firstId as String?,
-    lastId: identical(lastId, sdkOmittedValue) ? this.lastId : lastId as String?,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool,
-  );
+  }) =>
+      ProjectUserListResponse(
+        object:
+            identical(object, sdkOmittedValue) ? this.object : object as String,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<ProjectUser>,
+        firstId: identical(firstId, sdkOmittedValue)
+            ? this.firstId
+            : firstId as String?,
+        lastId: identical(lastId, sdkOmittedValue)
+            ? this.lastId
+            : lastId as String?,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool,
+      );
 
-  factory ProjectUserListResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ProjectUserListResponse(
-    object: sdkRequired<String>(json['object'] as String?, 'object'),
-    data: sdkRequired<List<ProjectUser>>(
-      (json['data'] as List?)?.map((e) => ProjectUser.fromJson(e as Map<String, dynamic>)).toList(),
-      'data',
-    ),
-    firstId: json['first_id'] as String?,
-    lastId: json['last_id'] as String?,
-    hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
-  ), json);
+  factory ProjectUserListResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ProjectUserListResponse(
+            object: sdkRequired<String>(json['object'] as String?, 'object'),
+            data: sdkRequired<List<ProjectUser>>(
+              (json['data'] as List?)
+                  ?.map((e) => ProjectUser.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'data',
+            ),
+            firstId: json['first_id'] as String?,
+            lastId: json['last_id'] as String?,
+            hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object,
-    'data': data.map((item) => item.toJson()).toList(),
-    if (firstId case final value?) 'first_id': value,
-    if (lastId case final value?) 'last_id': value,
-    'has_more': hasMore,
-  };
+        'object': object,
+        'data': data.map((item) => item.toJson()).toList(),
+        if (firstId case final value?) 'first_id': value,
+        if (lastId case final value?) 'last_id': value,
+        'has_more': hasMore,
+      };
 }

@@ -8,26 +8,34 @@ part of 'audit_logs.dart';
 class AuditLogActorUser implements SdkJsonModel {
   /// The user id.
   final String? id;
+
   /// The user email.
   final String? email;
 
   const AuditLogActorUser({this.id, this.email});
 
-  AuditLogActorUser Function({String? id, String? email}) get copyWith => _copyWith;
+  AuditLogActorUser Function({String? id, String? email}) get copyWith =>
+      _copyWith;
 
-  AuditLogActorUser _copyWith({Object? id = sdkOmittedValue, Object? email = sdkOmittedValue}) => AuditLogActorUser(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
-  );
+  AuditLogActorUser _copyWith(
+          {Object? id = sdkOmittedValue, Object? email = sdkOmittedValue}) =>
+      AuditLogActorUser(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        email:
+            identical(email, sdkOmittedValue) ? this.email : email as String?,
+      );
 
-  factory AuditLogActorUser.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AuditLogActorUser(
-    id: json['id'] as String?,
-    email: json['email'] as String?,
-  ), json);
+  factory AuditLogActorUser.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AuditLogActorUser(
+            id: json['id'] as String?,
+            email: json['email'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (email case final value?) 'email': value,
-  };
+        if (id case final value?) 'id': value,
+        if (email case final value?) 'email': value,
+      };
 }

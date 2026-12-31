@@ -14,16 +14,20 @@ class ResponseConversation implements SdkJsonModel {
 
   ResponseConversation Function({String id}) get copyWith => _copyWith;
 
-  ResponseConversation _copyWith({Object? id = sdkOmittedValue}) => ResponseConversation(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-  );
+  ResponseConversation _copyWith({Object? id = sdkOmittedValue}) =>
+      ResponseConversation(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+      );
 
-  factory ResponseConversation.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ResponseConversation(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-  ), json);
+  factory ResponseConversation.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseConversation(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-  };
+        'id': id,
+      };
 }

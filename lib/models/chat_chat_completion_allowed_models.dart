@@ -11,6 +11,7 @@ class ChatCompletionAllowedTools implements SdkJsonModel {
   /// message.
   /// `required` requires the model to call one or more of the allowed tools.
   final ChatCompletionAllowedToolsMode mode;
+
   /// A list of tool definitions that the model should be allowed to call.
   /// For the Chat Completions API, the list of tool definitions might look like:
   /// ```json
@@ -31,39 +32,53 @@ class ChatCompletionAllowedTools implements SdkJsonModel {
   ChatCompletionAllowedTools _copyWith({
     Object? mode = sdkOmittedValue,
     Object? tools = sdkOmittedValue,
-  }) => ChatCompletionAllowedTools(
-    mode: identical(mode, sdkOmittedValue) ? this.mode : mode as ChatCompletionAllowedToolsMode,
-    tools: identical(tools, sdkOmittedValue) ? this.tools : tools as List<Map<String, Object?>>,
-  );
+  }) =>
+      ChatCompletionAllowedTools(
+        mode: identical(mode, sdkOmittedValue)
+            ? this.mode
+            : mode as ChatCompletionAllowedToolsMode,
+        tools: identical(tools, sdkOmittedValue)
+            ? this.tools
+            : tools as List<Map<String, Object?>>,
+      );
 
-  factory ChatCompletionAllowedTools.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ChatCompletionAllowedTools(
-    mode: sdkRequired<ChatCompletionAllowedToolsMode>(
-      json['mode'] != null ? ChatCompletionAllowedToolsMode.fromJson(json['mode'] as String) : null,
-      'mode',
-    ),
-    tools: sdkRequired<List<Map<String, Object?>>>(
-      (json['tools'] as List?)?.map(
-        (e) => Map<String, dynamic>.from(e as Map).map((key, value) => MapEntry(key, value))
-      ).toList(),
-      'tools',
-    ),
-  ), json);
+  factory ChatCompletionAllowedTools.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ChatCompletionAllowedTools(
+            mode: sdkRequired<ChatCompletionAllowedToolsMode>(
+              json['mode'] != null
+                  ? ChatCompletionAllowedToolsMode.fromJson(
+                      json['mode'] as String)
+                  : null,
+              'mode',
+            ),
+            tools: sdkRequired<List<Map<String, Object?>>>(
+              (json['tools'] as List?)
+                  ?.map((e) => Map<String, dynamic>.from(e as Map)
+                      .map((key, value) => MapEntry(key, value)))
+                  .toList(),
+              'tools',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'mode': mode.toJson(),
-    'tools': tools,
-  };
+        'mode': mode.toJson(),
+        'tools': tools,
+      };
 }
 
 /// Constrains the tools available to the model to a pre-defined set.
 class ChatCompletionAllowedToolsChoice implements SdkJsonModel {
   /// Allowed tool configuration type. Always `allowed_tools`.
   final ChatCompletionAllowedToolsChoiceType type;
+
   /// Constrains the tools available to the model to a pre-defined set.
   final ChatCompletionAllowedTools allowedTools;
 
-  const ChatCompletionAllowedToolsChoice({required this.type, required this.allowedTools});
+  const ChatCompletionAllowedToolsChoice(
+      {required this.type, required this.allowedTools});
 
   ChatCompletionAllowedToolsChoice Function({
     ChatCompletionAllowedToolsChoiceType type,
@@ -73,31 +88,43 @@ class ChatCompletionAllowedToolsChoice implements SdkJsonModel {
   ChatCompletionAllowedToolsChoice _copyWith({
     Object? type = sdkOmittedValue,
     Object? allowedTools = sdkOmittedValue,
-  }) => ChatCompletionAllowedToolsChoice(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ChatCompletionAllowedToolsChoiceType,
-    allowedTools: identical(
-      allowedTools,
-      sdkOmittedValue,
-    ) ? this.allowedTools : allowedTools as ChatCompletionAllowedTools,
-  );
+  }) =>
+      ChatCompletionAllowedToolsChoice(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ChatCompletionAllowedToolsChoiceType,
+        allowedTools: identical(
+          allowedTools,
+          sdkOmittedValue,
+        )
+            ? this.allowedTools
+            : allowedTools as ChatCompletionAllowedTools,
+      );
 
-  factory ChatCompletionAllowedToolsChoice.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ChatCompletionAllowedToolsChoice(
-    type: sdkRequired<ChatCompletionAllowedToolsChoiceType>(
-      json['type'] != null ? ChatCompletionAllowedToolsChoiceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    allowedTools: sdkRequired<ChatCompletionAllowedTools>(
-      json['allowed_tools'] != null ? ChatCompletionAllowedTools.fromJson(
-        json['allowed_tools'] as Map<String, dynamic>
-      ) : null,
-      'allowed_tools',
-    ),
-  ), json);
+  factory ChatCompletionAllowedToolsChoice.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ChatCompletionAllowedToolsChoice(
+            type: sdkRequired<ChatCompletionAllowedToolsChoiceType>(
+              json['type'] != null
+                  ? ChatCompletionAllowedToolsChoiceType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            allowedTools: sdkRequired<ChatCompletionAllowedTools>(
+              json['allowed_tools'] != null
+                  ? ChatCompletionAllowedTools.fromJson(
+                      json['allowed_tools'] as Map<String, dynamic>)
+                  : null,
+              'allowed_tools',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'allowed_tools': allowedTools.toJson(),
-  };
+        'type': type.toJson(),
+        'allowed_tools': allowedTools.toJson(),
+      };
 }

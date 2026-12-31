@@ -9,13 +9,17 @@ part of 'responses_beta_web.dart';
 class BetaWebSearchPreviewTool implements SdkJsonModel {
   /// The type of the web search tool. One of `web_search_preview` or `web_search_preview_2025_03_11`.
   final BetaWebSearchPreviewToolType type;
+
   /// Optional API value serialized in the `user_location` wire field.
   final BetaApproximateLocation? userLocation;
+
   /// High level guidance for the amount of context window space to use for the search. One of `low`, `medium`, or
   /// `high`. `medium` is the default.
   final BetaSearchContextSize? searchContextSize;
+
   /// Optional array value serialized in the `search_content_types` wire field.
   final List<BetaSearchContentType>? searchContentTypes;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -39,45 +43,64 @@ class BetaWebSearchPreviewTool implements SdkJsonModel {
     Object? userLocation = sdkOmittedValue,
     Object? searchContextSize = sdkOmittedValue,
     Object? searchContentTypes = sdkOmittedValue,
-  }) => BetaWebSearchPreviewTool(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaWebSearchPreviewToolType,
-    userLocation: identical(
-      userLocation,
-      sdkOmittedValue,
-    ) ? this.userLocation : userLocation as BetaApproximateLocation?,
-    searchContextSize: identical(
-      searchContextSize,
-      sdkOmittedValue,
-    ) ? this.searchContextSize : searchContextSize as BetaSearchContextSize?,
-    searchContentTypes: identical(
-      searchContentTypes,
-      sdkOmittedValue,
-    ) ? this.searchContentTypes : searchContentTypes as List<BetaSearchContentType>?,
-    clear: clear,
-  );
+  }) =>
+      BetaWebSearchPreviewTool(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaWebSearchPreviewToolType,
+        userLocation: identical(
+          userLocation,
+          sdkOmittedValue,
+        )
+            ? this.userLocation
+            : userLocation as BetaApproximateLocation?,
+        searchContextSize: identical(
+          searchContextSize,
+          sdkOmittedValue,
+        )
+            ? this.searchContextSize
+            : searchContextSize as BetaSearchContextSize?,
+        searchContentTypes: identical(
+          searchContentTypes,
+          sdkOmittedValue,
+        )
+            ? this.searchContentTypes
+            : searchContentTypes as List<BetaSearchContentType>?,
+        clear: clear,
+      );
 
-  factory BetaWebSearchPreviewTool.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaWebSearchPreviewTool(
-    type: sdkRequired<BetaWebSearchPreviewToolType>(
-      json['type'] != null ? BetaWebSearchPreviewToolType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    userLocation: json['user_location'] != null ? BetaApproximateLocation.fromJson(
-      json['user_location'] as Map<String, dynamic>
-    ) : null,
-    searchContextSize: json['search_context_size'] != null
-      ? BetaSearchContextSize.fromJson(json['search_context_size'] as String)
-      : null,
-    searchContentTypes: (json['search_content_types'] as List?)?.map(
-      (e) => BetaSearchContentType.fromJson(e as String)
-    ).toList(),
-  ), json);
+  factory BetaWebSearchPreviewTool.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaWebSearchPreviewTool(
+            type: sdkRequired<BetaWebSearchPreviewToolType>(
+              json['type'] != null
+                  ? BetaWebSearchPreviewToolType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            userLocation: json['user_location'] != null
+                ? BetaApproximateLocation.fromJson(
+                    json['user_location'] as Map<String, dynamic>)
+                : null,
+            searchContextSize: json['search_context_size'] != null
+                ? BetaSearchContextSize.fromJson(
+                    json['search_context_size'] as String)
+                : null,
+            searchContentTypes: (json['search_content_types'] as List?)
+                ?.map((e) => BetaSearchContentType.fromJson(e as String))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'user_location'}),
-    'type': type.toJson(),
-    if (userLocation case final value?) 'user_location': value.toJson(),
-    if (searchContextSize case final value?) 'search_context_size': value.toJson(),
-    if (searchContentTypes case final value?) 'search_content_types': value.map((item) => item.toJson()).toList(),
-  };
+        ...sdkClearedFields(clear, const {'user_location'}),
+        'type': type.toJson(),
+        if (userLocation case final value?) 'user_location': value.toJson(),
+        if (searchContextSize case final value?)
+          'search_context_size': value.toJson(),
+        if (searchContentTypes case final value?)
+          'search_content_types': value.map((item) => item.toJson()).toList(),
+      };
 }

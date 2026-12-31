@@ -5,22 +5,25 @@ part of 'project_group_role_assignments.dart';
 
 // project_group_role_assignments domain models
 final class ListProjectGroupRoleAssignmentsOrder {
-
   final String value;
 
   const ListProjectGroupRoleAssignmentsOrder._(this.value);
 
-  factory ListProjectGroupRoleAssignmentsOrder.fromJson(String value) => ListProjectGroupRoleAssignmentsOrder._(value);
+  factory ListProjectGroupRoleAssignmentsOrder.fromJson(String value) =>
+      ListProjectGroupRoleAssignmentsOrder._(value);
 
   static const asc = ListProjectGroupRoleAssignmentsOrder._('asc');
   static const desc = ListProjectGroupRoleAssignmentsOrder._('desc');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ListProjectGroupRoleAssignmentsOrder && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ListProjectGroupRoleAssignmentsOrder && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

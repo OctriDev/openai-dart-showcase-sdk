@@ -8,29 +8,40 @@ part of 'items.dart';
 class UrlAnnotationSource implements SdkJsonModel {
   /// Type discriminator that is always `url`.
   final UrlAnnotationSourceType type;
+
   /// URL referenced by the annotation.
   final String url;
 
   const UrlAnnotationSource({required this.type, required this.url});
 
-  UrlAnnotationSource Function({UrlAnnotationSourceType type, String url}) get copyWith => _copyWith;
+  UrlAnnotationSource Function({UrlAnnotationSourceType type, String url})
+      get copyWith => _copyWith;
 
-  UrlAnnotationSource _copyWith({Object? type = sdkOmittedValue, Object? url = sdkOmittedValue}) => UrlAnnotationSource(
-    type: identical(type, sdkOmittedValue) ? this.type : type as UrlAnnotationSourceType,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-  );
+  UrlAnnotationSource _copyWith(
+          {Object? type = sdkOmittedValue, Object? url = sdkOmittedValue}) =>
+      UrlAnnotationSource(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as UrlAnnotationSourceType,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+      );
 
-  factory UrlAnnotationSource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(UrlAnnotationSource(
-    type: sdkRequired<UrlAnnotationSourceType>(
-      json['type'] != null ? UrlAnnotationSourceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+  factory UrlAnnotationSource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UrlAnnotationSource(
+            type: sdkRequired<UrlAnnotationSourceType>(
+              json['type'] != null
+                  ? UrlAnnotationSourceType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'url': url,
-  };
+        'type': type.toJson(),
+        'url': url,
+      };
 }

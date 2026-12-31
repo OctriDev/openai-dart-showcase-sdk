@@ -12,18 +12,26 @@ class LiveSidebandConnectParams implements SdkJsonModel {
 
   const LiveSidebandConnectParams({this.gracefulClose});
 
-  LiveSidebandConnectParams Function({bool? gracefulClose}) get copyWith => _copyWith;
+  LiveSidebandConnectParams Function({bool? gracefulClose}) get copyWith =>
+      _copyWith;
 
-  LiveSidebandConnectParams _copyWith({Object? gracefulClose = sdkOmittedValue}) => LiveSidebandConnectParams(
-    gracefulClose: identical(gracefulClose, sdkOmittedValue) ? this.gracefulClose : gracefulClose as bool?,
-  );
+  LiveSidebandConnectParams _copyWith(
+          {Object? gracefulClose = sdkOmittedValue}) =>
+      LiveSidebandConnectParams(
+        gracefulClose: identical(gracefulClose, sdkOmittedValue)
+            ? this.gracefulClose
+            : gracefulClose as bool?,
+      );
 
-  factory LiveSidebandConnectParams.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveSidebandConnectParams(
-    gracefulClose: json['graceful_close'] as bool?,
-  ), json);
+  factory LiveSidebandConnectParams.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveSidebandConnectParams(
+            gracefulClose: json['graceful_close'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (gracefulClose case final value?) 'graceful_close': value,
-  };
+        if (gracefulClose case final value?) 'graceful_close': value,
+      };
 }

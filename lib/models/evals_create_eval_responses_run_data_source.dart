@@ -8,7 +8,8 @@ part of 'evals_create.dart';
 /// text or structured JSON data. Learn more:
 /// - [Text inputs and outputs](https://developers.openai.com/api/docs/guides/text)
 /// - [Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs)
-class CreateEvalResponsesRunDataSourceSamplingParamsText implements SdkJsonModel {
+class CreateEvalResponsesRunDataSourceSamplingParamsText
+    implements SdkJsonModel {
   /// An object specifying the format that the model must output.
   /// Configuring `{ "type": "json_schema" }` enables Structured Outputs,
   /// which ensures the model will match your supplied JSON schema. Learn more in the
@@ -23,38 +24,49 @@ class CreateEvalResponsesRunDataSourceSamplingParamsText implements SdkJsonModel
   const CreateEvalResponsesRunDataSourceSamplingParamsText({this.format});
 
   CreateEvalResponsesRunDataSourceSamplingParamsText Function(
-    {TextResponseFormatConfiguration? format}
-  ) get copyWith => _copyWith;
+      {TextResponseFormatConfiguration? format}) get copyWith => _copyWith;
 
   CreateEvalResponsesRunDataSourceSamplingParamsText _copyWith(
-    {Object? format = sdkOmittedValue}
-  ) => CreateEvalResponsesRunDataSourceSamplingParamsText(
-    format: identical(format, sdkOmittedValue) ? this.format : format as TextResponseFormatConfiguration?,
-  );
+          {Object? format = sdkOmittedValue}) =>
+      CreateEvalResponsesRunDataSourceSamplingParamsText(
+        format: identical(format, sdkOmittedValue)
+            ? this.format
+            : format as TextResponseFormatConfiguration?,
+      );
 
-  factory CreateEvalResponsesRunDataSourceSamplingParamsText.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateEvalResponsesRunDataSourceSamplingParamsText(
-    format: json['format'] != null ? TextResponseFormatConfiguration.fromJson(json['format']) : null,
-  ), json);
+  factory CreateEvalResponsesRunDataSourceSamplingParamsText.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateEvalResponsesRunDataSourceSamplingParamsText(
+            format: json['format'] != null
+                ? TextResponseFormatConfiguration.fromJson(json['format'])
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (format case final value?) 'format': value.toJson(),
-  };
+        if (format case final value?) 'format': value.toJson(),
+      };
 }
 
 /// Optional object value serialized in the `sampling_params` wire field.
 class CreateEvalResponsesRunDataSourceSamplingParams implements SdkJsonModel {
   /// Optional API value serialized in the `reasoning_effort` wire field.
   final ReasoningEffort? reasoningEffort;
+
   /// A higher temperature increases randomness in the outputs.
   final double? temperature;
+
   /// The maximum number of tokens in the generated output.
   final int? maxCompletionTokens;
+
   /// An alternative to temperature for nucleus sampling; 1.0 includes all tokens.
   final double? topP;
+
   /// A seed value to initialize the randomness, during sampling.
   final int? seed;
+
   /// An array of tools the model may call while generating a response. You
   /// can specify which tool to use by setting the `tool_choice` parameter.
   /// The two categories of tools you can provide the model are:
@@ -66,11 +78,13 @@ class CreateEvalResponsesRunDataSourceSamplingParams implements SdkJsonModel {
   ///   enabling the model to call your own code. Learn more about
   ///   [function calling](https://developers.openai.com/api/docs/guides/function-calling).
   final List<Tool>? tools;
+
   /// Configuration options for a text response from the model. Can be plain
   /// text or structured JSON data. Learn more:
   /// - [Text inputs and outputs](https://developers.openai.com/api/docs/guides/text)
   /// - [Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs)
   final CreateEvalResponsesRunDataSourceSamplingParamsText? text;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -103,61 +117,87 @@ class CreateEvalResponsesRunDataSourceSamplingParams implements SdkJsonModel {
     Object? seed = sdkOmittedValue,
     Object? tools = sdkOmittedValue,
     Object? text = sdkOmittedValue,
-  }) => CreateEvalResponsesRunDataSourceSamplingParams(
-    reasoningEffort: identical(
-      reasoningEffort,
-      sdkOmittedValue,
-    ) ? this.reasoningEffort : reasoningEffort as ReasoningEffort?,
-    temperature: identical(temperature, sdkOmittedValue) ? this.temperature : temperature as double?,
-    maxCompletionTokens: identical(
-      maxCompletionTokens,
-      sdkOmittedValue,
-    ) ? this.maxCompletionTokens : maxCompletionTokens as int?,
-    topP: identical(topP, sdkOmittedValue) ? this.topP : topP as double?,
-    seed: identical(seed, sdkOmittedValue) ? this.seed : seed as int?,
-    tools: identical(tools, sdkOmittedValue) ? this.tools : tools as List<Tool>?,
-    text: identical(text, sdkOmittedValue) ? this.text : text as CreateEvalResponsesRunDataSourceSamplingParamsText?,
-    clear: clear,
-  );
+  }) =>
+      CreateEvalResponsesRunDataSourceSamplingParams(
+        reasoningEffort: identical(
+          reasoningEffort,
+          sdkOmittedValue,
+        )
+            ? this.reasoningEffort
+            : reasoningEffort as ReasoningEffort?,
+        temperature: identical(temperature, sdkOmittedValue)
+            ? this.temperature
+            : temperature as double?,
+        maxCompletionTokens: identical(
+          maxCompletionTokens,
+          sdkOmittedValue,
+        )
+            ? this.maxCompletionTokens
+            : maxCompletionTokens as int?,
+        topP: identical(topP, sdkOmittedValue) ? this.topP : topP as double?,
+        seed: identical(seed, sdkOmittedValue) ? this.seed : seed as int?,
+        tools: identical(tools, sdkOmittedValue)
+            ? this.tools
+            : tools as List<Tool>?,
+        text: identical(text, sdkOmittedValue)
+            ? this.text
+            : text as CreateEvalResponsesRunDataSourceSamplingParamsText?,
+        clear: clear,
+      );
 
-  factory CreateEvalResponsesRunDataSourceSamplingParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateEvalResponsesRunDataSourceSamplingParams(
-    reasoningEffort: json['reasoning_effort'] != null ? ReasoningEffort.fromJson(json['reasoning_effort']) : null,
-    temperature: (json['temperature'] as num?)?.toDouble(),
-    maxCompletionTokens: (json['max_completion_tokens'] as num?)?.toInt(),
-    topP: (json['top_p'] as num?)?.toDouble(),
-    seed: (json['seed'] as num?)?.toInt(),
-    tools: (json['tools'] as List?)?.map((e) => Tool.fromJson(e)).toList(),
-    text: json['text'] != null
-      ? CreateEvalResponsesRunDataSourceSamplingParamsText.fromJson(json['text'] as Map<String, dynamic>)
-      : null,
-  ), json);
+  factory CreateEvalResponsesRunDataSourceSamplingParams.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateEvalResponsesRunDataSourceSamplingParams(
+            reasoningEffort: json['reasoning_effort'] != null
+                ? ReasoningEffort.fromJson(json['reasoning_effort'])
+                : null,
+            temperature: (json['temperature'] as num?)?.toDouble(),
+            maxCompletionTokens:
+                (json['max_completion_tokens'] as num?)?.toInt(),
+            topP: (json['top_p'] as num?)?.toDouble(),
+            seed: (json['seed'] as num?)?.toInt(),
+            tools:
+                (json['tools'] as List?)?.map((e) => Tool.fromJson(e)).toList(),
+            text: json['text'] != null
+                ? CreateEvalResponsesRunDataSourceSamplingParamsText.fromJson(
+                    json['text'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'reasoning_effort'}),
-    if (reasoningEffort case final value?) 'reasoning_effort': value.toJson(),
-    if (temperature case final value?) 'temperature': value,
-    if (maxCompletionTokens case final value?) 'max_completion_tokens': value,
-    if (topP case final value?) 'top_p': value,
-    if (seed case final value?) 'seed': value,
-    if (tools case final value?) 'tools': value.map((item) => item.toJson()).toList(),
-    if (text case final value?) 'text': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'reasoning_effort'}),
+        if (reasoningEffort case final value?)
+          'reasoning_effort': value.toJson(),
+        if (temperature case final value?) 'temperature': value,
+        if (maxCompletionTokens case final value?)
+          'max_completion_tokens': value,
+        if (topP case final value?) 'top_p': value,
+        if (seed case final value?) 'seed': value,
+        if (tools case final value?)
+          'tools': value.map((item) => item.toJson()).toList(),
+        if (text case final value?) 'text': value.toJson(),
+      };
 }
 
 /// A ResponsesRunDataSource object describing a model sampling configuration.
 class CreateEvalResponsesRunDataSource implements SdkJsonModel {
   /// The type of run data source. Always `responses`.
   final CreateEvalResponsesRunDataSourceType type;
+
   /// Used when sampling from a model. Dictates the structure of the messages passed into the model. Can either be a
   /// reference to a prebuilt trajectory (ie, `item.input_trajectory`), or a template with variable references to the
   /// `item` namespace.
   final CreateEvalResponsesRunDataSourceInputMessages? inputMessages;
+
   /// Optional object value serialized in the `sampling_params` wire field.
   final CreateEvalResponsesRunDataSourceSamplingParams? samplingParams;
+
   /// The name of the model to use for generating completions (e.g. "o3-mini").
   final String? model;
+
   /// Determines what populates the `item` namespace in this run's data source.
   final CreateEvalResponsesRunDataSourceSource source;
 
@@ -183,45 +223,66 @@ class CreateEvalResponsesRunDataSource implements SdkJsonModel {
     Object? samplingParams = sdkOmittedValue,
     Object? model = sdkOmittedValue,
     Object? source = sdkOmittedValue,
-  }) => CreateEvalResponsesRunDataSource(
-    type: identical(type, sdkOmittedValue) ? this.type : type as CreateEvalResponsesRunDataSourceType,
-    inputMessages: identical(
-      inputMessages,
-      sdkOmittedValue,
-    ) ? this.inputMessages : inputMessages as CreateEvalResponsesRunDataSourceInputMessages?,
-    samplingParams: identical(
-      samplingParams,
-      sdkOmittedValue,
-    ) ? this.samplingParams : samplingParams as CreateEvalResponsesRunDataSourceSamplingParams?,
-    model: identical(model, sdkOmittedValue) ? this.model : model as String?,
-    source: identical(source, sdkOmittedValue) ? this.source : source as CreateEvalResponsesRunDataSourceSource,
-  );
+  }) =>
+      CreateEvalResponsesRunDataSource(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as CreateEvalResponsesRunDataSourceType,
+        inputMessages: identical(
+          inputMessages,
+          sdkOmittedValue,
+        )
+            ? this.inputMessages
+            : inputMessages as CreateEvalResponsesRunDataSourceInputMessages?,
+        samplingParams: identical(
+          samplingParams,
+          sdkOmittedValue,
+        )
+            ? this.samplingParams
+            : samplingParams as CreateEvalResponsesRunDataSourceSamplingParams?,
+        model:
+            identical(model, sdkOmittedValue) ? this.model : model as String?,
+        source: identical(source, sdkOmittedValue)
+            ? this.source
+            : source as CreateEvalResponsesRunDataSourceSource,
+      );
 
-  factory CreateEvalResponsesRunDataSource.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateEvalResponsesRunDataSource(
-    type: sdkRequired<CreateEvalResponsesRunDataSourceType>(
-      json['type'] != null ? CreateEvalResponsesRunDataSourceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    inputMessages: json['input_messages'] != null
-      ? CreateEvalResponsesRunDataSourceInputMessages.fromJson(json['input_messages'])
-      : null,
-    samplingParams: json['sampling_params'] != null ? CreateEvalResponsesRunDataSourceSamplingParams.fromJson(
-      json['sampling_params'] as Map<String, dynamic>
-    ) : null,
-    model: json['model'] as String?,
-    source: sdkRequired<CreateEvalResponsesRunDataSourceSource>(
-      json['source'] != null ? CreateEvalResponsesRunDataSourceSource.fromJson(json['source']) : null,
-      'source',
-    ),
-  ), json);
+  factory CreateEvalResponsesRunDataSource.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateEvalResponsesRunDataSource(
+            type: sdkRequired<CreateEvalResponsesRunDataSourceType>(
+              json['type'] != null
+                  ? CreateEvalResponsesRunDataSourceType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            inputMessages: json['input_messages'] != null
+                ? CreateEvalResponsesRunDataSourceInputMessages.fromJson(
+                    json['input_messages'])
+                : null,
+            samplingParams: json['sampling_params'] != null
+                ? CreateEvalResponsesRunDataSourceSamplingParams.fromJson(
+                    json['sampling_params'] as Map<String, dynamic>)
+                : null,
+            model: json['model'] as String?,
+            source: sdkRequired<CreateEvalResponsesRunDataSourceSource>(
+              json['source'] != null
+                  ? CreateEvalResponsesRunDataSourceSource.fromJson(
+                      json['source'])
+                  : null,
+              'source',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (inputMessages case final value?) 'input_messages': value.toJson(),
-    if (samplingParams case final value?) 'sampling_params': value.toJson(),
-    if (model case final value?) 'model': value,
-    'source': source.toJson(),
-  };
+        'type': type.toJson(),
+        if (inputMessages case final value?) 'input_messages': value.toJson(),
+        if (samplingParams case final value?) 'sampling_params': value.toJson(),
+        if (model case final value?) 'model': value,
+        'source': source.toJson(),
+      };
 }

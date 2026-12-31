@@ -20,28 +20,30 @@ import '../types.dart';
 ///   after=obj_foo in order to fetch the next page of the list.
 /// [order] Sort order by the `created_at` timestamp of the objects. `asc` for
 ///   ascending order and `desc` for descending order.
-Future<ListCertificatesResponse>
-    listCertificatesForOrganization(ClientConfig config,
-        {int? limit,
-        String? after,
-        ListCertificatesForOrganizationOrder? order,
-        RequestOptions? requestOptions}) async {
+Future<ListCertificatesResponse> listCertificatesForOrganization(
+    ClientConfig config,
+    {int? limit,
+    String? after,
+    ListCertificatesForOrganizationOrder? order,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<ListCertificatesResponse>(
           'GET', '/organization/certificates',
           config: config,
           query: {'limit': limit, 'after': after, 'order': order},
           operationId: 'listCertificatesForOrganization',
-          fromJsonRaw: (value) => ListCertificatesResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListCertificatesResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Lists certificates uploaded for the organization. Use `after` to continue from a certificate ID, and set `order` to
 /// sort by creation time. The response includes pagination metadata and whether more certificates are available.
@@ -57,27 +59,29 @@ Future<ListCertificatesResponse>
 /// [order] Sort order by the `created_at` timestamp of the objects. `asc` for
 ///   ascending order and `desc` for descending order.
 Stream<OrganizationCertificate> listCertificatesForOrganizationPaginated(
-  ClientConfig config,
-  {int? limit, String? after, ListCertificatesForOrganizationOrder? order, RequestOptions? requestOptions}
-) async* {
-  await for (
-    final sdkPage in listCertificatesForOrganizationPages(
-      config,
-      limit: limit,
-      after: after,
-      order: order,
-      requestOptions: requestOptions,
-    )
-  ) {
+    ClientConfig config,
+    {int? limit,
+    String? after,
+    ListCertificatesForOrganizationOrder? order,
+    RequestOptions? requestOptions}) async* {
+  await for (final sdkPage in listCertificatesForOrganizationPages(
+    config,
+    limit: limit,
+    after: after,
+    order: order,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listCertificatesForOrganizationPaginated], each with the answer it came in.
-Stream<SdkPage<ListCertificatesResponse, OrganizationCertificate>> listCertificatesForOrganizationPages(
-  ClientConfig config,
-  {int? limit, String? after, ListCertificatesForOrganizationOrder? order, RequestOptions? requestOptions}
-) async* {
+Stream<SdkPage<ListCertificatesResponse, OrganizationCertificate>>
+    listCertificatesForOrganizationPages(ClientConfig config,
+        {int? limit,
+        String? after,
+        ListCertificatesForOrganizationOrder? order,
+        RequestOptions? requestOptions}) async* {
   var sdkCursor = after;
   while (true) {
     final sdkPage = await listCertificatesForOrganization(
@@ -97,7 +101,6 @@ Stream<SdkPage<ListCertificatesResponse, OrganizationCertificate>> listCertifica
   }
 }
 
-
 /// Upload a certificate to the organization. This does **not** automatically activate the certificate. Organizations
 /// can upload up to 50 certificates.
 ///
@@ -111,16 +114,19 @@ Future<Certificate> uploadCertificate(ClientConfig config,
           config: config,
           body: {'certificate': certificate, 'name': SdkUtils.optional(name)},
           operationId: 'uploadCertificate',
-          fromJsonRaw: (value) => Certificate.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Certificate.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Activates certificates at the organization level. Provide the certificate IDs in `certificate_ids`; the operation
 /// activates them atomically and idempotently. You can activate up to 10 certificates in a single request.
@@ -141,18 +147,24 @@ Future<OrganizationCertificateActivationResponse>
           config: config,
           body: {'certificate_ids': certificateIds},
           operationId: 'activateCertificatesForOrganization',
-          fromJsonRaw: (value) => OrganizationCertificateActivationResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              OrganizationCertificateActivationResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Deactivates organization-level certificates in a single request. Supply between 1 and 10 certificate IDs; the
 /// operation is atomic and idempotent.
@@ -173,18 +185,24 @@ Future<OrganizationCertificateDeactivationResponse>
           config: config,
           body: {'certificate_ids': certificateIds},
           operationId: 'deactivateCertificatesForOrganization',
-          fromJsonRaw: (value) => OrganizationCertificateDeactivationResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              OrganizationCertificateDeactivationResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Get a certificate that has been uploaded to the organization. You can get a certificate regardless of whether it is
 /// active or not.
@@ -197,23 +215,28 @@ Future<Certificate> getCertificate(ClientConfig config,
     {required String certificateId,
     List<GetCertificateInclude>? include,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Certificate>('GET',
+  return (await sdkRequest<Certificate>(
+          'GET',
           '/organization/certificates'
-'/${SdkUtils.pathSegment('certificate_id', certificateId)}',
+              '/${SdkUtils.pathSegment('certificate_id', certificateId)}',
           config: config,
           query: {'include': include},
           operationId: 'getCertificate',
-          fromJsonRaw: (value) => Certificate.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Certificate.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Modify a certificate. Note that only the name can be modified.
 ///
@@ -223,46 +246,54 @@ Future<Certificate> modifyCertificate(ClientConfig config,
     {required String certificateId,
     String? name,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Certificate>('POST',
+  return (await sdkRequest<Certificate>(
+          'POST',
           '/organization/certificates'
-'/${SdkUtils.pathSegment('certificate_id', certificateId)}',
+              '/${SdkUtils.pathSegment('certificate_id', certificateId)}',
           config: config,
           body: {'name': SdkUtils.optional(name)},
           operationId: 'modifyCertificate',
-          fromJsonRaw: (value) => Certificate.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Certificate.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Delete a certificate from the organization. The certificate must be inactive for the organization and all projects.
 ///
 /// [certificateId] Unique ID of the certificate to delete.
 Future<DeleteCertificateResponse> deleteCertificate(ClientConfig config,
     {required String certificateId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<DeleteCertificateResponse>('DELETE',
+  return (await sdkRequest<DeleteCertificateResponse>(
+          'DELETE',
           '/organization/certificates'
-'/${SdkUtils.pathSegment('certificate_id', certificateId)}',
+              '/${SdkUtils.pathSegment('certificate_id', certificateId)}',
           config: config,
           operationId: 'deleteCertificate',
-          fromJsonRaw: (value) => DeleteCertificateResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DeleteCertificateResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '403': (value) =>
+            PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Lists certificates configured for a project. Use `after` to continue from a certificate ID in a previous response,
 /// and set `limit` and `order` to control the page size and sort direction.
@@ -278,30 +309,33 @@ Future<DeleteCertificateResponse> deleteCertificate(ClientConfig config,
 ///   after=obj_foo in order to fetch the next page of the list.
 /// [order] Sort order by the `created_at` timestamp of the objects. `asc` for
 ///   ascending order and `desc` for descending order.
-Future<ListProjectCertificatesResponse>
-    listCertificatesForProject(ClientConfig config,
-        {required String projectId,
-        int? limit,
-        String? after,
-        ListCertificatesForProjectOrder? order,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ListProjectCertificatesResponse>('GET',
+Future<ListProjectCertificatesResponse> listCertificatesForProject(
+    ClientConfig config,
+    {required String projectId,
+    int? limit,
+    String? after,
+    ListCertificatesForProjectOrder? order,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ListProjectCertificatesResponse>(
+          'GET',
           '/organization/projects'
-'/${SdkUtils.pathSegment('project_id', projectId)}/certificates',
+              '/${SdkUtils.pathSegment('project_id', projectId)}/certificates',
           config: config,
           query: {'limit': limit, 'after': after, 'order': order},
           operationId: 'listCertificatesForProject',
-          fromJsonRaw: (value) => ListProjectCertificatesResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListProjectCertificatesResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Lists certificates configured for a project. Use `after` to continue from a certificate ID in a previous response,
 /// and set `limit` and `order` to control the page size and sort direction.
@@ -318,40 +352,35 @@ Future<ListProjectCertificatesResponse>
 /// [order] Sort order by the `created_at` timestamp of the objects. `asc` for
 ///   ascending order and `desc` for descending order.
 Stream<OrganizationProjectCertificate> listCertificatesForProjectPaginated(
-  ClientConfig config,
-  {
-    required String projectId,
-    int? limit,
-    String? after,
-    ListCertificatesForProjectOrder? order,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in listCertificatesForProjectPages(
-      config,
-      projectId: projectId,
-      limit: limit,
-      after: after,
-      order: order,
-      requestOptions: requestOptions,
-    )
-  ) {
+  ClientConfig config, {
+  required String projectId,
+  int? limit,
+  String? after,
+  ListCertificatesForProjectOrder? order,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in listCertificatesForProjectPages(
+    config,
+    projectId: projectId,
+    limit: limit,
+    after: after,
+    order: order,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listCertificatesForProjectPaginated], each with the answer it came in.
-Stream<SdkPage<ListProjectCertificatesResponse, OrganizationProjectCertificate>> listCertificatesForProjectPages(
-  ClientConfig config,
-  {
-    required String projectId,
-    int? limit,
-    String? after,
-    ListCertificatesForProjectOrder? order,
-    RequestOptions? requestOptions,
-  }
-) async* {
+Stream<SdkPage<ListProjectCertificatesResponse, OrganizationProjectCertificate>>
+    listCertificatesForProjectPages(
+  ClientConfig config, {
+  required String projectId,
+  int? limit,
+  String? after,
+  ListCertificatesForProjectOrder? order,
+  RequestOptions? requestOptions,
+}) async* {
   var sdkCursor = after;
   while (true) {
     final sdkPage = await listCertificatesForProject(
@@ -372,7 +401,6 @@ Stream<SdkPage<ListProjectCertificatesResponse, OrganizationProjectCertificate>>
   }
 }
 
-
 /// Activates certificates for a project. Supply between 1 and 10 certificate IDs; the operation is atomic and
 /// idempotent. The response contains the certificates with their updated activation state.
 ///
@@ -389,25 +417,32 @@ Future<OrganizationProjectCertificateActivationResponse>
         RequestOptions? requestOptions}) async {
   validateItems('certificate_ids', certificateIds, min: 1, max: 10);
 
-  return (await sdkRequest<OrganizationProjectCertificateActivationResponse>('POST',
+  return (await sdkRequest<OrganizationProjectCertificateActivationResponse>(
+          'POST',
           '/organization/projects'
-'/${SdkUtils.pathSegment('project_id', projectId)}/certificates'
-'/activate',
+              '/${SdkUtils.pathSegment('project_id', projectId)}/certificates'
+              '/activate',
           config: config,
           body: {'certificate_ids': certificateIds},
           operationId: 'activateCertificatesForProject',
-          fromJsonRaw: (value) => OrganizationProjectCertificateActivationResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              OrganizationProjectCertificateActivationResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Deactivates certificates for a project. Supply between 1 and 10 certificate IDs; the operation is atomic and
 /// idempotent. The response contains the certificates with their updated activation state.
@@ -425,21 +460,29 @@ Future<OrganizationProjectCertificateDeactivationResponse>
         RequestOptions? requestOptions}) async {
   validateItems('certificate_ids', certificateIds, min: 1, max: 10);
 
-  return (await sdkRequest<OrganizationProjectCertificateDeactivationResponse>('POST',
+  return (await sdkRequest<OrganizationProjectCertificateDeactivationResponse>(
+          'POST',
           '/organization/projects'
-'/${SdkUtils.pathSegment('project_id', projectId)}/certificates'
-'/deactivate',
+              '/${SdkUtils.pathSegment('project_id', projectId)}/certificates'
+              '/deactivate',
           config: config,
           body: {'certificate_ids': certificateIds},
           operationId: 'deactivateCertificatesForProject',
-          fromJsonRaw: (value) => OrganizationProjectCertificateDeactivationResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              OrganizationProjectCertificateDeactivationResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '403': (value) => PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                PermissionErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }

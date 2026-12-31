@@ -4,220 +4,276 @@
 part of 'responses_response_stream.dart';
 
 // responses_response_stream domain models
-final class ResponseStreamEventShellCallOutputContentDoneStreaming extends ResponseStreamEvent {
+final class ResponseStreamEventShellCallOutputContentDoneStreaming
+    extends ResponseStreamEvent {
   final ResponseShellCallOutputContentDoneStreamingEvent value;
   const ResponseStreamEventShellCallOutputContentDoneStreaming(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ResponseStreamEventInProgress extends ResponseStreamEvent {
   final ResponseInProgressEvent value;
   const ResponseStreamEventInProgress(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ResponseStreamEventFailed extends ResponseStreamEvent {
   final ResponseFailedEvent value;
   const ResponseStreamEventFailed(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ResponseStreamEventIncomplete extends ResponseStreamEvent {
   final ResponseIncompleteEvent value;
   const ResponseStreamEventIncomplete(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ResponseStreamEventOutputItemAdded extends ResponseStreamEvent {
   final ResponseOutputItemAddedEvent value;
   const ResponseStreamEventOutputItemAdded(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ResponseStreamEventOutputItemDone extends ResponseStreamEvent {
   final ResponseOutputItemDoneEvent value;
   const ResponseStreamEventOutputItemDone(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ResponseStreamEventReasoningSummaryPartAdded extends ResponseStreamEvent {
+final class ResponseStreamEventReasoningSummaryPartAdded
+    extends ResponseStreamEvent {
   final ResponseReasoningSummaryPartAddedEvent value;
   const ResponseStreamEventReasoningSummaryPartAdded(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ResponseStreamEventReasoningSummaryPartDone extends ResponseStreamEvent {
+final class ResponseStreamEventReasoningSummaryPartDone
+    extends ResponseStreamEvent {
   final ResponseReasoningSummaryPartDoneEvent value;
   const ResponseStreamEventReasoningSummaryPartDone(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ResponseStreamEventReasoningSummaryTextDelta extends ResponseStreamEvent {
+final class ResponseStreamEventReasoningSummaryTextDelta
+    extends ResponseStreamEvent {
   final ResponseReasoningSummaryTextDeltaEvent value;
   const ResponseStreamEventReasoningSummaryTextDelta(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ResponseStreamEventReasoningSummaryTextDone extends ResponseStreamEvent {
+final class ResponseStreamEventReasoningSummaryTextDone
+    extends ResponseStreamEvent {
   final ResponseReasoningSummaryTextDoneEvent value;
   const ResponseStreamEventReasoningSummaryTextDone(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ResponseStreamEventReasoningTextDelta extends ResponseStreamEvent {
   final ResponseReasoningTextDeltaEvent value;
   const ResponseStreamEventReasoningTextDelta(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ResponseStreamEventReasoningTextDone extends ResponseStreamEvent {
   final ResponseReasoningTextDoneEvent value;
   const ResponseStreamEventReasoningTextDone(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ResponseStreamEventRefusalDelta extends ResponseStreamEvent {
   final ResponseRefusalDeltaEvent value;
   const ResponseStreamEventRefusalDelta(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ResponseStreamEventRefusalDone extends ResponseStreamEvent {
   final ResponseRefusalDoneEvent value;
   const ResponseStreamEventRefusalDone(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ResponseStreamEventTextDelta extends ResponseStreamEvent {
   final ResponseTextDeltaEvent value;
   const ResponseStreamEventTextDelta(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ResponseStreamEventTextDone extends ResponseStreamEvent {
   final ResponseTextDoneEvent value;
   const ResponseStreamEventTextDone(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ResponseStreamEventWebSearchCallCompleted extends ResponseStreamEvent {
+final class ResponseStreamEventWebSearchCallCompleted
+    extends ResponseStreamEvent {
   final ResponseWebSearchCallCompletedEvent value;
   const ResponseStreamEventWebSearchCallCompleted(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ResponseStreamEventWebSearchCallInProgress extends ResponseStreamEvent {
+final class ResponseStreamEventWebSearchCallInProgress
+    extends ResponseStreamEvent {
   final ResponseWebSearchCallInProgressEvent value;
   const ResponseStreamEventWebSearchCallInProgress(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ResponseStreamEventWebSearchCallSearching extends ResponseStreamEvent {
+final class ResponseStreamEventWebSearchCallSearching
+    extends ResponseStreamEvent {
   final ResponseWebSearchCallSearchingEvent value;
   const ResponseStreamEventWebSearchCallSearching(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ResponseStreamEventImageGenCallCompleted extends ResponseStreamEvent {
+final class ResponseStreamEventImageGenCallCompleted
+    extends ResponseStreamEvent {
   final ResponseImageGenCallCompletedEvent value;
   const ResponseStreamEventImageGenCallCompleted(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ResponseStreamEventImageGenCallGenerating extends ResponseStreamEvent {
+final class ResponseStreamEventImageGenCallGenerating
+    extends ResponseStreamEvent {
   final ResponseImageGenCallGeneratingEvent value;
   const ResponseStreamEventImageGenCallGenerating(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ResponseStreamEventImageGenCallInProgress extends ResponseStreamEvent {
+final class ResponseStreamEventImageGenCallInProgress
+    extends ResponseStreamEvent {
   final ResponseImageGenCallInProgressEvent value;
   const ResponseStreamEventImageGenCallInProgress(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ResponseStreamEventImageGenCallPartialImage extends ResponseStreamEvent {
+final class ResponseStreamEventImageGenCallPartialImage
+    extends ResponseStreamEvent {
   final ResponseImageGenCallPartialImageEvent value;
   const ResponseStreamEventImageGenCallPartialImage(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ResponseStreamEventMCPCallArgumentsDelta extends ResponseStreamEvent {
+final class ResponseStreamEventMCPCallArgumentsDelta
+    extends ResponseStreamEvent {
   final ResponseMCPCallArgumentsDeltaEvent value;
   const ResponseStreamEventMCPCallArgumentsDelta(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ResponseStreamEventMCPCallArgumentsDone extends ResponseStreamEvent {
+final class ResponseStreamEventMCPCallArgumentsDone
+    extends ResponseStreamEvent {
   final ResponseMCPCallArgumentsDoneEvent value;
   const ResponseStreamEventMCPCallArgumentsDone(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ResponseStreamEventMCPCallCompleted extends ResponseStreamEvent {
   final ResponseMCPCallCompletedEvent value;
   const ResponseStreamEventMCPCallCompleted(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ResponseStreamEventMCPCallFailed extends ResponseStreamEvent {
   final ResponseMCPCallFailedEvent value;
   const ResponseStreamEventMCPCallFailed(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ResponseStreamEventMCPCallInProgress extends ResponseStreamEvent {
   final ResponseMCPCallInProgressEvent value;
   const ResponseStreamEventMCPCallInProgress(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ResponseStreamEventMCPListToolsCompleted extends ResponseStreamEvent {
+final class ResponseStreamEventMCPListToolsCompleted
+    extends ResponseStreamEvent {
   final ResponseMCPListToolsCompletedEvent value;
   const ResponseStreamEventMCPListToolsCompleted(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ResponseStreamEventMCPListToolsFailed extends ResponseStreamEvent {
   final ResponseMCPListToolsFailedEvent value;
   const ResponseStreamEventMCPListToolsFailed(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ResponseStreamEventMCPListToolsInProgress extends ResponseStreamEvent {
+final class ResponseStreamEventMCPListToolsInProgress
+    extends ResponseStreamEvent {
   final ResponseMCPListToolsInProgressEvent value;
   const ResponseStreamEventMCPListToolsInProgress(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ResponseStreamEventOutputTextAnnotationAdded extends ResponseStreamEvent {
+final class ResponseStreamEventOutputTextAnnotationAdded
+    extends ResponseStreamEvent {
   final ResponseOutputTextAnnotationAddedEvent value;
   const ResponseStreamEventOutputTextAnnotationAdded(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ResponseStreamEventQueued extends ResponseStreamEvent {
   final ResponseQueuedEvent value;
   const ResponseStreamEventQueued(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ResponseStreamEventCustomToolCallInputDelta extends ResponseStreamEvent {
+final class ResponseStreamEventCustomToolCallInputDelta
+    extends ResponseStreamEvent {
   final ResponseCustomToolCallInputDeltaEvent value;
   const ResponseStreamEventCustomToolCallInputDelta(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ResponseStreamEventCustomToolCallInputDone extends ResponseStreamEvent {
+final class ResponseStreamEventCustomToolCallInputDone
+    extends ResponseStreamEvent {
   final ResponseCustomToolCallInputDoneEvent value;
   const ResponseStreamEventCustomToolCallInputDone(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [ResponseStreamEvent] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownResponseStreamEvent extends ResponseStreamEvent {
   final Map<String, dynamic> raw;
   const UnknownResponseStreamEvent(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

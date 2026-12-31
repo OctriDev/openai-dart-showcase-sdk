@@ -7,65 +7,89 @@ part of 'responses_beta_function.dart';
 sealed class BetaFunctionCallOutputItemParamCallId extends SdkUnion {
   const BetaFunctionCallOutputItemParamCallId();
   factory BetaFunctionCallOutputItemParamCallId.fromJson(Object? json) {
-    if (json is String) { return BetaFunctionCallOutputItemParamCallIdString(json); }
-    throw FormatException("No variant matched for BetaFunctionCallOutputItemParamCallId");
+    if (json is String) {
+      return BetaFunctionCallOutputItemParamCallIdString(json);
+    }
+    throw FormatException(
+        "No variant matched for BetaFunctionCallOutputItemParamCallId");
   }
 }
 
-final class BetaFunctionCallOutputItemParamCallIdString extends BetaFunctionCallOutputItemParamCallId {
+final class BetaFunctionCallOutputItemParamCallIdString
+    extends BetaFunctionCallOutputItemParamCallId {
   final String value;
   const BetaFunctionCallOutputItemParamCallIdString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class BetaFunctionCallOutputItemParamName extends SdkUnion {
   const BetaFunctionCallOutputItemParamName();
   factory BetaFunctionCallOutputItemParamName.fromJson(Object? json) {
-    if (json is String) { return BetaFunctionCallOutputItemParamNameString(json); }
-    throw FormatException("No variant matched for BetaFunctionCallOutputItemParamName");
+    if (json is String) {
+      return BetaFunctionCallOutputItemParamNameString(json);
+    }
+    throw FormatException(
+        "No variant matched for BetaFunctionCallOutputItemParamName");
   }
 }
 
-final class BetaFunctionCallOutputItemParamNameString extends BetaFunctionCallOutputItemParamName {
+final class BetaFunctionCallOutputItemParamNameString
+    extends BetaFunctionCallOutputItemParamName {
   final String value;
   const BetaFunctionCallOutputItemParamNameString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class BetaFunctionCallOutputItemParamNamespace extends SdkUnion {
   const BetaFunctionCallOutputItemParamNamespace();
   factory BetaFunctionCallOutputItemParamNamespace.fromJson(Object? json) {
-    if (json is String) { return BetaFunctionCallOutputItemParamNamespaceString(json); }
-    throw FormatException("No variant matched for BetaFunctionCallOutputItemParamNamespace");
+    if (json is String) {
+      return BetaFunctionCallOutputItemParamNamespaceString(json);
+    }
+    throw FormatException(
+        "No variant matched for BetaFunctionCallOutputItemParamNamespace");
   }
 }
 
-final class BetaFunctionCallOutputItemParamNamespaceString extends BetaFunctionCallOutputItemParamNamespace {
+final class BetaFunctionCallOutputItemParamNamespaceString
+    extends BetaFunctionCallOutputItemParamNamespace {
   final String value;
   const BetaFunctionCallOutputItemParamNamespaceString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// The output of a function tool call.
 class BetaFunctionCallOutputItemParam implements SdkJsonModel {
   /// Optional API value serialized in the `agent` wire field.
   final BetaAgentTagParam? agent;
+
   /// Optional `string` value serialized in the `id` wire field.
   final String? id;
+
   /// Optional API value serialized in the `call_id` wire field.
   final String? callId;
+
   /// The type of the function tool call output. Always `function_call_output`.
   final BetaFunctionCallOutputItemParamType type;
+
   /// Text, image, or file output of the function tool call.
   final BetaFunctionCallOutputItemParamOutput output;
+
   /// Optional API value serialized in the `name` wire field.
   final String? name;
+
   /// Optional API value serialized in the `namespace` wire field.
   final String? namespace;
+
   /// Optional API value serialized in the `caller` wire field.
   final BetaToolCallCallerParam? caller;
+
   /// Optional API value serialized in the `status` wire field.
   final BetaFunctionCallItemStatus? status;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -104,49 +128,87 @@ class BetaFunctionCallOutputItemParam implements SdkJsonModel {
     Object? namespace = sdkOmittedValue,
     Object? caller = sdkOmittedValue,
     Object? status = sdkOmittedValue,
-  }) => BetaFunctionCallOutputItemParam(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as BetaAgentTagParam?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    callId: identical(callId, sdkOmittedValue) ? this.callId : callId as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaFunctionCallOutputItemParamType,
-    output: identical(output, sdkOmittedValue) ? this.output : output as BetaFunctionCallOutputItemParamOutput,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    namespace: identical(namespace, sdkOmittedValue) ? this.namespace : namespace as String?,
-    caller: identical(caller, sdkOmittedValue) ? this.caller : caller as BetaToolCallCallerParam?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as BetaFunctionCallItemStatus?,
-    clear: clear,
-  );
+  }) =>
+      BetaFunctionCallOutputItemParam(
+        agent: identical(agent, sdkOmittedValue)
+            ? this.agent
+            : agent as BetaAgentTagParam?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        callId: identical(callId, sdkOmittedValue)
+            ? this.callId
+            : callId as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaFunctionCallOutputItemParamType,
+        output: identical(output, sdkOmittedValue)
+            ? this.output
+            : output as BetaFunctionCallOutputItemParamOutput,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        namespace: identical(namespace, sdkOmittedValue)
+            ? this.namespace
+            : namespace as String?,
+        caller: identical(caller, sdkOmittedValue)
+            ? this.caller
+            : caller as BetaToolCallCallerParam?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as BetaFunctionCallItemStatus?,
+        clear: clear,
+      );
 
   factory BetaFunctionCallOutputItemParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaFunctionCallOutputItemParam(
-    agent: json['agent'] != null ? BetaAgentTagParam.fromJson(json['agent'] as Map<String, dynamic>) : null,
-    id: json['id'] as String?,
-    callId: json['call_id'] as String?,
-    type: sdkRequired<BetaFunctionCallOutputItemParamType>(
-      json['type'] != null ? BetaFunctionCallOutputItemParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    output: sdkRequired<BetaFunctionCallOutputItemParamOutput>(
-      json['output'] != null ? BetaFunctionCallOutputItemParamOutput.fromJson(json['output']) : null,
-      'output',
-    ),
-    name: json['name'] as String?,
-    namespace: json['namespace'] as String?,
-    caller: json['caller'] != null ? BetaToolCallCallerParam.fromJson(json['caller']) : null,
-    status: json['status'] != null ? BetaFunctionCallItemStatus.fromJson(json['status'] as String) : null,
-  ), json);
+      sdkKeepRawJson(
+          BetaFunctionCallOutputItemParam(
+            agent: json['agent'] != null
+                ? BetaAgentTagParam.fromJson(
+                    json['agent'] as Map<String, dynamic>)
+                : null,
+            id: json['id'] as String?,
+            callId: json['call_id'] as String?,
+            type: sdkRequired<BetaFunctionCallOutputItemParamType>(
+              json['type'] != null
+                  ? BetaFunctionCallOutputItemParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            output: sdkRequired<BetaFunctionCallOutputItemParamOutput>(
+              json['output'] != null
+                  ? BetaFunctionCallOutputItemParamOutput.fromJson(
+                      json['output'])
+                  : null,
+              'output',
+            ),
+            name: json['name'] as String?,
+            namespace: json['namespace'] as String?,
+            caller: json['caller'] != null
+                ? BetaToolCallCallerParam.fromJson(json['caller'])
+                : null,
+            status: json['status'] != null
+                ? BetaFunctionCallItemStatus.fromJson(json['status'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'agent', 'id', 'call_id', 'name', 'namespace', 'caller', 'status'}),
-    if (agent case final value?) 'agent': value.toJson(),
-    if (id case final value?) 'id': value,
-    if (callId case final value?) 'call_id': value,
-    'type': type.toJson(),
-    'output': output.toJson(),
-    if (name case final value?) 'name': value,
-    if (namespace case final value?) 'namespace': value,
-    if (caller case final value?) 'caller': value.toJson(),
-    if (status case final value?) 'status': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {
+          'agent',
+          'id',
+          'call_id',
+          'name',
+          'namespace',
+          'caller',
+          'status'
+        }),
+        if (agent case final value?) 'agent': value.toJson(),
+        if (id case final value?) 'id': value,
+        if (callId case final value?) 'call_id': value,
+        'type': type.toJson(),
+        'output': output.toJson(),
+        if (name case final value?) 'name': value,
+        if (namespace case final value?) 'namespace': value,
+        if (caller case final value?) 'caller': value.toJson(),
+        if (status case final value?) 'status': value.toJson(),
+      };
 }

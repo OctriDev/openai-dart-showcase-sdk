@@ -6,6 +6,7 @@ part of '../open_ai.dart';
 class ContainersNamespace {
   final ClientConfig _config;
   ContainersNamespace(ClientConfig config) : _config = config;
+
   /// Lists containers available to the authenticated user. Filter the results by `name` and use `after` to continue
   /// from a container ID returned in a previous page. Results are ordered by creation time, descending by default.
   ///
@@ -78,7 +79,8 @@ class ContainersNamespace {
   /// Retrieve Container
   Future<ContainerResource> retrieve(
       {required String containerId, RequestOptions? requestOptions}) async {
-    return containers_methods.retrieveContainer(_config, containerId: containerId, requestOptions: requestOptions);
+    return containers_methods.retrieveContainer(_config,
+        containerId: containerId, requestOptions: requestOptions);
   }
 
   /// Deletes a container by its unique identifier. Use this operation when the container is no longer needed; the
@@ -87,7 +89,8 @@ class ContainersNamespace {
   /// Delete Container
   Future<DeleteContainerResponse> delete(
       {required String containerId, RequestOptions? requestOptions}) async {
-    return containers_methods.deleteContainer(_config, containerId: containerId, requestOptions: requestOptions);
+    return containers_methods.deleteContainer(_config,
+        containerId: containerId, requestOptions: requestOptions);
   }
 
   /// Creates a file in a container from raw multipart file content or a file ID supplied in a JSON request. Choose the
@@ -199,5 +202,4 @@ class ContainersNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

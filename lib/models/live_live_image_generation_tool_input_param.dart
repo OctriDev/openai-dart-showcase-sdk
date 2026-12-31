@@ -11,22 +11,33 @@ class LiveImageGenerationToolInputParam implements SdkJsonModel {
 
   const LiveImageGenerationToolInputParam({required this.type});
 
-  LiveImageGenerationToolInputParam Function({LiveImageGenerationToolInputParamType type}) get copyWith => _copyWith;
+  LiveImageGenerationToolInputParam Function(
+      {LiveImageGenerationToolInputParamType type}) get copyWith => _copyWith;
 
-  LiveImageGenerationToolInputParam _copyWith({Object? type = sdkOmittedValue}) => LiveImageGenerationToolInputParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveImageGenerationToolInputParamType,
-  );
+  LiveImageGenerationToolInputParam _copyWith(
+          {Object? type = sdkOmittedValue}) =>
+      LiveImageGenerationToolInputParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveImageGenerationToolInputParamType,
+      );
 
-  factory LiveImageGenerationToolInputParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(LiveImageGenerationToolInputParam(
-    type: sdkRequired<LiveImageGenerationToolInputParamType>(
-      json['type'] != null ? LiveImageGenerationToolInputParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory LiveImageGenerationToolInputParam.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveImageGenerationToolInputParam(
+            type: sdkRequired<LiveImageGenerationToolInputParamType>(
+              json['type'] != null
+                  ? LiveImageGenerationToolInputParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_openai/octridev_openai.dart';
-import 'package:octridev_openai/methods/webhook_endpoints.dart' as webhook_endpoints_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_openai/methods/webhook_endpoints.dart'
+    as webhook_endpoints_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -20,7 +22,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('createWebhookEndpoint answers 400 with its declared error body', () async {
+    test('createWebhookEndpoint answers 400 with its declared error body',
+        () async {
       final example = MethodExample('CreateWebhookEndpoint', '400');
       await example.expectError(
         400,
@@ -35,49 +38,59 @@ void main() {
 
     test('deleteWebhookEndpoint', () async {
       final example = MethodExample('DeleteWebhookEndpoint');
-      final actual = await webhook_endpoints_methods.deleteWebhookEndpoint(config, webhookEndpointId: 'whe_123');
+      final actual = await webhook_endpoints_methods
+          .deleteWebhookEndpoint(config, webhookEndpointId: 'whe_123');
       example.expectAnswer(actual);
     });
 
-    test('deleteWebhookEndpoint answers 400 with its declared error body', () async {
+    test('deleteWebhookEndpoint answers 400 with its declared error body',
+        () async {
       final example = MethodExample('DeleteWebhookEndpoint', '400');
       await example.expectError(
         400,
-        () => webhook_endpoints_methods.deleteWebhookEndpoint(config, webhookEndpointId: 'whe_123'),
+        () => webhook_endpoints_methods.deleteWebhookEndpoint(config,
+            webhookEndpointId: 'whe_123'),
       );
     });
 
     test('listWebhookEndpoints', () async {
       final example = MethodExample('ListWebhookEndpoints');
-      final actual = await webhook_endpoints_methods.listWebhookEndpoints(config, limit: 1, after: 'after');
+      final actual = await webhook_endpoints_methods
+          .listWebhookEndpoints(config, limit: 1, after: 'after');
       example.expectAnswer(actual);
     });
 
-    test('listWebhookEndpoints answers 400 with its declared error body', () async {
+    test('listWebhookEndpoints answers 400 with its declared error body',
+        () async {
       final example = MethodExample('ListWebhookEndpoints', '400');
       await example.expectError(
         400,
-        () => webhook_endpoints_methods.listWebhookEndpoints(config, limit: 1, after: 'after'),
+        () => webhook_endpoints_methods.listWebhookEndpoints(config,
+            limit: 1, after: 'after'),
       );
     });
 
     test('retrieveWebhookEndpoint', () async {
       final example = MethodExample('RetrieveWebhookEndpoint');
-      final actual = await webhook_endpoints_methods.retrieveWebhookEndpoint(config, webhookEndpointId: 'whe_123');
+      final actual = await webhook_endpoints_methods
+          .retrieveWebhookEndpoint(config, webhookEndpointId: 'whe_123');
       example.expectAnswer(actual);
     });
 
-    test('retrieveWebhookEndpoint answers 400 with its declared error body', () async {
+    test('retrieveWebhookEndpoint answers 400 with its declared error body',
+        () async {
       final example = MethodExample('RetrieveWebhookEndpoint', '400');
       await example.expectError(
         400,
-        () => webhook_endpoints_methods.retrieveWebhookEndpoint(config, webhookEndpointId: 'whe_123'),
+        () => webhook_endpoints_methods.retrieveWebhookEndpoint(config,
+            webhookEndpointId: 'whe_123'),
       );
     });
 
     test('rotateWebhookEndpointSigningSecret', () async {
       final example = MethodExample('RotateWebhookEndpointSigningSecret');
-      final actual = await webhook_endpoints_methods.rotateWebhookEndpointSigningSecret(
+      final actual =
+          await webhook_endpoints_methods.rotateWebhookEndpointSigningSecret(
         config,
         webhookEndpointId: 'whe_123',
         keepOldSecretActiveFor24Hours: false,
@@ -85,8 +98,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('rotateWebhookEndpointSigningSecret answers 400 with its declared error body', () async {
-      final example = MethodExample('RotateWebhookEndpointSigningSecret', '400');
+    test(
+        'rotateWebhookEndpointSigningSecret answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('RotateWebhookEndpointSigningSecret', '400');
       await example.expectError(
         400,
         () => webhook_endpoints_methods.rotateWebhookEndpointSigningSecret(
@@ -107,7 +123,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('testWebhookEndpoint answers 400 with its declared error body', () async {
+    test('testWebhookEndpoint answers 400 with its declared error body',
+        () async {
       final example = MethodExample('TestWebhookEndpoint', '400');
       await example.expectError(
         400,
@@ -131,7 +148,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('updateWebhookEndpoint answers 400 with its declared error body', () async {
+    test('updateWebhookEndpoint answers 400 with its declared error body',
+        () async {
       final example = MethodExample('UpdateWebhookEndpoint', '400');
       await example.expectError(
         400,

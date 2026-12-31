@@ -9,26 +9,37 @@ part of 'images.dart';
 class ImageRefParam implements SdkJsonModel {
   /// A fully qualified URL or base64-encoded data URL.
   final String? imageUrl;
+
   /// The File API ID of an uploaded image to use as input.
   final String? fileId;
 
   const ImageRefParam({this.imageUrl, this.fileId});
 
-  ImageRefParam Function({String? imageUrl, String? fileId}) get copyWith => _copyWith;
+  ImageRefParam Function({String? imageUrl, String? fileId}) get copyWith =>
+      _copyWith;
 
-  ImageRefParam _copyWith({Object? imageUrl = sdkOmittedValue, Object? fileId = sdkOmittedValue}) => ImageRefParam(
-    imageUrl: identical(imageUrl, sdkOmittedValue) ? this.imageUrl : imageUrl as String?,
-    fileId: identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String?,
-  );
+  ImageRefParam _copyWith(
+          {Object? imageUrl = sdkOmittedValue,
+          Object? fileId = sdkOmittedValue}) =>
+      ImageRefParam(
+        imageUrl: identical(imageUrl, sdkOmittedValue)
+            ? this.imageUrl
+            : imageUrl as String?,
+        fileId: identical(fileId, sdkOmittedValue)
+            ? this.fileId
+            : fileId as String?,
+      );
 
-  factory ImageRefParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ImageRefParam(
-    imageUrl: json['image_url'] as String?,
-    fileId: json['file_id'] as String?,
-  ), json);
+  factory ImageRefParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ImageRefParam(
+        imageUrl: json['image_url'] as String?,
+        fileId: json['file_id'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (imageUrl case final value?) 'image_url': value,
-    if (fileId case final value?) 'file_id': value,
-  };
+        if (imageUrl case final value?) 'image_url': value,
+        if (fileId case final value?) 'file_id': value,
+      };
 }

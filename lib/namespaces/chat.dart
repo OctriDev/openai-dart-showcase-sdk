@@ -6,6 +6,7 @@ part of '../open_ai.dart';
 class ChatNamespace {
   final ClientConfig _config;
   ChatNamespace(ClientConfig config) : _config = config;
+
   /// List stored Chat Completions. Only Chat Completions that have been stored with the `store` parameter set to `true`
   /// will be returned.
   Future<ChatCompletionList> listCompletions(
@@ -66,7 +67,8 @@ class ChatNamespace {
   Future<CreateChatCompletionResponse> createCompletion(
       {required CreateChatCompletionRequest body,
       RequestOptions? requestOptions}) async {
-    return chat_methods.createChatCompletion(_config, body: body, requestOptions: requestOptions);
+    return chat_methods.createChatCompletion(_config,
+        body: body, requestOptions: requestOptions);
   }
 
   /// Creates a model response for a chat conversation. Supply `model` and at least one item in `messages`; set `stream`
@@ -89,14 +91,16 @@ class ChatNamespace {
     required CreateChatCompletionRequest body,
     RequestOptions? requestOptions,
   }) async* {
-    yield* chat_methods.createChatCompletionStream(_config, body: body, requestOptions: requestOptions);
+    yield* chat_methods.createChatCompletionStream(_config,
+        body: body, requestOptions: requestOptions);
   }
 
   /// Get a stored chat completion. Only Chat Completions that have been created with the `store` parameter set to
   /// `true` will be returned.
   Future<CreateChatCompletionResponse> getCompletion(
       {required String completionId, RequestOptions? requestOptions}) async {
-    return chat_methods.getChatCompletion(_config, completionId: completionId, requestOptions: requestOptions);
+    return chat_methods.getChatCompletion(_config,
+        completionId: completionId, requestOptions: requestOptions);
   }
 
   /// Updates the metadata on a stored chat completion. The completion must have been created with `store` set to
@@ -121,7 +125,8 @@ class ChatNamespace {
   /// `true` can be deleted.
   Future<ChatCompletionDeleted> deleteCompletion(
       {required String completionId, RequestOptions? requestOptions}) async {
-    return chat_methods.deleteChatCompletion(_config, completionId: completionId, requestOptions: requestOptions);
+    return chat_methods.deleteChatCompletion(_config,
+        completionId: completionId, requestOptions: requestOptions);
   }
 
   /// Get the messages in a stored chat completion. Only Chat Completions that have been created with the `store`
@@ -160,5 +165,4 @@ class ChatNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

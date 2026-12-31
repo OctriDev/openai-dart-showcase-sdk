@@ -9,56 +9,69 @@ sealed class RotateMcpOauthTokenEndpointAuthParam extends SdkUnion {
   factory RotateMcpOauthTokenEndpointAuthParam.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       try {
-        final value = RotateMcpOauthTokenEndpointAuthParamClientSecretBasic.fromJson(json);
+        final value =
+            RotateMcpOauthTokenEndpointAuthParamClientSecretBasic.fromJson(
+                json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return RotateMcpOauthTokenEndpointAuthParamClientSecretBasicModel(value);
+          return RotateMcpOauthTokenEndpointAuthParamClientSecretBasicModel(
+              value);
         }
       } catch (_) {}
       try {
-        final value = RotateMcpOauthTokenEndpointAuthParamClientSecretPost.fromJson(json);
+        final value =
+            RotateMcpOauthTokenEndpointAuthParamClientSecretPost.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return RotateMcpOauthTokenEndpointAuthParamClientSecretPostModel(value);
+          return RotateMcpOauthTokenEndpointAuthParamClientSecretPostModel(
+              value);
         }
       } catch (_) {}
     }
     try {
       return RotateMcpOauthTokenEndpointAuthParamClientSecretBasicModel(
-        RotateMcpOauthTokenEndpointAuthParamClientSecretBasic.fromJson(json as Map<String, dynamic>)
-      );
+          RotateMcpOauthTokenEndpointAuthParamClientSecretBasic.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return RotateMcpOauthTokenEndpointAuthParamClientSecretPostModel(
-        RotateMcpOauthTokenEndpointAuthParamClientSecretPost.fromJson(json as Map<String, dynamic>)
-      );
+          RotateMcpOauthTokenEndpointAuthParamClientSecretPost.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "client_secret_basic",
-        "client_secret_post",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "client_secret_basic",
+          "client_secret_post",
+        }.contains(json["type"])) {
       return UnknownRotateMcpOauthTokenEndpointAuthParam(json);
     }
-    throw FormatException("No variant matched for RotateMcpOauthTokenEndpointAuthParam");
+    throw FormatException(
+        "No variant matched for RotateMcpOauthTokenEndpointAuthParam");
   }
 }
 
-final class RotateMcpOauthTokenEndpointAuthParamClientSecretBasicModel extends RotateMcpOauthTokenEndpointAuthParam {
+final class RotateMcpOauthTokenEndpointAuthParamClientSecretBasicModel
+    extends RotateMcpOauthTokenEndpointAuthParam {
   final RotateMcpOauthTokenEndpointAuthParamClientSecretBasic value;
   const RotateMcpOauthTokenEndpointAuthParamClientSecretBasicModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RotateMcpOauthTokenEndpointAuthParamClientSecretPostModel extends RotateMcpOauthTokenEndpointAuthParam {
+final class RotateMcpOauthTokenEndpointAuthParamClientSecretPostModel
+    extends RotateMcpOauthTokenEndpointAuthParam {
   final RotateMcpOauthTokenEndpointAuthParamClientSecretPost value;
   const RotateMcpOauthTokenEndpointAuthParamClientSecretPostModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [RotateMcpOauthTokenEndpointAuthParam] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownRotateMcpOauthTokenEndpointAuthParam extends RotateMcpOauthTokenEndpointAuthParam {
+final class UnknownRotateMcpOauthTokenEndpointAuthParam
+    extends RotateMcpOauthTokenEndpointAuthParam {
   final Map<String, dynamic> raw;
   const UnknownRotateMcpOauthTokenEndpointAuthParam(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

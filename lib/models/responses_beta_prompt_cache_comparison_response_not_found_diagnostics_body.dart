@@ -5,37 +5,47 @@ part of 'responses_beta_prompt.dart';
 
 // responses_beta_prompt domain models
 /// Typed representation of the `BetaPromptCacheComparisonResponseNotFoundDiagnosticsBody` API schema.
-class BetaPromptCacheComparisonResponseNotFoundDiagnosticsBody implements SdkJsonModel {
+class BetaPromptCacheComparisonResponseNotFoundDiagnosticsBody
+    implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final BetaPromptCacheComparisonResponseNotFoundDiagnosticsBodyType type;
 
-  const BetaPromptCacheComparisonResponseNotFoundDiagnosticsBody({required this.type});
+  const BetaPromptCacheComparisonResponseNotFoundDiagnosticsBody(
+      {required this.type});
 
-  BetaPromptCacheComparisonResponseNotFoundDiagnosticsBody Function({
-    BetaPromptCacheComparisonResponseNotFoundDiagnosticsBodyType type
-  }) get copyWith => _copyWith;
+  BetaPromptCacheComparisonResponseNotFoundDiagnosticsBody Function(
+          {BetaPromptCacheComparisonResponseNotFoundDiagnosticsBodyType type})
+      get copyWith => _copyWith;
 
   BetaPromptCacheComparisonResponseNotFoundDiagnosticsBody _copyWith(
-    {Object? type = sdkOmittedValue}
-  ) => BetaPromptCacheComparisonResponseNotFoundDiagnosticsBody(
-    type: identical(
-      type,
-      sdkOmittedValue,
-    ) ? this.type : type as BetaPromptCacheComparisonResponseNotFoundDiagnosticsBodyType,
-  );
+          {Object? type = sdkOmittedValue}) =>
+      BetaPromptCacheComparisonResponseNotFoundDiagnosticsBody(
+        type: identical(
+          type,
+          sdkOmittedValue,
+        )
+            ? this.type
+            : type
+                as BetaPromptCacheComparisonResponseNotFoundDiagnosticsBodyType,
+      );
 
-  factory BetaPromptCacheComparisonResponseNotFoundDiagnosticsBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaPromptCacheComparisonResponseNotFoundDiagnosticsBody(
-    type: sdkRequired<BetaPromptCacheComparisonResponseNotFoundDiagnosticsBodyType>(
-      json['type'] != null
-        ? BetaPromptCacheComparisonResponseNotFoundDiagnosticsBodyType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-  ), json);
+  factory BetaPromptCacheComparisonResponseNotFoundDiagnosticsBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaPromptCacheComparisonResponseNotFoundDiagnosticsBody(
+            type: sdkRequired<
+                BetaPromptCacheComparisonResponseNotFoundDiagnosticsBodyType>(
+              json['type'] != null
+                  ? BetaPromptCacheComparisonResponseNotFoundDiagnosticsBodyType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

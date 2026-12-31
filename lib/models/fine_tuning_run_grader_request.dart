@@ -8,16 +8,19 @@ part of 'fine_tuning_run.dart';
 class RunGraderRequest implements SdkJsonModel {
   /// The grader used for the fine-tuning job.
   final RunGraderRequestGrader grader;
+
   /// The dataset item provided to the grader. This will be used to populate
   /// the `item` namespace. See [the guide](https://developers.openai.com/api/docs/guides/graders) for more details.
   final Map<String, dynamic>? item;
+
   /// The model sample to be evaluated. This value will be used to populate
   /// the `sample` namespace. See [the guide](https://developers.openai.com/api/docs/guides/graders) for more details.
   /// The `output_json` variable will be populated if the model sample is a
   /// valid JSON string.
   final String modelSample;
 
-  const RunGraderRequest({required this.grader, this.item, required this.modelSample});
+  const RunGraderRequest(
+      {required this.grader, this.item, required this.modelSample});
 
   RunGraderRequest Function({
     RunGraderRequestGrader grader,
@@ -29,25 +32,40 @@ class RunGraderRequest implements SdkJsonModel {
     Object? grader = sdkOmittedValue,
     Object? item = sdkOmittedValue,
     Object? modelSample = sdkOmittedValue,
-  }) => RunGraderRequest(
-    grader: identical(grader, sdkOmittedValue) ? this.grader : grader as RunGraderRequestGrader,
-    item: identical(item, sdkOmittedValue) ? this.item : item as Map<String, dynamic>?,
-    modelSample: identical(modelSample, sdkOmittedValue) ? this.modelSample : modelSample as String,
-  );
+  }) =>
+      RunGraderRequest(
+        grader: identical(grader, sdkOmittedValue)
+            ? this.grader
+            : grader as RunGraderRequestGrader,
+        item: identical(item, sdkOmittedValue)
+            ? this.item
+            : item as Map<String, dynamic>?,
+        modelSample: identical(modelSample, sdkOmittedValue)
+            ? this.modelSample
+            : modelSample as String,
+      );
 
-  factory RunGraderRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RunGraderRequest(
-    grader: sdkRequired<RunGraderRequestGrader>(
-      json['grader'] != null ? RunGraderRequestGrader.fromJson(json['grader']) : null,
-      'grader',
-    ),
-    item: json['item'] == null ? null : json['item'] as Map<String, dynamic>,
-    modelSample: sdkRequired<String>(json['model_sample'] as String?, 'model_sample'),
-  ), json);
+  factory RunGraderRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RunGraderRequest(
+            grader: sdkRequired<RunGraderRequestGrader>(
+              json['grader'] != null
+                  ? RunGraderRequestGrader.fromJson(json['grader'])
+                  : null,
+              'grader',
+            ),
+            item: json['item'] == null
+                ? null
+                : json['item'] as Map<String, dynamic>,
+            modelSample: sdkRequired<String>(
+                json['model_sample'] as String?, 'model_sample'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'grader': grader.toJson(),
-    if (item case final value?) 'item': value,
-    'model_sample': modelSample,
-  };
+        'grader': grader.toJson(),
+        if (item case final value?) 'item': value,
+        'model_sample': modelSample,
+      };
 }

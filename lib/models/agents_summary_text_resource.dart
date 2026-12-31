@@ -8,32 +8,42 @@ part of 'agents.dart';
 class SummaryTextResource implements SdkJsonModel {
   /// The content type. Always `summary_text`.
   final SummaryTextResourceType type;
+
   /// The reasoning summary text.
   final String text;
 
   const SummaryTextResource({required this.type, required this.text});
 
-  SummaryTextResource Function({SummaryTextResourceType type, String text}) get copyWith => _copyWith;
+  SummaryTextResource Function({SummaryTextResourceType type, String text})
+      get copyWith => _copyWith;
 
   SummaryTextResource _copyWith({
     Object? type = sdkOmittedValue,
     Object? text = sdkOmittedValue,
-  }) => SummaryTextResource(
-    type: identical(type, sdkOmittedValue) ? this.type : type as SummaryTextResourceType,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String,
-  );
+  }) =>
+      SummaryTextResource(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as SummaryTextResourceType,
+        text: identical(text, sdkOmittedValue) ? this.text : text as String,
+      );
 
-  factory SummaryTextResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SummaryTextResource(
-    type: sdkRequired<SummaryTextResourceType>(
-      json['type'] != null ? SummaryTextResourceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    text: sdkRequired<String>(json['text'] as String?, 'text'),
-  ), json);
+  factory SummaryTextResource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SummaryTextResource(
+            type: sdkRequired<SummaryTextResourceType>(
+              json['type'] != null
+                  ? SummaryTextResourceType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            text: sdkRequired<String>(json['text'] as String?, 'text'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'text': text,
-  };
+        'type': type.toJson(),
+        'text': text,
+      };
 }

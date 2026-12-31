@@ -9,6 +9,7 @@ class LiveSessionUpdateParams implements SdkJsonModel {
   /// Delegation settings to update. The delegation type must match the current session; omitted settings retain their
   /// values.
   final LiveSessionUpdateParamsDelegation? delegation;
+
   /// At most one Decisions trigger per transcript event type. Triggers run independently of delegation. On update, omit
   /// triggers to keep the current configuration, send a list to replace it, or send an empty list to disable triggers.
   final List<LiveDecisionTriggerInputParam2>? triggers;
@@ -23,24 +24,36 @@ class LiveSessionUpdateParams implements SdkJsonModel {
   LiveSessionUpdateParams _copyWith({
     Object? delegation = sdkOmittedValue,
     Object? triggers = sdkOmittedValue,
-  }) => LiveSessionUpdateParams(
-    delegation: identical(
-      delegation,
-      sdkOmittedValue,
-    ) ? this.delegation : delegation as LiveSessionUpdateParamsDelegation?,
-    triggers: identical(triggers, sdkOmittedValue) ? this.triggers : triggers as List<LiveDecisionTriggerInputParam2>?,
-  );
+  }) =>
+      LiveSessionUpdateParams(
+        delegation: identical(
+          delegation,
+          sdkOmittedValue,
+        )
+            ? this.delegation
+            : delegation as LiveSessionUpdateParamsDelegation?,
+        triggers: identical(triggers, sdkOmittedValue)
+            ? this.triggers
+            : triggers as List<LiveDecisionTriggerInputParam2>?,
+      );
 
-  factory LiveSessionUpdateParams.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveSessionUpdateParams(
-    delegation: json['delegation'] != null ? LiveSessionUpdateParamsDelegation.fromJson(json['delegation']) : null,
-    triggers: (json['triggers'] as List?)?.map(
-      (e) => LiveDecisionTriggerInputParam2.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory LiveSessionUpdateParams.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveSessionUpdateParams(
+            delegation: json['delegation'] != null
+                ? LiveSessionUpdateParamsDelegation.fromJson(json['delegation'])
+                : null,
+            triggers: (json['triggers'] as List?)
+                ?.map((e) => LiveDecisionTriggerInputParam2.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (delegation case final value?) 'delegation': value.toJson(),
-    if (triggers case final value?) 'triggers': value.map((item) => item.toJson()).toList(),
-  };
+        if (delegation case final value?) 'delegation': value.toJson(),
+        if (triggers case final value?)
+          'triggers': value.map((item) => item.toJson()).toList(),
+      };
 }

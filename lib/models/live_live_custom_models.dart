@@ -11,23 +11,33 @@ class LiveCustomToolInputParam implements SdkJsonModel {
 
   const LiveCustomToolInputParam({required this.type});
 
-  LiveCustomToolInputParam Function({LiveCustomToolInputParamType type}) get copyWith => _copyWith;
+  LiveCustomToolInputParam Function({LiveCustomToolInputParamType type})
+      get copyWith => _copyWith;
 
-  LiveCustomToolInputParam _copyWith({Object? type = sdkOmittedValue}) => LiveCustomToolInputParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveCustomToolInputParamType,
-  );
+  LiveCustomToolInputParam _copyWith({Object? type = sdkOmittedValue}) =>
+      LiveCustomToolInputParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveCustomToolInputParamType,
+      );
 
-  factory LiveCustomToolInputParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveCustomToolInputParam(
-    type: sdkRequired<LiveCustomToolInputParamType>(
-      json['type'] != null ? LiveCustomToolInputParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory LiveCustomToolInputParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveCustomToolInputParam(
+            type: sdkRequired<LiveCustomToolInputParamType>(
+              json['type'] != null
+                  ? LiveCustomToolInputParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }
 
 /// Typed representation of the `LiveCustomVoiceParam` API schema.
@@ -39,16 +49,20 @@ class LiveCustomVoiceParam implements SdkJsonModel {
 
   LiveCustomVoiceParam Function({String id}) get copyWith => _copyWith;
 
-  LiveCustomVoiceParam _copyWith({Object? id = sdkOmittedValue}) => LiveCustomVoiceParam(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-  );
+  LiveCustomVoiceParam _copyWith({Object? id = sdkOmittedValue}) =>
+      LiveCustomVoiceParam(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+      );
 
-  factory LiveCustomVoiceParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveCustomVoiceParam(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-  ), json);
+  factory LiveCustomVoiceParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveCustomVoiceParam(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-  };
+        'id': id,
+      };
 }

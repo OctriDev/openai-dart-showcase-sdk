@@ -8,12 +8,15 @@ part of 'chat_custom.dart';
 class CustomToolChatCompletionsCustom implements SdkJsonModel {
   /// The name of the custom tool, used to identify it in tool calls.
   final String name;
+
   /// Optional description of the custom tool, used to provide more context.
   final String? description;
+
   /// The input format for the custom tool. Default is unconstrained text.
   final CustomToolChatCompletionsCustomFormat? format;
 
-  const CustomToolChatCompletionsCustom({required this.name, this.description, this.format});
+  const CustomToolChatCompletionsCustom(
+      {required this.name, this.description, this.format});
 
   CustomToolChatCompletionsCustom Function({
     String name,
@@ -25,31 +28,41 @@ class CustomToolChatCompletionsCustom implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? description = sdkOmittedValue,
     Object? format = sdkOmittedValue,
-  }) => CustomToolChatCompletionsCustom(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    format: identical(format, sdkOmittedValue) ? this.format : format as CustomToolChatCompletionsCustomFormat?,
-  );
+  }) =>
+      CustomToolChatCompletionsCustom(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        format: identical(format, sdkOmittedValue)
+            ? this.format
+            : format as CustomToolChatCompletionsCustomFormat?,
+      );
 
   factory CustomToolChatCompletionsCustom.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CustomToolChatCompletionsCustom(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    description: json['description'] as String?,
-    format: json['format'] != null ? CustomToolChatCompletionsCustomFormat.fromJson(json['format']) : null,
-  ), json);
+      sdkKeepRawJson(
+          CustomToolChatCompletionsCustom(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            description: json['description'] as String?,
+            format: json['format'] != null
+                ? CustomToolChatCompletionsCustomFormat.fromJson(json['format'])
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    if (description case final value?) 'description': value,
-    if (format case final value?) 'format': value.toJson(),
-  };
+        'name': name,
+        if (description case final value?) 'description': value,
+        if (format case final value?) 'format': value.toJson(),
+      };
 }
 
 /// A custom tool that processes input using a specified format.
 class CustomToolChatCompletions implements SdkJsonModel {
   /// The type of the custom tool. Always `custom`.
   final CustomToolChatCompletionsType type;
+
   /// Properties of the custom tool.
   final CustomToolChatCompletionsCustom custom;
 
@@ -63,27 +76,41 @@ class CustomToolChatCompletions implements SdkJsonModel {
   CustomToolChatCompletions _copyWith({
     Object? type = sdkOmittedValue,
     Object? custom = sdkOmittedValue,
-  }) => CustomToolChatCompletions(
-    type: identical(type, sdkOmittedValue) ? this.type : type as CustomToolChatCompletionsType,
-    custom: identical(custom, sdkOmittedValue) ? this.custom : custom as CustomToolChatCompletionsCustom,
-  );
+  }) =>
+      CustomToolChatCompletions(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as CustomToolChatCompletionsType,
+        custom: identical(custom, sdkOmittedValue)
+            ? this.custom
+            : custom as CustomToolChatCompletionsCustom,
+      );
 
-  factory CustomToolChatCompletions.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CustomToolChatCompletions(
-    type: sdkRequired<CustomToolChatCompletionsType>(
-      json['type'] != null ? CustomToolChatCompletionsType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    custom: sdkRequired<CustomToolChatCompletionsCustom>(
-      json['custom'] != null ? CustomToolChatCompletionsCustom.fromJson(json['custom'] as Map<String, dynamic>) : null,
-      'custom',
-    ),
-  ), json);
+  factory CustomToolChatCompletions.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CustomToolChatCompletions(
+            type: sdkRequired<CustomToolChatCompletionsType>(
+              json['type'] != null
+                  ? CustomToolChatCompletionsType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            custom: sdkRequired<CustomToolChatCompletionsCustom>(
+              json['custom'] != null
+                  ? CustomToolChatCompletionsCustom.fromJson(
+                      json['custom'] as Map<String, dynamic>)
+                  : null,
+              'custom',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'custom': custom.toJson(),
-  };
+        'type': type.toJson(),
+        'custom': custom.toJson(),
+      };
 }
 
 /// Unconstrained free-form text.
@@ -93,40 +120,50 @@ class CustomToolChatCompletionsCustomFormatTextFormat implements SdkJsonModel {
 
   const CustomToolChatCompletionsCustomFormatTextFormat({required this.type});
 
-  CustomToolChatCompletionsCustomFormatTextFormat Function({
-    CustomToolChatCompletionsCustomFormatTextFormatType type
-  }) get copyWith => _copyWith;
+  CustomToolChatCompletionsCustomFormatTextFormat Function(
+          {CustomToolChatCompletionsCustomFormatTextFormatType type})
+      get copyWith => _copyWith;
 
   CustomToolChatCompletionsCustomFormatTextFormat _copyWith(
-    {Object? type = sdkOmittedValue}
-  ) => CustomToolChatCompletionsCustomFormatTextFormat(
-    type: identical(type, sdkOmittedValue) ? this.type : type as CustomToolChatCompletionsCustomFormatTextFormatType,
-  );
+          {Object? type = sdkOmittedValue}) =>
+      CustomToolChatCompletionsCustomFormatTextFormat(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as CustomToolChatCompletionsCustomFormatTextFormatType,
+      );
 
-  factory CustomToolChatCompletionsCustomFormatTextFormat.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CustomToolChatCompletionsCustomFormatTextFormat(
-    type: sdkRequired<CustomToolChatCompletionsCustomFormatTextFormatType>(
-      json['type'] != null
-        ? CustomToolChatCompletionsCustomFormatTextFormatType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-  ), json);
+  factory CustomToolChatCompletionsCustomFormatTextFormat.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CustomToolChatCompletionsCustomFormatTextFormat(
+            type: sdkRequired<
+                CustomToolChatCompletionsCustomFormatTextFormatType>(
+              json['type'] != null
+                  ? CustomToolChatCompletionsCustomFormatTextFormatType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }
 
 /// Your chosen grammar.
-class CustomToolChatCompletionsCustomFormatGrammarFormatGrammar implements SdkJsonModel {
+class CustomToolChatCompletionsCustomFormatGrammarFormatGrammar
+    implements SdkJsonModel {
   /// The grammar definition.
   final String definition;
+
   /// The syntax of the grammar definition. One of `lark` or `regex`.
   final CustomToolChatCompletionsCustomFormatGrammarFormatGrammarSyntax syntax;
 
-  const CustomToolChatCompletionsCustomFormatGrammarFormatGrammar({required this.definition, required this.syntax});
+  const CustomToolChatCompletionsCustomFormatGrammarFormatGrammar(
+      {required this.definition, required this.syntax});
 
   CustomToolChatCompletionsCustomFormatGrammarFormatGrammar Function({
     String definition,
@@ -136,40 +173,55 @@ class CustomToolChatCompletionsCustomFormatGrammarFormatGrammar implements SdkJs
   CustomToolChatCompletionsCustomFormatGrammarFormatGrammar _copyWith({
     Object? definition = sdkOmittedValue,
     Object? syntax = sdkOmittedValue,
-  }) => CustomToolChatCompletionsCustomFormatGrammarFormatGrammar(
-    definition: identical(definition, sdkOmittedValue) ? this.definition : definition as String,
-    syntax: identical(
-      syntax,
-      sdkOmittedValue,
-    ) ? this.syntax : syntax as CustomToolChatCompletionsCustomFormatGrammarFormatGrammarSyntax,
-  );
+  }) =>
+      CustomToolChatCompletionsCustomFormatGrammarFormatGrammar(
+        definition: identical(definition, sdkOmittedValue)
+            ? this.definition
+            : definition as String,
+        syntax: identical(
+          syntax,
+          sdkOmittedValue,
+        )
+            ? this.syntax
+            : syntax
+                as CustomToolChatCompletionsCustomFormatGrammarFormatGrammarSyntax,
+      );
 
-  factory CustomToolChatCompletionsCustomFormatGrammarFormatGrammar.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CustomToolChatCompletionsCustomFormatGrammarFormatGrammar(
-    definition: sdkRequired<String>(json['definition'] as String?, 'definition'),
-    syntax: sdkRequired<CustomToolChatCompletionsCustomFormatGrammarFormatGrammarSyntax>(
-      json['syntax'] != null
-        ? CustomToolChatCompletionsCustomFormatGrammarFormatGrammarSyntax.fromJson(json['syntax'] as String)
-        : null,
-      'syntax',
-    ),
-  ), json);
+  factory CustomToolChatCompletionsCustomFormatGrammarFormatGrammar.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CustomToolChatCompletionsCustomFormatGrammarFormatGrammar(
+            definition: sdkRequired<String>(
+                json['definition'] as String?, 'definition'),
+            syntax: sdkRequired<
+                CustomToolChatCompletionsCustomFormatGrammarFormatGrammarSyntax>(
+              json['syntax'] != null
+                  ? CustomToolChatCompletionsCustomFormatGrammarFormatGrammarSyntax
+                      .fromJson(json['syntax'] as String)
+                  : null,
+              'syntax',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'definition': definition,
-    'syntax': syntax.toJson(),
-  };
+        'definition': definition,
+        'syntax': syntax.toJson(),
+      };
 }
 
 /// A grammar defined by the user.
-class CustomToolChatCompletionsCustomFormatGrammarFormat implements SdkJsonModel {
+class CustomToolChatCompletionsCustomFormatGrammarFormat
+    implements SdkJsonModel {
   /// Grammar format. Always `grammar`.
   final CustomToolChatCompletionsCustomFormatGrammarFormatType type;
+
   /// Your chosen grammar.
   final CustomToolChatCompletionsCustomFormatGrammarFormatGrammar grammar;
 
-  const CustomToolChatCompletionsCustomFormatGrammarFormat({required this.type, required this.grammar});
+  const CustomToolChatCompletionsCustomFormatGrammarFormat(
+      {required this.type, required this.grammar});
 
   CustomToolChatCompletionsCustomFormatGrammarFormat Function({
     CustomToolChatCompletionsCustomFormatGrammarFormatType type,
@@ -179,35 +231,48 @@ class CustomToolChatCompletionsCustomFormatGrammarFormat implements SdkJsonModel
   CustomToolChatCompletionsCustomFormatGrammarFormat _copyWith({
     Object? type = sdkOmittedValue,
     Object? grammar = sdkOmittedValue,
-  }) => CustomToolChatCompletionsCustomFormatGrammarFormat(
-    type: identical(type, sdkOmittedValue) ? this.type : type as CustomToolChatCompletionsCustomFormatGrammarFormatType,
-    grammar: identical(
-      grammar,
-      sdkOmittedValue,
-    ) ? this.grammar : grammar as CustomToolChatCompletionsCustomFormatGrammarFormatGrammar,
-  );
+  }) =>
+      CustomToolChatCompletionsCustomFormatGrammarFormat(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as CustomToolChatCompletionsCustomFormatGrammarFormatType,
+        grammar: identical(
+          grammar,
+          sdkOmittedValue,
+        )
+            ? this.grammar
+            : grammar
+                as CustomToolChatCompletionsCustomFormatGrammarFormatGrammar,
+      );
 
-  factory CustomToolChatCompletionsCustomFormatGrammarFormat.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CustomToolChatCompletionsCustomFormatGrammarFormat(
-    type: sdkRequired<CustomToolChatCompletionsCustomFormatGrammarFormatType>(
-      json['type'] != null
-        ? CustomToolChatCompletionsCustomFormatGrammarFormatType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    grammar: sdkRequired<CustomToolChatCompletionsCustomFormatGrammarFormatGrammar>(
-      json['grammar'] != null
-        ? CustomToolChatCompletionsCustomFormatGrammarFormatGrammar.fromJson(json['grammar'] as Map<String, dynamic>)
-        : null,
-      'grammar',
-    ),
-  ), json);
+  factory CustomToolChatCompletionsCustomFormatGrammarFormat.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CustomToolChatCompletionsCustomFormatGrammarFormat(
+            type: sdkRequired<
+                CustomToolChatCompletionsCustomFormatGrammarFormatType>(
+              json['type'] != null
+                  ? CustomToolChatCompletionsCustomFormatGrammarFormatType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            grammar: sdkRequired<
+                CustomToolChatCompletionsCustomFormatGrammarFormatGrammar>(
+              json['grammar'] != null
+                  ? CustomToolChatCompletionsCustomFormatGrammarFormatGrammar
+                      .fromJson(json['grammar'] as Map<String, dynamic>)
+                  : null,
+              'grammar',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'grammar': grammar.toJson(),
-  };
+        'type': type.toJson(),
+        'grammar': grammar.toJson(),
+      };
 }
 
 sealed class CustomToolChatCompletionsCustomFormat extends SdkUnion {
@@ -215,36 +280,47 @@ sealed class CustomToolChatCompletionsCustomFormat extends SdkUnion {
   factory CustomToolChatCompletionsCustomFormat.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       try {
-        final value = CustomToolChatCompletionsCustomFormatTextFormat.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return CustomToolChatCompletionsCustomFormatText(value); }
+        final value =
+            CustomToolChatCompletionsCustomFormatTextFormat.fromJson(json);
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return CustomToolChatCompletionsCustomFormatText(value);
+        }
       } catch (_) {}
       try {
-        final value = CustomToolChatCompletionsCustomFormatGrammarFormat.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return CustomToolChatCompletionsCustomFormatGrammar(value); }
+        final value =
+            CustomToolChatCompletionsCustomFormatGrammarFormat.fromJson(json);
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return CustomToolChatCompletionsCustomFormatGrammar(value);
+        }
       } catch (_) {}
     }
     try {
       return CustomToolChatCompletionsCustomFormatText(
-        CustomToolChatCompletionsCustomFormatTextFormat.fromJson(json as Map<String, dynamic>)
-      );
+          CustomToolChatCompletionsCustomFormatTextFormat.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return CustomToolChatCompletionsCustomFormatGrammar(
-        CustomToolChatCompletionsCustomFormatGrammarFormat.fromJson(json as Map<String, dynamic>)
-      );
+          CustomToolChatCompletionsCustomFormatGrammarFormat.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    throw FormatException("No variant matched for CustomToolChatCompletionsCustomFormat");
+    throw FormatException(
+        "No variant matched for CustomToolChatCompletionsCustomFormat");
   }
 }
 
-final class CustomToolChatCompletionsCustomFormatText extends CustomToolChatCompletionsCustomFormat {
+final class CustomToolChatCompletionsCustomFormatText
+    extends CustomToolChatCompletionsCustomFormat {
   final CustomToolChatCompletionsCustomFormatTextFormat value;
   const CustomToolChatCompletionsCustomFormatText(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CustomToolChatCompletionsCustomFormatGrammar extends CustomToolChatCompletionsCustomFormat {
+final class CustomToolChatCompletionsCustomFormatGrammar
+    extends CustomToolChatCompletionsCustomFormat {
   final CustomToolChatCompletionsCustomFormatGrammarFormat value;
   const CustomToolChatCompletionsCustomFormatGrammar(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

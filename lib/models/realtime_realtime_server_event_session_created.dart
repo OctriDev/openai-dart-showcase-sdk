@@ -10,12 +10,15 @@ part of 'realtime_realtime_server_event.dart';
 class RealtimeServerEventSessionCreated implements SdkJsonModel {
   /// The unique ID of the server event.
   final String eventId;
+
   /// The event type, must be `session.created`.
   final RealtimeServerEventSessionCreatedType type;
+
   /// The session configuration.
   final RealtimeServerEventSessionCreatedSession session;
 
-  const RealtimeServerEventSessionCreated({required this.eventId, required this.type, required this.session});
+  const RealtimeServerEventSessionCreated(
+      {required this.eventId, required this.type, required this.session});
 
   RealtimeServerEventSessionCreated Function({
     String eventId,
@@ -27,29 +30,46 @@ class RealtimeServerEventSessionCreated implements SdkJsonModel {
     Object? eventId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? session = sdkOmittedValue,
-  }) => RealtimeServerEventSessionCreated(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RealtimeServerEventSessionCreatedType,
-    session: identical(session, sdkOmittedValue) ? this.session : session as RealtimeServerEventSessionCreatedSession,
-  );
+  }) =>
+      RealtimeServerEventSessionCreated(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RealtimeServerEventSessionCreatedType,
+        session: identical(session, sdkOmittedValue)
+            ? this.session
+            : session as RealtimeServerEventSessionCreatedSession,
+      );
 
-  factory RealtimeServerEventSessionCreated.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeServerEventSessionCreated(
-    eventId: sdkRequired<String>(json['event_id'] as String?, 'event_id'),
-    type: sdkRequired<RealtimeServerEventSessionCreatedType>(
-      json['type'] != null ? RealtimeServerEventSessionCreatedType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    session: sdkRequired<RealtimeServerEventSessionCreatedSession>(
-      json['session'] != null ? RealtimeServerEventSessionCreatedSession.fromJson(json['session']) : null,
-      'session',
-    ),
-  ), json);
+  factory RealtimeServerEventSessionCreated.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeServerEventSessionCreated(
+            eventId:
+                sdkRequired<String>(json['event_id'] as String?, 'event_id'),
+            type: sdkRequired<RealtimeServerEventSessionCreatedType>(
+              json['type'] != null
+                  ? RealtimeServerEventSessionCreatedType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            session: sdkRequired<RealtimeServerEventSessionCreatedSession>(
+              json['session'] != null
+                  ? RealtimeServerEventSessionCreatedSession.fromJson(
+                      json['session'])
+                  : null,
+              'session',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event_id': eventId,
-    'type': type.toJson(),
-    'session': session.toJson(),
-  };
+        'event_id': eventId,
+        'type': type.toJson(),
+        'session': session.toJson(),
+      };
 }

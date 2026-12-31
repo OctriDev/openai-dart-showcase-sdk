@@ -10,29 +10,42 @@ sealed class BetaOutputContent extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = BetaOutputTextContent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaOutputContentText(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaOutputContentText(value);
+        }
       } catch (_) {}
       try {
         final value = BetaRefusalContent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaOutputContentRefusal(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaOutputContentRefusal(value);
+        }
       } catch (_) {}
       try {
         final value = BetaReasoningTextContent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaOutputContentReasoningText(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaOutputContentReasoningText(value);
+        }
       } catch (_) {}
     }
-    try { return BetaOutputContentText(BetaOutputTextContent.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return BetaOutputContentRefusal(BetaRefusalContent.fromJson(json as Map<String, dynamic>)); } catch (_) {}
     try {
-      return BetaOutputContentReasoningText(BetaReasoningTextContent.fromJson(json as Map<String, dynamic>));
+      return BetaOutputContentText(
+          BetaOutputTextContent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "output_text",
-        "refusal",
-        "reasoning_text",
-      }.contains(json["type"])
-    ) {
+    try {
+      return BetaOutputContentRefusal(
+          BetaRefusalContent.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return BetaOutputContentReasoningText(
+          BetaReasoningTextContent.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "output_text",
+          "refusal",
+          "reasoning_text",
+        }.contains(json["type"])) {
       return UnknownBetaOutputContent(json);
     }
     throw FormatException("No variant matched for BetaOutputContent");
@@ -42,25 +55,30 @@ sealed class BetaOutputContent extends SdkUnion {
 final class BetaOutputContentText extends BetaOutputContent {
   final BetaOutputTextContent value;
   const BetaOutputContentText(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaOutputContentRefusal extends BetaOutputContent {
   final BetaRefusalContent value;
   const BetaOutputContentRefusal(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaOutputContentReasoningText extends BetaOutputContent {
   final BetaReasoningTextContent value;
   const BetaOutputContentReasoningText(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaOutputContent] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownBetaOutputContent extends BetaOutputContent {
   final Map<String, dynamic> raw;
   const UnknownBetaOutputContent(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

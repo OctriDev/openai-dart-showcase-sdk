@@ -16,59 +16,73 @@ sealed class BetaWebSearchToolCallAction extends SdkUnion {
       } catch (_) {}
       try {
         final value = BetaWebSearchActionOpenPage.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaWebSearchToolCallActionOpenPage(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaWebSearchToolCallActionOpenPage(value);
+        }
       } catch (_) {}
       try {
         final value = BetaWebSearchActionFind.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaWebSearchToolCallActionFind(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaWebSearchToolCallActionFind(value);
+        }
       } catch (_) {}
     }
     try {
       return BetaWebSearchToolCallActionBetaWebSearchActionSearch(
-        BetaWebSearchActionSearch.fromJson(json as Map<String, dynamic>)
-      );
+          BetaWebSearchActionSearch.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return BetaWebSearchToolCallActionOpenPage(BetaWebSearchActionOpenPage.fromJson(json as Map<String, dynamic>));
+      return BetaWebSearchToolCallActionOpenPage(
+          BetaWebSearchActionOpenPage.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return BetaWebSearchToolCallActionFind(BetaWebSearchActionFind.fromJson(json as Map<String, dynamic>));
+      return BetaWebSearchToolCallActionFind(
+          BetaWebSearchActionFind.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "search",
-        "open_page",
-        "find_in_page",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "search",
+          "open_page",
+          "find_in_page",
+        }.contains(json["type"])) {
       return UnknownBetaWebSearchToolCallAction(json);
     }
     throw FormatException("No variant matched for BetaWebSearchToolCallAction");
   }
 }
 
-final class BetaWebSearchToolCallActionBetaWebSearchActionSearch extends BetaWebSearchToolCallAction {
+final class BetaWebSearchToolCallActionBetaWebSearchActionSearch
+    extends BetaWebSearchToolCallAction {
   final BetaWebSearchActionSearch value;
   const BetaWebSearchToolCallActionBetaWebSearchActionSearch(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaWebSearchToolCallActionOpenPage extends BetaWebSearchToolCallAction {
+final class BetaWebSearchToolCallActionOpenPage
+    extends BetaWebSearchToolCallAction {
   final BetaWebSearchActionOpenPage value;
   const BetaWebSearchToolCallActionOpenPage(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaWebSearchToolCallActionFind extends BetaWebSearchToolCallAction {
+final class BetaWebSearchToolCallActionFind
+    extends BetaWebSearchToolCallAction {
   final BetaWebSearchActionFind value;
   const BetaWebSearchToolCallActionFind(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaWebSearchToolCallAction] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaWebSearchToolCallAction extends BetaWebSearchToolCallAction {
+final class UnknownBetaWebSearchToolCallAction
+    extends BetaWebSearchToolCallAction {
   final Map<String, dynamic> raw;
   const UnknownBetaWebSearchToolCallAction(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

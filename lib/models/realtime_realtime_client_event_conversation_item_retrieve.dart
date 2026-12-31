@@ -12,12 +12,15 @@ part of 'realtime_realtime_client.dart';
 class RealtimeClientEventConversationItemRetrieve implements SdkJsonModel {
   /// Optional client-generated ID used to identify this event.
   final String? eventId;
+
   /// The event type, must be `conversation.item.retrieve`.
   final RealtimeClientEventConversationItemRetrieveType type;
+
   /// The ID of the item to retrieve.
   final String itemId;
 
-  const RealtimeClientEventConversationItemRetrieve({this.eventId, required this.type, required this.itemId});
+  const RealtimeClientEventConversationItemRetrieve(
+      {this.eventId, required this.type, required this.itemId});
 
   RealtimeClientEventConversationItemRetrieve Function({
     String? eventId,
@@ -29,26 +32,38 @@ class RealtimeClientEventConversationItemRetrieve implements SdkJsonModel {
     Object? eventId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? itemId = sdkOmittedValue,
-  }) => RealtimeClientEventConversationItemRetrieve(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RealtimeClientEventConversationItemRetrieveType,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-  );
+  }) =>
+      RealtimeClientEventConversationItemRetrieve(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RealtimeClientEventConversationItemRetrieveType,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+      );
 
-  factory RealtimeClientEventConversationItemRetrieve.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeClientEventConversationItemRetrieve(
-    eventId: json['event_id'] as String?,
-    type: sdkRequired<RealtimeClientEventConversationItemRetrieveType>(
-      json['type'] != null ? RealtimeClientEventConversationItemRetrieveType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-  ), json);
+  factory RealtimeClientEventConversationItemRetrieve.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeClientEventConversationItemRetrieve(
+            eventId: json['event_id'] as String?,
+            type: sdkRequired<RealtimeClientEventConversationItemRetrieveType>(
+              json['type'] != null
+                  ? RealtimeClientEventConversationItemRetrieveType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (eventId case final value?) 'event_id': value,
-    'type': type.toJson(),
-    'item_id': itemId,
-  };
+        if (eventId case final value?) 'event_id': value,
+        'type': type.toJson(),
+        'item_id': itemId,
+      };
 }

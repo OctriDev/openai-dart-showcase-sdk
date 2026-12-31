@@ -7,51 +7,70 @@ part of 'responses_beta_web.dart';
 sealed class BetaWebSearchActionOpenPageUrl extends SdkUnion {
   const BetaWebSearchActionOpenPageUrl();
   factory BetaWebSearchActionOpenPageUrl.fromJson(Object? json) {
-    if (json is String) { return BetaWebSearchActionOpenPageUrlString(json); }
-    throw FormatException("No variant matched for BetaWebSearchActionOpenPageUrl");
+    if (json is String) {
+      return BetaWebSearchActionOpenPageUrlString(json);
+    }
+    throw FormatException(
+        "No variant matched for BetaWebSearchActionOpenPageUrl");
   }
 }
 
-final class BetaWebSearchActionOpenPageUrlString extends BetaWebSearchActionOpenPageUrl {
+final class BetaWebSearchActionOpenPageUrlString
+    extends BetaWebSearchActionOpenPageUrl {
   final String value;
   const BetaWebSearchActionOpenPageUrlString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Action type "open_page" - Opens a specific URL from search results.
 class BetaWebSearchActionOpenPage implements SdkJsonModel {
   /// The action type.
   final BetaWebSearchActionOpenPageType type;
+
   /// The URL opened by the model.
   final String? url;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const BetaWebSearchActionOpenPage({required this.type, this.url, this.clear = const {}});
+  const BetaWebSearchActionOpenPage(
+      {required this.type, this.url, this.clear = const {}});
 
-  BetaWebSearchActionOpenPage Function({BetaWebSearchActionOpenPageType type, String? url}) get copyWith => _copyWith;
+  BetaWebSearchActionOpenPage Function(
+      {BetaWebSearchActionOpenPageType type,
+      String? url}) get copyWith => _copyWith;
 
   BetaWebSearchActionOpenPage _copyWith({
     Object? type = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => BetaWebSearchActionOpenPage(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaWebSearchActionOpenPageType,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    clear: clear,
-  );
+  }) =>
+      BetaWebSearchActionOpenPage(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaWebSearchActionOpenPageType,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        clear: clear,
+      );
 
-  factory BetaWebSearchActionOpenPage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaWebSearchActionOpenPage(
-    type: sdkRequired<BetaWebSearchActionOpenPageType>(
-      json['type'] != null ? BetaWebSearchActionOpenPageType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    url: json['url'] as String?,
-  ), json);
+  factory BetaWebSearchActionOpenPage.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaWebSearchActionOpenPage(
+            type: sdkRequired<BetaWebSearchActionOpenPageType>(
+              json['type'] != null
+                  ? BetaWebSearchActionOpenPageType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            url: json['url'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'url'}),
-    'type': type.toJson(),
-    if (url case final value?) 'url': value,
-  };
+        ...sdkClearedFields(clear, const {'url'}),
+        'type': type.toJson(),
+        if (url case final value?) 'url': value,
+      };
 }

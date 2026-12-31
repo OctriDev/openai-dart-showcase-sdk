@@ -8,38 +8,53 @@ part of 'certificates.dart';
 class CertificateCertificateDetails implements SdkJsonModel {
   /// The Unix timestamp (in seconds) of when the certificate becomes valid.
   final int? validAt;
+
   /// The Unix timestamp (in seconds) of when the certificate expires.
   final int? expiresAt;
+
   /// The content of the certificate in PEM format.
   final String? content;
 
-  const CertificateCertificateDetails({this.validAt, this.expiresAt, this.content});
+  const CertificateCertificateDetails(
+      {this.validAt, this.expiresAt, this.content});
 
-  CertificateCertificateDetails Function({int? validAt, int? expiresAt, String? content}) get copyWith => _copyWith;
+  CertificateCertificateDetails Function(
+      {int? validAt,
+      int? expiresAt,
+      String? content}) get copyWith => _copyWith;
 
   CertificateCertificateDetails _copyWith({
     Object? validAt = sdkOmittedValue,
     Object? expiresAt = sdkOmittedValue,
     Object? content = sdkOmittedValue,
-  }) => CertificateCertificateDetails(
-    validAt: identical(validAt, sdkOmittedValue) ? this.validAt : validAt as int?,
-    expiresAt: identical(expiresAt, sdkOmittedValue) ? this.expiresAt : expiresAt as int?,
-    content: identical(content, sdkOmittedValue) ? this.content : content as String?,
-  );
+  }) =>
+      CertificateCertificateDetails(
+        validAt: identical(validAt, sdkOmittedValue)
+            ? this.validAt
+            : validAt as int?,
+        expiresAt: identical(expiresAt, sdkOmittedValue)
+            ? this.expiresAt
+            : expiresAt as int?,
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as String?,
+      );
 
   factory CertificateCertificateDetails.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CertificateCertificateDetails(
-    validAt: (json['valid_at'] as num?)?.toInt(),
-    expiresAt: (json['expires_at'] as num?)?.toInt(),
-    content: json['content'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          CertificateCertificateDetails(
+            validAt: (json['valid_at'] as num?)?.toInt(),
+            expiresAt: (json['expires_at'] as num?)?.toInt(),
+            content: json['content'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (validAt case final value?) 'valid_at': value,
-    if (expiresAt case final value?) 'expires_at': value,
-    if (content case final value?) 'content': value,
-  };
+        if (validAt case final value?) 'valid_at': value,
+        if (expiresAt case final value?) 'expires_at': value,
+        if (content case final value?) 'content': value,
+      };
 }
 
 /// Represents an individual `certificate` uploaded to the organization.
@@ -51,14 +66,19 @@ class Certificate implements SdkJsonModel {
   /// - If listing, activating, or deactivating certificates for a project, the object type is
   ///   `organization.project.certificate`.
   final CertificateObject object;
+
   /// The identifier, which can be referenced in API endpoints
   final String id;
+
   /// The name of the certificate.
   final String? name;
+
   /// The Unix timestamp (in seconds) of when the certificate was uploaded.
   final int createdAt;
+
   /// Required object value serialized in the `certificate_details` wire field.
   final CertificateCertificateDetails certificateDetails;
+
   /// Whether the certificate is currently active at the specified scope. Not returned when getting details for a
   /// specific certificate.
   final bool? active;
@@ -88,90 +108,120 @@ class Certificate implements SdkJsonModel {
     Object? createdAt = sdkOmittedValue,
     Object? certificateDetails = sdkOmittedValue,
     Object? active = sdkOmittedValue,
-  }) => Certificate(
-    object: identical(object, sdkOmittedValue) ? this.object : object as CertificateObject,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int,
-    certificateDetails: identical(
-      certificateDetails,
-      sdkOmittedValue,
-    ) ? this.certificateDetails : certificateDetails as CertificateCertificateDetails,
-    active: identical(active, sdkOmittedValue) ? this.active : active as bool?,
-  );
+  }) =>
+      Certificate(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as CertificateObject,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int,
+        certificateDetails: identical(
+          certificateDetails,
+          sdkOmittedValue,
+        )
+            ? this.certificateDetails
+            : certificateDetails as CertificateCertificateDetails,
+        active:
+            identical(active, sdkOmittedValue) ? this.active : active as bool?,
+      );
 
-  factory Certificate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Certificate(
-    object: sdkRequired<CertificateObject>(
-      json['object'] != null ? CertificateObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    name: json['name'] as String?,
-    createdAt: sdkRequired<int>((json['created_at'] as num?)?.toInt(), 'created_at'),
-    certificateDetails: sdkRequired<CertificateCertificateDetails>(
-      json['certificate_details'] != null ? CertificateCertificateDetails.fromJson(
-        json['certificate_details'] as Map<String, dynamic>
-      ) : null,
-      'certificate_details',
-    ),
-    active: json['active'] as bool?,
-  ), json);
+  factory Certificate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Certificate(
+        object: sdkRequired<CertificateObject>(
+          json['object'] != null
+              ? CertificateObject.fromJson(json['object'] as String)
+              : null,
+          'object',
+        ),
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        name: json['name'] as String?,
+        createdAt: sdkRequired<int>(
+            (json['created_at'] as num?)?.toInt(), 'created_at'),
+        certificateDetails: sdkRequired<CertificateCertificateDetails>(
+          json['certificate_details'] != null
+              ? CertificateCertificateDetails.fromJson(
+                  json['certificate_details'] as Map<String, dynamic>)
+              : null,
+          'certificate_details',
+        ),
+        active: json['active'] as bool?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'id': id,
-    'name': name,
-    'created_at': createdAt,
-    'certificate_details': certificateDetails.toJson(),
-    if (active case final value?) 'active': value,
-  };
+        'object': object.toJson(),
+        'id': id,
+        'name': name,
+        'created_at': createdAt,
+        'certificate_details': certificateDetails.toJson(),
+        if (active case final value?) 'active': value,
+      };
 }
 
 /// Required object value serialized in the `certificate_details` wire field.
 class OrganizationCertificateCertificateDetails implements SdkJsonModel {
   /// The Unix timestamp (in seconds) of when the certificate becomes valid.
   final int? validAt;
+
   /// The Unix timestamp (in seconds) of when the certificate expires.
   final int? expiresAt;
 
-  const OrganizationCertificateCertificateDetails({this.validAt, this.expiresAt});
+  const OrganizationCertificateCertificateDetails(
+      {this.validAt, this.expiresAt});
 
-  OrganizationCertificateCertificateDetails Function({int? validAt, int? expiresAt}) get copyWith => _copyWith;
+  OrganizationCertificateCertificateDetails Function(
+      {int? validAt, int? expiresAt}) get copyWith => _copyWith;
 
   OrganizationCertificateCertificateDetails _copyWith({
     Object? validAt = sdkOmittedValue,
     Object? expiresAt = sdkOmittedValue,
-  }) => OrganizationCertificateCertificateDetails(
-    validAt: identical(validAt, sdkOmittedValue) ? this.validAt : validAt as int?,
-    expiresAt: identical(expiresAt, sdkOmittedValue) ? this.expiresAt : expiresAt as int?,
-  );
+  }) =>
+      OrganizationCertificateCertificateDetails(
+        validAt: identical(validAt, sdkOmittedValue)
+            ? this.validAt
+            : validAt as int?,
+        expiresAt: identical(expiresAt, sdkOmittedValue)
+            ? this.expiresAt
+            : expiresAt as int?,
+      );
 
-  factory OrganizationCertificateCertificateDetails.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(OrganizationCertificateCertificateDetails(
-    validAt: (json['valid_at'] as num?)?.toInt(),
-    expiresAt: (json['expires_at'] as num?)?.toInt(),
-  ), json);
+  factory OrganizationCertificateCertificateDetails.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OrganizationCertificateCertificateDetails(
+            validAt: (json['valid_at'] as num?)?.toInt(),
+            expiresAt: (json['expires_at'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (validAt case final value?) 'valid_at': value,
-    if (expiresAt case final value?) 'expires_at': value,
-  };
+        if (validAt case final value?) 'valid_at': value,
+        if (expiresAt case final value?) 'expires_at': value,
+      };
 }
 
 /// Represents an individual certificate configured at the organization level.
 class OrganizationCertificate implements SdkJsonModel {
   /// The object type, which is always `organization.certificate`.
   final OrganizationCertificateObject object;
+
   /// The identifier, which can be referenced in API endpoints
   final String id;
+
   /// The name of the certificate.
   final String? name;
+
   /// The Unix timestamp (in seconds) of when the certificate was uploaded.
   final int createdAt;
+
   /// Required object value serialized in the `certificate_details` wire field.
   final OrganizationCertificateCertificateDetails certificateDetails;
+
   /// Whether the certificate is currently active at the organization level.
   final bool active;
 
@@ -200,90 +250,123 @@ class OrganizationCertificate implements SdkJsonModel {
     Object? createdAt = sdkOmittedValue,
     Object? certificateDetails = sdkOmittedValue,
     Object? active = sdkOmittedValue,
-  }) => OrganizationCertificate(
-    object: identical(object, sdkOmittedValue) ? this.object : object as OrganizationCertificateObject,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int,
-    certificateDetails: identical(
-      certificateDetails,
-      sdkOmittedValue,
-    ) ? this.certificateDetails : certificateDetails as OrganizationCertificateCertificateDetails,
-    active: identical(active, sdkOmittedValue) ? this.active : active as bool,
-  );
+  }) =>
+      OrganizationCertificate(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as OrganizationCertificateObject,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int,
+        certificateDetails: identical(
+          certificateDetails,
+          sdkOmittedValue,
+        )
+            ? this.certificateDetails
+            : certificateDetails as OrganizationCertificateCertificateDetails,
+        active:
+            identical(active, sdkOmittedValue) ? this.active : active as bool,
+      );
 
-  factory OrganizationCertificate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(OrganizationCertificate(
-    object: sdkRequired<OrganizationCertificateObject>(
-      json['object'] != null ? OrganizationCertificateObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    name: json['name'] as String?,
-    createdAt: sdkRequired<int>((json['created_at'] as num?)?.toInt(), 'created_at'),
-    certificateDetails: sdkRequired<OrganizationCertificateCertificateDetails>(
-      json['certificate_details'] != null ? OrganizationCertificateCertificateDetails.fromJson(
-        json['certificate_details'] as Map<String, dynamic>
-      ) : null,
-      'certificate_details',
-    ),
-    active: sdkRequired<bool>(json['active'] as bool?, 'active'),
-  ), json);
+  factory OrganizationCertificate.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OrganizationCertificate(
+            object: sdkRequired<OrganizationCertificateObject>(
+              json['object'] != null
+                  ? OrganizationCertificateObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            name: json['name'] as String?,
+            createdAt: sdkRequired<int>(
+                (json['created_at'] as num?)?.toInt(), 'created_at'),
+            certificateDetails:
+                sdkRequired<OrganizationCertificateCertificateDetails>(
+              json['certificate_details'] != null
+                  ? OrganizationCertificateCertificateDetails.fromJson(
+                      json['certificate_details'] as Map<String, dynamic>)
+                  : null,
+              'certificate_details',
+            ),
+            active: sdkRequired<bool>(json['active'] as bool?, 'active'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'id': id,
-    'name': name,
-    'created_at': createdAt,
-    'certificate_details': certificateDetails.toJson(),
-    'active': active,
-  };
+        'object': object.toJson(),
+        'id': id,
+        'name': name,
+        'created_at': createdAt,
+        'certificate_details': certificateDetails.toJson(),
+        'active': active,
+      };
 }
 
 /// Required object value serialized in the `certificate_details` wire field.
 class OrganizationProjectCertificateCertificateDetails implements SdkJsonModel {
   /// The Unix timestamp (in seconds) of when the certificate becomes valid.
   final int? validAt;
+
   /// The Unix timestamp (in seconds) of when the certificate expires.
   final int? expiresAt;
 
-  const OrganizationProjectCertificateCertificateDetails({this.validAt, this.expiresAt});
+  const OrganizationProjectCertificateCertificateDetails(
+      {this.validAt, this.expiresAt});
 
-  OrganizationProjectCertificateCertificateDetails Function({int? validAt, int? expiresAt}) get copyWith => _copyWith;
+  OrganizationProjectCertificateCertificateDetails Function(
+      {int? validAt, int? expiresAt}) get copyWith => _copyWith;
 
   OrganizationProjectCertificateCertificateDetails _copyWith({
     Object? validAt = sdkOmittedValue,
     Object? expiresAt = sdkOmittedValue,
-  }) => OrganizationProjectCertificateCertificateDetails(
-    validAt: identical(validAt, sdkOmittedValue) ? this.validAt : validAt as int?,
-    expiresAt: identical(expiresAt, sdkOmittedValue) ? this.expiresAt : expiresAt as int?,
-  );
+  }) =>
+      OrganizationProjectCertificateCertificateDetails(
+        validAt: identical(validAt, sdkOmittedValue)
+            ? this.validAt
+            : validAt as int?,
+        expiresAt: identical(expiresAt, sdkOmittedValue)
+            ? this.expiresAt
+            : expiresAt as int?,
+      );
 
-  factory OrganizationProjectCertificateCertificateDetails.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(OrganizationProjectCertificateCertificateDetails(
-    validAt: (json['valid_at'] as num?)?.toInt(),
-    expiresAt: (json['expires_at'] as num?)?.toInt(),
-  ), json);
+  factory OrganizationProjectCertificateCertificateDetails.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OrganizationProjectCertificateCertificateDetails(
+            validAt: (json['valid_at'] as num?)?.toInt(),
+            expiresAt: (json['expires_at'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (validAt case final value?) 'valid_at': value,
-    if (expiresAt case final value?) 'expires_at': value,
-  };
+        if (validAt case final value?) 'valid_at': value,
+        if (expiresAt case final value?) 'expires_at': value,
+      };
 }
 
 /// Represents an individual certificate configured at the project level.
 class OrganizationProjectCertificate implements SdkJsonModel {
   /// The object type, which is always `organization.project.certificate`.
   final OrganizationProjectCertificateObject object;
+
   /// The identifier, which can be referenced in API endpoints
   final String id;
+
   /// The name of the certificate.
   final String? name;
+
   /// The Unix timestamp (in seconds) of when the certificate was uploaded.
   final int createdAt;
+
   /// Required object value serialized in the `certificate_details` wire field.
   final OrganizationProjectCertificateCertificateDetails certificateDetails;
+
   /// Whether the certificate is currently active at the project level.
   final bool active;
 
@@ -312,45 +395,62 @@ class OrganizationProjectCertificate implements SdkJsonModel {
     Object? createdAt = sdkOmittedValue,
     Object? certificateDetails = sdkOmittedValue,
     Object? active = sdkOmittedValue,
-  }) => OrganizationProjectCertificate(
-    object: identical(object, sdkOmittedValue) ? this.object : object as OrganizationProjectCertificateObject,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int,
-    certificateDetails: identical(
-      certificateDetails,
-      sdkOmittedValue,
-    ) ? this.certificateDetails : certificateDetails as OrganizationProjectCertificateCertificateDetails,
-    active: identical(active, sdkOmittedValue) ? this.active : active as bool,
-  );
+  }) =>
+      OrganizationProjectCertificate(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as OrganizationProjectCertificateObject,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int,
+        certificateDetails: identical(
+          certificateDetails,
+          sdkOmittedValue,
+        )
+            ? this.certificateDetails
+            : certificateDetails
+                as OrganizationProjectCertificateCertificateDetails,
+        active:
+            identical(active, sdkOmittedValue) ? this.active : active as bool,
+      );
 
   factory OrganizationProjectCertificate.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(OrganizationProjectCertificate(
-    object: sdkRequired<OrganizationProjectCertificateObject>(
-      json['object'] != null ? OrganizationProjectCertificateObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    name: json['name'] as String?,
-    createdAt: sdkRequired<int>((json['created_at'] as num?)?.toInt(), 'created_at'),
-    certificateDetails: sdkRequired<OrganizationProjectCertificateCertificateDetails>(
-      json['certificate_details'] != null ? OrganizationProjectCertificateCertificateDetails.fromJson(
-        json['certificate_details'] as Map<String, dynamic>
-      ) : null,
-      'certificate_details',
-    ),
-    active: sdkRequired<bool>(json['active'] as bool?, 'active'),
-  ), json);
+      sdkKeepRawJson(
+          OrganizationProjectCertificate(
+            object: sdkRequired<OrganizationProjectCertificateObject>(
+              json['object'] != null
+                  ? OrganizationProjectCertificateObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            name: json['name'] as String?,
+            createdAt: sdkRequired<int>(
+                (json['created_at'] as num?)?.toInt(), 'created_at'),
+            certificateDetails:
+                sdkRequired<OrganizationProjectCertificateCertificateDetails>(
+              json['certificate_details'] != null
+                  ? OrganizationProjectCertificateCertificateDetails.fromJson(
+                      json['certificate_details'] as Map<String, dynamic>)
+                  : null,
+              'certificate_details',
+            ),
+            active: sdkRequired<bool>(json['active'] as bool?, 'active'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'id': id,
-    'name': name,
-    'created_at': createdAt,
-    'certificate_details': certificateDetails.toJson(),
-    'active': active,
-  };
+        'object': object.toJson(),
+        'id': id,
+        'name': name,
+        'created_at': createdAt,
+        'certificate_details': certificateDetails.toJson(),
+        'active': active,
+      };
 }
 
 /// Typed representation of the `ToggleCertificatesRequest` API schema.
@@ -360,21 +460,31 @@ class ToggleCertificatesRequest implements SdkJsonModel {
 
   const ToggleCertificatesRequest({required this.certificateIds});
 
-  ToggleCertificatesRequest Function({List<String> certificateIds}) get copyWith => _copyWith;
+  ToggleCertificatesRequest Function({List<String> certificateIds})
+      get copyWith => _copyWith;
 
-  ToggleCertificatesRequest _copyWith({Object? certificateIds = sdkOmittedValue}) => ToggleCertificatesRequest(
-    certificateIds: identical(certificateIds, sdkOmittedValue) ? this.certificateIds : certificateIds as List<String>,
-  );
+  ToggleCertificatesRequest _copyWith(
+          {Object? certificateIds = sdkOmittedValue}) =>
+      ToggleCertificatesRequest(
+        certificateIds: identical(certificateIds, sdkOmittedValue)
+            ? this.certificateIds
+            : certificateIds as List<String>,
+      );
 
-  factory ToggleCertificatesRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ToggleCertificatesRequest(
-    certificateIds: sdkRequired<List<String>>(
-      (json['certificate_ids'] as List?)?.map((e) => e as String).toList(),
-      'certificate_ids',
-    ),
-  ), json);
+  factory ToggleCertificatesRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ToggleCertificatesRequest(
+            certificateIds: sdkRequired<List<String>>(
+              (json['certificate_ids'] as List?)
+                  ?.map((e) => e as String)
+                  .toList(),
+              'certificate_ids',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'certificate_ids': certificateIds,
-  };
+        'certificate_ids': certificateIds,
+      };
 }

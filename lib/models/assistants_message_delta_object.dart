@@ -8,6 +8,7 @@ part of 'assistants_message.dart';
 class MessageDeltaObjectDelta implements SdkJsonModel {
   /// The entity that produced the message. One of `user` or `assistant`.
   final MessageDeltaObjectDeltaRole? role;
+
   /// The content of the message in array of text and/or images.
   final List<MessageDeltaObjectDeltaContentItem>? content;
 
@@ -21,33 +22,49 @@ class MessageDeltaObjectDelta implements SdkJsonModel {
   MessageDeltaObjectDelta _copyWith({
     Object? role = sdkOmittedValue,
     Object? content = sdkOmittedValue,
-  }) => MessageDeltaObjectDelta(
-    role: identical(role, sdkOmittedValue) ? this.role : role as MessageDeltaObjectDeltaRole?,
-    content: identical(content, sdkOmittedValue) ? this.content : content as List<MessageDeltaObjectDeltaContentItem>?,
-  );
+  }) =>
+      MessageDeltaObjectDelta(
+        role: identical(role, sdkOmittedValue)
+            ? this.role
+            : role as MessageDeltaObjectDeltaRole?,
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as List<MessageDeltaObjectDeltaContentItem>?,
+      );
 
-  factory MessageDeltaObjectDelta.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(MessageDeltaObjectDelta(
-    role: json['role'] != null ? MessageDeltaObjectDeltaRole.fromJson(json['role'] as String) : null,
-    content: (json['content'] as List?)?.map((e) => MessageDeltaObjectDeltaContentItem.fromJson(e)).toList(),
-  ), json);
+  factory MessageDeltaObjectDelta.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MessageDeltaObjectDelta(
+            role: json['role'] != null
+                ? MessageDeltaObjectDeltaRole.fromJson(json['role'] as String)
+                : null,
+            content: (json['content'] as List?)
+                ?.map((e) => MessageDeltaObjectDeltaContentItem.fromJson(e))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (role case final value?) 'role': value.toJson(),
-    if (content case final value?) 'content': value.map((item) => item.toJson()).toList(),
-  };
+        if (role case final value?) 'role': value.toJson(),
+        if (content case final value?)
+          'content': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// Represents a message delta i.e. any changed fields on a message during streaming.
 class MessageDeltaObject implements SdkJsonModel {
   /// The identifier of the message, which can be referenced in API endpoints.
   final String id;
+
   /// The object type, which is always `thread.message.delta`.
   final MessageDeltaObjectObject object;
+
   /// The delta containing the fields that have changed on the Message.
   final MessageDeltaObjectDelta delta;
 
-  const MessageDeltaObject({required this.id, required this.object, required this.delta});
+  const MessageDeltaObject(
+      {required this.id, required this.object, required this.delta});
 
   MessageDeltaObject Function({
     String id,
@@ -59,28 +76,41 @@ class MessageDeltaObject implements SdkJsonModel {
     Object? id = sdkOmittedValue,
     Object? object = sdkOmittedValue,
     Object? delta = sdkOmittedValue,
-  }) => MessageDeltaObject(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    object: identical(object, sdkOmittedValue) ? this.object : object as MessageDeltaObjectObject,
-    delta: identical(delta, sdkOmittedValue) ? this.delta : delta as MessageDeltaObjectDelta,
-  );
+  }) =>
+      MessageDeltaObject(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as MessageDeltaObjectObject,
+        delta: identical(delta, sdkOmittedValue)
+            ? this.delta
+            : delta as MessageDeltaObjectDelta,
+      );
 
-  factory MessageDeltaObject.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(MessageDeltaObject(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    object: sdkRequired<MessageDeltaObjectObject>(
-      json['object'] != null ? MessageDeltaObjectObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    delta: sdkRequired<MessageDeltaObjectDelta>(
-      json['delta'] != null ? MessageDeltaObjectDelta.fromJson(json['delta'] as Map<String, dynamic>) : null,
-      'delta',
-    ),
-  ), json);
+  factory MessageDeltaObject.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MessageDeltaObject(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            object: sdkRequired<MessageDeltaObjectObject>(
+              json['object'] != null
+                  ? MessageDeltaObjectObject.fromJson(json['object'] as String)
+                  : null,
+              'object',
+            ),
+            delta: sdkRequired<MessageDeltaObjectDelta>(
+              json['delta'] != null
+                  ? MessageDeltaObjectDelta.fromJson(
+                      json['delta'] as Map<String, dynamic>)
+                  : null,
+              'delta',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'object': object.toJson(),
-    'delta': delta.toJson(),
-  };
+        'id': id,
+        'object': object.toJson(),
+        'delta': delta.toJson(),
+      };
 }

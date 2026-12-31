@@ -8,10 +8,13 @@ part of 'responses_response_image.dart';
 class ResponseImageGenCallCompletedEvent implements SdkJsonModel {
   /// The type of the event. Always 'response.image_generation_call.completed'.
   final ResponseImageGenCallCompletedEventType type;
+
   /// The index of the output item in the response's output array.
   final int outputIndex;
+
   /// The sequence number of this event.
   final int sequenceNumber;
+
   /// The unique identifier of the image generation item being processed.
   final String itemId;
 
@@ -34,41 +37,60 @@ class ResponseImageGenCallCompletedEvent implements SdkJsonModel {
     Object? outputIndex = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
     Object? itemId = sdkOmittedValue,
-  }) => ResponseImageGenCallCompletedEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseImageGenCallCompletedEventType,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-  );
+  }) =>
+      ResponseImageGenCallCompletedEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseImageGenCallCompletedEventType,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+      );
 
-  factory ResponseImageGenCallCompletedEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponseImageGenCallCompletedEvent(
-    type: sdkRequired<ResponseImageGenCallCompletedEventType>(
-      json['type'] != null ? ResponseImageGenCallCompletedEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-  ), json);
+  factory ResponseImageGenCallCompletedEvent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseImageGenCallCompletedEvent(
+            type: sdkRequired<ResponseImageGenCallCompletedEventType>(
+              json['type'] != null
+                  ? ResponseImageGenCallCompletedEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'output_index': outputIndex,
-    'sequence_number': sequenceNumber,
-    'item_id': itemId,
-  };
+        'type': type.toJson(),
+        'output_index': outputIndex,
+        'sequence_number': sequenceNumber,
+        'item_id': itemId,
+      };
 }
 
 /// Emitted when an image generation tool call is actively generating an image (intermediate state).
 class ResponseImageGenCallGeneratingEvent implements SdkJsonModel {
   /// The type of the event. Always 'response.image_generation_call.generating'.
   final ResponseImageGenCallGeneratingEventType type;
+
   /// The index of the output item in the response's output array.
   final int outputIndex;
+
   /// The unique identifier of the image generation item being processed.
   final String itemId;
+
   /// The sequence number of the image generation item being processed.
   final int sequenceNumber;
 
@@ -91,41 +113,60 @@ class ResponseImageGenCallGeneratingEvent implements SdkJsonModel {
     Object? outputIndex = sdkOmittedValue,
     Object? itemId = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
-  }) => ResponseImageGenCallGeneratingEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseImageGenCallGeneratingEventType,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-  );
+  }) =>
+      ResponseImageGenCallGeneratingEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseImageGenCallGeneratingEventType,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+      );
 
-  factory ResponseImageGenCallGeneratingEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponseImageGenCallGeneratingEvent(
-    type: sdkRequired<ResponseImageGenCallGeneratingEventType>(
-      json['type'] != null ? ResponseImageGenCallGeneratingEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-  ), json);
+  factory ResponseImageGenCallGeneratingEvent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseImageGenCallGeneratingEvent(
+            type: sdkRequired<ResponseImageGenCallGeneratingEventType>(
+              json['type'] != null
+                  ? ResponseImageGenCallGeneratingEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'output_index': outputIndex,
-    'item_id': itemId,
-    'sequence_number': sequenceNumber,
-  };
+        'type': type.toJson(),
+        'output_index': outputIndex,
+        'item_id': itemId,
+        'sequence_number': sequenceNumber,
+      };
 }
 
 /// Emitted when an image generation tool call is in progress.
 class ResponseImageGenCallInProgressEvent implements SdkJsonModel {
   /// The type of the event. Always 'response.image_generation_call.in_progress'.
   final ResponseImageGenCallInProgressEventType type;
+
   /// The index of the output item in the response's output array.
   final int outputIndex;
+
   /// The unique identifier of the image generation item being processed.
   final String itemId;
+
   /// The sequence number of the image generation item being processed.
   final int sequenceNumber;
 
@@ -148,53 +189,78 @@ class ResponseImageGenCallInProgressEvent implements SdkJsonModel {
     Object? outputIndex = sdkOmittedValue,
     Object? itemId = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
-  }) => ResponseImageGenCallInProgressEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseImageGenCallInProgressEventType,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-  );
+  }) =>
+      ResponseImageGenCallInProgressEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseImageGenCallInProgressEventType,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+      );
 
-  factory ResponseImageGenCallInProgressEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponseImageGenCallInProgressEvent(
-    type: sdkRequired<ResponseImageGenCallInProgressEventType>(
-      json['type'] != null ? ResponseImageGenCallInProgressEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-  ), json);
+  factory ResponseImageGenCallInProgressEvent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseImageGenCallInProgressEvent(
+            type: sdkRequired<ResponseImageGenCallInProgressEventType>(
+              json['type'] != null
+                  ? ResponseImageGenCallInProgressEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'output_index': outputIndex,
-    'item_id': itemId,
-    'sequence_number': sequenceNumber,
-  };
+        'type': type.toJson(),
+        'output_index': outputIndex,
+        'item_id': itemId,
+        'sequence_number': sequenceNumber,
+      };
 }
 
 /// Emitted when a partial image is available during image generation streaming.
 class ResponseImageGenCallPartialImageEvent implements SdkJsonModel {
   /// The type of the event. Always 'response.image_generation_call.partial_image'.
   final ResponseImageGenCallPartialImageEventType type;
+
   /// The index of the output item in the response's output array.
   final int outputIndex;
+
   /// The unique identifier of the image generation item being processed.
   final String itemId;
+
   /// The sequence number of the image generation item being processed.
   final int sequenceNumber;
+
   /// 0-based index for the partial image (backend is 1-based, but this is 0-based for the user).
   final int partialImageIndex;
+
   /// Base64-encoded partial image data, suitable for rendering as an image.
   final String partialImageB64;
+
   /// The image size that was used.
   final String? size;
+
   /// The image quality that was used.
   final String? quality;
+
   /// The background setting that was used.
   final String? background;
+
   /// The output format that was used.
   final String? outputFormat;
 
@@ -235,47 +301,76 @@ class ResponseImageGenCallPartialImageEvent implements SdkJsonModel {
     Object? quality = sdkOmittedValue,
     Object? background = sdkOmittedValue,
     Object? outputFormat = sdkOmittedValue,
-  }) => ResponseImageGenCallPartialImageEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseImageGenCallPartialImageEventType,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-    partialImageIndex: identical(partialImageIndex, sdkOmittedValue) ? this.partialImageIndex : partialImageIndex as int,
-    partialImageB64: identical(partialImageB64, sdkOmittedValue) ? this.partialImageB64 : partialImageB64 as String,
-    size: identical(size, sdkOmittedValue) ? this.size : size as String?,
-    quality: identical(quality, sdkOmittedValue) ? this.quality : quality as String?,
-    background: identical(background, sdkOmittedValue) ? this.background : background as String?,
-    outputFormat: identical(outputFormat, sdkOmittedValue) ? this.outputFormat : outputFormat as String?,
-  );
+  }) =>
+      ResponseImageGenCallPartialImageEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseImageGenCallPartialImageEventType,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+        partialImageIndex: identical(partialImageIndex, sdkOmittedValue)
+            ? this.partialImageIndex
+            : partialImageIndex as int,
+        partialImageB64: identical(partialImageB64, sdkOmittedValue)
+            ? this.partialImageB64
+            : partialImageB64 as String,
+        size: identical(size, sdkOmittedValue) ? this.size : size as String?,
+        quality: identical(quality, sdkOmittedValue)
+            ? this.quality
+            : quality as String?,
+        background: identical(background, sdkOmittedValue)
+            ? this.background
+            : background as String?,
+        outputFormat: identical(outputFormat, sdkOmittedValue)
+            ? this.outputFormat
+            : outputFormat as String?,
+      );
 
-  factory ResponseImageGenCallPartialImageEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponseImageGenCallPartialImageEvent(
-    type: sdkRequired<ResponseImageGenCallPartialImageEventType>(
-      json['type'] != null ? ResponseImageGenCallPartialImageEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-    partialImageIndex: sdkRequired<int>((json['partial_image_index'] as num?)?.toInt(), 'partial_image_index'),
-    partialImageB64: sdkRequired<String>(json['partial_image_b64'] as String?, 'partial_image_b64'),
-    size: json['size'] as String?,
-    quality: json['quality'] as String?,
-    background: json['background'] as String?,
-    outputFormat: json['output_format'] as String?,
-  ), json);
+  factory ResponseImageGenCallPartialImageEvent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseImageGenCallPartialImageEvent(
+            type: sdkRequired<ResponseImageGenCallPartialImageEventType>(
+              json['type'] != null
+                  ? ResponseImageGenCallPartialImageEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+            partialImageIndex: sdkRequired<int>(
+                (json['partial_image_index'] as num?)?.toInt(),
+                'partial_image_index'),
+            partialImageB64: sdkRequired<String>(
+                json['partial_image_b64'] as String?, 'partial_image_b64'),
+            size: json['size'] as String?,
+            quality: json['quality'] as String?,
+            background: json['background'] as String?,
+            outputFormat: json['output_format'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'output_index': outputIndex,
-    'item_id': itemId,
-    'sequence_number': sequenceNumber,
-    'partial_image_index': partialImageIndex,
-    'partial_image_b64': partialImageB64,
-    if (size case final value?) 'size': value,
-    if (quality case final value?) 'quality': value,
-    if (background case final value?) 'background': value,
-    if (outputFormat case final value?) 'output_format': value,
-  };
+        'type': type.toJson(),
+        'output_index': outputIndex,
+        'item_id': itemId,
+        'sequence_number': sequenceNumber,
+        'partial_image_index': partialImageIndex,
+        'partial_image_b64': partialImageB64,
+        if (size case final value?) 'size': value,
+        if (quality case final value?) 'quality': value,
+        if (background case final value?) 'background': value,
+        if (outputFormat case final value?) 'output_format': value,
+      };
 }

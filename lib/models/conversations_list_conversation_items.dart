@@ -5,22 +5,25 @@ part of 'conversations.dart';
 
 // conversations domain models
 final class ListConversationItemsOrder {
-
   final String value;
 
   const ListConversationItemsOrder._(this.value);
 
-  factory ListConversationItemsOrder.fromJson(String value) => ListConversationItemsOrder._(value);
+  factory ListConversationItemsOrder.fromJson(String value) =>
+      ListConversationItemsOrder._(value);
 
   static const asc = ListConversationItemsOrder._('asc');
   static const desc = ListConversationItemsOrder._('desc');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ListConversationItemsOrder && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ListConversationItemsOrder && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

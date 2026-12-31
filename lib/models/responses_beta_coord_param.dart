@@ -8,6 +8,7 @@ part of 'responses_beta.dart';
 class BetaCoordParam implements SdkJsonModel {
   /// The x-coordinate.
   final int x;
+
   /// The y-coordinate.
   final int y;
 
@@ -15,19 +16,23 @@ class BetaCoordParam implements SdkJsonModel {
 
   BetaCoordParam Function({int x, int y}) get copyWith => _copyWith;
 
-  BetaCoordParam _copyWith({Object? x = sdkOmittedValue, Object? y = sdkOmittedValue}) => BetaCoordParam(
-    x: identical(x, sdkOmittedValue) ? this.x : x as int,
-    y: identical(y, sdkOmittedValue) ? this.y : y as int,
-  );
+  BetaCoordParam _copyWith(
+          {Object? x = sdkOmittedValue, Object? y = sdkOmittedValue}) =>
+      BetaCoordParam(
+        x: identical(x, sdkOmittedValue) ? this.x : x as int,
+        y: identical(y, sdkOmittedValue) ? this.y : y as int,
+      );
 
-  factory BetaCoordParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaCoordParam(
-    x: sdkRequired<int>((json['x'] as num?)?.toInt(), 'x'),
-    y: sdkRequired<int>((json['y'] as num?)?.toInt(), 'y'),
-  ), json);
+  factory BetaCoordParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      BetaCoordParam(
+        x: sdkRequired<int>((json['x'] as num?)?.toInt(), 'x'),
+        y: sdkRequired<int>((json['y'] as num?)?.toInt(), 'y'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'x': x,
-    'y': y,
-  };
+        'x': x,
+        'y': y,
+      };
 }

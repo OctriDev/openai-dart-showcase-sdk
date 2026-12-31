@@ -8,10 +8,12 @@ part of 'live_live_session.dart';
 class LiveSessionAudioFormatPCMAParam implements SdkJsonModel {
   /// The audio encoding. Always `audio/pcma`.
   final LiveSessionAudioFormatPCMAParamType type;
+
   /// Audio sample rate in hertz. G.711 audio uses 8000 Hz.
   final int rate;
 
-  const LiveSessionAudioFormatPCMAParam({required this.type, required this.rate});
+  const LiveSessionAudioFormatPCMAParam(
+      {required this.type, required this.rate});
 
   LiveSessionAudioFormatPCMAParam Function({
     LiveSessionAudioFormatPCMAParamType type,
@@ -21,23 +23,31 @@ class LiveSessionAudioFormatPCMAParam implements SdkJsonModel {
   LiveSessionAudioFormatPCMAParam _copyWith({
     Object? type = sdkOmittedValue,
     Object? rate = sdkOmittedValue,
-  }) => LiveSessionAudioFormatPCMAParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveSessionAudioFormatPCMAParamType,
-    rate: identical(rate, sdkOmittedValue) ? this.rate : rate as int,
-  );
+  }) =>
+      LiveSessionAudioFormatPCMAParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveSessionAudioFormatPCMAParamType,
+        rate: identical(rate, sdkOmittedValue) ? this.rate : rate as int,
+      );
 
   factory LiveSessionAudioFormatPCMAParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(LiveSessionAudioFormatPCMAParam(
-    type: sdkRequired<LiveSessionAudioFormatPCMAParamType>(
-      json['type'] != null ? LiveSessionAudioFormatPCMAParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    rate: sdkRequired<int>((json['rate'] as num?)?.toInt(), 'rate'),
-  ), json);
+      sdkKeepRawJson(
+          LiveSessionAudioFormatPCMAParam(
+            type: sdkRequired<LiveSessionAudioFormatPCMAParamType>(
+              json['type'] != null
+                  ? LiveSessionAudioFormatPCMAParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            rate: sdkRequired<int>((json['rate'] as num?)?.toInt(), 'rate'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'rate': rate,
-  };
+        'type': type.toJson(),
+        'rate': rate,
+      };
 }

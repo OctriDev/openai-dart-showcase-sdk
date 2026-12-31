@@ -8,10 +8,12 @@ part of 'assistants_message.dart';
 class MessageContentTextObjectText implements SdkJsonModel {
   /// The data that makes up the text.
   final String value;
+
   /// Required array value serialized in the `annotations` wire field.
   final List<MessageContentTextObjectTextAnnotationsItem> annotations;
 
-  const MessageContentTextObjectText({required this.value, required this.annotations});
+  const MessageContentTextObjectText(
+      {required this.value, required this.annotations});
 
   MessageContentTextObjectText Function({
     String value,
@@ -21,34 +23,44 @@ class MessageContentTextObjectText implements SdkJsonModel {
   MessageContentTextObjectText _copyWith({
     Object? value = sdkOmittedValue,
     Object? annotations = sdkOmittedValue,
-  }) => MessageContentTextObjectText(
-    value: identical(value, sdkOmittedValue) ? this.value : value as String,
-    annotations: identical(
-      annotations,
-      sdkOmittedValue,
-    ) ? this.annotations : annotations as List<MessageContentTextObjectTextAnnotationsItem>,
-  );
+  }) =>
+      MessageContentTextObjectText(
+        value: identical(value, sdkOmittedValue) ? this.value : value as String,
+        annotations: identical(
+          annotations,
+          sdkOmittedValue,
+        )
+            ? this.annotations
+            : annotations as List<MessageContentTextObjectTextAnnotationsItem>,
+      );
 
   factory MessageContentTextObjectText.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(MessageContentTextObjectText(
-    value: sdkRequired<String>(json['value'] as String?, 'value'),
-    annotations: sdkRequired<List<MessageContentTextObjectTextAnnotationsItem>>(
-      (json['annotations'] as List?)?.map((e) => MessageContentTextObjectTextAnnotationsItem.fromJson(e)).toList(),
-      'annotations',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          MessageContentTextObjectText(
+            value: sdkRequired<String>(json['value'] as String?, 'value'),
+            annotations:
+                sdkRequired<List<MessageContentTextObjectTextAnnotationsItem>>(
+              (json['annotations'] as List?)
+                  ?.map((e) =>
+                      MessageContentTextObjectTextAnnotationsItem.fromJson(e))
+                  .toList(),
+              'annotations',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'value': value,
-    'annotations': annotations.map((item) => item.toJson()).toList(),
-  };
+        'value': value,
+        'annotations': annotations.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// The text content that is part of a message.
 class MessageContentTextObject implements SdkJsonModel {
   /// Always `text`.
   final MessageContentTextObjectType type;
+
   /// Required object value serialized in the `text` wire field.
   final MessageContentTextObjectText text;
 
@@ -62,25 +74,39 @@ class MessageContentTextObject implements SdkJsonModel {
   MessageContentTextObject _copyWith({
     Object? type = sdkOmittedValue,
     Object? text = sdkOmittedValue,
-  }) => MessageContentTextObject(
-    type: identical(type, sdkOmittedValue) ? this.type : type as MessageContentTextObjectType,
-    text: identical(text, sdkOmittedValue) ? this.text : text as MessageContentTextObjectText,
-  );
+  }) =>
+      MessageContentTextObject(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as MessageContentTextObjectType,
+        text: identical(text, sdkOmittedValue)
+            ? this.text
+            : text as MessageContentTextObjectText,
+      );
 
-  factory MessageContentTextObject.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(MessageContentTextObject(
-    type: sdkRequired<MessageContentTextObjectType>(
-      json['type'] != null ? MessageContentTextObjectType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    text: sdkRequired<MessageContentTextObjectText>(
-      json['text'] != null ? MessageContentTextObjectText.fromJson(json['text'] as Map<String, dynamic>) : null,
-      'text',
-    ),
-  ), json);
+  factory MessageContentTextObject.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MessageContentTextObject(
+            type: sdkRequired<MessageContentTextObjectType>(
+              json['type'] != null
+                  ? MessageContentTextObjectType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            text: sdkRequired<MessageContentTextObjectText>(
+              json['text'] != null
+                  ? MessageContentTextObjectText.fromJson(
+                      json['text'] as Map<String, dynamic>)
+                  : null,
+              'text',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'text': text.toJson(),
-  };
+        'type': type.toJson(),
+        'text': text.toJson(),
+      };
 }

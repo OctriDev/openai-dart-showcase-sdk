@@ -11,33 +11,41 @@ class WebhookSafetyWarningIssuedData implements SdkJsonModel {
 
   const WebhookSafetyWarningIssuedData({required this.id});
 
-  WebhookSafetyWarningIssuedData Function({String id}) get copyWith => _copyWith;
+  WebhookSafetyWarningIssuedData Function({String id}) get copyWith =>
+      _copyWith;
 
-  WebhookSafetyWarningIssuedData _copyWith({Object? id = sdkOmittedValue}) => WebhookSafetyWarningIssuedData(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-  );
+  WebhookSafetyWarningIssuedData _copyWith({Object? id = sdkOmittedValue}) =>
+      WebhookSafetyWarningIssuedData(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+      );
 
   factory WebhookSafetyWarningIssuedData.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookSafetyWarningIssuedData(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-  ), json);
+      sdkKeepRawJson(
+          WebhookSafetyWarningIssuedData(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-  };
+        'id': id,
+      };
 }
 
 /// Sent when a warning is issued for a safety identifier in your organization.
 class WebhookSafetyWarningIssued implements SdkJsonModel {
   /// The unique ID of the webhook event.
   final String id;
+
   /// Always `event`.
   final WebhookSafetyWarningIssuedObject object;
+
   /// The Unix timestamp in seconds when the event was created.
   final int createdAt;
+
   /// Always `safety.warning_issued`.
   final WebhookSafetyWarningIssuedType type;
+
   /// Required object value serialized in the `data` wire field.
   final WebhookSafetyWarningIssuedData data;
 
@@ -63,37 +71,59 @@ class WebhookSafetyWarningIssued implements SdkJsonModel {
     Object? createdAt = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => WebhookSafetyWarningIssued(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    object: identical(object, sdkOmittedValue) ? this.object : object as WebhookSafetyWarningIssuedObject,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int,
-    type: identical(type, sdkOmittedValue) ? this.type : type as WebhookSafetyWarningIssuedType,
-    data: identical(data, sdkOmittedValue) ? this.data : data as WebhookSafetyWarningIssuedData,
-  );
+  }) =>
+      WebhookSafetyWarningIssued(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as WebhookSafetyWarningIssuedObject,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as WebhookSafetyWarningIssuedType,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as WebhookSafetyWarningIssuedData,
+      );
 
-  factory WebhookSafetyWarningIssued.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhookSafetyWarningIssued(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    object: sdkRequired<WebhookSafetyWarningIssuedObject>(
-      json['object'] != null ? WebhookSafetyWarningIssuedObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    createdAt: sdkRequired<int>((json['created_at'] as num?)?.toInt(), 'created_at'),
-    type: sdkRequired<WebhookSafetyWarningIssuedType>(
-      json['type'] != null ? WebhookSafetyWarningIssuedType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    data: sdkRequired<WebhookSafetyWarningIssuedData>(
-      json['data'] != null ? WebhookSafetyWarningIssuedData.fromJson(json['data'] as Map<String, dynamic>) : null,
-      'data',
-    ),
-  ), json);
+  factory WebhookSafetyWarningIssued.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookSafetyWarningIssued(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            object: sdkRequired<WebhookSafetyWarningIssuedObject>(
+              json['object'] != null
+                  ? WebhookSafetyWarningIssuedObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            createdAt: sdkRequired<int>(
+                (json['created_at'] as num?)?.toInt(), 'created_at'),
+            type: sdkRequired<WebhookSafetyWarningIssuedType>(
+              json['type'] != null
+                  ? WebhookSafetyWarningIssuedType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            data: sdkRequired<WebhookSafetyWarningIssuedData>(
+              json['data'] != null
+                  ? WebhookSafetyWarningIssuedData.fromJson(
+                      json['data'] as Map<String, dynamic>)
+                  : null,
+              'data',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'object': object.toJson(),
-    'created_at': createdAt,
-    'type': type.toJson(),
-    'data': data.toJson(),
-  };
+        'id': id,
+        'object': object.toJson(),
+        'created_at': createdAt,
+        'type': type.toJson(),
+        'data': data.toJson(),
+      };
 }

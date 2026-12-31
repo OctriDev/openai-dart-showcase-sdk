@@ -8,16 +8,22 @@ part of 'responses_response_text.dart';
 class ResponseTextDeltaEvent implements SdkJsonModel {
   /// The type of the event. Always `response.output_text.delta`.
   final ResponseTextDeltaEventType type;
+
   /// The ID of the output item that the text delta was added to.
   final String itemId;
+
   /// The index of the output item that the text delta was added to.
   final int outputIndex;
+
   /// The index of the content part that the text delta was added to.
   final int contentIndex;
+
   /// The text delta that was added.
   final String delta;
+
   /// The sequence number for this event.
   final int sequenceNumber;
+
   /// The log probabilities of the tokens in the delta.
   final List<ResponseLogProb> logprobs;
 
@@ -49,58 +55,87 @@ class ResponseTextDeltaEvent implements SdkJsonModel {
     Object? delta = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
     Object? logprobs = sdkOmittedValue,
-  }) => ResponseTextDeltaEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseTextDeltaEventType,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    contentIndex: identical(contentIndex, sdkOmittedValue) ? this.contentIndex : contentIndex as int,
-    delta: identical(delta, sdkOmittedValue) ? this.delta : delta as String,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-    logprobs: identical(logprobs, sdkOmittedValue) ? this.logprobs : logprobs as List<ResponseLogProb>,
-  );
+  }) =>
+      ResponseTextDeltaEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseTextDeltaEventType,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        contentIndex: identical(contentIndex, sdkOmittedValue)
+            ? this.contentIndex
+            : contentIndex as int,
+        delta: identical(delta, sdkOmittedValue) ? this.delta : delta as String,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+        logprobs: identical(logprobs, sdkOmittedValue)
+            ? this.logprobs
+            : logprobs as List<ResponseLogProb>,
+      );
 
-  factory ResponseTextDeltaEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ResponseTextDeltaEvent(
-    type: sdkRequired<ResponseTextDeltaEventType>(
-      json['type'] != null ? ResponseTextDeltaEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    contentIndex: sdkRequired<int>((json['content_index'] as num?)?.toInt(), 'content_index'),
-    delta: sdkRequired<String>(json['delta'] as String?, 'delta'),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-    logprobs: sdkRequired<List<ResponseLogProb>>(
-      (json['logprobs'] as List?)?.map((e) => ResponseLogProb.fromJson(e as Map<String, dynamic>)).toList(),
-      'logprobs',
-    ),
-  ), json);
+  factory ResponseTextDeltaEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseTextDeltaEvent(
+            type: sdkRequired<ResponseTextDeltaEventType>(
+              json['type'] != null
+                  ? ResponseTextDeltaEventType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            contentIndex: sdkRequired<int>(
+                (json['content_index'] as num?)?.toInt(), 'content_index'),
+            delta: sdkRequired<String>(json['delta'] as String?, 'delta'),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+            logprobs: sdkRequired<List<ResponseLogProb>>(
+              (json['logprobs'] as List?)
+                  ?.map((e) =>
+                      ResponseLogProb.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'logprobs',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'item_id': itemId,
-    'output_index': outputIndex,
-    'content_index': contentIndex,
-    'delta': delta,
-    'sequence_number': sequenceNumber,
-    'logprobs': logprobs.map((item) => item.toJson()).toList(),
-  };
+        'type': type.toJson(),
+        'item_id': itemId,
+        'output_index': outputIndex,
+        'content_index': contentIndex,
+        'delta': delta,
+        'sequence_number': sequenceNumber,
+        'logprobs': logprobs.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// Emitted when text content is finalized.
 class ResponseTextDoneEvent implements SdkJsonModel {
   /// The type of the event. Always `response.output_text.done`.
   final ResponseTextDoneEventType type;
+
   /// The ID of the output item that the text content is finalized.
   final String itemId;
+
   /// The index of the output item that the text content is finalized.
   final int outputIndex;
+
   /// The index of the content part that the text content is finalized.
   final int contentIndex;
+
   /// The text content that is finalized.
   final String text;
+
   /// The sequence number for this event.
   final int sequenceNumber;
+
   /// The log probabilities of the tokens in the delta.
   final List<ResponseLogProb> logprobs;
 
@@ -132,42 +167,65 @@ class ResponseTextDoneEvent implements SdkJsonModel {
     Object? text = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
     Object? logprobs = sdkOmittedValue,
-  }) => ResponseTextDoneEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseTextDoneEventType,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    contentIndex: identical(contentIndex, sdkOmittedValue) ? this.contentIndex : contentIndex as int,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-    logprobs: identical(logprobs, sdkOmittedValue) ? this.logprobs : logprobs as List<ResponseLogProb>,
-  );
+  }) =>
+      ResponseTextDoneEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseTextDoneEventType,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        contentIndex: identical(contentIndex, sdkOmittedValue)
+            ? this.contentIndex
+            : contentIndex as int,
+        text: identical(text, sdkOmittedValue) ? this.text : text as String,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+        logprobs: identical(logprobs, sdkOmittedValue)
+            ? this.logprobs
+            : logprobs as List<ResponseLogProb>,
+      );
 
-  factory ResponseTextDoneEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ResponseTextDoneEvent(
-    type: sdkRequired<ResponseTextDoneEventType>(
-      json['type'] != null ? ResponseTextDoneEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    contentIndex: sdkRequired<int>((json['content_index'] as num?)?.toInt(), 'content_index'),
-    text: sdkRequired<String>(json['text'] as String?, 'text'),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-    logprobs: sdkRequired<List<ResponseLogProb>>(
-      (json['logprobs'] as List?)?.map((e) => ResponseLogProb.fromJson(e as Map<String, dynamic>)).toList(),
-      'logprobs',
-    ),
-  ), json);
+  factory ResponseTextDoneEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseTextDoneEvent(
+            type: sdkRequired<ResponseTextDoneEventType>(
+              json['type'] != null
+                  ? ResponseTextDoneEventType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            contentIndex: sdkRequired<int>(
+                (json['content_index'] as num?)?.toInt(), 'content_index'),
+            text: sdkRequired<String>(json['text'] as String?, 'text'),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+            logprobs: sdkRequired<List<ResponseLogProb>>(
+              (json['logprobs'] as List?)
+                  ?.map((e) =>
+                      ResponseLogProb.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'logprobs',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'item_id': itemId,
-    'output_index': outputIndex,
-    'content_index': contentIndex,
-    'text': text,
-    'sequence_number': sequenceNumber,
-    'logprobs': logprobs.map((item) => item.toJson()).toList(),
-  };
+        'type': type.toJson(),
+        'item_id': itemId,
+        'output_index': outputIndex,
+        'content_index': contentIndex,
+        'text': text,
+        'sequence_number': sequenceNumber,
+        'logprobs': logprobs.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// Configuration options for a text response from the model. Can be plain
@@ -185,33 +243,49 @@ class ResponseTextParam implements SdkJsonModel {
   /// ensures the message the model generates is valid JSON. Using `json_schema`
   /// is preferred for models that support it.
   final TextResponseFormatConfiguration? format;
+
   /// Optional API value serialized in the `verbosity` wire field.
   final Verbosity? verbosity;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
   const ResponseTextParam({this.format, this.verbosity, this.clear = const {}});
 
-  ResponseTextParam Function({TextResponseFormatConfiguration? format, Verbosity? verbosity}) get copyWith => _copyWith;
+  ResponseTextParam Function(
+      {TextResponseFormatConfiguration? format,
+      Verbosity? verbosity}) get copyWith => _copyWith;
 
   ResponseTextParam _copyWith({
     Object? format = sdkOmittedValue,
     Object? verbosity = sdkOmittedValue,
-  }) => ResponseTextParam(
-    format: identical(format, sdkOmittedValue) ? this.format : format as TextResponseFormatConfiguration?,
-    verbosity: identical(verbosity, sdkOmittedValue) ? this.verbosity : verbosity as Verbosity?,
-    clear: clear,
-  );
+  }) =>
+      ResponseTextParam(
+        format: identical(format, sdkOmittedValue)
+            ? this.format
+            : format as TextResponseFormatConfiguration?,
+        verbosity: identical(verbosity, sdkOmittedValue)
+            ? this.verbosity
+            : verbosity as Verbosity?,
+        clear: clear,
+      );
 
-  factory ResponseTextParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ResponseTextParam(
-    format: json['format'] != null ? TextResponseFormatConfiguration.fromJson(json['format']) : null,
-    verbosity: json['verbosity'] != null ? Verbosity.fromJson(json['verbosity']) : null,
-  ), json);
+  factory ResponseTextParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseTextParam(
+            format: json['format'] != null
+                ? TextResponseFormatConfiguration.fromJson(json['format'])
+                : null,
+            verbosity: json['verbosity'] != null
+                ? Verbosity.fromJson(json['verbosity'])
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'verbosity'}),
-    if (format case final value?) 'format': value.toJson(),
-    if (verbosity case final value?) 'verbosity': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'verbosity'}),
+        if (format case final value?) 'format': value.toJson(),
+        if (verbosity case final value?) 'verbosity': value.toJson(),
+      };
 }

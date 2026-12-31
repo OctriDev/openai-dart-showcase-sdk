@@ -8,12 +8,15 @@ part of 'projects.dart';
 class ProjectModelPermissions implements SdkJsonModel {
   /// The object type, which is always `project.model_permissions`.
   final ProjectModelPermissionsObject object;
+
   /// Whether the project uses an allowlist or a denylist.
   final ProjectModelPermissionsMode mode;
+
   /// The model IDs included in the model permissions policy.
   final List<String> modelIds;
 
-  const ProjectModelPermissions({required this.object, required this.mode, required this.modelIds});
+  const ProjectModelPermissions(
+      {required this.object, required this.mode, required this.modelIds});
 
   ProjectModelPermissions Function({
     ProjectModelPermissionsObject object,
@@ -25,28 +28,45 @@ class ProjectModelPermissions implements SdkJsonModel {
     Object? object = sdkOmittedValue,
     Object? mode = sdkOmittedValue,
     Object? modelIds = sdkOmittedValue,
-  }) => ProjectModelPermissions(
-    object: identical(object, sdkOmittedValue) ? this.object : object as ProjectModelPermissionsObject,
-    mode: identical(mode, sdkOmittedValue) ? this.mode : mode as ProjectModelPermissionsMode,
-    modelIds: identical(modelIds, sdkOmittedValue) ? this.modelIds : modelIds as List<String>,
-  );
+  }) =>
+      ProjectModelPermissions(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as ProjectModelPermissionsObject,
+        mode: identical(mode, sdkOmittedValue)
+            ? this.mode
+            : mode as ProjectModelPermissionsMode,
+        modelIds: identical(modelIds, sdkOmittedValue)
+            ? this.modelIds
+            : modelIds as List<String>,
+      );
 
-  factory ProjectModelPermissions.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ProjectModelPermissions(
-    object: sdkRequired<ProjectModelPermissionsObject>(
-      json['object'] != null ? ProjectModelPermissionsObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    mode: sdkRequired<ProjectModelPermissionsMode>(
-      json['mode'] != null ? ProjectModelPermissionsMode.fromJson(json['mode'] as String) : null,
-      'mode',
-    ),
-    modelIds: sdkRequired<List<String>>((json['model_ids'] as List?)?.map((e) => e as String).toList(), 'model_ids'),
-  ), json);
+  factory ProjectModelPermissions.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ProjectModelPermissions(
+            object: sdkRequired<ProjectModelPermissionsObject>(
+              json['object'] != null
+                  ? ProjectModelPermissionsObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            mode: sdkRequired<ProjectModelPermissionsMode>(
+              json['mode'] != null
+                  ? ProjectModelPermissionsMode.fromJson(json['mode'] as String)
+                  : null,
+              'mode',
+            ),
+            modelIds: sdkRequired<List<String>>(
+                (json['model_ids'] as List?)?.map((e) => e as String).toList(),
+                'model_ids'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'mode': mode.toJson(),
-    'model_ids': modelIds,
-  };
+        'object': object.toJson(),
+        'mode': mode.toJson(),
+        'model_ids': modelIds,
+      };
 }

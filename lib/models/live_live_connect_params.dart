@@ -6,13 +6,11 @@ part of 'live_live.dart';
 // live_live domain models
 /// Typed representation of the `LiveConnectParams` API schema.
 class LiveConnectParams implements SdkJsonModel {
-
   const LiveConnectParams();
 
-  factory LiveConnectParams.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveConnectParams(
-  ), json);
+  factory LiveConnectParams.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(LiveConnectParams(), json);
 
   @override
-  Map<String, dynamic> toJson() => {
-  };
+  Map<String, dynamic> toJson() => {};
 }

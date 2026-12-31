@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_openai/octridev_openai.dart';
-import 'package:octridev_openai/methods/data_retention.dart' as data_retention_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_openai/methods/data_retention.dart'
+    as data_retention_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -11,45 +13,62 @@ void main() {
   groupMethodTests('data_retention', (config) {
     test('retrieveOrganizationDataRetention', () async {
       final example = MethodExample('retrieveOrganizationDataRetention');
-      final actual = await data_retention_methods.retrieveOrganizationDataRetention(config);
+      final actual = await data_retention_methods
+          .retrieveOrganizationDataRetention(config);
       example.expectAnswer(actual);
     });
 
-    test('retrieveOrganizationDataRetention answers 403 with its declared error body', () async {
+    test(
+        'retrieveOrganizationDataRetention answers 403 with its declared error body',
+        () async {
       final example = MethodExample('retrieveOrganizationDataRetention', '403');
-      await example.expectError(403, () => data_retention_methods.retrieveOrganizationDataRetention(config));
+      await example.expectError(
+          403,
+          () =>
+              data_retention_methods.retrieveOrganizationDataRetention(config));
     });
 
     test('retrieveProjectDataRetention', () async {
       final example = MethodExample('retrieveProjectDataRetention');
-      final actual = await data_retention_methods.retrieveProjectDataRetention(config, projectId: 'project-1');
+      final actual = await data_retention_methods
+          .retrieveProjectDataRetention(config, projectId: 'project-1');
       example.expectAnswer(actual);
     });
 
-    test('retrieveProjectDataRetention answers 400 with its declared error body', () async {
+    test(
+        'retrieveProjectDataRetention answers 400 with its declared error body',
+        () async {
       final example = MethodExample('retrieveProjectDataRetention', '400');
       await example.expectError(
         400,
-        () => data_retention_methods.retrieveProjectDataRetention(config, projectId: 'project-1'),
+        () => data_retention_methods.retrieveProjectDataRetention(config,
+            projectId: 'project-1'),
       );
     });
 
     test('updateOrganizationDataRetention', () async {
       final example = MethodExample('updateOrganizationDataRetention');
-      final actual = await data_retention_methods.updateOrganizationDataRetention(
+      final actual =
+          await data_retention_methods.updateOrganizationDataRetention(
         config,
-        retentionType: UpdateOrganizationDataRetentionBodyRetentionType.fromJson('zero_data_retention'),
+        retentionType:
+            UpdateOrganizationDataRetentionBodyRetentionType.fromJson(
+                'zero_data_retention'),
       );
       example.expectAnswer(actual);
     });
 
-    test('updateOrganizationDataRetention answers 400 with its declared error body', () async {
+    test(
+        'updateOrganizationDataRetention answers 400 with its declared error body',
+        () async {
       final example = MethodExample('updateOrganizationDataRetention', '400');
       await example.expectError(
         400,
         () => data_retention_methods.updateOrganizationDataRetention(
           config,
-          retentionType: UpdateOrganizationDataRetentionBodyRetentionType.fromJson('zero_data_retention'),
+          retentionType:
+              UpdateOrganizationDataRetentionBodyRetentionType.fromJson(
+                  'zero_data_retention'),
         ),
       );
     });
@@ -59,19 +78,22 @@ void main() {
       final actual = await data_retention_methods.updateProjectDataRetention(
         config,
         projectId: 'project-1',
-        retentionType: UpdateProjectDataRetentionBodyRetentionType.fromJson('organization_default'),
+        retentionType: UpdateProjectDataRetentionBodyRetentionType.fromJson(
+            'organization_default'),
       );
       example.expectAnswer(actual);
     });
 
-    test('updateProjectDataRetention answers 400 with its declared error body', () async {
+    test('updateProjectDataRetention answers 400 with its declared error body',
+        () async {
       final example = MethodExample('updateProjectDataRetention', '400');
       await example.expectError(
         400,
         () => data_retention_methods.updateProjectDataRetention(
           config,
           projectId: 'project-1',
-          retentionType: UpdateProjectDataRetentionBodyRetentionType.fromJson('organization_default'),
+          retentionType: UpdateProjectDataRetentionBodyRetentionType.fromJson(
+              'organization_default'),
         ),
       );
     });

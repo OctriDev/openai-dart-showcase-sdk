@@ -9,14 +9,19 @@ part of 'responses_beta_file.dart';
 class BetaFileSearchTool implements SdkJsonModel {
   /// The type of the file search tool. Always `file_search`.
   final BetaFileSearchToolType type;
+
   /// The IDs of the vector stores to search.
   final List<String> vectorStoreIds;
+
   /// The maximum number of results to return. This number should be between 1 and 50 inclusive.
   final int? maxNumResults;
+
   /// Ranking options for search.
   final BetaRankingOptions? rankingOptions;
+
   /// Optional API value serialized in the `filters` wire field.
   final BetaFilters? filters;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -43,41 +48,62 @@ class BetaFileSearchTool implements SdkJsonModel {
     Object? maxNumResults = sdkOmittedValue,
     Object? rankingOptions = sdkOmittedValue,
     Object? filters = sdkOmittedValue,
-  }) => BetaFileSearchTool(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaFileSearchToolType,
-    vectorStoreIds: identical(vectorStoreIds, sdkOmittedValue) ? this.vectorStoreIds : vectorStoreIds as List<String>,
-    maxNumResults: identical(maxNumResults, sdkOmittedValue) ? this.maxNumResults : maxNumResults as int?,
-    rankingOptions: identical(
-      rankingOptions,
-      sdkOmittedValue,
-    ) ? this.rankingOptions : rankingOptions as BetaRankingOptions?,
-    filters: identical(filters, sdkOmittedValue) ? this.filters : filters as BetaFilters?,
-    clear: clear,
-  );
+  }) =>
+      BetaFileSearchTool(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaFileSearchToolType,
+        vectorStoreIds: identical(vectorStoreIds, sdkOmittedValue)
+            ? this.vectorStoreIds
+            : vectorStoreIds as List<String>,
+        maxNumResults: identical(maxNumResults, sdkOmittedValue)
+            ? this.maxNumResults
+            : maxNumResults as int?,
+        rankingOptions: identical(
+          rankingOptions,
+          sdkOmittedValue,
+        )
+            ? this.rankingOptions
+            : rankingOptions as BetaRankingOptions?,
+        filters: identical(filters, sdkOmittedValue)
+            ? this.filters
+            : filters as BetaFilters?,
+        clear: clear,
+      );
 
-  factory BetaFileSearchTool.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaFileSearchTool(
-    type: sdkRequired<BetaFileSearchToolType>(
-      json['type'] != null ? BetaFileSearchToolType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    vectorStoreIds: sdkRequired<List<String>>(
-      (json['vector_store_ids'] as List?)?.map((e) => e as String).toList(),
-      'vector_store_ids',
-    ),
-    maxNumResults: (json['max_num_results'] as num?)?.toInt(),
-    rankingOptions: json['ranking_options'] != null ? BetaRankingOptions.fromJson(
-      json['ranking_options'] as Map<String, dynamic>
-    ) : null,
-    filters: json['filters'] != null ? BetaFilters.fromJson(json['filters']) : null,
-  ), json);
+  factory BetaFileSearchTool.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaFileSearchTool(
+            type: sdkRequired<BetaFileSearchToolType>(
+              json['type'] != null
+                  ? BetaFileSearchToolType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            vectorStoreIds: sdkRequired<List<String>>(
+              (json['vector_store_ids'] as List?)
+                  ?.map((e) => e as String)
+                  .toList(),
+              'vector_store_ids',
+            ),
+            maxNumResults: (json['max_num_results'] as num?)?.toInt(),
+            rankingOptions: json['ranking_options'] != null
+                ? BetaRankingOptions.fromJson(
+                    json['ranking_options'] as Map<String, dynamic>)
+                : null,
+            filters: json['filters'] != null
+                ? BetaFilters.fromJson(json['filters'])
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'filters'}),
-    'type': type.toJson(),
-    'vector_store_ids': vectorStoreIds,
-    if (maxNumResults case final value?) 'max_num_results': value,
-    if (rankingOptions case final value?) 'ranking_options': value.toJson(),
-    if (filters case final value?) 'filters': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'filters'}),
+        'type': type.toJson(),
+        'vector_store_ids': vectorStoreIds,
+        if (maxNumResults case final value?) 'max_num_results': value,
+        if (rankingOptions case final value?) 'ranking_options': value.toJson(),
+        if (filters case final value?) 'filters': value.toJson(),
+      };
 }

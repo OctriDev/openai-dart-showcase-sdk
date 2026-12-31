@@ -9,12 +9,16 @@ part of 'live_live_session.dart';
 class LiveSessionUsageUpdated implements SdkJsonModel {
   /// The unique ID of the Live server event.
   final String eventId;
+
   /// The event_id of the client command associated with this server event, when supplied.
   final String? clientEventId;
+
   /// The event type, always `session.usage.updated`.
   final LiveSessionUsageUpdatedType type;
+
   /// The cumulative Live audio usage so far.
   final LiveSessionUsage usage;
+
   /// The latest measured Live context-window usage. Omitted when the context limit is unknown.
   final LiveContextWindowUsage? contextWindow;
 
@@ -40,39 +44,60 @@ class LiveSessionUsageUpdated implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? usage = sdkOmittedValue,
     Object? contextWindow = sdkOmittedValue,
-  }) => LiveSessionUsageUpdated(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String,
-    clientEventId: identical(clientEventId, sdkOmittedValue) ? this.clientEventId : clientEventId as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveSessionUsageUpdatedType,
-    usage: identical(usage, sdkOmittedValue) ? this.usage : usage as LiveSessionUsage,
-    contextWindow: identical(
-      contextWindow,
-      sdkOmittedValue,
-    ) ? this.contextWindow : contextWindow as LiveContextWindowUsage?,
-  );
+  }) =>
+      LiveSessionUsageUpdated(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String,
+        clientEventId: identical(clientEventId, sdkOmittedValue)
+            ? this.clientEventId
+            : clientEventId as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveSessionUsageUpdatedType,
+        usage: identical(usage, sdkOmittedValue)
+            ? this.usage
+            : usage as LiveSessionUsage,
+        contextWindow: identical(
+          contextWindow,
+          sdkOmittedValue,
+        )
+            ? this.contextWindow
+            : contextWindow as LiveContextWindowUsage?,
+      );
 
-  factory LiveSessionUsageUpdated.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveSessionUsageUpdated(
-    eventId: sdkRequired<String>(json['event_id'] as String?, 'event_id'),
-    clientEventId: json['client_event_id'] as String?,
-    type: sdkRequired<LiveSessionUsageUpdatedType>(
-      json['type'] != null ? LiveSessionUsageUpdatedType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    usage: sdkRequired<LiveSessionUsage>(
-      json['usage'] != null ? LiveSessionUsage.fromJson(json['usage'] as Map<String, dynamic>) : null,
-      'usage',
-    ),
-    contextWindow: json['context_window'] != null ? LiveContextWindowUsage.fromJson(
-      json['context_window'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory LiveSessionUsageUpdated.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveSessionUsageUpdated(
+            eventId:
+                sdkRequired<String>(json['event_id'] as String?, 'event_id'),
+            clientEventId: json['client_event_id'] as String?,
+            type: sdkRequired<LiveSessionUsageUpdatedType>(
+              json['type'] != null
+                  ? LiveSessionUsageUpdatedType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            usage: sdkRequired<LiveSessionUsage>(
+              json['usage'] != null
+                  ? LiveSessionUsage.fromJson(
+                      json['usage'] as Map<String, dynamic>)
+                  : null,
+              'usage',
+            ),
+            contextWindow: json['context_window'] != null
+                ? LiveContextWindowUsage.fromJson(
+                    json['context_window'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event_id': eventId,
-    if (clientEventId case final value?) 'client_event_id': value,
-    'type': type.toJson(),
-    'usage': usage.toJson(),
-    if (contextWindow case final value?) 'context_window': value.toJson(),
-  };
+        'event_id': eventId,
+        if (clientEventId case final value?) 'client_event_id': value,
+        'type': type.toJson(),
+        'usage': usage.toJson(),
+        if (contextWindow case final value?) 'context_window': value.toJson(),
+      };
 }

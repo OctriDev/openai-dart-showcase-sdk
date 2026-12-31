@@ -5,17 +5,23 @@ part of 'responses_responses.dart';
 
 // responses_responses domain models
 /// Event representing a delta (partial update) to the input of a custom tool call.
-class ResponsesServerEventResponseCustomToolCallInputWsDelta implements SdkJsonModel {
+class ResponsesServerEventResponseCustomToolCallInputWsDelta
+    implements SdkJsonModel {
   /// The event type identifier.
   final ResponseCustomToolCallInputDeltaEventType type;
+
   /// The sequence number of this event.
   final int sequenceNumber;
+
   /// The index of the output this delta applies to.
   final int outputIndex;
+
   /// Unique identifier for the API item associated with this event.
   final String itemId;
+
   /// The incremental input data (delta) for the custom tool call.
   final String delta;
+
   /// The WebSocket lane that emitted this event. This field is present
   /// when the originating `response.create` event supplied a
   /// `stream_id`.
@@ -46,51 +52,75 @@ class ResponsesServerEventResponseCustomToolCallInputWsDelta implements SdkJsonM
     Object? itemId = sdkOmittedValue,
     Object? delta = sdkOmittedValue,
     Object? streamId = sdkOmittedValue,
-  }) => ResponsesServerEventResponseCustomToolCallInputWsDelta(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseCustomToolCallInputDeltaEventType,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    delta: identical(delta, sdkOmittedValue) ? this.delta : delta as String,
-    streamId: identical(streamId, sdkOmittedValue) ? this.streamId : streamId as String?,
-  );
+  }) =>
+      ResponsesServerEventResponseCustomToolCallInputWsDelta(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseCustomToolCallInputDeltaEventType,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        delta: identical(delta, sdkOmittedValue) ? this.delta : delta as String,
+        streamId: identical(streamId, sdkOmittedValue)
+            ? this.streamId
+            : streamId as String?,
+      );
 
-  factory ResponsesServerEventResponseCustomToolCallInputWsDelta.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponsesServerEventResponseCustomToolCallInputWsDelta(
-    type: sdkRequired<ResponseCustomToolCallInputDeltaEventType>(
-      json['type'] != null ? ResponseCustomToolCallInputDeltaEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    delta: sdkRequired<String>(json['delta'] as String?, 'delta'),
-    streamId: json['stream_id'] as String?,
-  ), json);
+  factory ResponsesServerEventResponseCustomToolCallInputWsDelta.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponsesServerEventResponseCustomToolCallInputWsDelta(
+            type: sdkRequired<ResponseCustomToolCallInputDeltaEventType>(
+              json['type'] != null
+                  ? ResponseCustomToolCallInputDeltaEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            delta: sdkRequired<String>(json['delta'] as String?, 'delta'),
+            streamId: json['stream_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'sequence_number': sequenceNumber,
-    'output_index': outputIndex,
-    'item_id': itemId,
-    'delta': delta,
-    if (streamId case final value?) 'stream_id': value,
-  };
+        'type': type.toJson(),
+        'sequence_number': sequenceNumber,
+        'output_index': outputIndex,
+        'item_id': itemId,
+        'delta': delta,
+        if (streamId case final value?) 'stream_id': value,
+      };
 }
 
 /// Event indicating that input for a custom tool call is complete.
-class ResponsesServerEventResponseCustomToolCallInputWsDone implements SdkJsonModel {
+class ResponsesServerEventResponseCustomToolCallInputWsDone
+    implements SdkJsonModel {
   /// The event type identifier.
   final ResponseCustomToolCallInputDoneEventType type;
+
   /// The sequence number of this event.
   final int sequenceNumber;
+
   /// The index of the output this event applies to.
   final int outputIndex;
+
   /// Unique identifier for the API item associated with this event.
   final String itemId;
+
   /// The complete input data for the custom tool call.
   final String input;
+
   /// The WebSocket lane that emitted this event. This field is present
   /// when the originating `response.create` event supplied a
   /// `stream_id`.
@@ -121,37 +151,55 @@ class ResponsesServerEventResponseCustomToolCallInputWsDone implements SdkJsonMo
     Object? itemId = sdkOmittedValue,
     Object? input = sdkOmittedValue,
     Object? streamId = sdkOmittedValue,
-  }) => ResponsesServerEventResponseCustomToolCallInputWsDone(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseCustomToolCallInputDoneEventType,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    input: identical(input, sdkOmittedValue) ? this.input : input as String,
-    streamId: identical(streamId, sdkOmittedValue) ? this.streamId : streamId as String?,
-  );
+  }) =>
+      ResponsesServerEventResponseCustomToolCallInputWsDone(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseCustomToolCallInputDoneEventType,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        input: identical(input, sdkOmittedValue) ? this.input : input as String,
+        streamId: identical(streamId, sdkOmittedValue)
+            ? this.streamId
+            : streamId as String?,
+      );
 
-  factory ResponsesServerEventResponseCustomToolCallInputWsDone.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponsesServerEventResponseCustomToolCallInputWsDone(
-    type: sdkRequired<ResponseCustomToolCallInputDoneEventType>(
-      json['type'] != null ? ResponseCustomToolCallInputDoneEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    input: sdkRequired<String>(json['input'] as String?, 'input'),
-    streamId: json['stream_id'] as String?,
-  ), json);
+  factory ResponsesServerEventResponseCustomToolCallInputWsDone.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponsesServerEventResponseCustomToolCallInputWsDone(
+            type: sdkRequired<ResponseCustomToolCallInputDoneEventType>(
+              json['type'] != null
+                  ? ResponseCustomToolCallInputDoneEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            input: sdkRequired<String>(json['input'] as String?, 'input'),
+            streamId: json['stream_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'sequence_number': sequenceNumber,
-    'output_index': outputIndex,
-    'item_id': itemId,
-    'input': input,
-    if (streamId case final value?) 'stream_id': value,
-  };
+        'type': type.toJson(),
+        'sequence_number': sequenceNumber,
+        'output_index': outputIndex,
+        'item_id': itemId,
+        'input': input,
+        if (streamId case final value?) 'stream_id': value,
+      };
 }
 
 sealed class ResponsesServerEvent extends SdkUnion {
@@ -160,767 +208,926 @@ sealed class ResponsesServerEvent extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = ResponsesServerEventResponseAudioWsDelta.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ResponsesServerEventResponseAudioWsDeltaModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ResponsesServerEventResponseAudioWsDeltaModel(value);
+        }
       } catch (_) {}
       try {
         final value = ResponsesServerEventResponseAudioWsDone.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ResponsesServerEventResponseAudioWsDoneModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ResponsesServerEventResponseAudioWsDoneModel(value);
+        }
       } catch (_) {}
       try {
-        final value = ResponsesServerEventResponseAudioTranscriptWsDelta.fromJson(json);
+        final value =
+            ResponsesServerEventResponseAudioTranscriptWsDelta.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
           return ResponsesServerEventResponseAudioTranscriptWsDeltaModel(value);
         }
       } catch (_) {}
       try {
-        final value = ResponsesServerEventResponseAudioTranscriptWsDone.fromJson(json);
+        final value =
+            ResponsesServerEventResponseAudioTranscriptWsDone.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
           return ResponsesServerEventResponseAudioTranscriptWsDoneModel(value);
         }
       } catch (_) {}
       try {
-        final value = ResponsesServerEventResponseCodeInterpreterCallCodeWsDelta.fromJson(json);
+        final value =
+            ResponsesServerEventResponseCodeInterpreterCallCodeWsDelta.fromJson(
+                json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesServerEventResponseCodeInterpreterCallCodeWsDeltaModel(value);
+          return ResponsesServerEventResponseCodeInterpreterCallCodeWsDeltaModel(
+              value);
         }
       } catch (_) {}
       try {
-        final value = ResponsesServerEventResponseCodeInterpreterCallCodeWsDone.fromJson(json);
+        final value =
+            ResponsesServerEventResponseCodeInterpreterCallCodeWsDone.fromJson(
+                json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesServerEventResponseCodeInterpreterCallCodeWsDoneModel(value);
+          return ResponsesServerEventResponseCodeInterpreterCallCodeWsDoneModel(
+              value);
         }
       } catch (_) {}
       try {
-        final value = ResponsesServerEventResponseCodeInterpreterCallWsCompleted.fromJson(json);
+        final value =
+            ResponsesServerEventResponseCodeInterpreterCallWsCompleted.fromJson(
+                json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesServerEventResponseCodeInterpreterCallWsCompletedModel(value);
+          return ResponsesServerEventResponseCodeInterpreterCallWsCompletedModel(
+              value);
         }
       } catch (_) {}
       try {
-        final value = ResponsesServerEventResponseCodeInterpreterCallInWsProgress.fromJson(json);
+        final value =
+            ResponsesServerEventResponseCodeInterpreterCallInWsProgress
+                .fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesServerEventResponseCodeInterpreterCallInWsProgressModel(value);
+          return ResponsesServerEventResponseCodeInterpreterCallInWsProgressModel(
+              value);
         }
       } catch (_) {}
       try {
-        final value = ResponsesServerEventResponseCodeInterpreterCallWsInterpreting.fromJson(json);
+        final value =
+            ResponsesServerEventResponseCodeInterpreterCallWsInterpreting
+                .fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesServerEventResponseCodeInterpreterCallWsInterpretingModel(value);
+          return ResponsesServerEventResponseCodeInterpreterCallWsInterpretingModel(
+              value);
         }
       } catch (_) {}
       try {
-        final value = ResponsesServerEventResponseCompactionWsCompacting.fromJson(json);
+        final value =
+            ResponsesServerEventResponseCompactionWsCompacting.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
           return ResponsesServerEventResponseCompactionWsCompactingModel(value);
         }
       } catch (_) {}
       try {
         final value = ResponsesServerEventResponseWsCompleted.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ResponsesServerEventResponseWsCompletedModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ResponsesServerEventResponseWsCompletedModel(value);
+        }
       } catch (_) {}
       try {
-        final value = ResponsesServerEventResponseContentPartWsAdded.fromJson(json);
+        final value =
+            ResponsesServerEventResponseContentPartWsAdded.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
           return ResponsesServerEventResponseContentPartWsAddedModel(value);
         }
       } catch (_) {}
       try {
-        final value = ResponsesServerEventResponseContentPartWsDone.fromJson(json);
+        final value =
+            ResponsesServerEventResponseContentPartWsDone.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
           return ResponsesServerEventResponseContentPartWsDoneModel(value);
         }
       } catch (_) {}
       try {
         final value = ResponsesServerEventResponseWsCreated.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ResponsesServerEventResponseWsCreatedModel(value); }
-      } catch (_) {}
-      try {
-        final value = ResponsesServerEventResponseFileSearchCallWsCompleted.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesServerEventResponseFileSearchCallWsCompletedModel(value);
+          return ResponsesServerEventResponseWsCreatedModel(value);
         }
       } catch (_) {}
       try {
-        final value = ResponsesServerEventResponseFileSearchCallInWsProgress.fromJson(json);
+        final value =
+            ResponsesServerEventResponseFileSearchCallWsCompleted.fromJson(
+                json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesServerEventResponseFileSearchCallInWsProgressModel(value);
+          return ResponsesServerEventResponseFileSearchCallWsCompletedModel(
+              value);
         }
       } catch (_) {}
       try {
-        final value = ResponsesServerEventResponseFileSearchCallWsSearching.fromJson(json);
+        final value =
+            ResponsesServerEventResponseFileSearchCallInWsProgress.fromJson(
+                json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesServerEventResponseFileSearchCallWsSearchingModel(value);
+          return ResponsesServerEventResponseFileSearchCallInWsProgressModel(
+              value);
         }
       } catch (_) {}
       try {
-        final value = ResponsesServerEventResponseFunctionCallArgumentsWsDelta.fromJson(json);
+        final value =
+            ResponsesServerEventResponseFileSearchCallWsSearching.fromJson(
+                json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesServerEventResponseFunctionCallArgumentsWsDeltaModel(value);
+          return ResponsesServerEventResponseFileSearchCallWsSearchingModel(
+              value);
         }
       } catch (_) {}
       try {
-        final value = ResponsesServerEventResponseFunctionCallArgumentsWsDone.fromJson(json);
+        final value =
+            ResponsesServerEventResponseFunctionCallArgumentsWsDelta.fromJson(
+                json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesServerEventResponseFunctionCallArgumentsWsDoneModel(value);
+          return ResponsesServerEventResponseFunctionCallArgumentsWsDeltaModel(
+              value);
         }
       } catch (_) {}
       try {
-        final value = ResponsesServerEventResponseShellCallCommandWsAdded.fromJson(json);
+        final value =
+            ResponsesServerEventResponseFunctionCallArgumentsWsDone.fromJson(
+                json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesServerEventResponseShellCallCommandWsAddedModel(value);
+          return ResponsesServerEventResponseFunctionCallArgumentsWsDoneModel(
+              value);
         }
       } catch (_) {}
       try {
-        final value = ResponsesServerEventResponseShellCallCommandWsDelta.fromJson(json);
+        final value =
+            ResponsesServerEventResponseShellCallCommandWsAdded.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesServerEventResponseShellCallCommandWsDeltaModel(value);
+          return ResponsesServerEventResponseShellCallCommandWsAddedModel(
+              value);
         }
       } catch (_) {}
       try {
-        final value = ResponsesServerEventResponseShellCallCommandWsDone.fromJson(json);
+        final value =
+            ResponsesServerEventResponseShellCallCommandWsDelta.fromJson(json);
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ResponsesServerEventResponseShellCallCommandWsDeltaModel(
+              value);
+        }
+      } catch (_) {}
+      try {
+        final value =
+            ResponsesServerEventResponseShellCallCommandWsDone.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
           return ResponsesServerEventResponseShellCallCommandWsDoneModel(value);
         }
       } catch (_) {}
       try {
-        final value = ResponsesServerEventResponseShellCallOutputContentWsDelta.fromJson(json);
+        final value =
+            ResponsesServerEventResponseShellCallOutputContentWsDelta.fromJson(
+                json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesServerEventResponseShellCallOutputContentWsDeltaModel(value);
+          return ResponsesServerEventResponseShellCallOutputContentWsDeltaModel(
+              value);
         }
       } catch (_) {}
       try {
-        final value = ResponsesServerEventResponseShellCallOutputContentWsDone.fromJson(json);
+        final value =
+            ResponsesServerEventResponseShellCallOutputContentWsDone.fromJson(
+                json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesServerEventResponseShellCallOutputContentWsDoneModel(value);
+          return ResponsesServerEventResponseShellCallOutputContentWsDoneModel(
+              value);
         }
       } catch (_) {}
       try {
         final value = ResponsesServerEventResponseInWsProgress.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ResponsesServerEventResponseInWsProgressModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ResponsesServerEventResponseInWsProgressModel(value);
+        }
       } catch (_) {}
       try {
         final value = ResponsesServerEventResponseWsFailed.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ResponsesServerEventResponseWsFailedModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ResponsesServerEventResponseWsFailedModel(value);
+        }
       } catch (_) {}
       try {
         final value = ResponsesServerEventResponseWsIncomplete.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ResponsesServerEventResponseWsIncompleteModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ResponsesServerEventResponseWsIncompleteModel(value);
+        }
       } catch (_) {}
       try {
-        final value = ResponsesServerEventResponseOutputItemWsAdded.fromJson(json);
+        final value =
+            ResponsesServerEventResponseOutputItemWsAdded.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
           return ResponsesServerEventResponseOutputItemWsAddedModel(value);
         }
       } catch (_) {}
       try {
-        final value = ResponsesServerEventResponseOutputItemWsDone.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ResponsesServerEventResponseOutputItemWsDoneModel(value); }
-      } catch (_) {}
-      try {
-        final value = ResponsesServerEventResponseReasoningSummaryPartWsAdded.fromJson(json);
+        final value =
+            ResponsesServerEventResponseOutputItemWsDone.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesServerEventResponseReasoningSummaryPartWsAddedModel(value);
+          return ResponsesServerEventResponseOutputItemWsDoneModel(value);
         }
       } catch (_) {}
       try {
-        final value = ResponsesServerEventResponseReasoningSummaryPartWsDone.fromJson(json);
+        final value =
+            ResponsesServerEventResponseReasoningSummaryPartWsAdded.fromJson(
+                json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesServerEventResponseReasoningSummaryPartWsDoneModel(value);
+          return ResponsesServerEventResponseReasoningSummaryPartWsAddedModel(
+              value);
         }
       } catch (_) {}
       try {
-        final value = ResponsesServerEventResponseReasoningSummaryTextWsDelta.fromJson(json);
+        final value =
+            ResponsesServerEventResponseReasoningSummaryPartWsDone.fromJson(
+                json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesServerEventResponseReasoningSummaryTextWsDeltaModel(value);
+          return ResponsesServerEventResponseReasoningSummaryPartWsDoneModel(
+              value);
         }
       } catch (_) {}
       try {
-        final value = ResponsesServerEventResponseReasoningSummaryTextWsDone.fromJson(json);
+        final value =
+            ResponsesServerEventResponseReasoningSummaryTextWsDelta.fromJson(
+                json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesServerEventResponseReasoningSummaryTextWsDoneModel(value);
+          return ResponsesServerEventResponseReasoningSummaryTextWsDeltaModel(
+              value);
         }
       } catch (_) {}
       try {
-        final value = ResponsesServerEventResponseReasoningTextWsDelta.fromJson(json);
+        final value =
+            ResponsesServerEventResponseReasoningSummaryTextWsDone.fromJson(
+                json);
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ResponsesServerEventResponseReasoningSummaryTextWsDoneModel(
+              value);
+        }
+      } catch (_) {}
+      try {
+        final value =
+            ResponsesServerEventResponseReasoningTextWsDelta.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
           return ResponsesServerEventResponseReasoningTextWsDeltaModel(value);
         }
       } catch (_) {}
       try {
-        final value = ResponsesServerEventResponseReasoningTextWsDone.fromJson(json);
+        final value =
+            ResponsesServerEventResponseReasoningTextWsDone.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
           return ResponsesServerEventResponseReasoningTextWsDoneModel(value);
         }
       } catch (_) {}
       try {
         final value = ResponsesServerEventResponseRefusalWsDelta.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ResponsesServerEventResponseRefusalWsDeltaModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ResponsesServerEventResponseRefusalWsDeltaModel(value);
+        }
       } catch (_) {}
       try {
         final value = ResponsesServerEventResponseRefusalWsDone.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ResponsesServerEventResponseRefusalWsDoneModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ResponsesServerEventResponseRefusalWsDoneModel(value);
+        }
       } catch (_) {}
       try {
         final value = ResponsesServerEventResponseTextWsDelta.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ResponsesServerEventResponseTextWsDeltaModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ResponsesServerEventResponseTextWsDeltaModel(value);
+        }
       } catch (_) {}
       try {
         final value = ResponsesServerEventResponseTextWsDone.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ResponsesServerEventResponseTextWsDoneModel(value); }
-      } catch (_) {}
-      try {
-        final value = ResponsesServerEventResponseWebSearchCallWsCompleted.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesServerEventResponseWebSearchCallWsCompletedModel(value);
+          return ResponsesServerEventResponseTextWsDoneModel(value);
         }
       } catch (_) {}
       try {
-        final value = ResponsesServerEventResponseWebSearchCallInWsProgress.fromJson(json);
+        final value =
+            ResponsesServerEventResponseWebSearchCallWsCompleted.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesServerEventResponseWebSearchCallInWsProgressModel(value);
+          return ResponsesServerEventResponseWebSearchCallWsCompletedModel(
+              value);
         }
       } catch (_) {}
       try {
-        final value = ResponsesServerEventResponseWebSearchCallWsSearching.fromJson(json);
+        final value =
+            ResponsesServerEventResponseWebSearchCallInWsProgress.fromJson(
+                json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesServerEventResponseWebSearchCallWsSearchingModel(value);
+          return ResponsesServerEventResponseWebSearchCallInWsProgressModel(
+              value);
         }
       } catch (_) {}
       try {
-        final value = ResponsesServerEventResponseImageGenCallWsCompleted.fromJson(json);
+        final value =
+            ResponsesServerEventResponseWebSearchCallWsSearching.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesServerEventResponseImageGenCallWsCompletedModel(value);
+          return ResponsesServerEventResponseWebSearchCallWsSearchingModel(
+              value);
         }
       } catch (_) {}
       try {
-        final value = ResponsesServerEventResponseImageGenCallWsGenerating.fromJson(json);
+        final value =
+            ResponsesServerEventResponseImageGenCallWsCompleted.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesServerEventResponseImageGenCallWsGeneratingModel(value);
+          return ResponsesServerEventResponseImageGenCallWsCompletedModel(
+              value);
         }
       } catch (_) {}
       try {
-        final value = ResponsesServerEventResponseImageGenCallInWsProgress.fromJson(json);
+        final value =
+            ResponsesServerEventResponseImageGenCallWsGenerating.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesServerEventResponseImageGenCallInWsProgressModel(value);
+          return ResponsesServerEventResponseImageGenCallWsGeneratingModel(
+              value);
         }
       } catch (_) {}
       try {
-        final value = ResponsesServerEventResponseImageGenCallPartialWsImage.fromJson(json);
+        final value =
+            ResponsesServerEventResponseImageGenCallInWsProgress.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesServerEventResponseImageGenCallPartialWsImageModel(value);
+          return ResponsesServerEventResponseImageGenCallInWsProgressModel(
+              value);
         }
       } catch (_) {}
       try {
-        final value = ResponsesServerEventResponseMcpCallArgumentsWsDelta.fromJson(json);
+        final value =
+            ResponsesServerEventResponseImageGenCallPartialWsImage.fromJson(
+                json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesServerEventResponseMcpCallArgumentsWsDeltaModel(value);
+          return ResponsesServerEventResponseImageGenCallPartialWsImageModel(
+              value);
         }
       } catch (_) {}
       try {
-        final value = ResponsesServerEventResponseMcpCallArgumentsWsDone.fromJson(json);
+        final value =
+            ResponsesServerEventResponseMcpCallArgumentsWsDelta.fromJson(json);
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ResponsesServerEventResponseMcpCallArgumentsWsDeltaModel(
+              value);
+        }
+      } catch (_) {}
+      try {
+        final value =
+            ResponsesServerEventResponseMcpCallArgumentsWsDone.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
           return ResponsesServerEventResponseMcpCallArgumentsWsDoneModel(value);
         }
       } catch (_) {}
       try {
-        final value = ResponsesServerEventResponseMcpCallWsCompleted.fromJson(json);
+        final value =
+            ResponsesServerEventResponseMcpCallWsCompleted.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
           return ResponsesServerEventResponseMcpCallWsCompletedModel(value);
         }
       } catch (_) {}
       try {
-        final value = ResponsesServerEventResponseMcpCallWsFailed.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ResponsesServerEventResponseMcpCallWsFailedModel(value); }
+        final value =
+            ResponsesServerEventResponseMcpCallWsFailed.fromJson(json);
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ResponsesServerEventResponseMcpCallWsFailedModel(value);
+        }
       } catch (_) {}
       try {
-        final value = ResponsesServerEventResponseMcpCallInWsProgress.fromJson(json);
+        final value =
+            ResponsesServerEventResponseMcpCallInWsProgress.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
           return ResponsesServerEventResponseMcpCallInWsProgressModel(value);
         }
       } catch (_) {}
       try {
-        final value = ResponsesServerEventResponseMcpListToolsWsCompleted.fromJson(json);
+        final value =
+            ResponsesServerEventResponseMcpListToolsWsCompleted.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesServerEventResponseMcpListToolsWsCompletedModel(value);
+          return ResponsesServerEventResponseMcpListToolsWsCompletedModel(
+              value);
         }
       } catch (_) {}
       try {
-        final value = ResponsesServerEventResponseMcpListToolsWsFailed.fromJson(json);
+        final value =
+            ResponsesServerEventResponseMcpListToolsWsFailed.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
           return ResponsesServerEventResponseMcpListToolsWsFailedModel(value);
         }
       } catch (_) {}
       try {
-        final value = ResponsesServerEventResponseMcpListToolsInWsProgress.fromJson(json);
+        final value =
+            ResponsesServerEventResponseMcpListToolsInWsProgress.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesServerEventResponseMcpListToolsInWsProgressModel(value);
+          return ResponsesServerEventResponseMcpListToolsInWsProgressModel(
+              value);
         }
       } catch (_) {}
       try {
-        final value = ResponsesServerEventResponseOutputTextAnnotationWsAdded.fromJson(json);
+        final value =
+            ResponsesServerEventResponseOutputTextAnnotationWsAdded.fromJson(
+                json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesServerEventResponseOutputTextAnnotationWsAddedModel(value);
+          return ResponsesServerEventResponseOutputTextAnnotationWsAddedModel(
+              value);
         }
       } catch (_) {}
       try {
         final value = ResponsesServerEventResponseWsQueued.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ResponsesServerEventResponseWsQueuedModel(value); }
-      } catch (_) {}
-      try {
-        final value = ResponsesServerEventResponseCustomToolCallInputWsDelta.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesServerEventResponseCustomToolCallInputWsDeltaModel(value);
+          return ResponsesServerEventResponseWsQueuedModel(value);
         }
       } catch (_) {}
       try {
-        final value = ResponsesServerEventResponseCustomToolCallInputWsDone.fromJson(json);
+        final value =
+            ResponsesServerEventResponseCustomToolCallInputWsDelta.fromJson(
+                json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return ResponsesServerEventResponseCustomToolCallInputWsDoneModel(value);
+          return ResponsesServerEventResponseCustomToolCallInputWsDeltaModel(
+              value);
+        }
+      } catch (_) {}
+      try {
+        final value =
+            ResponsesServerEventResponseCustomToolCallInputWsDone.fromJson(
+                json);
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ResponsesServerEventResponseCustomToolCallInputWsDoneModel(
+              value);
         }
       } catch (_) {}
       try {
         final value = ResponseWsError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ResponsesServerEventResponseWsError(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ResponsesServerEventResponseWsError(value);
+        }
       } catch (_) {}
       try {
         final value = ResponseSteerAcceptedEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ResponsesServerEventResponseSteerAccepted(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ResponsesServerEventResponseSteerAccepted(value);
+        }
       } catch (_) {}
       try {
         final value = ResponseSteerPendingEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ResponsesServerEventResponseSteerPending(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ResponsesServerEventResponseSteerPending(value);
+        }
       } catch (_) {}
       try {
         final value = ResponseSteerFailedEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ResponsesServerEventResponseSteerFailed(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ResponsesServerEventResponseSteerFailed(value);
+        }
       } catch (_) {}
     }
     try {
       return ResponsesServerEventResponseAudioWsDeltaModel(
-        ResponsesServerEventResponseAudioWsDelta.fromJson(json as Map<String, dynamic>)
-      );
+          ResponsesServerEventResponseAudioWsDelta.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesServerEventResponseAudioWsDoneModel(
-        ResponsesServerEventResponseAudioWsDone.fromJson(json as Map<String, dynamic>)
-      );
+          ResponsesServerEventResponseAudioWsDone.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesServerEventResponseAudioTranscriptWsDeltaModel(
-        ResponsesServerEventResponseAudioTranscriptWsDelta.fromJson(json as Map<String, dynamic>)
-      );
+          ResponsesServerEventResponseAudioTranscriptWsDelta.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesServerEventResponseAudioTranscriptWsDoneModel(
-        ResponsesServerEventResponseAudioTranscriptWsDone.fromJson(json as Map<String, dynamic>)
-      );
+          ResponsesServerEventResponseAudioTranscriptWsDone.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesServerEventResponseCodeInterpreterCallCodeWsDeltaModel(
-        ResponsesServerEventResponseCodeInterpreterCallCodeWsDelta.fromJson(json as Map<String, dynamic>)
-      );
+          ResponsesServerEventResponseCodeInterpreterCallCodeWsDelta.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesServerEventResponseCodeInterpreterCallCodeWsDoneModel(
-        ResponsesServerEventResponseCodeInterpreterCallCodeWsDone.fromJson(json as Map<String, dynamic>)
-      );
+          ResponsesServerEventResponseCodeInterpreterCallCodeWsDone.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesServerEventResponseCodeInterpreterCallWsCompletedModel(
-        ResponsesServerEventResponseCodeInterpreterCallWsCompleted.fromJson(json as Map<String, dynamic>)
-      );
+          ResponsesServerEventResponseCodeInterpreterCallWsCompleted.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesServerEventResponseCodeInterpreterCallInWsProgressModel(
-        ResponsesServerEventResponseCodeInterpreterCallInWsProgress.fromJson(json as Map<String, dynamic>)
-      );
+          ResponsesServerEventResponseCodeInterpreterCallInWsProgress.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesServerEventResponseCodeInterpreterCallWsInterpretingModel(
-        ResponsesServerEventResponseCodeInterpreterCallWsInterpreting.fromJson(json as Map<String, dynamic>)
-      );
+          ResponsesServerEventResponseCodeInterpreterCallWsInterpreting
+              .fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesServerEventResponseCompactionWsCompactingModel(
-        ResponsesServerEventResponseCompactionWsCompacting.fromJson(json as Map<String, dynamic>)
-      );
+          ResponsesServerEventResponseCompactionWsCompacting.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesServerEventResponseWsCompletedModel(
-        ResponsesServerEventResponseWsCompleted.fromJson(json as Map<String, dynamic>)
-      );
+          ResponsesServerEventResponseWsCompleted.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesServerEventResponseContentPartWsAddedModel(
-        ResponsesServerEventResponseContentPartWsAdded.fromJson(json as Map<String, dynamic>)
-      );
+          ResponsesServerEventResponseContentPartWsAdded.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesServerEventResponseContentPartWsDoneModel(
-        ResponsesServerEventResponseContentPartWsDone.fromJson(json as Map<String, dynamic>)
-      );
+          ResponsesServerEventResponseContentPartWsDone.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesServerEventResponseWsCreatedModel(
-        ResponsesServerEventResponseWsCreated.fromJson(json as Map<String, dynamic>)
-      );
+          ResponsesServerEventResponseWsCreated.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesServerEventResponseFileSearchCallWsCompletedModel(
-        ResponsesServerEventResponseFileSearchCallWsCompleted.fromJson(json as Map<String, dynamic>)
-      );
+          ResponsesServerEventResponseFileSearchCallWsCompleted.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesServerEventResponseFileSearchCallInWsProgressModel(
-        ResponsesServerEventResponseFileSearchCallInWsProgress.fromJson(json as Map<String, dynamic>)
-      );
+          ResponsesServerEventResponseFileSearchCallInWsProgress.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesServerEventResponseFileSearchCallWsSearchingModel(
-        ResponsesServerEventResponseFileSearchCallWsSearching.fromJson(json as Map<String, dynamic>)
-      );
+          ResponsesServerEventResponseFileSearchCallWsSearching.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesServerEventResponseFunctionCallArgumentsWsDeltaModel(
-        ResponsesServerEventResponseFunctionCallArgumentsWsDelta.fromJson(json as Map<String, dynamic>)
-      );
+          ResponsesServerEventResponseFunctionCallArgumentsWsDelta.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesServerEventResponseFunctionCallArgumentsWsDoneModel(
-        ResponsesServerEventResponseFunctionCallArgumentsWsDone.fromJson(json as Map<String, dynamic>)
-      );
+          ResponsesServerEventResponseFunctionCallArgumentsWsDone.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesServerEventResponseShellCallCommandWsAddedModel(
-        ResponsesServerEventResponseShellCallCommandWsAdded.fromJson(json as Map<String, dynamic>)
-      );
+          ResponsesServerEventResponseShellCallCommandWsAdded.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesServerEventResponseShellCallCommandWsDeltaModel(
-        ResponsesServerEventResponseShellCallCommandWsDelta.fromJson(json as Map<String, dynamic>)
-      );
+          ResponsesServerEventResponseShellCallCommandWsDelta.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesServerEventResponseShellCallCommandWsDoneModel(
-        ResponsesServerEventResponseShellCallCommandWsDone.fromJson(json as Map<String, dynamic>)
-      );
+          ResponsesServerEventResponseShellCallCommandWsDone.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesServerEventResponseShellCallOutputContentWsDeltaModel(
-        ResponsesServerEventResponseShellCallOutputContentWsDelta.fromJson(json as Map<String, dynamic>)
-      );
+          ResponsesServerEventResponseShellCallOutputContentWsDelta.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesServerEventResponseShellCallOutputContentWsDoneModel(
-        ResponsesServerEventResponseShellCallOutputContentWsDone.fromJson(json as Map<String, dynamic>)
-      );
+          ResponsesServerEventResponseShellCallOutputContentWsDone.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesServerEventResponseInWsProgressModel(
-        ResponsesServerEventResponseInWsProgress.fromJson(json as Map<String, dynamic>)
-      );
+          ResponsesServerEventResponseInWsProgress.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesServerEventResponseWsFailedModel(
-        ResponsesServerEventResponseWsFailed.fromJson(json as Map<String, dynamic>)
-      );
+          ResponsesServerEventResponseWsFailed.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesServerEventResponseWsIncompleteModel(
-        ResponsesServerEventResponseWsIncomplete.fromJson(json as Map<String, dynamic>)
-      );
+          ResponsesServerEventResponseWsIncomplete.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesServerEventResponseOutputItemWsAddedModel(
-        ResponsesServerEventResponseOutputItemWsAdded.fromJson(json as Map<String, dynamic>)
-      );
+          ResponsesServerEventResponseOutputItemWsAdded.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesServerEventResponseOutputItemWsDoneModel(
-        ResponsesServerEventResponseOutputItemWsDone.fromJson(json as Map<String, dynamic>)
-      );
+          ResponsesServerEventResponseOutputItemWsDone.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesServerEventResponseReasoningSummaryPartWsAddedModel(
-        ResponsesServerEventResponseReasoningSummaryPartWsAdded.fromJson(json as Map<String, dynamic>)
-      );
+          ResponsesServerEventResponseReasoningSummaryPartWsAdded.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesServerEventResponseReasoningSummaryPartWsDoneModel(
-        ResponsesServerEventResponseReasoningSummaryPartWsDone.fromJson(json as Map<String, dynamic>)
-      );
+          ResponsesServerEventResponseReasoningSummaryPartWsDone.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesServerEventResponseReasoningSummaryTextWsDeltaModel(
-        ResponsesServerEventResponseReasoningSummaryTextWsDelta.fromJson(json as Map<String, dynamic>)
-      );
+          ResponsesServerEventResponseReasoningSummaryTextWsDelta.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesServerEventResponseReasoningSummaryTextWsDoneModel(
-        ResponsesServerEventResponseReasoningSummaryTextWsDone.fromJson(json as Map<String, dynamic>)
-      );
+          ResponsesServerEventResponseReasoningSummaryTextWsDone.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesServerEventResponseReasoningTextWsDeltaModel(
-        ResponsesServerEventResponseReasoningTextWsDelta.fromJson(json as Map<String, dynamic>)
-      );
+          ResponsesServerEventResponseReasoningTextWsDelta.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesServerEventResponseReasoningTextWsDoneModel(
-        ResponsesServerEventResponseReasoningTextWsDone.fromJson(json as Map<String, dynamic>)
-      );
+          ResponsesServerEventResponseReasoningTextWsDone.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesServerEventResponseRefusalWsDeltaModel(
-        ResponsesServerEventResponseRefusalWsDelta.fromJson(json as Map<String, dynamic>)
-      );
+          ResponsesServerEventResponseRefusalWsDelta.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesServerEventResponseRefusalWsDoneModel(
-        ResponsesServerEventResponseRefusalWsDone.fromJson(json as Map<String, dynamic>)
-      );
+          ResponsesServerEventResponseRefusalWsDone.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesServerEventResponseTextWsDeltaModel(
-        ResponsesServerEventResponseTextWsDelta.fromJson(json as Map<String, dynamic>)
-      );
+          ResponsesServerEventResponseTextWsDelta.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesServerEventResponseTextWsDoneModel(
-        ResponsesServerEventResponseTextWsDone.fromJson(json as Map<String, dynamic>)
-      );
+          ResponsesServerEventResponseTextWsDone.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesServerEventResponseWebSearchCallWsCompletedModel(
-        ResponsesServerEventResponseWebSearchCallWsCompleted.fromJson(json as Map<String, dynamic>)
-      );
+          ResponsesServerEventResponseWebSearchCallWsCompleted.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesServerEventResponseWebSearchCallInWsProgressModel(
-        ResponsesServerEventResponseWebSearchCallInWsProgress.fromJson(json as Map<String, dynamic>)
-      );
+          ResponsesServerEventResponseWebSearchCallInWsProgress.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesServerEventResponseWebSearchCallWsSearchingModel(
-        ResponsesServerEventResponseWebSearchCallWsSearching.fromJson(json as Map<String, dynamic>)
-      );
+          ResponsesServerEventResponseWebSearchCallWsSearching.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesServerEventResponseImageGenCallWsCompletedModel(
-        ResponsesServerEventResponseImageGenCallWsCompleted.fromJson(json as Map<String, dynamic>)
-      );
+          ResponsesServerEventResponseImageGenCallWsCompleted.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesServerEventResponseImageGenCallWsGeneratingModel(
-        ResponsesServerEventResponseImageGenCallWsGenerating.fromJson(json as Map<String, dynamic>)
-      );
+          ResponsesServerEventResponseImageGenCallWsGenerating.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesServerEventResponseImageGenCallInWsProgressModel(
-        ResponsesServerEventResponseImageGenCallInWsProgress.fromJson(json as Map<String, dynamic>)
-      );
+          ResponsesServerEventResponseImageGenCallInWsProgress.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesServerEventResponseImageGenCallPartialWsImageModel(
-        ResponsesServerEventResponseImageGenCallPartialWsImage.fromJson(json as Map<String, dynamic>)
-      );
+          ResponsesServerEventResponseImageGenCallPartialWsImage.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesServerEventResponseMcpCallArgumentsWsDeltaModel(
-        ResponsesServerEventResponseMcpCallArgumentsWsDelta.fromJson(json as Map<String, dynamic>)
-      );
+          ResponsesServerEventResponseMcpCallArgumentsWsDelta.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesServerEventResponseMcpCallArgumentsWsDoneModel(
-        ResponsesServerEventResponseMcpCallArgumentsWsDone.fromJson(json as Map<String, dynamic>)
-      );
+          ResponsesServerEventResponseMcpCallArgumentsWsDone.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesServerEventResponseMcpCallWsCompletedModel(
-        ResponsesServerEventResponseMcpCallWsCompleted.fromJson(json as Map<String, dynamic>)
-      );
+          ResponsesServerEventResponseMcpCallWsCompleted.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesServerEventResponseMcpCallWsFailedModel(
-        ResponsesServerEventResponseMcpCallWsFailed.fromJson(json as Map<String, dynamic>)
-      );
+          ResponsesServerEventResponseMcpCallWsFailed.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesServerEventResponseMcpCallInWsProgressModel(
-        ResponsesServerEventResponseMcpCallInWsProgress.fromJson(json as Map<String, dynamic>)
-      );
+          ResponsesServerEventResponseMcpCallInWsProgress.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesServerEventResponseMcpListToolsWsCompletedModel(
-        ResponsesServerEventResponseMcpListToolsWsCompleted.fromJson(json as Map<String, dynamic>)
-      );
+          ResponsesServerEventResponseMcpListToolsWsCompleted.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesServerEventResponseMcpListToolsWsFailedModel(
-        ResponsesServerEventResponseMcpListToolsWsFailed.fromJson(json as Map<String, dynamic>)
-      );
+          ResponsesServerEventResponseMcpListToolsWsFailed.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesServerEventResponseMcpListToolsInWsProgressModel(
-        ResponsesServerEventResponseMcpListToolsInWsProgress.fromJson(json as Map<String, dynamic>)
-      );
+          ResponsesServerEventResponseMcpListToolsInWsProgress.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesServerEventResponseOutputTextAnnotationWsAddedModel(
-        ResponsesServerEventResponseOutputTextAnnotationWsAdded.fromJson(json as Map<String, dynamic>)
-      );
+          ResponsesServerEventResponseOutputTextAnnotationWsAdded.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesServerEventResponseWsQueuedModel(
-        ResponsesServerEventResponseWsQueued.fromJson(json as Map<String, dynamic>)
-      );
+          ResponsesServerEventResponseWsQueued.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesServerEventResponseCustomToolCallInputWsDeltaModel(
-        ResponsesServerEventResponseCustomToolCallInputWsDelta.fromJson(json as Map<String, dynamic>)
-      );
+          ResponsesServerEventResponseCustomToolCallInputWsDelta.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesServerEventResponseCustomToolCallInputWsDoneModel(
-        ResponsesServerEventResponseCustomToolCallInputWsDone.fromJson(json as Map<String, dynamic>)
-      );
+          ResponsesServerEventResponseCustomToolCallInputWsDone.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return ResponsesServerEventResponseWsError(ResponseWsError.fromJson(json as Map<String, dynamic>));
+      return ResponsesServerEventResponseWsError(
+          ResponseWsError.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ResponsesServerEventResponseSteerAccepted(
-        ResponseSteerAcceptedEvent.fromJson(json as Map<String, dynamic>)
-      );
+          ResponseSteerAcceptedEvent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return ResponsesServerEventResponseSteerPending(ResponseSteerPendingEvent.fromJson(json as Map<String, dynamic>));
+      return ResponsesServerEventResponseSteerPending(
+          ResponseSteerPendingEvent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return ResponsesServerEventResponseSteerFailed(ResponseSteerFailedEvent.fromJson(json as Map<String, dynamic>));
+      return ResponsesServerEventResponseSteerFailed(
+          ResponseSteerFailedEvent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "error",
-        "response.steer.accepted",
-        "response.steer.pending",
-        "response.steer.failed",
-        "response.audio.delta",
-        "response.audio.done",
-        "response.audio.transcript.delta",
-        "response.audio.transcript.done",
-        "response.code_interpreter_call_code.delta",
-        "response.code_interpreter_call_code.done",
-        "response.code_interpreter_call.completed",
-        "response.code_interpreter_call.in_progress",
-        "response.code_interpreter_call.interpreting",
-        "response.compaction.compacting",
-        "response.completed",
-        "response.content_part.added",
-        "response.content_part.done",
-        "response.created",
-        "response.file_search_call.completed",
-        "response.file_search_call.in_progress",
-        "response.file_search_call.searching",
-        "response.function_call_arguments.delta",
-        "response.function_call_arguments.done",
-        "response.shell_call_command.added",
-        "response.shell_call_command.delta",
-        "response.shell_call_command.done",
-        "response.shell_call_output_content.delta",
-        "response.shell_call_output_content.done",
-        "response.in_progress",
-        "response.failed",
-        "response.incomplete",
-        "response.output_item.added",
-        "response.output_item.done",
-        "response.reasoning_summary_part.added",
-        "response.reasoning_summary_part.done",
-        "response.reasoning_summary_text.delta",
-        "response.reasoning_summary_text.done",
-        "response.reasoning_text.delta",
-        "response.reasoning_text.done",
-        "response.refusal.delta",
-        "response.refusal.done",
-        "response.output_text.delta",
-        "response.output_text.done",
-        "response.web_search_call.completed",
-        "response.web_search_call.in_progress",
-        "response.web_search_call.searching",
-        "response.image_generation_call.completed",
-        "response.image_generation_call.generating",
-        "response.image_generation_call.in_progress",
-        "response.image_generation_call.partial_image",
-        "response.mcp_call_arguments.delta",
-        "response.mcp_call_arguments.done",
-        "response.mcp_call.completed",
-        "response.mcp_call.failed",
-        "response.mcp_call.in_progress",
-        "response.mcp_list_tools.completed",
-        "response.mcp_list_tools.failed",
-        "response.mcp_list_tools.in_progress",
-        "response.output_text.annotation.added",
-        "response.queued",
-        "response.custom_tool_call_input.delta",
-        "response.custom_tool_call_input.done",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "error",
+          "response.steer.accepted",
+          "response.steer.pending",
+          "response.steer.failed",
+          "response.audio.delta",
+          "response.audio.done",
+          "response.audio.transcript.delta",
+          "response.audio.transcript.done",
+          "response.code_interpreter_call_code.delta",
+          "response.code_interpreter_call_code.done",
+          "response.code_interpreter_call.completed",
+          "response.code_interpreter_call.in_progress",
+          "response.code_interpreter_call.interpreting",
+          "response.compaction.compacting",
+          "response.completed",
+          "response.content_part.added",
+          "response.content_part.done",
+          "response.created",
+          "response.file_search_call.completed",
+          "response.file_search_call.in_progress",
+          "response.file_search_call.searching",
+          "response.function_call_arguments.delta",
+          "response.function_call_arguments.done",
+          "response.shell_call_command.added",
+          "response.shell_call_command.delta",
+          "response.shell_call_command.done",
+          "response.shell_call_output_content.delta",
+          "response.shell_call_output_content.done",
+          "response.in_progress",
+          "response.failed",
+          "response.incomplete",
+          "response.output_item.added",
+          "response.output_item.done",
+          "response.reasoning_summary_part.added",
+          "response.reasoning_summary_part.done",
+          "response.reasoning_summary_text.delta",
+          "response.reasoning_summary_text.done",
+          "response.reasoning_text.delta",
+          "response.reasoning_text.done",
+          "response.refusal.delta",
+          "response.refusal.done",
+          "response.output_text.delta",
+          "response.output_text.done",
+          "response.web_search_call.completed",
+          "response.web_search_call.in_progress",
+          "response.web_search_call.searching",
+          "response.image_generation_call.completed",
+          "response.image_generation_call.generating",
+          "response.image_generation_call.in_progress",
+          "response.image_generation_call.partial_image",
+          "response.mcp_call_arguments.delta",
+          "response.mcp_call_arguments.done",
+          "response.mcp_call.completed",
+          "response.mcp_call.failed",
+          "response.mcp_call.in_progress",
+          "response.mcp_list_tools.completed",
+          "response.mcp_list_tools.failed",
+          "response.mcp_list_tools.in_progress",
+          "response.output_text.annotation.added",
+          "response.queued",
+          "response.custom_tool_call_input.delta",
+          "response.custom_tool_call_input.done",
+        }.contains(json["type"])) {
       return UnknownResponsesServerEvent(json);
     }
     throw FormatException("No variant matched for ResponsesServerEvent");
   }
 }
 
-final class ResponsesServerEventResponseAudioWsDeltaModel extends ResponsesServerEvent {
+final class ResponsesServerEventResponseAudioWsDeltaModel
+    extends ResponsesServerEvent {
   final ResponsesServerEventResponseAudioWsDelta value;
   const ResponsesServerEventResponseAudioWsDeltaModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ResponsesServerEventResponseAudioWsDoneModel extends ResponsesServerEvent {
+final class ResponsesServerEventResponseAudioWsDoneModel
+    extends ResponsesServerEvent {
   final ResponsesServerEventResponseAudioWsDone value;
   const ResponsesServerEventResponseAudioWsDoneModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ResponsesServerEventResponseAudioTranscriptWsDeltaModel extends ResponsesServerEvent {
+final class ResponsesServerEventResponseAudioTranscriptWsDeltaModel
+    extends ResponsesServerEvent {
   final ResponsesServerEventResponseAudioTranscriptWsDelta value;
   const ResponsesServerEventResponseAudioTranscriptWsDeltaModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ResponsesServerEventResponseAudioTranscriptWsDoneModel extends ResponsesServerEvent {
+final class ResponsesServerEventResponseAudioTranscriptWsDoneModel
+    extends ResponsesServerEvent {
   final ResponsesServerEventResponseAudioTranscriptWsDone value;
   const ResponsesServerEventResponseAudioTranscriptWsDoneModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ResponsesServerEventResponseCodeInterpreterCallCodeWsDeltaModel extends ResponsesServerEvent {
+final class ResponsesServerEventResponseCodeInterpreterCallCodeWsDeltaModel
+    extends ResponsesServerEvent {
   final ResponsesServerEventResponseCodeInterpreterCallCodeWsDelta value;
-  const ResponsesServerEventResponseCodeInterpreterCallCodeWsDeltaModel(this.value);
-  @override Object? toJson() => value.toJson();
+  const ResponsesServerEventResponseCodeInterpreterCallCodeWsDeltaModel(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ResponsesServerEventResponseCodeInterpreterCallCodeWsDoneModel extends ResponsesServerEvent {
+final class ResponsesServerEventResponseCodeInterpreterCallCodeWsDoneModel
+    extends ResponsesServerEvent {
   final ResponsesServerEventResponseCodeInterpreterCallCodeWsDone value;
-  const ResponsesServerEventResponseCodeInterpreterCallCodeWsDoneModel(this.value);
-  @override Object? toJson() => value.toJson();
+  const ResponsesServerEventResponseCodeInterpreterCallCodeWsDoneModel(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ResponsesServerEventResponseCodeInterpreterCallWsCompletedModel extends ResponsesServerEvent {
+final class ResponsesServerEventResponseCodeInterpreterCallWsCompletedModel
+    extends ResponsesServerEvent {
   final ResponsesServerEventResponseCodeInterpreterCallWsCompleted value;
-  const ResponsesServerEventResponseCodeInterpreterCallWsCompletedModel(this.value);
-  @override Object? toJson() => value.toJson();
+  const ResponsesServerEventResponseCodeInterpreterCallWsCompletedModel(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ResponsesServerEventResponseCodeInterpreterCallInWsProgressModel extends ResponsesServerEvent {
+final class ResponsesServerEventResponseCodeInterpreterCallInWsProgressModel
+    extends ResponsesServerEvent {
   final ResponsesServerEventResponseCodeInterpreterCallInWsProgress value;
-  const ResponsesServerEventResponseCodeInterpreterCallInWsProgressModel(this.value);
-  @override Object? toJson() => value.toJson();
+  const ResponsesServerEventResponseCodeInterpreterCallInWsProgressModel(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ResponsesServerEventResponseCodeInterpreterCallWsInterpretingModel extends ResponsesServerEvent {
+final class ResponsesServerEventResponseCodeInterpreterCallWsInterpretingModel
+    extends ResponsesServerEvent {
   final ResponsesServerEventResponseCodeInterpreterCallWsInterpreting value;
-  const ResponsesServerEventResponseCodeInterpreterCallWsInterpretingModel(this.value);
-  @override Object? toJson() => value.toJson();
+  const ResponsesServerEventResponseCodeInterpreterCallWsInterpretingModel(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }

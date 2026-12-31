@@ -2,7 +2,8 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_openai/methods/safety.dart' as safety_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -10,24 +11,30 @@ void main() {
   groupMethodTests('safety', (config) {
     test('retrieveSafetyAlert', () async {
       final example = MethodExample('retrieveSafetyAlert');
-      final actual = await safety_methods.retrieveSafetyAlert(config, id: 'id-1');
+      final actual =
+          await safety_methods.retrieveSafetyAlert(config, id: 'id-1');
       example.expectAnswer(actual);
     });
 
-    test('retrieveSafetyAlert answers 400 with its declared error body', () async {
+    test('retrieveSafetyAlert answers 400 with its declared error body',
+        () async {
       final example = MethodExample('retrieveSafetyAlert', '400');
-      await example.expectError(400, () => safety_methods.retrieveSafetyAlert(config, id: 'id-1'));
+      await example.expectError(
+          400, () => safety_methods.retrieveSafetyAlert(config, id: 'id-1'));
     });
 
     test('retrieveSafetyCase', () async {
       final example = MethodExample('retrieveSafetyCase');
-      final actual = await safety_methods.retrieveSafetyCase(config, id: 'id-1');
+      final actual =
+          await safety_methods.retrieveSafetyCase(config, id: 'id-1');
       example.expectAnswer(actual);
     });
 
-    test('retrieveSafetyCase answers 400 with its declared error body', () async {
+    test('retrieveSafetyCase answers 400 with its declared error body',
+        () async {
       final example = MethodExample('retrieveSafetyCase', '400');
-      await example.expectError(400, () => safety_methods.retrieveSafetyCase(config, id: 'id-1'));
+      await example.expectError(
+          400, () => safety_methods.retrieveSafetyCase(config, id: 'id-1'));
     });
   });
 }

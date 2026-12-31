@@ -7,71 +7,90 @@ part of 'realtime_realtime_translation.dart';
 /// Optional source-language transcription. When configured, the server emits
 /// `session.input_transcript.delta` events. Translation itself still runs from
 /// the input audio stream.
-class RealtimeTranslationSessionCreateRequestAudioInputTranscription implements SdkJsonModel {
+class RealtimeTranslationSessionCreateRequestAudioInputTranscription
+    implements SdkJsonModel {
   /// The transcription model to use for source transcript deltas.
   final String model;
 
-  const RealtimeTranslationSessionCreateRequestAudioInputTranscription({required this.model});
+  const RealtimeTranslationSessionCreateRequestAudioInputTranscription(
+      {required this.model});
 
-  RealtimeTranslationSessionCreateRequestAudioInputTranscription Function({String model}) get copyWith => _copyWith;
+  RealtimeTranslationSessionCreateRequestAudioInputTranscription Function(
+      {String model}) get copyWith => _copyWith;
 
   RealtimeTranslationSessionCreateRequestAudioInputTranscription _copyWith(
-    {Object? model = sdkOmittedValue}
-  ) => RealtimeTranslationSessionCreateRequestAudioInputTranscription(
-    model: identical(model, sdkOmittedValue) ? this.model : model as String,
-  );
+          {Object? model = sdkOmittedValue}) =>
+      RealtimeTranslationSessionCreateRequestAudioInputTranscription(
+        model: identical(model, sdkOmittedValue) ? this.model : model as String,
+      );
 
-  factory RealtimeTranslationSessionCreateRequestAudioInputTranscription.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeTranslationSessionCreateRequestAudioInputTranscription(
-    model: sdkRequired<String>(json['model'] as String?, 'model'),
-  ), json);
+  factory RealtimeTranslationSessionCreateRequestAudioInputTranscription.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeTranslationSessionCreateRequestAudioInputTranscription(
+            model: sdkRequired<String>(json['model'] as String?, 'model'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'model': model,
-  };
+        'model': model,
+      };
 }
 
 /// Optional input noise reduction. Set to `null` to disable it.
-class RealtimeTranslationSessionCreateRequestAudioInputNoiseReduction implements SdkJsonModel {
+class RealtimeTranslationSessionCreateRequestAudioInputNoiseReduction
+    implements SdkJsonModel {
   /// Type of noise reduction. `near_field` is for close-talking microphones such as headphones, `far_field` is for
   /// far-field microphones such as laptop or conference room microphones.
   final NoiseReductionType type;
 
-  const RealtimeTranslationSessionCreateRequestAudioInputNoiseReduction({required this.type});
+  const RealtimeTranslationSessionCreateRequestAudioInputNoiseReduction(
+      {required this.type});
 
   RealtimeTranslationSessionCreateRequestAudioInputNoiseReduction Function(
-    {NoiseReductionType type}
-  ) get copyWith => _copyWith;
+      {NoiseReductionType type}) get copyWith => _copyWith;
 
   RealtimeTranslationSessionCreateRequestAudioInputNoiseReduction _copyWith(
-    {Object? type = sdkOmittedValue}
-  ) => RealtimeTranslationSessionCreateRequestAudioInputNoiseReduction(
-    type: identical(type, sdkOmittedValue) ? this.type : type as NoiseReductionType,
-  );
+          {Object? type = sdkOmittedValue}) =>
+      RealtimeTranslationSessionCreateRequestAudioInputNoiseReduction(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as NoiseReductionType,
+      );
 
-  factory RealtimeTranslationSessionCreateRequestAudioInputNoiseReduction.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeTranslationSessionCreateRequestAudioInputNoiseReduction(
-    type: sdkRequired<NoiseReductionType>(
-      json['type'] != null ? NoiseReductionType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory RealtimeTranslationSessionCreateRequestAudioInputNoiseReduction.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeTranslationSessionCreateRequestAudioInputNoiseReduction(
+            type: sdkRequired<NoiseReductionType>(
+              json['type'] != null
+                  ? NoiseReductionType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }
 
 /// Optional object value serialized in the `input` wire field.
-class RealtimeTranslationSessionCreateRequestAudioInput implements SdkJsonModel {
+class RealtimeTranslationSessionCreateRequestAudioInput
+    implements SdkJsonModel {
   /// Optional source-language transcription. When configured, the server emits
   /// `session.input_transcript.delta` events. Translation itself still runs from
   /// the input audio stream.
-  final RealtimeTranslationSessionCreateRequestAudioInputTranscription? transcription;
+  final RealtimeTranslationSessionCreateRequestAudioInputTranscription?
+      transcription;
+
   /// Optional input noise reduction. Set to `null` to disable it.
-  final RealtimeTranslationSessionCreateRequestAudioInputNoiseReduction? noiseReduction;
+  final RealtimeTranslationSessionCreateRequestAudioInputNoiseReduction?
+      noiseReduction;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -82,75 +101,95 @@ class RealtimeTranslationSessionCreateRequestAudioInput implements SdkJsonModel 
   });
 
   RealtimeTranslationSessionCreateRequestAudioInput Function({
-    RealtimeTranslationSessionCreateRequestAudioInputTranscription? transcription,
-    RealtimeTranslationSessionCreateRequestAudioInputNoiseReduction? noiseReduction,
+    RealtimeTranslationSessionCreateRequestAudioInputTranscription?
+        transcription,
+    RealtimeTranslationSessionCreateRequestAudioInputNoiseReduction?
+        noiseReduction,
   }) get copyWith => _copyWith;
 
   RealtimeTranslationSessionCreateRequestAudioInput _copyWith({
     Object? transcription = sdkOmittedValue,
     Object? noiseReduction = sdkOmittedValue,
-  }) => RealtimeTranslationSessionCreateRequestAudioInput(
-    transcription: identical(
-      transcription,
-      sdkOmittedValue,
-    ) ? this.transcription : transcription as RealtimeTranslationSessionCreateRequestAudioInputTranscription?,
-    noiseReduction: identical(
-      noiseReduction,
-      sdkOmittedValue,
-    ) ? this.noiseReduction : noiseReduction as RealtimeTranslationSessionCreateRequestAudioInputNoiseReduction?,
-    clear: clear,
-  );
+  }) =>
+      RealtimeTranslationSessionCreateRequestAudioInput(
+        transcription: identical(
+          transcription,
+          sdkOmittedValue,
+        )
+            ? this.transcription
+            : transcription
+                as RealtimeTranslationSessionCreateRequestAudioInputTranscription?,
+        noiseReduction: identical(
+          noiseReduction,
+          sdkOmittedValue,
+        )
+            ? this.noiseReduction
+            : noiseReduction
+                as RealtimeTranslationSessionCreateRequestAudioInputNoiseReduction?,
+        clear: clear,
+      );
 
-  factory RealtimeTranslationSessionCreateRequestAudioInput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeTranslationSessionCreateRequestAudioInput(
-    transcription: json['transcription'] != null
-      ? RealtimeTranslationSessionCreateRequestAudioInputTranscription.fromJson(
-      json['transcription'] as Map<String, dynamic>
-    ) : null,
-    noiseReduction: json['noise_reduction'] != null
-      ? RealtimeTranslationSessionCreateRequestAudioInputNoiseReduction.fromJson(
-      json['noise_reduction'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory RealtimeTranslationSessionCreateRequestAudioInput.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeTranslationSessionCreateRequestAudioInput(
+            transcription: json['transcription'] != null
+                ? RealtimeTranslationSessionCreateRequestAudioInputTranscription
+                    .fromJson(json['transcription'] as Map<String, dynamic>)
+                : null,
+            noiseReduction: json['noise_reduction'] != null
+                ? RealtimeTranslationSessionCreateRequestAudioInputNoiseReduction
+                    .fromJson(json['noise_reduction'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'transcription', 'noise_reduction'}),
-    if (transcription case final value?) 'transcription': value.toJson(),
-    if (noiseReduction case final value?) 'noise_reduction': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'transcription', 'noise_reduction'}),
+        if (transcription case final value?) 'transcription': value.toJson(),
+        if (noiseReduction case final value?) 'noise_reduction': value.toJson(),
+      };
 }
 
 /// Optional object value serialized in the `output` wire field.
-class RealtimeTranslationSessionCreateRequestAudioOutput implements SdkJsonModel {
+class RealtimeTranslationSessionCreateRequestAudioOutput
+    implements SdkJsonModel {
   /// Target language for translated output audio and transcript deltas.
   final String? language;
 
   const RealtimeTranslationSessionCreateRequestAudioOutput({this.language});
 
-  RealtimeTranslationSessionCreateRequestAudioOutput Function({String? language}) get copyWith => _copyWith;
+  RealtimeTranslationSessionCreateRequestAudioOutput Function(
+      {String? language}) get copyWith => _copyWith;
 
   RealtimeTranslationSessionCreateRequestAudioOutput _copyWith(
-    {Object? language = sdkOmittedValue}
-  ) => RealtimeTranslationSessionCreateRequestAudioOutput(
-    language: identical(language, sdkOmittedValue) ? this.language : language as String?,
-  );
+          {Object? language = sdkOmittedValue}) =>
+      RealtimeTranslationSessionCreateRequestAudioOutput(
+        language: identical(language, sdkOmittedValue)
+            ? this.language
+            : language as String?,
+      );
 
-  factory RealtimeTranslationSessionCreateRequestAudioOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeTranslationSessionCreateRequestAudioOutput(
-    language: json['language'] as String?,
-  ), json);
+  factory RealtimeTranslationSessionCreateRequestAudioOutput.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeTranslationSessionCreateRequestAudioOutput(
+            language: json['language'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (language case final value?) 'language': value,
-  };
+        if (language case final value?) 'language': value,
+      };
 }
 
 /// Configuration for translation input and output audio.
 class RealtimeTranslationSessionCreateRequestAudio implements SdkJsonModel {
   /// Optional object value serialized in the `input` wire field.
   final RealtimeTranslationSessionCreateRequestAudioInput? input;
+
   /// Optional object value serialized in the `output` wire field.
   final RealtimeTranslationSessionCreateRequestAudioOutput? output;
 
@@ -164,29 +203,39 @@ class RealtimeTranslationSessionCreateRequestAudio implements SdkJsonModel {
   RealtimeTranslationSessionCreateRequestAudio _copyWith({
     Object? input = sdkOmittedValue,
     Object? output = sdkOmittedValue,
-  }) => RealtimeTranslationSessionCreateRequestAudio(
-    input: identical(input, sdkOmittedValue) ? this.input : input as RealtimeTranslationSessionCreateRequestAudioInput?,
-    output: identical(
-      output,
-      sdkOmittedValue,
-    ) ? this.output : output as RealtimeTranslationSessionCreateRequestAudioOutput?,
-  );
+  }) =>
+      RealtimeTranslationSessionCreateRequestAudio(
+        input: identical(input, sdkOmittedValue)
+            ? this.input
+            : input as RealtimeTranslationSessionCreateRequestAudioInput?,
+        output: identical(
+          output,
+          sdkOmittedValue,
+        )
+            ? this.output
+            : output as RealtimeTranslationSessionCreateRequestAudioOutput?,
+      );
 
-  factory RealtimeTranslationSessionCreateRequestAudio.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeTranslationSessionCreateRequestAudio(
-    input: json['input'] != null
-      ? RealtimeTranslationSessionCreateRequestAudioInput.fromJson(json['input'] as Map<String, dynamic>)
-      : null,
-    output: json['output'] != null
-      ? RealtimeTranslationSessionCreateRequestAudioOutput.fromJson(json['output'] as Map<String, dynamic>)
-      : null,
-  ), json);
+  factory RealtimeTranslationSessionCreateRequestAudio.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeTranslationSessionCreateRequestAudio(
+            input: json['input'] != null
+                ? RealtimeTranslationSessionCreateRequestAudioInput.fromJson(
+                    json['input'] as Map<String, dynamic>)
+                : null,
+            output: json['output'] != null
+                ? RealtimeTranslationSessionCreateRequestAudioOutput.fromJson(
+                    json['output'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (input case final value?) 'input': value.toJson(),
-    if (output case final value?) 'output': value.toJson(),
-  };
+        if (input case final value?) 'input': value.toJson(),
+        if (output case final value?) 'output': value.toJson(),
+      };
 }
 
 /// Realtime translation session configuration. Translation sessions stream source
@@ -194,10 +243,12 @@ class RealtimeTranslationSessionCreateRequestAudio implements SdkJsonModel {
 class RealtimeTranslationSessionCreateRequest implements SdkJsonModel {
   /// The Realtime translation model used for this session.
   final String model;
+
   /// Configuration for translation input and output audio.
   final RealtimeTranslationSessionCreateRequestAudio? audio;
 
-  const RealtimeTranslationSessionCreateRequest({required this.model, this.audio});
+  const RealtimeTranslationSessionCreateRequest(
+      {required this.model, this.audio});
 
   RealtimeTranslationSessionCreateRequest Function({
     String model,
@@ -207,22 +258,29 @@ class RealtimeTranslationSessionCreateRequest implements SdkJsonModel {
   RealtimeTranslationSessionCreateRequest _copyWith({
     Object? model = sdkOmittedValue,
     Object? audio = sdkOmittedValue,
-  }) => RealtimeTranslationSessionCreateRequest(
-    model: identical(model, sdkOmittedValue) ? this.model : model as String,
-    audio: identical(audio, sdkOmittedValue) ? this.audio : audio as RealtimeTranslationSessionCreateRequestAudio?,
-  );
+  }) =>
+      RealtimeTranslationSessionCreateRequest(
+        model: identical(model, sdkOmittedValue) ? this.model : model as String,
+        audio: identical(audio, sdkOmittedValue)
+            ? this.audio
+            : audio as RealtimeTranslationSessionCreateRequestAudio?,
+      );
 
-  factory RealtimeTranslationSessionCreateRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RealtimeTranslationSessionCreateRequest(
-    model: sdkRequired<String>(json['model'] as String?, 'model'),
-    audio: json['audio'] != null
-      ? RealtimeTranslationSessionCreateRequestAudio.fromJson(json['audio'] as Map<String, dynamic>)
-      : null,
-  ), json);
+  factory RealtimeTranslationSessionCreateRequest.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RealtimeTranslationSessionCreateRequest(
+            model: sdkRequired<String>(json['model'] as String?, 'model'),
+            audio: json['audio'] != null
+                ? RealtimeTranslationSessionCreateRequestAudio.fromJson(
+                    json['audio'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'model': model,
-    if (audio case final value?) 'audio': value.toJson(),
-  };
+        'model': model,
+        if (audio case final value?) 'audio': value.toJson(),
+      };
 }

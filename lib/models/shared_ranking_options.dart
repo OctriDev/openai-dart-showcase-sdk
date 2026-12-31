@@ -8,9 +8,11 @@ part of 'shared.dart';
 class RankingOptions implements SdkJsonModel {
   /// The ranker to use for the file search.
   final RankerVersionType? ranker;
+
   /// The score threshold for the file search, a number between 0 and 1. Numbers closer to 1 will attempt to return only
   /// the most relevant results, but may return fewer results.
   final double? scoreThreshold;
+
   /// Weights that control how reciprocal rank fusion balances semantic embedding matches versus sparse keyword matches
   /// when hybrid search is enabled.
   final HybridSearchOptions? hybridSearch;
@@ -27,24 +29,36 @@ class RankingOptions implements SdkJsonModel {
     Object? ranker = sdkOmittedValue,
     Object? scoreThreshold = sdkOmittedValue,
     Object? hybridSearch = sdkOmittedValue,
-  }) => RankingOptions(
-    ranker: identical(ranker, sdkOmittedValue) ? this.ranker : ranker as RankerVersionType?,
-    scoreThreshold: identical(scoreThreshold, sdkOmittedValue) ? this.scoreThreshold : scoreThreshold as double?,
-    hybridSearch: identical(hybridSearch, sdkOmittedValue) ? this.hybridSearch : hybridSearch as HybridSearchOptions?,
-  );
+  }) =>
+      RankingOptions(
+        ranker: identical(ranker, sdkOmittedValue)
+            ? this.ranker
+            : ranker as RankerVersionType?,
+        scoreThreshold: identical(scoreThreshold, sdkOmittedValue)
+            ? this.scoreThreshold
+            : scoreThreshold as double?,
+        hybridSearch: identical(hybridSearch, sdkOmittedValue)
+            ? this.hybridSearch
+            : hybridSearch as HybridSearchOptions?,
+      );
 
-  factory RankingOptions.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RankingOptions(
-    ranker: json['ranker'] != null ? RankerVersionType.fromJson(json['ranker'] as String) : null,
-    scoreThreshold: (json['score_threshold'] as num?)?.toDouble(),
-    hybridSearch: json['hybrid_search'] != null ? HybridSearchOptions.fromJson(
-      json['hybrid_search'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory RankingOptions.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      RankingOptions(
+        ranker: json['ranker'] != null
+            ? RankerVersionType.fromJson(json['ranker'] as String)
+            : null,
+        scoreThreshold: (json['score_threshold'] as num?)?.toDouble(),
+        hybridSearch: json['hybrid_search'] != null
+            ? HybridSearchOptions.fromJson(
+                json['hybrid_search'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (ranker case final value?) 'ranker': value.toJson(),
-    if (scoreThreshold case final value?) 'score_threshold': value,
-    if (hybridSearch case final value?) 'hybrid_search': value.toJson(),
-  };
+        if (ranker case final value?) 'ranker': value.toJson(),
+        if (scoreThreshold case final value?) 'score_threshold': value,
+        if (hybridSearch case final value?) 'hybrid_search': value.toJson(),
+      };
 }

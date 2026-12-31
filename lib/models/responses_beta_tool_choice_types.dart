@@ -21,21 +21,30 @@ class BetaToolChoiceTypes implements SdkJsonModel {
 
   const BetaToolChoiceTypes({required this.type});
 
-  BetaToolChoiceTypes Function({BetaToolChoiceTypesType type}) get copyWith => _copyWith;
+  BetaToolChoiceTypes Function({BetaToolChoiceTypesType type}) get copyWith =>
+      _copyWith;
 
-  BetaToolChoiceTypes _copyWith({Object? type = sdkOmittedValue}) => BetaToolChoiceTypes(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaToolChoiceTypesType,
-  );
+  BetaToolChoiceTypes _copyWith({Object? type = sdkOmittedValue}) =>
+      BetaToolChoiceTypes(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaToolChoiceTypesType,
+      );
 
-  factory BetaToolChoiceTypes.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaToolChoiceTypes(
-    type: sdkRequired<BetaToolChoiceTypesType>(
-      json['type'] != null ? BetaToolChoiceTypesType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory BetaToolChoiceTypes.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaToolChoiceTypes(
+            type: sdkRequired<BetaToolChoiceTypesType>(
+              json['type'] != null
+                  ? BetaToolChoiceTypesType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

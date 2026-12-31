@@ -8,12 +8,16 @@ part of 'agents_environment.dart';
 class EnvironmentResourceSelfHosted implements SdkJsonModel {
   /// The type of the object. Always `self_hosted`.
   final EnvironmentResourceSelfHostedType type;
+
   /// Pass this URL unchanged to `codex exec-server --remote` when connecting this environment.
   final String remoteUrl;
+
   /// The public ID of the environment.
   final String id;
+
   /// The absolute project directory inside the environment. Defaults to `/workspace`.
   final String workspaceDirectory;
+
   /// Directories that contain capabilities exposed to the agent.
   final List<String> capabilityDirectories;
 
@@ -39,41 +43,59 @@ class EnvironmentResourceSelfHosted implements SdkJsonModel {
     Object? id = sdkOmittedValue,
     Object? workspaceDirectory = sdkOmittedValue,
     Object? capabilityDirectories = sdkOmittedValue,
-  }) => EnvironmentResourceSelfHosted(
-    type: identical(type, sdkOmittedValue) ? this.type : type as EnvironmentResourceSelfHostedType,
-    remoteUrl: identical(remoteUrl, sdkOmittedValue) ? this.remoteUrl : remoteUrl as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    workspaceDirectory: identical(
-      workspaceDirectory,
-      sdkOmittedValue,
-    ) ? this.workspaceDirectory : workspaceDirectory as String,
-    capabilityDirectories: identical(
-      capabilityDirectories,
-      sdkOmittedValue,
-    ) ? this.capabilityDirectories : capabilityDirectories as List<String>,
-  );
+  }) =>
+      EnvironmentResourceSelfHosted(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as EnvironmentResourceSelfHostedType,
+        remoteUrl: identical(remoteUrl, sdkOmittedValue)
+            ? this.remoteUrl
+            : remoteUrl as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        workspaceDirectory: identical(
+          workspaceDirectory,
+          sdkOmittedValue,
+        )
+            ? this.workspaceDirectory
+            : workspaceDirectory as String,
+        capabilityDirectories: identical(
+          capabilityDirectories,
+          sdkOmittedValue,
+        )
+            ? this.capabilityDirectories
+            : capabilityDirectories as List<String>,
+      );
 
   factory EnvironmentResourceSelfHosted.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(EnvironmentResourceSelfHosted(
-    type: sdkRequired<EnvironmentResourceSelfHostedType>(
-      json['type'] != null ? EnvironmentResourceSelfHostedType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    remoteUrl: sdkRequired<String>(json['remote_url'] as String?, 'remote_url'),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    workspaceDirectory: sdkRequired<String>(json['workspace_directory'] as String?, 'workspace_directory'),
-    capabilityDirectories: sdkRequired<List<String>>(
-      (json['capability_directories'] as List?)?.map((e) => e as String).toList(),
-      'capability_directories',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          EnvironmentResourceSelfHosted(
+            type: sdkRequired<EnvironmentResourceSelfHostedType>(
+              json['type'] != null
+                  ? EnvironmentResourceSelfHostedType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            remoteUrl: sdkRequired<String>(
+                json['remote_url'] as String?, 'remote_url'),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            workspaceDirectory: sdkRequired<String>(
+                json['workspace_directory'] as String?, 'workspace_directory'),
+            capabilityDirectories: sdkRequired<List<String>>(
+              (json['capability_directories'] as List?)
+                  ?.map((e) => e as String)
+                  .toList(),
+              'capability_directories',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'remote_url': remoteUrl,
-    'id': id,
-    'workspace_directory': workspaceDirectory,
-    'capability_directories': capabilityDirectories,
-  };
+        'type': type.toJson(),
+        'remote_url': remoteUrl,
+        'id': id,
+        'workspace_directory': workspaceDirectory,
+        'capability_directories': capabilityDirectories,
+      };
 }

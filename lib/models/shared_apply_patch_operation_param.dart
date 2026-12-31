@@ -10,67 +10,81 @@ sealed class ApplyPatchOperationParam extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = ApplyPatchCreateFileOperationParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ApplyPatchOperationParamCreateFile(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ApplyPatchOperationParamCreateFile(value);
+        }
       } catch (_) {}
       try {
         final value = ApplyPatchDeleteFileOperationParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ApplyPatchOperationParamDeleteFile(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ApplyPatchOperationParamDeleteFile(value);
+        }
       } catch (_) {}
       try {
         final value = ApplyPatchUpdateFileOperationParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ApplyPatchOperationParamUpdateFile(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ApplyPatchOperationParamUpdateFile(value);
+        }
       } catch (_) {}
     }
     try {
       return ApplyPatchOperationParamCreateFile(
-        ApplyPatchCreateFileOperationParam.fromJson(json as Map<String, dynamic>)
-      );
+          ApplyPatchCreateFileOperationParam.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ApplyPatchOperationParamDeleteFile(
-        ApplyPatchDeleteFileOperationParam.fromJson(json as Map<String, dynamic>)
-      );
+          ApplyPatchDeleteFileOperationParam.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return ApplyPatchOperationParamUpdateFile(
-        ApplyPatchUpdateFileOperationParam.fromJson(json as Map<String, dynamic>)
-      );
+          ApplyPatchUpdateFileOperationParam.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "create_file",
-        "delete_file",
-        "update_file",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "create_file",
+          "delete_file",
+          "update_file",
+        }.contains(json["type"])) {
       return UnknownApplyPatchOperationParam(json);
     }
     throw FormatException("No variant matched for ApplyPatchOperationParam");
   }
 }
 
-final class ApplyPatchOperationParamCreateFile extends ApplyPatchOperationParam {
+final class ApplyPatchOperationParamCreateFile
+    extends ApplyPatchOperationParam {
   final ApplyPatchCreateFileOperationParam value;
   const ApplyPatchOperationParamCreateFile(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ApplyPatchOperationParamDeleteFile extends ApplyPatchOperationParam {
+final class ApplyPatchOperationParamDeleteFile
+    extends ApplyPatchOperationParam {
   final ApplyPatchDeleteFileOperationParam value;
   const ApplyPatchOperationParamDeleteFile(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ApplyPatchOperationParamUpdateFile extends ApplyPatchOperationParam {
+final class ApplyPatchOperationParamUpdateFile
+    extends ApplyPatchOperationParam {
   final ApplyPatchUpdateFileOperationParam value;
   const ApplyPatchOperationParamUpdateFile(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [ApplyPatchOperationParam] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownApplyPatchOperationParam extends ApplyPatchOperationParam {
   final Map<String, dynamic> raw;
   const UnknownApplyPatchOperationParam(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

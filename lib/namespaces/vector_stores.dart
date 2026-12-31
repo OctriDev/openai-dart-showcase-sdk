@@ -6,6 +6,7 @@ part of '../open_ai.dart';
 class VectorStoresNamespace {
   final ClientConfig _config;
   VectorStoresNamespace(ClientConfig config) : _config = config;
+
   /// Lists vector stores, which are collections of processed files that you can use with the `file_search` tool. Use
   /// the cursor parameters to move forward or backward through the results, and set `order` to control sorting by
   /// creation time.
@@ -79,7 +80,8 @@ class VectorStoresNamespace {
   /// Retrieves a vector store.
   Future<VectorStoreObject> get(
       {required String vectorStoreId, RequestOptions? requestOptions}) async {
-    return vector_stores_methods.getVectorStore(_config, vectorStoreId: vectorStoreId, requestOptions: requestOptions);
+    return vector_stores_methods.getVectorStore(_config,
+        vectorStoreId: vectorStoreId, requestOptions: requestOptions);
   }
 
   /// Updates a vector store's name, expiration policy, or metadata. Provide only the properties you want to change;
@@ -387,5 +389,4 @@ class VectorStoresNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

@@ -6,6 +6,7 @@ part of '../open_ai.dart';
 class SpendAlertsNamespace {
   final ClientConfig _config;
   SpendAlertsNamespace(ClientConfig config) : _config = config;
+
   /// Lists spend alerts configured for a project, with cursor-based pagination. Use `limit` to set the page size,
   /// `order` to choose the sort direction, and `after` or `before` to move through the results.
   ///
@@ -233,7 +234,7 @@ class SpendAlertsNamespace {
   /// Deletes an organization spend alert.
   Future<OrganizationSpendAlertDeletedResource> deleteOrganization(
       {required String alertId, RequestOptions? requestOptions}) async {
-    return spend_alerts_methods.deleteOrganizationSpendAlert(_config, alertId: alertId, requestOptions: requestOptions);
+    return spend_alerts_methods.deleteOrganizationSpendAlert(_config,
+        alertId: alertId, requestOptions: requestOptions);
   }
-
 }

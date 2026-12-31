@@ -64,17 +64,19 @@ Future<ListAuditLogsResponse> listAuditLogs(ClientConfig config,
             'before': before
           },
           operationId: 'listAuditLogs',
-          fromJsonRaw: (value) => ListAuditLogsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListAuditLogsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// List user actions and configuration changes within this organization.
 ///
@@ -108,58 +110,52 @@ Future<ListAuditLogsResponse> listAuditLogs(ClientConfig config,
 ///   receive 100 objects, starting with obj_foo, your subsequent call can include
 ///   before=obj_foo in order to fetch the previous page of the list.
 Stream<AuditLog> listAuditLogsPaginated(
-  ClientConfig config,
-  {
-    ListAuditLogsEffectiveAt? effectiveAt,
-    List<String>? projectIds,
-    List<AuditLogEventType>? eventTypes,
-    List<String>? actorIds,
-    List<String>? actorEmails,
-    List<String>? resourceIds,
-    bool? tenantOnly,
-    int? limit,
-    String? after,
-    String? before,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in listAuditLogsPages(
-      config,
-      effectiveAt: effectiveAt,
-      projectIds: projectIds,
-      eventTypes: eventTypes,
-      actorIds: actorIds,
-      actorEmails: actorEmails,
-      resourceIds: resourceIds,
-      tenantOnly: tenantOnly,
-      limit: limit,
-      after: after,
-      before: before,
-      requestOptions: requestOptions,
-    )
-  ) {
+  ClientConfig config, {
+  ListAuditLogsEffectiveAt? effectiveAt,
+  List<String>? projectIds,
+  List<AuditLogEventType>? eventTypes,
+  List<String>? actorIds,
+  List<String>? actorEmails,
+  List<String>? resourceIds,
+  bool? tenantOnly,
+  int? limit,
+  String? after,
+  String? before,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in listAuditLogsPages(
+    config,
+    effectiveAt: effectiveAt,
+    projectIds: projectIds,
+    eventTypes: eventTypes,
+    actorIds: actorIds,
+    actorEmails: actorEmails,
+    resourceIds: resourceIds,
+    tenantOnly: tenantOnly,
+    limit: limit,
+    after: after,
+    before: before,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listAuditLogsPaginated], each with the answer it came in.
 Stream<SdkPage<ListAuditLogsResponse, AuditLog>> listAuditLogsPages(
-  ClientConfig config,
-  {
-    ListAuditLogsEffectiveAt? effectiveAt,
-    List<String>? projectIds,
-    List<AuditLogEventType>? eventTypes,
-    List<String>? actorIds,
-    List<String>? actorEmails,
-    List<String>? resourceIds,
-    bool? tenantOnly,
-    int? limit,
-    String? after,
-    String? before,
-    RequestOptions? requestOptions,
-  }
-) async* {
+  ClientConfig config, {
+  ListAuditLogsEffectiveAt? effectiveAt,
+  List<String>? projectIds,
+  List<AuditLogEventType>? eventTypes,
+  List<String>? actorIds,
+  List<String>? actorEmails,
+  List<String>? resourceIds,
+  bool? tenantOnly,
+  int? limit,
+  String? after,
+  String? before,
+  RequestOptions? requestOptions,
+}) async* {
   var sdkCursor = after;
   while (true) {
     final sdkPage = await listAuditLogs(

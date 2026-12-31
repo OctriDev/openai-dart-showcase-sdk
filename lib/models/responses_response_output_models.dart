@@ -8,10 +8,13 @@ part of 'responses_response_output.dart';
 class ResponseOutputItemAddedEvent implements SdkJsonModel {
   /// The type of the event. Always `response.output_item.added`.
   final ResponseOutputItemAddedEventType type;
+
   /// The index of the output item that was added.
   final int outputIndex;
+
   /// The sequence number of this event.
   final int sequenceNumber;
+
   /// The output item that was added. For reasoning items, `encrypted_content`
   /// may be incomplete while the item is in progress. Use the reasoning item
   /// from the corresponding `response.output_item.done` event when passing it
@@ -37,41 +40,60 @@ class ResponseOutputItemAddedEvent implements SdkJsonModel {
     Object? outputIndex = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
     Object? item = sdkOmittedValue,
-  }) => ResponseOutputItemAddedEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseOutputItemAddedEventType,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-    item: identical(item, sdkOmittedValue) ? this.item : item as OutputItem,
-  );
+  }) =>
+      ResponseOutputItemAddedEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseOutputItemAddedEventType,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+        item: identical(item, sdkOmittedValue) ? this.item : item as OutputItem,
+      );
 
   factory ResponseOutputItemAddedEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponseOutputItemAddedEvent(
-    type: sdkRequired<ResponseOutputItemAddedEventType>(
-      json['type'] != null ? ResponseOutputItemAddedEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-    item: sdkRequired<OutputItem>(json['item'] != null ? OutputItem.fromJson(json['item']) : null, 'item'),
-  ), json);
+      sdkKeepRawJson(
+          ResponseOutputItemAddedEvent(
+            type: sdkRequired<ResponseOutputItemAddedEventType>(
+              json['type'] != null
+                  ? ResponseOutputItemAddedEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+            item: sdkRequired<OutputItem>(
+                json['item'] != null ? OutputItem.fromJson(json['item']) : null,
+                'item'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'output_index': outputIndex,
-    'sequence_number': sequenceNumber,
-    'item': item.toJson(),
-  };
+        'type': type.toJson(),
+        'output_index': outputIndex,
+        'sequence_number': sequenceNumber,
+        'item': item.toJson(),
+      };
 }
 
 /// Emitted when an output item is marked done.
 class ResponseOutputItemDoneEvent implements SdkJsonModel {
   /// The type of the event. Always `response.output_item.done`.
   final ResponseOutputItemDoneEventType type;
+
   /// The index of the output item that was marked done.
   final int outputIndex;
+
   /// The sequence number of this event.
   final int sequenceNumber;
+
   /// The output item that was marked done.
   final OutputItem item;
 
@@ -94,46 +116,69 @@ class ResponseOutputItemDoneEvent implements SdkJsonModel {
     Object? outputIndex = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
     Object? item = sdkOmittedValue,
-  }) => ResponseOutputItemDoneEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseOutputItemDoneEventType,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-    item: identical(item, sdkOmittedValue) ? this.item : item as OutputItem,
-  );
+  }) =>
+      ResponseOutputItemDoneEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseOutputItemDoneEventType,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+        item: identical(item, sdkOmittedValue) ? this.item : item as OutputItem,
+      );
 
-  factory ResponseOutputItemDoneEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ResponseOutputItemDoneEvent(
-    type: sdkRequired<ResponseOutputItemDoneEventType>(
-      json['type'] != null ? ResponseOutputItemDoneEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-    item: sdkRequired<OutputItem>(json['item'] != null ? OutputItem.fromJson(json['item']) : null, 'item'),
-  ), json);
+  factory ResponseOutputItemDoneEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseOutputItemDoneEvent(
+            type: sdkRequired<ResponseOutputItemDoneEventType>(
+              json['type'] != null
+                  ? ResponseOutputItemDoneEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+            item: sdkRequired<OutputItem>(
+                json['item'] != null ? OutputItem.fromJson(json['item']) : null,
+                'item'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'output_index': outputIndex,
-    'sequence_number': sequenceNumber,
-    'item': item.toJson(),
-  };
+        'type': type.toJson(),
+        'output_index': outputIndex,
+        'sequence_number': sequenceNumber,
+        'item': item.toJson(),
+      };
 }
 
 /// Emitted when an annotation is added to output text content.
 class ResponseOutputTextAnnotationAddedEvent implements SdkJsonModel {
   /// The type of the event. Always 'response.output_text.annotation.added'.
   final ResponseOutputTextAnnotationAddedEventType type;
+
   /// The unique identifier of the item to which the annotation is being added.
   final String itemId;
+
   /// The index of the output item in the response's output array.
   final int outputIndex;
+
   /// The index of the content part within the output item.
   final int contentIndex;
+
   /// The index of the annotation within the content part.
   final int annotationIndex;
+
   /// The sequence number of this event.
   final int sequenceNumber;
+
   /// The annotation object being added. (See annotation schema for details.)
   final Annotation? annotation;
 
@@ -165,38 +210,65 @@ class ResponseOutputTextAnnotationAddedEvent implements SdkJsonModel {
     Object? annotationIndex = sdkOmittedValue,
     Object? sequenceNumber = sdkOmittedValue,
     Object? annotation = sdkOmittedValue,
-  }) => ResponseOutputTextAnnotationAddedEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ResponseOutputTextAnnotationAddedEventType,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    contentIndex: identical(contentIndex, sdkOmittedValue) ? this.contentIndex : contentIndex as int,
-    annotationIndex: identical(annotationIndex, sdkOmittedValue) ? this.annotationIndex : annotationIndex as int,
-    sequenceNumber: identical(sequenceNumber, sdkOmittedValue) ? this.sequenceNumber : sequenceNumber as int,
-    annotation: identical(annotation, sdkOmittedValue) ? this.annotation : annotation as Annotation?,
-  );
+  }) =>
+      ResponseOutputTextAnnotationAddedEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ResponseOutputTextAnnotationAddedEventType,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        contentIndex: identical(contentIndex, sdkOmittedValue)
+            ? this.contentIndex
+            : contentIndex as int,
+        annotationIndex: identical(annotationIndex, sdkOmittedValue)
+            ? this.annotationIndex
+            : annotationIndex as int,
+        sequenceNumber: identical(sequenceNumber, sdkOmittedValue)
+            ? this.sequenceNumber
+            : sequenceNumber as int,
+        annotation: identical(annotation, sdkOmittedValue)
+            ? this.annotation
+            : annotation as Annotation?,
+      );
 
-  factory ResponseOutputTextAnnotationAddedEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ResponseOutputTextAnnotationAddedEvent(
-    type: sdkRequired<ResponseOutputTextAnnotationAddedEventType>(
-      json['type'] != null ? ResponseOutputTextAnnotationAddedEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    contentIndex: sdkRequired<int>((json['content_index'] as num?)?.toInt(), 'content_index'),
-    annotationIndex: sdkRequired<int>((json['annotation_index'] as num?)?.toInt(), 'annotation_index'),
-    sequenceNumber: sdkRequired<int>((json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
-    annotation: json['annotation'] != null ? Annotation.fromJson(json['annotation']) : null,
-  ), json);
+  factory ResponseOutputTextAnnotationAddedEvent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResponseOutputTextAnnotationAddedEvent(
+            type: sdkRequired<ResponseOutputTextAnnotationAddedEventType>(
+              json['type'] != null
+                  ? ResponseOutputTextAnnotationAddedEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            contentIndex: sdkRequired<int>(
+                (json['content_index'] as num?)?.toInt(), 'content_index'),
+            annotationIndex: sdkRequired<int>(
+                (json['annotation_index'] as num?)?.toInt(),
+                'annotation_index'),
+            sequenceNumber: sdkRequired<int>(
+                (json['sequence_number'] as num?)?.toInt(), 'sequence_number'),
+            annotation: json['annotation'] != null
+                ? Annotation.fromJson(json['annotation'])
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'item_id': itemId,
-    'output_index': outputIndex,
-    'content_index': contentIndex,
-    'annotation_index': annotationIndex,
-    'sequence_number': sequenceNumber,
-    'annotation': annotation?.toJson(),
-  };
+        'type': type.toJson(),
+        'item_id': itemId,
+        'output_index': outputIndex,
+        'content_index': contentIndex,
+        'annotation_index': annotationIndex,
+        'sequence_number': sequenceNumber,
+        'annotation': annotation?.toJson(),
+      };
 }

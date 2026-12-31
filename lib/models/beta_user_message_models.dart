@@ -8,14 +8,19 @@ part of 'beta_user_message.dart';
 class BetaUserMessageItemParam implements SdkJsonModel {
   /// Optional API value serialized in the `agent` wire field.
   final BetaAgentTagParam? agent;
+
   /// Optional `string` value serialized in the `id` wire field.
   final String? id;
+
   /// The item type. Always `message`.
   final BetaUserMessageItemParamType type;
+
   /// The message role. Always `user`.
   final BetaUserMessageItemParamRole role;
+
   /// The message content, as an array of content parts.
   final BetaUserMessageItemParamContent content;
+
   /// Optional `string` value serialized in the `status` wire field.
   final String? status;
 
@@ -44,67 +49,99 @@ class BetaUserMessageItemParam implements SdkJsonModel {
     Object? role = sdkOmittedValue,
     Object? content = sdkOmittedValue,
     Object? status = sdkOmittedValue,
-  }) => BetaUserMessageItemParam(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as BetaAgentTagParam?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaUserMessageItemParamType,
-    role: identical(role, sdkOmittedValue) ? this.role : role as BetaUserMessageItemParamRole,
-    content: identical(content, sdkOmittedValue) ? this.content : content as BetaUserMessageItemParamContent,
-    status: identical(status, sdkOmittedValue) ? this.status : status as String?,
-  );
+  }) =>
+      BetaUserMessageItemParam(
+        agent: identical(agent, sdkOmittedValue)
+            ? this.agent
+            : agent as BetaAgentTagParam?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaUserMessageItemParamType,
+        role: identical(role, sdkOmittedValue)
+            ? this.role
+            : role as BetaUserMessageItemParamRole,
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as BetaUserMessageItemParamContent,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as String?,
+      );
 
-  factory BetaUserMessageItemParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaUserMessageItemParam(
-    agent: json['agent'] != null ? BetaAgentTagParam.fromJson(json['agent'] as Map<String, dynamic>) : null,
-    id: json['id'] as String?,
-    type: sdkRequired<BetaUserMessageItemParamType>(
-      json['type'] != null ? BetaUserMessageItemParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    role: sdkRequired<BetaUserMessageItemParamRole>(
-      json['role'] != null ? BetaUserMessageItemParamRole.fromJson(json['role'] as String) : null,
-      'role',
-    ),
-    content: sdkRequired<BetaUserMessageItemParamContent>(
-      json['content'] != null ? BetaUserMessageItemParamContent.fromJson(json['content']) : null,
-      'content',
-    ),
-    status: json['status'] as String?,
-  ), json);
+  factory BetaUserMessageItemParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaUserMessageItemParam(
+            agent: json['agent'] != null
+                ? BetaAgentTagParam.fromJson(
+                    json['agent'] as Map<String, dynamic>)
+                : null,
+            id: json['id'] as String?,
+            type: sdkRequired<BetaUserMessageItemParamType>(
+              json['type'] != null
+                  ? BetaUserMessageItemParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            role: sdkRequired<BetaUserMessageItemParamRole>(
+              json['role'] != null
+                  ? BetaUserMessageItemParamRole.fromJson(
+                      json['role'] as String)
+                  : null,
+              'role',
+            ),
+            content: sdkRequired<BetaUserMessageItemParamContent>(
+              json['content'] != null
+                  ? BetaUserMessageItemParamContent.fromJson(json['content'])
+                  : null,
+              'content',
+            ),
+            status: json['status'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (agent case final value?) 'agent': value.toJson(),
-    if (id case final value?) 'id': value,
-    'type': type.toJson(),
-    'role': role.toJson(),
-    'content': content.toJson(),
-    if (status case final value?) 'status': value,
-  };
+        if (agent case final value?) 'agent': value.toJson(),
+        if (id case final value?) 'id': value,
+        'type': type.toJson(),
+        'role': role.toJson(),
+        'content': content.toJson(),
+        if (status case final value?) 'status': value,
+      };
 }
 
 sealed class BetaUserMessageItemParamContent extends SdkUnion {
   const BetaUserMessageItemParamContent();
   factory BetaUserMessageItemParamContent.fromJson(Object? json) {
-    if (json is String) { return BetaUserMessageItemParamContentString(json); }
-    if (json is List) {
-      return BetaUserMessageItemParamContentList(
-        json.map((item) => BetaUserMessageItemParamContentItem.fromJson(item)).toList()
-      );
+    if (json is String) {
+      return BetaUserMessageItemParamContentString(json);
     }
-    throw FormatException("No variant matched for BetaUserMessageItemParamContent");
+    if (json is List) {
+      return BetaUserMessageItemParamContentList(json
+          .map((item) => BetaUserMessageItemParamContentItem.fromJson(item))
+          .toList());
+    }
+    throw FormatException(
+        "No variant matched for BetaUserMessageItemParamContent");
   }
 }
 
-final class BetaUserMessageItemParamContentList extends BetaUserMessageItemParamContent {
+final class BetaUserMessageItemParamContentList
+    extends BetaUserMessageItemParamContent {
   final List<BetaUserMessageItemParamContentItem> value;
   const BetaUserMessageItemParamContentList(this.value);
-  @override Object? toJson() => value.map((item) => item.toJson()).toList();
+  @override
+  Object? toJson() => value.map((item) => item.toJson()).toList();
 }
 
-final class BetaUserMessageItemParamContentString extends BetaUserMessageItemParamContent {
+final class BetaUserMessageItemParamContentString
+    extends BetaUserMessageItemParamContent {
   final String value;
   const BetaUserMessageItemParamContentString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 sealed class BetaUserMessageItemParamContentItem extends SdkUnion {
@@ -113,67 +150,81 @@ sealed class BetaUserMessageItemParamContentItem extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = BetaInputTextContentParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaUserMessageItemParamContentItemInputText(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaUserMessageItemParamContentItemInputText(value);
+        }
       } catch (_) {}
       try {
         final value = BetaInputImageContentParamAutoParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaUserMessageItemParamContentItemInputImageAuto(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaUserMessageItemParamContentItemInputImageAuto(value);
+        }
       } catch (_) {}
       try {
         final value = BetaInputFileContentParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return BetaUserMessageItemParamContentItemInputFile(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return BetaUserMessageItemParamContentItemInputFile(value);
+        }
       } catch (_) {}
     }
     try {
       return BetaUserMessageItemParamContentItemInputText(
-        BetaInputTextContentParam.fromJson(json as Map<String, dynamic>)
-      );
+          BetaInputTextContentParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaUserMessageItemParamContentItemInputImageAuto(
-        BetaInputImageContentParamAutoParam.fromJson(json as Map<String, dynamic>)
-      );
+          BetaInputImageContentParamAutoParam.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaUserMessageItemParamContentItemInputFile(
-        BetaInputFileContentParam.fromJson(json as Map<String, dynamic>)
-      );
+          BetaInputFileContentParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "input_text",
-        "input_image",
-        "input_file",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "input_text",
+          "input_image",
+          "input_file",
+        }.contains(json["type"])) {
       return UnknownBetaUserMessageItemParamContentItem(json);
     }
-    throw FormatException("No variant matched for BetaUserMessageItemParamContentItem");
+    throw FormatException(
+        "No variant matched for BetaUserMessageItemParamContentItem");
   }
 }
 
-final class BetaUserMessageItemParamContentItemInputText extends BetaUserMessageItemParamContentItem {
+final class BetaUserMessageItemParamContentItemInputText
+    extends BetaUserMessageItemParamContentItem {
   final BetaInputTextContentParam value;
   const BetaUserMessageItemParamContentItemInputText(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaUserMessageItemParamContentItemInputImageAuto extends BetaUserMessageItemParamContentItem {
+final class BetaUserMessageItemParamContentItemInputImageAuto
+    extends BetaUserMessageItemParamContentItem {
   final BetaInputImageContentParamAutoParam value;
   const BetaUserMessageItemParamContentItemInputImageAuto(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class BetaUserMessageItemParamContentItemInputFile extends BetaUserMessageItemParamContentItem {
+final class BetaUserMessageItemParamContentItemInputFile
+    extends BetaUserMessageItemParamContentItem {
   final BetaInputFileContentParam value;
   const BetaUserMessageItemParamContentItemInputFile(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaUserMessageItemParamContentItem] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaUserMessageItemParamContentItem extends BetaUserMessageItemParamContentItem {
+final class UnknownBetaUserMessageItemParamContentItem
+    extends BetaUserMessageItemParamContentItem {
   final Map<String, dynamic> raw;
   const UnknownBetaUserMessageItemParamContentItem(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

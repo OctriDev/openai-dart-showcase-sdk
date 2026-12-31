@@ -8,20 +8,26 @@ part of 'evals_eval.dart';
 class EvalStoredCompletionsSource implements SdkJsonModel {
   /// The type of source. Always `stored_completions`.
   final EvalStoredCompletionsSourceType type;
+
   /// Set of 16 key-value pairs that can be attached to an object. This can be
   /// useful for storing additional information about the object in a structured
   /// format, and querying for objects via API or the dashboard.
   /// Keys are strings with a maximum length of 64 characters. Values are strings
   /// with a maximum length of 512 characters.
   final Map<String, dynamic>? metadata;
+
   /// Optional `string` value serialized in the `model` wire field.
   final String? model;
+
   /// Optional `integer` value serialized in the `created_after` wire field.
   final int? createdAfter;
+
   /// Optional `integer` value serialized in the `created_before` wire field.
   final int? createdBefore;
+
   /// Optional `integer` value serialized in the `limit` wire field.
   final int? limit;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -51,36 +57,60 @@ class EvalStoredCompletionsSource implements SdkJsonModel {
     Object? createdAfter = sdkOmittedValue,
     Object? createdBefore = sdkOmittedValue,
     Object? limit = sdkOmittedValue,
-  }) => EvalStoredCompletionsSource(
-    type: identical(type, sdkOmittedValue) ? this.type : type as EvalStoredCompletionsSourceType,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as Map<String, dynamic>?,
-    model: identical(model, sdkOmittedValue) ? this.model : model as String?,
-    createdAfter: identical(createdAfter, sdkOmittedValue) ? this.createdAfter : createdAfter as int?,
-    createdBefore: identical(createdBefore, sdkOmittedValue) ? this.createdBefore : createdBefore as int?,
-    limit: identical(limit, sdkOmittedValue) ? this.limit : limit as int?,
-    clear: clear,
-  );
+  }) =>
+      EvalStoredCompletionsSource(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as EvalStoredCompletionsSourceType,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as Map<String, dynamic>?,
+        model:
+            identical(model, sdkOmittedValue) ? this.model : model as String?,
+        createdAfter: identical(createdAfter, sdkOmittedValue)
+            ? this.createdAfter
+            : createdAfter as int?,
+        createdBefore: identical(createdBefore, sdkOmittedValue)
+            ? this.createdBefore
+            : createdBefore as int?,
+        limit: identical(limit, sdkOmittedValue) ? this.limit : limit as int?,
+        clear: clear,
+      );
 
-  factory EvalStoredCompletionsSource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(EvalStoredCompletionsSource(
-    type: sdkRequired<EvalStoredCompletionsSourceType>(
-      json['type'] != null ? EvalStoredCompletionsSourceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    metadata: json['metadata'] == null ? null : json['metadata'] as Map<String, dynamic>,
-    model: json['model'] as String?,
-    createdAfter: (json['created_after'] as num?)?.toInt(),
-    createdBefore: (json['created_before'] as num?)?.toInt(),
-    limit: (json['limit'] as num?)?.toInt(),
-  ), json);
+  factory EvalStoredCompletionsSource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          EvalStoredCompletionsSource(
+            type: sdkRequired<EvalStoredCompletionsSourceType>(
+              json['type'] != null
+                  ? EvalStoredCompletionsSourceType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            metadata: json['metadata'] == null
+                ? null
+                : json['metadata'] as Map<String, dynamic>,
+            model: json['model'] as String?,
+            createdAfter: (json['created_after'] as num?)?.toInt(),
+            createdBefore: (json['created_before'] as num?)?.toInt(),
+            limit: (json['limit'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'metadata', 'model', 'created_after', 'created_before', 'limit'}),
-    'type': type.toJson(),
-    if (metadata case final value?) 'metadata': value,
-    if (model case final value?) 'model': value,
-    if (createdAfter case final value?) 'created_after': value,
-    if (createdBefore case final value?) 'created_before': value,
-    if (limit case final value?) 'limit': value,
-  };
+        ...sdkClearedFields(clear, const {
+          'metadata',
+          'model',
+          'created_after',
+          'created_before',
+          'limit'
+        }),
+        'type': type.toJson(),
+        if (metadata case final value?) 'metadata': value,
+        if (model case final value?) 'model': value,
+        if (createdAfter case final value?) 'created_after': value,
+        if (createdBefore case final value?) 'created_before': value,
+        if (limit case final value?) 'limit': value,
+      };
 }

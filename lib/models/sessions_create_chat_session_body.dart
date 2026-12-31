@@ -8,13 +8,17 @@ part of 'sessions.dart';
 class CreateChatSessionBody implements SdkJsonModel {
   /// Workflow that powers the session.
   final WorkflowParam workflow;
+
   /// A free-form string that identifies your end user; ensures this Session can access other objects that have the same
   /// `user` scope.
   final String user;
+
   /// Optional override for session expiration timing in seconds from creation. Defaults to 10 minutes.
   final ExpiresAfterParam? expiresAfter;
+
   /// Optional override for per-minute request limits. When omitted, defaults to 10.
   final RateLimitsParam? rateLimits;
+
   /// Optional overrides for ChatKit runtime configuration features
   final ChatkitConfigurationParam? chatkitConfiguration;
 
@@ -40,40 +44,59 @@ class CreateChatSessionBody implements SdkJsonModel {
     Object? expiresAfter = sdkOmittedValue,
     Object? rateLimits = sdkOmittedValue,
     Object? chatkitConfiguration = sdkOmittedValue,
-  }) => CreateChatSessionBody(
-    workflow: identical(workflow, sdkOmittedValue) ? this.workflow : workflow as WorkflowParam,
-    user: identical(user, sdkOmittedValue) ? this.user : user as String,
-    expiresAfter: identical(expiresAfter, sdkOmittedValue) ? this.expiresAfter : expiresAfter as ExpiresAfterParam?,
-    rateLimits: identical(rateLimits, sdkOmittedValue) ? this.rateLimits : rateLimits as RateLimitsParam?,
-    chatkitConfiguration: identical(
-      chatkitConfiguration,
-      sdkOmittedValue,
-    ) ? this.chatkitConfiguration : chatkitConfiguration as ChatkitConfigurationParam?,
-  );
+  }) =>
+      CreateChatSessionBody(
+        workflow: identical(workflow, sdkOmittedValue)
+            ? this.workflow
+            : workflow as WorkflowParam,
+        user: identical(user, sdkOmittedValue) ? this.user : user as String,
+        expiresAfter: identical(expiresAfter, sdkOmittedValue)
+            ? this.expiresAfter
+            : expiresAfter as ExpiresAfterParam?,
+        rateLimits: identical(rateLimits, sdkOmittedValue)
+            ? this.rateLimits
+            : rateLimits as RateLimitsParam?,
+        chatkitConfiguration: identical(
+          chatkitConfiguration,
+          sdkOmittedValue,
+        )
+            ? this.chatkitConfiguration
+            : chatkitConfiguration as ChatkitConfigurationParam?,
+      );
 
-  factory CreateChatSessionBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateChatSessionBody(
-    workflow: sdkRequired<WorkflowParam>(
-      json['workflow'] != null ? WorkflowParam.fromJson(json['workflow'] as Map<String, dynamic>) : null,
-      'workflow',
-    ),
-    user: sdkRequired<String>(json['user'] as String?, 'user'),
-    expiresAfter: json['expires_after'] != null ? ExpiresAfterParam.fromJson(
-      json['expires_after'] as Map<String, dynamic>
-    ) : null,
-    rateLimits: json['rate_limits'] != null ? RateLimitsParam.fromJson(
-      json['rate_limits'] as Map<String, dynamic>
-    ) : null,
-    chatkitConfiguration: json['chatkit_configuration'] != null ? ChatkitConfigurationParam.fromJson(
-      json['chatkit_configuration'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory CreateChatSessionBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateChatSessionBody(
+            workflow: sdkRequired<WorkflowParam>(
+              json['workflow'] != null
+                  ? WorkflowParam.fromJson(
+                      json['workflow'] as Map<String, dynamic>)
+                  : null,
+              'workflow',
+            ),
+            user: sdkRequired<String>(json['user'] as String?, 'user'),
+            expiresAfter: json['expires_after'] != null
+                ? ExpiresAfterParam.fromJson(
+                    json['expires_after'] as Map<String, dynamic>)
+                : null,
+            rateLimits: json['rate_limits'] != null
+                ? RateLimitsParam.fromJson(
+                    json['rate_limits'] as Map<String, dynamic>)
+                : null,
+            chatkitConfiguration: json['chatkit_configuration'] != null
+                ? ChatkitConfigurationParam.fromJson(
+                    json['chatkit_configuration'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'workflow': workflow.toJson(),
-    'user': user,
-    if (expiresAfter case final value?) 'expires_after': value.toJson(),
-    if (rateLimits case final value?) 'rate_limits': value.toJson(),
-    if (chatkitConfiguration case final value?) 'chatkit_configuration': value.toJson(),
-  };
+        'workflow': workflow.toJson(),
+        'user': user,
+        if (expiresAfter case final value?) 'expires_after': value.toJson(),
+        if (rateLimits case final value?) 'rate_limits': value.toJson(),
+        if (chatkitConfiguration case final value?)
+          'chatkit_configuration': value.toJson(),
+      };
 }

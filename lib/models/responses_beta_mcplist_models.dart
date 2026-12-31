@@ -8,16 +8,22 @@ part of 'responses_beta_mcplist.dart';
 class BetaMCPListTools implements SdkJsonModel {
   /// The agent that produced this item.
   final BetaAgentTag? agent;
+
   /// The type of the item. Always `mcp_list_tools`.
   final BetaMCPListToolsType type;
+
   /// The unique ID of the list.
   final String id;
+
   /// The label of the MCP server.
   final String serverLabel;
+
   /// The tools available on the server.
   final List<BetaMCPListToolsTool> tools;
+
   /// Optional `string` value serialized in the `error` wire field.
   final String? error;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -47,53 +53,78 @@ class BetaMCPListTools implements SdkJsonModel {
     Object? serverLabel = sdkOmittedValue,
     Object? tools = sdkOmittedValue,
     Object? error = sdkOmittedValue,
-  }) => BetaMCPListTools(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as BetaAgentTag?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaMCPListToolsType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    serverLabel: identical(serverLabel, sdkOmittedValue) ? this.serverLabel : serverLabel as String,
-    tools: identical(tools, sdkOmittedValue) ? this.tools : tools as List<BetaMCPListToolsTool>,
-    error: identical(error, sdkOmittedValue) ? this.error : error as String?,
-    clear: clear,
-  );
+  }) =>
+      BetaMCPListTools(
+        agent: identical(agent, sdkOmittedValue)
+            ? this.agent
+            : agent as BetaAgentTag?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaMCPListToolsType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        serverLabel: identical(serverLabel, sdkOmittedValue)
+            ? this.serverLabel
+            : serverLabel as String,
+        tools: identical(tools, sdkOmittedValue)
+            ? this.tools
+            : tools as List<BetaMCPListToolsTool>,
+        error:
+            identical(error, sdkOmittedValue) ? this.error : error as String?,
+        clear: clear,
+      );
 
-  factory BetaMCPListTools.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaMCPListTools(
-    agent: json['agent'] != null ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>) : null,
-    type: sdkRequired<BetaMCPListToolsType>(
-      json['type'] != null ? BetaMCPListToolsType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    serverLabel: sdkRequired<String>(json['server_label'] as String?, 'server_label'),
-    tools: sdkRequired<List<BetaMCPListToolsTool>>(
-      (json['tools'] as List?)?.map((e) => BetaMCPListToolsTool.fromJson(e as Map<String, dynamic>)).toList(),
-      'tools',
-    ),
-    error: json['error'] as String?,
-  ), json);
+  factory BetaMCPListTools.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaMCPListTools(
+            agent: json['agent'] != null
+                ? BetaAgentTag.fromJson(json['agent'] as Map<String, dynamic>)
+                : null,
+            type: sdkRequired<BetaMCPListToolsType>(
+              json['type'] != null
+                  ? BetaMCPListToolsType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            serverLabel: sdkRequired<String>(
+                json['server_label'] as String?, 'server_label'),
+            tools: sdkRequired<List<BetaMCPListToolsTool>>(
+              (json['tools'] as List?)
+                  ?.map((e) =>
+                      BetaMCPListToolsTool.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'tools',
+            ),
+            error: json['error'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'agent', 'error'}),
-    if (agent case final value?) 'agent': value.toJson(),
-    'type': type.toJson(),
-    'id': id,
-    'server_label': serverLabel,
-    'tools': tools.map((item) => item.toJson()).toList(),
-    if (error case final value?) 'error': value,
-  };
+        ...sdkClearedFields(clear, const {'agent', 'error'}),
+        if (agent case final value?) 'agent': value.toJson(),
+        'type': type.toJson(),
+        'id': id,
+        'server_label': serverLabel,
+        'tools': tools.map((item) => item.toJson()).toList(),
+        if (error case final value?) 'error': value,
+      };
 }
 
 /// A tool available on an MCP server.
 class BetaMCPListToolsTool implements SdkJsonModel {
   /// The name of the tool.
   final String name;
+
   /// Optional `string` value serialized in the `description` wire field.
   final String? description;
+
   /// The JSON schema describing the tool's input.
   final Map<String, dynamic> inputSchema;
+
   /// Optional object value serialized in the `annotations` wire field.
   final Map<String, dynamic>? annotations;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -117,30 +148,44 @@ class BetaMCPListToolsTool implements SdkJsonModel {
     Object? description = sdkOmittedValue,
     Object? inputSchema = sdkOmittedValue,
     Object? annotations = sdkOmittedValue,
-  }) => BetaMCPListToolsTool(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    inputSchema: identical(inputSchema, sdkOmittedValue) ? this.inputSchema : inputSchema as Map<String, dynamic>,
-    annotations: identical(annotations, sdkOmittedValue) ? this.annotations : annotations as Map<String, dynamic>?,
-    clear: clear,
-  );
+  }) =>
+      BetaMCPListToolsTool(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        inputSchema: identical(inputSchema, sdkOmittedValue)
+            ? this.inputSchema
+            : inputSchema as Map<String, dynamic>,
+        annotations: identical(annotations, sdkOmittedValue)
+            ? this.annotations
+            : annotations as Map<String, dynamic>?,
+        clear: clear,
+      );
 
-  factory BetaMCPListToolsTool.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BetaMCPListToolsTool(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    description: json['description'] as String?,
-    inputSchema: sdkRequired<Map<String, dynamic>>(
-      json['input_schema'] == null ? null : json['input_schema'] as Map<String, dynamic>,
-      'input_schema',
-    ),
-    annotations: json['annotations'] == null ? null : json['annotations'] as Map<String, dynamic>,
-  ), json);
+  factory BetaMCPListToolsTool.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaMCPListToolsTool(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            description: json['description'] as String?,
+            inputSchema: sdkRequired<Map<String, dynamic>>(
+              json['input_schema'] == null
+                  ? null
+                  : json['input_schema'] as Map<String, dynamic>,
+              'input_schema',
+            ),
+            annotations: json['annotations'] == null
+                ? null
+                : json['annotations'] as Map<String, dynamic>,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'description', 'annotations'}),
-    'name': name,
-    if (description case final value?) 'description': value,
-    'input_schema': inputSchema,
-    if (annotations case final value?) 'annotations': value,
-  };
+        ...sdkClearedFields(clear, const {'description', 'annotations'}),
+        'name': name,
+        if (description case final value?) 'description': value,
+        'input_schema': inputSchema,
+        if (annotations case final value?) 'annotations': value,
+      };
 }

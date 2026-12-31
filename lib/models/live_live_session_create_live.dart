@@ -10,10 +10,12 @@ part of 'live_live_session.dart';
 class LiveSessionCreateRequestRequest implements SdkJsonModel {
   /// Startup configuration for the Live session.
   final LiveMediaSessionCreateParams session;
+
   /// WebRTC transport with an SDP offer, or SIP transport with a destination and per-call trunk credentials.
   final LiveSessionCreateRequestTransportRequest transport;
 
-  const LiveSessionCreateRequestRequest({required this.session, required this.transport});
+  const LiveSessionCreateRequestRequest(
+      {required this.session, required this.transport});
 
   LiveSessionCreateRequestRequest Function({
     LiveMediaSessionCreateParams session,
@@ -23,31 +25,44 @@ class LiveSessionCreateRequestRequest implements SdkJsonModel {
   LiveSessionCreateRequestRequest _copyWith({
     Object? session = sdkOmittedValue,
     Object? transport = sdkOmittedValue,
-  }) => LiveSessionCreateRequestRequest(
-    session: identical(session, sdkOmittedValue) ? this.session : session as LiveMediaSessionCreateParams,
-    transport: identical(
-      transport,
-      sdkOmittedValue,
-    ) ? this.transport : transport as LiveSessionCreateRequestTransportRequest,
-  );
+  }) =>
+      LiveSessionCreateRequestRequest(
+        session: identical(session, sdkOmittedValue)
+            ? this.session
+            : session as LiveMediaSessionCreateParams,
+        transport: identical(
+          transport,
+          sdkOmittedValue,
+        )
+            ? this.transport
+            : transport as LiveSessionCreateRequestTransportRequest,
+      );
 
   factory LiveSessionCreateRequestRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(LiveSessionCreateRequestRequest(
-    session: sdkRequired<LiveMediaSessionCreateParams>(
-      json['session'] != null ? LiveMediaSessionCreateParams.fromJson(json['session'] as Map<String, dynamic>) : null,
-      'session',
-    ),
-    transport: sdkRequired<LiveSessionCreateRequestTransportRequest>(
-      json['transport'] != null ? LiveSessionCreateRequestTransportRequest.fromJson(json['transport']) : null,
-      'transport',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          LiveSessionCreateRequestRequest(
+            session: sdkRequired<LiveMediaSessionCreateParams>(
+              json['session'] != null
+                  ? LiveMediaSessionCreateParams.fromJson(
+                      json['session'] as Map<String, dynamic>)
+                  : null,
+              'session',
+            ),
+            transport: sdkRequired<LiveSessionCreateRequestTransportRequest>(
+              json['transport'] != null
+                  ? LiveSessionCreateRequestTransportRequest.fromJson(
+                      json['transport'])
+                  : null,
+              'transport',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'session': session.toJson(),
-    'transport': transport.toJson(),
-  };
+        'session': session.toJson(),
+        'transport': transport.toJson(),
+      };
 }
 
 sealed class LiveSessionCreateRequestTransportRequest extends SdkUnion {
@@ -56,46 +71,60 @@ sealed class LiveSessionCreateRequestTransportRequest extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = LiveWebRTCTransport.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return LiveSessionCreateRequestTransportRequestWebRTC(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return LiveSessionCreateRequestTransportRequestWebRTC(value);
+        }
       } catch (_) {}
       try {
         final value = LiveSIPTransportRequest.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return LiveSessionCreateRequestTransportRequestSIP(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return LiveSessionCreateRequestTransportRequestSIP(value);
+        }
       } catch (_) {}
     }
     try {
-      return LiveSessionCreateRequestTransportRequestWebRTC(LiveWebRTCTransport.fromJson(json as Map<String, dynamic>));
+      return LiveSessionCreateRequestTransportRequestWebRTC(
+          LiveWebRTCTransport.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return LiveSessionCreateRequestTransportRequestSIP(
-        LiveSIPTransportRequest.fromJson(json as Map<String, dynamic>)
-      );
+          LiveSIPTransportRequest.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"webrtc", "sip"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"webrtc", "sip"}.contains(json["type"])) {
       return UnknownLiveSessionCreateRequestTransportRequest(json);
     }
-    throw FormatException("No variant matched for LiveSessionCreateRequestTransportRequest");
+    throw FormatException(
+        "No variant matched for LiveSessionCreateRequestTransportRequest");
   }
 }
 
-final class LiveSessionCreateRequestTransportRequestWebRTC extends LiveSessionCreateRequestTransportRequest {
+final class LiveSessionCreateRequestTransportRequestWebRTC
+    extends LiveSessionCreateRequestTransportRequest {
   final LiveWebRTCTransport value;
   const LiveSessionCreateRequestTransportRequestWebRTC(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class LiveSessionCreateRequestTransportRequestSIP extends LiveSessionCreateRequestTransportRequest {
+final class LiveSessionCreateRequestTransportRequestSIP
+    extends LiveSessionCreateRequestTransportRequest {
   final LiveSIPTransportRequest value;
   const LiveSessionCreateRequestTransportRequestSIP(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [LiveSessionCreateRequestTransportRequest] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownLiveSessionCreateRequestTransportRequest extends LiveSessionCreateRequestTransportRequest {
+final class UnknownLiveSessionCreateRequestTransportRequest
+    extends LiveSessionCreateRequestTransportRequest {
   final Map<String, dynamic> raw;
   const UnknownLiveSessionCreateRequestTransportRequest(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 /// The created Live session and its transport. WebRTC creation returns 201 Created with an SDP answer. Outbound SIP
@@ -104,11 +133,13 @@ final class UnknownLiveSessionCreateRequestTransportRequest extends LiveSessionC
 class LiveSessionCreateResponse implements SdkJsonModel {
   /// The newly created Live session. Use its ID for session controls and sideband connections.
   final Session session;
+
   /// WebRTC transport with an SDP answer, or SIP transport without SDP or trunk credentials. For SIP, attach a sideband
   /// using session.id to receive transport.ringing, transport.answered, and transport.failed notifications.
   final LiveSessionCreateResponseTransport transport;
 
-  const LiveSessionCreateResponse({required this.session, required this.transport});
+  const LiveSessionCreateResponse(
+      {required this.session, required this.transport});
 
   LiveSessionCreateResponse Function({
     Session session,
@@ -118,27 +149,40 @@ class LiveSessionCreateResponse implements SdkJsonModel {
   LiveSessionCreateResponse _copyWith({
     Object? session = sdkOmittedValue,
     Object? transport = sdkOmittedValue,
-  }) => LiveSessionCreateResponse(
-    session: identical(session, sdkOmittedValue) ? this.session : session as Session,
-    transport: identical(transport, sdkOmittedValue) ? this.transport : transport as LiveSessionCreateResponseTransport,
-  );
+  }) =>
+      LiveSessionCreateResponse(
+        session: identical(session, sdkOmittedValue)
+            ? this.session
+            : session as Session,
+        transport: identical(transport, sdkOmittedValue)
+            ? this.transport
+            : transport as LiveSessionCreateResponseTransport,
+      );
 
-  factory LiveSessionCreateResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveSessionCreateResponse(
-    session: sdkRequired<Session>(
-      json['session'] != null ? Session.fromJson(json['session'] as Map<String, dynamic>) : null,
-      'session',
-    ),
-    transport: sdkRequired<LiveSessionCreateResponseTransport>(
-      json['transport'] != null ? LiveSessionCreateResponseTransport.fromJson(json['transport']) : null,
-      'transport',
-    ),
-  ), json);
+  factory LiveSessionCreateResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveSessionCreateResponse(
+            session: sdkRequired<Session>(
+              json['session'] != null
+                  ? Session.fromJson(json['session'] as Map<String, dynamic>)
+                  : null,
+              'session',
+            ),
+            transport: sdkRequired<LiveSessionCreateResponseTransport>(
+              json['transport'] != null
+                  ? LiveSessionCreateResponseTransport.fromJson(
+                      json['transport'])
+                  : null,
+              'transport',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'session': session.toJson(),
-    'transport': transport.toJson(),
-  };
+        'session': session.toJson(),
+        'transport': transport.toJson(),
+      };
 }
 
 /// The SIP transport. Trunk credentials and SDP are not returned.
@@ -148,28 +192,36 @@ class LiveSessionCreateResponseTransportSip implements SdkJsonModel {
 
   const LiveSessionCreateResponseTransportSip({required this.type});
 
-  LiveSessionCreateResponseTransportSip Function({
-    LiveSessionCreateResponseTransportSipType type
-  }) get copyWith => _copyWith;
+  LiveSessionCreateResponseTransportSip Function(
+          {LiveSessionCreateResponseTransportSipType type})
+      get copyWith => _copyWith;
 
   LiveSessionCreateResponseTransportSip _copyWith(
-    {Object? type = sdkOmittedValue}
-  ) => LiveSessionCreateResponseTransportSip(
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveSessionCreateResponseTransportSipType,
-  );
+          {Object? type = sdkOmittedValue}) =>
+      LiveSessionCreateResponseTransportSip(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveSessionCreateResponseTransportSipType,
+      );
 
-  factory LiveSessionCreateResponseTransportSip.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(LiveSessionCreateResponseTransportSip(
-    type: sdkRequired<LiveSessionCreateResponseTransportSipType>(
-      json['type'] != null ? LiveSessionCreateResponseTransportSipType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory LiveSessionCreateResponseTransportSip.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveSessionCreateResponseTransportSip(
+            type: sdkRequired<LiveSessionCreateResponseTransportSipType>(
+              json['type'] != null
+                  ? LiveSessionCreateResponseTransportSipType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }
 
 sealed class LiveSessionCreateResponseTransport extends SdkUnion {
@@ -178,44 +230,59 @@ sealed class LiveSessionCreateResponseTransport extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = LiveWebRTCTransport.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return LiveSessionCreateResponseTransportWebRTC(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return LiveSessionCreateResponseTransportWebRTC(value);
+        }
       } catch (_) {}
       try {
         final value = LiveSessionCreateResponseTransportSip.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return LiveSessionCreateResponseTransportSipModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return LiveSessionCreateResponseTransportSipModel(value);
+        }
       } catch (_) {}
     }
     try {
-      return LiveSessionCreateResponseTransportWebRTC(LiveWebRTCTransport.fromJson(json as Map<String, dynamic>));
+      return LiveSessionCreateResponseTransportWebRTC(
+          LiveWebRTCTransport.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return LiveSessionCreateResponseTransportSipModel(
-        LiveSessionCreateResponseTransportSip.fromJson(json as Map<String, dynamic>)
-      );
+          LiveSessionCreateResponseTransportSip.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"webrtc", "sip"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"webrtc", "sip"}.contains(json["type"])) {
       return UnknownLiveSessionCreateResponseTransport(json);
     }
-    throw FormatException("No variant matched for LiveSessionCreateResponseTransport");
+    throw FormatException(
+        "No variant matched for LiveSessionCreateResponseTransport");
   }
 }
 
-final class LiveSessionCreateResponseTransportWebRTC extends LiveSessionCreateResponseTransport {
+final class LiveSessionCreateResponseTransportWebRTC
+    extends LiveSessionCreateResponseTransport {
   final LiveWebRTCTransport value;
   const LiveSessionCreateResponseTransportWebRTC(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class LiveSessionCreateResponseTransportSipModel extends LiveSessionCreateResponseTransport {
+final class LiveSessionCreateResponseTransportSipModel
+    extends LiveSessionCreateResponseTransport {
   final LiveSessionCreateResponseTransportSip value;
   const LiveSessionCreateResponseTransportSipModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [LiveSessionCreateResponseTransport] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownLiveSessionCreateResponseTransport extends LiveSessionCreateResponseTransport {
+final class UnknownLiveSessionCreateResponseTransport
+    extends LiveSessionCreateResponseTransport {
   final Map<String, dynamic> raw;
   const UnknownLiveSessionCreateResponseTransport(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

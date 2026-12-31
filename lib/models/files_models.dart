@@ -8,12 +8,16 @@ part of 'files.dart';
 class ContainerFileListResource implements SdkJsonModel {
   /// The type of object returned, must be 'list'.
   final ContainerFileListResourceObject object;
+
   /// A list of container files.
   final List<ContainerFileResource> data;
+
   /// The ID of the first file in the list.
   final String firstId;
+
   /// The ID of the last file in the list.
   final String lastId;
+
   /// Whether there are more files available.
   final bool hasMore;
 
@@ -39,52 +43,78 @@ class ContainerFileListResource implements SdkJsonModel {
     Object? firstId = sdkOmittedValue,
     Object? lastId = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
-  }) => ContainerFileListResource(
-    object: identical(object, sdkOmittedValue) ? this.object : object as ContainerFileListResourceObject,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<ContainerFileResource>,
-    firstId: identical(firstId, sdkOmittedValue) ? this.firstId : firstId as String,
-    lastId: identical(lastId, sdkOmittedValue) ? this.lastId : lastId as String,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool,
-  );
+  }) =>
+      ContainerFileListResource(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as ContainerFileListResourceObject,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<ContainerFileResource>,
+        firstId: identical(firstId, sdkOmittedValue)
+            ? this.firstId
+            : firstId as String,
+        lastId:
+            identical(lastId, sdkOmittedValue) ? this.lastId : lastId as String,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool,
+      );
 
-  factory ContainerFileListResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ContainerFileListResource(
-    object: sdkRequired<ContainerFileListResourceObject>(
-      json['object'] != null ? ContainerFileListResourceObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    data: sdkRequired<List<ContainerFileResource>>(
-      (json['data'] as List?)?.map((e) => ContainerFileResource.fromJson(e as Map<String, dynamic>)).toList(),
-      'data',
-    ),
-    firstId: sdkRequired<String>(json['first_id'] as String?, 'first_id'),
-    lastId: sdkRequired<String>(json['last_id'] as String?, 'last_id'),
-    hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
-  ), json);
+  factory ContainerFileListResource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ContainerFileListResource(
+            object: sdkRequired<ContainerFileListResourceObject>(
+              json['object'] != null
+                  ? ContainerFileListResourceObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            data: sdkRequired<List<ContainerFileResource>>(
+              (json['data'] as List?)
+                  ?.map((e) =>
+                      ContainerFileResource.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'data',
+            ),
+            firstId:
+                sdkRequired<String>(json['first_id'] as String?, 'first_id'),
+            lastId: sdkRequired<String>(json['last_id'] as String?, 'last_id'),
+            hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'data': data.map((item) => item.toJson()).toList(),
-    'first_id': firstId,
-    'last_id': lastId,
-    'has_more': hasMore,
-  };
+        'object': object.toJson(),
+        'data': data.map((item) => item.toJson()).toList(),
+        'first_id': firstId,
+        'last_id': lastId,
+        'has_more': hasMore,
+      };
 }
 
 /// Typed representation of the `ContainerFileResource` API schema.
 class ContainerFileResource implements SdkJsonModel {
   /// Unique identifier for the file.
   final String id;
+
   /// The type of this object (`container.file`).
   final String object;
+
   /// The container this file belongs to.
   final String containerId;
+
   /// Unix timestamp (in seconds) when the file was created.
   final int createdAt;
+
   /// Size of the file in bytes.
   final int bytes;
+
   /// Path of the file in the container.
   final String path;
+
   /// Source of the file (e.g., `user`, `assistant`).
   final String source;
 
@@ -116,73 +146,96 @@ class ContainerFileResource implements SdkJsonModel {
     Object? bytes = sdkOmittedValue,
     Object? path = sdkOmittedValue,
     Object? source = sdkOmittedValue,
-  }) => ContainerFileResource(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    object: identical(object, sdkOmittedValue) ? this.object : object as String,
-    containerId: identical(containerId, sdkOmittedValue) ? this.containerId : containerId as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int,
-    bytes: identical(bytes, sdkOmittedValue) ? this.bytes : bytes as int,
-    path: identical(path, sdkOmittedValue) ? this.path : path as String,
-    source: identical(source, sdkOmittedValue) ? this.source : source as String,
-  );
+  }) =>
+      ContainerFileResource(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        object:
+            identical(object, sdkOmittedValue) ? this.object : object as String,
+        containerId: identical(containerId, sdkOmittedValue)
+            ? this.containerId
+            : containerId as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int,
+        bytes: identical(bytes, sdkOmittedValue) ? this.bytes : bytes as int,
+        path: identical(path, sdkOmittedValue) ? this.path : path as String,
+        source:
+            identical(source, sdkOmittedValue) ? this.source : source as String,
+      );
 
-  factory ContainerFileResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ContainerFileResource(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    object: sdkRequired<String>(json['object'] as String?, 'object'),
-    containerId: sdkRequired<String>(json['container_id'] as String?, 'container_id'),
-    createdAt: sdkRequired<int>((json['created_at'] as num?)?.toInt(), 'created_at'),
-    bytes: sdkRequired<int>((json['bytes'] as num?)?.toInt(), 'bytes'),
-    path: sdkRequired<String>(json['path'] as String?, 'path'),
-    source: sdkRequired<String>(json['source'] as String?, 'source'),
-  ), json);
+  factory ContainerFileResource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ContainerFileResource(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            object: sdkRequired<String>(json['object'] as String?, 'object'),
+            containerId: sdkRequired<String>(
+                json['container_id'] as String?, 'container_id'),
+            createdAt: sdkRequired<int>(
+                (json['created_at'] as num?)?.toInt(), 'created_at'),
+            bytes: sdkRequired<int>((json['bytes'] as num?)?.toInt(), 'bytes'),
+            path: sdkRequired<String>(json['path'] as String?, 'path'),
+            source: sdkRequired<String>(json['source'] as String?, 'source'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'object': object,
-    'container_id': containerId,
-    'created_at': createdAt,
-    'bytes': bytes,
-    'path': path,
-    'source': source,
-  };
+        'id': id,
+        'object': object,
+        'container_id': containerId,
+        'created_at': createdAt,
+        'bytes': bytes,
+        'path': path,
+        'source': source,
+      };
 }
 
 /// Typed representation of the `CreateContainerFileBody` API schema.
 class CreateContainerFileBody implements SdkJsonModel {
   /// Name of the file to create.
   final String? fileId;
+
   /// The File object (not file name) to be uploaded.
   final List<int>? file;
 
   const CreateContainerFileBody({this.fileId, this.file});
 
-  CreateContainerFileBody Function({String? fileId, List<int>? file}) get copyWith => _copyWith;
+  CreateContainerFileBody Function({String? fileId, List<int>? file})
+      get copyWith => _copyWith;
 
   CreateContainerFileBody _copyWith({
     Object? fileId = sdkOmittedValue,
     Object? file = sdkOmittedValue,
-  }) => CreateContainerFileBody(
-    fileId: identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String?,
-    file: identical(file, sdkOmittedValue) ? this.file : file as List<int>?,
-  );
+  }) =>
+      CreateContainerFileBody(
+        fileId: identical(fileId, sdkOmittedValue)
+            ? this.fileId
+            : fileId as String?,
+        file: identical(file, sdkOmittedValue) ? this.file : file as List<int>?,
+      );
 
-  factory CreateContainerFileBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateContainerFileBody(
-    fileId: json['file_id'] as String?,
-    file: json['file'] != null ? base64Decode(json['file'] as String) : null,
-  ), json);
+  factory CreateContainerFileBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateContainerFileBody(
+            fileId: json['file_id'] as String?,
+            file: json['file'] != null
+                ? base64Decode(json['file'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (fileId case final value?) 'file_id': value,
-    if (file case final value?) 'file': base64Encode(value),
-  };
+        if (fileId case final value?) 'file_id': value,
+        if (file case final value?) 'file': base64Encode(value),
+      };
 }
 
 /// Typed representation of the `CreateFileRequest` API schema.
 class CreateFileRequest implements SdkJsonModel {
   /// The File object (not file name) to be uploaded.
   final List<int> file;
+
   /// The intended purpose of the uploaded file. One of:
   /// - `assistants`: Used in the Assistants API
   /// - `batch`: Used in the Batch API
@@ -191,11 +244,13 @@ class CreateFileRequest implements SdkJsonModel {
   /// - `user_data`: Flexible file type for any purpose
   /// - `evals`: Used for eval data sets
   final CreateFileRequestPurpose purpose;
+
   /// The expiration policy for a file. By default, files with `purpose=batch` expire after 30 days and all other files
   /// are persisted until they are manually deleted.
   final FileExpirationAfter? expiresAfter;
 
-  const CreateFileRequest({required this.file, required this.purpose, this.expiresAfter});
+  const CreateFileRequest(
+      {required this.file, required this.purpose, this.expiresAfter});
 
   CreateFileRequest Function({
     List<int> file,
@@ -207,94 +262,127 @@ class CreateFileRequest implements SdkJsonModel {
     Object? file = sdkOmittedValue,
     Object? purpose = sdkOmittedValue,
     Object? expiresAfter = sdkOmittedValue,
-  }) => CreateFileRequest(
-    file: identical(file, sdkOmittedValue) ? this.file : file as List<int>,
-    purpose: identical(purpose, sdkOmittedValue) ? this.purpose : purpose as CreateFileRequestPurpose,
-    expiresAfter: identical(expiresAfter, sdkOmittedValue) ? this.expiresAfter : expiresAfter as FileExpirationAfter?,
-  );
+  }) =>
+      CreateFileRequest(
+        file: identical(file, sdkOmittedValue) ? this.file : file as List<int>,
+        purpose: identical(purpose, sdkOmittedValue)
+            ? this.purpose
+            : purpose as CreateFileRequestPurpose,
+        expiresAfter: identical(expiresAfter, sdkOmittedValue)
+            ? this.expiresAfter
+            : expiresAfter as FileExpirationAfter?,
+      );
 
-  factory CreateFileRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateFileRequest(
-    file: sdkRequired<List<int>>(json['file'] != null ? base64Decode(json['file'] as String) : null, 'file'),
-    purpose: sdkRequired<CreateFileRequestPurpose>(
-      json['purpose'] != null ? CreateFileRequestPurpose.fromJson(json['purpose'] as String) : null,
-      'purpose',
-    ),
-    expiresAfter: json['expires_after'] != null ? FileExpirationAfter.fromJson(
-      json['expires_after'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory CreateFileRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateFileRequest(
+            file: sdkRequired<List<int>>(
+                json['file'] != null
+                    ? base64Decode(json['file'] as String)
+                    : null,
+                'file'),
+            purpose: sdkRequired<CreateFileRequestPurpose>(
+              json['purpose'] != null
+                  ? CreateFileRequestPurpose.fromJson(json['purpose'] as String)
+                  : null,
+              'purpose',
+            ),
+            expiresAfter: json['expires_after'] != null
+                ? FileExpirationAfter.fromJson(
+                    json['expires_after'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'file': base64Encode(file),
-    'purpose': purpose.toJson(),
-    if (expiresAfter case final value?) 'expires_after': value.toJson(),
-  };
+        'file': base64Encode(file),
+        'purpose': purpose.toJson(),
+        if (expiresAfter case final value?) 'expires_after': value.toJson(),
+      };
 }
 
 /// Typed representation of the `DeleteFileResponse` API schema.
 class DeleteFileResponse implements SdkJsonModel {
   /// Required `string` value serialized in the `id` wire field.
   final String id;
+
   /// Required enumerated value serialized in the `object` wire field.
   final DeleteFileResponseObject object;
+
   /// Required `boolean` value serialized in the `deleted` wire field.
   final bool deleted;
 
-  const DeleteFileResponse({required this.id, required this.object, required this.deleted});
+  const DeleteFileResponse(
+      {required this.id, required this.object, required this.deleted});
 
-  DeleteFileResponse Function({String id, DeleteFileResponseObject object, bool deleted}) get copyWith => _copyWith;
+  DeleteFileResponse Function(
+      {String id,
+      DeleteFileResponseObject object,
+      bool deleted}) get copyWith => _copyWith;
 
   DeleteFileResponse _copyWith({
     Object? id = sdkOmittedValue,
     Object? object = sdkOmittedValue,
     Object? deleted = sdkOmittedValue,
-  }) => DeleteFileResponse(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    object: identical(object, sdkOmittedValue) ? this.object : object as DeleteFileResponseObject,
-    deleted: identical(deleted, sdkOmittedValue) ? this.deleted : deleted as bool,
-  );
+  }) =>
+      DeleteFileResponse(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as DeleteFileResponseObject,
+        deleted: identical(deleted, sdkOmittedValue)
+            ? this.deleted
+            : deleted as bool,
+      );
 
-  factory DeleteFileResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DeleteFileResponse(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    object: sdkRequired<DeleteFileResponseObject>(
-      json['object'] != null ? DeleteFileResponseObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    deleted: sdkRequired<bool>(json['deleted'] as bool?, 'deleted'),
-  ), json);
+  factory DeleteFileResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DeleteFileResponse(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            object: sdkRequired<DeleteFileResponseObject>(
+              json['object'] != null
+                  ? DeleteFileResponseObject.fromJson(json['object'] as String)
+                  : null,
+              'object',
+            ),
+            deleted: sdkRequired<bool>(json['deleted'] as bool?, 'deleted'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'object': object.toJson(),
-    'deleted': deleted,
-  };
+        'id': id,
+        'object': object.toJson(),
+        'deleted': deleted,
+      };
 }
 
 final class ListContainerFilesOrder {
-
   final String value;
 
   const ListContainerFilesOrder._(this.value);
 
-  factory ListContainerFilesOrder.fromJson(String value) => ListContainerFilesOrder._(value);
+  factory ListContainerFilesOrder.fromJson(String value) =>
+      ListContainerFilesOrder._(value);
 
   static const asc = ListContainerFilesOrder._('asc');
   static const desc = ListContainerFilesOrder._('desc');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ListContainerFilesOrder && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ListContainerFilesOrder && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class ListFilesOrder {
-
   final String value;
 
   const ListFilesOrder._(this.value);
@@ -306,24 +394,31 @@ final class ListFilesOrder {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ListFilesOrder && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ListFilesOrder && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Typed representation of the `ListFilesResponse` API schema.
 class ListFilesResponse implements SdkJsonModel {
   /// Required `string` value serialized in the `object` wire field.
   final String object;
+
   /// Required array value serialized in the `data` wire field.
   final List<OpenAIFile> data;
+
   /// Required `string` value serialized in the `first_id` wire field.
   final String firstId;
+
   /// Required `string` value serialized in the `last_id` wire field.
   final String lastId;
+
   /// Required `boolean` value serialized in the `has_more` wire field.
   final bool hasMore;
 
@@ -349,31 +444,46 @@ class ListFilesResponse implements SdkJsonModel {
     Object? firstId = sdkOmittedValue,
     Object? lastId = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
-  }) => ListFilesResponse(
-    object: identical(object, sdkOmittedValue) ? this.object : object as String,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<OpenAIFile>,
-    firstId: identical(firstId, sdkOmittedValue) ? this.firstId : firstId as String,
-    lastId: identical(lastId, sdkOmittedValue) ? this.lastId : lastId as String,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool,
-  );
+  }) =>
+      ListFilesResponse(
+        object:
+            identical(object, sdkOmittedValue) ? this.object : object as String,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<OpenAIFile>,
+        firstId: identical(firstId, sdkOmittedValue)
+            ? this.firstId
+            : firstId as String,
+        lastId:
+            identical(lastId, sdkOmittedValue) ? this.lastId : lastId as String,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool,
+      );
 
-  factory ListFilesResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ListFilesResponse(
-    object: sdkRequired<String>(json['object'] as String?, 'object'),
-    data: sdkRequired<List<OpenAIFile>>(
-      (json['data'] as List?)?.map((e) => OpenAIFile.fromJson(e as Map<String, dynamic>)).toList(),
-      'data',
-    ),
-    firstId: sdkRequired<String>(json['first_id'] as String?, 'first_id'),
-    lastId: sdkRequired<String>(json['last_id'] as String?, 'last_id'),
-    hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
-  ), json);
+  factory ListFilesResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListFilesResponse(
+            object: sdkRequired<String>(json['object'] as String?, 'object'),
+            data: sdkRequired<List<OpenAIFile>>(
+              (json['data'] as List?)
+                  ?.map((e) => OpenAIFile.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'data',
+            ),
+            firstId:
+                sdkRequired<String>(json['first_id'] as String?, 'first_id'),
+            lastId: sdkRequired<String>(json['last_id'] as String?, 'last_id'),
+            hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object,
-    'data': data.map((item) => item.toJson()).toList(),
-    'first_id': firstId,
-    'last_id': lastId,
-    'has_more': hasMore,
-  };
+        'object': object,
+        'data': data.map((item) => item.toJson()).toList(),
+        'first_id': firstId,
+        'last_id': lastId,
+        'has_more': hasMore,
+      };
 }

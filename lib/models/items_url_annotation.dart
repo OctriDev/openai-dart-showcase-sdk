@@ -8,32 +8,47 @@ part of 'items.dart';
 class UrlAnnotation implements SdkJsonModel {
   /// Type discriminator that is always `url` for this annotation.
   final UrlAnnotationType type;
+
   /// URL referenced by the annotation.
   final UrlAnnotationSource source;
 
   const UrlAnnotation({required this.type, required this.source});
 
-  UrlAnnotation Function({UrlAnnotationType type, UrlAnnotationSource source}) get copyWith => _copyWith;
+  UrlAnnotation Function({UrlAnnotationType type, UrlAnnotationSource source})
+      get copyWith => _copyWith;
 
-  UrlAnnotation _copyWith({Object? type = sdkOmittedValue, Object? source = sdkOmittedValue}) => UrlAnnotation(
-    type: identical(type, sdkOmittedValue) ? this.type : type as UrlAnnotationType,
-    source: identical(source, sdkOmittedValue) ? this.source : source as UrlAnnotationSource,
-  );
+  UrlAnnotation _copyWith(
+          {Object? type = sdkOmittedValue, Object? source = sdkOmittedValue}) =>
+      UrlAnnotation(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as UrlAnnotationType,
+        source: identical(source, sdkOmittedValue)
+            ? this.source
+            : source as UrlAnnotationSource,
+      );
 
-  factory UrlAnnotation.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(UrlAnnotation(
-    type: sdkRequired<UrlAnnotationType>(
-      json['type'] != null ? UrlAnnotationType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    source: sdkRequired<UrlAnnotationSource>(
-      json['source'] != null ? UrlAnnotationSource.fromJson(json['source'] as Map<String, dynamic>) : null,
-      'source',
-    ),
-  ), json);
+  factory UrlAnnotation.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      UrlAnnotation(
+        type: sdkRequired<UrlAnnotationType>(
+          json['type'] != null
+              ? UrlAnnotationType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+        source: sdkRequired<UrlAnnotationSource>(
+          json['source'] != null
+              ? UrlAnnotationSource.fromJson(
+                  json['source'] as Map<String, dynamic>)
+              : null,
+          'source',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'source': source.toJson(),
-  };
+        'type': type.toJson(),
+        'source': source.toJson(),
+      };
 }

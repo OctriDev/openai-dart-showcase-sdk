@@ -42,13 +42,15 @@ Future<ListAssistantsResponse> listAssistants(ClientConfig config,
             'before': before
           },
           operationId: 'listAssistants',
-          fromJsonRaw: (value) => ListAssistantsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListAssistantsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
-
-
 
 /// Lists assistant configurations available to the authenticated user. Use `after` or `before` to navigate the list,
 /// and `limit` and `order` to control page size and sorting. This operation is closing down and will be removed on a
@@ -70,29 +72,32 @@ Future<ListAssistantsResponse> listAssistants(ClientConfig config,
 ///   before=obj_foo in order to fetch the previous page of the list.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-Stream<AssistantObject> listAssistantsPaginated(
-  ClientConfig config,
-  {int? limit, ListAssistantsOrder? order, String? after, String? before, RequestOptions? requestOptions}
-) async* {
-  await for (
-    final sdkPage in listAssistantsPages(
-      config,
-      limit: limit,
-      order: order,
-      after: after,
-      before: before,
-      requestOptions: requestOptions,
-    )
-  ) {
+Stream<AssistantObject> listAssistantsPaginated(ClientConfig config,
+    {int? limit,
+    ListAssistantsOrder? order,
+    String? after,
+    String? before,
+    RequestOptions? requestOptions}) async* {
+  await for (final sdkPage in listAssistantsPages(
+    config,
+    limit: limit,
+    order: order,
+    after: after,
+    before: before,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listAssistantsPaginated], each with the answer it came in.
 Stream<SdkPage<ListAssistantsResponse, AssistantObject>> listAssistantsPages(
-  ClientConfig config,
-  {int? limit, ListAssistantsOrder? order, String? after, String? before, RequestOptions? requestOptions}
-) async* {
+    ClientConfig config,
+    {int? limit,
+    ListAssistantsOrder? order,
+    String? after,
+    String? before,
+    RequestOptions? requestOptions}) async* {
   var sdkCursor = after;
   while (true) {
     final sdkPage = await listAssistants(
@@ -112,7 +117,6 @@ Stream<SdkPage<ListAssistantsResponse, AssistantObject>> listAssistantsPages(
     sdkCursor = sdkNext;
   }
 }
-
 
 /// Creates an assistant configuration with a model and optional instructions, tools, and response settings. Supply
 /// `model` and add only the configuration fields you need; numeric sampling settings and text lengths have schema
@@ -182,12 +186,15 @@ Future<AssistantObject> createAssistant(ClientConfig config,
             'response_format': SdkUtils.optional(responseFormat)
           },
           operationId: 'createAssistant',
-          fromJsonRaw: (value) => AssistantObject.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AssistantObject.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
-
 
 /// Retrieves an assistant configuration by its identifier. Use `assistant_id` to select the assistant whose model,
 /// instructions, tools, and other settings you need to inspect. This operation is closing down and will be removed on a
@@ -204,12 +211,14 @@ Future<AssistantObject> getAssistant(ClientConfig config,
           '/assistants/${SdkUtils.pathSegment('assistant_id', assistantId)}',
           config: config,
           operationId: 'getAssistant',
-          fromJsonRaw: (value) => AssistantObject.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AssistantObject.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
-
 
 /// Updates an assistant's model, instructions, tools, or other configuration. Supply only the fields you want to
 /// change; fields not included in the request are not specified for update. This operation is closing down and will be
@@ -282,12 +291,15 @@ Future<AssistantObject> modifyAssistant(ClientConfig config,
             'response_format': SdkUtils.optional(responseFormat)
           },
           operationId: 'modifyAssistant',
-          fromJsonRaw: (value) => AssistantObject.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AssistantObject.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
-
 
 /// Deletes an assistant configuration identified by `assistant_id`. Use this operation when the assistant is no longer
 /// needed; the response confirms the deletion. This operation is closing down and will be removed on a date not
@@ -304,12 +316,14 @@ Future<DeleteAssistantResponse> deleteAssistant(ClientConfig config,
           '/assistants/${SdkUtils.pathSegment('assistant_id', assistantId)}',
           config: config,
           operationId: 'deleteAssistant',
-          fromJsonRaw: (value) => DeleteAssistantResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DeleteAssistantResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
-
 
 /// Creates a thread that can contain messages and resources for assistant tools. Provide `messages` to seed the thread,
 /// or `tool_resources` to make files or vector stores available to tools. You can also attach structured `metadata` to
@@ -342,12 +356,15 @@ Future<ThreadObject> createThread(ClientConfig config,
             'metadata': SdkUtils.optional(metadata)
           },
           operationId: 'createThread',
-          fromJsonRaw: (value) => ThreadObject.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ThreadObject.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
-
 
 /// Creates a thread and starts an assistant run in one request. Supply `assistant_id` and optionally configure the
 /// thread, model, tools, sampling, and token limits; `stream` returns run events as server-sent events. The run can
@@ -477,12 +494,15 @@ Future<RunObject> createThreadAndRun(ClientConfig config,
             'response_format': SdkUtils.optional(responseFormat)
           },
           operationId: 'createThreadAndRun',
-          fromJsonRaw: (value) => RunObject.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              RunObject.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
-
 
 /// Creates a thread and starts an assistant run in one request. Supply `assistant_id` and optionally configure the
 /// thread, model, tools, sampling, and token limits; `stream` returns run events as server-sent events. The run can
@@ -555,58 +575,60 @@ Future<RunObject> createThreadAndRun(ClientConfig config,
 ///   indicates the generation exceeded `max_tokens` or the conversation exceeded
 ///   the max context length.
 Stream<AssistantStreamEvent> createThreadAndRunStream(
-  ClientConfig config,
-  {
-    required String assistantId,
-    CreateThreadRequest? thread,
-    String? model,
-    String? instructions,
-    List<CreateThreadAndRunRequestToolsItem>? tools,
-    CreateThreadAndRunRequestToolResources? toolResources,
-    Map<String, dynamic>? metadata,
-    double? temperature,
-    double? topP,
-    int? maxPromptTokens,
-    int? maxCompletionTokens,
-    TruncationObject? truncationStrategy,
-    AssistantsApiToolChoiceOption? toolChoice,
-    bool? parallelToolCalls,
-    AssistantsApiResponseFormatOption? responseFormat,
-    RequestOptions? requestOptions,
-  }
-) async* {
+  ClientConfig config, {
+  required String assistantId,
+  CreateThreadRequest? thread,
+  String? model,
+  String? instructions,
+  List<CreateThreadAndRunRequestToolsItem>? tools,
+  CreateThreadAndRunRequestToolResources? toolResources,
+  Map<String, dynamic>? metadata,
+  double? temperature,
+  double? topP,
+  int? maxPromptTokens,
+  int? maxCompletionTokens,
+  TruncationObject? truncationStrategy,
+  AssistantsApiToolChoiceOption? toolChoice,
+  bool? parallelToolCalls,
+  AssistantsApiResponseFormatOption? responseFormat,
+  RequestOptions? requestOptions,
+}) async* {
   await for (final event in sdkStream(
     'POST',
     '/threads/runs',
     config: config,
     body: {
-    'assistant_id': assistantId,
-    'thread': SdkUtils.optional(thread),
-    'model': SdkUtils.optional(model),
-    'instructions': SdkUtils.optional(instructions),
-    'tools': SdkUtils.optional(tools),
-    'tool_resources': SdkUtils.optional(toolResources),
-    'metadata': SdkUtils.optional(metadata),
-    'temperature': SdkUtils.optional(temperature),
-    'top_p': SdkUtils.optional(topP),
-    'max_prompt_tokens': SdkUtils.optional(maxPromptTokens),
-    'max_completion_tokens': SdkUtils.optional(maxCompletionTokens),
-    'truncation_strategy': SdkUtils.optional(truncationStrategy),
-    'tool_choice': SdkUtils.optional(toolChoice),
-    'parallel_tool_calls': SdkUtils.optional(parallelToolCalls),
-    'response_format': SdkUtils.optional(responseFormat),
-  },
+      'assistant_id': assistantId,
+      'thread': SdkUtils.optional(thread),
+      'model': SdkUtils.optional(model),
+      'instructions': SdkUtils.optional(instructions),
+      'tools': SdkUtils.optional(tools),
+      'tool_resources': SdkUtils.optional(toolResources),
+      'metadata': SdkUtils.optional(metadata),
+      'temperature': SdkUtils.optional(temperature),
+      'top_p': SdkUtils.optional(topP),
+      'max_prompt_tokens': SdkUtils.optional(maxPromptTokens),
+      'max_completion_tokens': SdkUtils.optional(maxCompletionTokens),
+      'truncation_strategy': SdkUtils.optional(truncationStrategy),
+      'tool_choice': SdkUtils.optional(toolChoice),
+      'parallel_tool_calls': SdkUtils.optional(parallelToolCalls),
+      'response_format': SdkUtils.optional(responseFormat),
+    },
     operationId: 'createThreadAndRunStream',
     streamFormat: 'sse',
     streamMediaType: 'text/event-stream',
     chunkDomain: 'bytes',
     options: requestOptions,
-    errors: {'429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>)},
+    errors: {
+      '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>)
+    },
   )) {
     if (event.data == '[DONE]') return;
-    yield sdkEventValue(event, () => sdkDecode(() => AssistantStreamEvent.fromJson(event.data)));
+    yield sdkEventValue(event,
+        () => sdkDecode(() => AssistantStreamEvent.fromJson(event.data)));
   }
 }
+
 /// Retrieves a thread and its associated details. Use the thread's identifier to fetch its creation timestamp, tool
 /// resources, and metadata.
 ///
@@ -619,12 +641,14 @@ Future<ThreadObject> getThread(ClientConfig config,
           'GET', '/threads/${SdkUtils.pathSegment('thread_id', threadId)}',
           config: config,
           operationId: 'getThread',
-          fromJsonRaw: (value) => ThreadObject.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ThreadObject.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
-
 
 /// Updates the configurable details of a thread. Supply `metadata` to attach structured key-value pairs, or
 /// `tool_resources` to provide resources for the assistant's tools. The thread identifier selects which thread to
@@ -656,12 +680,15 @@ Future<ThreadObject> modifyThread(ClientConfig config,
             'metadata': SdkUtils.optional(metadata)
           },
           operationId: 'modifyThread',
-          fromJsonRaw: (value) => ThreadObject.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ThreadObject.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
-
 
 /// Deletes a thread. Use the thread's identifier to select the thread to remove; the response confirms the deletion.
 ///
@@ -674,12 +701,14 @@ Future<DeleteThreadResponse> deleteThread(ClientConfig config,
           'DELETE', '/threads/${SdkUtils.pathSegment('thread_id', threadId)}',
           config: config,
           operationId: 'deleteThread',
-          fromJsonRaw: (value) => DeleteThreadResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DeleteThreadResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
-
 
 /// Lists messages belonging to a thread. Use `run_id` to filter by the run that generated the messages and `order` to
 /// control their creation-time order. Use `after` or `before` cursors to navigate the results.
@@ -721,13 +750,15 @@ Future<ListMessagesResponse> listMessages(ClientConfig config,
             'run_id': runId
           },
           operationId: 'listMessages',
-          fromJsonRaw: (value) => ListMessagesResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListMessagesResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
-
-
 
 /// Lists messages belonging to a thread. Use `run_id` to filter by the run that generated the messages and `order` to
 /// control their creation-time order. Use `after` or `before` cursors to navigate the results.
@@ -751,46 +782,40 @@ Future<ListMessagesResponse> listMessages(ClientConfig config,
 ///   before=obj_foo in order to fetch the previous page of the list.
 /// [runId] Filter messages by the run ID that generated them.
 Stream<MessageObject> listMessagesPaginated(
-  ClientConfig config,
-  {
-    required String threadId,
-    int? limit,
-    ListMessagesOrder? order,
-    String? after,
-    String? before,
-    String? runId,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in listMessagesPages(
-      config,
-      threadId: threadId,
-      limit: limit,
-      order: order,
-      after: after,
-      before: before,
-      runId: runId,
-      requestOptions: requestOptions,
-    )
-  ) {
+  ClientConfig config, {
+  required String threadId,
+  int? limit,
+  ListMessagesOrder? order,
+  String? after,
+  String? before,
+  String? runId,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in listMessagesPages(
+    config,
+    threadId: threadId,
+    limit: limit,
+    order: order,
+    after: after,
+    before: before,
+    runId: runId,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listMessagesPaginated], each with the answer it came in.
 Stream<SdkPage<ListMessagesResponse, MessageObject>> listMessagesPages(
-  ClientConfig config,
-  {
-    required String threadId,
-    int? limit,
-    ListMessagesOrder? order,
-    String? after,
-    String? before,
-    String? runId,
-    RequestOptions? requestOptions,
-  }
-) async* {
+  ClientConfig config, {
+  required String threadId,
+  int? limit,
+  ListMessagesOrder? order,
+  String? after,
+  String? before,
+  String? runId,
+  RequestOptions? requestOptions,
+}) async* {
   var sdkCursor = after;
   while (true) {
     final sdkPage = await listMessages(
@@ -812,7 +837,6 @@ Stream<SdkPage<ListMessagesResponse, MessageObject>> listMessagesPages(
     sdkCursor = sdkNext;
   }
 }
-
 
 /// Creates a message in a thread. Provide the message `role` and `content`, and optionally include file attachments or
 /// metadata. Use this operation to add a user or assistant message to an existing conversation thread.
@@ -852,12 +876,15 @@ Future<MessageObject> createMessage(ClientConfig config,
             'metadata': SdkUtils.optional(metadata)
           },
           operationId: 'createMessage',
-          fromJsonRaw: (value) => MessageObject.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              MessageObject.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
-
 
 /// Retrieves a message from a thread. Provide both identifiers to select the thread and the message whose role,
 /// content, status, and associated details you need.
@@ -872,17 +899,20 @@ Future<MessageObject> getMessage(ClientConfig config,
     {required String threadId,
     required String messageId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<MessageObject>('GET',
+  return (await sdkRequest<MessageObject>(
+          'GET',
           '/threads/${SdkUtils.pathSegment('thread_id', threadId)}/messages'
-'/${SdkUtils.pathSegment('message_id', messageId)}',
+              '/${SdkUtils.pathSegment('message_id', messageId)}',
           config: config,
           operationId: 'getMessage',
-          fromJsonRaw: (value) => MessageObject.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              MessageObject.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
-
 
 /// Updates the metadata attached to a message in a thread. Provide the thread and message identifiers to select the
 /// message, then supply metadata key-value pairs to change. Use this operation when you need to update message metadata
@@ -902,18 +932,22 @@ Future<MessageObject> modifyMessage(ClientConfig config,
     required String messageId,
     Map<String, dynamic>? metadata,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<MessageObject>('POST',
+  return (await sdkRequest<MessageObject>(
+          'POST',
           '/threads/${SdkUtils.pathSegment('thread_id', threadId)}/messages'
-'/${SdkUtils.pathSegment('message_id', messageId)}',
+              '/${SdkUtils.pathSegment('message_id', messageId)}',
           config: config,
           body: {'metadata': SdkUtils.optional(metadata)},
           operationId: 'modifyMessage',
-          fromJsonRaw: (value) => MessageObject.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              MessageObject.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
-
 
 /// Deletes a message from a thread. Provide both identifiers to select the thread and the message to remove; the
 /// response confirms the deletion.
@@ -926,17 +960,20 @@ Future<DeleteMessageResponse> deleteMessage(ClientConfig config,
     {required String threadId,
     required String messageId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<DeleteMessageResponse>('DELETE',
+  return (await sdkRequest<DeleteMessageResponse>(
+          'DELETE',
           '/threads/${SdkUtils.pathSegment('thread_id', threadId)}/messages'
-'/${SdkUtils.pathSegment('message_id', messageId)}',
+              '/${SdkUtils.pathSegment('message_id', messageId)}',
           config: config,
           operationId: 'deleteMessage',
-          fromJsonRaw: (value) => DeleteMessageResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DeleteMessageResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
-
 
 /// Lists runs belonging to a thread. Use `order` to sort runs by creation time and `after` or `before` to navigate
 /// through the results. The returned run statuses show whether each run is queued, active, completed, or in another
@@ -974,13 +1011,15 @@ Future<ListRunsResponse> listRuns(ClientConfig config,
             'before': before
           },
           operationId: 'listRuns',
-          fromJsonRaw: (value) => ListRunsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListRunsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
-
-
 
 /// Lists runs belonging to a thread. Use `order` to sort runs by creation time and `after` or `before` to navigate
 /// through the results. The returned run statuses show whether each run is queued, active, completed, or in another
@@ -1002,43 +1041,37 @@ Future<ListRunsResponse> listRuns(ClientConfig config,
 ///   receive 100 objects, starting with obj_foo, your subsequent call can include
 ///   before=obj_foo in order to fetch the previous page of the list.
 Stream<RunObject> listRunsPaginated(
-  ClientConfig config,
-  {
-    required String threadId,
-    int? limit,
-    ListRunsOrder? order,
-    String? after,
-    String? before,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in listRunsPages(
-      config,
-      threadId: threadId,
-      limit: limit,
-      order: order,
-      after: after,
-      before: before,
-      requestOptions: requestOptions,
-    )
-  ) {
+  ClientConfig config, {
+  required String threadId,
+  int? limit,
+  ListRunsOrder? order,
+  String? after,
+  String? before,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in listRunsPages(
+    config,
+    threadId: threadId,
+    limit: limit,
+    order: order,
+    after: after,
+    before: before,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listRunsPaginated], each with the answer it came in.
 Stream<SdkPage<ListRunsResponse, RunObject>> listRunsPages(
-  ClientConfig config,
-  {
-    required String threadId,
-    int? limit,
-    ListRunsOrder? order,
-    String? after,
-    String? before,
-    RequestOptions? requestOptions,
-  }
-) async* {
+  ClientConfig config, {
+  required String threadId,
+  int? limit,
+  ListRunsOrder? order,
+  String? after,
+  String? before,
+  RequestOptions? requestOptions,
+}) async* {
   var sdkCursor = after;
   while (true) {
     final sdkPage = await listRuns(
@@ -1059,7 +1092,6 @@ Stream<SdkPage<ListRunsResponse, RunObject>> listRunsPages(
     sdkCursor = sdkNext;
   }
 }
-
 
 /// Creates a run on a thread using the specified assistant. Supply `assistant_id` and optionally override the
 /// assistant’s model, instructions, tools, or generation settings for this run. If the run requires tool outputs,
@@ -1190,7 +1222,8 @@ Future<RunObject> createRun(ClientConfig config,
             'model': SdkUtils.optional(model),
             'reasoning_effort': SdkUtils.optional(reasoningEffort),
             'instructions': SdkUtils.optional(instructions),
-            'additional_instructions': SdkUtils.optional(additionalInstructions),
+            'additional_instructions':
+                SdkUtils.optional(additionalInstructions),
             'additional_messages': SdkUtils.optional(additionalMessages),
             'tools': SdkUtils.optional(tools),
             'metadata': SdkUtils.optional(metadata),
@@ -1205,12 +1238,15 @@ Future<RunObject> createRun(ClientConfig config,
             'response_format': SdkUtils.optional(responseFormat)
           },
           operationId: 'createRun',
-          fromJsonRaw: (value) => RunObject.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              RunObject.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
-
 
 /// Creates a run on a thread using the specified assistant. Supply `assistant_id` and optionally override the
 /// assistant’s model, instructions, tools, or generation settings for this run. If the run requires tool outputs,
@@ -1293,65 +1329,67 @@ Future<RunObject> createRun(ClientConfig config,
 ///   indicates the generation exceeded `max_tokens` or the conversation exceeded
 ///   the max context length.
 Stream<AssistantStreamEvent> createRunStream(
-  ClientConfig config,
-  {
-    required String threadId,
-    required String assistantId,
-    List<CreateRunInclude>? include,
-    CreateRunRequestModel? model,
-    ReasoningEffort? reasoningEffort,
-    String? instructions,
-    String? additionalInstructions,
-    List<CreateMessageRequest>? additionalMessages,
-    List<CreateRunRequestToolsItem>? tools,
-    Map<String, dynamic>? metadata,
-    double? temperature,
-    double? topP,
-    int? maxPromptTokens,
-    int? maxCompletionTokens,
-    TruncationObject? truncationStrategy,
-    AssistantsApiToolChoiceOption? toolChoice,
-    bool? parallelToolCalls,
-    AssistantsApiResponseFormatOption? responseFormat,
-    RequestOptions? requestOptions,
-  }
-) async* {
+  ClientConfig config, {
+  required String threadId,
+  required String assistantId,
+  List<CreateRunInclude>? include,
+  CreateRunRequestModel? model,
+  ReasoningEffort? reasoningEffort,
+  String? instructions,
+  String? additionalInstructions,
+  List<CreateMessageRequest>? additionalMessages,
+  List<CreateRunRequestToolsItem>? tools,
+  Map<String, dynamic>? metadata,
+  double? temperature,
+  double? topP,
+  int? maxPromptTokens,
+  int? maxCompletionTokens,
+  TruncationObject? truncationStrategy,
+  AssistantsApiToolChoiceOption? toolChoice,
+  bool? parallelToolCalls,
+  AssistantsApiResponseFormatOption? responseFormat,
+  RequestOptions? requestOptions,
+}) async* {
   await for (final event in sdkStream(
     'POST',
     '/threads/${SdkUtils.pathSegment('thread_id', threadId)}/runs',
     query: {
-    'include[]': include,
-  },
+      'include[]': include,
+    },
     config: config,
     body: {
-    'assistant_id': assistantId,
-    'model': SdkUtils.optional(model),
-    'reasoning_effort': SdkUtils.optional(reasoningEffort),
-    'instructions': SdkUtils.optional(instructions),
-    'additional_instructions': SdkUtils.optional(additionalInstructions),
-    'additional_messages': SdkUtils.optional(additionalMessages),
-    'tools': SdkUtils.optional(tools),
-    'metadata': SdkUtils.optional(metadata),
-    'temperature': SdkUtils.optional(temperature),
-    'top_p': SdkUtils.optional(topP),
-    'max_prompt_tokens': SdkUtils.optional(maxPromptTokens),
-    'max_completion_tokens': SdkUtils.optional(maxCompletionTokens),
-    'truncation_strategy': SdkUtils.optional(truncationStrategy),
-    'tool_choice': SdkUtils.optional(toolChoice),
-    'parallel_tool_calls': SdkUtils.optional(parallelToolCalls),
-    'response_format': SdkUtils.optional(responseFormat),
-  },
+      'assistant_id': assistantId,
+      'model': SdkUtils.optional(model),
+      'reasoning_effort': SdkUtils.optional(reasoningEffort),
+      'instructions': SdkUtils.optional(instructions),
+      'additional_instructions': SdkUtils.optional(additionalInstructions),
+      'additional_messages': SdkUtils.optional(additionalMessages),
+      'tools': SdkUtils.optional(tools),
+      'metadata': SdkUtils.optional(metadata),
+      'temperature': SdkUtils.optional(temperature),
+      'top_p': SdkUtils.optional(topP),
+      'max_prompt_tokens': SdkUtils.optional(maxPromptTokens),
+      'max_completion_tokens': SdkUtils.optional(maxCompletionTokens),
+      'truncation_strategy': SdkUtils.optional(truncationStrategy),
+      'tool_choice': SdkUtils.optional(toolChoice),
+      'parallel_tool_calls': SdkUtils.optional(parallelToolCalls),
+      'response_format': SdkUtils.optional(responseFormat),
+    },
     operationId: 'createRunStream',
     streamFormat: 'sse',
     streamMediaType: 'text/event-stream',
     chunkDomain: 'bytes',
     options: requestOptions,
-    errors: {'429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>)},
+    errors: {
+      '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>)
+    },
   )) {
     if (event.data == '[DONE]') return;
-    yield sdkEventValue(event, () => sdkDecode(() => AssistantStreamEvent.fromJson(event.data)));
+    yield sdkEventValue(event,
+        () => sdkDecode(() => AssistantStreamEvent.fromJson(event.data)));
   }
 }
+
 /// Retrieves a run associated with a thread. Use the thread and run IDs to inspect the run’s current status,
 /// timestamps, and any required action or error.
 ///
@@ -1365,17 +1403,20 @@ Future<RunObject> getRun(ClientConfig config,
     {required String threadId,
     required String runId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<RunObject>('GET',
+  return (await sdkRequest<RunObject>(
+          'GET',
           '/threads/${SdkUtils.pathSegment('thread_id', threadId)}/runs'
-'/${SdkUtils.pathSegment('run_id', runId)}',
+              '/${SdkUtils.pathSegment('run_id', runId)}',
           config: config,
           operationId: 'getRun',
-          fromJsonRaw: (value) => RunObject.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              RunObject.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
-
 
 /// Updates the metadata attached to a run. Send the key-value pairs you want associated with the run; the metadata
 /// object supports up to 16 pairs, with string values and keys of up to 64 characters.
@@ -1396,18 +1437,22 @@ Future<RunObject> modifyRun(ClientConfig config,
     required String runId,
     Map<String, dynamic>? metadata,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<RunObject>('POST',
+  return (await sdkRequest<RunObject>(
+          'POST',
           '/threads/${SdkUtils.pathSegment('thread_id', threadId)}/runs'
-'/${SdkUtils.pathSegment('run_id', runId)}',
+              '/${SdkUtils.pathSegment('run_id', runId)}',
           config: config,
           body: {'metadata': SdkUtils.optional(metadata)},
           operationId: 'modifyRun',
-          fromJsonRaw: (value) => RunObject.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              RunObject.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
-
 
 /// Cancels a run that is in progress on a thread. Use this operation when you need to stop the run before it completes;
 /// the returned run object reports its current status.
@@ -1420,17 +1465,20 @@ Future<RunObject> cancelRun(ClientConfig config,
     {required String threadId,
     required String runId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<RunObject>('POST',
+  return (await sdkRequest<RunObject>(
+          'POST',
           '/threads/${SdkUtils.pathSegment('thread_id', threadId)}/runs'
-'/${SdkUtils.pathSegment('run_id', runId)}/cancel',
+              '/${SdkUtils.pathSegment('run_id', runId)}/cancel',
           config: config,
           operationId: 'cancelRun',
-          fromJsonRaw: (value) => RunObject.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              RunObject.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
-
 
 /// Lists the steps belonging to a run on a thread. Use cursor parameters to page through the steps, and set `order` to
 /// control their order by creation time.
@@ -1466,9 +1514,10 @@ Future<ListRunStepsResponse> listRunSteps(ClientConfig config,
     String? before,
     List<ListRunStepsInclude>? include,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ListRunStepsResponse>('GET',
+  return (await sdkRequest<ListRunStepsResponse>(
+          'GET',
           '/threads/${SdkUtils.pathSegment('thread_id', threadId)}/runs'
-'/${SdkUtils.pathSegment('run_id', runId)}/steps',
+              '/${SdkUtils.pathSegment('run_id', runId)}/steps',
           config: config,
           query: {
             'limit': limit,
@@ -1478,13 +1527,15 @@ Future<ListRunStepsResponse> listRunSteps(ClientConfig config,
             'include[]': include
           },
           operationId: 'listRunSteps',
-          fromJsonRaw: (value) => ListRunStepsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListRunStepsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
-
-
 
 /// Lists the steps belonging to a run on a thread. Use cursor parameters to page through the steps, and set `order` to
 /// control their order by creation time.
@@ -1512,49 +1563,43 @@ Future<ListRunStepsResponse> listRunSteps(ClientConfig config,
 ///   documentation](https://developers.openai.com/api/docs/guides/tools-file-sear
 ///   ch#retrieval-customization) for more information.
 Stream<RunStepObject> listRunStepsPaginated(
-  ClientConfig config,
-  {
-    required String threadId,
-    required String runId,
-    int? limit,
-    ListRunStepsOrder? order,
-    String? after,
-    String? before,
-    List<ListRunStepsInclude>? include,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in listRunStepsPages(
-      config,
-      threadId: threadId,
-      runId: runId,
-      limit: limit,
-      order: order,
-      after: after,
-      before: before,
-      include: include,
-      requestOptions: requestOptions,
-    )
-  ) {
+  ClientConfig config, {
+  required String threadId,
+  required String runId,
+  int? limit,
+  ListRunStepsOrder? order,
+  String? after,
+  String? before,
+  List<ListRunStepsInclude>? include,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in listRunStepsPages(
+    config,
+    threadId: threadId,
+    runId: runId,
+    limit: limit,
+    order: order,
+    after: after,
+    before: before,
+    include: include,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listRunStepsPaginated], each with the answer it came in.
 Stream<SdkPage<ListRunStepsResponse, RunStepObject>> listRunStepsPages(
-  ClientConfig config,
-  {
-    required String threadId,
-    required String runId,
-    int? limit,
-    ListRunStepsOrder? order,
-    String? after,
-    String? before,
-    List<ListRunStepsInclude>? include,
-    RequestOptions? requestOptions,
-  }
-) async* {
+  ClientConfig config, {
+  required String threadId,
+  required String runId,
+  int? limit,
+  ListRunStepsOrder? order,
+  String? after,
+  String? before,
+  List<ListRunStepsInclude>? include,
+  RequestOptions? requestOptions,
+}) async* {
   var sdkCursor = after;
   while (true) {
     final sdkPage = await listRunSteps(
@@ -1578,7 +1623,6 @@ Stream<SdkPage<ListRunStepsResponse, RunStepObject>> listRunStepsPages(
   }
 }
 
-
 /// Retrieves a specific step from a run on a thread. Use `include[]` to request file search result content when the
 /// step contains file search tool calls.
 ///
@@ -1599,19 +1643,23 @@ Future<RunStepObject> getRunStep(ClientConfig config,
     required String stepId,
     List<GetRunStepInclude>? include,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<RunStepObject>('GET',
+  return (await sdkRequest<RunStepObject>(
+          'GET',
           '/threads/${SdkUtils.pathSegment('thread_id', threadId)}/runs'
-'/${SdkUtils.pathSegment('run_id', runId)}/steps'
-'/${SdkUtils.pathSegment('step_id', stepId)}',
+              '/${SdkUtils.pathSegment('run_id', runId)}/steps'
+              '/${SdkUtils.pathSegment('step_id', stepId)}',
           config: config,
           query: {'include[]': include},
           operationId: 'getRunStep',
-          fromJsonRaw: (value) => RunStepObject.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              RunStepObject.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
-
 
 /// Submits tool outputs for a run that is waiting for tool results. Provide the outputs for all completed tool calls in
 /// one request so the run can continue. Set `stream` to receive run events as server-sent events.
@@ -1632,21 +1680,25 @@ Future<RunObject> submitAssistantsToolOutputsToRun(ClientConfig config,
     required List<SubmitToolOutputsRunRequestToolOutputsItem> toolOutputs,
     bool? stream,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<RunObject>('POST',
+  return (await sdkRequest<RunObject>(
+          'POST',
           '/threads/${SdkUtils.pathSegment('thread_id', threadId)}/runs'
-'/${SdkUtils.pathSegment('run_id', runId)}/submit_tool_outputs',
+              '/${SdkUtils.pathSegment('run_id', runId)}/submit_tool_outputs',
           config: config,
           body: {
             'tool_outputs': toolOutputs,
             'stream': SdkUtils.optional(stream)
           },
           operationId: 'submitAssistantsToolOutputsToRun',
-          fromJsonRaw: (value) => RunObject.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              RunObject.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '429': (value) =>
+                ErrorResponse.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
-
 
 /// Submits tool outputs for a run that is waiting for tool results. Provide the outputs for all completed tool calls in
 /// one request so the run can continue. Set `stream` to receive run events as server-sent events.
@@ -1661,30 +1713,31 @@ Future<RunObject> submitAssistantsToolOutputsToRun(ClientConfig config,
 /// [runId] The ID of the run that requires the tool output submission.
 /// [toolOutputs] A list of tools for which the outputs are being submitted.
 Stream<AssistantStreamEvent> submitAssistantsToolOutputsToRunStream(
-  ClientConfig config,
-  {
-    required String threadId,
-    required String runId,
-    required List<SubmitToolOutputsRunRequestToolOutputsItem> toolOutputs,
-    RequestOptions? requestOptions,
-  }
-) async* {
+  ClientConfig config, {
+  required String threadId,
+  required String runId,
+  required List<SubmitToolOutputsRunRequestToolOutputsItem> toolOutputs,
+  RequestOptions? requestOptions,
+}) async* {
   await for (final event in sdkStream(
     'POST',
     '/threads/${SdkUtils.pathSegment('thread_id', threadId)}/runs'
-'/${SdkUtils.pathSegment('run_id', runId)}/submit_tool_outputs',
+        '/${SdkUtils.pathSegment('run_id', runId)}/submit_tool_outputs',
     config: config,
     body: {
-    'tool_outputs': toolOutputs,
-  },
+      'tool_outputs': toolOutputs,
+    },
     operationId: 'submitAssistantsToolOutputsToRunStream',
     streamFormat: 'sse',
     streamMediaType: 'text/event-stream',
     chunkDomain: 'bytes',
     options: requestOptions,
-    errors: {'429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>)},
+    errors: {
+      '429': (value) => ErrorResponse.fromJson(value as Map<String, dynamic>)
+    },
   )) {
     if (event.data == '[DONE]') return;
-    yield sdkEventValue(event, () => sdkDecode(() => AssistantStreamEvent.fromJson(event.data)));
+    yield sdkEventValue(event,
+        () => sdkDecode(() => AssistantStreamEvent.fromJson(event.data)));
   }
 }

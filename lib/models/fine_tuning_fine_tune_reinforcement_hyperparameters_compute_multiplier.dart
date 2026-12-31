@@ -4,29 +4,38 @@
 part of 'fine_tuning_fine.dart';
 
 // fine_tuning_fine domain models
-sealed class FineTuneReinforcementHyperparametersComputeMultiplier extends SdkUnion {
+sealed class FineTuneReinforcementHyperparametersComputeMultiplier
+    extends SdkUnion {
   const FineTuneReinforcementHyperparametersComputeMultiplier();
-  factory FineTuneReinforcementHyperparametersComputeMultiplier.fromJson(Object? json) {
-    if (json is num) { return FineTuneReinforcementHyperparametersComputeMultiplierDouble(json.toDouble()); }
+  factory FineTuneReinforcementHyperparametersComputeMultiplier.fromJson(
+      Object? json) {
+    if (json is num) {
+      return FineTuneReinforcementHyperparametersComputeMultiplierDouble(
+          json.toDouble());
+    }
     try {
       return FineTuneReinforcementHyperparametersComputeMultiplierAutoModel(
-        FineTuneReinforcementHyperparametersComputeMultiplierAuto.fromJson(json as String)
-      );
+          FineTuneReinforcementHyperparametersComputeMultiplierAuto.fromJson(
+              json as String));
     } catch (_) {}
-    throw FormatException("No variant matched for FineTuneReinforcementHyperparametersComputeMultiplier");
+    throw FormatException(
+        "No variant matched for FineTuneReinforcementHyperparametersComputeMultiplier");
   }
 }
 
 final class FineTuneReinforcementHyperparametersComputeMultiplierAutoModel
-  extends FineTuneReinforcementHyperparametersComputeMultiplier {
+    extends FineTuneReinforcementHyperparametersComputeMultiplier {
   final FineTuneReinforcementHyperparametersComputeMultiplierAuto value;
-  const FineTuneReinforcementHyperparametersComputeMultiplierAutoModel(this.value);
-  @override Object? toJson() => value.toJson();
+  const FineTuneReinforcementHyperparametersComputeMultiplierAutoModel(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class FineTuneReinforcementHyperparametersComputeMultiplierDouble
-  extends FineTuneReinforcementHyperparametersComputeMultiplier {
+    extends FineTuneReinforcementHyperparametersComputeMultiplier {
   final double value;
   const FineTuneReinforcementHyperparametersComputeMultiplierDouble(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

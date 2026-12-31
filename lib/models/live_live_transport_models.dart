@@ -8,12 +8,15 @@ part of 'live_live_transport.dart';
 class LiveTransportAnswered implements SdkJsonModel {
   /// Required `string` value serialized in the `event_id` wire field.
   final String eventId;
+
   /// The canonical Live session ID.
   final String sessionId;
+
   /// Required enumerated value serialized in the `type` wire field.
   final LiveTransportAnsweredType type;
 
-  const LiveTransportAnswered({required this.eventId, required this.sessionId, required this.type});
+  const LiveTransportAnswered(
+      {required this.eventId, required this.sessionId, required this.type});
 
   LiveTransportAnswered Function({
     String eventId,
@@ -25,41 +28,62 @@ class LiveTransportAnswered implements SdkJsonModel {
     Object? eventId = sdkOmittedValue,
     Object? sessionId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => LiveTransportAnswered(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String,
-    sessionId: identical(sessionId, sdkOmittedValue) ? this.sessionId : sessionId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveTransportAnsweredType,
-  );
+  }) =>
+      LiveTransportAnswered(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String,
+        sessionId: identical(sessionId, sdkOmittedValue)
+            ? this.sessionId
+            : sessionId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveTransportAnsweredType,
+      );
 
-  factory LiveTransportAnswered.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveTransportAnswered(
-    eventId: sdkRequired<String>(json['event_id'] as String?, 'event_id'),
-    sessionId: sdkRequired<String>(json['session_id'] as String?, 'session_id'),
-    type: sdkRequired<LiveTransportAnsweredType>(
-      json['type'] != null ? LiveTransportAnsweredType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory LiveTransportAnswered.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveTransportAnswered(
+            eventId:
+                sdkRequired<String>(json['event_id'] as String?, 'event_id'),
+            sessionId: sdkRequired<String>(
+                json['session_id'] as String?, 'session_id'),
+            type: sdkRequired<LiveTransportAnsweredType>(
+              json['type'] != null
+                  ? LiveTransportAnsweredType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event_id': eventId,
-    'session_id': sessionId,
-    'type': type.toJson(),
-  };
+        'event_id': eventId,
+        'session_id': sessionId,
+        'type': type.toJson(),
+      };
 }
 
 /// Typed representation of the `LiveTransportCallError` API schema.
 class LiveTransportCallError implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final LiveTransportCallErrorType type;
+
   /// The call setup failure code.
   final String code;
+
   /// Required `string` value serialized in the `message` wire field.
   final String message;
+
   /// The parameter related to the error, if any. Empty when no parameter applies.
   final String? param;
 
-  const LiveTransportCallError({required this.type, required this.code, required this.message, this.param});
+  const LiveTransportCallError(
+      {required this.type,
+      required this.code,
+      required this.message,
+      this.param});
 
   LiveTransportCallError Function({
     LiveTransportCallErrorType type,
@@ -73,42 +97,56 @@ class LiveTransportCallError implements SdkJsonModel {
     Object? code = sdkOmittedValue,
     Object? message = sdkOmittedValue,
     Object? param = sdkOmittedValue,
-  }) => LiveTransportCallError(
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveTransportCallErrorType,
-    code: identical(code, sdkOmittedValue) ? this.code : code as String,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    param: identical(param, sdkOmittedValue) ? this.param : param as String?,
-  );
+  }) =>
+      LiveTransportCallError(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveTransportCallErrorType,
+        code: identical(code, sdkOmittedValue) ? this.code : code as String,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        param:
+            identical(param, sdkOmittedValue) ? this.param : param as String?,
+      );
 
-  factory LiveTransportCallError.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveTransportCallError(
-    type: sdkRequired<LiveTransportCallErrorType>(
-      json['type'] != null ? LiveTransportCallErrorType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    code: sdkRequired<String>(json['code'] as String?, 'code'),
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    param: json['param'] as String?,
-  ), json);
+  factory LiveTransportCallError.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveTransportCallError(
+            type: sdkRequired<LiveTransportCallErrorType>(
+              json['type'] != null
+                  ? LiveTransportCallErrorType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            code: sdkRequired<String>(json['code'] as String?, 'code'),
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+            param: json['param'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'code': code,
-    'message': message,
-    if (param case final value?) 'param': value,
-  };
+        'type': type.toJson(),
+        'code': code,
+        'message': message,
+        if (param case final value?) 'param': value,
+      };
 }
 
 /// A SIP DTMF keypress received from the caller. Delivered only to sideband observers.
 class LiveTransportDTMFReceived implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final LiveTransportDTMFReceivedType type;
+
   /// Required `string` value serialized in the `event_id` wire field.
   final String eventId;
+
   /// Required `string` value serialized in the `event` wire field.
   final String event;
 
-  const LiveTransportDTMFReceived({required this.type, required this.eventId, required this.event});
+  const LiveTransportDTMFReceived(
+      {required this.type, required this.eventId, required this.event});
 
   LiveTransportDTMFReceived Function({
     LiveTransportDTMFReceivedType type,
@@ -120,27 +158,39 @@ class LiveTransportDTMFReceived implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? eventId = sdkOmittedValue,
     Object? event = sdkOmittedValue,
-  }) => LiveTransportDTMFReceived(
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveTransportDTMFReceivedType,
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String,
-    event: identical(event, sdkOmittedValue) ? this.event : event as String,
-  );
+  }) =>
+      LiveTransportDTMFReceived(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveTransportDTMFReceivedType,
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String,
+        event: identical(event, sdkOmittedValue) ? this.event : event as String,
+      );
 
-  factory LiveTransportDTMFReceived.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveTransportDTMFReceived(
-    type: sdkRequired<LiveTransportDTMFReceivedType>(
-      json['type'] != null ? LiveTransportDTMFReceivedType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    eventId: sdkRequired<String>(json['event_id'] as String?, 'event_id'),
-    event: sdkRequired<String>(json['event'] as String?, 'event'),
-  ), json);
+  factory LiveTransportDTMFReceived.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveTransportDTMFReceived(
+            type: sdkRequired<LiveTransportDTMFReceivedType>(
+              json['type'] != null
+                  ? LiveTransportDTMFReceivedType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            eventId:
+                sdkRequired<String>(json['event_id'] as String?, 'event_id'),
+            event: sdkRequired<String>(json['event'] as String?, 'event'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'event_id': eventId,
-    'event': event,
-  };
+        'type': type.toJson(),
+        'event_id': eventId,
+        'event': event,
+      };
 }
 
 /// A SIP DTMF keypress successfully sent to the SIP trunk. Delivered only to sideband observers; this is not a client
@@ -148,14 +198,21 @@ class LiveTransportDTMFReceived implements SdkJsonModel {
 class LiveTransportDTMFSend implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final LiveTransportDTMFSendType type;
+
   /// Required `string` value serialized in the `event_id` wire field.
   final String eventId;
+
   /// Required `string` value serialized in the `event` wire field.
   final String event;
+
   /// The event_id of the client command, when supplied.
   final String? clientEventId;
 
-  const LiveTransportDTMFSend({required this.type, required this.eventId, required this.event, this.clientEventId});
+  const LiveTransportDTMFSend(
+      {required this.type,
+      required this.eventId,
+      required this.event,
+      this.clientEventId});
 
   LiveTransportDTMFSend Function({
     LiveTransportDTMFSendType type,
@@ -169,44 +226,64 @@ class LiveTransportDTMFSend implements SdkJsonModel {
     Object? eventId = sdkOmittedValue,
     Object? event = sdkOmittedValue,
     Object? clientEventId = sdkOmittedValue,
-  }) => LiveTransportDTMFSend(
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveTransportDTMFSendType,
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String,
-    event: identical(event, sdkOmittedValue) ? this.event : event as String,
-    clientEventId: identical(clientEventId, sdkOmittedValue) ? this.clientEventId : clientEventId as String?,
-  );
+  }) =>
+      LiveTransportDTMFSend(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveTransportDTMFSendType,
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String,
+        event: identical(event, sdkOmittedValue) ? this.event : event as String,
+        clientEventId: identical(clientEventId, sdkOmittedValue)
+            ? this.clientEventId
+            : clientEventId as String?,
+      );
 
-  factory LiveTransportDTMFSend.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveTransportDTMFSend(
-    type: sdkRequired<LiveTransportDTMFSendType>(
-      json['type'] != null ? LiveTransportDTMFSendType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    eventId: sdkRequired<String>(json['event_id'] as String?, 'event_id'),
-    event: sdkRequired<String>(json['event'] as String?, 'event'),
-    clientEventId: json['client_event_id'] as String?,
-  ), json);
+  factory LiveTransportDTMFSend.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveTransportDTMFSend(
+            type: sdkRequired<LiveTransportDTMFSendType>(
+              json['type'] != null
+                  ? LiveTransportDTMFSendType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            eventId:
+                sdkRequired<String>(json['event_id'] as String?, 'event_id'),
+            event: sdkRequired<String>(json['event'] as String?, 'event'),
+            clientEventId: json['client_event_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'event_id': eventId,
-    'event': event,
-    if (clientEventId case final value?) 'client_event_id': value,
-  };
+        'type': type.toJson(),
+        'event_id': eventId,
+        'event': event,
+        if (clientEventId case final value?) 'client_event_id': value,
+      };
 }
 
 /// An asynchronous outbound SIP setup failure. Delivered only to sideband observers.
 class LiveTransportFailed implements SdkJsonModel {
   /// Required `string` value serialized in the `event_id` wire field.
   final String eventId;
+
   /// The canonical Live session ID.
   final String sessionId;
+
   /// Required enumerated value serialized in the `type` wire field.
   final LiveTransportFailedType type;
+
   /// Required object value serialized in the `error` wire field.
   final LiveTransportCallError error;
 
-  const LiveTransportFailed({required this.eventId, required this.sessionId, required this.type, required this.error});
+  const LiveTransportFailed(
+      {required this.eventId,
+      required this.sessionId,
+      required this.type,
+      required this.error});
 
   LiveTransportFailed Function({
     String eventId,
@@ -220,45 +297,67 @@ class LiveTransportFailed implements SdkJsonModel {
     Object? sessionId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? error = sdkOmittedValue,
-  }) => LiveTransportFailed(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String,
-    sessionId: identical(sessionId, sdkOmittedValue) ? this.sessionId : sessionId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveTransportFailedType,
-    error: identical(error, sdkOmittedValue) ? this.error : error as LiveTransportCallError,
-  );
+  }) =>
+      LiveTransportFailed(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String,
+        sessionId: identical(sessionId, sdkOmittedValue)
+            ? this.sessionId
+            : sessionId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveTransportFailedType,
+        error: identical(error, sdkOmittedValue)
+            ? this.error
+            : error as LiveTransportCallError,
+      );
 
-  factory LiveTransportFailed.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveTransportFailed(
-    eventId: sdkRequired<String>(json['event_id'] as String?, 'event_id'),
-    sessionId: sdkRequired<String>(json['session_id'] as String?, 'session_id'),
-    type: sdkRequired<LiveTransportFailedType>(
-      json['type'] != null ? LiveTransportFailedType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    error: sdkRequired<LiveTransportCallError>(
-      json['error'] != null ? LiveTransportCallError.fromJson(json['error'] as Map<String, dynamic>) : null,
-      'error',
-    ),
-  ), json);
+  factory LiveTransportFailed.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveTransportFailed(
+            eventId:
+                sdkRequired<String>(json['event_id'] as String?, 'event_id'),
+            sessionId: sdkRequired<String>(
+                json['session_id'] as String?, 'session_id'),
+            type: sdkRequired<LiveTransportFailedType>(
+              json['type'] != null
+                  ? LiveTransportFailedType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            error: sdkRequired<LiveTransportCallError>(
+              json['error'] != null
+                  ? LiveTransportCallError.fromJson(
+                      json['error'] as Map<String, dynamic>)
+                  : null,
+              'error',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event_id': eventId,
-    'session_id': sessionId,
-    'type': type.toJson(),
-    'error': error.toJson(),
-  };
+        'event_id': eventId,
+        'session_id': sessionId,
+        'type': type.toJson(),
+        'error': error.toJson(),
+      };
 }
 
 /// The outbound SIP provider leg is ringing or providing early media. Delivered only to sideband observers.
 class LiveTransportRinging implements SdkJsonModel {
   /// Required `string` value serialized in the `event_id` wire field.
   final String eventId;
+
   /// The canonical Live session ID.
   final String sessionId;
+
   /// Required enumerated value serialized in the `type` wire field.
   final LiveTransportRingingType type;
 
-  const LiveTransportRinging({required this.eventId, required this.sessionId, required this.type});
+  const LiveTransportRinging(
+      {required this.eventId, required this.sessionId, required this.type});
 
   LiveTransportRinging Function({
     String eventId,
@@ -270,25 +369,39 @@ class LiveTransportRinging implements SdkJsonModel {
     Object? eventId = sdkOmittedValue,
     Object? sessionId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => LiveTransportRinging(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String,
-    sessionId: identical(sessionId, sdkOmittedValue) ? this.sessionId : sessionId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveTransportRingingType,
-  );
+  }) =>
+      LiveTransportRinging(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String,
+        sessionId: identical(sessionId, sdkOmittedValue)
+            ? this.sessionId
+            : sessionId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveTransportRingingType,
+      );
 
-  factory LiveTransportRinging.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LiveTransportRinging(
-    eventId: sdkRequired<String>(json['event_id'] as String?, 'event_id'),
-    sessionId: sdkRequired<String>(json['session_id'] as String?, 'session_id'),
-    type: sdkRequired<LiveTransportRingingType>(
-      json['type'] != null ? LiveTransportRingingType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory LiveTransportRinging.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveTransportRinging(
+            eventId:
+                sdkRequired<String>(json['event_id'] as String?, 'event_id'),
+            sessionId: sdkRequired<String>(
+                json['session_id'] as String?, 'session_id'),
+            type: sdkRequired<LiveTransportRingingType>(
+              json['type'] != null
+                  ? LiveTransportRingingType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event_id': eventId,
-    'session_id': sessionId,
-    'type': type.toJson(),
-  };
+        'event_id': eventId,
+        'session_id': sessionId,
+        'type': type.toJson(),
+      };
 }

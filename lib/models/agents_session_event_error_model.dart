@@ -10,323 +10,414 @@ sealed class SessionEvent extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = SessionEventError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return SessionEventErrorModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return SessionEventErrorModel(value);
+        }
       } catch (_) {}
       try {
         final value = SessionEventAgentSessionEnvironmentReady.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return SessionEventAgentEnvironmentReady(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return SessionEventAgentEnvironmentReady(value);
+        }
       } catch (_) {}
       try {
-        final value = SessionEventAgentSessionEnvironmentSuspended.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return SessionEventAgentEnvironmentSuspended(value); }
+        final value =
+            SessionEventAgentSessionEnvironmentSuspended.fromJson(json);
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return SessionEventAgentEnvironmentSuspended(value);
+        }
       } catch (_) {}
       try {
         final value = SessionEventAgentSessionEnvironmentExpired.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return SessionEventAgentEnvironmentExpired(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return SessionEventAgentEnvironmentExpired(value);
+        }
       } catch (_) {}
       try {
         final value = SessionEventAgentSessionEnvironmentReset.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return SessionEventAgentEnvironmentReset(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return SessionEventAgentEnvironmentReset(value);
+        }
       } catch (_) {}
       try {
-        final value = SessionEventAgentOutputCommandExecutionOutputDelta.fromJson(json);
+        final value =
+            SessionEventAgentOutputCommandExecutionOutputDelta.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
           return SessionEventAgentOutputCommandExecutionOutputDeltaModel(value);
         }
       } catch (_) {}
       try {
         final value = SessionEventAgentSessionCreated.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return SessionEventAgentCreated(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return SessionEventAgentCreated(value);
+        }
       } catch (_) {}
       try {
         final value = SessionEventAgentSessionTurnCreated.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return SessionEventAgentTurnCreated(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return SessionEventAgentTurnCreated(value);
+        }
       } catch (_) {}
       try {
         final value = SessionEventAgentSessionTurnInProgress.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return SessionEventAgentTurnInProgress(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return SessionEventAgentTurnInProgress(value);
+        }
       } catch (_) {}
       try {
         final value = SessionEventAgentSessionTurnCompleted.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return SessionEventAgentTurnCompleted(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return SessionEventAgentTurnCompleted(value);
+        }
       } catch (_) {}
       try {
         final value = SessionEventAgentSessionTurnFailed.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return SessionEventAgentTurnFailed(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return SessionEventAgentTurnFailed(value);
+        }
       } catch (_) {}
       try {
         final value = SessionEventAgentSessionTurnCancelled.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return SessionEventAgentTurnCancelled(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return SessionEventAgentTurnCancelled(value);
+        }
       } catch (_) {}
       try {
         final value = SessionEventAgentSessionTurnItemAdded.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return SessionEventAgentTurnItemAdded(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return SessionEventAgentTurnItemAdded(value);
+        }
       } catch (_) {}
       try {
         final value = SessionEventAgentSessionIdle.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return SessionEventAgentIdle(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return SessionEventAgentIdle(value);
+        }
       } catch (_) {}
       try {
         final value = SessionEventAgentSessionInProgress.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return SessionEventAgentInProgress(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return SessionEventAgentInProgress(value);
+        }
       } catch (_) {}
       try {
         final value = SessionEventAgentSessionRequiresAction.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return SessionEventAgentRequiresAction(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return SessionEventAgentRequiresAction(value);
+        }
       } catch (_) {}
       try {
         final value = SessionEventAgentSessionFailed.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return SessionEventAgentFailed(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return SessionEventAgentFailed(value);
+        }
       } catch (_) {}
       try {
         final value = SessionEventAgentSessionEnvironmentPending.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return SessionEventAgentEnvironmentPending(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return SessionEventAgentEnvironmentPending(value);
+        }
       } catch (_) {}
       try {
-        final value = SessionEventAgentSessionEnvironmentConnected.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return SessionEventAgentEnvironmentConnected(value); }
+        final value =
+            SessionEventAgentSessionEnvironmentConnected.fromJson(json);
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return SessionEventAgentEnvironmentConnected(value);
+        }
       } catch (_) {}
       try {
-        final value = SessionEventAgentSessionEnvironmentDisconnected.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return SessionEventAgentEnvironmentDisconnected(value); }
+        final value =
+            SessionEventAgentSessionEnvironmentDisconnected.fromJson(json);
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return SessionEventAgentEnvironmentDisconnected(value);
+        }
       } catch (_) {}
       try {
         final value = SessionEventAgentSessionEnvironmentFailed.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return SessionEventAgentEnvironmentFailed(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return SessionEventAgentEnvironmentFailed(value);
+        }
       } catch (_) {}
       try {
         final value = SessionEventAgentSessionSubagentCreated.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return SessionEventAgentSubagentCreated(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return SessionEventAgentSubagentCreated(value);
+        }
       } catch (_) {}
       try {
         final value = SessionEventAgentSessionSubagentActive.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return SessionEventAgentSubagentActive(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return SessionEventAgentSubagentActive(value);
+        }
       } catch (_) {}
       try {
         final value = SessionEventAgentSessionSubagentClosed.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return SessionEventAgentSubagentClosed(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return SessionEventAgentSubagentClosed(value);
+        }
       } catch (_) {}
       try {
         final value = SessionEventAgentSessionTurnItemDone.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return SessionEventAgentTurnItemDone(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return SessionEventAgentTurnItemDone(value);
+        }
       } catch (_) {}
       try {
-        final value = SessionEventAgentSessionTurnContentPartAdded.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return SessionEventAgentTurnContentPartAdded(value); }
+        final value =
+            SessionEventAgentSessionTurnContentPartAdded.fromJson(json);
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return SessionEventAgentTurnContentPartAdded(value);
+        }
       } catch (_) {}
       try {
-        final value = SessionEventAgentSessionTurnContentPartDone.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return SessionEventAgentTurnContentPartDone(value); }
+        final value =
+            SessionEventAgentSessionTurnContentPartDone.fromJson(json);
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return SessionEventAgentTurnContentPartDone(value);
+        }
       } catch (_) {}
       try {
-        final value = SessionEventAgentSessionTurnOutputTextDelta.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return SessionEventAgentTurnOutputTextDelta(value); }
+        final value =
+            SessionEventAgentSessionTurnOutputTextDelta.fromJson(json);
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return SessionEventAgentTurnOutputTextDelta(value);
+        }
       } catch (_) {}
       try {
         final value = SessionEventAgentSessionTurnOutputTextDone.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return SessionEventAgentTurnOutputTextDone(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return SessionEventAgentTurnOutputTextDone(value);
+        }
       } catch (_) {}
       try {
-        final value = SessionEventAgentSessionTurnReasoningSummaryPartAdded.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return SessionEventAgentTurnReasoningSummaryPartAdded(value); }
+        final value =
+            SessionEventAgentSessionTurnReasoningSummaryPartAdded.fromJson(
+                json);
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return SessionEventAgentTurnReasoningSummaryPartAdded(value);
+        }
       } catch (_) {}
       try {
-        final value = SessionEventAgentSessionTurnReasoningSummaryPartDone.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return SessionEventAgentTurnReasoningSummaryPartDone(value); }
+        final value =
+            SessionEventAgentSessionTurnReasoningSummaryPartDone.fromJson(json);
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return SessionEventAgentTurnReasoningSummaryPartDone(value);
+        }
       } catch (_) {}
       try {
-        final value = SessionEventAgentSessionTurnReasoningSummaryTextDelta.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return SessionEventAgentTurnReasoningSummaryTextDelta(value); }
+        final value =
+            SessionEventAgentSessionTurnReasoningSummaryTextDelta.fromJson(
+                json);
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return SessionEventAgentTurnReasoningSummaryTextDelta(value);
+        }
       } catch (_) {}
       try {
-        final value = SessionEventAgentSessionTurnReasoningSummaryTextDone.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return SessionEventAgentTurnReasoningSummaryTextDone(value); }
+        final value =
+            SessionEventAgentSessionTurnReasoningSummaryTextDone.fromJson(json);
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return SessionEventAgentTurnReasoningSummaryTextDone(value);
+        }
       } catch (_) {}
     }
-    try { return SessionEventErrorModel(SessionEventError.fromJson(json as Map<String, dynamic>)); } catch (_) {}
+    try {
+      return SessionEventErrorModel(
+          SessionEventError.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
     try {
       return SessionEventAgentEnvironmentReady(
-        SessionEventAgentSessionEnvironmentReady.fromJson(json as Map<String, dynamic>)
-      );
+          SessionEventAgentSessionEnvironmentReady.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return SessionEventAgentEnvironmentSuspended(
-        SessionEventAgentSessionEnvironmentSuspended.fromJson(json as Map<String, dynamic>)
-      );
+          SessionEventAgentSessionEnvironmentSuspended.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return SessionEventAgentEnvironmentExpired(
-        SessionEventAgentSessionEnvironmentExpired.fromJson(json as Map<String, dynamic>)
-      );
+          SessionEventAgentSessionEnvironmentExpired.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return SessionEventAgentEnvironmentReset(
-        SessionEventAgentSessionEnvironmentReset.fromJson(json as Map<String, dynamic>)
-      );
+          SessionEventAgentSessionEnvironmentReset.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return SessionEventAgentOutputCommandExecutionOutputDeltaModel(
-        SessionEventAgentOutputCommandExecutionOutputDelta.fromJson(json as Map<String, dynamic>)
-      );
+          SessionEventAgentOutputCommandExecutionOutputDelta.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return SessionEventAgentCreated(SessionEventAgentSessionCreated.fromJson(json as Map<String, dynamic>));
+      return SessionEventAgentCreated(SessionEventAgentSessionCreated.fromJson(
+          json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return SessionEventAgentTurnCreated(SessionEventAgentSessionTurnCreated.fromJson(json as Map<String, dynamic>));
+      return SessionEventAgentTurnCreated(
+          SessionEventAgentSessionTurnCreated.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return SessionEventAgentTurnInProgress(
-        SessionEventAgentSessionTurnInProgress.fromJson(json as Map<String, dynamic>)
-      );
+          SessionEventAgentSessionTurnInProgress.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return SessionEventAgentTurnCompleted(
-        SessionEventAgentSessionTurnCompleted.fromJson(json as Map<String, dynamic>)
-      );
+          SessionEventAgentSessionTurnCompleted.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return SessionEventAgentTurnFailed(SessionEventAgentSessionTurnFailed.fromJson(json as Map<String, dynamic>));
+      return SessionEventAgentTurnFailed(
+          SessionEventAgentSessionTurnFailed.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return SessionEventAgentTurnCancelled(
-        SessionEventAgentSessionTurnCancelled.fromJson(json as Map<String, dynamic>)
-      );
+          SessionEventAgentSessionTurnCancelled.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return SessionEventAgentTurnItemAdded(
-        SessionEventAgentSessionTurnItemAdded.fromJson(json as Map<String, dynamic>)
-      );
+          SessionEventAgentSessionTurnItemAdded.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return SessionEventAgentIdle(SessionEventAgentSessionIdle.fromJson(json as Map<String, dynamic>));
+      return SessionEventAgentIdle(
+          SessionEventAgentSessionIdle.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return SessionEventAgentInProgress(SessionEventAgentSessionInProgress.fromJson(json as Map<String, dynamic>));
+      return SessionEventAgentInProgress(
+          SessionEventAgentSessionInProgress.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return SessionEventAgentRequiresAction(
-        SessionEventAgentSessionRequiresAction.fromJson(json as Map<String, dynamic>)
-      );
+          SessionEventAgentSessionRequiresAction.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return SessionEventAgentFailed(SessionEventAgentSessionFailed.fromJson(json as Map<String, dynamic>));
+      return SessionEventAgentFailed(SessionEventAgentSessionFailed.fromJson(
+          json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return SessionEventAgentEnvironmentPending(
-        SessionEventAgentSessionEnvironmentPending.fromJson(json as Map<String, dynamic>)
-      );
+          SessionEventAgentSessionEnvironmentPending.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return SessionEventAgentEnvironmentConnected(
-        SessionEventAgentSessionEnvironmentConnected.fromJson(json as Map<String, dynamic>)
-      );
+          SessionEventAgentSessionEnvironmentConnected.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return SessionEventAgentEnvironmentDisconnected(
-        SessionEventAgentSessionEnvironmentDisconnected.fromJson(json as Map<String, dynamic>)
-      );
+          SessionEventAgentSessionEnvironmentDisconnected.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return SessionEventAgentEnvironmentFailed(
-        SessionEventAgentSessionEnvironmentFailed.fromJson(json as Map<String, dynamic>)
-      );
+          SessionEventAgentSessionEnvironmentFailed.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return SessionEventAgentSubagentCreated(
-        SessionEventAgentSessionSubagentCreated.fromJson(json as Map<String, dynamic>)
-      );
+          SessionEventAgentSessionSubagentCreated.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return SessionEventAgentSubagentActive(
-        SessionEventAgentSessionSubagentActive.fromJson(json as Map<String, dynamic>)
-      );
+          SessionEventAgentSessionSubagentActive.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return SessionEventAgentSubagentClosed(
-        SessionEventAgentSessionSubagentClosed.fromJson(json as Map<String, dynamic>)
-      );
+          SessionEventAgentSessionSubagentClosed.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return SessionEventAgentTurnItemDone(SessionEventAgentSessionTurnItemDone.fromJson(json as Map<String, dynamic>));
+      return SessionEventAgentTurnItemDone(
+          SessionEventAgentSessionTurnItemDone.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return SessionEventAgentTurnContentPartAdded(
-        SessionEventAgentSessionTurnContentPartAdded.fromJson(json as Map<String, dynamic>)
-      );
+          SessionEventAgentSessionTurnContentPartAdded.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return SessionEventAgentTurnContentPartDone(
-        SessionEventAgentSessionTurnContentPartDone.fromJson(json as Map<String, dynamic>)
-      );
+          SessionEventAgentSessionTurnContentPartDone.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return SessionEventAgentTurnOutputTextDelta(
-        SessionEventAgentSessionTurnOutputTextDelta.fromJson(json as Map<String, dynamic>)
-      );
+          SessionEventAgentSessionTurnOutputTextDelta.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return SessionEventAgentTurnOutputTextDone(
-        SessionEventAgentSessionTurnOutputTextDone.fromJson(json as Map<String, dynamic>)
-      );
+          SessionEventAgentSessionTurnOutputTextDone.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return SessionEventAgentTurnReasoningSummaryPartAdded(
-        SessionEventAgentSessionTurnReasoningSummaryPartAdded.fromJson(json as Map<String, dynamic>)
-      );
+          SessionEventAgentSessionTurnReasoningSummaryPartAdded.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return SessionEventAgentTurnReasoningSummaryPartDone(
-        SessionEventAgentSessionTurnReasoningSummaryPartDone.fromJson(json as Map<String, dynamic>)
-      );
+          SessionEventAgentSessionTurnReasoningSummaryPartDone.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return SessionEventAgentTurnReasoningSummaryTextDelta(
-        SessionEventAgentSessionTurnReasoningSummaryTextDelta.fromJson(json as Map<String, dynamic>)
-      );
+          SessionEventAgentSessionTurnReasoningSummaryTextDelta.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return SessionEventAgentTurnReasoningSummaryTextDone(
-        SessionEventAgentSessionTurnReasoningSummaryTextDone.fromJson(json as Map<String, dynamic>)
-      );
+          SessionEventAgentSessionTurnReasoningSummaryTextDone.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "agent.session.turn.reasoning_summary_text.done",
-        "error",
-        "agent.session.environment.ready",
-        "agent.session.environment.suspended",
-        "agent.session.environment.expired",
-        "agent.session.environment.reset",
-        "agent.output.command_execution_output.delta",
-        "agent.session.created",
-        "agent.session.turn.created",
-        "agent.session.turn.in_progress",
-        "agent.session.turn.completed",
-        "agent.session.turn.failed",
-        "agent.session.turn.cancelled",
-        "agent.session.turn.item.added",
-        "agent.session.idle",
-        "agent.session.in_progress",
-        "agent.session.requires_action",
-        "agent.session.failed",
-        "agent.session.environment.pending",
-        "agent.session.environment.connected",
-        "agent.session.environment.disconnected",
-        "agent.session.environment.failed",
-        "agent.session.subagent.created",
-        "agent.session.subagent.active",
-        "agent.session.subagent.closed",
-        "agent.session.turn.item.done",
-        "agent.session.turn.content_part.added",
-        "agent.session.turn.content_part.done",
-        "agent.session.turn.output_text.delta",
-        "agent.session.turn.output_text.done",
-        "agent.session.turn.reasoning_summary_part.added",
-        "agent.session.turn.reasoning_summary_part.done",
-        "agent.session.turn.reasoning_summary_text.delta",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "agent.session.turn.reasoning_summary_text.done",
+          "error",
+          "agent.session.environment.ready",
+          "agent.session.environment.suspended",
+          "agent.session.environment.expired",
+          "agent.session.environment.reset",
+          "agent.output.command_execution_output.delta",
+          "agent.session.created",
+          "agent.session.turn.created",
+          "agent.session.turn.in_progress",
+          "agent.session.turn.completed",
+          "agent.session.turn.failed",
+          "agent.session.turn.cancelled",
+          "agent.session.turn.item.added",
+          "agent.session.idle",
+          "agent.session.in_progress",
+          "agent.session.requires_action",
+          "agent.session.failed",
+          "agent.session.environment.pending",
+          "agent.session.environment.connected",
+          "agent.session.environment.disconnected",
+          "agent.session.environment.failed",
+          "agent.session.subagent.created",
+          "agent.session.subagent.active",
+          "agent.session.subagent.closed",
+          "agent.session.turn.item.done",
+          "agent.session.turn.content_part.added",
+          "agent.session.turn.content_part.done",
+          "agent.session.turn.output_text.delta",
+          "agent.session.turn.output_text.done",
+          "agent.session.turn.reasoning_summary_part.added",
+          "agent.session.turn.reasoning_summary_part.done",
+          "agent.session.turn.reasoning_summary_text.delta",
+        }.contains(json["type"])) {
       return UnknownSessionEvent(json);
     }
     throw FormatException("No variant matched for SessionEvent");
@@ -336,191 +427,226 @@ sealed class SessionEvent extends SdkUnion {
 final class SessionEventErrorModel extends SessionEvent {
   final SessionEventError value;
   const SessionEventErrorModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class SessionEventAgentEnvironmentReady extends SessionEvent {
   final SessionEventAgentSessionEnvironmentReady value;
   const SessionEventAgentEnvironmentReady(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class SessionEventAgentEnvironmentSuspended extends SessionEvent {
   final SessionEventAgentSessionEnvironmentSuspended value;
   const SessionEventAgentEnvironmentSuspended(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class SessionEventAgentEnvironmentExpired extends SessionEvent {
   final SessionEventAgentSessionEnvironmentExpired value;
   const SessionEventAgentEnvironmentExpired(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class SessionEventAgentEnvironmentReset extends SessionEvent {
   final SessionEventAgentSessionEnvironmentReset value;
   const SessionEventAgentEnvironmentReset(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class SessionEventAgentOutputCommandExecutionOutputDeltaModel extends SessionEvent {
+final class SessionEventAgentOutputCommandExecutionOutputDeltaModel
+    extends SessionEvent {
   final SessionEventAgentOutputCommandExecutionOutputDelta value;
   const SessionEventAgentOutputCommandExecutionOutputDeltaModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class SessionEventAgentCreated extends SessionEvent {
   final SessionEventAgentSessionCreated value;
   const SessionEventAgentCreated(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class SessionEventAgentTurnCreated extends SessionEvent {
   final SessionEventAgentSessionTurnCreated value;
   const SessionEventAgentTurnCreated(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class SessionEventAgentTurnInProgress extends SessionEvent {
   final SessionEventAgentSessionTurnInProgress value;
   const SessionEventAgentTurnInProgress(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class SessionEventAgentTurnCompleted extends SessionEvent {
   final SessionEventAgentSessionTurnCompleted value;
   const SessionEventAgentTurnCompleted(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class SessionEventAgentTurnFailed extends SessionEvent {
   final SessionEventAgentSessionTurnFailed value;
   const SessionEventAgentTurnFailed(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class SessionEventAgentTurnCancelled extends SessionEvent {
   final SessionEventAgentSessionTurnCancelled value;
   const SessionEventAgentTurnCancelled(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class SessionEventAgentTurnItemAdded extends SessionEvent {
   final SessionEventAgentSessionTurnItemAdded value;
   const SessionEventAgentTurnItemAdded(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class SessionEventAgentIdle extends SessionEvent {
   final SessionEventAgentSessionIdle value;
   const SessionEventAgentIdle(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class SessionEventAgentInProgress extends SessionEvent {
   final SessionEventAgentSessionInProgress value;
   const SessionEventAgentInProgress(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class SessionEventAgentRequiresAction extends SessionEvent {
   final SessionEventAgentSessionRequiresAction value;
   const SessionEventAgentRequiresAction(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class SessionEventAgentFailed extends SessionEvent {
   final SessionEventAgentSessionFailed value;
   const SessionEventAgentFailed(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class SessionEventAgentEnvironmentPending extends SessionEvent {
   final SessionEventAgentSessionEnvironmentPending value;
   const SessionEventAgentEnvironmentPending(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class SessionEventAgentEnvironmentConnected extends SessionEvent {
   final SessionEventAgentSessionEnvironmentConnected value;
   const SessionEventAgentEnvironmentConnected(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class SessionEventAgentEnvironmentDisconnected extends SessionEvent {
   final SessionEventAgentSessionEnvironmentDisconnected value;
   const SessionEventAgentEnvironmentDisconnected(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class SessionEventAgentEnvironmentFailed extends SessionEvent {
   final SessionEventAgentSessionEnvironmentFailed value;
   const SessionEventAgentEnvironmentFailed(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class SessionEventAgentSubagentCreated extends SessionEvent {
   final SessionEventAgentSessionSubagentCreated value;
   const SessionEventAgentSubagentCreated(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class SessionEventAgentSubagentActive extends SessionEvent {
   final SessionEventAgentSessionSubagentActive value;
   const SessionEventAgentSubagentActive(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class SessionEventAgentSubagentClosed extends SessionEvent {
   final SessionEventAgentSessionSubagentClosed value;
   const SessionEventAgentSubagentClosed(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class SessionEventAgentTurnItemDone extends SessionEvent {
   final SessionEventAgentSessionTurnItemDone value;
   const SessionEventAgentTurnItemDone(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class SessionEventAgentTurnContentPartAdded extends SessionEvent {
   final SessionEventAgentSessionTurnContentPartAdded value;
   const SessionEventAgentTurnContentPartAdded(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class SessionEventAgentTurnContentPartDone extends SessionEvent {
   final SessionEventAgentSessionTurnContentPartDone value;
   const SessionEventAgentTurnContentPartDone(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class SessionEventAgentTurnOutputTextDelta extends SessionEvent {
   final SessionEventAgentSessionTurnOutputTextDelta value;
   const SessionEventAgentTurnOutputTextDelta(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class SessionEventAgentTurnOutputTextDone extends SessionEvent {
   final SessionEventAgentSessionTurnOutputTextDone value;
   const SessionEventAgentTurnOutputTextDone(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class SessionEventAgentTurnReasoningSummaryPartAdded extends SessionEvent {
+final class SessionEventAgentTurnReasoningSummaryPartAdded
+    extends SessionEvent {
   final SessionEventAgentSessionTurnReasoningSummaryPartAdded value;
   const SessionEventAgentTurnReasoningSummaryPartAdded(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class SessionEventAgentTurnReasoningSummaryPartDone extends SessionEvent {
   final SessionEventAgentSessionTurnReasoningSummaryPartDone value;
   const SessionEventAgentTurnReasoningSummaryPartDone(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class SessionEventAgentTurnReasoningSummaryTextDelta extends SessionEvent {
+final class SessionEventAgentTurnReasoningSummaryTextDelta
+    extends SessionEvent {
   final SessionEventAgentSessionTurnReasoningSummaryTextDelta value;
   const SessionEventAgentTurnReasoningSummaryTextDelta(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

@@ -8,32 +8,41 @@ part of 'evals_create.dart';
 class CreateEvalItemSimpleInputMessage implements SdkJsonModel {
   /// The role of the message (e.g. "system", "assistant", "user").
   final String role;
+
   /// The content of the message.
   final String content;
 
-  const CreateEvalItemSimpleInputMessage({required this.role, required this.content});
+  const CreateEvalItemSimpleInputMessage(
+      {required this.role, required this.content});
 
-  CreateEvalItemSimpleInputMessage Function({String role, String content}) get copyWith => _copyWith;
+  CreateEvalItemSimpleInputMessage Function({String role, String content})
+      get copyWith => _copyWith;
 
   CreateEvalItemSimpleInputMessage _copyWith({
     Object? role = sdkOmittedValue,
     Object? content = sdkOmittedValue,
-  }) => CreateEvalItemSimpleInputMessage(
-    role: identical(role, sdkOmittedValue) ? this.role : role as String,
-    content: identical(content, sdkOmittedValue) ? this.content : content as String,
-  );
+  }) =>
+      CreateEvalItemSimpleInputMessage(
+        role: identical(role, sdkOmittedValue) ? this.role : role as String,
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as String,
+      );
 
-  factory CreateEvalItemSimpleInputMessage.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateEvalItemSimpleInputMessage(
-    role: sdkRequired<String>(json['role'] as String?, 'role'),
-    content: sdkRequired<String>(json['content'] as String?, 'content'),
-  ), json);
+  factory CreateEvalItemSimpleInputMessage.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateEvalItemSimpleInputMessage(
+            role: sdkRequired<String>(json['role'] as String?, 'role'),
+            content: sdkRequired<String>(json['content'] as String?, 'content'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'role': role,
-    'content': content,
-  };
+        'role': role,
+        'content': content,
+      };
 }
 
 sealed class CreateEvalItem extends SdkUnion {
@@ -42,19 +51,26 @@ sealed class CreateEvalItem extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = CreateEvalItemSimpleInputMessage.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return CreateEvalItemSimpleInputMessageModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return CreateEvalItemSimpleInputMessageModel(value);
+        }
       } catch (_) {}
       try {
         final value = EvalItem.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return CreateEvalItemEvalItem(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return CreateEvalItemEvalItem(value);
+        }
       } catch (_) {}
     }
     try {
       return CreateEvalItemSimpleInputMessageModel(
-        CreateEvalItemSimpleInputMessage.fromJson(json as Map<String, dynamic>)
-      );
+          CreateEvalItemSimpleInputMessage.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    try { return CreateEvalItemEvalItem(EvalItem.fromJson(json as Map<String, dynamic>)); } catch (_) {}
+    try {
+      return CreateEvalItemEvalItem(
+          EvalItem.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
     throw FormatException("No variant matched for CreateEvalItem");
   }
 }
@@ -62,11 +78,13 @@ sealed class CreateEvalItem extends SdkUnion {
 final class CreateEvalItemSimpleInputMessageModel extends CreateEvalItem {
   final CreateEvalItemSimpleInputMessage value;
   const CreateEvalItemSimpleInputMessageModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class CreateEvalItemEvalItem extends CreateEvalItem {
   final EvalItem value;
   const CreateEvalItemEvalItem(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

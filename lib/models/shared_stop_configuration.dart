@@ -7,8 +7,12 @@ part of 'shared.dart';
 sealed class StopConfiguration extends SdkUnion {
   const StopConfiguration();
   factory StopConfiguration.fromJson(Object? json) {
-    if (json is String) { return StopConfigurationString(json); }
-    if (json is List) { return StopConfigurationList(json.map((item) => item as String).toList()); }
+    if (json is String) {
+      return StopConfigurationString(json);
+    }
+    if (json is List) {
+      return StopConfigurationList(json.map((item) => item as String).toList());
+    }
     throw FormatException("No variant matched for StopConfiguration");
   }
 }
@@ -16,11 +20,13 @@ sealed class StopConfiguration extends SdkUnion {
 final class StopConfigurationString extends StopConfiguration {
   final String value;
   const StopConfigurationString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class StopConfigurationList extends StopConfiguration {
   final List<String> value;
   const StopConfigurationList(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

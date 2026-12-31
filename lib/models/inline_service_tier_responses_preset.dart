@@ -23,12 +23,12 @@ part of 'inline.dart';
 ///   processing mode actually used to serve the request. This response value may be different from the value set in the
 ///   parameter.
 final class ServiceTierResponsesPreset {
-
   final String value;
 
   const ServiceTierResponsesPreset._(this.value);
 
-  factory ServiceTierResponsesPreset.fromJson(String value) => ServiceTierResponsesPreset._(value);
+  factory ServiceTierResponsesPreset.fromJson(String value) =>
+      ServiceTierResponsesPreset._(value);
 
   static const auto = ServiceTierResponsesPreset._('auto');
   static const default_ = ServiceTierResponsesPreset._('default');
@@ -40,70 +40,87 @@ final class ServiceTierResponsesPreset {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ServiceTierResponsesPreset && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ServiceTierResponsesPreset && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The object type, which is always `list`.
 final class SessionArtifactListResourceObject {
-
   final String value;
 
   const SessionArtifactListResourceObject._(this.value);
 
-  factory SessionArtifactListResourceObject.fromJson(String value) => SessionArtifactListResourceObject._(value);
+  factory SessionArtifactListResourceObject.fromJson(String value) =>
+      SessionArtifactListResourceObject._(value);
 
   static const list = SessionArtifactListResourceObject._('list');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SessionArtifactListResourceObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SessionArtifactListResourceObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The object type. Always `agent.session.artifact`.
 final class SessionArtifactResourceObject {
-
   final String value;
 
   const SessionArtifactResourceObject._(this.value);
 
-  factory SessionArtifactResourceObject.fromJson(String value) => SessionArtifactResourceObject._(value);
+  factory SessionArtifactResourceObject.fromJson(String value) =>
+      SessionArtifactResourceObject._(value);
 
-  static const agentSessionArtifact = SessionArtifactResourceObject._('agent.session.artifact');
+  static const agentSessionArtifact =
+      SessionArtifactResourceObject._('agent.session.artifact');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SessionArtifactResourceObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SessionArtifactResourceObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the object. Always `agent.output.command_execution_output.delta`.
 enum SessionEventAgentOutputCommandExecutionOutputDeltaType {
   agentOutputCommandExecutionOutputDelta;
 
-  static SessionEventAgentOutputCommandExecutionOutputDeltaType fromJson(String value) {
+  static SessionEventAgentOutputCommandExecutionOutputDeltaType fromJson(
+      String value) {
     switch (value) {
-      case 'agent.output.command_execution_output.delta': return SessionEventAgentOutputCommandExecutionOutputDeltaType.agentOutputCommandExecutionOutputDelta;
-      default: throw ArgumentError('Unknown SessionEventAgentOutputCommandExecutionOutputDeltaType: $value');
+      case 'agent.output.command_execution_output.delta':
+        return SessionEventAgentOutputCommandExecutionOutputDeltaType
+            .agentOutputCommandExecutionOutputDelta;
+      default:
+        throw ArgumentError(
+            'Unknown SessionEventAgentOutputCommandExecutionOutputDeltaType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case SessionEventAgentOutputCommandExecutionOutputDeltaType.agentOutputCommandExecutionOutputDelta: return 'agent.output.command_execution_output.delta';
+      case SessionEventAgentOutputCommandExecutionOutputDeltaType
+            .agentOutputCommandExecutionOutputDelta:
+        return 'agent.output.command_execution_output.delta';
     }
   }
 
@@ -117,14 +134,18 @@ enum SessionEventAgentSessionCreatedType {
 
   static SessionEventAgentSessionCreatedType fromJson(String value) {
     switch (value) {
-      case 'agent.session.created': return SessionEventAgentSessionCreatedType.agentSessionCreated;
-      default: throw ArgumentError('Unknown SessionEventAgentSessionCreatedType: $value');
+      case 'agent.session.created':
+        return SessionEventAgentSessionCreatedType.agentSessionCreated;
+      default:
+        throw ArgumentError(
+            'Unknown SessionEventAgentSessionCreatedType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case SessionEventAgentSessionCreatedType.agentSessionCreated: return 'agent.session.created';
+      case SessionEventAgentSessionCreatedType.agentSessionCreated:
+        return 'agent.session.created';
     }
   }
 
@@ -136,16 +157,23 @@ enum SessionEventAgentSessionCreatedType {
 enum SessionEventAgentSessionEnvironmentConnectedType {
   agentSessionEnvironmentConnected;
 
-  static SessionEventAgentSessionEnvironmentConnectedType fromJson(String value) {
+  static SessionEventAgentSessionEnvironmentConnectedType fromJson(
+      String value) {
     switch (value) {
-      case 'agent.session.environment.connected': return SessionEventAgentSessionEnvironmentConnectedType.agentSessionEnvironmentConnected;
-      default: throw ArgumentError('Unknown SessionEventAgentSessionEnvironmentConnectedType: $value');
+      case 'agent.session.environment.connected':
+        return SessionEventAgentSessionEnvironmentConnectedType
+            .agentSessionEnvironmentConnected;
+      default:
+        throw ArgumentError(
+            'Unknown SessionEventAgentSessionEnvironmentConnectedType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case SessionEventAgentSessionEnvironmentConnectedType.agentSessionEnvironmentConnected: return 'agent.session.environment.connected';
+      case SessionEventAgentSessionEnvironmentConnectedType
+            .agentSessionEnvironmentConnected:
+        return 'agent.session.environment.connected';
     }
   }
 
@@ -157,16 +185,23 @@ enum SessionEventAgentSessionEnvironmentConnectedType {
 enum SessionEventAgentSessionEnvironmentDisconnectedType {
   agentSessionEnvironmentDisconnected;
 
-  static SessionEventAgentSessionEnvironmentDisconnectedType fromJson(String value) {
+  static SessionEventAgentSessionEnvironmentDisconnectedType fromJson(
+      String value) {
     switch (value) {
-      case 'agent.session.environment.disconnected': return SessionEventAgentSessionEnvironmentDisconnectedType.agentSessionEnvironmentDisconnected;
-      default: throw ArgumentError('Unknown SessionEventAgentSessionEnvironmentDisconnectedType: $value');
+      case 'agent.session.environment.disconnected':
+        return SessionEventAgentSessionEnvironmentDisconnectedType
+            .agentSessionEnvironmentDisconnected;
+      default:
+        throw ArgumentError(
+            'Unknown SessionEventAgentSessionEnvironmentDisconnectedType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case SessionEventAgentSessionEnvironmentDisconnectedType.agentSessionEnvironmentDisconnected: return 'agent.session.environment.disconnected';
+      case SessionEventAgentSessionEnvironmentDisconnectedType
+            .agentSessionEnvironmentDisconnected:
+        return 'agent.session.environment.disconnected';
     }
   }
 
@@ -180,14 +215,20 @@ enum SessionEventAgentSessionEnvironmentExpiredType {
 
   static SessionEventAgentSessionEnvironmentExpiredType fromJson(String value) {
     switch (value) {
-      case 'agent.session.environment.expired': return SessionEventAgentSessionEnvironmentExpiredType.agentSessionEnvironmentExpired;
-      default: throw ArgumentError('Unknown SessionEventAgentSessionEnvironmentExpiredType: $value');
+      case 'agent.session.environment.expired':
+        return SessionEventAgentSessionEnvironmentExpiredType
+            .agentSessionEnvironmentExpired;
+      default:
+        throw ArgumentError(
+            'Unknown SessionEventAgentSessionEnvironmentExpiredType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case SessionEventAgentSessionEnvironmentExpiredType.agentSessionEnvironmentExpired: return 'agent.session.environment.expired';
+      case SessionEventAgentSessionEnvironmentExpiredType
+            .agentSessionEnvironmentExpired:
+        return 'agent.session.environment.expired';
     }
   }
 
@@ -201,14 +242,20 @@ enum SessionEventAgentSessionEnvironmentFailedType {
 
   static SessionEventAgentSessionEnvironmentFailedType fromJson(String value) {
     switch (value) {
-      case 'agent.session.environment.failed': return SessionEventAgentSessionEnvironmentFailedType.agentSessionEnvironmentFailed;
-      default: throw ArgumentError('Unknown SessionEventAgentSessionEnvironmentFailedType: $value');
+      case 'agent.session.environment.failed':
+        return SessionEventAgentSessionEnvironmentFailedType
+            .agentSessionEnvironmentFailed;
+      default:
+        throw ArgumentError(
+            'Unknown SessionEventAgentSessionEnvironmentFailedType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case SessionEventAgentSessionEnvironmentFailedType.agentSessionEnvironmentFailed: return 'agent.session.environment.failed';
+      case SessionEventAgentSessionEnvironmentFailedType
+            .agentSessionEnvironmentFailed:
+        return 'agent.session.environment.failed';
     }
   }
 
@@ -222,14 +269,20 @@ enum SessionEventAgentSessionEnvironmentPendingType {
 
   static SessionEventAgentSessionEnvironmentPendingType fromJson(String value) {
     switch (value) {
-      case 'agent.session.environment.pending': return SessionEventAgentSessionEnvironmentPendingType.agentSessionEnvironmentPending;
-      default: throw ArgumentError('Unknown SessionEventAgentSessionEnvironmentPendingType: $value');
+      case 'agent.session.environment.pending':
+        return SessionEventAgentSessionEnvironmentPendingType
+            .agentSessionEnvironmentPending;
+      default:
+        throw ArgumentError(
+            'Unknown SessionEventAgentSessionEnvironmentPendingType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case SessionEventAgentSessionEnvironmentPendingType.agentSessionEnvironmentPending: return 'agent.session.environment.pending';
+      case SessionEventAgentSessionEnvironmentPendingType
+            .agentSessionEnvironmentPending:
+        return 'agent.session.environment.pending';
     }
   }
 
@@ -243,14 +296,20 @@ enum SessionEventAgentSessionEnvironmentReadyType {
 
   static SessionEventAgentSessionEnvironmentReadyType fromJson(String value) {
     switch (value) {
-      case 'agent.session.environment.ready': return SessionEventAgentSessionEnvironmentReadyType.agentSessionEnvironmentReady;
-      default: throw ArgumentError('Unknown SessionEventAgentSessionEnvironmentReadyType: $value');
+      case 'agent.session.environment.ready':
+        return SessionEventAgentSessionEnvironmentReadyType
+            .agentSessionEnvironmentReady;
+      default:
+        throw ArgumentError(
+            'Unknown SessionEventAgentSessionEnvironmentReadyType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case SessionEventAgentSessionEnvironmentReadyType.agentSessionEnvironmentReady: return 'agent.session.environment.ready';
+      case SessionEventAgentSessionEnvironmentReadyType
+            .agentSessionEnvironmentReady:
+        return 'agent.session.environment.ready';
     }
   }
 
@@ -264,14 +323,20 @@ enum SessionEventAgentSessionEnvironmentResetType {
 
   static SessionEventAgentSessionEnvironmentResetType fromJson(String value) {
     switch (value) {
-      case 'agent.session.environment.reset': return SessionEventAgentSessionEnvironmentResetType.agentSessionEnvironmentReset;
-      default: throw ArgumentError('Unknown SessionEventAgentSessionEnvironmentResetType: $value');
+      case 'agent.session.environment.reset':
+        return SessionEventAgentSessionEnvironmentResetType
+            .agentSessionEnvironmentReset;
+      default:
+        throw ArgumentError(
+            'Unknown SessionEventAgentSessionEnvironmentResetType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case SessionEventAgentSessionEnvironmentResetType.agentSessionEnvironmentReset: return 'agent.session.environment.reset';
+      case SessionEventAgentSessionEnvironmentResetType
+            .agentSessionEnvironmentReset:
+        return 'agent.session.environment.reset';
     }
   }
 
@@ -283,16 +348,23 @@ enum SessionEventAgentSessionEnvironmentResetType {
 enum SessionEventAgentSessionEnvironmentSuspendedType {
   agentSessionEnvironmentSuspended;
 
-  static SessionEventAgentSessionEnvironmentSuspendedType fromJson(String value) {
+  static SessionEventAgentSessionEnvironmentSuspendedType fromJson(
+      String value) {
     switch (value) {
-      case 'agent.session.environment.suspended': return SessionEventAgentSessionEnvironmentSuspendedType.agentSessionEnvironmentSuspended;
-      default: throw ArgumentError('Unknown SessionEventAgentSessionEnvironmentSuspendedType: $value');
+      case 'agent.session.environment.suspended':
+        return SessionEventAgentSessionEnvironmentSuspendedType
+            .agentSessionEnvironmentSuspended;
+      default:
+        throw ArgumentError(
+            'Unknown SessionEventAgentSessionEnvironmentSuspendedType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case SessionEventAgentSessionEnvironmentSuspendedType.agentSessionEnvironmentSuspended: return 'agent.session.environment.suspended';
+      case SessionEventAgentSessionEnvironmentSuspendedType
+            .agentSessionEnvironmentSuspended:
+        return 'agent.session.environment.suspended';
     }
   }
 

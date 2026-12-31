@@ -8,18 +8,25 @@ part of 'agents_session_event.dart';
 class SessionEventAgentSessionTurnContentPartDone implements SdkJsonModel {
   /// The type of the object. Always `agent.session.turn.content_part.done`.
   final SessionEventAgentSessionTurnContentPartDoneType type;
+
   /// The unique ID of the event.
   final String eventId;
+
   /// The ID of the session associated with the event.
   final String sessionId;
+
   /// The ID of the turn associated with the event, when applicable.
   final String? turnId;
+
   /// The ID of the message item.
   final String itemId;
+
   /// The index of the item in the turn output.
   final int outputIndex;
+
   /// The index of the content part in the message.
   final int contentIndex;
+
   /// The completed content part.
   final OutputTextResource part;
 
@@ -54,41 +61,72 @@ class SessionEventAgentSessionTurnContentPartDone implements SdkJsonModel {
     Object? outputIndex = sdkOmittedValue,
     Object? contentIndex = sdkOmittedValue,
     Object? part = sdkOmittedValue,
-  }) => SessionEventAgentSessionTurnContentPartDone(
-    type: identical(type, sdkOmittedValue) ? this.type : type as SessionEventAgentSessionTurnContentPartDoneType,
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String,
-    sessionId: identical(sessionId, sdkOmittedValue) ? this.sessionId : sessionId as String,
-    turnId: identical(turnId, sdkOmittedValue) ? this.turnId : turnId as String?,
-    itemId: identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
-    outputIndex: identical(outputIndex, sdkOmittedValue) ? this.outputIndex : outputIndex as int,
-    contentIndex: identical(contentIndex, sdkOmittedValue) ? this.contentIndex : contentIndex as int,
-    part: identical(part, sdkOmittedValue) ? this.part : part as OutputTextResource,
-  );
+  }) =>
+      SessionEventAgentSessionTurnContentPartDone(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as SessionEventAgentSessionTurnContentPartDoneType,
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String,
+        sessionId: identical(sessionId, sdkOmittedValue)
+            ? this.sessionId
+            : sessionId as String,
+        turnId: identical(turnId, sdkOmittedValue)
+            ? this.turnId
+            : turnId as String?,
+        itemId:
+            identical(itemId, sdkOmittedValue) ? this.itemId : itemId as String,
+        outputIndex: identical(outputIndex, sdkOmittedValue)
+            ? this.outputIndex
+            : outputIndex as int,
+        contentIndex: identical(contentIndex, sdkOmittedValue)
+            ? this.contentIndex
+            : contentIndex as int,
+        part: identical(part, sdkOmittedValue)
+            ? this.part
+            : part as OutputTextResource,
+      );
 
-  factory SessionEventAgentSessionTurnContentPartDone.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SessionEventAgentSessionTurnContentPartDone(
-    type: sdkRequired<SessionEventAgentSessionTurnContentPartDoneType>(
-      json['type'] != null ? SessionEventAgentSessionTurnContentPartDoneType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    eventId: sdkRequired<String>(json['event_id'] as String?, 'event_id'),
-    sessionId: sdkRequired<String>(json['session_id'] as String?, 'session_id'),
-    turnId: json['turn_id'] as String?,
-    itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
-    outputIndex: sdkRequired<int>((json['output_index'] as num?)?.toInt(), 'output_index'),
-    contentIndex: sdkRequired<int>((json['content_index'] as num?)?.toInt(), 'content_index'),
-    part: sdkRequired<OutputTextResource>(json['part'] != null ? OutputTextResource.fromJson(json['part'] as Map<String, dynamic>) : null, 'part'),
-  ), json);
+  factory SessionEventAgentSessionTurnContentPartDone.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SessionEventAgentSessionTurnContentPartDone(
+            type: sdkRequired<SessionEventAgentSessionTurnContentPartDoneType>(
+              json['type'] != null
+                  ? SessionEventAgentSessionTurnContentPartDoneType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            eventId:
+                sdkRequired<String>(json['event_id'] as String?, 'event_id'),
+            sessionId: sdkRequired<String>(
+                json['session_id'] as String?, 'session_id'),
+            turnId: json['turn_id'] as String?,
+            itemId: sdkRequired<String>(json['item_id'] as String?, 'item_id'),
+            outputIndex: sdkRequired<int>(
+                (json['output_index'] as num?)?.toInt(), 'output_index'),
+            contentIndex: sdkRequired<int>(
+                (json['content_index'] as num?)?.toInt(), 'content_index'),
+            part: sdkRequired<OutputTextResource>(
+                json['part'] != null
+                    ? OutputTextResource.fromJson(
+                        json['part'] as Map<String, dynamic>)
+                    : null,
+                'part'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'event_id': eventId,
-    'session_id': sessionId,
-    'turn_id': turnId,
-    'item_id': itemId,
-    'output_index': outputIndex,
-    'content_index': contentIndex,
-    'part': part.toJson(),
-  };
+        'type': type.toJson(),
+        'event_id': eventId,
+        'session_id': sessionId,
+        'turn_id': turnId,
+        'item_id': itemId,
+        'output_index': outputIndex,
+        'content_index': contentIndex,
+        'part': part.toJson(),
+      };
 }

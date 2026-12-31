@@ -8,32 +8,43 @@ part of 'decisions_decision.dart';
 class DecisionInputOutputText implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final DecisionInputOutputTextType type;
+
   /// Required `string` value serialized in the `text` wire field.
   final String text;
 
   const DecisionInputOutputText({required this.type, required this.text});
 
-  DecisionInputOutputText Function({DecisionInputOutputTextType type, String text}) get copyWith => _copyWith;
+  DecisionInputOutputText Function(
+      {DecisionInputOutputTextType type,
+      String text}) get copyWith => _copyWith;
 
   DecisionInputOutputText _copyWith({
     Object? type = sdkOmittedValue,
     Object? text = sdkOmittedValue,
-  }) => DecisionInputOutputText(
-    type: identical(type, sdkOmittedValue) ? this.type : type as DecisionInputOutputTextType,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String,
-  );
+  }) =>
+      DecisionInputOutputText(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as DecisionInputOutputTextType,
+        text: identical(text, sdkOmittedValue) ? this.text : text as String,
+      );
 
-  factory DecisionInputOutputText.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DecisionInputOutputText(
-    type: sdkRequired<DecisionInputOutputTextType>(
-      json['type'] != null ? DecisionInputOutputTextType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    text: sdkRequired<String>(json['text'] as String?, 'text'),
-  ), json);
+  factory DecisionInputOutputText.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DecisionInputOutputText(
+            type: sdkRequired<DecisionInputOutputTextType>(
+              json['type'] != null
+                  ? DecisionInputOutputTextType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            text: sdkRequired<String>(json['text'] as String?, 'text'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'text': text,
-  };
+        'type': type.toJson(),
+        'text': text,
+      };
 }

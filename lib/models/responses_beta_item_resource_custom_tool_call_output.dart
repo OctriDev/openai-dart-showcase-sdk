@@ -7,13 +7,16 @@ part of 'responses_beta_item.dart';
 final class BetaItemResourceCustomToolCallOutput extends BetaItemResource {
   final BetaCustomToolCallOutputResource value;
   const BetaItemResourceCustomToolCallOutput(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaItemResource] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownBetaItemResource extends BetaItemResource {
   final Map<String, dynamic> raw;
   const UnknownBetaItemResource(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

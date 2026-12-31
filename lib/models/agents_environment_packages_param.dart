@@ -8,14 +8,18 @@ part of 'agents_environment.dart';
 class EnvironmentPackagesParam implements SdkJsonModel {
   /// Python packages to install. Defaults to an empty list.
   final List<String>? python;
+
   /// System packages to install. Defaults to an empty list.
   final List<String>? system;
+
   /// npm packages to install globally. Defaults to an empty list.
   final List<String>? npm;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const EnvironmentPackagesParam({this.python, this.system, this.npm, this.clear = const {}});
+  const EnvironmentPackagesParam(
+      {this.python, this.system, this.npm, this.clear = const {}});
 
   EnvironmentPackagesParam Function({
     List<String>? python,
@@ -27,24 +31,32 @@ class EnvironmentPackagesParam implements SdkJsonModel {
     Object? python = sdkOmittedValue,
     Object? system = sdkOmittedValue,
     Object? npm = sdkOmittedValue,
-  }) => EnvironmentPackagesParam(
-    python: identical(python, sdkOmittedValue) ? this.python : python as List<String>?,
-    system: identical(system, sdkOmittedValue) ? this.system : system as List<String>?,
-    npm: identical(npm, sdkOmittedValue) ? this.npm : npm as List<String>?,
-    clear: clear,
-  );
+  }) =>
+      EnvironmentPackagesParam(
+        python: identical(python, sdkOmittedValue)
+            ? this.python
+            : python as List<String>?,
+        system: identical(system, sdkOmittedValue)
+            ? this.system
+            : system as List<String>?,
+        npm: identical(npm, sdkOmittedValue) ? this.npm : npm as List<String>?,
+        clear: clear,
+      );
 
-  factory EnvironmentPackagesParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(EnvironmentPackagesParam(
-    python: (json['python'] as List?)?.map((e) => e as String).toList(),
-    system: (json['system'] as List?)?.map((e) => e as String).toList(),
-    npm: (json['npm'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory EnvironmentPackagesParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          EnvironmentPackagesParam(
+            python: (json['python'] as List?)?.map((e) => e as String).toList(),
+            system: (json['system'] as List?)?.map((e) => e as String).toList(),
+            npm: (json['npm'] as List?)?.map((e) => e as String).toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'python', 'system', 'npm'}),
-    if (python case final value?) 'python': value,
-    if (system case final value?) 'system': value,
-    if (npm case final value?) 'npm': value,
-  };
+        ...sdkClearedFields(clear, const {'python', 'system', 'npm'}),
+        if (python case final value?) 'python': value,
+        if (system case final value?) 'system': value,
+        if (npm case final value?) 'npm': value,
+      };
 }

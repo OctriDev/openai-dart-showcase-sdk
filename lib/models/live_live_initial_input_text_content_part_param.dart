@@ -8,6 +8,7 @@ part of 'live_live_initial.dart';
 class LiveInitialInputTextContentPartParam implements SdkJsonModel {
   /// The text content type. Always `input_text`.
   final LiveInitialInputTextContentPartParamType? type;
+
   /// The message text to include in the Live session’s initial conversation history.
   final String text;
 
@@ -21,20 +22,29 @@ class LiveInitialInputTextContentPartParam implements SdkJsonModel {
   LiveInitialInputTextContentPartParam _copyWith({
     Object? type = sdkOmittedValue,
     Object? text = sdkOmittedValue,
-  }) => LiveInitialInputTextContentPartParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as LiveInitialInputTextContentPartParamType?,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String,
-  );
+  }) =>
+      LiveInitialInputTextContentPartParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as LiveInitialInputTextContentPartParamType?,
+        text: identical(text, sdkOmittedValue) ? this.text : text as String,
+      );
 
-  factory LiveInitialInputTextContentPartParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(LiveInitialInputTextContentPartParam(
-    type: json['type'] != null ? LiveInitialInputTextContentPartParamType.fromJson(json['type'] as String) : null,
-    text: sdkRequired<String>(json['text'] as String?, 'text'),
-  ), json);
+  factory LiveInitialInputTextContentPartParam.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LiveInitialInputTextContentPartParam(
+            type: json['type'] != null
+                ? LiveInitialInputTextContentPartParamType.fromJson(
+                    json['type'] as String)
+                : null,
+            text: sdkRequired<String>(json['text'] as String?, 'text'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    'text': text,
-  };
+        if (type case final value?) 'type': value.toJson(),
+        'text': text,
+      };
 }

@@ -8,12 +8,16 @@ part of 'responses_beta_auto.dart';
 class BetaAutoCodeInterpreterToolParam implements SdkJsonModel {
   /// Always `auto`.
   final BetaAutoCodeInterpreterToolParamType type;
+
   /// An optional list of uploaded files to make available to your code.
   final List<String>? fileIds;
+
   /// Optional API value serialized in the `memory_limit` wire field.
   final BetaContainerMemoryLimit? memoryLimit;
+
   /// Network access policy for the container.
   final BetaAutoCodeInterpreterToolParamNetworkPolicy? networkPolicy;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -37,40 +41,58 @@ class BetaAutoCodeInterpreterToolParam implements SdkJsonModel {
     Object? fileIds = sdkOmittedValue,
     Object? memoryLimit = sdkOmittedValue,
     Object? networkPolicy = sdkOmittedValue,
-  }) => BetaAutoCodeInterpreterToolParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as BetaAutoCodeInterpreterToolParamType,
-    fileIds: identical(fileIds, sdkOmittedValue) ? this.fileIds : fileIds as List<String>?,
-    memoryLimit: identical(memoryLimit, sdkOmittedValue) ? this.memoryLimit : memoryLimit as BetaContainerMemoryLimit?,
-    networkPolicy: identical(
-      networkPolicy,
-      sdkOmittedValue,
-    ) ? this.networkPolicy : networkPolicy as BetaAutoCodeInterpreterToolParamNetworkPolicy?,
-    clear: clear,
-  );
+  }) =>
+      BetaAutoCodeInterpreterToolParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BetaAutoCodeInterpreterToolParamType,
+        fileIds: identical(fileIds, sdkOmittedValue)
+            ? this.fileIds
+            : fileIds as List<String>?,
+        memoryLimit: identical(memoryLimit, sdkOmittedValue)
+            ? this.memoryLimit
+            : memoryLimit as BetaContainerMemoryLimit?,
+        networkPolicy: identical(
+          networkPolicy,
+          sdkOmittedValue,
+        )
+            ? this.networkPolicy
+            : networkPolicy as BetaAutoCodeInterpreterToolParamNetworkPolicy?,
+        clear: clear,
+      );
 
-  factory BetaAutoCodeInterpreterToolParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BetaAutoCodeInterpreterToolParam(
-    type: sdkRequired<BetaAutoCodeInterpreterToolParamType>(
-      json['type'] != null ? BetaAutoCodeInterpreterToolParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    fileIds: (json['file_ids'] as List?)?.map((e) => e as String).toList(),
-    memoryLimit: json['memory_limit'] != null
-      ? BetaContainerMemoryLimit.fromJson(json['memory_limit'] as String)
-      : null,
-    networkPolicy: json['network_policy'] != null
-      ? BetaAutoCodeInterpreterToolParamNetworkPolicy.fromJson(json['network_policy'])
-      : null,
-  ), json);
+  factory BetaAutoCodeInterpreterToolParam.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BetaAutoCodeInterpreterToolParam(
+            type: sdkRequired<BetaAutoCodeInterpreterToolParamType>(
+              json['type'] != null
+                  ? BetaAutoCodeInterpreterToolParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            fileIds:
+                (json['file_ids'] as List?)?.map((e) => e as String).toList(),
+            memoryLimit: json['memory_limit'] != null
+                ? BetaContainerMemoryLimit.fromJson(
+                    json['memory_limit'] as String)
+                : null,
+            networkPolicy: json['network_policy'] != null
+                ? BetaAutoCodeInterpreterToolParamNetworkPolicy.fromJson(
+                    json['network_policy'])
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'memory_limit'}),
-    'type': type.toJson(),
-    if (fileIds case final value?) 'file_ids': value,
-    if (memoryLimit case final value?) 'memory_limit': value.toJson(),
-    if (networkPolicy case final value?) 'network_policy': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'memory_limit'}),
+        'type': type.toJson(),
+        if (fileIds case final value?) 'file_ids': value,
+        if (memoryLimit case final value?) 'memory_limit': value.toJson(),
+        if (networkPolicy case final value?) 'network_policy': value.toJson(),
+      };
 }
 
 sealed class BetaAutoCodeInterpreterToolParamNetworkPolicy extends SdkUnion {
@@ -80,53 +102,63 @@ sealed class BetaAutoCodeInterpreterToolParamNetworkPolicy extends SdkUnion {
       try {
         final value = BetaContainerNetworkPolicyDisabledParam.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaAutoCodeInterpreterToolParamNetworkPolicyContainerDisabled(value);
+          return BetaAutoCodeInterpreterToolParamNetworkPolicyContainerDisabled(
+              value);
         }
       } catch (_) {}
       try {
         final value = BetaContainerNetworkPolicyAllowlistParam.fromJson(json);
         if (sdkKeepsEveryKey(json, value.toJson())) {
-          return BetaAutoCodeInterpreterToolParamNetworkPolicyContainerAllowlist(value);
+          return BetaAutoCodeInterpreterToolParamNetworkPolicyContainerAllowlist(
+              value);
         }
       } catch (_) {}
     }
     try {
       return BetaAutoCodeInterpreterToolParamNetworkPolicyContainerDisabled(
-        BetaContainerNetworkPolicyDisabledParam.fromJson(json as Map<String, dynamic>)
-      );
+          BetaContainerNetworkPolicyDisabledParam.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return BetaAutoCodeInterpreterToolParamNetworkPolicyContainerAllowlist(
-        BetaContainerNetworkPolicyAllowlistParam.fromJson(json as Map<String, dynamic>)
-      );
+          BetaContainerNetworkPolicyAllowlistParam.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {"disabled", "allowlist"}.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"disabled", "allowlist"}.contains(json["type"])) {
       return UnknownBetaAutoCodeInterpreterToolParamNetworkPolicy(json);
     }
-    throw FormatException("No variant matched for BetaAutoCodeInterpreterToolParamNetworkPolicy");
+    throw FormatException(
+        "No variant matched for BetaAutoCodeInterpreterToolParamNetworkPolicy");
   }
 }
 
 final class BetaAutoCodeInterpreterToolParamNetworkPolicyContainerDisabled
-  extends BetaAutoCodeInterpreterToolParamNetworkPolicy {
+    extends BetaAutoCodeInterpreterToolParamNetworkPolicy {
   final BetaContainerNetworkPolicyDisabledParam value;
-  const BetaAutoCodeInterpreterToolParamNetworkPolicyContainerDisabled(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaAutoCodeInterpreterToolParamNetworkPolicyContainerDisabled(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class BetaAutoCodeInterpreterToolParamNetworkPolicyContainerAllowlist
-  extends BetaAutoCodeInterpreterToolParamNetworkPolicy {
+    extends BetaAutoCodeInterpreterToolParamNetworkPolicy {
   final BetaContainerNetworkPolicyAllowlistParam value;
-  const BetaAutoCodeInterpreterToolParamNetworkPolicyContainerAllowlist(this.value);
-  @override Object? toJson() => value.toJson();
+  const BetaAutoCodeInterpreterToolParamNetworkPolicyContainerAllowlist(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [BetaAutoCodeInterpreterToolParamNetworkPolicy] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownBetaAutoCodeInterpreterToolParamNetworkPolicy extends BetaAutoCodeInterpreterToolParamNetworkPolicy {
+final class UnknownBetaAutoCodeInterpreterToolParamNetworkPolicy
+    extends BetaAutoCodeInterpreterToolParamNetworkPolicy {
   final Map<String, dynamic> raw;
   const UnknownBetaAutoCodeInterpreterToolParamNetworkPolicy(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

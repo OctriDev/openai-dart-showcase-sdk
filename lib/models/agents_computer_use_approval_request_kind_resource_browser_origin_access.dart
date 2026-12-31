@@ -5,11 +5,14 @@ part of 'agents_computer.dart';
 
 // agents_computer domain models
 /// A browser origin awaiting the application's approval decision.
-class ComputerUseApprovalRequestKindResourceBrowserOriginAccess implements SdkJsonModel {
+class ComputerUseApprovalRequestKindResourceBrowserOriginAccess
+    implements SdkJsonModel {
   /// The type of the object. Always `browser_origin_access`.
   final ComputerUseApprovalRequestKindResourceBrowserOriginAccessType type;
+
   /// The browser's explanation for this request, or null when unavailable.
   final String? reason;
+
   /// The origin the browser needs permission to access.
   final String origin;
 
@@ -29,31 +32,43 @@ class ComputerUseApprovalRequestKindResourceBrowserOriginAccess implements SdkJs
     Object? type = sdkOmittedValue,
     Object? reason = sdkOmittedValue,
     Object? origin = sdkOmittedValue,
-  }) => ComputerUseApprovalRequestKindResourceBrowserOriginAccess(
-    type: identical(
-      type,
-      sdkOmittedValue,
-    ) ? this.type : type as ComputerUseApprovalRequestKindResourceBrowserOriginAccessType,
-    reason: identical(reason, sdkOmittedValue) ? this.reason : reason as String?,
-    origin: identical(origin, sdkOmittedValue) ? this.origin : origin as String,
-  );
+  }) =>
+      ComputerUseApprovalRequestKindResourceBrowserOriginAccess(
+        type: identical(
+          type,
+          sdkOmittedValue,
+        )
+            ? this.type
+            : type
+                as ComputerUseApprovalRequestKindResourceBrowserOriginAccessType,
+        reason: identical(reason, sdkOmittedValue)
+            ? this.reason
+            : reason as String?,
+        origin:
+            identical(origin, sdkOmittedValue) ? this.origin : origin as String,
+      );
 
-  factory ComputerUseApprovalRequestKindResourceBrowserOriginAccess.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ComputerUseApprovalRequestKindResourceBrowserOriginAccess(
-    type: sdkRequired<ComputerUseApprovalRequestKindResourceBrowserOriginAccessType>(
-      json['type'] != null
-        ? ComputerUseApprovalRequestKindResourceBrowserOriginAccessType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    reason: json['reason'] as String?,
-    origin: sdkRequired<String>(json['origin'] as String?, 'origin'),
-  ), json);
+  factory ComputerUseApprovalRequestKindResourceBrowserOriginAccess.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ComputerUseApprovalRequestKindResourceBrowserOriginAccess(
+            type: sdkRequired<
+                ComputerUseApprovalRequestKindResourceBrowserOriginAccessType>(
+              json['type'] != null
+                  ? ComputerUseApprovalRequestKindResourceBrowserOriginAccessType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            reason: json['reason'] as String?,
+            origin: sdkRequired<String>(json['origin'] as String?, 'origin'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'reason': reason,
-    'origin': origin,
-  };
+        'type': type.toJson(),
+        'reason': reason,
+        'origin': origin,
+      };
 }

@@ -9,16 +9,21 @@ class FineTuneSupervisedHyperparameters implements SdkJsonModel {
   /// Number of examples in each batch. A larger batch size means that model parameters are updated less frequently, but
   /// with lower variance.
   final FineTuneSupervisedHyperparametersBatchSize? batchSize;
+
   /// Scaling factor for the learning rate. A smaller learning rate may be useful to avoid overfitting.
-  final FineTuneSupervisedHyperparametersLearningRateMultiplier? learningRateMultiplier;
+  final FineTuneSupervisedHyperparametersLearningRateMultiplier?
+      learningRateMultiplier;
+
   /// The number of epochs to train the model for. An epoch refers to one full cycle through the training dataset.
   final FineTuneSupervisedHyperparametersNEpochs? nEpochs;
 
-  const FineTuneSupervisedHyperparameters({this.batchSize, this.learningRateMultiplier, this.nEpochs});
+  const FineTuneSupervisedHyperparameters(
+      {this.batchSize, this.learningRateMultiplier, this.nEpochs});
 
   FineTuneSupervisedHyperparameters Function({
     FineTuneSupervisedHyperparametersBatchSize? batchSize,
-    FineTuneSupervisedHyperparametersLearningRateMultiplier? learningRateMultiplier,
+    FineTuneSupervisedHyperparametersLearningRateMultiplier?
+        learningRateMultiplier,
     FineTuneSupervisedHyperparametersNEpochs? nEpochs,
   }) get copyWith => _copyWith;
 
@@ -26,35 +31,50 @@ class FineTuneSupervisedHyperparameters implements SdkJsonModel {
     Object? batchSize = sdkOmittedValue,
     Object? learningRateMultiplier = sdkOmittedValue,
     Object? nEpochs = sdkOmittedValue,
-  }) => FineTuneSupervisedHyperparameters(
-    batchSize: identical(
-      batchSize,
-      sdkOmittedValue,
-    ) ? this.batchSize : batchSize as FineTuneSupervisedHyperparametersBatchSize?,
-    learningRateMultiplier: identical(
-      learningRateMultiplier,
-      sdkOmittedValue,
-    )
-      ? this.learningRateMultiplier
-      : learningRateMultiplier as FineTuneSupervisedHyperparametersLearningRateMultiplier?,
-    nEpochs: identical(nEpochs, sdkOmittedValue) ? this.nEpochs : nEpochs as FineTuneSupervisedHyperparametersNEpochs?,
-  );
+  }) =>
+      FineTuneSupervisedHyperparameters(
+        batchSize: identical(
+          batchSize,
+          sdkOmittedValue,
+        )
+            ? this.batchSize
+            : batchSize as FineTuneSupervisedHyperparametersBatchSize?,
+        learningRateMultiplier: identical(
+          learningRateMultiplier,
+          sdkOmittedValue,
+        )
+            ? this.learningRateMultiplier
+            : learningRateMultiplier
+                as FineTuneSupervisedHyperparametersLearningRateMultiplier?,
+        nEpochs: identical(nEpochs, sdkOmittedValue)
+            ? this.nEpochs
+            : nEpochs as FineTuneSupervisedHyperparametersNEpochs?,
+      );
 
-  factory FineTuneSupervisedHyperparameters.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(FineTuneSupervisedHyperparameters(
-    batchSize: json['batch_size'] != null
-      ? FineTuneSupervisedHyperparametersBatchSize.fromJson(json['batch_size'])
-      : null,
-    learningRateMultiplier: json['learning_rate_multiplier'] != null
-      ? FineTuneSupervisedHyperparametersLearningRateMultiplier.fromJson(json['learning_rate_multiplier'])
-      : null,
-    nEpochs: json['n_epochs'] != null ? FineTuneSupervisedHyperparametersNEpochs.fromJson(json['n_epochs']) : null,
-  ), json);
+  factory FineTuneSupervisedHyperparameters.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          FineTuneSupervisedHyperparameters(
+            batchSize: json['batch_size'] != null
+                ? FineTuneSupervisedHyperparametersBatchSize.fromJson(
+                    json['batch_size'])
+                : null,
+            learningRateMultiplier: json['learning_rate_multiplier'] != null
+                ? FineTuneSupervisedHyperparametersLearningRateMultiplier
+                    .fromJson(json['learning_rate_multiplier'])
+                : null,
+            nEpochs: json['n_epochs'] != null
+                ? FineTuneSupervisedHyperparametersNEpochs.fromJson(
+                    json['n_epochs'])
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (batchSize case final value?) 'batch_size': value.toJson(),
-    if (learningRateMultiplier case final value?) 'learning_rate_multiplier': value.toJson(),
-    if (nEpochs case final value?) 'n_epochs': value.toJson(),
-  };
+        if (batchSize case final value?) 'batch_size': value.toJson(),
+        if (learningRateMultiplier case final value?)
+          'learning_rate_multiplier': value.toJson(),
+        if (nEpochs case final value?) 'n_epochs': value.toJson(),
+      };
 }
